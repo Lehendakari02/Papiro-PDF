@@ -52,6 +52,17 @@ class Feature:
     menu: str = ""  # the button it is in: a function's id or one of GROUPS
 
 
+@dataclass(frozen=True)
+class MenuCommand:
+    """A command of the menu with no button (Ajustes, Versiones anteriores…),
+    as the finder (Ctrl+K) shows it. Its texts are already translated."""
+
+    id: str
+    name: str
+    place: str  # where it is: «Menú Archivo»
+    description: str
+
+
 def translate(text: str) -> str:
     """Return ``text`` in the language of the interface."""
     return QCoreApplication.translate(_CONTEXT, text)

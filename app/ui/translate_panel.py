@@ -319,6 +319,12 @@ class TranslatePanel(QFrame):
         self._asked = (SELECTION, None)
         self._text_request = request
 
+    def text_recognised(self, view) -> None:
+        """«Reconocer texto» has given text to the pages of ``view``: the page
+        that said it had none is translated now, without asking again."""
+        if view is self.view and self.isVisible() and self.what == PAGE:
+            self.translate_page()
+
     def translate_again(self) -> None:
         self._done.clear()
         if self.what == SELECTION and self.source_text:

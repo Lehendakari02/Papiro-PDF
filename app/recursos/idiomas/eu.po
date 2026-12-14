@@ -909,6 +909,10 @@ msgstr "Ireki berriro itxitako azken dokumentua, zegoen orrialdean"
 msgid "Abrir otra vez el último documento que se cerró, en su página"
 msgstr "Ireki berriro itxitako azken dokumentua, bere orrialdean"
 
+#: app/ui/command_palette.py
+msgid "Abrir otra vez la última pestaña cerrada"
+msgstr "Ireki berriro itxitako azken fitxa"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
@@ -981,6 +985,10 @@ msgstr "Aktibatu soilik &pantaila-irakurgailu bat erabiltzen badut (VoiceOver)"
 #: app/ui/help_topics.py
 msgid "Actualiza el programa con un clic."
 msgstr "Programa klik batez eguneratzen du."
+
+#: app/ui/command_palette.py
+msgid "actualizar actualización versión nueva"
+msgstr "eguneratu eguneraketa bertsio berria"
 
 #: app/ui/updater.py
 msgid "Actualizar ahora"
@@ -2016,6 +2024,10 @@ msgstr "Aldatu modua: irakurri, oharrak hartu, sinatu, antolatu"
 msgid "Cambiar el documento:"
 msgstr "Aldatu dokumentua:"
 
+#: app/ui/command_palette.py
+msgid "Cambiar el idioma, el aspecto, las teclas, el guardado…"
+msgstr "Aldatu hizkuntza, itxura, teklak, gordetzea…"
+
 #: app/ui/favourites_bar.py
 msgid "Cambiar el nombre…"
 msgstr "Aldatu izena…"
@@ -2571,6 +2583,10 @@ msgstr "«Hautatu»-rekin, egin klik eremu batean mugitzeko, tiratu izkina batet
 msgid "Con «Traducir cada página al pasar», al cambiar de página se traduce la nueva."
 msgstr "«Itzuli orrialde bakoitza pasatzean» aukerarekin, orrialdez aldatzean berria itzultzen da."
 
+#: app/ui/command_palette.py
+msgid "configuración preferencias opciones idioma tema oscuro claro teclas atajos guardado tamaño letra"
+msgstr "ezarpenak hobespenak aukerak konfigurazioa hizkuntza gaia iluna argia teklak lasterbideak gordetzea tamaina letra"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
@@ -2616,6 +2632,10 @@ msgstr "Bihurtu dokumentuen argazkiak eskaneatua dirudien PDF batean"
 #: app/ui/help_topics.py
 msgid "Convertir un PDF en un formulario que se rellena: cajas para escribir, casillas, opciones, listas, fechas y huecos para firmar"
 msgstr "Bihurtu PDF bat betetzen den inprimaki: idazteko laukiak, laukitxoak, aukerak, zerrendak, datak eta sinatzeko hutsuneak"
+
+#: app/ui/command_palette.py
+msgid "copia antigua restaurar historial atrás"
+msgstr "kopia zaharra leheneratu historia atzera"
 
 #: app/ui/help_topics.py
 msgid "copia antigua restaurar volver atrás historial"
@@ -2692,6 +2712,10 @@ msgstr "Kopiatu fitxategiaren bidea"
 #: app/ui/translate_panel.py
 msgid "Copiar la traducción"
 msgstr "Kopiatu itzulpena"
+
+#: app/ui/command_palette.py
+msgid "Copiar los datos de un fallo para pegarlos donde quieras"
+msgstr "Kopiatu akats baten datuak nahi duzun lekuan itsasteko"
 
 #: app/ui/side_panel.py
 msgid "Copiar página"
@@ -3091,6 +3115,10 @@ msgstr "Deskargatu ({0})"
 #: app/ui/help_topics.py
 msgid "descartar todo deshacer todo"
 msgstr "baztertu dena desegin dena"
+
+#: app/ui/command_palette.py
+msgid "descartar todo deshacer todo original"
+msgstr "baztertu dena desegin dena jatorrizkoa"
 
 #: app/ui/attachments_dialog.py
 #: app/ui/properties_dialog.py
@@ -4408,6 +4436,10 @@ msgstr "bidali egoitza elektroniko erregistro administrazio igo erantsi posta la
 #: app/ui/main_window.py
 msgid "Enviar una copia más ligera"
 msgstr "Bidali kopia arinago bat"
+
+#: app/ui/command_palette.py
+msgid "error fallo problema informe registro"
+msgstr "errorea akatsa arazoa txostena erregistroa"
 
 #: app/core/error_log.py
 msgid "Errores registrados: {0}. Últimos {1}:"
@@ -6898,6 +6930,10 @@ msgstr "Memoria"
 msgid "Menú del programa"
 msgstr "Programaren menua"
 
+#: app/ui/command_palette.py
+msgid "Menú {0}"
+msgstr "{0} menua"
+
 #: app/ui/help_topics.py
 msgid "Menú → Archivo → Abrir recientes guarda los 12 últimos; los 5 últimos salen también en la pantalla de bienvenida."
 msgstr "Menua → Fitxategia → Ireki azkenak atalak azken 12ak gordetzen ditu; azken 5ak ongietorri-pantailan ere ateratzen dira."
@@ -7281,6 +7317,10 @@ msgstr "Ez dut «{0}» ulertzen. Idatzi, adibidez: 1-5, 8, 12-"
 #: app/ui/settings_dialog.py
 msgid "No guardar nunca sin que lo pida"
 msgstr "Ez gorde inoiz eskatu gabe"
+
+#: app/ui/command_palette.py
+msgid "no guardar perdido sin querer descartados"
+msgstr "ez gorde galdua nahi gabe baztertuak"
 
 #: app/ui/help_topics.py
 msgid "no guardar sin querer perdido"
@@ -8352,6 +8392,10 @@ msgstr "&Hurrengo fitxa"
 msgid "Pestaña a&nterior"
 msgstr "&Aurreko fitxa"
 
+#: app/ui/command_palette.py
+msgid "pestaña cerrada recuperar volver abrir"
+msgstr "fitxa itxia berreskuratu berriro ireki"
+
 #: app/ui/help_topics.py
 msgid "Pestañas"
 msgstr "Fitxak"
@@ -9226,6 +9270,10 @@ msgstr "Kendu dokumentu honetatik orrialde hauek"
 msgid "Quitar de favoritas"
 msgstr "Kendu gogokoetatik"
 
+#: app/ui/command_palette.py
+msgid "Quitar de una vez todos los cambios de esta sesión"
+msgstr "Kendu saio honetako aldaketa guztiak batera"
+
 #: app/ui/main_window.py
 msgid "Quitar de una vez todos los cambios hechos desde que se abrió el documento"
 msgstr "Kendu batera dokumentua ireki zenetik egindako aldaketa guztiak"
@@ -9494,6 +9542,10 @@ msgstr "Berreskuratu &baztertutako aldaketak…"
 #: app/ui/help_topics.py
 msgid "Recuperar cambios descartados"
 msgstr "Berreskuratu baztertutako aldaketak"
+
+#: app/ui/command_palette.py
+msgid "Recuperar lo que no se guardó al cerrar"
+msgstr "Berreskuratu ixtean gorde ez zena"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -11520,6 +11572,10 @@ msgstr "Ikusi nork sinatu duen eta baliozkoa den"
 msgid "Ver qué ha cambiado entre dos versiones"
 msgstr "Ikusi zer aldatu den bi bertsioren artean"
 
+#: app/ui/command_palette.py
+msgid "Ver si hay una versión nueva del programa"
+msgstr "Ikusi programaren bertsio berririk dagoen"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Ver solo el documento (F11)"
@@ -11631,6 +11687,10 @@ msgstr "Bilatu berriro konektatutako eskanerrak"
 #: app/ui/help_topics.py
 msgid "Volver a como estaba al abrirlo"
 msgstr "Itzuli irekitzean zegoen bezala"
+
+#: app/ui/command_palette.py
+msgid "Volver a como estaba el PDF antes de guardarlo"
+msgstr "Itzuli PDFa gorde aurretik zegoen bezala"
 
 #: app/ui/keys_tab.py
 msgid "Volver a la tecla de siempre de esta función"

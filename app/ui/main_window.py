@@ -281,6 +281,19 @@ WELCOME_RECENT = 5  # recent documents offered on the welcome page
 # The tools of each mode with their names under the drawing, or only the drawings.
 TOOLBAR_SETTING = "barra_herramientas"
 WINDOW_SETTING = "ventana"  # size, place and maximized, as Qt keeps them
+
+
+def recent_number(number: int) -> str:
+    """The number of a file in «Abrir recientes», as Word writes it: the
+    first ten have a key (1…9, then 0 for the tenth); the rest only their
+    number, never one already used (R.16 f)."""
+    if number < 10:
+        return f"&{number}"
+    if number == 10:
+        return "1&0"
+    return str(number)
+
+
 SAVE_AS, SAVE_HERE = "save_as", "save_here"  # answers to a warning before saving
 # Something of another program taken away, too big to copy: saving makes it
 # impossible to undo. Asked every time, whatever the settings say.
@@ -5931,6 +5944,10 @@ class MainWindow(QMainWindow):
             return
         if palette.help_wanted is not None:  # F1: how is it used?
             self.open_help(palette.help_wanted.id)
+        elif palette.help_topic is not None:
+            self.open_help(palette.help_topic)
+        elif palette.chosen_command is not None:  # Ajustes and the like
+            self.key_commands[palette.chosen_command].action.trigger()
         elif palette.help_query is not None:  # nothing found: look in the help
             self.open_help(query=palette.help_query)
         elif palette.chosen is not None:
@@ -6575,7 +6592,9 @@ class MainWindow(QMainWindow):
         self.recent_menu.clear()
         recent = self.history.recent()
         for number, path in enumerate(recent, start=1):
-            action = self.recent_menu.addAction(f"&{number % 10}  {path.name}")
+            action = self.recent_menu.addAction(
+                f"{recent_number(number)}  {path.name.replace('&', '&&')}"
+            )
             action.setToolTip(str(path))
             action.setStatusTip(str(path))
             action.triggered.connect(lambda _checked=False, p=path: self.open_document(p))
@@ -7990,6 +8009,8 @@ class MainWindow(QMainWindow):
         self.statusBar().showMessage(message, STATUS_MESSAGE_LONG_MS)
         if written and page.search_panel.box.text():
             page.search_panel.search_now()  # what is found may be more now
+        if written:
+            self.translate_panel.text_recognised(page.view)
 
     def cancel_text_recognition(self, page: DocumentPage | None = None) -> None:
         page = page or self.current_document

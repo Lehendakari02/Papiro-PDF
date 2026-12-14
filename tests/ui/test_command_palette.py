@@ -54,3 +54,27 @@ def test_escape_closes_without_choosing(window):
     QTest.keyClick(palette, Qt.Key.Key_Escape)
     assert palette.chosen is None
     assert not palette.isVisible()
+
+
+def test_finds_the_commands_that_are_only_in_the_menu(window):
+    """Ajustes has no button: the finder still has it (R.16 d)."""
+    palette = CommandPalette(window)
+    palette.show()
+    QTest.keyClicks(palette.query, "ajustes")
+    names = [
+        palette.results.item(row).text().split("\n")[0] for row in range(palette.results.count())
+    ]
+    assert "Ajustes" in names
+    palette.results.setCurrentRow(names.index("Ajustes"))
+    QTest.keyClick(palette.query, Qt.Key.Key_Return)
+    assert palette.chosen is None
+    assert palette.chosen_command == "settings"
+
+
+def test_other_words_find_a_command_of_the_menu(window):
+    palette = CommandPalette(window)
+    palette.show()
+    QTest.keyClicks(palette.query, "preferencias")
+    assert palette.results.count() >= 1
+    QTest.keyClick(palette.query, Qt.Key.Key_F1)
+    assert palette.help_query == "Ajustes"

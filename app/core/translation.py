@@ -398,6 +398,30 @@ def _cut_long(sentence: str) -> list[str]:
     return out
 
 
+_ENDS = tuple('.:;!?»"”)')
+
+
+def join_wrapped_lines(text: str) -> str:
+    """Lines of one paragraph made one line again. Text read from a scan
+    (and from some PDFs) gives every line apart, and a sentence cut in two
+    is translated badly. A line goes on with the next one when it does not
+    end a sentence and the next one starts with a small letter; a word cut
+    with a hyphen is joined."""
+    out: list[str] = []
+    for line in text.split("\n"):
+        stripped = line.strip()
+        if out and stripped and out[-1].strip():
+            last = out[-1].rstrip()
+            if stripped[0].islower() and not last.endswith(_ENDS):
+                if last.endswith("-") and len(last) > 1 and last[-2].isalpha():
+                    out[-1] = last[:-1] + stripped
+                else:
+                    out[-1] = last + " " + stripped
+                continue
+        out.append(line)
+    return "\n".join(out)
+
+
 def has_words(text: str) -> bool:
     """Whether there is anything to translate (not just numbers or signs)."""
     return bool(re.search(r"[^\W\d_]{2,}", text))
@@ -636,11 +660,12 @@ class Translator:
         progress: Callable[[int, int], None] | None = None,
         cancelled: Callable[[], bool] | None = None,
     ) -> str:
-        """``text`` translated; its paragraphs (lines) stay as they were."""
+        """``text`` translated; its paragraphs stay as they were (lines of one
+        paragraph are joined first: ``join_wrapped_lines``)."""
         models = route(source, target)
         if models is None:
             raise TranslationError(f"no way from {source} to {target}")
-        paragraphs = text.split("\n")
+        paragraphs = join_wrapped_lines(text).split("\n")
         # Every sentence of every paragraph, with where it goes back.
         places: list[tuple[int, int]] = []
         sentences: list[str] = []

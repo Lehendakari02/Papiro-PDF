@@ -319,3 +319,28 @@ def test_the_real_model_translates_english_into_spanish():
     assert len(lines) == 2
     assert "formulario" in lines[0].lower() and "14" in lines[0]
     assert detect_language(out) == "es"
+
+
+def test_lines_of_one_paragraph_are_joined_before_translating():
+    """Text read from a scan gives each line apart (found on Julen's PC,
+    07/12/2026): a sentence cut in two goes back together; a new line that
+    starts with a capital, or after a full stop, stays apart."""
+    from app.core.translation import join_wrapped_lines
+
+    scanned = (
+        "BILL OF LADING\n"
+        "Freight prepaid. The carrier shall not be liable for any loss or damage which\n"
+        "occurs before the goods are loaded on board.\n"
+        "Received in apparent good order and condi-\n"
+        "tion, unless otherwise stated.\n"
+        "\n"
+        "Port of loading: Rotterdam."
+    )
+    assert join_wrapped_lines(scanned) == (
+        "BILL OF LADING\n"
+        "Freight prepaid. The carrier shall not be liable for any loss or damage which "
+        "occurs before the goods are loaded on board.\n"
+        "Received in apparent good order and condition, unless otherwise stated.\n"
+        "\n"
+        "Port of loading: Rotterdam."
+    )

@@ -909,6 +909,10 @@ msgstr "Tornar a obrir l'últim document que s'ha tancat, a la pàgina on era"
 msgid "Abrir otra vez el último documento que se cerró, en su página"
 msgstr "Tornar a obrir l'últim document que s'ha tancat, a la seva pàgina"
 
+#: app/ui/command_palette.py
+msgid "Abrir otra vez la última pestaña cerrada"
+msgstr "Tornar a obrir l'última pestanya tancada"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
@@ -981,6 +985,10 @@ msgstr "Activar-ho només si faig servir un &lector de pantalla (VoiceOver)"
 #: app/ui/help_topics.py
 msgid "Actualiza el programa con un clic."
 msgstr "Actualitza el programa amb un clic."
+
+#: app/ui/command_palette.py
+msgid "actualizar actualización versión nueva"
+msgstr "actualitzar actualització versió nova"
 
 #: app/ui/updater.py
 msgid "Actualizar ahora"
@@ -2016,6 +2024,10 @@ msgstr "Canviar de mode: llegir, anotar, signar, organitzar"
 msgid "Cambiar el documento:"
 msgstr "Canviar el document:"
 
+#: app/ui/command_palette.py
+msgid "Cambiar el idioma, el aspecto, las teclas, el guardado…"
+msgstr "Canviar l'idioma, l'aspecte, les tecles, el desament…"
+
 #: app/ui/favourites_bar.py
 msgid "Cambiar el nombre…"
 msgstr "Canviar el nom…"
@@ -2571,6 +2583,10 @@ msgstr "Amb «Seleccionar», fes clic en un camp per moure'l, estira una cantona
 msgid "Con «Traducir cada página al pasar», al cambiar de página se traduce la nueva."
 msgstr "Amb «Traduir cada pàgina en passar», en canviar de pàgina es tradueix la nova."
 
+#: app/ui/command_palette.py
+msgid "configuración preferencias opciones idioma tema oscuro claro teclas atajos guardado tamaño letra"
+msgstr "configuració preferències opcions idioma tema fosc clar tecles dreceres desament mida lletra"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
@@ -2616,6 +2632,10 @@ msgstr "Convertir fotos de documents en un PDF que sembla escanejat"
 #: app/ui/help_topics.py
 msgid "Convertir un PDF en un formulario que se rellena: cajas para escribir, casillas, opciones, listas, fechas y huecos para firmar"
 msgstr "Convertir un PDF en un formulari que s'emplena: caixes per escriure, caselles, opcions, llistes, dates i espais per signar"
+
+#: app/ui/command_palette.py
+msgid "copia antigua restaurar historial atrás"
+msgstr "còpia antiga restaurar historial enrere"
 
 #: app/ui/help_topics.py
 msgid "copia antigua restaurar volver atrás historial"
@@ -2692,6 +2712,10 @@ msgstr "Copiar la ruta del fitxer"
 #: app/ui/translate_panel.py
 msgid "Copiar la traducción"
 msgstr "Copiar la traducció"
+
+#: app/ui/command_palette.py
+msgid "Copiar los datos de un fallo para pegarlos donde quieras"
+msgstr "Copiar les dades d'una errada per enganxar-les on vulguis"
 
 #: app/ui/side_panel.py
 msgid "Copiar página"
@@ -3091,6 +3115,10 @@ msgstr "Baixar ({0})"
 #: app/ui/help_topics.py
 msgid "descartar todo deshacer todo"
 msgstr "descartar-ho tot desfer-ho tot"
+
+#: app/ui/command_palette.py
+msgid "descartar todo deshacer todo original"
+msgstr "descartar tot desfer tot original"
 
 #: app/ui/attachments_dialog.py
 #: app/ui/properties_dialog.py
@@ -4408,6 +4436,10 @@ msgstr "enviar seu electrònica registre administració pujar adjuntar correu ap
 #: app/ui/main_window.py
 msgid "Enviar una copia más ligera"
 msgstr "Envia una còpia més lleugera"
+
+#: app/ui/command_palette.py
+msgid "error fallo problema informe registro"
+msgstr "error errada problema informe registre"
 
 #: app/core/error_log.py
 msgid "Errores registrados: {0}. Últimos {1}:"
@@ -6898,6 +6930,10 @@ msgstr "Memòria"
 msgid "Menú del programa"
 msgstr "Menú del programa"
 
+#: app/ui/command_palette.py
+msgid "Menú {0}"
+msgstr "Menú {0}"
+
 #: app/ui/help_topics.py
 msgid "Menú → Archivo → Abrir recientes guarda los 12 últimos; los 5 últimos salen también en la pantalla de bienvenida."
 msgstr "Menú → Fitxer → Obrir recents desa els 12 últims; els 5 últims surten també a la pantalla de benvinguda."
@@ -7281,6 +7317,10 @@ msgstr "No entenc «{0}». Escriu, per exemple: 1-5, 8, 12-"
 #: app/ui/settings_dialog.py
 msgid "No guardar nunca sin que lo pida"
 msgstr "No desar mai sense que ho demani"
+
+#: app/ui/command_palette.py
+msgid "no guardar perdido sin querer descartados"
+msgstr "no desar perdut sense voler descartats"
 
 #: app/ui/help_topics.py
 msgid "no guardar sin querer perdido"
@@ -8352,6 +8392,10 @@ msgstr "Pestanya &següent"
 msgid "Pestaña a&nterior"
 msgstr "Pestanya a&nterior"
 
+#: app/ui/command_palette.py
+msgid "pestaña cerrada recuperar volver abrir"
+msgstr "pestanya tancada recuperar tornar obrir"
+
 #: app/ui/help_topics.py
 msgid "Pestañas"
 msgstr "Pestanyes"
@@ -9226,6 +9270,10 @@ msgstr "Treure d'aquest document les pàgines"
 msgid "Quitar de favoritas"
 msgstr "Treure de preferides"
 
+#: app/ui/command_palette.py
+msgid "Quitar de una vez todos los cambios de esta sesión"
+msgstr "Treure d'una vegada tots els canvis d'aquesta sessió"
+
 #: app/ui/main_window.py
 msgid "Quitar de una vez todos los cambios hechos desde que se abrió el documento"
 msgstr "Treure d'una vegada tots els canvis fets des que es va obrir el document"
@@ -9494,6 +9542,10 @@ msgstr "Recuperar canvis &descartats…"
 #: app/ui/help_topics.py
 msgid "Recuperar cambios descartados"
 msgstr "Recuperar canvis descartats"
+
+#: app/ui/command_palette.py
+msgid "Recuperar lo que no se guardó al cerrar"
+msgstr "Recuperar el que no es va desar en tancar"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -11520,6 +11572,10 @@ msgstr "Veure qui ha signat i si és vàlid"
 msgid "Ver qué ha cambiado entre dos versiones"
 msgstr "Veure què ha canviat entre dues versions"
 
+#: app/ui/command_palette.py
+msgid "Ver si hay una versión nueva del programa"
+msgstr "Veure si hi ha una versió nova del programa"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Ver solo el documento (F11)"
@@ -11631,6 +11687,10 @@ msgstr "Tornar a buscar els escàners connectats"
 #: app/ui/help_topics.py
 msgid "Volver a como estaba al abrirlo"
 msgstr "Tornar a com estava en obrir-lo"
+
+#: app/ui/command_palette.py
+msgid "Volver a como estaba el PDF antes de guardarlo"
+msgstr "Tornar a com era el PDF abans de desar-lo"
 
 #: app/ui/keys_tab.py
 msgid "Volver a la tecla de siempre de esta función"
