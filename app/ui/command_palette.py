@@ -13,8 +13,9 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from app.core.text import normalize_for_search
 from app.ui import icons
-from app.ui.features import Feature, search_features, translate
+from app.ui.features import Feature, MenuCommand, search_features, translate
 from app.ui.item_delegates import FeatureDelegate
 
 
@@ -33,6 +34,10 @@ class CommandPalette(QDialog):
         self.chosen: Feature | None = None
         self.help_wanted: Feature | None = None  # F1: how is this one used?
         self.help_query: str | None = None  # nothing found: look in the help
+        # A command of the menu chosen (Ajustes, Versiones anteriores…), and
+        # the page of help that explains it.
+        self.chosen_command: str | None = None
+        self.help_topic: str | None = None
 
         self.query = QLineEdit()
         self.query.setObjectName("paletteQuery")
@@ -106,6 +111,10 @@ class CommandPalette(QDialog):
             item = QListWidgetItem(label)
             item.setData(Qt.ItemDataRole.UserRole, feature)
             self.results.addItem(item)
+        for command in self._menu_commands(text):
+            item = QListWidgetItem(f"{command.name}\n{command.place} · {command.description}")
+            item.setData(Qt.ItemDataRole.UserRole, command)
+            self.results.addItem(item)
         found = self.results.count() > 0
         self.results.setVisible(found)
         self.empty.setVisible(not found)
@@ -113,11 +122,80 @@ class CommandPalette(QDialog):
         if found:
             self.results.setCurrentRow(0)
 
+    def _menu_commands(self, text: str) -> list[MenuCommand]:
+        """The commands of the menu that have no button, when the typed words
+        name them: so «ajustes» finds Ajustes, which is only in the menu."""
+        words = normalize_for_search(text).split()
+        commands = getattr(self.parentWidget(), "key_commands", {})
+        if not words or not commands:
+            return []
+        found = []
+        for command_id, (description, keywords) in self._menu_texts().items():
+            command = commands.get(command_id)
+            if command is None or not command.action.isEnabled():
+                continue
+            where = self.tr("Menú {0}").format(command.group)
+            name = normalize_for_search(command.name)
+            details = normalize_for_search(f"{description} {keywords} {where}")
+            if all(word in name or word in details for word in words):
+                found.append(MenuCommand(command_id, command.name, where, description))
+        return found
+
+    def _menu_texts(self) -> dict[str, tuple[str, str]]:
+        """What each command of the menu does, and other words for it."""
+        return {
+            "settings": (
+                self.tr("Cambiar el idioma, el aspecto, las teclas, el guardado…"),
+                self.tr(
+                    "configuración preferencias opciones idioma tema oscuro claro teclas "
+                    "atajos guardado tamaño letra"
+                ),
+            ),
+            "versions": (
+                self.tr("Volver a como estaba el PDF antes de guardarlo"),
+                self.tr("copia antigua restaurar historial atrás"),
+            ),
+            "recover_discarded": (
+                self.tr("Recuperar lo que no se guardó al cerrar"),
+                self.tr("no guardar perdido sin querer descartados"),
+            ),
+            "revert": (
+                self.tr("Quitar de una vez todos los cambios de esta sesión"),
+                self.tr("descartar todo deshacer todo original"),
+            ),
+            "reopen_tab": (
+                self.tr("Abrir otra vez la última pestaña cerrada"),
+                self.tr("pestaña cerrada recuperar volver abrir"),
+            ),
+            "check_updates": (
+                self.tr("Ver si hay una versión nueva del programa"),
+                self.tr("actualizar actualización versión nueva"),
+            ),
+            "copy_report": (
+                self.tr("Copiar los datos de un fallo para pegarlos donde quieras"),
+                self.tr("error fallo problema informe registro"),
+            ),
+        }
+
+    # The page of help of each command of the menu (F1 on it).
+    _COMMAND_TOPICS = {
+        "versions": "versions",
+        "recover_discarded": "recover_discarded",
+        "revert": "revert",
+        "reopen_tab": "tabs",
+        "check_updates": "updates",
+        "copy_report": "error_report",
+    }
+
     def _accept_current(self) -> None:
         item = self.results.currentItem()
         if item is None:
             return
-        self.chosen = item.data(Qt.ItemDataRole.UserRole)
+        chosen = item.data(Qt.ItemDataRole.UserRole)
+        if isinstance(chosen, MenuCommand):
+            self.chosen_command = chosen.id
+        else:
+            self.chosen = chosen
         self.accept()
 
     def _look_in_help(self) -> None:
@@ -129,7 +207,13 @@ class CommandPalette(QDialog):
         if item is None:
             self._look_in_help()
             return
-        self.help_wanted = item.data(Qt.ItemDataRole.UserRole)
+        chosen = item.data(Qt.ItemDataRole.UserRole)
+        if isinstance(chosen, MenuCommand):
+            self.help_topic = self._COMMAND_TOPICS.get(chosen.id)
+            if self.help_topic is None:
+                self.help_query = chosen.name
+        else:
+            self.help_wanted = chosen
         self.accept()
 
     def _is_help_key(self, event) -> bool:

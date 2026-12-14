@@ -909,6 +909,10 @@ msgstr "Open again the last document that was closed, on the page where it was"
 msgid "Abrir otra vez el último documento que se cerró, en su página"
 msgstr "Open again the last document that was closed, on its page"
 
+#: app/ui/command_palette.py
+msgid "Abrir otra vez la última pestaña cerrada"
+msgstr "Open the last closed tab again"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
@@ -981,6 +985,10 @@ msgstr "Turn it on only if I use a &screen reader (VoiceOver)"
 #: app/ui/help_topics.py
 msgid "Actualiza el programa con un clic."
 msgstr "Update the program with one click."
+
+#: app/ui/command_palette.py
+msgid "actualizar actualización versión nueva"
+msgstr "update upgrade new version"
 
 #: app/ui/updater.py
 msgid "Actualizar ahora"
@@ -2016,6 +2024,10 @@ msgstr "Change mode: read, annotate, sign, organize"
 msgid "Cambiar el documento:"
 msgstr "Change the document:"
 
+#: app/ui/command_palette.py
+msgid "Cambiar el idioma, el aspecto, las teclas, el guardado…"
+msgstr "Change the language, the look, the keys, saving…"
+
 #: app/ui/favourites_bar.py
 msgid "Cambiar el nombre…"
 msgstr "Rename…"
@@ -2571,6 +2583,10 @@ msgstr "With “Select”, click a field to move it, pull a corner to change its
 msgid "Con «Traducir cada página al pasar», al cambiar de página se traduce la nueva."
 msgstr "With “Translate each page as you go”, the new page is translated when you turn the page."
 
+#: app/ui/command_palette.py
+msgid "configuración preferencias opciones idioma tema oscuro claro teclas atajos guardado tamaño letra"
+msgstr "settings preferences options configuration language theme dark light keys shortcuts saving size font"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
@@ -2616,6 +2632,10 @@ msgstr "Turn photos of documents into a PDF that looks scanned"
 #: app/ui/help_topics.py
 msgid "Convertir un PDF en un formulario que se rellena: cajas para escribir, casillas, opciones, listas, fechas y huecos para firmar"
 msgstr "Turn a PDF into a form that can be filled in: boxes to write in, check boxes, options, lists, dates and places to sign"
+
+#: app/ui/command_palette.py
+msgid "copia antigua restaurar historial atrás"
+msgstr "old copy restore history back"
 
 #: app/ui/help_topics.py
 msgid "copia antigua restaurar volver atrás historial"
@@ -2692,6 +2712,10 @@ msgstr "Copy the path of the file"
 #: app/ui/translate_panel.py
 msgid "Copiar la traducción"
 msgstr "Copy translation"
+
+#: app/ui/command_palette.py
+msgid "Copiar los datos de un fallo para pegarlos donde quieras"
+msgstr "Copy the details of a fault to paste them wherever you like"
 
 #: app/ui/side_panel.py
 msgid "Copiar página"
@@ -3091,6 +3115,10 @@ msgstr "Download ({0})"
 #: app/ui/help_topics.py
 msgid "descartar todo deshacer todo"
 msgstr "discard everything undo all"
+
+#: app/ui/command_palette.py
+msgid "descartar todo deshacer todo original"
+msgstr "discard all undo all original"
 
 #: app/ui/attachments_dialog.py
 #: app/ui/properties_dialog.py
@@ -4408,6 +4436,10 @@ msgstr "send government website registry administration upload attach email flat
 #: app/ui/main_window.py
 msgid "Enviar una copia más ligera"
 msgstr "Send a lighter copy"
+
+#: app/ui/command_palette.py
+msgid "error fallo problema informe registro"
+msgstr "error fault bug problem report log"
 
 #: app/core/error_log.py
 msgid "Errores registrados: {0}. Últimos {1}:"
@@ -6898,6 +6930,10 @@ msgstr "Memory"
 msgid "Menú del programa"
 msgstr "Program menu"
 
+#: app/ui/command_palette.py
+msgid "Menú {0}"
+msgstr "{0} menu"
+
 #: app/ui/help_topics.py
 msgid "Menú → Archivo → Abrir recientes guarda los 12 últimos; los 5 últimos salen también en la pantalla de bienvenida."
 msgstr "Menu → File → Open recent keeps the last 12; the last 5 also appear on the welcome screen."
@@ -7281,6 +7317,10 @@ msgstr "I do not understand “{0}”. Write, for example: 1-5, 8, 12-"
 #: app/ui/settings_dialog.py
 msgid "No guardar nunca sin que lo pida"
 msgstr "Never save unless I ask"
+
+#: app/ui/command_palette.py
+msgid "no guardar perdido sin querer descartados"
+msgstr "don't save lost by mistake discarded"
 
 #: app/ui/help_topics.py
 msgid "no guardar sin querer perdido"
@@ -8352,6 +8392,10 @@ msgstr "&Next tab"
 msgid "Pestaña a&nterior"
 msgstr "P&revious tab"
 
+#: app/ui/command_palette.py
+msgid "pestaña cerrada recuperar volver abrir"
+msgstr "closed tab recover reopen"
+
 #: app/ui/help_topics.py
 msgid "Pestañas"
 msgstr "Tabs"
@@ -9226,6 +9270,10 @@ msgstr "Remove from this document the pages"
 msgid "Quitar de favoritas"
 msgstr "Remove from favourites"
 
+#: app/ui/command_palette.py
+msgid "Quitar de una vez todos los cambios de esta sesión"
+msgstr "Remove all the changes of this session at once"
+
 #: app/ui/main_window.py
 msgid "Quitar de una vez todos los cambios hechos desde que se abrió el documento"
 msgstr "Remove at once all the changes made since the document was opened"
@@ -9494,6 +9542,10 @@ msgstr "Recover &discarded changes…"
 #: app/ui/help_topics.py
 msgid "Recuperar cambios descartados"
 msgstr "Recover discarded changes"
+
+#: app/ui/command_palette.py
+msgid "Recuperar lo que no se guardó al cerrar"
+msgstr "Recover what was not saved on closing"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -11520,6 +11572,10 @@ msgstr "See who has signed and whether it is valid"
 msgid "Ver qué ha cambiado entre dos versiones"
 msgstr "See what has changed between two versions"
 
+#: app/ui/command_palette.py
+msgid "Ver si hay una versión nueva del programa"
+msgstr "See whether there is a new version of the program"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Ver solo el documento (F11)"
@@ -11631,6 +11687,10 @@ msgstr "Look for the connected scanners again"
 #: app/ui/help_topics.py
 msgid "Volver a como estaba al abrirlo"
 msgstr "Go back to how it was when opened"
+
+#: app/ui/command_palette.py
+msgid "Volver a como estaba el PDF antes de guardarlo"
+msgstr "Go back to how the PDF was before saving it"
 
 #: app/ui/keys_tab.py
 msgid "Volver a la tecla de siempre de esta función"

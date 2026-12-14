@@ -4,7 +4,7 @@ import shutil
 
 from app.core.history import RESTORE_SETTING
 from app.ui.features import Mode
-from app.ui.main_window import MainWindow
+from app.ui.main_window import MainWindow, recent_number
 
 
 def open_samples(window, sample, *names):
@@ -221,3 +221,8 @@ def test_settings_that_cannot_be_saved_are_said_once(window, sample, settings, m
     window.statusBar().clearMessage()
     open_samples(window, sample, "formulario.pdf")
     assert "No se pueden guardar los ajustes" not in window.statusBar().currentMessage()
+
+
+def test_recent_files_are_numbered_without_repeating():
+    """Eleven files: the eleventh is «11», never «1» again (R.16 f)."""
+    assert [recent_number(n) for n in (1, 9, 10, 11, 12)] == ["&1", "&9", "1&0", "11", "12"]

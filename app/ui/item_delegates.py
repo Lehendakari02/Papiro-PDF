@@ -12,7 +12,7 @@ from PySide6.QtWidgets import QStyle, QStyledItemDelegate, QStyleOptionViewItem
 
 from app.core.search import SearchHit
 from app.ui import icons, theme
-from app.ui.features import Feature, translate
+from app.ui.features import Feature, MenuCommand, translate
 
 PADDING = 10
 
@@ -46,7 +46,13 @@ class FeatureDelegate(QStyledItemDelegate):
 
     def paint(self, painter: QPainter, option: QStyleOptionViewItem, index: QModelIndex) -> None:
         feature = index.data(Qt.ItemDataRole.UserRole)
-        if not isinstance(feature, Feature):
+        if isinstance(feature, Feature):
+            name = translate(feature.name)
+            description = translate(feature.description)
+            mode = translate(feature.mode.value)
+        elif isinstance(feature, MenuCommand):
+            name, description, mode = feature.name, feature.description, feature.place
+        else:
             super().paint(painter, option, index)
             return
         c = theme.colours()
@@ -64,7 +70,6 @@ class FeatureDelegate(QStyledItemDelegate):
 
         # The mode, in a small pill on the right.
         small = _font(option.font, -1.5, bold=True)
-        mode = translate(feature.mode.value)
         mode_width = QFontMetrics(small).horizontalAdvance(mode) + 18
         pill = QRect(row.right() - mode_width, row.center().y() - 11, mode_width, 22)
         painter.setBrush(QColor(c.window))
@@ -84,9 +89,7 @@ class FeatureDelegate(QStyledItemDelegate):
         painter.drawText(
             QRect(text.left(), top, text.width(), name_metrics.height()),
             Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter,
-            name_metrics.elidedText(
-                translate(feature.name), Qt.TextElideMode.ElideRight, text.width()
-            ),
+            name_metrics.elidedText(name, Qt.TextElideMode.ElideRight, text.width()),
         )
         painter.setFont(detail_font)
         painter.setPen(QColor(c.muted))
@@ -95,9 +98,7 @@ class FeatureDelegate(QStyledItemDelegate):
                 text.left(), top + name_metrics.height() + 2, text.width(), detail_metrics.height()
             ),
             Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter,
-            detail_metrics.elidedText(
-                translate(feature.description), Qt.TextElideMode.ElideRight, text.width()
-            ),
+            detail_metrics.elidedText(description, Qt.TextElideMode.ElideRight, text.width()),
         )
         painter.restore()
 
