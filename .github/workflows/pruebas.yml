@@ -34,6 +34,13 @@ jobs:
         run: |
           python -m ruff check .
           python -m ruff format --check .
+      # Maven Central answers «too many requests» (429) to GitHub's runners now
+      # and then: what veraPDF needs is kept between runs.
+      - name: Keep what Maven downloads
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.m2/repository
+          key: maven-${{ runner.os }}-${{ hashFiles('tests/verapdf/pom.xml') }}-dependency-3.8.1
       - name: Get the PDF/A validator (veraPDF, only for the tests)
         # A fixed version (tests/verapdf/pom.xml), from Maven Central. It checks
         # that «Guardar como PDF/A» makes real PDF/A; it is never in the program.
@@ -46,7 +53,7 @@ jobs:
           foreach ($try in 1..3) {
             mvn -q -B -f tests/verapdf/pom.xml $plugin "-DoutputDirectory=$folder"
             if ($LASTEXITCODE -eq 0) { break }
-            Start-Sleep -Seconds 20
+            Start-Sleep -Seconds 60
           }
           if ($LASTEXITCODE -ne 0) { throw "veraPDF could not be downloaded." }
           $java = Join-Path $env:JAVA_HOME_21_X64 "bin\java.exe"
@@ -102,6 +109,13 @@ jobs:
             libenchant-2-2 hunspell-es hunspell-en-us libsane1 softhsm2
       - name: Install dependencies
         run: python -m pip install -e ".[dev]" -c packaging/versiones-fijadas.txt
+      # Maven Central answers «too many requests» (429) to GitHub's runners now
+      # and then: what veraPDF needs is kept between runs.
+      - name: Keep what Maven downloads
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.m2/repository
+          key: maven-${{ runner.os }}-${{ hashFiles('tests/verapdf/pom.xml') }}-dependency-3.8.1
       - name: Get the PDF/A validator (veraPDF, only for the tests)
         # Same fixed version as on Windows (tests/verapdf/pom.xml), run with the
         # runner's own Java (11 or newer).
@@ -113,7 +127,7 @@ jobs:
           for try in 1 2 3; do
             mvn -q -B -f tests/verapdf/pom.xml "$plugin" "-DoutputDirectory=$folder" && break
             [ "$try" = 3 ] && { echo "veraPDF could not be downloaded."; exit 1; }
-            sleep 20
+            sleep 60
           done
           echo "PAPIRO_PDF_VERAPDF=$folder" >> "$GITHUB_ENV"
       - name: Get one translation model (only for the tests)
