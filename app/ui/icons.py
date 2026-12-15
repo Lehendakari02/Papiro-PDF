@@ -86,6 +86,14 @@ ICONS: dict[str, str] = {
         '<path d="M4 18V9.5A1.5 1.5 0 0 1 5.5 8H10l1.5-2H18.5A1.5 1.5 0 0 1 20 7.5V18"/>'
         '<path d="M9 14.5a3 3 0 1 0 1-2.2"/><path d="M9 10.5v2.3h2.3"/>'
     ),
+    # Commands of the menu that the finder (Ctrl+K) shows.
+    "settings": (
+        '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/>'
+        '<path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8'
+        'M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>'
+    ),
+    "versions": '<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>',
+    "check_updates": '<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>',
     "more_tools": (
         '<circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/>'
         '<circle cx="18" cy="12" r="1.3"/>'

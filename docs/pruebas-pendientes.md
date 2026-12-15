@@ -406,3 +406,21 @@ Para ti (necesita tus manos o tu programa):
 2. **Traducir sin internet** (paso 2 de «Traducir»): desconectar el wifi y pasar de
    página.
 3. **Correo con Outlook con cuenta** o Thunderbird, si algún día lo usas.
+
+## Resultados de Claude en tu ordenador con la 1.3.0 (15/12/2026)
+
+- **Actualizar ahora:** de la 1.2.0 a la 1.3.0 con un clic; volvieron tus pestañas
+  y la página ✅ («Acerca de» dice 1.3.0).
+- **Ctrl+K «ajustes»:** sale Ajustes (Menú Archivo) e Intro lo abre ✅. Salía sin
+  icono: ahora tiene uno (R.18).
+- **Ajustes:** cabe en la pantalla, cada pestaña se desplaza y «Cerrar» se ve ✅.
+- **Abrir recientes:** 1…10 y el 11.º con su número ✅.
+- **Traducir tras «Reconocer texto»:** la traducción sale sola y por párrafos ✅.
+  Una mota del escaneado leída como «:» en su propia línea aún partía una frase y
+  una «z» suelta salía traducida: arreglado (R.18).
+- **Pasar a Word** (BOE, páginas 1 a 5): el preámbulo en sus párrafos ✅.
+- **Resaltar y Guardar** en una copia ✅.
+
+Para ti: borrar la carpeta `Descargas\pruebas-claude-1.3` (el PDF de prueba, el BOE
+y el Word) y «boe - páginas 1-5» de los recientes de Word. Lo de la 1.2.0 que
+necesita tus manos sigue igual (arriba).

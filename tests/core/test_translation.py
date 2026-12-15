@@ -344,3 +344,21 @@ def test_lines_of_one_paragraph_are_joined_before_translating():
         "\n"
         "Port of loading: Rotterdam."
     )
+
+
+def test_specks_of_a_scan_do_not_cut_a_paragraph():
+    """Found on Julen's PC with 1.3.0 (15/12/2026): «Reconocer texto» read a
+    speck as a line «:» in the middle of a sentence, and a lone «z»."""
+    from app.core.translation import join_wrapped_lines
+
+    scanned = (
+        "Ningún cañón podrá instalarse en la vía\n"
+        ":\n"
+        "pública sin autorización.\n"
+        "z\n"
+        "Artículo 5.\n"
+        "Página 3"
+    )
+    assert join_wrapped_lines(scanned) == (
+        "Ningún cañón podrá instalarse en la vía pública sin autorización.\nArtículo 5.\nPágina 3"
+    )

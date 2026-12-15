@@ -401,15 +401,26 @@ def _cut_long(sentence: str) -> list[str]:
 _ENDS = tuple('.:;!?»"”)')
 
 
+def _is_speck(line: str) -> bool:
+    """A line with no letter or digit, or a single letter: dirt read from a
+    scan, not text («:», «·», «z»)."""
+    if not line:
+        return False
+    return not any(char.isalnum() for char in line) or (len(line) == 1 and line.isalpha())
+
+
 def join_wrapped_lines(text: str) -> str:
     """Lines of one paragraph made one line again. Text read from a scan
     (and from some PDFs) gives every line apart, and a sentence cut in two
     is translated badly. A line goes on with the next one when it does not
     end a sentence and the next one starts with a small letter; a word cut
-    with a hyphen is joined."""
+    with a hyphen is joined. Specks a scan leaves as lines of their own (a
+    lone «:» or «z») are left out, so they do not cut a paragraph."""
     out: list[str] = []
     for line in text.split("\n"):
         stripped = line.strip()
+        if _is_speck(stripped):
+            continue
         if out and stripped and out[-1].strip():
             last = out[-1].rstrip()
             if stripped[0].islower() and not last.endswith(_ENDS):

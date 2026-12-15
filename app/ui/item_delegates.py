@@ -35,6 +35,10 @@ def _font(base: QFont, delta: float = 0, bold: bool = False) -> QFont:
     return font
 
 
+# Commands of the menu drawn with the icon of a function that looks alike.
+_MENU_ICONS = {"revert": "undo", "recover_discarded": "undo", "copy_report": "copy"}
+
+
 class FeatureDelegate(QStyledItemDelegate):
     """A function in the finder: icon, name, what it does and its mode."""
 
@@ -65,8 +69,9 @@ class FeatureDelegate(QStyledItemDelegate):
         painter.setPen(Qt.PenStyle.NoPen)
         painter.setBrush(QColor(c.window))
         painter.drawRoundedRect(QRectF(box), 9, 9)
-        if icons.has_icon(feature.id):
-            icons.icon(feature.id, icons.ACCENT).paint(painter, box.adjusted(8, 8, -8, -8))
+        icon_name = _MENU_ICONS.get(feature.id, feature.id)
+        if icons.has_icon(icon_name):
+            icons.icon(icon_name, icons.ACCENT).paint(painter, box.adjusted(8, 8, -8, -8))
 
         # The mode, in a small pill on the right.
         small = _font(option.font, -1.5, bold=True)
