@@ -14,6 +14,11 @@ itself (``ask_pin``, which the window sets) when the key is opened, and keeps
 the card open while the key is held, so several documents ask once. The PIN
 only goes to the card; it is never kept.
 
+The signing key of the DNIe (the certificate «FIRMA») asks for the PIN again
+before each signature: OpenSC marks it ``CKA_ALWAYS_AUTHENTICATE``. For that
+key the PIN typed when the key was opened goes to the card again with each
+signature, so a batch still asks once; it is forgotten when the key is closed.
+
 Everything here works only on Linux with a module installed. Elsewhere
 ``is_available()`` is False.
 """
@@ -176,9 +181,22 @@ def _fail(error: Exception) -> None:
         raise CardBlocked("The card is locked: too many wrong PINs") from error
     if isinstance(error, (problems.TokenNotPresent, problems.DeviceRemoved, problems.NoSuchToken)):
         raise NoCard("The card is not in the reader") from error
-    if isinstance(error, problems.FunctionCancelled):
+    if isinstance(error, (problems.FunctionCancelled, problems.FunctionRejected)):
+        # Rejected: the person said no in the card's own confirmation window
+        # (OpenSC asks it before each signature with the DNIe's signing key).
         raise SigningCancelled() from error
     raise StoreError(f"The card refused to sign ({type(error).__name__}: {error})") from error
+
+
+def _asks_each_time(key) -> bool:
+    """Whether the card wants the PIN again before each signature with ``key``
+    (``CKA_ALWAYS_AUTHENTICATE``, as the DNIe's signing key)."""
+    from pkcs11 import Attribute
+
+    try:
+        return bool(key[Attribute.ALWAYS_AUTHENTICATE])
+    except Exception:  # noqa: BLE001 - a card that does not say: it does not ask
+        return False
 
 
 class OpenKey:
@@ -195,6 +213,7 @@ class OpenKey:
 
         self._session = None
         self._key = None
+        self._pin_each_time: str | None = None  # for a key that asks before each signature
         wanted = thumbprint.lower()
         found = None
         with _lock:
@@ -229,6 +248,8 @@ class OpenKey:
             self.close()
             raise StoreError("The card has no private key for this certificate")
         self._key = keys[0]
+        if _asks_each_time(self._key):
+            self._pin_each_time = pin
 
     @staticmethod
     def _pin(der: bytes, token) -> str:
@@ -264,9 +285,15 @@ class OpenKey:
                 prefix = _DIGEST_INFO.get(digest_algorithm)
                 if prefix is None:
                     raise StoreError(f"Digest {digest_algorithm!r} is not supported")
-                return bytes(self._key.sign(prefix + digest, mechanism=Mechanism.RSA_PKCS))
+                return bytes(
+                    self._key.sign(
+                        prefix + digest, mechanism=Mechanism.RSA_PKCS, pin=self._pin_each_time
+                    )
+                )
             if key_algorithm == "ec":
-                raw = bytes(self._key.sign(digest, mechanism=Mechanism.ECDSA))
+                raw = bytes(
+                    self._key.sign(digest, mechanism=Mechanism.ECDSA, pin=self._pin_each_time)
+                )
                 return algos.DSASignature.from_p1363(raw).dump()
         except problems.PKCS11Error as error:
             _fail(error)
@@ -278,3 +305,4 @@ class OpenKey:
                 self._session.close()
             self._session = None
             self._key = None
+        self._pin_each_time = None
