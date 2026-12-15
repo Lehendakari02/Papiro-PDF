@@ -76,3 +76,14 @@ def test_from_the_source_code_or_elsewhere_nothing_changes(monkeypatch):
     monkeypatch.setattr(restart.sys, "platform", "win32")
     restart.give_back_system_libraries(environ)
     assert environ == {"LD_LIBRARY_PATH": "/opt/mio", "LD_LIBRARY_PATH_ORIG": "/x"}
+
+
+def test_the_appimage_starts_again_from_its_file(monkeypatch, tmp_path):
+    # Not from the program inside: it lives in a folder that goes away with this copy.
+    appimage = tmp_path / "Papiro-PDF-Linux.AppImage"
+    appimage.write_bytes(b"x")
+    monkeypatch.setattr(sys, "frozen", True, raising=False)
+    monkeypatch.setenv("APPIMAGE", str(appimage))
+    assert relaunch_command() == [str(appimage)]
+    monkeypatch.setenv("APPIMAGE", str(tmp_path / "ya-no-esta.AppImage"))
+    assert relaunch_command() == [sys.executable]
