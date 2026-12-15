@@ -374,6 +374,12 @@ QStatusBar {{ background: {c.window}; color: {c.muted}; border-top: 1px solid {c
 QStatusBar::item {{ border: none; }}
 QStatusBar QLabel {{ color: {c.muted}; padding: 0 8px; }}
 QStatusBar QToolButton#iconButton {{ padding: 2px; }}
+QStatusBar QToolButton#supportButton {{
+    background: transparent; color: {c.muted}; border: 1px solid transparent;
+    border-radius: 6px; padding: 1px 8px 1px 6px; margin-left: 6px;
+}}
+QStatusBar QToolButton#supportButton:hover {{ background: {c.hover}; color: {c.text}; }}
+QStatusBar QToolButton#supportButton:focus {{ border-color: {c.accent}; }}
 QStatusBar QLabel#saveStateLabel[pending="true"] {{ color: {c.text}; font-weight: 600; }}
 
 /* ---- welcome page ---- */

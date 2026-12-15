@@ -193,6 +193,10 @@ msgstr "&On:"
 msgid "&Editar"
 msgstr "&Editar"
 
+#: app/ui/settings_dialog.py
+msgid "&Enseñar el botón «Apoyar» abajo a la derecha"
+msgstr "&Mostrar el botó «Donar suport» a baix a la dreta"
+
 #: app/ui/scan_dialog.py
 msgid "&Escanear"
 msgstr "&Escanejar"
@@ -682,6 +686,10 @@ msgstr "Als dos costats"
 #: app/ui/main_window.py
 msgid "A&justes…"
 msgstr "&Configuració…"
+
+#: app/ui/main_window.py
+msgid "A&poyar el proyecto…"
+msgstr "Donar su&port al projecte…"
 
 #: app/ui/properties_dialog.py
 msgid "A&sunto:"
@@ -1308,6 +1316,16 @@ msgstr "Cognoms"
 #: app/ui/properties_dialog.py
 msgid "Aplicar"
 msgstr "Aplicar"
+
+#: app/ui/main_window.py
+msgid "Apoyar"
+msgstr "Donar suport"
+
+#: app/ui/help_topics.py
+#: app/ui/main_window.py
+#: app/ui/settings_dialog.py
+msgid "Apoyar el proyecto"
+msgstr "Donar suport al projecte"
 
 #: app/ui/search_panel.py
 msgid "Aproximada, para escaneados"
@@ -3479,6 +3497,18 @@ msgstr "Documents que s'uniran, en ordre"
 #: app/ui/my_data_dialog.py
 msgid "Domicilio fiscal"
 msgstr "Domicili fiscal"
+
+#: app/ui/help_topics.py
+msgid "donar donación ayudar colaborar apoyar dinero ko-fi sponsors gracias"
+msgstr "donar donació ajudar col·laborar suport diners ko-fi sponsors gràcies"
+
+#: app/ui/command_palette.py
+msgid "donar donación ayudar colaborar dinero ko-fi sponsors gracias"
+msgstr "donar donació ajudar col·laborar diners ko-fi sponsors gràcies suport"
+
+#: app/ui/help_topics.py
+msgid "Donar no da nada a cambio: el programa es el mismo para todo el mundo."
+msgstr "Donar no dona res a canvi: el programa és el mateix per a tothom."
 
 #: app/ui/help_topics.py
 msgid "dos documentos a la vez tema y ley comparar"
@@ -8210,6 +8240,14 @@ msgstr "Paper de to càlid (sèpia) per llegir moltes hores; no canvia el fitxer
 msgid "papel impresora pares impares folleto libro varias por hoja inverso dos caras"
 msgstr "paper impressora parells senars fullet llibre diverses per full invers dues cares"
 
+#: app/ui/main_window.py
+msgid "Papiro PDF es gratis y lo seguirá siendo. Abre en el navegador cómo ayudar, si quieres: una donación, contarlo o avisar de un fallo"
+msgstr "Papiro PDF és gratuït i ho seguirà sent. Obre al navegador com ajudar, si vols: una donació, explicar-ho o avisar d'un error"
+
+#: app/ui/help_topics.py
+msgid "Papiro PDF es gratis y lo seguirá siendo. Si quieres ayudar, aquí ves cómo."
+msgstr "Papiro PDF és gratuït i ho seguirà sent. Si vols ajudar, aquí veus com."
+
 #: app/ui/settings_dialog.py
 msgid "Papiro PDF ya no está en el menú de aplicaciones."
 msgstr "Papiro PDF ja no és al menú d'aplicacions."
@@ -8273,6 +8311,10 @@ msgstr "Per passar a algú el document sense les teves anotacions, fes servir «
 #: app/ui/help_topics.py
 msgid "Para poner otro, elige en la barra qué es (Texto, Casilla, Opción, Desplegable, Lista, Fecha o Firma) y haz clic donde va, o arrastra un recuadro del tamaño que quieras."
 msgstr "Per posar-ne un altre, tria a la barra què és (Text, Casella, Opció, Desplegable, Llista, Data o Signatura) i fes clic on va, o arrossega un requadre de la mida que vulguis."
+
+#: app/ui/help_topics.py
+msgid "Para quitar el botón de abajo: Ajustes → General → «Apoyar el proyecto»."
+msgstr "Per treure el botó de baix: Configuració → General → «Donar suport al projecte»."
 
 #: app/ui/help_topics.py
 msgid "Para quitarla, pulsa Supr. Para poner otra en su lugar, clic derecho y «Sustituir la imagen…»: la nueva se pone derecha y del mismo tamaño, sin deformarse."
@@ -8838,6 +8880,10 @@ msgstr "Prem «Ajustar a l'amplada»: la pàgina ocupa tota l'amplada de la fine
 #: app/ui/help_topics.py
 msgid "Pulsa «Anotaciones»: el panel de la izquierda lista todo lo que has marcado y escrito, en orden de lectura."
 msgstr "Prem «Anotacions»: el tauler de l'esquerra llista tot el que has marcat i escrit, en ordre de lectura."
+
+#: app/ui/help_topics.py
+msgid "Pulsa «Apoyar», abajo a la derecha (o Menú → Ayuda → «Apoyar el proyecto»)."
+msgstr "Prem «Donar suport», a baix a la dreta (o Menú → Ajuda → «Donar suport al projecte»)."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Añadir margen» y elige dónde (derecha, izquierda, los dos lados o abajo), cuánto y en qué páginas."
@@ -9883,6 +9929,10 @@ msgstr "saltar número apartat capítol títol secció article disposició llei 
 #: app/ui/settings_dialog.py
 msgid "Se &conservan:"
 msgstr "Es &conserven:"
+
+#: app/ui/help_topics.py
+msgid "Se abre en el navegador la página del proyecto: puedes contárselo a alguien, avisar de un fallo o, si quieres, hacer una donación."
+msgstr "S'obre al navegador la pàgina del projecte: pots explicar-ho a algú, avisar d'un error o, si vols, fer una donació."
 
 #: app/ui/mail_dialog.py
 msgid "Se abre un correo nuevo en el navegador y la carpeta con el PDF marcado: arrástralo al correo. (No hay un programa de correo como Outlook o Thunderbird que pueda adjuntarlo solo.)"
@@ -11240,6 +11290,10 @@ msgstr "Títol, autor, versió, mida de pàgina, lletres i protecció"
 msgid "Título, autor, versión, tamaño de página, letras y protección del PDF; cambiar el título y el autor"
 msgstr "Títol, autor, versió, mida de pàgina, lletres i protecció del PDF; canviar el títol i l'autor"
 
+#: app/ui/settings_dialog.py
+msgid "Un botón pequeño para quien quiera ayudar al proyecto. Sigue en Menú → Ayuda aunque lo quites de aquí"
+msgstr "Un botó petit per a qui vulgui ajudar el projecte. Continua a Menú → Ajuda encara que el treguis d'aquí"
+
 #: app/ui/help_topics.py
 msgid "Un clic en el enlace abre el otro documento al lado, en ese sitio."
 msgstr "Un clic a l'enllaç obre l'altre document al costat, en aquell lloc."
@@ -11516,6 +11570,10 @@ msgstr "Veure adjunts"
 #: app/ui/main_window.py
 msgid "Ver al lado"
 msgstr "Veure al costat"
+
+#: app/ui/command_palette.py
+msgid "Ver cómo ayudar al proyecto, si quieres"
+msgstr "Veure com ajudar el projecte, si vols"
 
 #: app/ui/help_window.py
 msgid "Ver cómo se hace"

@@ -94,6 +94,10 @@ ICONS: dict[str, str] = {
     ),
     "versions": '<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>',
     "check_updates": '<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>',
+    "support": (
+        '<path d="M12 19.5s-7.5-4.6-7.5-10.1A4.1 4.1 0 0 1 12 7.1a4.1 4.1 0 0 1 7.5 2.3'
+        'c0 5.5-7.5 10.1-7.5 10.1z"/>'
+    ),
     "more_tools": (
         '<circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/>'
         '<circle cx="18" cy="12" r="1.3"/>'

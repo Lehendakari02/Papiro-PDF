@@ -66,6 +66,7 @@ from PySide6.QtWidgets import (
 
 from app import APP_NAME, BUILD_LABEL, __version__
 from app.core import (
+    about,
     attachments,
     batch_signing,
     certificate_settings,
@@ -263,6 +264,8 @@ EXPORT_SETTING = "exportar"  # what «Exportar» took out last time
 COMPRESS_SETTING = "comprimir/nivel"  # the level «Comprimir» used last time
 PREPARE_SETTING = "preparar_envio"  # what «Preparar para enviar» chose last time
 CLEAN_SETTING = "copia_sin_anotaciones"  # what «Copia sin anotaciones» chose last time
+# «Apoyar» in the corner of the bar below: shown unless turned off in Ajustes (task R.5).
+SUPPORT_BUTTON_SETTING = "apoyar/boton"
 SERIES_SETTING = "rellenar_en_serie"  # what «Rellenar en serie» chose last time
 SERIES_TABLE_SETTING = "rellenar_en_serie/carpeta_tabla"  # where the last table was
 COVER_WARNING_SETTING = "tapar/avisar"  # whether «Tapar datos» explains itself first
@@ -678,6 +681,20 @@ class MainWindow(QMainWindow):
         self.statusBar().addPermanentWidget(self.page_box)
         self.zoom_control = ZoomControl(self.pdf_view)
         self.statusBar().addPermanentWidget(self.zoom_control)
+        # Discreet, always in the same corner, for whoever wants to help (task R.5).
+        self.support_button = QToolButton()
+        self.support_button.setObjectName("supportButton")
+        self.support_button.setDefaultAction(self.support_action)
+        self.support_button.setText(self.tr("Apoyar"))
+        self.support_button.setIcon(icons.icon("support", icons.MUTED))
+        self.support_button.setIconSize(QSize(14, 14))
+        self.support_button.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
+        self.support_button.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.support_button.setToolTip(self.support_action.statusTip())
+        self.support_button.setAccessibleName(self.tr("Apoyar el proyecto"))
+        self.support_button.setFocusPolicy(Qt.FocusPolicy.TabFocus)
+        self.statusBar().addPermanentWidget(self.support_button)
+        self.show_support_button(self.settings.get(SUPPORT_BUTTON_SETTING, True) is not False)
 
         # Functions that already work. Every other one says it is not built yet.
         self.feature_handlers = {
@@ -905,6 +922,7 @@ class MainWindow(QMainWindow):
             ("finder", self.finder_action, self.tr("Ayuda")),
             ("check_updates", self.check_updates_action, self.tr("Ayuda")),
             ("copy_report", self.copy_report_action, self.tr("Ayuda")),
+            ("support", self.support_action, self.tr("Ayuda")),
         ]
         # The actions of editing answer only on the document already (in a box
         # of text, Ctrl+C copies that text).
@@ -4135,6 +4153,15 @@ class MainWindow(QMainWindow):
         help_menu.addAction(self.test_error_action)
 
         help_menu.addSeparator()
+        self.support_action = QAction(self.tr("A&poyar el proyecto…"), self)
+        self.support_action.setStatusTip(
+            self.tr(
+                "Papiro PDF es gratis y lo seguirá siendo. Abre en el navegador cómo "
+                "ayudar, si quieres: una donación, contarlo o avisar de un fallo"
+            )
+        )
+        self.support_action.triggered.connect(lambda _checked=False: self.open_support_page())
+        help_menu.addAction(self.support_action)
         self.about_action = QAction(self.tr("&Acerca de {0}").format(APP_NAME), self)
         self.about_action.setMenuRole(QAction.MenuRole.AboutRole)
         self.about_action.triggered.connect(lambda _checked=False: self.show_about())
@@ -4350,6 +4377,15 @@ class MainWindow(QMainWindow):
         dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
         dialog.open()
         return dialog
+
+    def open_support_page(self) -> None:
+        """How to help: a section of the project page (donations are voluntary)."""
+        QDesktopServices.openUrl(QUrl(about.SUPPORT_URL))
+
+    def show_support_button(self, show: bool, remember: bool = False) -> None:
+        self.support_button.setVisible(show)
+        if remember:
+            self.settings.set(SUPPORT_BUTTON_SETTING, show)
 
     def show_about(self) -> AboutDialog:
         """The window with the version, the licence and the software used."""

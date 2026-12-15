@@ -175,6 +175,10 @@ class CommandPalette(QDialog):
                 self.tr("Copiar los datos de un fallo para pegarlos donde quieras"),
                 self.tr("error fallo problema informe registro"),
             ),
+            "support": (
+                self.tr("Ver cómo ayudar al proyecto, si quieres"),
+                self.tr("donar donación ayudar colaborar dinero ko-fi sponsors gracias"),
+            ),
         }
 
     # The page of help of each command of the menu (F1 on it).
@@ -185,6 +189,7 @@ class CommandPalette(QDialog):
         "reopen_tab": "tabs",
         "check_updates": "updates",
         "copy_report": "error_report",
+        "support": "support",
     }
 
     def _accept_current(self) -> None:

@@ -308,6 +308,17 @@ class SettingsDialog(QDialog):
         self.tips_box.setChecked(help_topics.tips_wanted(self.settings))
         self.tips_box.toggled.connect(lambda on: self.settings.set(help_topics.TIPS_SETTING, on))
         layout.addWidget(self.tips_box)
+        layout.addWidget(self._heading(self.tr("Apoyar el proyecto")))
+        self.support_box = QCheckBox(self.tr("&Enseñar el botón «Apoyar» abajo a la derecha"))
+        self.support_box.setToolTip(
+            self.tr(
+                "Un botón pequeño para quien quiera ayudar al proyecto. "
+                "Sigue en Menú → Ayuda aunque lo quites de aquí"
+            )
+        )
+        self.support_box.setChecked(window.support_button.isVisibleTo(window))
+        self.support_box.toggled.connect(lambda on: window.show_support_button(on, remember=True))
+        layout.addWidget(self.support_box)
 
         # ---- memory ----
         layout.addWidget(self._heading(self.tr("Memoria")))

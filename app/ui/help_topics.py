@@ -1847,6 +1847,23 @@ _EXTRA: list[Topic] = [
         "fallo error problema informe",
         command="copy_report",
     ),
+    Topic(
+        "support",
+        COMFORT,
+        "Apoyar el proyecto",
+        "Papiro PDF es gratis y lo seguirá siendo. Si quieres ayudar, aquí ves cómo.",
+        (
+            "Pulsa «Apoyar», abajo a la derecha (o Menú → Ayuda → «Apoyar el proyecto»).",
+            "Se abre en el navegador la página del proyecto: puedes contárselo a alguien, "
+            "avisar de un fallo o, si quieres, hacer una donación.",
+        ),
+        (
+            "Donar no da nada a cambio: el programa es el mismo para todo el mundo.",
+            "Para quitar el botón de abajo: Ajustes → General → «Apoyar el proyecto».",
+        ),
+        "donar donación ayudar colaborar apoyar dinero ko-fi sponsors gracias",
+        command="support",
+    ),
 ]
 
 # The tips shown on starting the program, with the page that explains each one.
