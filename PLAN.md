@@ -3067,6 +3067,17 @@ Notas de la Fase 7:
     lee la ayuda que hace el sistema en el que corre → las dos versiones van en
     `help_topics.SCAN_TEXTS`, que `tools/idiomas.py` lee siempre (PR 184).
     Comprobarlo antes de subir: la prueba con `sys.platform = "darwin"`.
+  - En Linux el DNIe no firmaba con el certificado de FIRMA («la tarjeta ha
+    rechazado firmar») → su clave pide el PIN antes de cada firma
+    (`CKA_ALWAYS_AUTHENTICATE`) y no se le volvía a dar → se le da en cada
+    firma y se olvida al cerrar la clave; la tarjeta de las pruebas se porta
+    igual (revisión 7.10).
+  - El AppImage se cerraba al reiniciarse (idioma, tamaño) → se reiniciaba
+    desde el programa de dentro, que desaparece con la copia vieja → se
+    reinicia desde el archivo AppImage (`restart.appimage_file`, revisión 7.10).
+  - En Linux, «Enviar por correo» con Thunderbird cerrado daba un falso error al
+    minuto → `xdg-email` espera a que se cierre Thunderbird → a los 10 segundos
+    esperando, el correo está entregado (revisión 7.10).
 - **Quién prueba en Mac:** el Mac de GitHub en cada PR (ver «Versiones que
   Julen no puede probar», 08/12/2026); las personas con Mac son un extra
   (antes, decidido el 29/11/2026, eran amigos de Julen). Lo que una máquina
