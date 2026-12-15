@@ -27,9 +27,19 @@ def test_its_buttons_open_the_source_page_and_the_licences(qt_app, monkeypatch):
     dialog = AboutDialog()
     dialog.source_button.click()
     dialog.licences_button.click()
+    dialog.support_button.click()
     assert opened[0].toString() == about.SOURCE_URL
     assert Path(opened[1].toLocalFile()) == about.licence_folder()
-    assert dialog.source_button.toolTip() and dialog.licences_button.toolTip()
+    assert opened[2].toString() == about.SUPPORT_URL
+    for button in (dialog.source_button, dialog.licences_button, dialog.support_button):
+        assert button.toolTip()
+
+
+def test_the_support_link_goes_to_a_section_of_the_readme():
+    """The button opens the README section «Apoyar el proyecto»: keep both together."""
+    readme = (Path(__file__).resolve().parents[2] / "README.md").read_text(encoding="utf-8")
+    assert about.SUPPORT_URL.endswith("#apoyar-el-proyecto")
+    assert "\n## Apoyar el proyecto\n" in readme
 
 
 def test_it_still_opens_if_the_notices_are_missing(qt_app, monkeypatch):

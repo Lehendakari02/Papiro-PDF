@@ -79,6 +79,10 @@ msgstr "&Alignment:"
 msgid "&Anterior"
 msgstr "&Previous"
 
+#: app/ui/about_dialog.py
+msgid "&Apoyar el proyecto"
+msgstr "&Support the project"
+
 #: app/ui/main_window.py
 msgid "&Archivo"
 msgstr "&File"
@@ -3769,6 +3773,10 @@ msgstr "the program it was made with"
 #: app/ui/help_topics.py
 msgid "El programa encuentra la hoja: si hace falta, arrastra sus esquinas."
 msgstr "The program finds the sheet: if needed, drag its corners."
+
+#: app/ui/about_dialog.py
+msgid "El programa es y seguirá siendo gratis. Abre en el navegador cómo ayudar, si quieres: una donación, contarlo o avisar de un fallo"
+msgstr "The program is and will stay free. Opens in the browser how to help, if you want to: a donation, telling others or reporting a bug"
 
 #: app/ui/versions_dialog.py
 msgid "El programa guarda una copia de cómo estaba el PDF la primera vez que pulsas Guardar cada vez que lo abres. Restaurar una versión también se puede deshacer: lo de ahora queda guardado como una versión más."
