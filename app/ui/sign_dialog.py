@@ -88,6 +88,8 @@ class CertificateDialog(QDialog):
         self.list.setAccessibleName(
             self.tr("Certificados del Llavero")
             if ON_A_MAC
+            else self.tr("Certificados de las tarjetas")
+            if ON_LINUX
             else self.tr("Certificados instalados en Windows")
         )
         self.list.setSpacing(4)

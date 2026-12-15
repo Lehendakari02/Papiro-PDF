@@ -158,3 +158,16 @@ def test_the_mac_knows_authorities_to_complete_the_chain():
     roots = windows_store.store_certificates(windows_store.ROOT_STORE)
     assert len(roots) > 5
     assert all(windows_store.describe(der).name for der in roots[:5])
+
+
+def test_the_answers_of_a_card_are_told_apart():
+    # A card through CryptoTokenKit (the DNIe with OpenSC) has codes of its own.
+    from app.core.store_errors import SigningCancelled, WrongPin
+
+    kind = mac_keychain._kind_of
+    assert kind(-4, "CryptoTokenKit") is SigningCancelled
+    assert kind(-5, "CryptoTokenKit") is WrongPin
+    assert kind(-7, "CryptoTokenKit") is StoreError
+    assert kind(-128, "NSOSStatusErrorDomain") is SigningCancelled
+    assert kind(-25293) is WrongPin
+    assert kind(-4) is StoreError  # without its domain, -4 is not the card's

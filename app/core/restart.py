@@ -8,6 +8,7 @@ import os
 import subprocess
 import sys
 from collections.abc import Mapping
+from pathlib import Path
 
 from app.core.paths import is_packaged
 
@@ -15,13 +16,27 @@ from app.core.paths import is_packaged
 OWN_VARIABLES_MARK = "PAPIRO_PDF_VARIABLES_PROPIAS"
 
 
+def appimage_file(environ: Mapping[str, str] | None = None) -> Path | None:
+    """The AppImage file this program runs from (Linux, task 7.6), or None.
+
+    The AppImage's own starter says it in ``APPIMAGE``, with the full path of
+    the file that was opened (wherever the person keeps it).
+    """
+    value = (os.environ if environ is None else environ).get("APPIMAGE", "")
+    path = Path(value) if value else None
+    return path if path is not None and path.is_absolute() and path.is_file() else None
+
+
 def relaunch_command() -> list[str]:
     """The command that starts this program again, without any document.
 
-    The tabs come back by themselves (the session is remembered).
+    The tabs come back by themselves (the session is remembered). The
+    AppImage is started from its file: the program inside lives in a folder
+    the AppImage opens only while that copy runs, and it goes away with it.
     """
     if is_packaged():
-        return [sys.executable]
+        appimage = appimage_file()
+        return [str(appimage)] if appimage is not None else [sys.executable]
     return [sys.executable, "-m", "app.main"]
 
 

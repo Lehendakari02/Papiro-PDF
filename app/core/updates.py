@@ -29,7 +29,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from app.core.paths import data_dir
-from app.core.restart import relaunch_environment
+from app.core.restart import appimage_file, relaunch_environment
 
 REPOSITORY = "Lehendakari02/Papiro-PDF"
 LATEST_URL = f"https://api.github.com/repos/{REPOSITORY}/releases/latest"
@@ -575,14 +575,8 @@ ON_LINUX = sys.platform.startswith("linux")
 
 
 def running_appimage(environ: Mapping[str, str] | None = None) -> Path | None:
-    """The AppImage file this program runs from, or None.
-
-    The AppImage's own starter says it in ``APPIMAGE``, with the full path of
-    the file that was opened (wherever the person keeps it).
-    """
-    value = (os.environ if environ is None else environ).get("APPIMAGE", "")
-    path = Path(value) if value else None
-    return path if path is not None and path.is_absolute() and path.is_file() else None
+    """The AppImage file this program runs from, or None (``restart.appimage_file``)."""
+    return appimage_file(environ)
 
 
 def appimage_can_replace(appimage: Path | None) -> bool:

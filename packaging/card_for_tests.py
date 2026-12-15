@@ -4,7 +4,8 @@ Usage (Linux, with SoftHSM installed: package ``softhsm2``):
     python packaging/card_for_tests.py FOLDER P12_FILE P12_PASSWORD PIN
 
 Makes in FOLDER a SoftHSM card (a card that lives in files, made for tests)
-holding the certificate and key of the .p12 file, protected by PIN. Prints
+holding the certificate and key of the .p12 file, protected by PIN; like the
+DNIe's signing key, the card asks for the PIN again before each signature. Prints
 the two values the program needs to use it, as NAME=VALUE lines:
 ``SOFTHSM2_CONF`` (where the card is) and ``PAPIRO_PDF_PKCS11`` (the
 module that reads it, in place of OpenSC). Nothing here goes in the program.
@@ -86,6 +87,9 @@ def _put_certificate(module: str, p12: Path, password: str, pin: str) -> None:
             Attribute.PRIVATE: True,
             Attribute.SENSITIVE: True,
             Attribute.SIGN: True,
+            # As the DNIe's signing key (the certificate «FIRMA») with OpenSC:
+            # the card wants the PIN again before each signature.
+            Attribute.ALWAYS_AUTHENTICATE: True,
         }
     )
     token = pkcs11.lib(module).get_token(token_label=LABEL)

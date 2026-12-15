@@ -34,6 +34,11 @@ ROOT_STORE = "ROOT"
 _CANCELLED = {-128}  # errSecUserCanceled
 _WRONG_PIN = {-25293}  # errSecAuthFailed
 _NOT_FOUND = -25300  # errSecItemNotFound
+# A card read through CryptoTokenKit (the DNIe with OpenSC) answers with its
+# own codes (TKErrorCode), in the domain «CryptoTokenKit».
+_TOKEN_DOMAIN = "CryptoTokenKit"
+_TOKEN_CANCELLED = {-4}  # TKErrorCodeCanceledByUser
+_TOKEN_WRONG_PIN = {-5}  # TKErrorCodeAuthenticationFailed
 _UTF8 = 0x08000100
 
 _DIGEST_ALGORITHMS = {
@@ -69,6 +74,8 @@ class _Mac:
             (cf, "CFDataGetBytePtr", p, [p]),
             (cf, "CFDictionaryCreate", p, [p, p, p, n, p, p]),
             (cf, "CFErrorGetCode", n, [p]),
+            (cf, "CFErrorGetDomain", p, [p]),
+            (cf, "CFStringGetCString", ctypes.c_bool, [p, ctypes.c_char_p, n, ctypes.c_uint32]),
             (sec, "SecItemCopyMatching", i, [p, ctypes.POINTER(p)]),
             (sec, "SecIdentityCopyCertificate", i, [p, ctypes.POINTER(p)]),
             (sec, "SecIdentityCopyPrivateKey", i, [p, ctypes.POINTER(p)]),
@@ -99,6 +106,14 @@ class _Mac:
 
     def data(self, raw: bytes) -> int:
         return self.cf.CFDataCreate(None, raw, len(raw))
+
+    def text_of(self, string: int | None) -> str:
+        if not string:
+            return ""
+        buffer = ctypes.create_string_buffer(256)
+        if not self.cf.CFStringGetCString(string, buffer, len(buffer), _UTF8):
+            return ""
+        return buffer.value.decode("utf-8", "replace")
 
     def bytes_of(self, data: int) -> bytes:
         return ctypes.string_at(self.cf.CFDataGetBytePtr(data), self.cf.CFDataGetLength(data))
@@ -277,10 +292,13 @@ class OpenKey:
         finally:
             mac.cf.CFRelease(data)
         if not signature:
-            code = mac.cf.CFErrorGetCode(error.value) if error.value else 0
+            code, domain = 0, ""
             if error.value:
+                code = mac.cf.CFErrorGetCode(error.value)
+                with contextlib.suppress(Exception):  # only to tell the errors apart
+                    domain = mac.text_of(mac.cf.CFErrorGetDomain(error.value))
                 mac.cf.CFRelease(error.value)
-            _fail("The Mac refused to sign", code)
+            _fail("The Mac refused to sign", code, domain)
         try:
             result = mac.bytes_of(signature)
         finally:
@@ -293,10 +311,20 @@ class OpenKey:
             self._key = None
 
 
-def _fail(what: str, code: int) -> None:
-    kind = StoreError
+def _kind_of(code: int, domain: str = "") -> type[StoreError]:
+    """The program's error for an answer of the Mac (``domain`` of a CFError)."""
+    if domain == _TOKEN_DOMAIN:
+        if code in _TOKEN_CANCELLED:
+            return SigningCancelled
+        if code in _TOKEN_WRONG_PIN:
+            return WrongPin
+        return StoreError
     if code in _CANCELLED:
-        kind = SigningCancelled
-    elif code in _WRONG_PIN:
-        kind = WrongPin
-    raise kind(f"{what} ({code})")
+        return SigningCancelled
+    if code in _WRONG_PIN:
+        return WrongPin
+    return StoreError
+
+
+def _fail(what: str, code: int, domain: str = "") -> None:
+    raise _kind_of(code, domain)(f"{what} ({domain or 'OSStatus'} {code})")

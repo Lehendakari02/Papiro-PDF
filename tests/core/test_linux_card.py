@@ -130,3 +130,11 @@ def test_a_pdf_signed_with_the_card_is_valid(pin_typed, tmp_path):
     [report] = signature_check.check_signatures(target)
     assert report.intact
     assert report.signer == "PERSONA DE PRUEBA FICTICIA - 00000000T"
+
+
+def test_saying_no_in_the_cards_own_window_is_a_cancel():
+    # OpenSC asks before each signature with the DNIe's signing key; «No» is a cancel.
+    from pkcs11 import exceptions as problems
+
+    with pytest.raises(SigningCancelled):
+        linux_card._fail(problems.FunctionRejected())
