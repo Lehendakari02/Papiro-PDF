@@ -2543,7 +2543,7 @@ y aguanta archivos raros, como su «X.docx.pdf» que era un Word. Informe comple
 | R.16 | Pruebas de Claude en el ordenador de Julen con la 1.2.0 (07/12/2026): Pasar a Word (abierto en Word 2016), Crear formulario, Enviar por correo (su Outlook 2016 no tiene cuenta: sale la ventana para escribir en Gmail, bien), Traducir (descarga, página, selección y gallego pasando por el español), euskera y corrector: todo funciona. Resultados en `docs/pruebas-pendientes.md`. Arreglado ya (R.16a): en Word, una línea que se queda corta sin punto final («PREÁMBULO», «Y ENTENDIEREN,») ya no se pega al párrafo siguiente ni lo parte (`word_export._new_paragraph`); un título encima de dos columnas va antes de ellas y no dentro de la izquierda (`_above_columns`); el aviso «van como imagen» de un escaneado sale en una ventana, porque Word se abre encima de la barra de estado. **Arreglado en R.16b (14/12/2026)**, lo que Julen dejó para la semana siguiente: (b) Traducir no se refresca tras «Reconocer texto» (sigue diciendo que la página no tiene texto hasta pulsar «Traducir de nuevo»); (c) Traducir traduce cada línea de un texto reconocido por separado: hay que unir las líneas de un mismo párrafo antes de traducir; (d) el buscador de funciones (Ctrl+K) no encuentra «Ajustes» (ni el resto del menú Archivo); (e) la ventana de Ajustes es más alta que la pantalla (pestaña General) y «Cerrar» queda debajo de la barra de tareas: cada pestaña con barra de desplazamiento y la ventana a la altura de la pantalla; (f) en Abrir recientes el 11.º sale con el número «1» repetido. Cómo: (b) al terminar «Reconocer texto», el panel Traducir abierto en modo página traduce solo (`TranslatePanel.text_recognised`); (c) `translation.join_wrapped_lines` une una línea con la anterior si esa no acaba en punto (ni «:», «;», «?», «!», comillas) y la nueva empieza en minúscula; un guion al final de línea pega la palabra; (d) Ctrl+K busca también las órdenes del menú sin botón (Ajustes, Versiones anteriores, Recuperar cambios descartados, Volver a como estaba al abrirlo, Reabrir pestaña, Buscar actualizaciones, Copiar informe de error), solo cuando se escribe algo y si están disponibles, con «Menú Archivo» o «Menú Ayuda» en la etiqueta (`CommandPalette._menu_commands`); (e) ya lo arregló la tarea 7.9 (cada pestaña de Ajustes se desplaza); (f) como Word: 1…9, 10 con la tecla 0 y del 11 en adelante el número sin tecla (`recent_number`) | Pasar el BOE a Word: el preámbulo sale en sus párrafos. Ctrl+K y escribir «ajustes»: sale Ajustes | ✅ R.16a fusionado (PR 175); R.16b fusionado (PR 190); luego la versión final (R.17) |
 | R.17 | Versión 1.3.0, la versión final de Windows, Mac y Linux a la vez (14/12/2026; Julen decidió el 08/12 publicar las tres juntas, tarea 7.7): reúne R.14–R.16 y la Fase 7. Se llama 1.3 y no 1.2.1 porque trae dos sistemas nuevos. Novedades para la Release en [`docs/novedades-1.3.0.md`](docs/novedades-1.3.0.md) | Julen crea la Release `v1.3.0` («Papiro PDF 1.3», con el texto de las novedades); GitHub adjunta el instalador y la portátil de Windows, los dos `.dmg` y el AppImage; en su Windows, «Actualizar ahora» pasa de la 1.2.0 a la 1.3.0 | ✅ Release v1.3.0 publicada por Julen el 14/12/2026 (el AppImage, en el segundo intento: la primera vez la comprobación de Linux se quedó parada) e instalada en su Windows con «Actualizar ahora» el 15/12 |
 | R.18 | Arreglos tras la ronda de Claude en el ordenador de Julen con la 1.3.0 (15/12/2026; resultados en `docs/pruebas-pendientes.md`): (a) en un escaneado, una mota leída como «:» en su propia línea partía una frase al traducir y una letra suelta («z») salía traducida: esas líneas se dejan fuera (`translation._is_speck`); (b) en Ctrl+K, Ajustes y las demás órdenes del menú salían sin icono: Ajustes, Versiones anteriores y Buscar actualizaciones tienen uno propio, el resto toma el de una función parecida. Versión 1.3.1 con [`docs/novedades-1.3.1.md`](docs/novedades-1.3.1.md) | Traducir un escaneado: «vía pública» en la misma frase | ✅ fusionado (PR 192); Release v1.3.1 publicada por Julen el 15/12/2026. Julen probó en Edge un formulario creado con Papiro: funciona |
-| R.5 | Preparar la publicación (decidido por Julen el 30/11, sin promoción personal y sin ánimo de lucro): página de GitHub con capturas, GitHub Sponsors y Ko-fi en la página y en «Acerca de», y subirlo a winget, AlternativeTo y Uptodown | Busco «Papiro PDF» en winget y en Uptodown y lo instalo desde allí | ⬜ |
+| R.5 | Preparar la publicación (decidido por Julen el 30/11, sin promoción personal y sin ánimo de lucro): página de GitHub con capturas, GitHub Sponsors y Ko-fi en la página y en «Acerca de», y subirlo a winget, AlternativeTo y Uptodown | Busco «Papiro PDF» en winget y en Uptodown y lo instalo desde allí | 🔶 en el pull request: página de GitHub con capturas y «Apoyar el proyecto», botón en «Acerca de», subida automática a winget; luego los pasos de Julen con sus cuentas (ver «Notas de R.5») |
 
 ### Resultados de las pruebas R.4 (01/12/2026, Claude en el ordenador de Julen)
 Versión 1.1.0 instalada con «Actualizar ahora»: volvieron las pestañas y la
@@ -2937,6 +2937,33 @@ Notas:
   se queda donde está. Nada cambia en el PDF hasta que se toca el texto.
 - **Marca de internet** (`attachments.mark_as_from_outside`): todo adjunto que
   sale del PDF lleva `:Zone.Identifier` con `ZoneId=3`, como en Outlook.
+
+Notas de R.5 «Preparar la publicación» (15/12/2026):
+- **Página de GitHub:** el README lleva una captura arriba, una sección
+  «Capturas», «Apoyar el proyecto» y un resumen «In English» (para winget,
+  AlternativeTo y quien llegue en inglés). Las capturas (`docs/capturas/`) se
+  hicieron con documentos de ejemplo inventados, nunca con documentos de nadie.
+  Para rehacerlas en otra versión: el programa en modo `offscreen` a 1280×800,
+  con los mismos dos documentos de ejemplo (unas normas de biblioteca con
+  subrayados y una solicitud rellenada y firmada).
+- **Donaciones, sin ánimo de lucro:** el botón «Apoyar el proyecto» de «Acerca
+  de» abre la sección `#apoyar-el-proyecto` del README (`about.SUPPORT_URL`; una
+  prueba comprueba que existe), así que las formas de donar cambian sin sacar
+  versión. GitHub Sponsors (`Lehendakari02`) y Ko-fi (`papiropdf`), también en
+  `.github/FUNDING.yml` (botón «Sponsor» de GitHub). Donar no da nada a cambio:
+  el programa es igual para todos.
+- **winget:** identificador `PapiroPDF.PapiroPDF`, instalador Inno Setup por
+  usuario (`ProductCode` = AppId de `instalador.iss` + `_is1`; una prueba lo
+  vigila). `.github/workflows/winget.yml` («Subir a winget») corre solo tras
+  «Crear programa» de cada Release, o a mano: la primera vez manda los
+  manifiestos de `packaging/winget.py` (`wingetcreate submit`); después,
+  `wingetcreate update`. Necesita el secreto `WINGET_TOKEN` (token clásico de
+  Julen con `public_repo`); sin él no hace nada y acaba en verde.
+- **AlternativeTo y Uptodown:** fichas que crea Julen con su cuenta, con textos
+  e imágenes preparados por Claude (fuera del repositorio). Uptodown recibe el
+  `.exe` subido a mano; sus editores pueden subir las versiones nuevas.
+- Cuando winget acepte el paquete, añadir al README `winget install PapiroPDF.PapiroPDF`
+  y, cuando salgan, los enlaces de AlternativeTo y Uptodown.
 
 ## Fase 7 – Versión para Mac (y Linux)
 Decidido con Julen el 29/11/2026. **Orden:**

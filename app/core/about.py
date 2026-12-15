@@ -5,6 +5,9 @@ from pathlib import Path
 from app.core.paths import is_packaged, resources_dir
 
 SOURCE_URL = "https://github.com/Lehendakari02/Papiro-PDF"
+# How to help (donations are voluntary): a section of the project page, so the
+# ways to donate can change without a new version of the program.
+SUPPORT_URL = SOURCE_URL + "#apoyar-el-proyecto"
 OWN_LICENCE_NAME = "AGPL-3.0.txt"
 NOTICES_NAME = "AVISOS.txt"
 # In the built program the licences sit in plain view, next to the ``.exe``

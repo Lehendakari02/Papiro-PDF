@@ -14,9 +14,14 @@ Pensado para el día a día:
 
 Tus documentos nunca salen de tu ordenador. Los PDFs que guarda son estándar y se abren en cualquier otro lector.
 
+![Papiro PDF en el modo Anotar: un documento con subrayados de colores, una nota y la lista de anotaciones al lado](docs/capturas/anotar.png)
+
+**[Descargar para Windows](https://github.com/Lehendakari02/Papiro-PDF/releases/latest/download/Instalar-Papiro-PDF.exe)** ·
+[Mac y Linux](#mac) · [Qué hace](#estado) · [Apoyar el proyecto](#apoyar-el-proyecto)
+
 ## Estado
 
-Versión 1.2: **todo lo previsto para leer, estudiar, rellenar, firmar, organizar y el papeleo de oficina**.
+Versión 1.3: **todo lo previsto para leer, estudiar, rellenar, firmar, organizar y el papeleo de oficina**.
 
 - **Leer**: pestañas que vuelven al abrir, buscador sin tildes ni mayúsculas (la ñ
   no es una n, encuentra palabras partidas con guion), índice, miniaturas, modo
@@ -50,6 +55,18 @@ Versión 1.2: **todo lo previsto para leer, estudiar, rellenar, firmar, organiza
 - **Ayuda** dentro del programa (F1) y buscador de funciones (Ctrl+K).
 
 El avance está en [`PLAN.md`](PLAN.md).
+
+## Capturas
+
+| Buscar (en modo oscuro) | Rellenar y firmar |
+| --- | --- |
+| ![Buscar «dias» encuentra «días» y lista cada resultado con su frase](docs/capturas/buscar-oscuro.png) | ![Un formulario rellenado y firmado](docs/capturas/rellenar-y-firmar.png) |
+
+| Organizar | Anotar |
+| --- | --- |
+| ![El modo Organizar con las miniaturas de las páginas](docs/capturas/organizar.png) | ![Subrayados de colores, una nota y el panel de anotaciones](docs/capturas/anotar.png) |
+
+Los documentos de las capturas son de ejemplo.
 
 ## Descarga
 
@@ -113,6 +130,32 @@ El programa no envía nada a internet salvo lo que pide quien lo usa. Solo se
 conecta a GitHub para buscar y descargar versiones nuevas (se puede apagar en
 Ajustes) y, al firmar con certificado digital pidiendo sello de tiempo, al
 servidor de ese sello. Los documentos nunca salen del ordenador.
+
+## Apoyar el proyecto
+
+Papiro PDF es gratis y lo seguirá siendo: sin anuncios, sin versión «de pago» y
+sin funciones bloqueadas. Nadie gana dinero con él. Si te resulta útil y quieres
+ayudar, cualquiera de estas cosas sirve:
+
+- **Contárselo** a quien le pueda venir bien.
+- **Avisar de un fallo** o proponer una mejora en
+  [Issues](https://github.com/Lehendakari02/Papiro-PDF/issues) (en el programa,
+  Menú → Ayuda → «Copiar informe de error» copia lo que hace falta).
+- **Una donación**, solo si quieres y puedes, en
+  [GitHub Sponsors](https://github.com/sponsors/Lehendakari02) o en
+  [Ko-fi](https://ko-fi.com/papiropdf). Es una forma de dar las gracias: no da
+  nada a cambio, porque el programa es el mismo para todo el mundo.
+
+## In English
+
+Papiro PDF is a free, ad-free and open-source PDF editor for Windows, Mac and
+Linux: read, highlight and annotate, fill in forms, sign by hand or with a
+digital certificate, recognise the text of scanned documents (OCR) and merge,
+split or reorder pages. Everything works offline on your computer: no accounts,
+and your documents are never sent anywhere. The program speaks Spanish,
+English, Catalan, Basque and Galician (it follows the language of the system).
+[Download for Windows](https://github.com/Lehendakari02/Papiro-PDF/releases/latest/download/Instalar-Papiro-PDF.exe),
+or see the [Mac and Linux downloads](#mac) above.
 
 ## Para desarrollo
 

@@ -79,6 +79,10 @@ msgstr "&Alineació:"
 msgid "&Anterior"
 msgstr "&Anterior"
 
+#: app/ui/about_dialog.py
+msgid "&Apoyar el proyecto"
+msgstr "&Donar suport al projecte"
+
 #: app/ui/main_window.py
 msgid "&Archivo"
 msgstr "&Fitxer"
@@ -3777,6 +3781,10 @@ msgstr "el programa amb què es va fer"
 #: app/ui/help_topics.py
 msgid "El programa encuentra la hoja: si hace falta, arrastra sus esquinas."
 msgstr "El programa troba el full: si cal, arrossega'n les cantonades."
+
+#: app/ui/about_dialog.py
+msgid "El programa es y seguirá siendo gratis. Abre en el navegador cómo ayudar, si quieres: una donación, contarlo o avisar de un fallo"
+msgstr "El programa és i seguirà sent gratuït. Obre al navegador com ajudar, si vols: una donació, explicar-ho o avisar d'un error"
 
 #: app/ui/versions_dialog.py
 msgid "El programa guarda una copia de cómo estaba el PDF la primera vez que pulsas Guardar cada vez que lo abres. Restaurar una versión también se puede deshacer: lo de ahora queda guardado como una versión más."

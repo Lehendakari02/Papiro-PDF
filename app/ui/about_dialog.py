@@ -72,9 +72,18 @@ class AboutDialog(QDialog):
         self.licences_button = QPushButton(self.tr("Abrir la carpeta de &licencias"))
         self.licences_button.setToolTip(self.tr("El texto completo de cada licencia"))
         self.licences_button.clicked.connect(self.open_licence_folder)
+        self.support_button = QPushButton(self.tr("&Apoyar el proyecto"))
+        self.support_button.setToolTip(
+            self.tr(
+                "El programa es y seguirá siendo gratis. Abre en el navegador cómo ayudar, "
+                "si quieres: una donación, contarlo o avisar de un fallo"
+            )
+        )
+        self.support_button.clicked.connect(self.open_support_page)
         buttons.addButton(self.source_button, QDialogButtonBox.ButtonRole.ActionRole)
         buttons.addButton(self.licences_button, QDialogButtonBox.ButtonRole.ActionRole)
-        for button in (self.source_button, self.licences_button):
+        buttons.addButton(self.support_button, QDialogButtonBox.ButtonRole.ActionRole)
+        for button in (self.source_button, self.licences_button, self.support_button):
             button.setAutoDefault(False)
         buttons.button(QDialogButtonBox.StandardButton.Close).setDefault(True)
         buttons.rejected.connect(self.reject)
@@ -82,6 +91,9 @@ class AboutDialog(QDialog):
 
     def open_source_page(self) -> None:
         QDesktopServices.openUrl(QUrl(about.SOURCE_URL))
+
+    def open_support_page(self) -> None:
+        QDesktopServices.openUrl(QUrl(about.SUPPORT_URL))
 
     def open_licence_folder(self) -> None:
         QDesktopServices.openUrl(QUrl.fromLocalFile(str(about.licence_folder())))

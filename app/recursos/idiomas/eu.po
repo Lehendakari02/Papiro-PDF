@@ -79,6 +79,10 @@ msgstr "&Lerrokatzea:"
 msgid "&Anterior"
 msgstr "&Aurrekoa"
 
+#: app/ui/about_dialog.py
+msgid "&Apoyar el proyecto"
+msgstr "&Proiektua babestu"
+
 #: app/ui/main_window.py
 msgid "&Archivo"
 msgstr "&Fitxategia"
@@ -3777,6 +3781,10 @@ msgstr "zein programarekin egin zen"
 #: app/ui/help_topics.py
 msgid "El programa encuentra la hoja: si hace falta, arrastra sus esquinas."
 msgstr "Programak orria aurkitzen du: behar izanez gero, arrastatu bere izkinak."
+
+#: app/ui/about_dialog.py
+msgid "El programa es y seguirá siendo gratis. Abre en el navegador cómo ayudar, si quieres: una donación, contarlo o avisar de un fallo"
+msgstr "Programa doakoa da eta hala jarraituko du. Nola lagundu irekitzen du nabigatzailean, nahi baduzu: dohaintza bat, besteei kontatu edo akats baten berri eman"
 
 #: app/ui/versions_dialog.py
 msgid "El programa guarda una copia de cómo estaba el PDF la primera vez que pulsas Guardar cada vez que lo abres. Restaurar una versión también se puede deshacer: lo de ahora queda guardado como una versión más."
