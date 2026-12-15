@@ -421,6 +421,7 @@ Para ti (necesita tus manos o tu programa):
 - **Pasar a Word** (BOE, páginas 1 a 5): el preámbulo en sus párrafos ✅.
 - **Resaltar y Guardar** en una copia ✅.
 
-Para ti: borrar la carpeta `Descargas\pruebas-claude-1.3` (el PDF de prueba, el BOE
-y el Word) y «boe - páginas 1-5» de los recientes de Word. Lo de la 1.2.0 que
-necesita tus manos sigue igual (arriba).
+Hecho por ti (15/12/2026): carpeta de prueba borrada; un formulario creado con
+Papiro se rellena en **Edge**, Tab en orden, una sola opción a la vez y se guarda ✅.
+Queda, cuando lo uses: **Traducir sin internet** (si falla, avisas). Adobe Reader no
+lo tienes instalado: Edge basta, el formulario es estándar.
