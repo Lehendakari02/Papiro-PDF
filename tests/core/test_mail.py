@@ -134,15 +134,27 @@ def test_on_linux_a_file_goes_to_the_mail_program(monkeypatch, tmp_path):
     monkeypatch.setattr(mail.shutil, "which", lambda tool: f"/usr/bin/{tool}")
     monkeypatch.setattr(mail, "linux_mail_handler", lambda: "thunderbird.desktop")
     ran = []
+    answers = [0]
 
-    def run(command, **_options):
-        ran.append(command)
-        return subprocess.CompletedProcess(command, 0)
+    class Started:
+        def __init__(self, command, **_options):
+            ran.append(command)
 
-    monkeypatch.setattr(mail.subprocess, "run", run)
+        def wait(self, timeout=None):
+            if answers[0] is None and timeout is not None:
+                raise subprocess.TimeoutExpired("xdg-email", timeout)
+            return answers[0]
+
+    monkeypatch.setattr(mail.subprocess, "Popen", Started)
     pdf = tmp_path / "contrato.pdf"
     assert mail.send_with_program(pdf, "contrato") == mail.SUCCESS
     assert ran == [["xdg-email", "--subject", "contrato", "--attach", str(pdf.absolute())]]
+    # Thunderbird was closed: xdg-email waits until it is closed again. The
+    # mail is on screen, so it went well (it used to say it failed after a minute).
+    answers[0] = None
+    assert mail.send_with_program(pdf, "contrato") == mail.SUCCESS
+    answers[0] = 3  # xdg-email could not open the program
+    assert mail.send_with_program(pdf, "contrato") == 3
     monkeypatch.setattr(mail.shutil, "which", lambda _tool: None)  # no xdg-email
     assert mail.default_program() is None
     with pytest.raises(mail.MailError):

@@ -22,6 +22,7 @@ import os
 import shutil
 import subprocess
 import sys
+import threading
 import time
 import uuid
 from pathlib import Path
@@ -61,6 +62,8 @@ _COMPOSE = {
 # Answers of MAPISendMail.
 SUCCESS = 0
 USER_ABORT = 1  # the mail was closed without sending it: nothing to say
+# Linux: an xdg-email still running after this long has the mail program open.
+LINUX_HANDOVER_SECONDS = 10
 _MAPI_LOGON_UI = 0x00000001
 _MAPI_DIALOG = 0x00000008
 
@@ -320,19 +323,30 @@ def _send_on_a_mac(path: Path) -> int:
 
 def _send_on_linux(path: Path, subject: str) -> int:
     """Start a new mail of the mail program of Linux with ``path`` attached,
-    through ``xdg-email`` (the freedesktop.org tool every desktop brings)."""
+    through ``xdg-email`` (the freedesktop.org tool every desktop brings).
+
+    When the mail program was closed, ``xdg-email`` starts it and waits until
+    it is closed again (Thunderbird, Evolution…): a mail on screen after a few
+    seconds is a mail handed over, and ``xdg-email`` is left to end by itself.
+    """
     if _linux_program() is None:
         raise MailError("the mail program of this Linux does not take files")
     try:
-        opened = subprocess.run(  # noqa: S603, S607
+        opened = subprocess.Popen(  # noqa: S603, S607
             ["xdg-email", "--subject", subject, "--attach", str(Path(path).absolute())],
-            check=False,
-            capture_output=True,
-            timeout=60,
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            start_new_session=True,  # the mail program does not end with this one
         )
-    except (OSError, subprocess.TimeoutExpired) as error:
+    except OSError as error:
         raise MailError(str(error)) from error
-    return SUCCESS if opened.returncode == 0 else opened.returncode
+    try:
+        code = opened.wait(timeout=LINUX_HANDOVER_SECONDS)
+    except subprocess.TimeoutExpired:
+        threading.Thread(target=opened.wait, daemon=True, name="correo-linux").start()
+        return SUCCESS  # the mail program is open with the new mail
+    return SUCCESS if code == 0 else code
 
 
 def show_in_folder(path: Path) -> bool:
