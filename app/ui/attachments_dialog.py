@@ -9,6 +9,7 @@ it is saved in the PDF when the document is saved and Deshacer undoes it.
 from __future__ import annotations
 
 import contextlib
+import sys
 from pathlib import Path
 
 from PySide6.QtCore import QStandardPaths, Qt, QUrl, Signal
@@ -282,9 +283,16 @@ class AttachmentsDialog(QDialog):
                 )
             else:
                 self._say(
-                    self.tr(
-                        "Windows no tiene un programa para abrir «{0}». Guárdalo con "
-                        "«Guardar…» y ábrelo desde la carpeta."
+                    (
+                        self.tr(
+                            "Windows no tiene un programa para abrir «{0}». Guárdalo con "
+                            "«Guardar…» y ábrelo desde la carpeta."
+                        )
+                        if sys.platform == "win32"
+                        else self.tr(
+                            "El ordenador no tiene un programa para abrir «{0}». Guárdalo con "
+                            "«Guardar…» y ábrelo desde la carpeta."
+                        )
                     ).format(chosen[0].file_name)
                 )
             return

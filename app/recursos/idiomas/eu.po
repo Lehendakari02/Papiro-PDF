@@ -2278,6 +2278,10 @@ msgid "Certificados (*.p12 *.pfx)"
 msgstr "Ziurtagiriak (*.p12 *.pfx)"
 
 #: app/ui/sign_dialog.py
+msgid "Certificados de las tarjetas"
+msgstr "Txarteletako ziurtagiriak"
+
+#: app/ui/sign_dialog.py
 msgid "Certificados del Llavero"
 msgstr "Gako-sortako ziurtagiriak"
 
@@ -3730,6 +3734,10 @@ msgstr "Izena sagua gainetik pasatzean eta oharren panelean ateratzen da."
 msgid "El ordenador no tiene ninguna impresora. Añádela en la configuración del sistema y vuelve aquí."
 msgstr "Ordenagailuak ez du inprimagailurik. Gehitu sistemaren ezarpenetan eta itzuli hona."
 
+#: app/ui/attachments_dialog.py
+msgid "El ordenador no tiene un programa para abrir «{0}». Guárdalo con «Guardar…» y ábrelo desde la carpeta."
+msgstr "Ordenagailuak ez du «{0}» irekitzeko programarik. Gorde «Gorde…» aukerarekin eta ireki karpetatik."
+
 #: app/ui/help_topics.py
 msgid "El otro documento se abre al lado: ajusta el sitio y pulsa «Enlazar aquí»."
 msgstr "Beste dokumentua ondoan irekitzen da: doitu lekua eta sakatu «Estekatu hemen»."
@@ -4904,6 +4912,10 @@ msgstr "Biraketa honek fitxategia aldatzen du gordetzean («Biratu ikuspegia» e
 #: app/ui/translate_panel.py
 msgid "Este idioma todavía no se puede descargar."
 msgstr "Hizkuntza hau ezin da oraindik deskargatu."
+
+#: app/ui/scan_dialog.py
+msgid "Este Mac no deja usar los escáneres desde aquí. Escanea con la app «Captura de Imagen» y abre después el PDF."
+msgstr "Mac honek ez du eskanerrak hemendik erabiltzen uzten. Eskaneatu «Irudi-kaptura» aplikazioarekin eta ireki gero PDFa."
 
 #: app/ui/signatures_dialog.py
 msgid "Este ordenador no conoce la autoridad que emitió el certificado. No significa que sea falsa: compruébala en VALIDe."
@@ -6340,6 +6352,10 @@ msgstr "Taulak errenkada bakarra du. Lehen errenkada zutabeen izenak dira; datua
 #: app/ui/main_window.py
 msgid "La tarjeta está bloqueada por demasiados PIN equivocados. El DNIe se desbloquea en los puntos de actualización de las comisarías."
 msgstr "Txartela blokeatuta dago PIN oker gehiegirengatik. NANe polizia-etxeetako eguneratze-puntuetan desblokeatzen da."
+
+#: app/ui/main_window.py
+msgid "La tarjeta no ha dejado firmar. Comprueba que está bien metida en el lector y prueba otra vez, o firma con la copia del certificado en un archivo .p12 o .pfx."
+msgstr "Txartelak ez du sinatzen utzi. Egiaztatu irakurgailuan ondo sartuta dagoela eta saiatu berriro, edo sinatu ziurtagiriaren kopiarekin .p12 edo .pfx fitxategi batean."
 
 #: app/ui/help_topics.py
 msgid "La ventana dice lo que tiene: tus subrayados y notas, tus marcadores, los márgenes y hojas que añadiste y lo que pusieron otros programas."

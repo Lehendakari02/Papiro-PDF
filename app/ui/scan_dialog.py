@@ -84,6 +84,11 @@ if scanner.USES_SANE:  # Linux (task 7.8)
         "Falta SANE, la pieza de Linux para los escáneres. Instala el paquete «libsane1» "
         "(o «sane-backends», según tu Linux) y vuelve a probar."
     )
+if scanner.ON_A_MAC:  # task 7.8
+    REASONS[scanner.NOT_AVAILABLE] = N_(
+        "Este Mac no deja usar los escáneres desde aquí. Escanea con la app «Captura de "
+        "Imagen» y abre después el PDF."
+    )
 THUMB_SIDE = 96
 
 

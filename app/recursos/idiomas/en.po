@@ -2278,6 +2278,10 @@ msgid "Certificados (*.p12 *.pfx)"
 msgstr "Certificates (*.p12 *.pfx)"
 
 #: app/ui/sign_dialog.py
+msgid "Certificados de las tarjetas"
+msgstr "Certificates on the cards"
+
+#: app/ui/sign_dialog.py
 msgid "Certificados del Llavero"
 msgstr "Certificates in the Keychain"
 
@@ -3730,6 +3734,10 @@ msgstr "The name shows when the mouse is over it and in the annotations panel."
 msgid "El ordenador no tiene ninguna impresora. Añádela en la configuración del sistema y vuelve aquí."
 msgstr "The computer has no printer. Add it in the system settings and come back here."
 
+#: app/ui/attachments_dialog.py
+msgid "El ordenador no tiene un programa para abrir «{0}». Guárdalo con «Guardar…» y ábrelo desde la carpeta."
+msgstr "The computer has no program to open “{0}”. Save it with “Save…” and open it from the folder."
+
 #: app/ui/help_topics.py
 msgid "El otro documento se abre al lado: ajusta el sitio y pulsa «Enlazar aquí»."
 msgstr "The other document opens beside: adjust the place and press “Link here”."
@@ -4904,6 +4912,10 @@ msgstr "This rotation does change the file when you save (unlike “Rotate view�
 #: app/ui/translate_panel.py
 msgid "Este idioma todavía no se puede descargar."
 msgstr "This language cannot be downloaded yet."
+
+#: app/ui/scan_dialog.py
+msgid "Este Mac no deja usar los escáneres desde aquí. Escanea con la app «Captura de Imagen» y abre después el PDF."
+msgstr "This Mac does not let the scanners be used from here. Scan with the Image Capture app and then open the PDF."
 
 #: app/ui/signatures_dialog.py
 msgid "Este ordenador no conoce la autoridad que emitió el certificado. No significa que sea falsa: compruébala en VALIDe."
@@ -6340,6 +6352,10 @@ msgstr "The table has only one row. The first row is the names of the columns; t
 #: app/ui/main_window.py
 msgid "La tarjeta está bloqueada por demasiados PIN equivocados. El DNIe se desbloquea en los puntos de actualización de las comisarías."
 msgstr "The card is blocked because of too many wrong PINs. The DNIe is unblocked at the update points of police stations."
+
+#: app/ui/main_window.py
+msgid "La tarjeta no ha dejado firmar. Comprueba que está bien metida en el lector y prueba otra vez, o firma con la copia del certificado en un archivo .p12 o .pfx."
+msgstr "The card did not allow signing. Check that it is properly inserted in the reader and try again, or sign with the copy of the certificate in a .p12 or .pfx file."
 
 #: app/ui/help_topics.py
 msgid "La ventana dice lo que tiene: tus subrayados y notas, tus marcadores, los márgenes y hojas que añadiste y lo que pusieron otros programas."

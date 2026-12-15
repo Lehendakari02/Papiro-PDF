@@ -8350,6 +8350,11 @@ class MainWindow(QMainWindow):
                 "El Mac no ha dejado usar el certificado. Prueba otra vez (y pulsa "
                 "«Permitir») o firma con la copia del certificado en un archivo .p12 o .pfx."
             )
+        if sys.platform.startswith("linux"):
+            return self.tr(
+                "La tarjeta no ha dejado firmar. Comprueba que está bien metida en el lector y "
+                "prueba otra vez, o firma con la copia del certificado en un archivo .p12 o .pfx."
+            )
         return self.tr(
             "Windows no ha dejado usar el certificado. Prueba otra vez o firma con la copia "
             "del certificado en un archivo .p12 o .pfx."
