@@ -2952,6 +2952,10 @@ Notas de R.5 «Preparar la publicación» (15/12/2026):
   versión. GitHub Sponsors (`Lehendakari02`) y Ko-fi (`papiropdf`), también en
   `.github/FUNDING.yml` (botón «Sponsor» de GitHub). Donar no da nada a cambio:
   el programa es igual para todos.
+- **«Apoyar» siempre a la vista (Julen, 16/12/2026):** en «Acerca de» no lo
+  encontraba nadie, así que hay un botón pequeño «♡ Apoyar» en la esquina de abajo
+  a la derecha, visible por defecto; se quita en Ajustes → General → «Apoyar el
+  proyecto» (sigue en Menú → Ayuda, en Ctrl+K con «donar» y en la ayuda F1).
 - **winget:** identificador `PapiroPDF.PapiroPDF`, instalador Inno Setup por
   usuario (`ProductCode` = AppId de `instalador.iss` + `_is1`; una prueba lo
   vigila). `.github/workflows/winget.yml` («Subir a winget») corre solo tras

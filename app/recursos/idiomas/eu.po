@@ -193,6 +193,10 @@ msgstr "&Non:"
 msgid "&Editar"
 msgstr "&Editatu"
 
+#: app/ui/settings_dialog.py
+msgid "&Enseñar el botón «Apoyar» abajo a la derecha"
+msgstr "&Erakutsi «Babestu» botoia behean eskuinean"
+
 #: app/ui/scan_dialog.py
 msgid "&Escanear"
 msgstr "&Eskaneatu"
@@ -682,6 +686,10 @@ msgstr "Bi aldeetan"
 #: app/ui/main_window.py
 msgid "A&justes…"
 msgstr "&Ezarpenak…"
+
+#: app/ui/main_window.py
+msgid "A&poyar el proyecto…"
+msgstr "&Proiektua babestu…"
 
 #: app/ui/properties_dialog.py
 msgid "A&sunto:"
@@ -1308,6 +1316,16 @@ msgstr "Abizenak"
 #: app/ui/properties_dialog.py
 msgid "Aplicar"
 msgstr "Aplikatu"
+
+#: app/ui/main_window.py
+msgid "Apoyar"
+msgstr "Babestu"
+
+#: app/ui/help_topics.py
+#: app/ui/main_window.py
+#: app/ui/settings_dialog.py
+msgid "Apoyar el proyecto"
+msgstr "Proiektua babestu"
 
 #: app/ui/search_panel.py
 msgid "Aproximada, para escaneados"
@@ -3479,6 +3497,18 @@ msgstr "Batuko diren dokumentuak, ordenan"
 #: app/ui/my_data_dialog.py
 msgid "Domicilio fiscal"
 msgstr "Helbide fiskala"
+
+#: app/ui/help_topics.py
+msgid "donar donación ayudar colaborar apoyar dinero ko-fi sponsors gracias"
+msgstr "dohaintza eman lagundu laguntza babestu dirua ko-fi sponsors eskerrik asko"
+
+#: app/ui/command_palette.py
+msgid "donar donación ayudar colaborar dinero ko-fi sponsors gracias"
+msgstr "dohaintza eman lagundu laguntza dirua ko-fi sponsors eskerrik asko babestu"
+
+#: app/ui/help_topics.py
+msgid "Donar no da nada a cambio: el programa es el mismo para todo el mundo."
+msgstr "Dohaintzak ez du ezer ematen trukean: programa berdina da guztientzat."
 
 #: app/ui/help_topics.py
 msgid "dos documentos a la vez tema y ley comparar"
@@ -8210,6 +8240,14 @@ msgstr "Tonu beroko papera (sepia) ordu askoz irakurtzeko; ez du fitxategia alda
 msgid "papel impresora pares impares folleto libro varias por hoja inverso dos caras"
 msgstr "paper inprimagailu bikoitiak bakoitiak liburuxka liburu hainbat orriko alderantzizko bi alde"
 
+#: app/ui/main_window.py
+msgid "Papiro PDF es gratis y lo seguirá siendo. Abre en el navegador cómo ayudar, si quieres: una donación, contarlo o avisar de un fallo"
+msgstr "Papiro PDF doakoa da eta hala jarraituko du. Nola lagundu irekitzen du nabigatzailean, nahi baduzu: dohaintza bat, besteei kontatu edo akats baten berri eman"
+
+#: app/ui/help_topics.py
+msgid "Papiro PDF es gratis y lo seguirá siendo. Si quieres ayudar, aquí ves cómo."
+msgstr "Papiro PDF doakoa da eta hala jarraituko du. Lagundu nahi baduzu, hemen duzu nola."
+
 #: app/ui/settings_dialog.py
 msgid "Papiro PDF ya no está en el menú de aplicaciones."
 msgstr "Papiro PDF jada ez dago aplikazioen menuan."
@@ -8273,6 +8311,10 @@ msgstr "Dokumentua zure oharrik gabe norbaiti pasatzeko, erabili «Oharrik gabek
 #: app/ui/help_topics.py
 msgid "Para poner otro, elige en la barra qué es (Texto, Casilla, Opción, Desplegable, Lista, Fecha o Firma) y haz clic donde va, o arrastra un recuadro del tamaño que quieras."
 msgstr "Beste bat jartzeko, aukeratu barran zer den (Testua, Laukitxoa, Aukera, Zabalgarria, Zerrenda, Data edo Sinadura) eta egin klik doan lekuan, edo arrastatu nahi duzun tamainako lauki bat."
+
+#: app/ui/help_topics.py
+msgid "Para quitar el botón de abajo: Ajustes → General → «Apoyar el proyecto»."
+msgstr "Beheko botoia kentzeko: Ezarpenak → Orokorra → «Proiektua babestu»."
 
 #: app/ui/help_topics.py
 msgid "Para quitarla, pulsa Supr. Para poner otra en su lugar, clic derecho y «Sustituir la imagen…»: la nueva se pone derecha y del mismo tamaño, sin deformarse."
@@ -8838,6 +8880,10 @@ msgstr "Sakatu «Doitu zabalerara»: orrialdeak leihoaren zabalera osoa hartzen 
 #: app/ui/help_topics.py
 msgid "Pulsa «Anotaciones»: el panel de la izquierda lista todo lo que has marcado y escrito, en orden de lectura."
 msgstr "Sakatu «Oharrak»: ezkerreko panelak markatu eta idatzi duzun guztia zerrendatzen du, irakurketa-ordenan."
+
+#: app/ui/help_topics.py
+msgid "Pulsa «Apoyar», abajo a la derecha (o Menú → Ayuda → «Apoyar el proyecto»)."
+msgstr "Sakatu «Babestu», behean eskuinean (edo Menua → Laguntza → «Proiektua babestu»)."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Añadir margen» y elige dónde (derecha, izquierda, los dos lados o abajo), cuánto y en qué páginas."
@@ -9883,6 +9929,10 @@ msgstr "joan zenbakia atala kapitulua titulua sekzioa artikulua xedapena legea b
 #: app/ui/settings_dialog.py
 msgid "Se &conservan:"
 msgstr "&Gordetzen dira:"
+
+#: app/ui/help_topics.py
+msgid "Se abre en el navegador la página del proyecto: puedes contárselo a alguien, avisar de un fallo o, si quieres, hacer una donación."
+msgstr "Proiektuaren orria irekitzen da nabigatzailean: norbaiti konta diezaiokezu, akats baten berri eman edo, nahi baduzu, dohaintza bat egin."
 
 #: app/ui/mail_dialog.py
 msgid "Se abre un correo nuevo en el navegador y la carpeta con el PDF marcado: arrástralo al correo. (No hay un programa de correo como Outlook o Thunderbird que pueda adjuntarlo solo.)"
@@ -11240,6 +11290,10 @@ msgstr "Izenburua, egilea, bertsioa, orrialde-tamaina, letrak eta babesa"
 msgid "Título, autor, versión, tamaño de página, letras y protección del PDF; cambiar el título y el autor"
 msgstr "PDFaren izenburua, egilea, bertsioa, orrialde-tamaina, letrak eta babesa; izenburua eta egilea aldatu"
 
+#: app/ui/settings_dialog.py
+msgid "Un botón pequeño para quien quiera ayudar al proyecto. Sigue en Menú → Ayuda aunque lo quites de aquí"
+msgstr "Botoi txiki bat proiektuari lagundu nahi dionarentzat. Menua → Laguntza atalean jarraitzen du hemendik kentzen baduzu ere"
+
 #: app/ui/help_topics.py
 msgid "Un clic en el enlace abre el otro documento al lado, en ese sitio."
 msgstr "Estekan klik eginez gero, beste dokumentua ondoan irekitzen da, leku horretan."
@@ -11516,6 +11570,10 @@ msgstr "Ikusi eranskinak"
 #: app/ui/main_window.py
 msgid "Ver al lado"
 msgstr "Ikusi ondoan"
+
+#: app/ui/command_palette.py
+msgid "Ver cómo ayudar al proyecto, si quieres"
+msgstr "Ikusi nola lagundu proiektuari, nahi baduzu"
 
 #: app/ui/help_window.py
 msgid "Ver cómo se hace"
