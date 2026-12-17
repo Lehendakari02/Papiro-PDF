@@ -3145,6 +3145,23 @@ Notas de la Fase 7:
   Las dependencias nuevas (si alguna, p. ej. para el Llavero o PKCS#11) se
   consultan antes, como siempre.
 
+## Después de la publicación y de la Fase 7
+Tareas que se harán cuando estén terminadas R.5 (publicación) y la Fase 7.
+
+| # | Tarea | Terminado cuando… | Estado |
+|---|-------|-------------------|--------|
+| P.1 | Medir el rendimiento con PDFs reales (decidido por Julen el 17/12/2026): con documentos de verdad (un PDF largo de apuntes como el «Tema 6», un BOE, un escaneado), medir cuánto tarda en abrirse el programa, cuánto en abrir cada PDF, cómo van los saltos de página y el dibujado al desplazarse, y cuánta memoria usa con PDFs muy grandes. Se arregla solo lo que se note de verdad al usarlo | Hay una tabla con las medidas y, si algo se notaba, el arreglo con las medidas de antes y después; si no sale nada notable, se apunta así y la tarea se cierra sin cambios | ⬜ |
+
+Notas de P.1:
+- La idea salió de una comparación pública de lectores de PDF (pdf-arena). Papiro
+  ya dibuja las páginas con MuPDF, uno de los motores más rápidos, así que no se
+  trata de ganar en una prueba de laboratorio, sino de encontrar esperas que se
+  noten en el uso normal (abrir, saltar de página, desplazarse, memoria).
+- Se mide en Windows, en el ordenador de Julen si se puede, y con los PDFs de
+  `tests/ejemplos/` para que cualquiera pueda repetir las medidas. Ningún
+  documento de nadie se sube al repositorio.
+- Si no sale nada notable, se queda como está (decisión de Julen).
+
 ## Ideas para más adelante
 - **Móvil (Android e iPhone) y tableta: proyecto propio, después de Mac y
   Linux** (decidido con Julen el 29/11/2026). No es «la misma aplicación en
