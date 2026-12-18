@@ -357,7 +357,10 @@ completa y pulida; después Mac y Linux; después Android e iPhone.
 ### Ideas para más adelante
 - Versión para móvil y tableta (Android e iPhone): proyecto propio, después de Mac
   y Linux, reutilizando partes de `core/` (por eso la lógica PDF va separada de la
-  interfaz).
+  interfaz). En el móvil la rapidez es prioridad (pedido por Julen el
+  18/12/2026): que abra al momento y vaya fluido también en móviles modestos o
+  con años; se mide en esos móviles para dar la fase por terminada (ver
+  «Ideas para más adelante» en `PLAN.md`).
 
 ### Descartado
 Inteligencia artificial, leer en voz alta, tarjetas de estudio/Anki, repaso espaciado,
