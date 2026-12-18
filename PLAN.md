@@ -3170,6 +3170,20 @@ Notas de P.1:
   obligatoria) cambian mucho. Se reutilizaría lo que se pueda de `core/`
   (buscador, anotaciones, firmas, guardado seguro) y se haría una interfaz
   nueva pensada para el móvil. Se planificará aparte cuando llegue el momento.
+  - **Rápido y fluido ante todo, también en móviles modestos** (pedido por
+    Julen el 18/12/2026): en el móvil se valorará mucho, sobre todo en
+    teléfonos de gama media o con unos años, donde muchas aplicaciones tardan
+    en abrir. Es un requisito de esa fase, no un extra: abrir la aplicación y
+    un PDF al momento, desplazarse y hacer zoom sin tirones, poco consumo de
+    memoria y batería, y nada pesado al arrancar (cada pieza se carga cuando
+    hace falta). Al planificar la fase se eligen la tecnología y el diseño
+    pensando en esto, y se fijan cifras concretas de tiempo (abrir la
+    aplicación, abrir un PDF grande, pasar páginas) que hay que cumplir.
+    **Criterio de terminado:** esas cifras se miden en al menos un móvil
+    Android modesto (gama media o de varios años, como un Samsung no nuevo) y
+    un iPhone no reciente, con los PDFs de `tests/ejemplos/` (también uno de
+    cientos de páginas y uno escaneado); si no se cumplen, la fase no está
+    terminada.
 
 - **Botón "Traducir"** (idea de Julen, 16/11/2026): pasó a la tarea R.11 el
   01/12/2026, con la excepción a «Sin IA» que aceptó Julen.
