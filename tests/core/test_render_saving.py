@@ -227,3 +227,41 @@ def test_the_helper_cannot_replace_a_file_another_program_holds(saver, copy_of):
 def test_saving_with_nothing_open_fails_at_once(saver):
     number = saver.service.save()
     assert saver.failed == [(number, saving.FAILED, "no document is open")]
+
+
+def test_a_helper_that_ends_right_after_replacing_the_file_has_saved_it(tmp_path):
+    """Its changes must not be done again on top of the file that has them."""
+    import multiprocessing
+
+    saver = Saver()
+    service = saver.service
+    ours, helper = multiprocessing.get_context("spawn").Pipe()
+    alive, ended = multiprocessing.get_context("spawn").Pipe()
+    service._path = tmp_path / "a.pdf"
+    service._connection = ours
+    service._unsaved = [(object(), False)]
+    service._saving = {5, 6}
+    helper.send(("placed", service._token, 5, str(tmp_path / "a.pdf")))
+    helper.close()
+    service._read_results(ours, alive)
+    ended.close()
+    assert saver.saved == [(5, tmp_path / "a.pdf")]
+    assert [number for number, *_ in saver.failed] == [6]
+    assert service._unsaved == []
+
+
+def test_the_seal_is_told_before_the_file_changes_and_the_place_after(sample, tmp_path):
+    path = tmp_path / "a.pdf"
+    path.write_bytes(sample("boe.pdf").read_bytes())
+    before = path.read_bytes()
+    told = []
+    doc = _save_document(
+        pymupdf.open("pdf", before),
+        str(path),
+        None,
+        str(path),
+        lambda temp: told.append((temp.exists(), path.read_bytes() == before)),
+        lambda: told.append("placed" if path.read_bytes() != before else "too soon"),
+    )
+    doc.close()
+    assert told == [(True, True), "placed"]

@@ -17,6 +17,7 @@ from app.core.journal import (
     DocumentJournal,
     Journal,
     net,
+    write_seal,
 )
 
 
@@ -403,3 +404,53 @@ def test_a_draft_cut_short_is_not_read(journal, pdf):
     live.draft_file.write_text(live.draft_file.read_text()[:-30], encoding="utf-8")
     assert journal.pending() == []
     assert live.draft() is None
+
+
+# ---- a saving cut short after the PDF took its place -----------------------
+
+
+def _seal(document, pdf, last, session="a"):
+    write_seal(pdf, document.seal_file, session, last)
+
+
+def test_what_a_cut_short_saving_saved_is_not_offered_again(journal, pdf):
+    document = journal.of(pdf)
+    one, two, late = order(), order(), order()
+    document.record(one, number=("a", 1))
+    document.record(two, number=("a", 2))
+    _seal(document, pdf, 2)
+    assert journal.pending() == []
+    document.record(late, number=("a", 3))
+    (found,) = journal.pending()
+    assert found.entries == ((late, False),)
+    again = journal.of(pdf)
+    assert again.entries() == [(late, False)] and again.count == 1
+    assert not again.seal_file.exists(), "tidied up"
+    assert again.entries() == [(late, False)]
+
+
+def test_a_seal_of_a_file_that_is_not_there_counts_for_nothing(journal, pdf, tmp_path):
+    document = journal.of(pdf)
+    document.record(order(), number=("a", 1))
+    copy = tmp_path / "copia.pdf"
+    copy.write_bytes(b"%PDF-1.7 other\n")
+    write_seal(copy, document.seal_file, "a", 1)  # it never took its place
+    assert len(journal.pending()) == 1 and journal.of(pdf).count == 1
+
+
+def test_changes_brought_back_from_another_time_go_with_the_seal(journal, pdf):
+    document = journal.of(pdf)
+    document.record(order(), number=("a", 7))
+    document.restart(document.entries())  # recovered: no number any more
+    _seal(document, pdf, 1, session="b")
+    assert journal.pending() == []
+
+
+def test_a_finished_saving_leaves_no_seal(journal, pdf):
+    document = journal.of(pdf)
+    late = order()
+    document.record(order(), number=("a", 1))
+    _seal(document, pdf, 1)
+    document.record(late, number=("a", 2))
+    document.saved(1)
+    assert document.entries() == [(late, False)] and not document.seal_file.exists()

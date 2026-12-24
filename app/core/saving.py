@@ -48,9 +48,9 @@ class SaveError(Exception):
 
 
 def temp_path_for(target: str | Path) -> Path:
-    """The temporary file used while saving ``target``: next to it, same disk."""
-    target = Path(target)
-    return target.with_name(f".{target.name}{TEMP_SUFFIX}")
+    """The temporary file used while saving ``target``: next to it, same disk
+    (next to the file itself, when ``target`` is a link to it)."""
+    return disk.beside(disk.real_file(target), TEMP_SUFFIX)
 
 
 def _kind_of(error: OSError, target: Path) -> str:
@@ -173,7 +173,7 @@ def put_in_place(
     for an instant. On failure the temporary file is left where it is (the
     caller decides) and ``target`` is untouched.
     """
-    temp, target = Path(temp), Path(target)
+    temp, target = Path(temp), disk.real_file(target)
     error: OSError | None = None
     for attempt in range(max(1, tries)):
         try:

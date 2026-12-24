@@ -13,6 +13,7 @@ It does not ask whether the certificate was revoked: that needs the internet.
 For the official check there is VALIDe, and the window says so.
 """
 
+import re
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -121,7 +122,10 @@ def _looked_at_by_hand(data: bytes, signed_until: int) -> str:
     Adobe: notes or filled fields saved by PyMuPDF look unexplained to it).
 
     Same pages with the same content and size: only annotations (ANNOTATED)
-    or only form fields (FORM_FILLED) changed. Anything else: CHANGED.
+    or only form fields (FORM_FILLED) changed. Anything else: CHANGED. What
+    the content draws with counts as well: a page can say the same orders and
+    show another picture, other letters or another drawing kept apart (what a
+    scanned document is made of).
     """
     import pymupdf
 
@@ -152,15 +156,109 @@ def _looked_at_by_hand(data: bytes, signed_until: int) -> str:
             if signed.needs_pass or now.needs_pass:
                 return CHANGED
             before, after = look(signed), look(now)
+            same_drawing = len(before) == len(after) and _SameDrawing(signed, now).check()
     except Exception:
         return CHANGED
     if len(before) != len(after):
         return CHANGED
     if any(old[:4] != new[:4] for old, new in zip(before, after, strict=True)):
         return CHANGED
+    if not same_drawing:
+        return CHANGED
     if any(old[4] != new[4] for old, new in zip(before, after, strict=True)):
         return ANNOTATED
     return FORM_FILLED
+
+
+_REFERENCE = re.compile(r"\b(\d+) \d+ R\b")
+# Only how a stream is packed: what it says is compared unpacked.
+_PACKING = frozenset({"Length", "Filter", "DecodeParms", "DL"})
+
+
+class _SameDrawing:
+    """Whether what the pages draw with (pictures, letters, drawings kept
+    apart, colours) and which layers are shown are the same in two versions
+    of a document. Followed object by object, wherever they lead."""
+
+    def __init__(self, signed, now) -> None:
+        self._signed, self._now = signed, now
+        self._seen: set[tuple[int, int]] = set()
+        self._waiting: list[tuple[int, int]] = []
+
+    def check(self) -> bool:
+        signed, now = self._signed, self._now
+        for number in range(signed.page_count):
+            pages = signed.page_xref(number), now.page_xref(number)
+            for key in ("Resources", "UserUnit", "Group"):
+                if not self._same_value(
+                    self._of_page(signed, pages[0], key), self._of_page(now, pages[1], key)
+                ):
+                    return False
+        layers = [doc.xref_get_key(doc.pdf_catalog(), "OCProperties") for doc in (signed, now)]
+        if not self._same_value(*layers):
+            return False
+        while self._waiting:
+            if not self._same_object(*self._waiting.pop()):
+                return False
+        return True
+
+    @staticmethod
+    def _of_page(doc, xref: int, key: str) -> tuple[str, str]:
+        """A key of a page, its own or taken from the tree of pages."""
+        for _ in range(64):  # a damaged tree must not loop forever
+            found = doc.xref_get_key(xref, key)
+            if found[0] != "null" or key != "Resources":
+                return found
+            kind, parent = doc.xref_get_key(xref, "Parent")
+            if kind != "xref":
+                break
+            xref = int(parent.split()[0])
+        return ("null", "null")
+
+    def _same_value(self, old: tuple[str, str], new: tuple[str, str]) -> bool:
+        if old == new and old[0] not in ("xref", "array", "dict"):
+            return True
+        if old[0] != new[0]:
+            return False
+        if old[0] == "string":
+            return old[1] == new[1]
+        old_refs, new_refs = _REFERENCE.findall(old[1]), _REFERENCE.findall(new[1])
+        if _REFERENCE.sub("R", old[1]) != _REFERENCE.sub("R", new[1]):
+            return False
+        for pair in zip(map(int, old_refs), map(int, new_refs), strict=True):
+            if pair not in self._seen:
+                self._seen.add(pair)
+                self._waiting.append(pair)
+        return True
+
+    def _same_object(self, old: int, new: int) -> bool:
+        signed, now = self._signed, self._now
+        for doc, xref in ((signed, old), (now, new)):
+            if doc.xref_get_key(xref, "Type")[1] in ("/Page", "/Pages", "/Catalog"):
+                return old == new  # not a thing drawn with: not followed
+        if signed.xref_is_stream(old) != now.xref_is_stream(new):
+            return False
+        left_out: frozenset[str] = frozenset()
+        if signed.xref_is_stream(old):
+            left_out = frozenset({"Length"})
+            if signed.xref_stream_raw(old) != now.xref_stream_raw(new):
+                if signed.xref_stream(old) != now.xref_stream(new):
+                    return False
+                left_out = _PACKING
+        keys = [
+            set(doc.xref_get_keys(xref)) - left_out for doc, xref in ((signed, old), (now, new))
+        ]
+        if keys[0] != keys[1]:
+            return False
+        if not keys[0]:  # not a dictionary: an array, a number…
+            return self._same_value(
+                ("array", signed.xref_object(old, compressed=True)),
+                ("array", now.xref_object(new, compressed=True)),
+            )
+        return all(
+            self._same_value(signed.xref_get_key(old, key), now.xref_get_key(new, key))
+            for key in keys[0]
+        )
 
 
 def _pages_of_fields(path: Path) -> dict[str, int]:

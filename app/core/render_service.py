@@ -21,6 +21,7 @@ import os
 import sys
 import threading
 import time
+import uuid
 from collections.abc import Callable
 from dataclasses import dataclass
 from multiprocessing.connection import Connection
@@ -43,6 +44,7 @@ from app.core.crop import crop_boxes
 from app.core.doc_links import page_doc_links
 from app.core.drawing import PageDrawing, page_drawings
 from app.core.forms import page_fields
+from app.core.journal import write_seal
 from app.core.notes import PageNote, box_marks_for_selection, page_notes
 from app.core.ocr import looks_recognised, looks_scanned, page_picture
 from app.core.outline import OutlineEntry, read_outline
@@ -371,7 +373,7 @@ def _open_checked(source, password: str | None):
     return doc
 
 
-def _save_document(doc, path: str, password: str | None, target: str):
+def _save_document(doc, path: str, password: str | None, target: str, seal=None, placed=None):
     """Save the open ``doc`` (which lives in ``path``) into ``target``.
 
     Returns the document to go on with, opened from ``target``. Raises
@@ -383,6 +385,10 @@ def _save_document(doc, path: str, password: str | None, target: str):
     replace a file in use). If the file then cannot be replaced, because another
     program holds it for example, the document goes on from the written copy,
     kept in memory, so nothing is lost and the file on disk is the old one.
+
+    ``seal`` is called with the written copy just before it takes the place of
+    the file, and ``placed`` just after: from then on the changes are saved,
+    whatever happens next (see ``app.core.journal``).
     """
     try:
         temp = write_copy(doc, target, password)
@@ -401,19 +407,43 @@ def _save_document(doc, path: str, password: str | None, target: str):
             raise _SaveFailed(doc, SaveError(SAVE_FAILED, str(error))) from error
         doc.close()
         return new
+    # Read before it takes its place, whenever it fits in memory: an antivirus
+    # or a cloud folder may hold the file for a moment right after replacing it.
+    new = None
+    with contextlib.suppress(Exception):
+        if os.path.getsize(temp) <= IN_MEMORY_LIMIT:
+            new = _open_checked(temp.read_bytes(), password)
     doc.close()
+    if seal is not None:
+        seal(temp)
     try:
         put_in_place(temp, target)
     except SaveError as error:
         try:
-            kept = _open_checked(temp.read_bytes(), password)
+            kept = new if new is not None else _open_checked(temp.read_bytes(), password)
         except Exception:
             # Not even the copy can be read back: go on from the file as it was.
             kept = _open_checked(path, password)
         with contextlib.suppress(OSError):
             temp.unlink()
         raise _SaveFailed(kept, error) from error
-    return _open_checked(target, password)
+    if placed is not None:
+        placed()
+    return new if new is not None else _open_patiently(target, password)
+
+
+OPEN_TRIES = 20
+OPEN_PAUSE = 0.25  # seconds
+
+
+def _open_patiently(path: str, password: str | None):
+    """Open a file just saved, trying again while another program holds it."""
+    for _ in range(OPEN_TRIES - 1):
+        try:
+            return _open_checked(path, password)
+        except OSError:
+            time.sleep(OPEN_PAUSE)
+    return _open_checked(path, password)
 
 
 SCAN_CHECK_STEP = 10  # pages looked at between two looks at the messages
@@ -746,7 +776,7 @@ def _serve(connection: Connection) -> None:
                             checking, scanned, recognised = 0, [], []  # other numbers now
                             readings = []  # the window asks again with the new numbers
             elif kind == "save":
-                _, save_token, save_id, target, keep_version = message
+                _, save_token, save_id, target, keep_version, seal = message
                 if save_token == token and doc is not None:
                     if keep_version is not None:
                         try:
@@ -754,7 +784,14 @@ def _serve(connection: Connection) -> None:
                         except (VersionError, OSError):
                             connection.send(("version_failed", token, save_id))
                     try:
-                        doc = _save_document(doc, doc_path, doc_password, target)
+                        doc = _save_document(
+                            doc,
+                            doc_path,
+                            doc_password,
+                            target,
+                            (lambda temp, s=seal: write_seal(temp, *s)) if seal else None,
+                            lambda t=(token, save_id, target): connection.send(("placed", *t)),
+                        )
                     except _SaveFailed as failed:
                         doc = failed.doc  # still open, with every change in it
                         error = failed.error
@@ -920,6 +957,9 @@ class RenderService:
         # Changes that are in the helper's document and not yet in the file, in
         # order, each (order, undone). A new helper is given them again.
         self._unsaved: list[tuple[Command, bool]] = []
+        # Savings whose file is in its place but whose answer has not come yet.
+        self._placed: dict[int, Path] = {}
+        self.session = uuid.uuid4().hex  # tells its changes from those of another time
         self._on_saved = on_saved or (lambda save_id, path: None)
         self._on_save_failed = on_save_failed or (lambda save_id, kind, details: None)
         self._on_version_failed = on_version_failed or (lambda save_id: None)
@@ -1315,7 +1355,12 @@ class RenderService:
             self._tell(self._on_change_failed, number, "no document is open")
         return number
 
-    def save(self, target: str | Path | None = None, keep_version: tuple | None = None) -> int:
+    def save(
+        self,
+        target: str | Path | None = None,
+        keep_version: tuple | None = None,
+        seal: str | Path | None = None,
+    ) -> int:
         """Save the open document, in its own file or (``target``) in another one.
 
         Returns a number; the answer comes with it through ``on_saved`` (with the
@@ -1327,6 +1372,9 @@ class RenderService:
         keep a copy of the file as it is, among the earlier versions. The helper
         does it, so that copying a big file never holds the window up; if it
         cannot, ``on_version_failed`` says so and the saving goes on.
+
+        ``seal`` is the file of the recovery journal that says which changes
+        this saving puts in the PDF (``app.core.journal.write_seal``).
         """
         with self._lock:
             self._save_id += 1
@@ -1339,7 +1387,8 @@ class RenderService:
                     self._reopen()
                 self._saving.add(number)
                 where = os.path.abspath(target if target is not None else self._path)
-                self._send(("save", self._token, number, where, keep_version))
+                sealed = (str(seal), self.session, self._change_id) if seal is not None else None
+                self._send(("save", self._token, number, where, keep_version, sealed))
         if failed:
             self._tell(self._on_save_failed, number, SAVE_FAILED, "no document is open")
         return number
@@ -1602,9 +1651,16 @@ class RenderService:
                     self._in_flight.discard(message[2])
                 if message[2]:
                     self._tell(self._on_change_failed, message[2], message[3])
+            elif kind == "placed":
+                # The file has the changes from here on: if the helper ended
+                # now, they must not be done again on top of it.
+                with self._lock:
+                    self._unsaved = []
+                    self._placed[message[2]] = Path(message[3])
             elif kind == "saved":
                 with self._lock:
                     self._unsaved = []  # everything done before is in the file now
+                    self._placed.pop(message[2], None)
                     self._saving.discard(message[2])
                     self._path = Path(message[3])  # after "Save as", the new file
                 self._tell(self._on_saved, message[2], Path(message[3]))
@@ -1623,6 +1679,7 @@ class RenderService:
         lost_search = bad_page = None
         lost_prints: set[int] = set()
         lost_saves: set[int] = set()
+        placed: dict[int, Path] = {}
         lost_changes: set[int] = set()
         lost_readings: set[int] = set()
         lost_exports: set[int] = set()
@@ -1645,6 +1702,7 @@ class RenderService:
                 self._searching = False
                 lost_prints, self._printing = self._printing, set()
                 lost_saves, self._saving = self._saving, set()
+                placed, self._placed = self._placed, {}
                 # A change on its way died with the helper: the window is told,
                 # so that nothing is shown as done that is not in the document.
                 lost_changes, self._in_flight = self._in_flight, set()
@@ -1661,6 +1719,9 @@ class RenderService:
         for number in sorted(lost_exports):
             self._tell(self._on_attachments_exported, number, [], "the helper ended")
         for number in sorted(lost_saves):
+            if number in placed:  # it ended just after: the file is saved
+                self._tell(self._on_saved, number, placed[number])
+                continue
             self._tell(self._on_save_failed, number, SAVE_FAILED, "the helper ended while saving")
         if crashed and bad_page is not None:
             self._tell(self._on_page_failed, bad_page, 0.0, "the helper ended while drawing it")

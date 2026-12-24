@@ -1,6 +1,7 @@
 """Tests for writing PDFs safely: never half written, nothing lost on failure."""
 
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -249,3 +250,40 @@ def test_saving_keeps_the_extended_attributes_on_linux(copy_of):
         highlight_first_word(doc)
         save_to(doc, target)
     assert os.getxattr(target, "user.papiro.prueba") == b"hola"
+
+
+@pytest.mark.skipif(os.name == "nt", reason="links need permission on Windows")
+def test_saving_through_a_link_changes_the_file_it_leads_to(sample, tmp_path):
+    real = tmp_path / "documentos" / "tema.pdf"
+    real.parent.mkdir()
+    shutil.copy(sample("boe.pdf"), real)
+    link = tmp_path / "enlace.pdf"
+    link.symlink_to(real)
+    with pymupdf.open("pdf", real.read_bytes()) as doc:
+        doc.delete_page(0)
+        save_to(doc, link)
+        left = doc.page_count
+    assert link.is_symlink()
+    with pymupdf.open(real) as saved:
+        assert saved.page_count == left
+    assert sorted(path.name for path in tmp_path.iterdir()) == ["documentos", "enlace.pdf"]
+
+
+def test_a_very_long_name_can_be_saved(sample, tmp_path):
+    target = tmp_path / ("n" * (200 if os.name == "nt" else 251) + ".pdf")
+    try:
+        shutil.copy(sample("formulario.pdf"), target)
+    except OSError:
+        pytest.skip("this disk does not take such a name")
+    with pymupdf.open("pdf", target.read_bytes()) as doc:
+        save_to(doc, target)
+    assert [path.name for path in tmp_path.iterdir()] == [target.name]
+
+
+def test_the_temporary_name_is_short_when_the_path_is_long_on_windows(monkeypatch, tmp_path):
+    from app.core import disk
+
+    target = tmp_path / ("n" * 40 + ".pdf")
+    assert disk.beside(target, ".guardando").name == f".{target.name}.guardando"
+    monkeypatch.setattr(disk, "LONGEST_NAME", 50)
+    assert len(disk.beside(target, ".guardando").name) < len(target.name)

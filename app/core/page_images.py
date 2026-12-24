@@ -16,13 +16,15 @@ drawing of its own (a form XObject) or written inside the content
 (``BI``…``EI``) is left as it is.
 
 Boxes are given as seen on the page (turned if the page is turned), like the
-rest of what the window sends. Before changing, the order keeps the page's
-/Contents as it was, so Deshacer puts back exactly that.
+rest of what the window sends. Before changing, the order keeps a copy of the
+page's content as it was, so Deshacer puts back exactly that, also when the
+PDF has been saved since (saving drops the content nothing uses any more).
 """
 
 from __future__ import annotations
 
 import base64
+import zlib
 from dataclasses import dataclass, replace
 
 from app.core import pdf_content
@@ -144,7 +146,10 @@ MOVE, REMOVE, SWAP = "move", "remove", "swap"
 class ChangeImage:
     """Move, resize (``box``), take away or swap (``picture``, the file's
     bytes) the ``index``-th picture of a page. ``contents`` keeps the page's
-    /Contents as the PDF wrote it before (None until prepared)."""
+    /Contents as the PDF wrote it before (None until prepared), ``streams``
+    what each of its parts said (number of the object, content) and ``name``
+    how the page calls the picture (its number changes if the page is ever
+    put back from a copy)."""
 
     page: int
     index: int
@@ -153,6 +158,8 @@ class ChangeImage:
     box: Box | None = None
     picture: bytes = b""
     contents: str | None = None
+    streams: tuple[tuple[int, bytes], ...] | None = None  # None: an order of an older version
+    name: str = ""
 
     def pages(self) -> list[int]:
         return [self.page]
@@ -162,17 +169,27 @@ class ChangeImage:
             return self
         if not 0 <= self.page < doc.page_count:
             raise CommandError(f"no page {self.page}")
-        kind, value = doc.xref_get_key(doc[self.page].xref, "Contents")
-        return replace(self, contents=value if kind != "null" else "null")
+        page = doc[self.page]
+        _kind, value = doc.xref_get_key(page.xref, "Contents")
+        drawn = _drawn(doc, page)
+        known = 0 <= self.index < len(drawn) and drawn[self.index].xref == self.xref
+        return replace(
+            self,
+            contents=value,
+            streams=tuple((xref, doc.xref_stream(xref) or b"") for xref in page.get_contents()),
+            name=drawn[self.index].name.decode("latin-1") if known else "",
+        )
 
     def apply(self, doc) -> list[int]:
         if not 0 <= self.page < doc.page_count:
             raise CommandError(f"no page {self.page}")
         page = doc[self.page]
         drawn = _drawn(doc, page)
-        if not 0 <= self.index < len(drawn) or drawn[self.index].xref != self.xref:
+        target = drawn[self.index] if 0 <= self.index < len(drawn) else None
+        if target is None or (
+            target.xref != self.xref and target.name.decode("latin-1") != self.name
+        ):
             raise CommandError("the picture is not there any more")
-        target = drawn[self.index]
         data = _contents(doc, page)
         seen = _to_seen(page)
         try:
@@ -237,8 +254,28 @@ class ChangeImage:
     def undo(self, doc) -> list[int]:
         if self.contents is None or not 0 <= self.page < doc.page_count:
             raise CommandError("the page as it was is not known")
-        doc.xref_set_key(doc[self.page].xref, "Contents", self.contents)
+        doc.xref_set_key(doc[self.page].xref, "Contents", self._contents_back(doc))
         return [self.page]
+
+    def _contents_back(self, doc) -> str:
+        """The /Contents to put back. The parts still in the document as they
+        were are used again; the others (dropped when saving) are written anew."""
+        if self.streams is None:
+            return self.contents
+        parts, all_there = [], True
+        for xref, content in self.streams:
+            if not _still_says(doc, xref, content):
+                all_there = False
+                xref = doc.get_new_xref()
+                doc.update_object(xref, "<<>>")
+                doc.update_stream(xref, content)
+            parts.append(f"{xref} 0 R")
+        if len(parts) == 1:
+            return parts[0]
+        # Written as it was when it can be: as a list, or as nothing at all.
+        if all_there and not self.contents.endswith("R"):
+            return self.contents
+        return "[" + " ".join(parts) + "]"
 
     def to_dict(self) -> dict:
         return {
@@ -250,6 +287,13 @@ class ChangeImage:
             "box": list(self.box) if self.box is not None else None,
             "picture": base64.b64encode(self.picture).decode("ascii"),
             "contents": self.contents,
+            "streams": None
+            if self.streams is None
+            else [
+                [xref, base64.b64encode(zlib.compress(content)).decode("ascii")]
+                for xref, content in self.streams
+            ],
+            "name": self.name,
         }
 
     @classmethod
@@ -263,7 +307,25 @@ class ChangeImage:
             tuple(float(value) for value in box) if box else None,
             base64.b64decode(data.get("picture") or ""),
             data.get("contents"),
+            None
+            if data.get("streams") is None
+            else tuple(
+                (int(xref), zlib.decompress(base64.b64decode(content)))
+                for xref, content in data["streams"]
+            ),
+            str(data.get("name") or ""),
         )
+
+
+def _still_says(doc, xref: int, content: bytes) -> bool:
+    try:
+        return (
+            0 < xref < doc.xref_length()
+            and doc.xref_is_stream(xref)
+            and doc.xref_stream(xref) == content
+        )
+    except Exception:  # an object that is not there any more
+        return False
 
 
 register_reader("change_image", ChangeImage.from_dict)

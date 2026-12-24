@@ -14,6 +14,7 @@ saving.
 """
 
 import base64
+import contextlib
 from dataclasses import dataclass
 
 from app.core.commands import CommandError, register_reader
@@ -271,6 +272,8 @@ class DeletePages:
     links: tuple = ()  # (page, link) of links on them or to them
     outline: tuple = ()  # the outline before, if some entry pointed to them
     fields: tuple = ()  # the names of their form fields, in order
+    # What each entry of ``outline`` says in our own keys (the user's bookmarks).
+    outline_keys: tuple = ()
 
     def pages(self) -> list[int]:
         return list(self.pages_)
@@ -340,19 +343,36 @@ class DeletePages:
             raise CommandError(f"cannot put the pages back: {error}") from error
         return list(range(self.pages_[0], doc.page_count))
 
-    def _mend(self, doc) -> None:
-        """What putting the pages back loses: links, outline entries, field names."""
+    def _mend(self, doc, whole: bool = True) -> None:
+        """What putting the pages back loses: links, outline entries, field
+        names and this program's own keys. Not ``whole``: only what is on the
+        pages themselves (they were never away, see ``put_back_pages``)."""
         import pymupdf
 
         for page in self.pages_:  # their own links come again below, all of them
             shown = doc[page]
             for link in shown.get_links():
                 shown.delete_link(link)
-        for number, link in self.links:
+            _unpack_keys(doc, page)
+        if whole:
+            wanted = self.links
+            # On the other pages, those links are still there but lead nowhere.
+            for number in {item[0] for item in wanted} - set(self.pages_):
+                if 0 <= number < doc.page_count:
+                    places = [link["from"] for where, link in wanted if where == number]
+                    _delete_links(doc[number], places)
+        else:  # the page is the same object: what leads to it still does
+            wanted = [item for item in self.links if item[0] in self.pages_]
+        for number, link in wanted:
             if 0 <= number < doc.page_count:
-                doc[number].insert_link(_link_back(link))
-        if self.outline:
+                page = doc[number]
+                back = _link_back(link)
+                # Read as seen on the page, but written as if it were not turned.
+                back["from"] = (back["from"] * page.derotation_matrix).normalize()
+                page.insert_link(back)
+        if whole and self.outline:
             doc.set_toc([_entry_back(entry) for entry in self.outline])
+            _put_outline_keys(doc, self.outline_keys)
         # The engine renames the fields it copies («nombre [46]»): they get
         # their own names back.
         names = {name.split(".")[0] for page in self.fields for name in page if name}
@@ -374,6 +394,7 @@ class DeletePages:
             "links": [[number, link] for number, link in self.links],
             "outline": list(self.outline),
             "fields": [list(names) for names in self.fields],
+            "outline_keys": [dict(keys) for keys in self.outline_keys],
         }
 
     @classmethod
@@ -385,6 +406,7 @@ class DeletePages:
             tuple((int(number), dict(link)) for number, link in data.get("links") or ()),
             tuple(data.get("outline") or ()),
             tuple(tuple(str(name) for name in names) for names in data.get("fields") or ()),
+            tuple(dict(keys) for keys in data.get("outline_keys") or ()),
         )
 
 
@@ -399,8 +421,11 @@ def copy_of_pages(doc, pages) -> DeletePages:
     try:
         copy = pymupdf.open()
         for page in pages:
-            copy.insert_pdf(doc, from_page=page, to_page=page)
-        kept = copy.tobytes(garbage=3, deflate=True)
+            with _keys_packed(doc, page):
+                copy.insert_pdf(doc, from_page=page, to_page=page)
+        # Not garbage=3: it makes one of two streams that say the same, and
+        # the marks of a page are told from its content by their numbers.
+        kept = copy.tobytes(garbage=2, deflate=True)
         copy.close()
         links = []
         for number in range(doc.page_count):
@@ -421,7 +446,135 @@ def copy_of_pages(doc, pages) -> DeletePages:
         links=tuple(links),
         outline=tuple(map(_plain, outline)) if points_there else (),
         fields=fields,
+        outline_keys=_outline_keys(doc) if points_there else (),
     )
+
+
+# ---- what the engine leaves behind when it copies a page ---------------------
+
+# It copies the content, the resources, the boxes and the annotations of a
+# page, but not the other keys. They travel inside the resources, which are
+# copied whole, so that what they point to is still the same as in the content.
+_PACKED = "LectorPDFKeys"
+
+
+def _own_keys() -> tuple[str, ...]:
+    from app.core import margins, page_marks, sheets, text_layer
+
+    return (
+        margins.MARGINS_KEY,
+        margins.ROOM_KEY,
+        sheets.SHEET_KEY,
+        page_marks.MARKS_KEY,
+        page_marks.BEFORE_KEY,
+        page_marks.ID_KEY,
+        text_layer.LAYER_KEY,
+        text_layer.BEFORE_KEY,
+        text_layer.ID_KEY,
+        "Group",  # how the page mixes its transparent parts
+    )
+
+
+def _written_key(doc, xref: int, key: str) -> str:
+    """A key as the PDF writes it ("null" if it is not there)."""
+    import pymupdf
+
+    kind, value = doc.xref_get_key(xref, key)
+    return pymupdf.get_pdf_str(value) if kind == "string" else value
+
+
+@contextlib.contextmanager
+def _keys_packed(doc, number: int):
+    """While it lasts, the page has its own keys inside its resources too."""
+    from app.core.text_layer import _inherited_resources
+
+    xref = doc.page_xref(number)
+    keys = [(key, _written_key(doc, xref, key)) for key in _own_keys()]
+    keys = [(key, value) for key, value in keys if value != "null"]
+    if not keys:
+        yield
+        return
+    kind, before = doc.xref_get_key(xref, "Resources")
+    if kind == "xref":
+        resources = doc.xref_object(int(before.split()[0]), compressed=True)
+    elif kind == "dict":
+        resources = before
+    else:
+        resources, before = _inherited_resources(doc, xref), "null"
+    packed = "".join(f"/{key} {value} " for key, value in keys)
+    end = resources.rindex(">>")
+    doc.xref_set_key(xref, "Resources", f"{resources[:end]} /{_PACKED} <<{packed}>> >>")
+    try:
+        yield
+    finally:
+        doc.xref_set_key(xref, "Resources", before)
+
+
+def _unpack_keys(doc, number: int) -> None:
+    """Give a page put back the keys it carries inside its resources."""
+    xref = doc.page_xref(number)
+    kind, value = doc.xref_get_key(xref, "Resources")
+    holder, path = (int(value.split()[0]), _PACKED) if kind == "xref" else (
+        xref, f"Resources/{_PACKED}"
+    )  # fmt: skip
+    kind, value = doc.xref_get_key(holder, path)
+    if kind == "null":
+        return
+    if kind == "xref":
+        inside, start = int(value.split()[0]), ""
+    else:
+        inside, start = holder, path + "/"
+    for key in _own_keys():
+        written = _written_key(doc, inside, start + key)
+        if written != "null":
+            doc.xref_set_key(xref, key, written)
+    doc.xref_set_key(holder, path, "null")
+
+
+def _outline_keys(doc) -> tuple[dict, ...]:
+    from app.core.bookmarks import GROUP_KEY, NAME_KEY
+
+    found = []
+    for xref in doc.get_outline_xrefs():
+        keys = {key: _written_key(doc, xref, key) for key in (GROUP_KEY, NAME_KEY)}
+        found.append({key: value for key, value in keys.items() if value != "null"})
+    return tuple(found) if any(found) else ()
+
+
+def _put_outline_keys(doc, kept: tuple[dict, ...]) -> None:
+    xrefs = doc.get_outline_xrefs() if kept else []
+    if len(xrefs) != len(kept):
+        return
+    for xref, keys in zip(xrefs, kept, strict=True):
+        for key, value in keys.items():
+            doc.xref_set_key(xref, key, value)
+
+
+# What makes a page what it is; its other keys (who its parent is, its place
+# in the structure of the document…) stay as they are.
+_PAGE_KEYS = (
+    "Contents", "Resources", "MediaBox", "CropBox", "BleedBox", "TrimBox", "ArtBox",
+    "Rotate", "UserUnit", "Annots",
+)  # fmt: skip
+
+
+def _become(doc, number: int, copy: int) -> None:
+    """Make page ``number`` what the page ``copy`` is, and take that one away.
+
+    The page is still the same object of the PDF, so the links and the
+    outline entries that lead to it go on leading to it."""
+    xref, other = doc.page_xref(number), doc.page_xref(copy)
+    annotations = [item[0] for item in doc[copy].annot_xrefs()]
+    for key in _PAGE_KEYS:
+        doc.xref_set_key(xref, key, _written_key(doc, other, key))
+    for key in _own_keys():
+        if key != "Group":
+            doc.xref_set_key(xref, key, "null")  # the ones it had come packed
+    for annotation in annotations:
+        if doc.xref_get_key(annotation, "P")[0] != "null":
+            doc.xref_set_key(annotation, "P", f"{xref} 0 R")
+    doc.xref_set_key(other, "Annots", "null")  # they are the other page's now
+    doc.delete_page(copy)
 
 
 def put_back_pages(doc, copy: "DeletePages | None") -> list[int]:
@@ -440,15 +593,14 @@ def put_back_pages(doc, copy: "DeletePages | None") -> list[int]:
     try:
         with kept:
             roots: set[int] = set()
-            # From the last: each copy goes after its page, which then goes.
-            # The document is never left without pages.
+            # Each copy goes after its page, which then becomes what it was.
             for index in reversed(range(len(copy.pages_))):
                 page = copy.pages_[index]
                 doc.insert_pdf(kept, from_page=index, to_page=index, start_at=page + 1)
                 roots |= _field_roots(doc, [page])
-                doc.delete_page(page)
+                _become(doc, page, page + 1)
             _drop_fields(doc, roots - _field_roots(doc, range(doc.page_count)))
-        copy._mend(doc)
+        copy._mend(doc, whole=False)
     except Exception as error:
         raise CommandError(f"cannot put the pages back: {error}") from error
     return list(copy.pages_)
@@ -702,6 +854,16 @@ def _plain(value):
     if hasattr(value, "x0") and hasattr(value, "y1"):
         return [float(value.x0), float(value.y0), float(value.x1), float(value.y1)]
     return value
+
+
+def _delete_links(page, places: list) -> None:
+    """Take away the links of a page that are in some of these places."""
+    for link in page.get_links():
+        if any(
+            all(abs(a - b) < 0.01 for a, b in zip(link["from"], place, strict=True))
+            for place in places
+        ):
+            page.delete_link(link)
 
 
 def _link_back(link: dict) -> dict:

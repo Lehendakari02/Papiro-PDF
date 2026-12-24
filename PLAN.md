@@ -3151,6 +3151,7 @@ Tareas que se harán cuando estén terminadas R.5 (publicación) y la Fase 7.
 | # | Tarea | Terminado cuando… | Estado |
 |---|-------|-------------------|--------|
 | P.1 | Medir el rendimiento con PDFs reales (decidido por Julen el 17/12/2026): con documentos de verdad (un PDF largo de apuntes como el «Tema 6», un BOE, un escaneado), medir cuánto tarda en abrirse el programa, cuánto en abrir cada PDF, cómo van los saltos de página y el dibujado al desplazarse, y cuánta memoria usa con PDFs muy grandes. Se arregla solo lo que se note de verdad al usarlo | Hay una tabla con las medidas y, si algo se notaba, el arreglo con las medidas de antes y después; si no sale nada notable, se apunta así y la tarea se cierra sin cambios | ⬜ |
+| P.2 | Arreglos de la auditoría de Windows, Mac y Linux (pedida por Julen el 24/12/2026; ocho fallos, todos con su prueba, en `tests/core/test_undo_after_saving.py`, `test_signature_check.py`, `test_journal.py`, `test_saving.py` y `tests/ui/test_changes_on_their_way.py`) | Quito una imagen de una página, guardo y pulso Deshacer: la página vuelve entera. Tapo un dato en una página numerada, guardo y no queda en el archivo | 🔶 en el pull request; entra en la siguiente versión |
 
 Notas de P.1:
 - La idea salió de una comparación pública de lectores de PDF (pdf-arena). Papiro
@@ -3161,6 +3162,30 @@ Notas de P.1:
   `tests/ejemplos/` para que cualquiera pueda repetir las medidas. Ningún
   documento de nadie se sube al repositorio.
 - Si no sale nada notable, se queda como está (decisión de Julen).
+
+Notas de P.2 (síntoma → causa → arreglo):
+- **Página en blanco** al deshacer un cambio de imagen ya guardado → la orden solo
+  recordaba el número del contenido viejo, que al guardar desaparece → guarda el
+  contenido (`page_images.ChangeImage.streams`).
+- **«Comprobar firmas» daba por buena** una imagen o un texto cambiados después de
+  firmar → solo se comparaban las órdenes de dibujo de la página → se compara
+  también todo lo que dibujan (`signature_check._SameDrawing`).
+- **Lo tapado seguía dentro del PDF** si la página tenía numeración, marca de agua o
+  texto reconocido otra vez → la página guarda cómo era antes para poder deshacerlo →
+  «Tapar datos» lo quita (`redaction._forget_how_it_was`). Los PDF tapados así con la
+  1.3.1 o anteriores hay que taparlos de nuevo desde el original.
+- **Deshacer fallaba** después de deshacer «Tapar datos», «Corregir texto» o «Eliminar
+  páginas» → la página volvía como una copia nueva, sin las marcas del programa → al
+  tapar y corregir sigue siendo la misma página, y las marcas viajan con la copia
+  (`page_orders._keys_packed`, `_become`). También volvían mal los enlaces de las
+  páginas giradas.
+- **Un cambio recién hecho se perdía** al cerrar o guardar → no se contaban los que
+  aún no había contestado el proceso ayudante → `PdfView.unsaved`.
+- **Una página se eliminaba dos veces** tras un corte justo al guardar → el diario no
+  sabía que el archivo ya tenía el cambio → un «sello» junto al diario
+  (`journal.write_seal`), y el documento guardado se lee antes de ponerlo en su sitio.
+- **Guardar a través de un enlace** (Mac y Linux) lo convertía en un archivo →
+  `disk.real_file`. **Nombres larguísimos** → nombre temporal corto (`disk.beside`).
 
 ## Ideas para más adelante
 - **Móvil (Android e iPhone) y tableta: proyecto propio, después de Mac y

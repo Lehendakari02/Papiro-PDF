@@ -917,7 +917,7 @@ class PdfView(QAbstractScrollArea):
                 self._redo.clear()  # a new change: the undone ones are gone
         if self.journal is not None and how not in (RECOVER, RECOVER_UNDO):
             # Written down at once: a power cut from here on does not lose it.
-            self.journal.record(order, undone)
+            self.journal.record(order, undone, (self.service.session, number))
             idle = self.note_panel is None and self.field_editor is None
             if idle and self._draft_written is not None:
                 self._drop_draft()  # the text written is a change of its own now
@@ -1117,6 +1117,13 @@ class PdfView(QAbstractScrollArea):
         return self._depth != self._saved_depth
 
     @property
+    def unsaved(self) -> bool:
+        """``modified``, or about to be: a change is still on its way to the
+        helper. What saving, closing and signing ask. Saving then keeps it
+        too: the helper does what it is asked in order."""
+        return self.modified or bool(self._changing)
+
+    @property
     def saving(self) -> bool:
         return bool(self._saves)
 
@@ -1144,7 +1151,8 @@ class PdfView(QAbstractScrollArea):
         returned here. After "Save as" the document lives in the new file.
         ``keep_version``: see ``RenderService.save``.
         """
-        number = self.service.save(target, keep_version)
+        seal = self.journal.seal_file if self.journal is not None else None
+        number = self.service.save(target, keep_version, seal)
         self._saves[number] = self._changes
         return number
 
@@ -3596,13 +3604,13 @@ class PdfView(QAbstractScrollArea):
 
         Until the cursor leaves it, it is not a change yet: this makes it one
         and waits (a moment) for it to come back from the helper, so that
-        ``modified`` already counts it.
+        ``modified`` already counts it. The same goes for any other change on
+        its way: on a very heavy page the helper may take a while to answer
+        (``unsaved`` counts the ones that are still on their way after that).
         """
         if self.field_editor is not None:
             # A box of a form being written in: what it has is a change now.
             self.field_editor.finish(0)
-        elif self.note_panel is None:
-            return
         self.close_note_panel(keep=True)
         deadline = time.monotonic() + seconds
         while self._changing and time.monotonic() < deadline:
