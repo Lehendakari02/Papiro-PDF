@@ -179,6 +179,13 @@ class Together:
     def pages(self) -> list[int]:
         return sorted({page for order in self.orders for page in order.pages()})
 
+    def prepared(self, doc) -> "Together":
+        """Ready to be carried out: see ``notes.Remove.prepared``."""
+        ready = [
+            order.prepared(doc) if hasattr(order, "prepared") else order for order in self.orders
+        ]
+        return Together(tuple(ready))
+
     def apply(self, doc) -> list[int]:
         done = []
         try:

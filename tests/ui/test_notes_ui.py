@@ -322,7 +322,7 @@ def test_the_right_click_menu_offers_to_edit_and_remove(window, opened, wait_unt
     actions[1].trigger()
     settle(view, wait_until)
     assert view.notes_of(0) == []
-    elsewhere = view.context_menu(place(view, 0, 100, 600))
+    elsewhere = view.context_menu(place(view, 0, 300, 20))  # no link there
     assert elsewhere.actions()[0].text() == "Copiar"
 
 

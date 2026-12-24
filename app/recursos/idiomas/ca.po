@@ -22,6 +22,10 @@ msgstr " (formulari XFA d'Adobe)"
 msgid " (no se puede cambiar)"
 msgstr " (no es pot canviar)"
 
+#: app/ui/link_dialog.py
+msgid " de {0}"
+msgstr " de {0}"
+
 #: app/ui/organize_dialogs.py
 msgid " páginas"
 msgstr " pàgines"
@@ -542,6 +546,10 @@ msgstr "(deixar-ho com està)"
 msgid "(detectado)"
 msgstr "(detectat)"
 
+#: app/ui/link_dialog.py
+msgid "(elige un apartado del índice)"
+msgstr "(tria un apartat de l'índex)"
+
 #: app/ui/spelling.py
 msgid "(Sin sugerencias)"
 msgstr "(Sense suggeriments)"
@@ -690,6 +698,18 @@ msgstr "A l'esquerra surt la llista de resultats amb la frase de cadascun: un cl
 #: app/ui/margin_dialog.py
 msgid "A los dos lados"
 msgstr "Als dos costats"
+
+#: app/ui/link_dialog.py
+msgid "A otra página de este documento"
+msgstr "A una altra pàgina d'aquest document"
+
+#: app/ui/link_dialog.py
+msgid "A otro documento"
+msgstr "A un altre document"
+
+#: app/ui/link_dialog.py
+msgid "A una web o un correo"
+msgstr "A una web o un correu"
 
 #: app/ui/main_window.py
 msgid "A&justes…"
@@ -899,6 +919,10 @@ msgstr "Obrir &recents"
 msgid "Abrir el archivo con su programa (Intro)"
 msgstr "Obrir el fitxer amb el seu programa (Retorn)"
 
+#: app/ui/pdf_view.py
+msgid "Abrir el enlace"
+msgstr "Obrir l'enllaç"
+
 #: app/ui/xfa_banner.py
 msgid "Abrir en Adobe Reader"
 msgstr "Obrir a l'Adobe Reader"
@@ -1081,10 +1105,6 @@ msgstr "Administrador únic, gerent…"
 #: app/ui/xfa_banner.py
 msgid "Adobe Acrobat Reader es gratuito."
 msgstr "L'Adobe Acrobat Reader és gratuït."
-
-#: app/ui/help_topics.py
-msgid "Adobe respeta estos enlaces; los navegadores (Edge, Chrome) suelen bloquearlos."
-msgstr "L'Adobe respecta aquests enllaços; els navegadors (Edge, Chrome) solen bloquejar-los."
 
 #: app/ui/keys_tab.py
 msgid "Ahora es de «{0}»: si la pones aquí, se le quita."
@@ -1884,6 +1904,10 @@ msgstr "Botó dret a sobre: tria com s'escriu, «Afegir al diccionari» o «Omet
 msgid "Botón derecho sobre un color → «Ponerle nombre a este color…»."
 msgstr "Botó dret sobre un color → «Posar nom a aquest color…»."
 
+#: app/ui/help_topics.py
+msgid "Botón derecho sobre un enlace, también sobre los que ya traía el PDF: abrirlo, copiar la dirección, cambiarlo o quitarlo."
+msgstr "Botó dret sobre un enllaç, també sobre els que ja portava el PDF: obrir-lo, copiar l'adreça, canviar-lo o treure'l."
+
 #: app/ui/help_window.py
 msgid "Bueno saber"
 msgstr "Bo de saber"
@@ -2140,6 +2164,14 @@ msgstr "Canviar de mode: llegir, anotar, signar, organitzar"
 #: app/ui/properties_dialog.py
 msgid "Cambiar el documento:"
 msgstr "Canviar el document:"
+
+#: app/ui/link_dialog.py
+msgid "Cambiar el enlace"
+msgstr "Canviar l'enllaç"
+
+#: app/ui/pdf_view.py
+msgid "Cambiar el enlace…"
+msgstr "Canviar l'enllaç…"
 
 #: app/ui/command_palette.py
 msgid "Cambiar el idioma, el aspecto, las teclas, el guardado…"
@@ -2656,6 +2688,10 @@ msgstr "Amb els meus &subratllats i els meus textos escrits a la pàgina"
 msgid "Con mucho zoom solo se dibuja lo que se ve, así que sigue yendo fluido."
 msgstr "Amb molt de zoom només es dibuixa el que es veu, així que continua anant fluid."
 
+#: app/ui/help_topics.py
+msgid "Con otro documento: elígelo (de los abiertos, de la Carpeta de documentos u otro) y, si lo sabes, el sitio («3.2», «capítulo II»). Se abre al lado: ajusta el sitio y pulsa «Enlazar aquí»."
+msgstr "Amb un altre document: tria'l (dels oberts, de la Carpeta de documents o un altre) i, si el saps, el lloc («3.2», «capítol II»). S'obre al costat: ajusta el lloc i prem «Enllaçar aquí»."
+
 #: app/ui/main_window.py
 msgid "Con remates (como Times)"
 msgstr "Amb serifs (com Times)"
@@ -2845,6 +2881,10 @@ msgstr "Copiar l'informe d'error"
 #: app/ui/pdf_view.py
 msgid "Copiar la anotación"
 msgstr "Copiar l'anotació"
+
+#: app/ui/pdf_view.py
+msgid "Copiar la dirección"
+msgstr "Copiar l'adreça"
 
 #: app/ui/main_window.py
 msgid "Copiar la ruta del archivo"
@@ -3460,6 +3500,10 @@ msgstr "diferències canvis versions llei modificada"
 msgid "Dirección"
 msgstr "Adreça"
 
+#: app/ui/link_dialog.py
+msgid "Dirección de la web o del correo"
+msgstr "Adreça de la web o del correu"
+
 #: app/ui/page_marks_dialog.py
 msgid "Dirección:"
 msgstr "Adreça:"
@@ -3918,10 +3962,6 @@ msgid "El ordenador no tiene un programa para abrir «{0}». Guárdalo con «Gua
 msgstr "L'ordinador no té cap programa per obrir «{0}». Desa'l amb «Desar…» i obre'l des de la carpeta."
 
 #: app/ui/help_topics.py
-msgid "El otro documento se abre al lado: ajusta el sitio y pulsa «Enlazar aquí»."
-msgstr "L'altre document s'obre al costat: ajusta el lloc i prem «Enllaçar aquí»."
-
-#: app/ui/help_topics.py
 msgid "El papel blanco se quita solo. Ponle un nombre y pulsa «Guardar»."
 msgstr "El paper blanc es treu sol. Posa-li un nom i prem «Desar»."
 
@@ -4118,6 +4158,10 @@ msgstr "Triar, moure i canviar el que has posat"
 msgid "Elegir, mover y cambiar los campos (Esc)"
 msgstr "Triar, moure i canviar els camps (Esc)"
 
+#: app/ui/help_topics.py
+msgid "Elige a dónde llevan: a una web o un correo (escribe la dirección), a otra página de este documento, o a otro documento."
+msgstr "Tria on porten: a una web o un correu (escriu l'adreça), a una altra pàgina d'aquest document, o a un altre document."
+
 #: app/ui/main_window.py
 msgid "Elige antes un campo haciendo clic en él."
 msgstr "Tria abans un camp fent-hi clic."
@@ -4153,10 +4197,6 @@ msgstr "Tria el certificat amb què vols signar. El Mac et demanarà permís o l
 #: app/ui/sign_dialog.py
 msgid "Elige el certificado con el que quieres firmar. Si está protegido, Windows te pedirá su contraseña o PIN; el programa nunca la ve."
 msgstr "Tria el certificat amb què vols signar. Si està protegit, el Windows et demanarà la contrasenya o el PIN; el programa no el veu mai."
-
-#: app/ui/help_topics.py
-msgid "Elige el documento (de los abiertos, de la Carpeta de documentos u otro) y, si lo sabes, el sitio («3.2», «capítulo II»)."
-msgstr "Tria el document (dels oberts, de la Carpeta de documents o un altre) i, si el saps, el lloc («3.2», «capítulo II»)."
 
 #: app/ui/help_topics.py
 msgid "Elige el escáner y de dónde salen las hojas: el cristal (una hoja cada vez) o el alimentador (todas seguidas, por una cara o por las dos)."
@@ -4572,24 +4612,24 @@ msgstr "enllaç enllaços link hipervincle web pàgina internet prémer enrere t
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "enlace enlazar vincular otro documento artículo ley ir a remitir referencia"
-msgstr "enllaç enllaçar vincular un altre document article llei anar a remetre referència"
+msgid "enlace enlazar vincular web internet correo página otro documento artículo ley ir a remitir referencia hipervínculo url link"
+msgstr "enllaç enllaçar vincular web internet correu pàgina un altre document article llei anar a remetre referència hipervincle url link"
 
 #: app/ui/main_window.py
 msgid "Enlace hecho: lleva a {0}, página {1}."
 msgstr "Enllaç fet: porta a {0}, pàgina {1}."
 
+#: app/ui/main_window.py
+msgid "Enlace hecho: lleva a {0}."
+msgstr "Enllaç fet: porta a {0}."
+
 #: app/ui/help_topics.py
-msgid "enlace vínculo otro documento"
-msgstr "enllaç vincle un altre document"
+msgid "enlace vínculo otro documento dirección quitar cambiar"
+msgstr "enllaç vincle un altre document adreça treure canviar"
 
 #: app/ui/link_dialog.py
-msgid "Enlazar a otro documento"
-msgstr "Enllaçar a un altre document"
-
-#: app/ui/pdf_view.py
-msgid "Enlazar a otro documento…"
-msgstr "Enllaçar a un altre document…"
+msgid "Enlazar"
+msgstr "Enllaçar"
 
 #: app/ui/side_by_side.py
 msgid "Enlazar aquí"
@@ -4775,6 +4815,10 @@ msgstr "Escriu el text que anirà sobre la pàgina…"
 #: app/ui/help_topics.py
 msgid "Escribe en la casilla «Buscar» de arriba."
 msgstr "Escriu a la casella «Cercar» de dalt."
+
+#: app/ui/link_dialog.py
+msgid "Escribe la dirección de una web o de un correo."
+msgstr "Escriu l'adreça d'una web o d'un correu."
 
 #: app/ui/note_panel.py
 msgid "Escribe la nota…"
@@ -5716,6 +5760,10 @@ msgstr "Gruix"
 #: app/ui/main_window.py
 msgid "Grueso"
 msgstr "Gruixut"
+
+#: app/ui/main_window.py
+msgid "Guarda antes este documento: el enlace cuenta desde su carpeta."
+msgstr "Desa abans aquest document: l'enllaç compta des de la seva carpeta."
 
 #: app/ui/help_topics.py
 msgid "Guarda el documento."
@@ -7137,6 +7185,10 @@ msgid "Los documentos se abren ajustados al ancho, pero nunca a más del 125 %, 
 msgstr "Els documents s'obren ajustats a l'amplada, però mai a més del 125 %, perquè es llegeixin còmodament."
 
 #: app/ui/help_topics.py
+msgid "Los enlaces a webs y a páginas funcionan en cualquier lector. Los que van a otro documento, en Adobe; los navegadores (Edge, Chrome) suelen bloquearlos."
+msgstr "Els enllaços a webs i a pàgines funcionen en qualsevol lector. Els que van a un altre document, a Adobe; els navegadors (Edge, Chrome) solen bloquejar-los."
+
+#: app/ui/help_topics.py
 msgid "Los escaneados en inglés (cartas, contratos, facturas) se leen en inglés."
 msgstr "Els escanejats en anglès (cartes, contractes, factures) es llegeixen en anglès."
 
@@ -8346,6 +8398,10 @@ msgstr "Números i marca d'aigua"
 msgid "o arrastra un PDF hasta esta ventana"
 msgstr "o arrossega un PDF fins a aquesta finestra"
 
+#: app/ui/link_dialog.py
+msgid "O un apartado:"
+msgstr "O un apartat:"
+
 #: app/ui/field_dialog.py
 msgid "O&pciones:"
 msgstr "O&pcions:"
@@ -8691,6 +8747,10 @@ msgstr "Per traduir {0} → {1} cal baixar-lo una sola vegada ({2}). Després es
 msgid "Para un escáner que solo lee una cara: escanea las de delante, da la vuelta al montón y escanea las de detrás en el mismo documento."
 msgstr "Per a un escàner que només llegeix una cara: escaneja les del davant, gira la pila i escaneja les del darrere al mateix document."
 
+#: app/ui/main_window.py
+msgid "Para un sitio de este mismo documento, elige «A otra página»."
+msgstr "Per a un lloc d'aquest mateix document, tria «A una altra pàgina»."
+
 #: app/ui/help_topics.py
 msgid "Para una carta sin campos, escribe en el texto el nombre de la columna entre llaves: {Nombre}, {Dirección}. Se puede hacer en Word antes de guardarlo como PDF, o aquí con «Escribir». Las marcas de «Combinar correspondencia» de Word («Nombre») también sirven."
 msgstr "Per a una carta sense camps, escriu al text el nom de la columna entre claus: {Nom}, {Adreça}. Es pot fer al Word abans de desar-lo com a PDF, o aquí amb «Escriure». Les marques de «Combinació de correspondència» del Word («Nom») també serveixen."
@@ -8897,6 +8957,10 @@ msgstr "posar comentari; afegir comentari; afegir nota; posar nota; comentar; es
 #: app/ui/everyday.py
 msgid "poner contraseña; quitar contraseña; proteger pdf; proteger con contraseña; bloquear pdf; desbloquear pdf; desproteger pdf; quitar permisos; quitar restricciones; quitar protección; pdf protegido; no me deja imprimir; no me deja copiar"
 msgstr "posar contrasenya; treure contrasenya; protegir pdf; protegir amb contrasenya; bloquejar pdf; desbloquejar pdf; desprotegir pdf; treure permisos; treure restriccions; treure protecció; pdf protegit; no em deixa imprimir; no em deixa copiar"
+
+#: app/ui/everyday.py
+msgid "poner enlace; añadir enlace; insertar enlace; crear enlace; enlace a una web; enlace a una página; quitar enlace; cambiar enlace; poner un link; hipervínculo"
+msgstr "posar enllaç; afegir enllaç; inserir enllaç; crear enllaç; enllaç a una web; enllaç a una pàgina; treure enllaç; canviar enllaç; posar un link; hipervincle"
 
 #: app/ui/keys_tab.py
 msgid "Poner esta"
@@ -9622,6 +9686,10 @@ msgstr "Pàgina {página}"
 msgid "Página {página} de {total}"
 msgstr "Pàgina {página} de {total}"
 
+#: app/ui/link_dialog.py
+msgid "Página:"
+msgstr "Pàgina:"
+
 #: app/ui/print_dialog.py
 msgid "Páginas"
 msgstr "Pàgines"
@@ -9800,6 +9868,10 @@ msgstr "Treure el camp triat (Supr)"
 #: app/ui/main_window.py
 msgid "Quitar el documento de la derecha, sin cerrarlo"
 msgstr "Treure el document de la dreta, sense tancar-lo"
+
+#: app/ui/pdf_view.py
+msgid "Quitar el enlace"
+msgstr "Treure l'enllaç"
 
 #: app/ui/signature_dialog.py
 msgid "Quitar el fondo (el papel)"
@@ -10809,12 +10881,12 @@ msgid "Si dijiste «No guardar» con prisa, aún puedes recuperarlo."
 msgstr "Si vas dir «No desar» amb pressa, encara ho pots recuperar."
 
 #: app/ui/help_topics.py
-msgid "Si el archivo está ocupado (otro programa, OneDrive…), avisa y no pierdes nada."
-msgstr "Si el fitxer està ocupat (un altre programa, OneDrive…), avisa i no perds res."
+msgid "Si el archivo de otro documento se ha movido, el programa lo busca o te pregunta dónde está y corrige todos los enlaces a él."
+msgstr "Si el fitxer d'un altre document s'ha mogut, el programa el busca o et pregunta on és i corregeix tots els enllaços que hi porten."
 
 #: app/ui/help_topics.py
-msgid "Si el archivo se ha movido, el programa lo busca o te pregunta dónde está y corrige todos los enlaces a él."
-msgstr "Si el fitxer s'ha mogut, el programa el cerca o et pregunta on és i corregeix tots els enllaços que hi porten."
+msgid "Si el archivo está ocupado (otro programa, OneDrive…), avisa y no pierdes nada."
+msgstr "Si el fitxer està ocupat (un altre programa, OneDrive…), avisa i no perds res."
 
 #: app/ui/help_topics.py
 msgid "Si el documento está escaneado, arriba sale una franja con «Reconocer texto». Púlsala (o el botón del modo Anotar)."
@@ -11203,6 +11275,10 @@ msgstr "Subratllats i ressaltats"
 #: app/ui/pdf_view.py
 msgid "Subrayar"
 msgstr "Subratllar"
+
+#: app/ui/link_dialog.py
+msgid "Subrayar las palabras en azul, para que se vea que enlazan"
+msgstr "Subratllar les paraules en blau, perquè es vegi que enllacen"
 
 #: app/ui/text_editor.py
 msgid "Subrayar lo seleccionado"
@@ -11810,8 +11886,8 @@ msgid "Un botón pequeño para quien quiera ayudar al proyecto. Sigue en Menú �
 msgstr "Un botó petit per a qui vulgui ajudar el projecte. Continua a Menú → Ajuda encara que el treguis d'aquí"
 
 #: app/ui/help_topics.py
-msgid "Un clic en el enlace abre el otro documento al lado, en ese sitio."
-msgstr "Un clic a l'enllaç obre l'altre document al costat, en aquell lloc."
+msgid "Un clic en el enlace abre la web en el navegador, va a la página, o abre el otro documento al lado, en ese sitio."
+msgstr "Un clic a l'enllaç obre la web al navegador, va a la pàgina, o obre l'altre document al costat, en aquell lloc."
 
 #: app/ui/help_topics.py
 msgid "Un clic en un apartado te lleva allí."
@@ -11852,10 +11928,6 @@ msgstr "Un document escanejat necessita abans «Reconèixer el text»."
 #: app/ui/help_topics.py
 msgid "Un enlace a una web se abre en tu navegador, y uno a un correo, en tu programa de correo. Al pasar el ratón ves a dónde lleva de verdad."
 msgstr "Un enllaç a un web s'obre al teu navegador, i un a un correu, al teu programa de correu. En passar-hi el ratolí veus on porta de debò."
-
-#: app/ui/main_window.py
-msgid "Un enlace lleva a otro documento: elige uno distinto de este."
-msgstr "Un enllaç porta a un altre document: tria'n un de diferent d'aquest."
 
 #: app/ui/help_topics.py
 msgid "Un enlace puede abrir otro PDF justo en la página o el apartado que citas."
@@ -11975,8 +12047,8 @@ msgstr "Una pàgina escanejada no té text: fes servir abans «Reconèixer el te
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "Unas palabras que llevan al sitio exacto de otro documento"
-msgstr "Unes paraules que porten al lloc exacte d'un altre document"
+msgid "Unas palabras que llevan a una web, a un correo, a otra página o a otro documento"
+msgstr "Unes paraules que porten a una web, a un correu, a una altra pàgina o a un altre document"
 
 #: app/ui/main_window.py
 msgid "Unido"
@@ -12426,6 +12498,10 @@ msgstr "word docx convertir editar editable office document canviar text exporta
 #: app/ui/help_topics.py
 msgid "word docx convertir editar editable office documento cambiar texto libreoffice"
 msgstr "word docx convertir editar editable office document canviar text libreoffice"
+
+#: app/ui/link_dialog.py
+msgid "www.ejemplo.es o nombre@ejemplo.es"
+msgstr "www.exemple.cat o nom@exemple.cat"
 
 #: app/ui/help_topics.py
 msgid "xfa livecycle adobe please wait espere formulario vacío en blanco no se ve hacienda seguridad social sede electrónica no puedo rellenar"
@@ -13035,8 +13111,8 @@ msgid "· «{0}»: tiene contraseña (ábrelo antes en el programa)."
 msgstr "· «{0}»: té contrasenya (obre'l abans al programa)."
 
 #: app/ui/link_dialog.py
-msgid "¿A qué documento lleva «{0}»?"
-msgstr "A quin document porta «{0}»?"
+msgid "¿A dónde lleva «{0}»?"
+msgstr "On porta «{0}»?"
 
 #: app/ui/mail_dialog.py
 msgid "¿Con qué correo escribes?"

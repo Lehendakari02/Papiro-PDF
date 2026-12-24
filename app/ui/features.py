@@ -333,8 +333,9 @@ FEATURES: list[Feature] = [
         "link",
         STUDY,
         "Enlazar a…",
-        "Unas palabras que llevan al sitio exacto de otro documento",
-        "enlace enlazar vincular otro documento artículo ley ir a remitir referencia",
+        "Unas palabras que llevan a una web, a un correo, a otra página o a otro documento",
+        "enlace enlazar vincular web internet correo página otro documento artículo ley ir a "
+        "remitir referencia hipervínculo url link",
     ),
     _f(
         "library",

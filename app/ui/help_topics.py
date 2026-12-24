@@ -694,17 +694,24 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     "link": (
         (
             "Selecciona unas palabras, botón derecho → «Enlazar a…».",
-            "Elige el documento (de los abiertos, de la Carpeta de documentos u otro) y, si lo "
-            "sabes, el sitio («3.2», «capítulo II»).",
-            "El otro documento se abre al lado: ajusta el sitio y pulsa «Enlazar aquí».",
+            "Elige a dónde llevan: a una web o un correo (escribe la dirección), a otra página "
+            "de este documento, o a otro documento.",
+            "Con otro documento: elígelo (de los abiertos, de la Carpeta de documentos u otro) "
+            "y, si lo sabes, el sitio («3.2», «capítulo II»). Se abre al lado: ajusta el sitio "
+            "y pulsa «Enlazar aquí».",
+            "Guarda el documento.",
         ),
         (
-            "Un clic en el enlace abre el otro documento al lado, en ese sitio.",
-            "Si el archivo se ha movido, el programa lo busca o te pregunta dónde está y "
-            "corrige todos los enlaces a él.",
-            "Adobe respeta estos enlaces; los navegadores (Edge, Chrome) suelen bloquearlos.",
+            "Un clic en el enlace abre la web en el navegador, va a la página, o abre el otro "
+            "documento al lado, en ese sitio.",
+            "Botón derecho sobre un enlace, también sobre los que ya traía el PDF: abrirlo, "
+            "copiar la dirección, cambiarlo o quitarlo.",
+            "Si el archivo de otro documento se ha movido, el programa lo busca o te pregunta "
+            "dónde está y corrige todos los enlaces a él.",
+            "Los enlaces a webs y a páginas funcionan en cualquier lector. Los que van a otro "
+            "documento, en Adobe; los navegadores (Edge, Chrome) suelen bloquearlos.",
         ),
-        "enlace vínculo otro documento",
+        "enlace vínculo otro documento dirección quitar cambiar",
     ),
     "library": (
         (

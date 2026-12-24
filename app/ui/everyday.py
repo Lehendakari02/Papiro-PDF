@@ -128,6 +128,11 @@ REQUESTS = {
         "ver dos pdf a la vez; dos pantallas; pantalla dividida; partir pantalla; "
         "dos documentos a la vez; abrir otra ventana; ventana nueva",
     ),
+    "link": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "poner enlace; añadir enlace; insertar enlace; crear enlace; enlace a una web; "
+        "enlace a una página; quitar enlace; cambiar enlace; poner un link; hipervínculo",
+    ),
     "library": QT_TRANSLATE_NOOP(
         "Everyday",
         "buscar en varios pdf; buscar en todos los pdf; buscar en una carpeta; mis documentos",

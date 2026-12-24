@@ -64,6 +64,7 @@ from app.core import (
     drawing,
     form_calc,
     form_design,
+    link_orders,
     margins,
     notes,
     page_images,
@@ -430,6 +431,7 @@ class PdfView(QAbstractScrollArea):
     _fields_ready = Signal(int, object)
     form_found = Signal()  # the document has fields to fill (said once)
     field_refused = Signal(str)  # a field that cannot be changed: why
+    link_change_wanted = Signal(int, object)  # the page it is on, and the link
     doc_link_clicked = Signal(object)  # a link to another document (doc_links.DocLink)
     address_clicked = Signal(object)  # a link to a web or an e-mail (page_links.PageLink)
     places_changed = Signal()  # there is, or there is no longer, somewhere to go back to
@@ -2319,7 +2321,7 @@ class PdfView(QAbstractScrollArea):
                 painter.fillRect(mark.translated(target.left(), target.top()), SELECTION_COLOR)
             if self._reading_caret is not None and self._reading_caret[0] == page:
                 self._paint_reading_caret(painter, page, target, zoom, scale)
-            if self._annotations_shown and self._doc_links.get(page):
+            if self._annotations_shown and (self._doc_links.get(page) or self._own_links(page)):
                 self._paint_doc_links(painter, page, target, zoom)
             if self._fields.get(page) and self._markup_tool != FORM_TOOL:
                 self._paint_fields(painter, page, target, zoom)
@@ -2412,12 +2414,16 @@ class PdfView(QAbstractScrollArea):
                 painter.drawImage(target.left() + tile[2], target.top() + tile[3], tile[1])
 
     def _paint_doc_links(self, painter: QPainter, page: int, target: QRect, zoom: float) -> None:
-        """A dotted line under the words that open another document."""
+        """A dotted line under the words that open another document, and a
+        plain one under the links to a web or a page made here."""
         scale = self._scale()
         painter.save()
         pen = QPen(DOC_LINK_COLOR, max(1.0, 1.2 * scale), Qt.PenStyle.DotLine)
         painter.setPen(pen)
-        for link in self._doc_links.get(page, ()):
+        for link in (*self._doc_links.get(page, ()), *self._own_links(page)):
+            if isinstance(link, PageLink):
+                pen.setStyle(Qt.PenStyle.SolidLine)
+                painter.setPen(pen)
             x0, y0, x1, y1 = self._shown_rect(page, link.rect)
             y = target.top() + y1 * zoom + scale
             painter.drawLine(
@@ -2894,7 +2900,10 @@ class PdfView(QAbstractScrollArea):
     def _store_links(self, page: int, found: object) -> None:
         if self._document is None:
             return
+        had = self._own_links(page)
         self._page_links[page] = [link for link in found if isinstance(link, PageLink)]
+        if had or self._own_links(page):
+            self.viewport().update()
         links = [link for link in found if isinstance(link, DocLink)]
         if links or page in self._doc_links:
             self._doc_links[page] = links
@@ -2918,6 +2927,10 @@ class PdfView(QAbstractScrollArea):
     def page_links_of(self, page: int) -> list[PageLink]:
         """The links of a page to webs, e-mails and pages of this document."""
         return list(self._page_links.get(page, ()))
+
+    def _own_links(self, page: int) -> list[PageLink]:
+        """The links to a web or a page made with this program, with a line."""
+        return [link for link in self._page_links.get(page, ()) if link.name and link.line]
 
     def link_under(self, position: QPoint) -> DocLink | PageLink | None:
         """The link of any kind under a place of the window."""
@@ -3038,16 +3051,64 @@ class PdfView(QAbstractScrollArea):
         target_page: int,
         target_top: float | None,
         area: tuple[int, tuple] | None = None,
+        old: DocLink | PageLink | None = None,
     ) -> bool:
         """Link some words (``area``, or the ones selected) to a place of
-        another document (``file`` as written in the link, relative)."""
+        another document (``file`` as written in the link, relative), instead
+        of the link ``old`` if there was."""
         area = area or self.selected_link_area()
         if area is None or self._document is None:
             return False
         page, rects = area
         order = doc_links.AddDocLink(page, rects, file, target_page, target_top, new_name())
         self.clear_selection()
-        return self._do(order)
+        return self._do(link_orders.remove(page, old.parts, order) if old is not None else order)
+
+    def add_page_link(
+        self, target, area: tuple[int, tuple] | None = None, old: DocLink | PageLink | None = None
+    ) -> bool:
+        """Link some words (``area``, or the ones selected) to a web, an e-mail
+        or a page (a ``LinkTarget``), instead of the link ``old`` if there was."""
+        area = area or self.selected_link_area()
+        if area is None or self._document is None:
+            return False
+        page, rects = area
+        order = link_orders.AddPageLink(
+            page, rects, new_name(), target.address, target.page, target.top, target.line
+        )
+        self.clear_selection()
+        return self._do(link_orders.remove(page, old.parts, order) if old is not None else order)
+
+    def remove_link(self, page: int, link: DocLink | PageLink) -> bool:
+        """Take a link away from a page, whoever made it. Its words stay."""
+        return bool(link.parts) and self._do(link_orders.remove(page, link.parts))
+
+    def _link_menu(self, menu: QMenu, where: QPoint) -> None:
+        """What the right button offers on a link."""
+        link = self.link_under(where) if not self._markup_tool else None
+        point = self._point_on_page(where)
+        if link is None or point is None:
+            return
+        page = point[0]
+        address = getattr(link, "address", "")
+        if not getattr(link, "blocked", False):
+            menu.addAction(self.tr("Abrir el enlace")).triggered.connect(
+                lambda _checked=False: self.follow_link(link)
+            )
+        if address:
+            menu.addAction(self.tr("Copiar la dirección")).triggered.connect(
+                lambda _checked=False: QGuiApplication.clipboard().setText(
+                    address.removeprefix("mailto:")
+                )
+            )
+        if link.parts:
+            menu.addAction(self.tr("Cambiar el enlace…")).triggered.connect(
+                lambda _checked=False: self.link_change_wanted.emit(page, link)
+            )
+            menu.addAction(self.tr("Quitar el enlace")).triggered.connect(
+                lambda _checked=False: self.remove_link(page, link)
+            )
+        menu.addSeparator()
 
     def _link_top(self, page: int) -> float:
         """Where the top of a page is for the height of a link (PDF points
@@ -5532,6 +5593,7 @@ class PdfView(QAbstractScrollArea):
                 menu.addSeparator()
         if self._markup_tool == PARAGRAPH_TOOL:
             self.paragraph_tool.fill_menu(menu, where)
+        self._link_menu(menu, where)
         field = self.field_under(where) if not self._markup_tool else None
         if field is not None and not field.read_only and field.kind in (TEXT, COMBO):
             profiles = self.my_data_items()
@@ -5564,7 +5626,7 @@ class PdfView(QAbstractScrollArea):
             )
             remove.setEnabled(note.removable)
             remove.triggered.connect(lambda _checked=False: self.remove_note(note))
-            menu.addAction(self.tr("Enlazar a otro documento…")).triggered.connect(
+            menu.addAction(self.tr("Enlazar a…")).triggered.connect(
                 lambda _checked=False: self.ask_link(note)
             )
         item = self.item_under(where)

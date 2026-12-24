@@ -1,8 +1,8 @@
 """The links of a page that do not open another PDF: to a web, to an e-mail
 address, or to another place of the same document (task H.1).
 
-The links to other PDFs are in ``app.core.doc_links``. These are only read,
-whoever made them; the program opens them when they are clicked.
+The links to other PDFs are in ``app.core.doc_links``. Here they are read,
+whoever made them; ``app.core.link_orders`` makes them and takes them away.
 
 Only webs (http, https) and e-mail addresses are ever opened. Any other
 address (a file of the computer, a program, a script) is kept as ``blocked``,
@@ -34,6 +34,10 @@ class PageLink:
     blocked: bool = False  # an address this program never opens
     page: int = -1  # of this document, from 0
     top: float | None = None  # how far down that page as shown, in points
+    name: str = ""  # "" for one made by another program
+    line: bool = False  # it has a line under its words
+    # Its pieces, one for each line it covers: object of the PDF and rectangle.
+    parts: tuple[tuple[int, Rect], ...] = ()
 
 
 def address_of(written: str) -> tuple[str, bool]:
@@ -66,8 +70,17 @@ def page_links(doc, number: int) -> list[PageLink]:
     One that leads nowhere (a page that does not exist) is not a link."""
     import pymupdf
 
+    from app.core.doc_links import NAME_KEY, _string
+    from app.core.link_orders import parts_of
+
     found = []
     for link in doc[number].get_links():
+        xref = link.get("xref") or 0
+        whose = {
+            "name": _string(doc, xref, NAME_KEY) if xref else "",
+            "line": bool(xref) and doc.xref_get_key(xref, "BS/S")[1] == "/U",
+            "parts": parts_of(doc, number, xref) if xref else (),
+        }
         kind = link.get("kind")
         rect = tuple(float(n) for n in link["from"])
         # An address with no «https://» comes as LINK_LAUNCH, and the order to
@@ -76,13 +89,13 @@ def page_links(doc, number: int) -> list[PageLink]:
             written = str(link.get("uri") or link.get("file") or "")
             if written.strip():
                 address, blocked = address_of(written)
-                found.append(PageLink(rect, address, blocked))
+                found.append(PageLink(rect, address, blocked, **whose))
         elif kind == pymupdf.LINK_GOTOR:
             file = str(link.get("file") or "")
             if file and not file.lower().endswith(".pdf"):  # a PDF is a DocLink
-                found.append(PageLink(rect, file, blocked=True))
+                found.append(PageLink(rect, file, blocked=True, **whose))
         elif kind in (pymupdf.LINK_GOTO, pymupdf.LINK_NAMED):
             page, top = _place_of(doc, link)
             if 0 <= page < doc.page_count:
-                found.append(PageLink(rect, page=page, top=top))
+                found.append(PageLink(rect, page=page, top=top, **whose))
     return found
