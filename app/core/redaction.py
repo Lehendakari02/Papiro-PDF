@@ -28,6 +28,7 @@ from app.core.page_orders import (
     copy_of_pages,
     put_back_pages,
 )
+from app.core.split_pages import hidden_twins
 
 Box = tuple[float, float, float, float]
 COVER = (0.0, 0.0, 0.0)
@@ -67,6 +68,7 @@ class CoverData:
         )
         if not areas:
             raise CommandError("nothing to cover")
+        areas += tuple(hidden_twins(doc, areas))  # a page split in two has it twice
         pages = sorted({page for page, _box in areas})
         return replace(self, areas=areas, copy=copy_of_pages(doc, pages))
 

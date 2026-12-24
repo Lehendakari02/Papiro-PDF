@@ -137,6 +137,10 @@ msgstr "&Delete language"
 msgid "&Buscar"
 msgstr "&Search"
 
+#: app/ui/organize_dialogs.py
+msgid "&Buscar el pliegue en cada una (si no, justo por la mitad)"
+msgstr "&Look for the fold on each one (if not, right in the middle)"
+
 #: app/ui/photo_scan_dialog.py
 msgid "&Buscar la hoja"
 msgstr "&Find the sheet"
@@ -508,6 +512,10 @@ msgstr "&All pages"
 #: app/ui/organize_dialogs.py
 msgid "&Todas las páginas ({0})"
 msgstr "&All pages ({0})"
+
+#: app/ui/organize_dialogs.py
+msgid "&Todas las que son más anchas que altas ({0})"
+msgstr "&All those wider than tall ({0})"
 
 #: app/ui/properties_dialog.py
 msgid "&Título:"
@@ -3581,6 +3589,15 @@ msgstr "Split into {0} documents, in “{1}”."
 msgid "Dividir"
 msgstr "Split"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "dividir cortar mitad doble libro escaneado hoja dos páginas pliegue separar"
+msgstr "divide cut half double scanned book sheet two pages fold separate"
+
+#: app/ui/everyday.py
+msgid "dividir página en dos; partir página por la mitad; separar páginas dobles; dos páginas en una hoja; libro escaneado; cortar página por la mitad"
+msgstr "split page in two; split page in half; separate double pages; two pages on one sheet; scanned book; cut page in half"
+
 #: app/ui/organize_dialogs.py
 msgid "Dividir «{0}»"
 msgstr "Split “{0}”"
@@ -4355,6 +4372,10 @@ msgstr "Choose what to remove and press “Save the copy”. It suggests the nam
 #: app/ui/help_topics.py
 msgid "Elige si el programa pregunta al cerrar o guarda por su cuenta."
 msgstr "Choose whether the program asks when closing or saves by itself."
+
+#: app/ui/help_topics.py
+msgid "Elige si se parten todas las hojas que son más anchas que altas o solo la que estás viendo."
+msgstr "Choose whether to split all the sheets wider than tall or only the one you are viewing."
 
 #: app/ui/main_window.py
 msgid "Elige texto de una sola línea."
@@ -7055,6 +7076,10 @@ msgstr "Excel workbook"
 msgid "libro electrónico"
 msgstr "e-book"
 
+#: app/ui/help_topics.py
+msgid "libro escaneado abierto hoja mitad pliegue dividir"
+msgstr "scanned book open sheet half fold divide"
+
 #: app/ui/about_dialog.py
 msgid "Licencia y software que usa el programa"
 msgstr "Licence and software the program uses"
@@ -8817,6 +8842,10 @@ msgstr "To translate {0} → {1} it has to be downloaded once ({2}). After that,
 msgid "Para un escáner que solo lee una cara: escanea las de delante, da la vuelta al montón y escanea las de detrás en el mismo documento."
 msgstr "For a scanner that reads only one side: scan the fronts, turn the pile over and scan the backs in the same document."
 
+#: app/ui/organize_dialogs.py
+msgid "Para un libro escaneado abierto: de cada hoja salen dos páginas, primero la izquierda y después la derecha. No pierde calidad, y lo que hayas escrito va con su mitad. Si las hojas salen tumbadas, gíralas antes."
+msgstr "For a book scanned open: each sheet gives two pages, first the left one and then the right one. No quality is lost, and what you have written goes with its half. If the sheets lie on their side, rotate them first."
+
 #: app/ui/main_window.py
 msgid "Para un sitio de este mismo documento, elige «A otra página»."
 msgstr "For a place in this same document, choose “To another page”."
@@ -8857,6 +8886,16 @@ msgstr "Stopping after this sheet…"
 #: app/ui/main_window.py
 msgid "Parar"
 msgstr "Stop"
+
+#: app/ui/organize_dialogs.py
+msgid "Partir"
+msgstr "Split"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+#: app/ui/organize_dialogs.py
+msgid "Partir páginas dobles"
+msgstr "Split double pages"
 
 #: app/ui/main_window.py
 msgid "Pasa por encima de un dibujo, una marca o una nota para borrarlo (Esc: dejarlo)."
@@ -9605,6 +9644,14 @@ msgid "Pulsa «Pantalla completa»: solo se ve el documento."
 msgstr "Press “Full screen”: only the document is seen."
 
 #: app/ui/help_topics.py
+msgid "Pulsa «Partir páginas dobles» (en Organizar, en la flecha de «Ordenar páginas»)."
+msgstr "Press “Split double pages” (in Organize, in the arrow of “Arrange pages”)."
+
+#: app/ui/help_topics.py
+msgid "Pulsa «Partir»: de cada hoja salen dos páginas, en orden."
+msgstr "Press “Split”: each sheet gives two pages, in order."
+
+#: app/ui/help_topics.py
 msgid "Pulsa «Poner imagen» y elige la foto o el dibujo (o varios)."
 msgstr "Press “Add picture” and choose the photo or drawing (or several)."
 
@@ -9792,6 +9839,10 @@ msgstr "Pages inserted from page {0}. Undo (Ctrl+Z) removes them."
 msgid "Páginas ordenadas. Deshacer (Ctrl+Z) las deja como estaban."
 msgstr "Pages arranged. Undo (Ctrl+Z) leaves them as they were."
 
+#: app/ui/main_window.py
+msgid "Páginas partidas. Deshacer (Ctrl+Z) las vuelve a juntar."
+msgstr "Pages split. Undo (Ctrl+Z) puts them together again."
+
 #: app/ui/print_dialog.py
 msgid "Páginas por hoja"
 msgstr "Pages per sheet"
@@ -9849,6 +9900,10 @@ msgstr "Paragraph moved. Undo (Ctrl+Z) puts it back in its place."
 #: app/ui/main_window.py
 msgid "Párrafo quitado. Deshacer (Ctrl+Z) lo devuelve."
 msgstr "Paragraph removed. Undo (Ctrl+Z) brings it back."
+
+#: app/ui/help_topics.py
+msgid "Pártelas antes de «Reconocer texto»: lee mejor cada página por separado."
+msgstr "Split them before “Recognize text”: it reads each page better on its own."
 
 #: app/ui/side_panel.py
 msgid "Que lleve a donde estoy ahora"
@@ -10611,6 +10666,10 @@ msgid "Se copia tal como se ve, con tus subrayados y notas, y al tamaño de la p
 msgstr "It is copied as it is seen, with your underlines and notes, and at the size of the screen: zoom in first if you want it sharper."
 
 #: app/ui/help_topics.py
+msgid "Se corta por el pliegue del libro, que se busca en cada hoja; si no lo tiene, por el hueco entre los dos textos."
+msgstr "It is cut at the fold of the book, looked for on each sheet; if there is none, at the gap between the two texts."
+
+#: app/ui/help_topics.py
 msgid "Se crea un documento nuevo con ellas, que se abre."
 msgstr "A new document is made with them, and it opens."
 
@@ -11073,6 +11132,10 @@ msgstr "If the one you chose was the new one, press “Swap”."
 #: app/ui/help_topics.py
 msgid "Si la tecla ya era de otra función, te lo dice y se la quita."
 msgstr "If the key already belonged to another function, it tells you and takes it from it."
+
+#: app/ui/help_topics.py
+msgid "Si las hojas salen tumbadas, gíralas antes con «Rotar»."
+msgstr "If the sheets lie on their side, turn them first with “Rotate”."
 
 #: app/ui/help_topics.py
 msgid "Si lo escribes otra vez, te lleva al siguiente con ese número."
@@ -12051,6 +12114,11 @@ msgstr "A link can open another PDF right at the page or section you mention."
 msgid "Un hueco para firmar con certificado"
 msgstr "A place to sign with a certificate"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Un libro escaneado abierto, con dos páginas en cada hoja, queda página a página"
+msgstr "A book scanned open, with two pages on each sheet, becomes page by page"
+
 #: app/ui/help_topics.py
 msgid "Un PDF firmado nunca se guarda solo."
 msgstr "A signed PDF is never saved by itself."
@@ -12150,6 +12218,10 @@ msgstr "A red line under the misspelled words in your texts, notes and forms. Wi
 #: app/ui/main_window.py
 msgid "Una marca sobre el texto no se puede copiar: va con sus palabras."
 msgstr "A mark over the text cannot be copied: it goes with its words."
+
+#: app/ui/help_topics.py
+msgid "Una portada escaneada sola, que es más alta que ancha, se queda como está."
+msgstr "A cover scanned on its own, taller than wide, stays as it is."
 
 #: app/ui/ocr_banner.py
 msgid "Una página de este documento está escaneada (es una imagen, sin texto)."

@@ -519,6 +519,13 @@ FEATURES: list[Feature] = [
         "al revés dar la vuelta",
     ),
     _f(
+        "split_pages",
+        ORGANIZE,
+        "Partir páginas dobles",
+        "Un libro escaneado abierto, con dos páginas en cada hoja, queda página a página",
+        "dividir cortar mitad doble libro escaneado hoja dos páginas pliegue separar",
+    ),
+    _f(
         "duplicate_pages",
         ORGANIZE,
         "Duplicar páginas",
@@ -769,6 +776,7 @@ IN_MENU = {
     "resize_pages": "crop_pages",
     "remove_blank_pages": "delete_pages",
     "interleave_pages": "pages",
+    "split_pages": "pages",
     "duplicate_pages": "pages",
     "copy_pages": "pages",
     "paste_pages": "pages",

@@ -3202,7 +3202,7 @@ sus palabras en el buscador de funciones y sus textos en los cinco idiomas.
 | H.5 | Buscar y reemplazar en todo el documento (después de «Editar texto») | Cambio un nombre en todo un contrato y cada sitio queda natural | ⬜ |
 | H.6 | Cambiar el índice del documento: añadir, renombrar, mover, anidar y quitar apartados, también los que ya traía | Un PDF sin índice sale con el suyo, y Adobe lo enseña | 🔶 hecho (ver notas de H.6); falta verlo en Adobe |
 | H.7 | Resaltar una zona en páginas escaneadas sin reconocer antes el texto | Paso el rotulador por una línea de un escaneo y queda marcada | 🔶 hecho (ver notas de H.7) |
-| H.8 | Partir en dos los escaneos a doble página | Un libro escaneado de dos en dos queda página a página, en orden | ⬜ |
+| H.8 | Partir en dos los escaneos a doble página | Un libro escaneado de dos en dos queda página a página, en orden | 🔶 hecho (ver notas de H.8) |
 | H.9 | Reconocer texto en catalán, euskera y gallego (hoy, español e inglés); antes, mirar cuánto ocupan y si se descargan solo cuando se piden, como en «Traducir» | Un escaneado en euskera se puede buscar | ⬜ |
 | H.10 | «Unir» acepta también fotos, Word y lo demás que abre el programa; «Nuevo PDF en blanco»; cursiva en los cuadros de texto | Uno un Word, dos fotos y un PDF de una vez | ⬜ |
 | **Bloque 3** | **Oficina** | | |
@@ -3276,6 +3276,13 @@ Notas de la revisión:
   - En una página con texto, Ctrl y arrastrar marca una zona (una imagen, un esquema).
   - Es una marca estándar como las demás. En el resumen sale «(sobre una imagen: míralo en la
     página)»; si después se reconoce el texto, sale con sus palabras.
+- **H.8 (partir páginas dobles)** (`core/split_pages.py`):
+  - En Organizar → Ordenar páginas. Las hojas más anchas que altas (o solo la que se ve) salen
+    como dos páginas, cortadas por el pliegue o por el hueco entre los textos.
+  - Cada mitad es la misma página vista por otro recorte (`/CropBox`): la foto se guarda una
+    vez, así que no pierde calidad ni engorda el archivo. Las notas van con su mitad.
+  - **Cuidado al tocarlo:** cada mitad sigue teniendo dentro la otra, sin verse. Por eso las dos
+    llevan la marca `/LectorPDFHalf`, y «Tapar datos» en una tapa también lo mismo en la otra.
 - **Se dejan fuera** pasar a PowerPoint y una impresora virtual. Leer en voz alta, medir,
   lo que funciona en línea y la IA ya estaban descartados (`docs/producto.md`, sección 6).
 - No salieron huecos grandes en firma, formularios ni organizar páginas, comparando

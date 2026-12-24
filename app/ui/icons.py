@@ -278,6 +278,10 @@ ICONS: dict[str, str] = {
     "interleave_pages": (
         '<path d="M4 6h7M4 12h7M4 18h7"/><path d="M14 9h6M14 15h6"/><path d="M11 6l3 3M11 12l3 3"/>'
     ),
+    "split_pages": (
+        '<rect x="3" y="5" width="18" height="14" rx="1.5"/>'
+        '<path d="M12 3v3M12 8.5v2.5M12 13.5v2.5M12 18.5v2.5"/>'
+    ),
     "duplicate_pages": (
         '<rect x="8" y="3" width="12" height="15" rx="1.5"/>'
         '<path d="M5 7v12a2 2 0 0 0 2 2h9M14 7.5v6M11 10.5h6"/>'

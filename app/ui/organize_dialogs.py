@@ -888,6 +888,49 @@ class ReorderDialog(QDialog):
         return INTERLEAVE if self.interleave.isChecked() else REVERSE
 
 
+class SplitPagesDialog(QDialog):
+    """«Partir páginas dobles»: which pages and where. After ``exec()`` returns
+    ``Accepted``: ``pages`` and ``by_fold``."""
+
+    def __init__(self, parent: QWidget | None, wide: list[int], current: int) -> None:
+        super().__init__(parent)
+        self.setWindowTitle(self.tr("Partir páginas dobles"))
+        self.wide, self.current = wide, current
+        self.all_wide = QRadioButton(
+            self.tr("&Todas las que son más anchas que altas ({0})").format(len(wide))
+        )
+        self.this_page = QRadioButton(self.tr("Solo es&ta página ({0})").format(current + 1))
+        self.all_wide.setEnabled(bool(wide))
+        (self.all_wide if wide else self.this_page).setChecked(True)
+        self.fold = QCheckBox(self.tr("&Buscar el pliegue en cada una (si no, justo por la mitad)"))
+        self.fold.setChecked(True)
+        note = QLabel(
+            self.tr(
+                "Para un libro escaneado abierto: de cada hoja salen dos páginas, primero la "
+                "izquierda y después la derecha. No pierde calidad, y lo que hayas escrito va "
+                "con su mitad. Si las hojas salen tumbadas, gíralas antes."
+            )
+        )
+        note.setObjectName("dialogNote")
+        note.setWordWrap(True)
+        buttons = QDialogButtonBox()
+        buttons.addButton(self.tr("Partir"), QDialogButtonBox.ButtonRole.AcceptRole)
+        buttons.addButton(self.tr("Cancelar"), QDialogButtonBox.ButtonRole.RejectRole)
+        buttons.accepted.connect(self.accept)
+        buttons.rejected.connect(self.reject)
+        layout = QVBoxLayout(self)
+        for widget in (self.all_wide, self.this_page, self.fold, note, buttons):
+            layout.addWidget(widget)
+
+    @property
+    def pages(self) -> list[int]:
+        return list(self.wide) if self.all_wide.isChecked() else [self.current]
+
+    @property
+    def by_fold(self) -> bool:
+        return self.fold.isChecked()
+
+
 class ResizeDialog(QDialog):
     """«Cambiar el tamaño de las páginas»: which paper and which pages. After
     ``exec()`` returns ``Accepted``: ``size`` (points, upright) and ``pages``."""

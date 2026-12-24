@@ -1083,6 +1083,22 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         ),
         "vacías escaneo",
     ),
+    "split_pages": (
+        (
+            "Pulsa «Partir páginas dobles» (en Organizar, en la flecha de «Ordenar páginas»).",
+            "Elige si se parten todas las hojas que son más anchas que altas o solo la que "
+            "estás viendo.",
+            "Pulsa «Partir»: de cada hoja salen dos páginas, en orden.",
+        ),
+        (
+            "Se corta por el pliegue del libro, que se busca en cada hoja; si no lo tiene, por "
+            "el hueco entre los dos textos.",
+            "Una portada escaneada sola, que es más alta que ancha, se queda como está.",
+            "Si las hojas salen tumbadas, gíralas antes con «Rotar».",
+            "Pártelas antes de «Reconocer texto»: lee mejor cada página por separado.",
+        ),
+        "libro escaneado abierto hoja mitad pliegue dividir",
+    ),
     "interleave_pages": (
         (
             "Con un escáner que solo lee una cara: escanea todas las caras de delante, "

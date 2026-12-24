@@ -137,6 +137,10 @@ msgstr "&Ezabatu hizkuntza"
 msgid "&Buscar"
 msgstr "&Bilatu"
 
+#: app/ui/organize_dialogs.py
+msgid "&Buscar el pliegue en cada una (si no, justo por la mitad)"
+msgstr "&Bilatu tolesa bakoitzean (bestela, erdi-erditik)"
+
 #: app/ui/photo_scan_dialog.py
 msgid "&Buscar la hoja"
 msgstr "&Bilatu orria"
@@ -508,6 +512,10 @@ msgstr "&Orrialde guztiak"
 #: app/ui/organize_dialogs.py
 msgid "&Todas las páginas ({0})"
 msgstr "&Orrialde guztiak ({0})"
+
+#: app/ui/organize_dialogs.py
+msgid "&Todas las que son más anchas que altas ({0})"
+msgstr "&Altu baino zabalago diren guztiak ({0})"
 
 #: app/ui/properties_dialog.py
 msgid "&Título:"
@@ -3581,6 +3589,15 @@ msgstr "{0} dokumentutan zatituta, «{1}» karpetan."
 msgid "Dividir"
 msgstr "Zatitu"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "dividir cortar mitad doble libro escaneado hoja dos páginas pliegue separar"
+msgstr "zatitu moztu erdia bikoitza liburu eskaneatua orria bi orrialde tolesa bereizi"
+
+#: app/ui/everyday.py
+msgid "dividir página en dos; partir página por la mitad; separar páginas dobles; dos páginas en una hoja; libro escaneado; cortar página por la mitad"
+msgstr "orrialdea bitan zatitu; orrialdea erditik zatitu; orrialde bikoitzak bereizi; bi orrialde orri batean; liburu eskaneatua; orrialdea erditik moztu"
+
 #: app/ui/organize_dialogs.py
 msgid "Dividir «{0}»"
 msgstr "Zatitu «{0}»"
@@ -4355,6 +4372,10 @@ msgstr "Aukeratu zer kendu eta sakatu «Gorde kopia». «izena (oharrik gabe).pd
 #: app/ui/help_topics.py
 msgid "Elige si el programa pregunta al cerrar o guarda por su cuenta."
 msgstr "Aukeratu programak ixtean galdetzen duen edo bere kabuz gordetzen duen."
+
+#: app/ui/help_topics.py
+msgid "Elige si se parten todas las hojas que son más anchas que altas o solo la que estás viendo."
+msgstr "Aukeratu altu baino zabalago diren orri guztiak zatitu ala ikusten ari zarena bakarrik."
 
 #: app/ui/main_window.py
 msgid "Elige texto de una sola línea."
@@ -7055,6 +7076,10 @@ msgstr "Excel liburua"
 msgid "libro electrónico"
 msgstr "liburu elektronikoa"
 
+#: app/ui/help_topics.py
+msgid "libro escaneado abierto hoja mitad pliegue dividir"
+msgstr "liburu eskaneatua irekita orria erdia tolesa zatitu"
+
 #: app/ui/about_dialog.py
 msgid "Licencia y software que usa el programa"
 msgstr "Programak erabiltzen dituen lizentzia eta softwarea"
@@ -8817,6 +8842,10 @@ msgstr "{0} → {1} itzultzeko, behin bakarrik deskargatu behar da ({2}). Gero i
 msgid "Para un escáner que solo lee una cara: escanea las de delante, da la vuelta al montón y escanea las de detrás en el mismo documento."
 msgstr "Alde bakarra irakurtzen duen eskaner baterako: eskaneatu aurrekoak, eman buelta pilari eta eskaneatu atzekoak dokumentu berean."
 
+#: app/ui/organize_dialogs.py
+msgid "Para un libro escaneado abierto: de cada hoja salen dos páginas, primero la izquierda y después la derecha. No pierde calidad, y lo que hayas escrito va con su mitad. Si las hojas salen tumbadas, gíralas antes."
+msgstr "Irekita eskaneatutako liburu baterako: orri bakoitzetik bi orrialde ateratzen dira, lehenik ezkerrekoa eta gero eskuinekoa. Ez da kalitaterik galtzen, eta idatzi duzuna bere erdiarekin doa. Orriak etzanda ateratzen badira, biratu lehenago."
+
 #: app/ui/main_window.py
 msgid "Para un sitio de este mismo documento, elige «A otra página»."
 msgstr "Dokumentu honetako leku baterako, aukeratu «Beste orrialde batera»."
@@ -8857,6 +8886,16 @@ msgstr "Orri honen ondoren gelditzen…"
 #: app/ui/main_window.py
 msgid "Parar"
 msgstr "Gelditu"
+
+#: app/ui/organize_dialogs.py
+msgid "Partir"
+msgstr "Zatitu"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+#: app/ui/organize_dialogs.py
+msgid "Partir páginas dobles"
+msgstr "Zatitu orrialde bikoitzak"
 
 #: app/ui/main_window.py
 msgid "Pasa por encima de un dibujo, una marca o una nota para borrarlo (Esc: dejarlo)."
@@ -9605,6 +9644,14 @@ msgid "Pulsa «Pantalla completa»: solo se ve el documento."
 msgstr "Sakatu «Pantaila osoa»: dokumentua bakarrik ikusten da."
 
 #: app/ui/help_topics.py
+msgid "Pulsa «Partir páginas dobles» (en Organizar, en la flecha de «Ordenar páginas»)."
+msgstr "Sakatu «Zatitu orrialde bikoitzak» (Antolatu moduan, «Ordenatu orrialdeak» botoiaren gezian)."
+
+#: app/ui/help_topics.py
+msgid "Pulsa «Partir»: de cada hoja salen dos páginas, en orden."
+msgstr "Sakatu «Zatitu»: orri bakoitzetik bi orrialde ateratzen dira, ordenan."
+
+#: app/ui/help_topics.py
 msgid "Pulsa «Poner imagen» y elige la foto o el dibujo (o varios)."
 msgstr "Sakatu «Jarri irudia» eta aukeratu argazkia edo marrazkia (edo bat baino gehiago)."
 
@@ -9792,6 +9839,10 @@ msgstr "Orrialdeak {0}. orrialdetik txertatuta. Desegin (Ctrl+Z) aukerak kentzen
 msgid "Páginas ordenadas. Deshacer (Ctrl+Z) las deja como estaban."
 msgstr "Orrialdeak ordenatuta. Desegin (Ctrl+Z) aukerak zeuden bezala uzten ditu."
 
+#: app/ui/main_window.py
+msgid "Páginas partidas. Deshacer (Ctrl+Z) las vuelve a juntar."
+msgstr "Orrialdeak zatituta. Desegin (Ctrl+Z) aukerak berriro elkartzen ditu."
+
 #: app/ui/print_dialog.py
 msgid "Páginas por hoja"
 msgstr "Orrialdeak orriko"
@@ -9849,6 +9900,10 @@ msgstr "Paragrafoa mugitu da. Desegin (Ctrl+Z) aukerak bere lekura itzultzen du.
 #: app/ui/main_window.py
 msgid "Párrafo quitado. Deshacer (Ctrl+Z) lo devuelve."
 msgstr "Paragrafoa kendu da. Desegin (Ctrl+Z) aukerak itzultzen du."
+
+#: app/ui/help_topics.py
+msgid "Pártelas antes de «Reconocer texto»: lee mejor cada página por separado."
+msgstr "Zatitu «Ezagutu testua» erabili aurretik: hobeto irakurtzen du orrialde bakoitza bereizita."
 
 #: app/ui/side_panel.py
 msgid "Que lleve a donde estoy ahora"
@@ -10611,6 +10666,10 @@ msgid "Se copia tal como se ve, con tus subrayados y notas, y al tamaño de la p
 msgstr "Ikusten den bezala kopiatzen da, zure azpimarra eta oharrekin, eta pantailaren tamainan: hurbildu zooma lehenago garbiago nahi baduzu."
 
 #: app/ui/help_topics.py
+msgid "Se corta por el pliegue del libro, que se busca en cada hoja; si no lo tiene, por el hueco entre los dos textos."
+msgstr "Liburuaren tolesatik mozten da, orri bakoitzean bilatuta; ez badu, bi testuen arteko tartetik."
+
+#: app/ui/help_topics.py
 msgid "Se crea un documento nuevo con ellas, que se abre."
 msgstr "Haiekin dokumentu berri bat sortzen da, eta irekitzen da."
 
@@ -11073,6 +11132,10 @@ msgstr "Aukeratu zenuena berria bazen, sakatu «Trukatu»."
 #: app/ui/help_topics.py
 msgid "Si la tecla ya era de otra función, te lo dice y se la quita."
 msgstr "Tekla beste funtzio batena bazen, esaten dizu eta hari kentzen dio."
+
+#: app/ui/help_topics.py
+msgid "Si las hojas salen tumbadas, gíralas antes con «Rotar»."
+msgstr "Orriak etzanda ateratzen badira, biratu lehenago «Biratu» aukerarekin."
 
 #: app/ui/help_topics.py
 msgid "Si lo escribes otra vez, te lleva al siguiente con ese número."
@@ -12051,6 +12114,11 @@ msgstr "Esteka batek beste PDF bat ireki dezake aipatzen duzun orrialdean edo at
 msgid "Un hueco para firmar con certificado"
 msgstr "Ziurtagiriarekin sinatzeko hutsune bat"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Un libro escaneado abierto, con dos páginas en cada hoja, queda página a página"
+msgstr "Irekita eskaneatutako liburu bat, orri bakoitzean bi orrialderekin, orriz orri geratzen da"
+
 #: app/ui/help_topics.py
 msgid "Un PDF firmado nunca se guarda solo."
 msgstr "Sinatutako PDF bat ez da inoiz berez gordetzen."
@@ -12150,6 +12218,10 @@ msgstr "Lerro gorri bat gaizki idatzitako hitzen azpian zure testuetan, oharreta
 #: app/ui/main_window.py
 msgid "Una marca sobre el texto no se puede copiar: va con sus palabras."
 msgstr "Testuaren gaineko marka bat ezin da kopiatu: bere hitzekin doa."
+
+#: app/ui/help_topics.py
+msgid "Una portada escaneada sola, que es más alta que ancha, se queda como está."
+msgstr "Bakarrik eskaneatutako azala, zabal baino altuagoa dena, dagoen bezala geratzen da."
 
 #: app/ui/ocr_banner.py
 msgid "Una página de este documento está escaneada (es una imagen, sin texto)."
