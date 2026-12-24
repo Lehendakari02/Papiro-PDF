@@ -177,7 +177,7 @@ while True:
 
 @pytest.mark.parametrize("wait", [0.0, 0.03, 0.08, 0.15, 0.25, 0.4])
 def test_killing_the_program_while_it_saves_never_corrupts_the_file(copy_of, tmp_path, wait):
-    """Obligatory (CLAUDE.md, section 5.9): a forced close in the middle of saving."""
+    """Obligatory (docs/producto.md, section 5.9): a forced close in the middle of saving."""
     target = copy_of("largo.pdf")
     with pymupdf.open(target) as doc:
         pages = doc.page_count
