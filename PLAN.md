@@ -394,7 +394,7 @@ Notas de la Fase 1:
 | 2.1 | Botones Guardar / Guardar como junto a Imprimir, con escritura segura (archivo temporal y sustitución) | Ctrl+S guarda en el mismo archivo; "Guardar como" crea otro; si el archivo está bloqueado, avisa y no pierdo nada | ✅ |
 | 2.2 | Resaltar, subrayar, tachar | Selecciono texto y lo marco; tras guardar se ve igual en Edge o Adobe | ✅ |
 | 2.3 | Paleta de colores completa, grosor y opacidad | Elijo cualquier color para cada herramienta | ✅ (el grosor llega con el dibujo, 2.8) |
-| 2.4 | Deshacer / rehacer (cada cambio es una "orden", ver `CLAUDE.md` §5) | Ctrl+Z y Ctrl+Y funcionan con todo | ✅ |
+| 2.4 | Deshacer / rehacer (cada cambio es una "orden", ver `docs/producto.md` §5) | Ctrl+Z y Ctrl+Y funcionan con todo | ✅ |
 | 2.5 | **Diario de recuperación** | Apago el ordenador a la fuerza mientras subrayo, lo enciendo y no he perdido nada | ✅ |
 | 2.6 | **Preguntar al cerrar** (Guardar / No guardar / Cancelar), "Volver a como estaba al abrirlo", recuperar cambios descartados, e indicador "Guardado / Cambios sin guardar" | Subrayo, cierro y me pregunta; si le doy a "No guardar" con prisa, aún puedo recuperarlo | ✅ |
 | 2.6b | **Versiones anteriores** y avisos que salen siempre (firmado, cambios fuertes, no se puede guardar, cambiado por otro programa) | Vuelvo a como estaba el PDF esta mañana; un PDF firmado nunca se guarda solo | ✅ (el aviso de cambios fuertes llega con cada herramienta que borra páginas, tapa datos o cambia el texto) |
@@ -458,7 +458,7 @@ Notas de la Fase 2A:
     Falta verlo en Adobe Reader (prueba de Julen).
   - Las marcas caen en su sitio también en páginas guardadas giradas (90, 180 y
     270 grados), que es lo habitual en escaneados.
-  - **Diseño interno** (`app/core/commands.py`, `CLAUDE.md` §5.8): cada cambio es
+  - **Diseño interno** (`app/core/commands.py`, `docs/producto.md` §5.8): cada cambio es
     una "orden" con sus datos, que sabe aplicarse, deshacerse y escribirse como
     texto. El ayudante, que tiene el documento abierto, las ejecuta. Deshacer,
     rehacer y (tarea 2.5) el diario salen de esa misma pieza. **Toda herramienta
@@ -632,7 +632,7 @@ Notas de la Fase 2A:
   - **Tipos de letra: solo tres** (sin remates, con remates y máquina de
     escribir), porque son los que cualquier lector de PDF trae y así el texto
     se ve igual en todas partes. Otras fuentes exigirían guardar el texto como
-    dibujo (ver la "letra pequeña" de `CLAUDE.md`); queda para más adelante si
+    dibujo (ver la "letra pequeña" de `docs/producto.md`); queda para más adelante si
     se echa de menos.
   - Se escribe en un panel, no directamente sobre la página. Es más sencillo y
     seguro; escribir sobre la propia página sería una mejora posterior.
@@ -1087,7 +1087,7 @@ Ordenadas por uso diario.
 | 2.27 | Exportar resumen (PDF o Word) | Saco un documento con todo lo subrayado, ordenado por página | ✅ |
 | 2.28 | Vista de dos documentos lado a lado | Veo el tema y la ley a la vez | ✅ |
 | 2.29 | Biblioteca del temario | Elijo mi carpeta de temas, busco en todos y veo mi progreso | ✅ |
-| 2.30 | Enlaces entre documentos (ver `CLAUDE.md`) | Desde el tema 5, un clic abre la Constitución al lado en el artículo 14; si muevo el archivo, el programa lo encuentra o me deja corregirlo | ✅ |
+| 2.30 | Enlaces entre documentos (ver `docs/producto.md`) | Desde el tema 5, un clic abre la Constitución al lado en el artículo 14; si muevo el archivo, el programa lo encuentra o me deja corregirlo | ✅ |
 | 2.31b | Arreglos de la revisión del código de la Fase 2C (todos los hallazgos) | Un enlace de otro programa a un archivo movido se corrige sin romperse | ✅ |
 | 2.31 | Versión 0.4 | — | ✅ Release v0.4.0 publicada (22/11/2026) |
 
@@ -2492,9 +2492,9 @@ Notas del trabajo de oficina:
   formularios (añadir campos), «Enviar por correo» con el programa de correo
   del ordenador, pasar Word o Excel a PDF con el Word instalado, dividir un
   escaneo largo por hojas en blanco e imprimir varias páginas por hoja.
-- «Descartado: funciones de empresa» (CLAUDE.md) se refiere a gestión de
-  empresa y trabajo en equipo en línea, no al papeleo de oficina; aclarado en
-  CLAUDE.md.
+- «Descartado: funciones de empresa» (docs/producto.md §6) se refiere a gestión de
+  empresa y trabajo en equipo en línea, no al papeleo de oficina; aclarado
+  allí.
 
 ## Revisión final de la versión de Windows (30/11/2026)
 Antes de dar Windows por terminado (y empezar la Fase 7), Julen pidió revisar lo

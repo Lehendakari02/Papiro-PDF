@@ -287,7 +287,7 @@ def test_a_folder_that_cannot_be_written_does_not_stop_the_work(tmp_path, pdf):
     assert Journal(blocked / "diario").pending() == []
 
 
-# ---- killed by force (CLAUDE.md, section 5.9) ------------------------------
+# ---- killed by force (docs/producto.md, section 5.9) -----------------------
 
 WRITER = """
 import sys, time
