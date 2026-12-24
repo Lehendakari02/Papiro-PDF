@@ -89,6 +89,11 @@ class PageParagraph:
     left: float  # where its lines can start
     width: float  # and how wide they can be
     font: str  # its name, as people know it
+    # What has another look, as (start, end, bold, italic, colour) of ``text``.
+    looks: tuple[tuple[int, int, bool, bool, tuple[float, float, float]], ...] = ()
+    # Letters of its first line and how wide they are, all together: the
+    # letters of the screen are made as wide.
+    probe: tuple[str, float] = ("", 0.0)
 
 
 @dataclass
@@ -787,6 +792,26 @@ def _known_name(name: str) -> str:
     return re.sub(r"(?<=[a-z])(?=[A-Z])", " ", name)
 
 
+def _looks(read, paragraph, bold: bool, italic: bool, color: tuple) -> tuple:
+    """The stretches of its text that do not look as most of it does."""
+    found: list[list] = []
+    at = 0
+    for word in paragraph.words:
+        for letter in word.letters:
+            span = read.spans[letter.glyph.span]
+            look = (read.is_bold(letter), bool(span.flags & ITALIC), _color(span))
+            end = at + len(letter.text)
+            if look != (bold, italic, color):
+                # (The space between two words alike looks as they do.)
+                if found and found[-1][1] >= at - 1 and tuple(found[-1][2:]) == look:
+                    found[-1][1] = end
+                else:
+                    found.append([at, end, *look])
+            at = end
+        at += 1
+    return tuple(tuple(one) for one in found)
+
+
 def page_paragraphs(doc, number: int) -> tuple[list[PageParagraph], str]:
     """The paragraphs of a page that can be edited, and why there are none
     ("" if there are; SCANNED or NOT_LEVEL if that is the reason)."""
@@ -824,6 +849,11 @@ def page_paragraphs(doc, number: int) -> tuple[list[PageParagraph], str]:
                 paragraph.start,
                 max(paragraph.column - paragraph.start, 1.0),
                 _known_name(span.font_name),
+                _looks(read, paragraph, bold, bool(flags & ITALIC), _color(span)),
+                (
+                    "".join(letter.text for letter in lines[0].letters),
+                    sum(max(0.0, letter.end - letter.x) for letter in lines[0].letters),
+                ),
             )
         )
     if found and not page.rotation:

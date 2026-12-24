@@ -588,19 +588,20 @@ FEATURES: list[Feature] = [
         "imagen png jpg texto txt word",
     ),
     _f(
+        "edit_text",
+        ORGANIZE,
+        "Editar texto",
+        "Cambiar, borrar o mover el texto del propio documento, como en Word",
+        "editar pdf cambiar modificar corregir texto original párrafo palabra frase errata "
+        "error sustituir reemplazar borrar quitar eliminar mover escribir word",
+    ),
+    _f(
         "to_word",
         ORGANIZE,
         "Pasar a Word",
         "Convertir el PDF en un documento de Word que se puede editar",
         "word docx convertir editar editable office documento cambiar texto exportar "
         "libreoffice writer",
-    ),
-    _f(
-        "edit_text",
-        ORGANIZE,
-        "Corregir texto",
-        "Cambiar una palabra o una frase del propio documento",
-        "editar cambiar texto original palabra errata error modificar sustituir reemplazar",
     ),
     _f(
         "edit_images",
@@ -681,7 +682,6 @@ SHORT_NAMES = {
     "delete_pages": QT_TRANSLATE_NOOP("Features", "Eliminar"),
     "insert_pages": QT_TRANSLATE_NOOP("Features", "Insertar"),
     "page_marks": QT_TRANSLATE_NOOP("Features", "Números"),
-    "edit_text": QT_TRANSLATE_NOOP("Features", "Corregir"),
     # Task R.10: room in Leer for «Correo» beside «Imprimir».
     "snapshot": QT_TRANSLATE_NOOP("Features", "Capturar"),
     "fit_page": QT_TRANSLATE_NOOP("Features", "Página entera"),

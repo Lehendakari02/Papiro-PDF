@@ -230,6 +230,7 @@ def command_from_dict(data: dict) -> Command:
     import app.core.page_marks  # noqa: F401
     import app.core.page_orders  # noqa: F401
     import app.core.page_size  # noqa: F401
+    import app.core.paragraphs  # noqa: F401
     import app.core.pictures  # noqa: F401
     import app.core.properties  # noqa: F401
     import app.core.redaction  # noqa: F401

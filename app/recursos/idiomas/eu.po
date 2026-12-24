@@ -1978,6 +1978,10 @@ msgid "Cada página del PDF &empieza una página de Word"
 msgstr "PDFaren orrialde &bakoitzak Word-eko orrialde bat hasten du"
 
 #: app/ui/help_topics.py
+msgid "Cada página se edita por separado: si el texto ya no cabe en ella, te lo dice y no cambia nada. Para rehacer un documento entero, mejor «Pasar a Word»."
+msgstr "Orrialde bakoitza bere aldetik editatzen da: testua jada sartzen ez bada, esan egiten dizu eta ez du ezer aldatzen. Dokumentu osoa berregiteko, hobe «Word-era pasatu»."
+
+#: app/ui/help_topics.py
 msgid "Cada página se hace más grande o más pequeña sin deformarse y se centra en el papel; las tumbadas siguen tumbadas."
 msgstr "Orrialde bakoitza handiagoa edo txikiagoa egiten da deformatu gabe eta paperean erdiratzen da; etzanak etzanda jarraitzen dute."
 
@@ -2092,13 +2096,13 @@ msgstr "Aldatu zure datuak edo gehitu enpresa batenak (IFK, IBAN, ordezkaria)"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "Cambiar una palabra o una frase del propio documento"
-msgstr "Aldatu dokumentuko bertako hitz edo esaldi bat"
+msgid "Cambiar unas páginas por las de otro PDF, como una hoja firmada y escaneada"
+msgstr "Aldatu orrialde batzuk beste PDF batekoengatik, sinatutako eta eskaneatutako orri bat bezala"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "Cambiar unas páginas por las de otro PDF, como una hoja firmada y escaneada"
-msgstr "Aldatu orrialde batzuk beste PDF batekoengatik, sinatutako eta eskaneatutako orri bat bezala"
+msgid "Cambiar, borrar o mover el texto del propio documento, como en Word"
+msgstr "Aldatu, ezabatu edo mugitu dokumentuaren beraren testua, Word-en bezala"
 
 #: app/ui/form_bar.py
 #: app/ui/series_dialog.py
@@ -2772,20 +2776,6 @@ msgid "Copias"
 msgstr "Kopiak"
 
 #: app/ui/features.py
-msgid "Corregir"
-msgstr "Zuzendu"
-
-#: app/ui/features.py
-#: app/ui/help_topics.py
-#: app/ui/main_window.py
-msgid "Corregir texto"
-msgstr "Zuzendu testua"
-
-#: app/ui/pdf_view.py
-msgid "Corregir texto…"
-msgstr "Zuzendu testua…"
-
-#: app/ui/features.py
 msgid "Correo"
 msgstr "Posta"
 
@@ -3092,6 +3082,10 @@ msgstr "Utzi ondoan ikusteari (dokumentuak bere fitxan irekita jarraitzen du)"
 #: app/ui/versions_dialog.py
 msgid "Dejar el documento como estaba en esa versión"
 msgstr "Utzi dokumentua bertsio horretan zegoen bezala"
+
+#: app/ui/paragraph_editor.py
+msgid "Dejar el párrafo así (Ctrl+Intro)"
+msgstr "Utzi paragrafoa horrela (Ctrl+Sartu)"
 
 #: app/ui/text_editor.py
 msgid "Dejar el texto en la página (Ctrl+Intro)"
@@ -3565,15 +3559,6 @@ msgstr "E&skanerra:"
 msgid "Editar"
 msgstr "Editatu"
 
-#: app/ui/help_topics.py
-msgid "editar cambiar palabra errata error fecha nombre modificar sustituir reemplazar"
-msgstr "editatu aldatu hitz akats errore data izen aldatu ordeztu ordezkatu"
-
-#: app/ui/features.py
-#: app/ui/help_topics.py
-msgid "editar cambiar texto original palabra errata error modificar sustituir reemplazar"
-msgstr "editatu aldatu jatorrizko testu hitz akats errore aldatu ordeztu ordezkatu"
-
 #: app/ui/pdf_view.py
 msgid "Editar el texto…"
 msgstr "Editatu testua…"
@@ -3595,6 +3580,22 @@ msgstr "Editatu nire datuak"
 #: app/ui/main_window.py
 msgid "Editar mis datos…"
 msgstr "Editatu nire datuak…"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "editar pdf cambiar modificar corregir texto original párrafo palabra frase errata error sustituir reemplazar borrar quitar eliminar mover escribir word"
+msgstr "editatu pdf aldatu zuzendu jatorrizko testu paragrafo hitz esaldi akats errore ordeztu ordezkatu ezabatu kendu mugitu idatzi word"
+
+#: app/ui/help_topics.py
+msgid "editar pdf cambiar palabra párrafo errata error fecha nombre modificar sustituir reemplazar borrar quitar eliminar mover word"
+msgstr "editatu pdf aldatu hitz paragrafo akats errore data izen ordeztu ordezkatu ezabatu kendu mugitu word"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+#: app/ui/main_window.py
+#: app/ui/pdf_view.py
+msgid "Editar texto"
+msgstr "Editatu testua"
 
 #: app/ui/about_dialog.py
 msgid "Editor de PDF gratuito y libre. Tus documentos no salen de tu ordenador: sin cuentas, sin anuncios y sin enviar datos."
@@ -3855,6 +3856,10 @@ msgstr "Zigilua ordenagailu honetan bakarrik gordetzen da, ez da inoiz bidaltzen
 #: app/ui/about_dialog.py
 msgid "El texto completo de cada licencia"
 msgstr "Lizentzia bakoitzaren testu osoa"
+
+#: app/ui/main_window.py
+msgid "El texto de esta página está girado: selecciona las palabras que quieras cambiar y pulsa «Editar texto»."
+msgstr "Orrialde honetako testua biratuta dago: hautatu aldatu nahi dituzun hitzak eta sakatu «Editatu testua»."
 
 #: app/ui/main_window.py
 msgid "El texto elegido ya no está ahí: vuelve a seleccionarlo."
@@ -4227,6 +4232,10 @@ msgstr "Ikusi menuan, sakatu «Biratu ikuspegia»: orrialdeak pantailan bakarrik
 #: app/ui/main_window.py
 msgid "En esta página no hay imágenes que se puedan cambiar (puede que formen parte de un dibujo)."
 msgstr "Orrialde honetan ez dago aldatu daitekeen irudirik (agian marrazki baten zati dira)."
+
+#: app/ui/main_window.py
+msgid "En esta página no hay texto que editar. Para escribir algo nuevo, usa «Cuadro de texto»."
+msgstr "Orrialde honetan ez dago editatzeko testurik. Zerbait berria idazteko, erabili «Testu-koadroa»."
 
 #: app/ui/help_topics.py
 msgid "En facturas y formularios con sumas, los totales se calculan al rellenar."
@@ -4703,6 +4712,10 @@ msgstr "idatzi apunte"
 msgid "Escribir en cualquier parte, también en documentos escaneados o sin campos"
 msgstr "Idatzi edozein lekutan, baita eskaneatutako dokumentuetan edo eremurik gabekoetan ere"
 
+#: app/ui/paragraph_tool.py
+msgid "Escribir en este párrafo"
+msgstr "Idatzi paragrafo honetan"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Escribir en los campos de un formulario, marcar casillas y elegir (Tab: el siguiente)"
@@ -4747,8 +4760,8 @@ msgid "Ese PDF es una copia: para conservarlo con tus cambios, «Guardar» o «G
 msgstr "PDF hori kopia bat da: zure aldaketekin gordetzeko, «Gorde» edo «Gorde honela» aukerak jatorrizkoaren ondoan gordetzen du, izen berarekin eta «.pdf»."
 
 #: app/ui/main_window.py
-msgid "Ese texto está inclinado o en vertical: no se puede corregir."
-msgstr "Testu hori makurtuta edo bertikalean dago: ezin da zuzendu."
+msgid "Ese texto está inclinado o en vertical: no se puede editar."
+msgstr "Testu hori makurtuta edo bertikalean dago: ezin da editatu."
 
 #: app/ui/main_window.py
 msgid "Ese texto no está en el documento: no se ha tapado nada."
@@ -4810,6 +4823,10 @@ msgstr "Zerrenda honek hainbat aukera ditu hautatuta eta programa honek oraindik
 #: app/ui/translate_panel.py
 msgid "Esta página"
 msgstr "Orrialde hau"
+
+#: app/ui/main_window.py
+msgid "Esta página es una foto (escaneada): su texto no se puede editar aquí. Reconoce el texto y usa «Pasar a Word», o tapa lo que sobra y escribe encima."
+msgstr "Orrialde hau argazki bat da (eskaneatua): bertako testua ezin da hemen editatu. Ezagutu testua eta erabili «Word-era pasatu», edo estali soberan dagoena eta idatzi gainean."
 
 #: app/ui/main_window.py
 msgid "Esta página es una imagen (un escaneado): no tiene texto que seleccionar. Prueba «Reconocer texto» en el modo Anotar."
@@ -5509,10 +5526,6 @@ msgid "Guarda el sello de tu empresa una vez y ponlo con un clic, sin fondo."
 msgstr "Gorde zure enpresaren zigilua behin eta jarri klik batez, hondorik gabe."
 
 #: app/ui/help_topics.py
-msgid "Guarda para que el cambio quede en el archivo."
-msgstr "Gorde aldaketa fitxategian gera dadin."
-
-#: app/ui/help_topics.py
 msgid "Guarda para que quede borrado en el archivo."
 msgstr "Gorde fitxategian ezabatuta gera dadin."
 
@@ -5850,6 +5863,10 @@ msgstr "Egin klik jarri duzunean: aukeratuta geratzen da, marko eta heldulekueki
 msgid "Haz clic en un campo para elegirlo: arrástralo, tira de una esquina o pulsa Intro para cambiarlo."
 msgstr "Egin klik eremu batean aukeratzeko: arrastatu, tiratu izkina batetik edo sakatu Sartu aldatzeko."
 
+#: app/ui/main_window.py
+msgid "Haz clic en un párrafo para escribir en él, o arrástralo para moverlo (Esc: dejarlo)."
+msgstr "Egin klik paragrafo batean bertan idazteko, edo arrastatu mugitzeko (Esc: utzi)."
+
 #: app/ui/help_topics.py
 msgid "Haz clic en un subrayado para cambiarle el color sin hacerlo otra vez."
 msgstr "Egin klik azpimarra batean kolorea aldatzeko berriro egin gabe."
@@ -5861,6 +5878,10 @@ msgstr "Egin klik irudi batean aukeratzeko: arrastatu, tiratu izkina batetik, Su
 #: app/ui/help_topics.py
 msgid "Haz clic en una para elegirla. Arrástrala para moverla, o tira de una esquina para hacerla más grande o más pequeña (con Mayús, sin guardar la proporción). No se sale de la página: se para en el borde."
 msgstr "Egin klik batean aukeratzeko. Arrastatu mugitzeko, edo tiratu izkina batetik handiago edo txikiago egiteko (Maius-ekin, proportzioa gorde gabe). Ez da orrialdetik ateratzen: ertzean gelditzen da."
+
+#: app/ui/help_topics.py
+msgid "Haz clic en uno y escribe directamente en la página: cambia, añade o borra lo que quieras."
+msgstr "Egin klik batean eta idatzi zuzenean orrialdean: aldatu, gehitu edo ezabatu nahi duzuna."
 
 #: app/ui/help_topics.py
 msgid "Haz lo mismo con las iniciales."
@@ -6459,6 +6480,10 @@ msgstr "Irudiak {0} ppp-tan utzi dira sar dadin."
 msgid "Las letras no incluidas se toman del ordenador que abre el PDF: en otro ordenador pueden verse algo distintas."
 msgstr "Sartu gabeko letrak PDFa irekitzen duen ordenagailutik hartzen dira: beste ordenagailu batean zertxobait desberdin ikus daitezke."
 
+#: app/ui/help_topics.py
+msgid "Las líneas se rehacen solas, con la misma letra, tamaño y color, y lo que hay debajo baja o sube para dejar el hueco justo. Si prefieres que no se mueva, quita la marca de «Mover lo de debajo»."
+msgstr "Lerroak bakarrik berregiten dira, letra, tamaina eta kolore berekin, eta azpian dagoena jaitsi edo igo egiten da tarte egokia uzteko. Mugitzea nahi ez baduzu, kendu marka «Mugitu azpikoa» aukerari."
+
 #: app/ui/organize_dialogs.py
 msgid "Las notas y subrayados de las páginas quitadas se van con ellas. Deshacer (Ctrl+Z) las devuelve."
 msgstr "Kendutako orrialdeetako oharrak eta azpimarrak haiekin doaz. Desegin (Ctrl+Z) aukerak itzultzen ditu."
@@ -6508,8 +6533,8 @@ msgid "Las páginas escaneadas antes se conservan."
 msgstr "Lehenago eskaneatutako orrialdeak gordetzen dira."
 
 #: app/ui/help_topics.py
-msgid "Las páginas escaneadas son una foto: su texto no se puede cambiar."
-msgstr "Eskaneatutako orrialdeak argazki bat dira: beren testua ezin da aldatu."
+msgid "Las páginas escaneadas son una foto: su texto no se puede editar aquí. Reconócelo y usa «Pasar a Word»."
+msgstr "Eskaneatutako orrialdeak argazkiak dira: haien testua ezin da hemen editatu. Ezagutu eta erabili «Word-era pasatu»."
 
 #: app/ui/help_topics.py
 msgid "Las páginas escaneadas van como imagen: reconoce antes el texto para poder editarlas."
@@ -6744,6 +6769,10 @@ msgstr "Fitxategi bakoitza zer den barrutik begiratzen da, ez izenagatik: norbai
 #: app/ui/help_topics.py
 msgid "Lo que estaba encima de la imagen sigue encima, y el texto no se toca."
 msgstr "Irudiaren gainean zegoena gainean jarraitzen du, eta testua ez da ukitzen."
+
+#: app/ui/paragraph_editor.py
+msgid "Lo que hay debajo baja o sube para dejar el hueco justo, como en Word"
+msgstr "Azpian dagoena jaitsi edo igo egiten da tarte egokia uzteko, Word-en bezala"
 
 #: app/ui/signature_dialog.py
 msgid "Lo que se escribe"
@@ -7216,6 +7245,10 @@ msgstr "mugitu aldatu kolore tamaina ezabatu kopiatu itsatsi ohar"
 msgid "Mover el texto"
 msgstr "Mugitu testua"
 
+#: app/ui/paragraph_editor.py
+msgid "Mover lo de debajo"
+msgstr "Mugitu azpikoa"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Mover, cambiar de tamaño, quitar o sustituir una imagen del propio documento"
@@ -7323,6 +7356,10 @@ msgstr "Ez"
 #: app/core/error_log.py
 msgid "no"
 msgstr "ez"
+
+#: app/ui/main_window.py
+msgid "No cabe en esta página, así que no se ha cambiado nada. Acórtalo, haz sitio quitando algo de debajo o usa «Pasar a Word»."
+msgstr "Ez da orrialde honetan sartzen, beraz ez da ezer aldatu. Laburtu, egin lekua azpiko zerbait kenduz edo erabili «Word-era pasatu»."
 
 #: app/ui/main_window.py
 msgid "No cabe más margen: la página sería demasiado grande."
@@ -8297,6 +8334,10 @@ msgid "Para meter un archivo dentro del PDF, pulsa «Añadir…» o arrástralo 
 msgstr "Fitxategi bat PDFaren barruan sartzeko, sakatu «Gehitu…» edo arrastatu leihora. Gorde dokumentua barruan gera dadin."
 
 #: app/ui/help_topics.py
+msgid "Para mover un párrafo, arrástralo. Para quitarlo, haz clic en él y pulsa «Borrar». Con el punto de la derecha lo haces más ancho o más estrecho."
+msgstr "Paragrafo bat mugitzeko, arrastatu. Kentzeko, egin klik bertan eta sakatu «Ezabatu». Eskuineko puntuarekin zabalago edo estuago egiten duzu."
+
+#: app/ui/help_topics.py
 msgid "Para no numerar la portada, elige «Desde la 2» y que la primera lleve el número 1."
 msgstr "Azala ez zenbakitzeko, aukeratu «2.etik» eta lehenak 1 zenbakia eraman dezala."
 
@@ -8922,10 +8963,6 @@ msgid "Pulsa «Copiar», o el botón derecho → Copiar, y pégalo donde quieras
 msgstr "Sakatu «Kopiatu», edo eskuineko botoia → Kopiatu, eta itsatsi nahi duzun lekuan."
 
 #: app/ui/help_topics.py
-msgid "Pulsa «Corregir texto» (en Organizar, o con el botón derecho) y escribe cómo debe decir."
-msgstr "Sakatu «Zuzendu testua» (Antolatu atalean, edo eskuineko botoiarekin) eta idatzi nola esan behar duen."
-
-#: app/ui/help_topics.py
 msgid "Pulsa «Crear». Sale un PDF por fila en la carpeta; el documento no cambia."
 msgstr "Sakatu «Sortu». PDF bat ateratzen da errenkada bakoitzeko karpetan; dokumentua ez da aldatzen."
 
@@ -8952,6 +8989,10 @@ msgstr "Sakatu «Zatitu» eta aukeratu nola: orrialde-kopuru jakin batetik behin
 #: app/ui/help_topics.py
 msgid "Pulsa «Editar mis datos» para cambiar los datos guardados."
 msgstr "Sakatu «Editatu nire datuak» gordetako datuak aldatzeko."
+
+#: app/ui/help_topics.py
+msgid "Pulsa «Editar texto» (en Organizar, o con el botón derecho): cada párrafo del documento sale con un marco."
+msgstr "Sakatu «Editatu testua» (Antolatu atalean, edo eskuineko botoiarekin): dokumentuko paragrafo bakoitza marko batekin agertzen da."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Enviar por correo» (en Leer, junto a «Imprimir», o en el menú Archivo)."
@@ -9000,6 +9041,10 @@ msgstr "Sakatu «Gorde honela» eta aukeratu izena eta karpeta: kopia berri bat 
 #: app/ui/help_topics.py
 msgid "Pulsa «Guardar»: tus cambios se escriben en el mismo PDF."
 msgstr "Sakatu «Gorde»: zure aldaketak PDF berean idazten dira."
+
+#: app/ui/help_topics.py
+msgid "Pulsa «Hecho» o haz clic fuera. Guarda para que el cambio quede en el archivo."
+msgstr "Sakatu «Eginda» edo egin klik kanpoan. Gorde aldaketa fitxategian gera dadin."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Imprimir» y elige la impresora."
@@ -9275,6 +9320,18 @@ msgstr "{0} orrialdeak"
 msgid "Páginas:"
 msgstr "Orrialdeak:"
 
+#: app/ui/paragraph_editor.py
+msgid "Párrafo del documento"
+msgstr "Dokumentuko paragrafoa"
+
+#: app/ui/main_window.py
+msgid "Párrafo movido. Deshacer (Ctrl+Z) lo devuelve a su sitio."
+msgstr "Paragrafoa mugitu da. Desegin (Ctrl+Z) aukerak bere lekura itzultzen du."
+
+#: app/ui/main_window.py
+msgid "Párrafo quitado. Deshacer (Ctrl+Z) lo devuelve."
+msgstr "Paragrafoa kendu da. Desegin (Ctrl+Z) aukerak itzultzen du."
+
 #: app/ui/prepare_dialog.py
 msgid "Que no ocupe más de"
 msgstr "Ez dezala hartu hau baino gehiago:"
@@ -9376,6 +9433,10 @@ msgstr "Kendu hondoa (papera)"
 msgid "Quitar el fondo blanco"
 msgstr "Kendu hondo zuria"
 
+#: app/ui/paragraph_editor.py
+msgid "Quitar el párrafo de la página"
+msgstr "Kendu paragrafoa orrialdetik"
+
 #: app/ui/note_panel.py
 #: app/ui/text_editor.py
 msgid "Quitar el texto de la página"
@@ -9385,6 +9446,10 @@ msgstr "Kendu testua orrialdetik"
 #: app/ui/help_topics.py
 msgid "Quitar el último cambio (Ctrl+Z)"
 msgstr "Kendu azken aldaketa (Ctrl+Z)"
+
+#: app/ui/paragraph_tool.py
+msgid "Quitar este párrafo"
+msgstr "Kendu paragrafo hau"
 
 #: app/ui/pdf_view.py
 msgid "Quitar la imagen"
@@ -10003,10 +10068,6 @@ msgid "Se descarga, se comprueba, se instala y el programa vuelve con tus pesta�
 msgstr "Deskargatu, egiaztatu, instalatu egiten da eta programa zure fitxekin itzultzen da."
 
 #: app/ui/help_topics.py
-msgid "Se escribe con la misma letra, tamaño y color del documento, y el resto de la línea se ajusta solo: una línea justificada sigue llegando al margen y un título centrado sigue centrado."
-msgstr "Dokumentuaren letra, tamaina eta kolore berarekin idazten da, eta lerroaren gainerakoa berez doitzen da: lerro justifikatu batek marjinara iristen jarraitzen du eta erdiratutako izenburu batek erdiratuta jarraitzen du."
-
-#: app/ui/help_topics.py
 msgid "Se escriben en las propias páginas como texto normal: se ven igual en Adobe Reader, en el navegador y al imprimir."
 msgstr "Orrialdeetan bertan idazten dira testu arrunt gisa: berdin ikusten dira Adobe Readerren, nabigatzailean eta inprimatzean."
 
@@ -10189,10 +10250,6 @@ msgstr "Hautatu testua eta sakatu «Azpimarratu»."
 #: app/ui/help_topics.py
 msgid "Selecciona el texto y pulsa «Tachar»."
 msgstr "Hautatu testua eta sakatu «Marratu»."
-
-#: app/ui/help_topics.py
-msgid "Selecciona la palabra o la frase que quieres cambiar (doble clic elige una palabra). Tiene que estar en una sola línea."
-msgstr "Hautatu aldatu nahi duzun hitza edo esaldia (klik bikoitzak hitz bat aukeratzen du). Lerro bakarrean egon behar du."
 
 #: app/ui/main_window.py
 msgid "Selecciona primero el texto que quieres tapar."
@@ -10378,10 +10435,6 @@ msgstr "PDFak pasahitza badu, kopiak ez du eskatzen: egoitzek ez dituzte babestu
 msgid "Si el PDF tiene contraseña, la pide. La contraseña nunca se guarda."
 msgstr "PDFak pasahitza badu, eskatzen du. Pasahitza ez da inoiz gordetzen."
 
-#: app/ui/help_topics.py
-msgid "Si el texto nuevo no cabe en la línea, te lo dice y no cambia nada."
-msgstr "Testu berria lerroan sartzen ez bada, esaten dizu eta ez du ezer aldatzen."
-
 #: app/ui/recovery_dialog.py
 msgid "Si eliges «Ahora no», se conservan {0} en Archivo → Recuperar cambios descartados."
 msgstr "«Orain ez» aukeratzen baduzu, {0} gordetzen dira Fitxategia → Berreskuratu baztertutako aldaketak atalean."
@@ -10485,6 +10538,10 @@ msgstr "Office edo LibreOffice instalatuta badituzu, Word zaharra, Excel eta Pow
 #: app/ui/help_topics.py
 msgid "Si tienes un programa de correo como Outlook o Thunderbird, se abre un correo nuevo con el PDF ya adjunto y el nombre del documento como asunto: escribe a quién y pulsa «Enviar» en tu correo."
 msgstr "Outlook edo Thunderbird bezalako posta-programa bat baduzu, mezu berri bat irekitzen da PDFa erantsita eta dokumentuaren izena gai gisa: idatzi norentzat den eta sakatu «Bidali» zure postan."
+
+#: app/ui/help_topics.py
+msgid "Si tienes unas palabras seleccionadas, se abre su párrafo con ellas elegidas."
+msgstr "Hitz batzuk hautatuta badituzu, haien paragrafoa irekitzen da, hitz horiek aukeratuta."
 
 #: app/ui/help_topics.py
 msgid "Si tu escáner no aparece, enciéndelo y pulsa «Buscar». Sirve cualquier escáner que el Mac vea en Ajustes del Sistema → Impresoras y escáneres, como con la app «Captura de Imagen»."
@@ -10889,6 +10946,10 @@ msgstr "Baita fitxa baten gainean eskuineko botoiarekin ere → «Ikusi ondoan»
 #: app/ui/help_topics.py
 msgid "También funciona en la casilla de la página, abajo."
 msgstr "Beheko orrialde-laukian ere funtzionatzen du."
+
+#: app/ui/help_topics.py
+msgid "También funciona en las tablas (la fila crece si hace falta), en las listas y en los textos con fondo de color."
+msgstr "Tauletan ere badabil (errenkada hazi egiten da behar izanez gero), zerrendetan eta kolorezko hondoa duten testuetan."
 
 #: app/ui/help_topics.py
 msgid "También puedes arrastrar uno o varios PDF a la ventana: cada uno se abre en su pestaña."
@@ -11522,16 +11583,16 @@ msgid "vacías escaneo"
 msgstr "hutsak eskaneatzea"
 
 #: app/ui/settings_dialog.py
-msgid "Vale para los textos que escribes en la página, las notas, los campos de los formularios y «Corregir texto». Usa el corrector de Windows, el mismo de Word: funciona sin internet y ya conoce las palabras que le añadiste allí. Las que añadas aquí se guardan solo en este programa."
-msgstr "Orrialdean idazten dituzun testuetarako, oharretarako, formularioetako eremuetarako eta «Zuzendu testua» aukerarako balio du. Windows-en zuzentzailea erabiltzen du, Word-ena bera: internetik gabe dabil eta han erantsi zenizkion hitzak ezagutzen ditu jada. Hemen eransten dituzunak programa honetan bakarrik gordetzen dira."
+msgid "Vale para los textos que escribes en la página, las notas, los campos de los formularios y «Editar texto». Usa el corrector de Windows, el mismo de Word: funciona sin internet y ya conoce las palabras que le añadiste allí. Las que añadas aquí se guardan solo en este programa."
+msgstr "Orrialdean idazten dituzun testuetarako, oharretarako, formularioetako eremuetarako eta «Editatu testua» aukerarako balio du. Windows-en zuzentzailea erabiltzen du, Word-ena bera: internetik gabe dabil eta han erantsi zenizkion hitzak ezagutzen ditu jada. Hemen eransten dituzunak programa honetan bakarrik gordetzen dira."
 
 #: app/ui/settings_dialog.py
-msgid "Vale para los textos que escribes en la página, las notas, los campos de los formularios y «Corregir texto». Usa el corrector del Mac, el mismo de Pages y Mail: funciona sin internet y ya conoce las palabras que le enseñaste allí. Las que añadas aquí se guardan solo en este programa."
-msgstr "Orrialdean idazten dituzun testuetarako, oharretarako, formularioetako eremuetarako eta «Zuzendu testua» aukerarako balio du. Mac-en zuzentzailea erabiltzen du, Pages-ena eta Mail-ena bera: internetik gabe dabil eta han irakatsi zenizkion hitzak ezagutzen ditu jada. Hemen eransten dituzunak programa honetan bakarrik gordetzen dira."
+msgid "Vale para los textos que escribes en la página, las notas, los campos de los formularios y «Editar texto». Usa el corrector del Mac, el mismo de Pages y Mail: funciona sin internet y ya conoce las palabras que le enseñaste allí. Las que añadas aquí se guardan solo en este programa."
+msgstr "Orrialdean idazten dituzun testuetarako, oharretarako, formularioetako eremuetarako eta «Editatu testua» aukerarako balio du. Mac-en zuzentzailea erabiltzen du, Pages-ena eta Mail-ena bera: internetik gabe dabil eta han irakatsi zenizkion hitzak ezagutzen ditu jada. Hemen eransten dituzunak programa honetan bakarrik gordetzen dira."
 
 #: app/ui/settings_dialog.py
-msgid "Vale para los textos que escribes en la página, las notas, los campos de los formularios y «Corregir texto». Usa los diccionarios del sistema, los mismos de LibreOffice: funcionan sin internet. Las palabras que añadas aquí se guardan solo en este programa."
-msgstr "Orrialdean idazten dituzun testuetarako, oharretarako, formularioetako eremuetarako eta «Zuzendu testua» aukerarako balio du. Sistemaren hiztegiak erabiltzen ditu, LibreOfficerenak berak: internetik gabe dabiltza. Hemen eransten dituzun hitzak programa honetan bakarrik gordetzen dira."
+msgid "Vale para los textos que escribes en la página, las notas, los campos de los formularios y «Editar texto». Usa los diccionarios del sistema, los mismos de LibreOffice: funcionan sin internet. Las palabras que añadas aquí se guardan solo en este programa."
+msgstr "Orrialdean idazten dituzun testuetarako, oharretarako, formularioetako eremuetarako eta «Editatu testua» aukerarako balio du. Sistemaren hiztegiak erabiltzen ditu, LibreOfficerenak berak: internetik gabe dabiltza. Hemen eransten dituzun hitzak programa honetan bakarrik gordetzen dira."
 
 #: app/ui/help_topics.py
 msgid "validar verificar firma válida"
@@ -12509,6 +12570,10 @@ msgstr "«{1}» dokumentutik {0} ezabatu?\n\nFitxategia ez da aldatzen gorde art
 msgid "¿Papeles de una empresa? En «Editar mis datos» pulsa «Añadir empresa» y escribe la razón social, el CIF, el domicilio fiscal, el IBAN y el representante. Puedes tener varias: la tuya y otra que gestiones."
 msgstr "Enpresa baten paperak? «Editatu nire datuak» atalean sakatu «Gehitu enpresa» eta idatzi sozietatearen izena, IFK, egoitza fiskala, IBAN eta ordezkaria. Hainbat izan ditzakezu: zurea eta kudeatzen duzun beste bat."
 
+#: app/ui/help_topics.py
+msgid "¿Quieres cambiar el texto de un PDF como si fuese un Word? «Editar texto», haz clic en un párrafo y escribe."
+msgstr "PDF baten testua Word bat balitz bezala aldatu nahi duzu? «Editatu testua», egin klik paragrafo batean eta idatzi."
+
 #: app/ui/unsaved_dialog.py
 msgid "¿Quieres guardar los cambios de «{0}»?"
 msgstr "«{0}» dokumentuaren aldaketak gorde nahi dituzu?"
@@ -12544,10 +12609,6 @@ msgstr "Paperezko inprimaki bat edo eremurik gabeko PDF bat? «Sortu inprimakia�
 #: app/ui/help_topics.py
 msgid "¿Una copia para entregar? «Números y marca de agua» numera las páginas y le pone «COPIA» en diagonal."
 msgstr "Kopia bat entregatzeko? «Zenbakiak eta ur-marka» aukerak orrialdeak zenbakitzen ditu eta «KOPIA» jartzen dio diagonalean."
-
-#: app/ui/help_topics.py
-msgid "¿Una errata en el documento? Selecciónala y pulsa «Corregir texto»."
-msgstr "Akats bat dokumentuan? Hautatu eta sakatu «Zuzendu testua»."
 
 #: app/ui/help_topics.py
 msgid "¿Una factura electrónica en PDF? «Adjuntos» te enseña el XML que lleva dentro y lo guarda en una carpeta."

@@ -227,6 +227,7 @@ class TextEditor(QWidget):
 
     kind = notes.TEXT_BOX
     editable = True
+    line_step = LINE_STEP  # between the lines, of the size of the letter
 
     def __init__(
         self,
@@ -639,12 +640,16 @@ class TextEditor(QWidget):
         self.bigger_button.setEnabled(self.size < TEXT_SIZES[-1])
         tone = on_paper(self.color)
         accent = theme.colours().accent
-        paper = on_paper((1.0, 1.0, 1.0)).name() if self._covering else "transparent"
+        paper = self._paper()
         self.box.setStyleSheet(
             f"QFrame#textEditorBox {{ background: {paper}; border: 1px dashed {accent}; }}"
             f"QTextEdit#textEditorEdit {{ background: transparent; color: {tone.name()}; }}"
         )
         self._arrange()
+
+    def _paper(self) -> str:
+        """What is seen behind the letters."""
+        return on_paper((1.0, 1.0, 1.0)).name() if self._covering else "transparent"
 
     def set_covering(self, covering: bool) -> None:
         """Whether the frame hides the page under it (the old look of the text)."""
@@ -682,13 +687,26 @@ class TextEditor(QWidget):
             outer = min(outer, self.width_chosen)
         return (outer - 2 * notes.PADDING - 2) / notes.WIDTH_SLACK
 
+    def _shown_width(self, metrics: QFontMetricsF, step: float) -> int:
+        """How wide the text is on the screen."""
+        wrap = max(20, round(self._lines_width() * self._zoom))
+        if self.width_chosen > 0:
+            return wrap
+        text = self.edit.toPlainText()
+        longest = max((metrics.horizontalAdvance(line) for line in text.split("\n")), default=0)
+        return min(wrap, max(MIN_SHOWN_WIDTH, round(longest + step * 0.6)))
+
+    def _lift(self, metrics: QFontMetricsF) -> int:
+        """How much higher than its place on the page the first line is shown."""
+        return round(metrics.ascent() - FIRST_BASELINE * self.size * self._zoom)
+
     def _arrange(self) -> None:
         """Size and place every piece again: after typing, a new look or a move."""
         if self._done:
             return
         font = self._screen_font()
         metrics = QFontMetricsF(font)
-        step = max(1.0, LINE_STEP * self.size * self._zoom)
+        step = max(1.0, self.line_step * self.size * self._zoom)
         self.edit.blockSignals(True)
         self.edit.shown_font = font
         self.edit.document().setDefaultFont(font)
@@ -708,13 +726,7 @@ class TextEditor(QWidget):
             cursor.endEditBlock()
         self.edit.blockSignals(False)
 
-        wrap = max(20, round(self._lines_width() * self._zoom))
-        if self.width_chosen > 0:
-            shown = wrap
-        else:
-            text = self.edit.toPlainText()
-            longest = max((metrics.horizontalAdvance(line) for line in text.split("\n")), default=0)
-            shown = min(wrap, max(MIN_SHOWN_WIDTH, round(longest + step * 0.6)))
+        shown = self._shown_width(metrics, step)
         self.edit.setFixedWidth(shown)
         self.edit.document().setTextWidth(shown)
         lines = max(1, round(self.edit.document().size().height() / step))
@@ -722,7 +734,7 @@ class TextEditor(QWidget):
         self.edit.setFixedHeight(high)
 
         # The first line of the PDF sits FIRST_BASELINE below the top of the box.
-        lift = round(metrics.ascent() - FIRST_BASELINE * self.size * self._zoom)
+        lift = self._lift(metrics)
         box = QRect(
             self._origin.x() - INSET,
             self._origin.y() - INSET - lift,

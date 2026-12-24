@@ -663,6 +663,16 @@ def _serve(connection: Connection) -> None:
                     except Exception:
                         found = []
                     connection.send(("page_images", token, ask_id, (number, found)))
+            elif kind == "page_paragraphs":
+                _, ask_token, ask_id, number = message
+                if ask_token == token and doc is not None:
+                    try:
+                        from app.core.paragraphs import page_paragraphs
+
+                        found, why = page_paragraphs(doc, number)
+                    except Exception:
+                        found, why = [], ""
+                    connection.send(("page_paragraphs", token, ask_id, (number, found, why)))
             elif kind == "form_design":
                 _, ask_token, ask_id, what, number = message
                 if ask_token == token and doc is not None:
@@ -919,12 +929,15 @@ class RenderService:
         on_page_copy: Callable[[int, object], None] | None = None,
         on_page_images: Callable[[int, object], None] | None = None,
         on_form_design: Callable[[int, object], None] | None = None,
+        on_page_paragraphs: Callable[[int, object], None] | None = None,
     ) -> None:
         _LIVE_SERVICES.add(self)
         self._on_form_design = on_form_design or (lambda ask_id, found: None)
         self._design_id = 0
         self._on_page_images = on_page_images or (lambda ask_id, found: None)
         self._images_id = 0
+        self._on_page_paragraphs = on_page_paragraphs or (lambda ask_id, found: None)
+        self._paragraphs_id = 0
         self._on_page_copy = on_page_copy or (lambda ask_id, found: None)
         self._copy_id = 0
         self._on_blank_pages = on_blank_pages or (lambda ask_id, found: None)
@@ -1214,6 +1227,20 @@ class RenderService:
                 self._reopen()
             self._send(("page_images", self._token, self._images_id, int(page)))
             return self._images_id
+
+    def ask_page_paragraphs(self, page: int) -> int:
+        """Ask for the paragraphs of a page (``app.core.paragraphs``): they
+        arrive in ``on_page_paragraphs`` as (page, [PageParagraph, …], why
+        there are none)."""
+        with self._lock:
+            self._paragraphs_id += 1
+            if self._path is None:
+                self._tell(self._on_page_paragraphs, self._paragraphs_id, (page, [], ""))
+                return self._paragraphs_id
+            if self._ensure_started():
+                self._reopen()
+            self._send(("page_paragraphs", self._token, self._paragraphs_id, int(page)))
+            return self._paragraphs_id
 
     def ask_form_design(self, what: str, page: int) -> int:
         """Ask, for «Crear formulario», for the fields of a page ("fields":
@@ -1621,6 +1648,8 @@ class RenderService:
                 self._tell(self._on_page_copy, message[2], message[3])
             elif kind == "page_images":
                 self._tell(self._on_page_images, message[2], message[3])
+            elif kind == "page_paragraphs":
+                self._tell(self._on_page_paragraphs, message[2], message[3])
             elif kind == "form_design":
                 self._tell(self._on_form_design, message[2], message[3])
             elif kind == "attachments_exported":

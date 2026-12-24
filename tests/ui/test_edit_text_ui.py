@@ -1,0 +1,233 @@
+"""Tests for «Editar texto» in the window: click in a paragraph and write,
+drag it, take it away, and what is said when it cannot be done."""
+
+import shutil
+
+import pymupdf
+import pytest
+from PySide6.QtCore import QPoint, Qt
+from PySide6.QtTest import QTest
+
+from app.core import text_edit
+from app.core.paragraphs import EditParagraph
+from app.ui.features import search_features
+from app.ui.main_window import Mode
+from app.ui.paragraph_editor import ParagraphEditor
+from app.ui.paragraph_tool import SETTING
+from app.ui.pdf_view import PARAGRAPH_TOOL
+
+FIRST = "El primer párrafo habla de la reunión y ocupa dos líneas en esta página de prueba."
+SECOND = "El segundo párrafo va debajo."
+
+
+@pytest.fixture(autouse=True)
+def no_fonts_of_this_computer(monkeypatch):
+    monkeypatch.setattr(text_edit, "font_folders", lambda: [])
+
+
+@pytest.fixture
+def opened(window, tmp_path, wait_until):
+    window.show_problem_dialogs = False
+    path = tmp_path / "carta.pdf"
+    with pymupdf.open() as doc:
+        page = doc.new_page(width=400, height=500)
+        page.insert_textbox((50, 60, 350, 200), FIRST, fontsize=12)
+        page.insert_text((50, 130), SECOND, fontsize=12)
+        doc.new_page(width=400, height=500)
+        doc.save(path)
+    assert window.open_document(path)
+    view = window.pdf_view
+    wait_until(lambda: 0 in view.cached_pages() and 0 in view._texts)
+    return view, path
+
+
+def take(window, view, wait_until) -> None:
+    window.set_mode(Mode.ORGANIZE)
+    window.feature_actions["edit_text"].trigger()
+    assert view.markup_tool == PARAGRAPH_TOOL
+    wait_until(lambda: view.paragraph_tool.of(0))
+
+
+def settle(view, wait_until) -> None:
+    wait_until(lambda: not view._changing and not view.saving)
+    wait_until(lambda: view.paragraph_tool.of(0) is not None)
+
+
+def texts(view) -> list[str]:
+    return [one.text for one in view.paragraph_tool.of(0)]
+
+
+def place(view, x: float, y: float, page: int = 0) -> QPoint:
+    zoom = view._render_zoom()
+    return QPoint(
+        view._to_units(view._page_left(page) + x * zoom),
+        view._to_units(view._tops[page] - view._scroll_y() + y * zoom),
+    )
+
+
+def middle(view, index: int) -> QPoint:
+    x0, y0, x1, _y1 = view.paragraph_tool.of(0)[index].box
+    return place(view, (x0 + x1) / 2, y0 + 5)
+
+
+def click(view, point: QPoint) -> None:
+    QTest.mouseClick(view.viewport(), Qt.MouseButton.LeftButton, pos=point)
+
+
+def write(editor, text: str) -> None:
+    editor.edit.selectAll()
+    editor.edit.insertPlainText(text)
+
+
+def test_a_click_writes_in_a_paragraph(window, opened, wait_until):
+    view, path = opened
+    take(window, view, wait_until)
+    assert texts(view) == [FIRST, SECOND]
+    before = view.paragraph_tool.of(0)[1].box
+    click(view, middle(view, 0))
+    editor = view.note_panel
+    assert isinstance(editor, ParagraphEditor)
+    assert editor.text == FIRST
+    assert 0 < editor.edit.textCursor().position() < len(FIRST), "the caret, where the click was"
+    longer = FIRST + " Y ahora tiene bastante más texto que antes, para que ocupe tres o cuatro."
+    write(editor, longer)
+    editor.save()
+    settle(view, wait_until)
+    assert "Texto cambiado" in window.statusBar().currentMessage()
+    assert texts(view) == [longer, SECOND]
+    assert view.paragraph_tool.of(0)[1].box[1] > before[1] + 10, "it made room"
+    assert view.modified and view.breaks_signatures
+    assert view.undo()
+    settle(view, wait_until)
+    assert texts(view) == [FIRST, SECOND]
+    assert view.redo()
+    settle(view, wait_until)
+    assert window.save_document()
+    settle(view, wait_until)
+    with pymupdf.open(path) as doc:
+        assert "tres o cuatro" in doc[0].get_text()
+
+
+def test_it_is_dragged_and_taken_away(window, opened, wait_until):
+    view, _path = opened
+    take(window, view, wait_until)
+    before = view.paragraph_tool.of(0)[1].box
+    start = middle(view, 1)
+    end = start + QPoint(0, round(100 * view._zoom))
+    QTest.mousePress(view.viewport(), Qt.MouseButton.LeftButton, pos=start)
+    QTest.mouseMove(view.viewport(), start + QPoint(0, 20))
+    QTest.mouseMove(view.viewport(), end)
+    QTest.mouseRelease(view.viewport(), Qt.MouseButton.LeftButton, pos=end)
+    assert view.note_panel is None
+    settle(view, wait_until)
+    assert "movido" in window.statusBar().currentMessage()
+    assert view.paragraph_tool.of(0)[1].box[1] == pytest.approx(before[1] + 100, abs=3)
+    click(view, middle(view, 1))
+    view.note_panel.remove_button.click()
+    settle(view, wait_until)
+    assert "quitado" in window.statusBar().currentMessage()
+    assert texts(view) == [FIRST]
+
+
+def test_a_click_in_another_paragraph_keeps_the_first(window, opened, wait_until):
+    view, _path = opened
+    take(window, view, wait_until)
+    click(view, middle(view, 0))
+    write(view.note_panel, "Ahora es corto.")
+    click(view, middle(view, 1))
+    wait_until(lambda: isinstance(view.note_panel, ParagraphEditor))
+    assert view.note_panel.text == SECOND
+    assert texts(view)[0] == "Ahora es corto."
+    view.note_panel.cancel()
+
+
+def test_the_words_selected_open_their_paragraph(window, opened, wait_until):
+    view, _path = opened
+    text = "".join(view._texts[0].chars)
+    at = text.index("reunión")
+    view.select((0, at), (0, at + len("reunión")))
+    menu = view.context_menu(view.viewport().rect().center())
+    next(action for action in menu.actions() if action.text() == "Editar texto").trigger()
+    wait_until(lambda: isinstance(view.note_panel, ParagraphEditor))
+    assert view.note_panel.edit.textCursor().selectedText() == "reunión"
+    view.note_panel.cancel()
+    assert not view.modified
+
+
+def test_what_does_not_fit_comes_back_to_be_changed(window, opened, wait_until):
+    view, _path = opened
+    take(window, view, wait_until)
+    click(view, middle(view, 0))
+    long = " ".join([FIRST] * 30)
+    write(view.note_panel, long)
+    view.note_panel.save()
+    wait_until(lambda: isinstance(view.note_panel, ParagraphEditor))
+    assert "Pasar a Word" in window.statusBar().currentMessage()
+    assert view.note_panel.text == long, "what was written is not lost"
+    view.note_panel.cancel()
+    assert not view.modified
+
+
+def test_what_lies_under_it_can_be_left_alone(window, opened, wait_until, settings):
+    view, _path = opened
+    take(window, view, wait_until)
+    before = view.paragraph_tool.of(0)[1].box
+    click(view, middle(view, 0))
+    view.note_panel.flow_box.setChecked(False)
+    assert settings.get(SETTING) is False
+    write(view.note_panel, "Corto.")
+    view.note_panel.save()
+    settle(view, wait_until)
+    assert view.paragraph_tool.of(0)[1].box == pytest.approx(before, abs=0.1)
+
+
+def test_a_page_without_text_says_so(window, opened, wait_until):
+    view, _path = opened
+    take(window, view, wait_until)
+    view.scroll_to_page(1)
+    wait_until(lambda: view.paragraph_tool.of(1) == [])
+    click(view, place(view, 200, 60, page=1))
+    assert "no hay texto" in window.statusBar().currentMessage()
+
+
+def test_a_scanned_page_recommends_word(window, sample, tmp_path, wait_until):
+    path = tmp_path / "escaneado.pdf"
+    shutil.copy(sample("escaneado.pdf"), path)
+    assert window.open_document(path)
+    view = window.pdf_view
+    wait_until(lambda: 0 in view.cached_pages())
+    window.feature_actions["edit_text"].trigger()
+    wait_until(lambda: view.paragraph_tool.of(0) == [])
+    click(view, place(view, 200, 200))
+    assert "Pasar a Word" in window.statusBar().currentMessage()
+
+
+def test_what_is_being_written_survives_a_power_cut(window, opened, wait_until):
+    view, _path = opened
+    take(window, view, wait_until)
+    click(view, middle(view, 1))
+    write(view.note_panel, "A medio escribir")
+    draft = view.draft_order()
+    assert isinstance(draft, EditParagraph) and draft.text == "A medio escribir"
+    assert not view.modified, "a draft is not a change"
+    view.note_panel.cancel()
+
+
+def test_the_button_again_leaves_it(window, opened, wait_until):
+    view, _path = opened
+    take(window, view, wait_until)
+    click(view, middle(view, 1))
+    write(view.note_panel, "Se queda escrito.")
+    window.feature_actions["edit_text"].trigger()
+    assert view.markup_tool == ""
+    assert view.note_panel is None
+    wait_until(lambda: view.modified)
+
+
+@pytest.mark.parametrize(
+    "words",
+    ["editar texto", "editar pdf", "borrar texto", "quitar texto", "mover texto",
+     "cambiar texto", "corregir texto", "modificar pdf", "borrar párrafo"],
+)  # fmt: skip
+def test_it_is_found_with_everyday_words(words):
+    assert search_features(words)[0].id == "edit_text"

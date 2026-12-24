@@ -238,7 +238,11 @@ que el OCR es una pieza central y se hace antes de las herramientas de estudio.
   o cambiado (p. ej. cuando se modifica una ley del temario).
 
 ### Fase 6 – Editar el texto original
-- Corregir o sustituir texto del documento, empezando por cambios puntuales.
+- **Editar texto por párrafos, como en Word** (pedido por Julen el 24/12/2026): se hace
+  clic en un párrafo y se escribe en la propia página; se arrastra para moverlo y se
+  borra; lo de debajo se recoloca. Tiene que servir para cualquier persona y cualquier
+  documento. Lo que de verdad no se pueda (páginas escaneadas, pasar texto de una
+  página a otra), se dice y se recomienda «Pasar a Word».
 
 ### Trabajo de oficina (decidido el 29/11/2026)
 El programa también es para quien lo usa en el trabajo (empresas, consignatarias,
@@ -341,8 +345,10 @@ ver «Trabajo de oficina».)
   y enlaces no se muevan.
 - Por eso las pruebas de cada función que guarda algo incluyen abrir el resultado en
   Edge y en Adobe y comparar.
-- Corregir texto (Fase 6) escribe con la fuente del propio documento. Como los PDF
+- Editar texto (Fase 6) escribe con la fuente del propio documento. Como los PDF
   suelen guardar la fuente solo con las letras usadas, una letra que el documento
   no usa se toma de la misma fuente de Windows (que se mete entera en el PDF) o de
   la estándar más parecida. El texto nuevo se pone entre las órdenes de dibujo de
   la página, detrás del texto que lo precede, para que todos lo lean en su sitio.
+  Lo que se mueve para dejar sitio se mueve en su lugar entre esas mismas órdenes: el
+  resultado es un PDF normal, sin anotaciones ni parches blancos encima.

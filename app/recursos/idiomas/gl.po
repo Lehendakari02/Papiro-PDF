@@ -1978,6 +1978,10 @@ msgid "Cada página del PDF &empieza una página de Word"
 msgstr "Cada páxina do PDF &comeza unha páxina de Word"
 
 #: app/ui/help_topics.py
+msgid "Cada página se edita por separado: si el texto ya no cabe en ella, te lo dice y no cambia nada. Para rehacer un documento entero, mejor «Pasar a Word»."
+msgstr "Cada páxina edítase por separado: se o texto xa non cabe nela, dicho e non cambia nada. Para refacer un documento enteiro, mellor «Pasar a Word»."
+
+#: app/ui/help_topics.py
 msgid "Cada página se hace más grande o más pequeña sin deformarse y se centra en el papel; las tumbadas siguen tumbadas."
 msgstr "Cada páxina faise máis grande ou máis pequena sen deformarse e céntrase no papel; as deitadas seguen deitadas."
 
@@ -2092,13 +2096,13 @@ msgstr "Cambiar os teus datos ou engadir os dunha empresa (CIF, IBAN, representa
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "Cambiar una palabra o una frase del propio documento"
-msgstr "Cambiar unha palabra ou unha frase do propio documento"
+msgid "Cambiar unas páginas por las de otro PDF, como una hoja firmada y escaneada"
+msgstr "Cambiar unhas páxinas polas doutro PDF, como unha folla asinada e escaneada"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "Cambiar unas páginas por las de otro PDF, como una hoja firmada y escaneada"
-msgstr "Cambiar unhas páxinas polas doutro PDF, como unha folla asinada e escaneada"
+msgid "Cambiar, borrar o mover el texto del propio documento, como en Word"
+msgstr "Cambiar, borrar ou mover o texto do propio documento, como en Word"
 
 #: app/ui/form_bar.py
 #: app/ui/series_dialog.py
@@ -2772,20 +2776,6 @@ msgid "Copias"
 msgstr "Copias"
 
 #: app/ui/features.py
-msgid "Corregir"
-msgstr "Corrixir"
-
-#: app/ui/features.py
-#: app/ui/help_topics.py
-#: app/ui/main_window.py
-msgid "Corregir texto"
-msgstr "Corrixir texto"
-
-#: app/ui/pdf_view.py
-msgid "Corregir texto…"
-msgstr "Corrixir texto…"
-
-#: app/ui/features.py
 msgid "Correo"
 msgstr "Correo"
 
@@ -3092,6 +3082,10 @@ msgstr "Deixar de velo ao lado (o documento segue aberto na súa lapela)"
 #: app/ui/versions_dialog.py
 msgid "Dejar el documento como estaba en esa versión"
 msgstr "Deixar o documento como estaba nesa versión"
+
+#: app/ui/paragraph_editor.py
+msgid "Dejar el párrafo así (Ctrl+Intro)"
+msgstr "Deixar o parágrafo así (Ctrl+Intro)"
 
 #: app/ui/text_editor.py
 msgid "Dejar el texto en la página (Ctrl+Intro)"
@@ -3565,15 +3559,6 @@ msgstr "E&scáner:"
 msgid "Editar"
 msgstr "Editar"
 
-#: app/ui/help_topics.py
-msgid "editar cambiar palabra errata error fecha nombre modificar sustituir reemplazar"
-msgstr "editar cambiar palabra gralla erro data nome modificar substituír reemprazar"
-
-#: app/ui/features.py
-#: app/ui/help_topics.py
-msgid "editar cambiar texto original palabra errata error modificar sustituir reemplazar"
-msgstr "editar cambiar texto orixinal palabra gralla erro modificar substituír reemprazar"
-
 #: app/ui/pdf_view.py
 msgid "Editar el texto…"
 msgstr "Editar o texto…"
@@ -3595,6 +3580,22 @@ msgstr "Editar os meus datos"
 #: app/ui/main_window.py
 msgid "Editar mis datos…"
 msgstr "Editar os meus datos…"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "editar pdf cambiar modificar corregir texto original párrafo palabra frase errata error sustituir reemplazar borrar quitar eliminar mover escribir word"
+msgstr "editar pdf cambiar modificar corrixir texto orixinal parágrafo palabra frase gralla errata erro substituír reemprazar borrar quitar eliminar mover escribir word"
+
+#: app/ui/help_topics.py
+msgid "editar pdf cambiar palabra párrafo errata error fecha nombre modificar sustituir reemplazar borrar quitar eliminar mover word"
+msgstr "editar pdf cambiar palabra parágrafo gralla errata erro data nome modificar substituír reemprazar borrar quitar eliminar mover word"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+#: app/ui/main_window.py
+#: app/ui/pdf_view.py
+msgid "Editar texto"
+msgstr "Editar texto"
 
 #: app/ui/about_dialog.py
 msgid "Editor de PDF gratuito y libre. Tus documentos no salen de tu ordenador: sin cuentas, sin anuncios y sin enviar datos."
@@ -3855,6 +3856,10 @@ msgstr "O selo só se garda neste ordenador, nunca se envía."
 #: app/ui/about_dialog.py
 msgid "El texto completo de cada licencia"
 msgstr "O texto completo de cada licenza"
+
+#: app/ui/main_window.py
+msgid "El texto de esta página está girado: selecciona las palabras que quieras cambiar y pulsa «Editar texto»."
+msgstr "O texto desta páxina está xirado: selecciona as palabras que queiras cambiar e preme «Editar texto»."
 
 #: app/ui/main_window.py
 msgid "El texto elegido ya no está ahí: vuelve a seleccionarlo."
@@ -4227,6 +4232,10 @@ msgstr "No menú Ver, preme «Xirar vista»: as páxinas xíranse só na pantall
 #: app/ui/main_window.py
 msgid "En esta página no hay imágenes que se puedan cambiar (puede que formen parte de un dibujo)."
 msgstr "Nesta páxina non hai imaxes que se poidan cambiar (pode que formen parte dun debuxo)."
+
+#: app/ui/main_window.py
+msgid "En esta página no hay texto que editar. Para escribir algo nuevo, usa «Cuadro de texto»."
+msgstr "Nesta páxina non hai texto que editar. Para escribir algo novo, usa «Caixa de texto»."
 
 #: app/ui/help_topics.py
 msgid "En facturas y formularios con sumas, los totales se calculan al rellenar."
@@ -4703,6 +4712,10 @@ msgstr "escribir apuntamento"
 msgid "Escribir en cualquier parte, también en documentos escaneados o sin campos"
 msgstr "Escribir en calquera parte, tamén en documentos escaneados ou sen campos"
 
+#: app/ui/paragraph_tool.py
+msgid "Escribir en este párrafo"
+msgstr "Escribir neste parágrafo"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Escribir en los campos de un formulario, marcar casillas y elegir (Tab: el siguiente)"
@@ -4747,8 +4760,8 @@ msgid "Ese PDF es una copia: para conservarlo con tus cambios, «Guardar» o «G
 msgstr "Ese PDF é unha copia: para conservalo cos teus cambios, «Gardar» ou «Gardar como» gárdao xunto ao orixinal, co mesmo nome e «.pdf»."
 
 #: app/ui/main_window.py
-msgid "Ese texto está inclinado o en vertical: no se puede corregir."
-msgstr "Ese texto está inclinado ou en vertical: non se pode corrixir."
+msgid "Ese texto está inclinado o en vertical: no se puede editar."
+msgstr "Ese texto está inclinado ou en vertical: non se pode editar."
 
 #: app/ui/main_window.py
 msgid "Ese texto no está en el documento: no se ha tapado nada."
@@ -4810,6 +4823,10 @@ msgstr "Esta lista ten varias opcións escollidas e este programa aínda non sab
 #: app/ui/translate_panel.py
 msgid "Esta página"
 msgstr "Esta páxina"
+
+#: app/ui/main_window.py
+msgid "Esta página es una foto (escaneada): su texto no se puede editar aquí. Reconoce el texto y usa «Pasar a Word», o tapa lo que sobra y escribe encima."
+msgstr "Esta páxina é unha foto (escaneada): o seu texto non se pode editar aquí. Recoñece o texto e usa «Pasar a Word», ou tapa o que sobra e escribe enriba."
 
 #: app/ui/main_window.py
 msgid "Esta página es una imagen (un escaneado): no tiene texto que seleccionar. Prueba «Reconocer texto» en el modo Anotar."
@@ -5509,10 +5526,6 @@ msgid "Guarda el sello de tu empresa una vez y ponlo con un clic, sin fondo."
 msgstr "Garda o selo da túa empresa unha vez e ponno cun clic, sen fondo."
 
 #: app/ui/help_topics.py
-msgid "Guarda para que el cambio quede en el archivo."
-msgstr "Garda para que o cambio quede no ficheiro."
-
-#: app/ui/help_topics.py
 msgid "Guarda para que quede borrado en el archivo."
 msgstr "Garda para que quede borrado no ficheiro."
 
@@ -5850,6 +5863,10 @@ msgstr "Fai clic no que puxeches: queda escollido, cun marco e tiradores."
 msgid "Haz clic en un campo para elegirlo: arrástralo, tira de una esquina o pulsa Intro para cambiarlo."
 msgstr "Fai clic nun campo para escollelo: arrástrao, tira dunha esquina ou preme Intro para cambialo."
 
+#: app/ui/main_window.py
+msgid "Haz clic en un párrafo para escribir en él, o arrástralo para moverlo (Esc: dejarlo)."
+msgstr "Fai clic nun parágrafo para escribir nel, ou arrástrao para movelo (Esc: deixalo)."
+
 #: app/ui/help_topics.py
 msgid "Haz clic en un subrayado para cambiarle el color sin hacerlo otra vez."
 msgstr "Fai clic nun subliñado para cambiarlle a cor sen facelo outra vez."
@@ -5861,6 +5878,10 @@ msgstr "Fai clic nunha imaxe para escollela: arrástraa, tira dunha esquina, Sup
 #: app/ui/help_topics.py
 msgid "Haz clic en una para elegirla. Arrástrala para moverla, o tira de una esquina para hacerla más grande o más pequeña (con Mayús, sin guardar la proporción). No se sale de la página: se para en el borde."
 msgstr "Fai clic nunha para escollela. Arrástraa para movela, ou tira dunha esquina para facela máis grande ou máis pequena (con Maiús, sen gardar a proporción). Non se sae da páxina: párase no bordo."
+
+#: app/ui/help_topics.py
+msgid "Haz clic en uno y escribe directamente en la página: cambia, añade o borra lo que quieras."
+msgstr "Fai clic nun e escribe directamente na páxina: cambia, engade ou borra o que queiras."
 
 #: app/ui/help_topics.py
 msgid "Haz lo mismo con las iniciales."
@@ -6459,6 +6480,10 @@ msgstr "As imaxes deixáronse a {0} ppp para que caiba."
 msgid "Las letras no incluidas se toman del ordenador que abre el PDF: en otro ordenador pueden verse algo distintas."
 msgstr "As letras non incluídas tómanse do ordenador que abre o PDF: noutro ordenador poden verse algo distintas."
 
+#: app/ui/help_topics.py
+msgid "Las líneas se rehacen solas, con la misma letra, tamaño y color, y lo que hay debajo baja o sube para dejar el hueco justo. Si prefieres que no se mueva, quita la marca de «Mover lo de debajo»."
+msgstr "As liñas refanse soas, coa mesma letra, tamaño e cor, e o que hai debaixo baixa ou sobe para deixar o oco xusto. Se prefires que non se mova, quita a marca de «Mover o de debaixo»."
+
 #: app/ui/organize_dialogs.py
 msgid "Las notas y subrayados de las páginas quitadas se van con ellas. Deshacer (Ctrl+Z) las devuelve."
 msgstr "As notas e subliñados das páxinas quitadas vanse con elas. Desfacer (Ctrl+Z) devólveas."
@@ -6508,8 +6533,8 @@ msgid "Las páginas escaneadas antes se conservan."
 msgstr "As páxinas escaneadas antes consérvanse."
 
 #: app/ui/help_topics.py
-msgid "Las páginas escaneadas son una foto: su texto no se puede cambiar."
-msgstr "As páxinas escaneadas son unha foto: o seu texto non se pode cambiar."
+msgid "Las páginas escaneadas son una foto: su texto no se puede editar aquí. Reconócelo y usa «Pasar a Word»."
+msgstr "As páxinas escaneadas son unha foto: o seu texto non se pode editar aquí. Recoñéceo e usa «Pasar a Word»."
 
 #: app/ui/help_topics.py
 msgid "Las páginas escaneadas van como imagen: reconoce antes el texto para poder editarlas."
@@ -6744,6 +6769,10 @@ msgstr "O que é cada ficheiro mírase por dentro, non polo nome: un Word que al
 #: app/ui/help_topics.py
 msgid "Lo que estaba encima de la imagen sigue encima, y el texto no se toca."
 msgstr "O que estaba enriba da imaxe segue enriba, e o texto non se toca."
+
+#: app/ui/paragraph_editor.py
+msgid "Lo que hay debajo baja o sube para dejar el hueco justo, como en Word"
+msgstr "O que hai debaixo baixa ou sobe para deixar o oco xusto, como en Word"
 
 #: app/ui/signature_dialog.py
 msgid "Lo que se escribe"
@@ -7216,6 +7245,10 @@ msgstr "mover cambiar cor tamaño borrar copiar pegar anotación"
 msgid "Mover el texto"
 msgstr "Mover o texto"
 
+#: app/ui/paragraph_editor.py
+msgid "Mover lo de debajo"
+msgstr "Mover o de debaixo"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Mover, cambiar de tamaño, quitar o sustituir una imagen del propio documento"
@@ -7323,6 +7356,10 @@ msgstr "Non"
 #: app/core/error_log.py
 msgid "no"
 msgstr "non"
+
+#: app/ui/main_window.py
+msgid "No cabe en esta página, así que no se ha cambiado nada. Acórtalo, haz sitio quitando algo de debajo o usa «Pasar a Word»."
+msgstr "Non cabe nesta páxina, así que non se cambiou nada. Acúrtao, fai sitio quitando algo de debaixo ou usa «Pasar a Word»."
 
 #: app/ui/main_window.py
 msgid "No cabe más margen: la página sería demasiado grande."
@@ -8297,6 +8334,10 @@ msgid "Para meter un archivo dentro del PDF, pulsa «Añadir…» o arrástralo 
 msgstr "Para meter un ficheiro dentro do PDF, preme «Engadir…» ou arrástrao á xanela. Garda o documento para que quede dentro."
 
 #: app/ui/help_topics.py
+msgid "Para mover un párrafo, arrástralo. Para quitarlo, haz clic en él y pulsa «Borrar». Con el punto de la derecha lo haces más ancho o más estrecho."
+msgstr "Para mover un parágrafo, arrástrao. Para quitalo, fai clic nel e preme «Borrar». Co punto da dereita failo máis ancho ou máis estreito."
+
+#: app/ui/help_topics.py
 msgid "Para no numerar la portada, elige «Desde la 2» y que la primera lleve el número 1."
 msgstr "Para non numerar a portada, escolle «Desde a 2» e que a primeira leve o número 1."
 
@@ -8922,10 +8963,6 @@ msgid "Pulsa «Copiar», o el botón derecho → Copiar, y pégalo donde quieras
 msgstr "Preme «Copiar», ou o botón dereito → Copiar, e pégao onde queiras."
 
 #: app/ui/help_topics.py
-msgid "Pulsa «Corregir texto» (en Organizar, o con el botón derecho) y escribe cómo debe decir."
-msgstr "Preme «Corrixir texto» (en Organizar, ou co botón dereito) e escribe como debe dicir."
-
-#: app/ui/help_topics.py
 msgid "Pulsa «Crear». Sale un PDF por fila en la carpeta; el documento no cambia."
 msgstr "Preme «Crear». Sae un PDF por fila no cartafol; o documento non cambia."
 
@@ -8952,6 +8989,10 @@ msgstr "Preme «Dividir» e escolle como: cada certo número de páxinas, por p�
 #: app/ui/help_topics.py
 msgid "Pulsa «Editar mis datos» para cambiar los datos guardados."
 msgstr "Preme «Editar os meus datos» para cambiar os datos gardados."
+
+#: app/ui/help_topics.py
+msgid "Pulsa «Editar texto» (en Organizar, o con el botón derecho): cada párrafo del documento sale con un marco."
+msgstr "Preme «Editar texto» (en Organizar, ou co botón dereito): cada parágrafo do documento sae cun marco."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Enviar por correo» (en Leer, junto a «Imprimir», o en el menú Archivo)."
@@ -9000,6 +9041,10 @@ msgstr "Preme «Gardar como» e escolle nome e cartafol: créase unha copia nova
 #: app/ui/help_topics.py
 msgid "Pulsa «Guardar»: tus cambios se escriben en el mismo PDF."
 msgstr "Preme «Gardar»: os teus cambios escríbense no mesmo PDF."
+
+#: app/ui/help_topics.py
+msgid "Pulsa «Hecho» o haz clic fuera. Guarda para que el cambio quede en el archivo."
+msgstr "Preme «Feito» ou fai clic fóra. Garda para que o cambio quede no ficheiro."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Imprimir» y elige la impresora."
@@ -9275,6 +9320,18 @@ msgstr "Páxinas {0}"
 msgid "Páginas:"
 msgstr "Páxinas:"
 
+#: app/ui/paragraph_editor.py
+msgid "Párrafo del documento"
+msgstr "Parágrafo do documento"
+
+#: app/ui/main_window.py
+msgid "Párrafo movido. Deshacer (Ctrl+Z) lo devuelve a su sitio."
+msgstr "Parágrafo movido. Desfacer (Ctrl+Z) devólveo ao seu sitio."
+
+#: app/ui/main_window.py
+msgid "Párrafo quitado. Deshacer (Ctrl+Z) lo devuelve."
+msgstr "Parágrafo quitado. Desfacer (Ctrl+Z) devólveo."
+
 #: app/ui/prepare_dialog.py
 msgid "Que no ocupe más de"
 msgstr "Que non ocupe máis de"
@@ -9376,6 +9433,10 @@ msgstr "Quitar o fondo (o papel)"
 msgid "Quitar el fondo blanco"
 msgstr "Quitar o fondo branco"
 
+#: app/ui/paragraph_editor.py
+msgid "Quitar el párrafo de la página"
+msgstr "Quitar o parágrafo da páxina"
+
 #: app/ui/note_panel.py
 #: app/ui/text_editor.py
 msgid "Quitar el texto de la página"
@@ -9385,6 +9446,10 @@ msgstr "Quitar o texto da páxina"
 #: app/ui/help_topics.py
 msgid "Quitar el último cambio (Ctrl+Z)"
 msgstr "Quitar o último cambio (Ctrl+Z)"
+
+#: app/ui/paragraph_tool.py
+msgid "Quitar este párrafo"
+msgstr "Quitar este parágrafo"
 
 #: app/ui/pdf_view.py
 msgid "Quitar la imagen"
@@ -10003,10 +10068,6 @@ msgid "Se descarga, se comprueba, se instala y el programa vuelve con tus pesta�
 msgstr "Descárgase, compróbase, instálase e o programa volve coas túas lapelas."
 
 #: app/ui/help_topics.py
-msgid "Se escribe con la misma letra, tamaño y color del documento, y el resto de la línea se ajusta solo: una línea justificada sigue llegando al margen y un título centrado sigue centrado."
-msgstr "Escríbese coa mesma letra, tamaño e cor do documento, e o resto da liña axústase só: unha liña xustificada segue chegando á marxe e un título centrado segue centrado."
-
-#: app/ui/help_topics.py
 msgid "Se escriben en las propias páginas como texto normal: se ven igual en Adobe Reader, en el navegador y al imprimir."
 msgstr "Escríbense nas propias páxinas como texto normal: vense igual en Adobe Reader, no navegador e ao imprimir."
 
@@ -10189,10 +10250,6 @@ msgstr "Selecciona o texto e preme «Subliñar»."
 #: app/ui/help_topics.py
 msgid "Selecciona el texto y pulsa «Tachar»."
 msgstr "Selecciona o texto e preme «Riscar»."
-
-#: app/ui/help_topics.py
-msgid "Selecciona la palabra o la frase que quieres cambiar (doble clic elige una palabra). Tiene que estar en una sola línea."
-msgstr "Selecciona a palabra ou a frase que queres cambiar (dobre clic escolle unha palabra). Ten que estar nunha soa liña."
 
 #: app/ui/main_window.py
 msgid "Selecciona primero el texto que quieres tapar."
@@ -10378,10 +10435,6 @@ msgstr "Se o PDF ten contrasinal, a copia non o pide: as sedes non aceptan docum
 msgid "Si el PDF tiene contraseña, la pide. La contraseña nunca se guarda."
 msgstr "Se o PDF ten contrasinal, pídeo. O contrasinal nunca se garda."
 
-#: app/ui/help_topics.py
-msgid "Si el texto nuevo no cabe en la línea, te lo dice y no cambia nada."
-msgstr "Se o texto novo non cabe na liña, dicho e non cambia nada."
-
 #: app/ui/recovery_dialog.py
 msgid "Si eliges «Ahora no», se conservan {0} en Archivo → Recuperar cambios descartados."
 msgstr "Se escolles «Agora non», consérvanse {0} en Arquivo → Recuperar cambios descartados."
@@ -10485,6 +10538,10 @@ msgstr "Se tes Office ou LibreOffice instalados, o Word antigo, o Excel e o Powe
 #: app/ui/help_topics.py
 msgid "Si tienes un programa de correo como Outlook o Thunderbird, se abre un correo nuevo con el PDF ya adjunto y el nombre del documento como asunto: escribe a quién y pulsa «Enviar» en tu correo."
 msgstr "Se tes un programa de correo como Outlook ou Thunderbird, ábrese un correo novo co PDF xa anexo e o nome do documento como asunto: escribe a quen vai e preme «Enviar» no teu correo."
+
+#: app/ui/help_topics.py
+msgid "Si tienes unas palabras seleccionadas, se abre su párrafo con ellas elegidas."
+msgstr "Se tes unhas palabras seleccionadas, ábrese o seu parágrafo con elas escollidas."
 
 #: app/ui/help_topics.py
 msgid "Si tu escáner no aparece, enciéndelo y pulsa «Buscar». Sirve cualquier escáner que el Mac vea en Ajustes del Sistema → Impresoras y escáneres, como con la app «Captura de Imagen»."
@@ -10889,6 +10946,10 @@ msgstr "Tamén co botón dereito sobre unha lapela → «Ver ao lado»."
 #: app/ui/help_topics.py
 msgid "También funciona en la casilla de la página, abajo."
 msgstr "Tamén funciona na caixa da páxina, abaixo."
+
+#: app/ui/help_topics.py
+msgid "También funciona en las tablas (la fila crece si hace falta), en las listas y en los textos con fondo de color."
+msgstr "Tamén funciona nas táboas (a fila crece se fai falta), nas listas e nos textos con fondo de cor."
 
 #: app/ui/help_topics.py
 msgid "También puedes arrastrar uno o varios PDF a la ventana: cada uno se abre en su pestaña."
@@ -11522,16 +11583,16 @@ msgid "vacías escaneo"
 msgstr "baleiras escaneo"
 
 #: app/ui/settings_dialog.py
-msgid "Vale para los textos que escribes en la página, las notas, los campos de los formularios y «Corregir texto». Usa el corrector de Windows, el mismo de Word: funciona sin internet y ya conoce las palabras que le añadiste allí. Las que añadas aquí se guardan solo en este programa."
-msgstr "Vale para os textos que escribes na páxina, as notas, os campos dos formularios e «Corrixir texto». Usa o corrector de Windows, o mesmo de Word: funciona sen internet e xa coñece as palabras que lle engadiches alí. As que engadas aquí gárdanse só neste programa."
+msgid "Vale para los textos que escribes en la página, las notas, los campos de los formularios y «Editar texto». Usa el corrector de Windows, el mismo de Word: funciona sin internet y ya conoce las palabras que le añadiste allí. Las que añadas aquí se guardan solo en este programa."
+msgstr "Vale para os textos que escribes na páxina, as notas, os campos dos formularios e «Editar texto». Usa o corrector de Windows, o mesmo de Word: funciona sen internet e xa coñece as palabras que lle engadiches alí. As que engadas aquí gárdanse só neste programa."
 
 #: app/ui/settings_dialog.py
-msgid "Vale para los textos que escribes en la página, las notas, los campos de los formularios y «Corregir texto». Usa el corrector del Mac, el mismo de Pages y Mail: funciona sin internet y ya conoce las palabras que le enseñaste allí. Las que añadas aquí se guardan solo en este programa."
-msgstr "Vale para os textos que escribes na páxina, as notas, os campos dos formularios e «Corrixir texto». Usa o corrector do Mac, o mesmo de Pages e Mail: funciona sen internet e xa coñece as palabras que lle ensinaches alí. As que engadas aquí gárdanse só neste programa."
+msgid "Vale para los textos que escribes en la página, las notas, los campos de los formularios y «Editar texto». Usa el corrector del Mac, el mismo de Pages y Mail: funciona sin internet y ya conoce las palabras que le enseñaste allí. Las que añadas aquí se guardan solo en este programa."
+msgstr "Vale para os textos que escribes na páxina, as notas, os campos dos formularios e «Editar texto». Usa o corrector do Mac, o mesmo de Pages e Mail: funciona sen internet e xa coñece as palabras que lle ensinaches alí. As que engadas aquí gárdanse só neste programa."
 
 #: app/ui/settings_dialog.py
-msgid "Vale para los textos que escribes en la página, las notas, los campos de los formularios y «Corregir texto». Usa los diccionarios del sistema, los mismos de LibreOffice: funcionan sin internet. Las palabras que añadas aquí se guardan solo en este programa."
-msgstr "Vale para os textos que escribes na páxina, as notas, os campos dos formularios e «Corrixir texto». Usa os dicionarios do sistema, os mesmos de LibreOffice: funcionan sen internet. As palabras que engadas aquí gárdanse só neste programa."
+msgid "Vale para los textos que escribes en la página, las notas, los campos de los formularios y «Editar texto». Usa los diccionarios del sistema, los mismos de LibreOffice: funcionan sin internet. Las palabras que añadas aquí se guardan solo en este programa."
+msgstr "Vale para os textos que escribes na páxina, as notas, os campos dos formularios e «Editar texto». Usa os dicionarios do sistema, os mesmos de LibreOffice: funcionan sen internet. As palabras que engadas aquí gárdanse só neste programa."
 
 #: app/ui/help_topics.py
 msgid "validar verificar firma válida"
@@ -12509,6 +12570,10 @@ msgstr "Eliminar {0} de «{1}»?\n\nO ficheiro non cambia ata que gardes, e Desf
 msgid "¿Papeles de una empresa? En «Editar mis datos» pulsa «Añadir empresa» y escribe la razón social, el CIF, el domicilio fiscal, el IBAN y el representante. Puedes tener varias: la tuya y otra que gestiones."
 msgstr "Papeis dunha empresa? En «Editar os meus datos» preme «Engadir empresa» e escribe a razón social, o CIF, o domicilio fiscal, o IBAN e o representante. Podes ter varias: a túa e outra que xestiones."
 
+#: app/ui/help_topics.py
+msgid "¿Quieres cambiar el texto de un PDF como si fuese un Word? «Editar texto», haz clic en un párrafo y escribe."
+msgstr "Queres cambiar o texto dun PDF coma se fose un Word? «Editar texto», fai clic nun parágrafo e escribe."
+
 #: app/ui/unsaved_dialog.py
 msgid "¿Quieres guardar los cambios de «{0}»?"
 msgstr "Queres gardar os cambios de «{0}»?"
@@ -12544,10 +12609,6 @@ msgstr "Un impreso en papel ou un PDF sen campos? «Crear formulario» ponlle ca
 #: app/ui/help_topics.py
 msgid "¿Una copia para entregar? «Números y marca de agua» numera las páginas y le pone «COPIA» en diagonal."
 msgstr "Unha copia para entregar? «Números e marca de auga» numera as páxinas e ponlle «COPIA» en diagonal."
-
-#: app/ui/help_topics.py
-msgid "¿Una errata en el documento? Selecciónala y pulsa «Corregir texto»."
-msgstr "Unha errata no documento? Selecciónaa e preme «Corrixir texto»."
 
 #: app/ui/help_topics.py
 msgid "¿Una factura electrónica en PDF? «Adjuntos» te enseña el XML que lleva dentro y lo guarda en una carpeta."

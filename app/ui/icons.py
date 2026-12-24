@@ -432,10 +432,11 @@ def _renderer(name: str, colour: str) -> QSvgRenderer:
 class _LineIconEngine(QIconEngine):
     """Paints one icon with the colours in use at the moment of painting."""
 
-    def __init__(self, name: str, role: str) -> None:
+    def __init__(self, name: str, role: str, chosen: str = "on_accent") -> None:
         super().__init__()
         self.name = name
         self.role = role
+        self.chosen = chosen
         _engines.append(self)
 
     def _colour(self, mode: QIcon.Mode, state: QIcon.State) -> str:
@@ -443,7 +444,7 @@ class _LineIconEngine(QIconEngine):
         if mode == QIcon.Mode.Disabled:
             return c.disabled
         if state == QIcon.State.On:
-            return c.on_accent  # the selected mode tab
+            return getattr(c, self.chosen)
         return getattr(c, self.role)
 
     def paint(self, painter: QPainter, rect: QRect, mode: QIcon.Mode, state: QIcon.State) -> None:
@@ -459,21 +460,23 @@ class _LineIconEngine(QIconEngine):
         return pixmap
 
     def clone(self) -> QIconEngine:
-        return _LineIconEngine(self.name, self.role)
+        return _LineIconEngine(self.name, self.role, self.chosen)
 
 
-def icon(name: str, role: str = TEXT) -> QIcon:
-    """The icon called ``name``, painted with the ``role`` colour of the theme."""
+def icon(name: str, role: str = TEXT, chosen: str = "on_accent") -> QIcon:
+    """The icon called ``name``, painted with the ``role`` colour of the theme,
+    and with ``chosen`` while its button is pressed (a mode tab is then filled
+    with the accent colour; a tool only has a pale background)."""
     if name not in ICONS:
         raise KeyError(f"there is no icon called {name!r}")
-    return QIcon(_LineIconEngine(name, role))
+    return QIcon(_LineIconEngine(name, role, chosen))
 
 
 class _MarkerIconEngine(_LineIconEngine):
     """An icon with a strip under it, of the colour the tool paints with."""
 
     def __init__(self, name: str, role: str, strip: tuple[float, float, float]) -> None:
-        super().__init__(name, role)
+        super().__init__(name, role, "accent")
         self.strip = strip
 
     def paint(self, painter: QPainter, rect: QRect, mode: QIcon.Mode, state: QIcon.State) -> None:

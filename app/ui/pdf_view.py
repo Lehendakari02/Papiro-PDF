@@ -68,6 +68,7 @@ from app.core import (
     page_marks,
     page_orders,
     page_size,
+    paragraphs,
     pen,
     pictures,
     places,
@@ -121,6 +122,8 @@ from app.ui.field_editor import FieldEditor
 from app.ui.form_designer import FormDesigner
 from app.ui.note_panel import NotePanel
 from app.ui.page_reader import PageReader
+from app.ui.paragraph_editor import ParagraphEditor
+from app.ui.paragraph_tool import ParagraphTool
 from app.ui.picked_bar import PickedBar
 from app.ui.text_editor import TextEditor
 
@@ -193,6 +196,9 @@ SNAPSHOT_TOOL = "snapshot"
 # «Editar imágenes»: the pictures of the document itself are picked, dragged,
 # resized by a corner, taken away or swapped.
 IMAGE_TOOL = "images"
+# «Editar texto»: the paragraphs of the document are written in, moved or
+# taken away (paragraph_tool).
+PARAGRAPH_TOOL = "edit_text"
 # «Crear formulario»: fields are put, picked, moved and changed (form_designer).
 FORM_TOOL = "form"
 TOOLS = (
@@ -208,6 +214,7 @@ TOOLS = (
     REDACT_TOOL,
     SNAPSHOT_TOOL,
     IMAGE_TOOL,
+    PARAGRAPH_TOOL,
     FORM_TOOL,
 )
 DATE_SIZE = 10.0  # points: the date put under a signature
@@ -419,12 +426,13 @@ class PdfView(QAbstractScrollArea):
     field_refused = Signal(str)  # a field that cannot be changed: why
     doc_link_clicked = Signal(object)  # a link to another document (doc_links.DocLink)
     link_wanted = Signal(object, str)  # "Enlazar a…": (page, rects) and their words
-    correction_wanted = Signal()  # "Corregir texto…" in the menu of the right button
+    correction_wanted = Signal()  # "Editar texto" in the menu of the right button
     # The original text was corrected: the font borrowed for letters the
     # document's own font lacks ("" if none was needed).
-    text_corrected = Signal(str)
+    text_corrected = Signal(object)
     picked_changed = Signal()  # an annotation is picked, or not any more
     _images_ready = Signal(int, object)
+    _paragraphs_ready = Signal(int, object)
     _design_ready = Signal(int, object)
     image_picked_changed = Signal()  # «Editar imágenes»: a picture is picked, or not
     image_swap_wanted = Signal()  # the picked picture: choose another to put in its place
@@ -565,6 +573,7 @@ class PdfView(QAbstractScrollArea):
             on_page_copy=self._copy_ready.emit,
             on_page_images=self._images_ready.emit,
             on_form_design=self._design_ready.emit,
+            on_page_paragraphs=self._paragraphs_ready.emit,
             on_attachments_exported=self.attachments_exported.emit,
         )
         self._attachments_id = 0
@@ -578,6 +587,9 @@ class PdfView(QAbstractScrollArea):
         # «Crear formulario»: what is on the pages and what is done with it.
         self.form_designer = FormDesigner(self)
         self._design_ready.connect(self.form_designer.came)
+        self.paragraph_tool = ParagraphTool(self)
+        self._paragraphs_ready.connect(self.paragraph_tool.came)
+        self.page_drawn.connect(self.paragraph_tool.page_drawn)
         self._images: dict[int, list] = {}  # the pictures each page draws (page_images)
         self._asked_images: set[int] = set()
         self._image_picked: tuple[int, int] | None = None  # (page, index)
@@ -795,6 +807,10 @@ class PdfView(QAbstractScrollArea):
         if kind != self._markup_tool:
             if self._markup_tool == FORM_TOOL:
                 self.form_designer.stop()
+            elif self._markup_tool == PARAGRAPH_TOOL:
+                if isinstance(self.note_panel, ParagraphEditor):
+                    self.close_note_panel(keep=True)
+                self.paragraph_tool.stop()
             self._sketch = None
             self._erasing = False
             self._grab = None
@@ -808,6 +824,8 @@ class PdfView(QAbstractScrollArea):
                 self._end_field_editing()
                 self._field_focus = None
                 self.form_designer.start()
+            elif kind == PARAGRAPH_TOOL:
+                self.paragraph_tool.start()
             self.markup_tool_changed.emit(kind)
             self._update_pointer(self.viewport().mapFromGlobal(QCursor.pos()))
 
@@ -935,6 +953,7 @@ class PdfView(QAbstractScrollArea):
             self._asked_images.clear()
         if self._markup_tool == FORM_TOOL:
             self.form_designer.forget()  # the fields are read again
+        self.paragraph_tool.changed()
         # The pictures of those pages are old: they stay on screen until the
         # new ones arrive, so nothing blinks.
         self._mark_stale(page for page in pages if 0 <= page < self.page_count)
@@ -954,8 +973,8 @@ class PdfView(QAbstractScrollArea):
         self.pages_changed.emit(list(pages))
         if getattr(order, "text_change", False):
             self.text_changed.emit(list(pages))
-        if how == "do" and isinstance(order, text_edit.ChangeText):
-            self.text_corrected.emit(order.look)
+        if how == "do" and isinstance(order, (text_edit.ChangeText, paragraphs.EditParagraph)):
+            self.text_corrected.emit(order)
         if getattr(order, "attachment_change", False):
             self.attachments_changed.emit()
 
@@ -1102,6 +1121,7 @@ class PdfView(QAbstractScrollArea):
         if self._changing.pop(number, None) is not None:
             self.history_changed.emit()
             self.edit_failed.emit(details)
+            self.paragraph_tool.failed(number)
 
     # ---- saving ---------------------------------------------------------
 
@@ -1183,6 +1203,7 @@ class PdfView(QAbstractScrollArea):
         if self._document is not None:
             self._document.close()
             self.service.close_document()
+        self.paragraph_tool.close()
         was_modified = self.modified
         if not self._annotations_shown:  # the next document opens with everything in sight
             self._annotations_shown = True
@@ -2277,6 +2298,7 @@ class PdfView(QAbstractScrollArea):
             self._paint_sketches(painter, page, target, zoom)
             if self._markup_tool == IMAGE_TOOL:
                 self._paint_images(painter, page, target, zoom)
+            self.paragraph_tool.paint(painter, page, target, zoom)
             if self._markup_tool == FORM_TOOL:
                 self.form_designer.paint(painter, page, target, zoom)
             if self._markup_tool == PLACE_TOOL:
@@ -3495,6 +3517,25 @@ class PdfView(QAbstractScrollArea):
             return False
         self.clear_selection()
         return True
+
+    def selected_place(self) -> tuple[int, tuple[float, float], str] | None:
+        """Where the selected text starts: (page, a point of its first letter,
+        what is selected of that page). None if nothing is selected."""
+        chosen = self.selection()
+        if chosen is None:
+            return None
+        (page, start), (last, stop) = chosen
+        text = self._texts.get(page)
+        if text is None:
+            return None
+        stop = min(stop, len(text)) if last == page else len(text)
+        while start < stop and text.chars[start].isspace():
+            start += 1
+        boxes = selection_rects(text, start, min(start + 1, stop))
+        if start >= stop or not boxes:
+            return None
+        x0, y0, x1, y1 = map(float, boxes[0])
+        return page, ((x0 + x1) / 2, (y0 + y1) / 2), "".join(text.chars[start:stop])
 
     def selected_line(self) -> tuple[int, tuple, str] | None:
         """The text selected, if it is all in one line of one page (as
@@ -4720,7 +4761,7 @@ class PdfView(QAbstractScrollArea):
             # the page, the same click goes on: the next text starts there.
             on_page = isinstance(self.note_panel, TextEditor)
             self.close_note_panel(keep=True)
-            if not (on_page and self._markup_tool == TEXT_BOX):
+            if not (on_page and self._markup_tool in (TEXT_BOX, PARAGRAPH_TOOL)):
                 return
         if self._markup_tool in (DRAW, SHAPE_TOOL) and self._picked is not None:
             # What is picked (the shape just drawn, or one tapped) can be
@@ -4733,6 +4774,9 @@ class PdfView(QAbstractScrollArea):
             self.pick(None)
         if self._markup_tool == IMAGE_TOOL:
             self._press_image(position)
+            return
+        if self._markup_tool == PARAGRAPH_TOOL:
+            self.paragraph_tool.press(position)
             return
         if self._markup_tool == FORM_TOOL:
             self.form_designer.press(position)
@@ -4844,6 +4888,9 @@ class PdfView(QAbstractScrollArea):
             return
         if self._markup_tool == FORM_TOOL and self.form_designer.move(position, modifiers):
             return
+        if self._markup_tool == PARAGRAPH_TOOL and self.paragraph_tool.move(position):
+            self.viewport().setCursor(self.paragraph_tool.cursor(position))
+            return
         if not self._selecting:
             self._update_pointer(position)
             return
@@ -4877,6 +4924,8 @@ class PdfView(QAbstractScrollArea):
             self._end_image_grab()
         if self._markup_tool == FORM_TOOL:
             self.form_designer.release(position, modifiers)
+        elif self._markup_tool == PARAGRAPH_TOOL:
+            self.paragraph_tool.release(position)
         was_selecting, self._selecting = self._selecting, False
         pressed_link, self._link_pressed = self._link_pressed, None
         self._autoscroll.stop()
@@ -4905,6 +4954,7 @@ class PdfView(QAbstractScrollArea):
         self._grab = None
         self._image_grab = None
         self.form_designer.cancel_drag()
+        self.paragraph_tool.cancel_drag()
         self._link_pressed = None
         if self._selecting:
             self._selecting = False
@@ -5194,6 +5244,9 @@ class PdfView(QAbstractScrollArea):
         if self._markup_tool == IMAGE_TOOL:
             self.viewport().setCursor(self._image_cursor(position))
             return
+        if self._markup_tool == PARAGRAPH_TOOL:
+            self.viewport().setCursor(self.paragraph_tool.cursor(position))
+            return
         if self._markup_tool == FORM_TOOL:
             self.viewport().setCursor(self.form_designer.cursor(position))
             return
@@ -5294,6 +5347,8 @@ class PdfView(QAbstractScrollArea):
                     lambda _checked=False: self.remove_picked_image()
                 )
                 menu.addSeparator()
+        if self._markup_tool == PARAGRAPH_TOOL:
+            self.paragraph_tool.fill_menu(menu, where)
         field = self.field_under(where) if not self._markup_tool else None
         if field is not None and not field.read_only and field.kind in (TEXT, COMBO):
             profiles = self.my_data_items()
@@ -5374,8 +5429,7 @@ class PdfView(QAbstractScrollArea):
         link = menu.addAction(self.tr("Enlazar a…"))
         link.setEnabled(self.has_selection)
         link.triggered.connect(lambda _checked=False: self.ask_link())
-        correct = menu.addAction(self.tr("Corregir texto…"))
-        correct.setEnabled(self.has_selection)
+        correct = menu.addAction(self.tr("Editar texto"))
         correct.triggered.connect(lambda _checked=False: self.correction_wanted.emit())
         translate = menu.addAction(self.tr("Traducir"))
         translate.setEnabled(self.has_selection)
@@ -5524,6 +5578,7 @@ def _breaks_signatures(order) -> bool:
             page_orders.ReplacePages,
             redaction.CoverData,
             text_edit.ChangeText,
+            paragraphs.EditParagraph,
             properties.SetInfo,
             crop.CropPages,
             page_size.ResizePages,
