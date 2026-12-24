@@ -132,11 +132,11 @@ class Versions:
         putting a version back can be undone too. The file is replaced in one
         step. Raises ``VersionError`` if it cannot be done; nothing is lost then.
         """
-        target = Path(target) if target is not None else version.document
+        target = disk.real_file(target if target is not None else version.document)
         if not version.file.is_file():
             raise VersionError("that version is no longer there")
         self.keep(target)
-        temporary = target.with_name(f".{target.name}.restaurando")
+        temporary = disk.beside(target, ".restaurando")
         try:
             target.parent.mkdir(parents=True, exist_ok=True)
             with open(version.file, "rb") as source, open(temporary, "wb") as out:

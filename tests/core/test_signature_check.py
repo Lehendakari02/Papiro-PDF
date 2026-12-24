@@ -87,3 +87,58 @@ def test_a_file_that_is_not_a_pdf_raises_clearly(tmp_path):
     broken.write_bytes(b"not a pdf")
     with pytest.raises((ValueError, OSError)):
         check_signatures(broken, roots=[])
+
+
+def _tampered(path, change):
+    """Change, adding at the end, what ``change`` says of each stream."""
+    with pymupdf.open(path) as doc:
+        for xref in range(1, doc.xref_length()):
+            if doc.xref_is_stream(xref):
+                new = change(doc, xref, doc.xref_stream(xref))
+                if new is not None:
+                    doc.update_stream(xref, new)
+        doc.saveIncr()
+
+
+def test_a_picture_changed_after_signing_is_told(signer, tmp_path):
+    """A scanned page is only a picture: its orders say the same."""
+    pixmap = pymupdf.Pixmap(pymupdf.csRGB, pymupdf.IRect(0, 0, 60, 40), False)
+    pixmap.clear_with(255)
+    with pymupdf.open() as doc:
+        doc.new_page().insert_image(pymupdf.Rect(50, 50, 350, 250), stream=pixmap.tobytes("png"))
+        doc.save(tmp_path / "escaneado.pdf")
+    signed = sign_pdf(tmp_path / "escaneado.pdf", tmp_path / "firmado.pdf", signer)
+
+    def black(doc, xref, content):
+        is_picture = doc.xref_get_key(xref, "Subtype")[1] == "/Image"
+        return bytes(len(content)) if is_picture else None
+
+    _tampered(signed, black)
+    (report,) = check_signatures(signed, roots=[signer.signing_cert])
+    assert report.after == CHANGED and not report.good
+
+
+def test_text_in_a_drawing_kept_apart_changed_after_signing_is_told(signer, tmp_path):
+    with pymupdf.open() as letter, pymupdf.open() as doc:
+        letter.new_page().insert_text((72, 100), "Son 2000 euros")
+        page = doc.new_page()
+        page.show_pdf_page(page.rect, letter, 0)
+        doc.save(tmp_path / "contrato.pdf")
+    signed = sign_pdf(tmp_path / "contrato.pdf", tmp_path / "firmado.pdf", signer)
+    old, new = b"2000".hex().encode(), b"1000".hex().encode()
+    _tampered(signed, lambda _d, _x, text: text.replace(old, new) if old in text else None)
+    with pymupdf.open(signed) as doc:
+        assert "1000 euros" in doc[0].get_text(), "the change is real"
+    (report,) = check_signatures(signed, roots=[signer.signing_cert])
+    assert report.after == CHANGED and not report.good
+
+
+def test_a_note_added_by_this_program_still_leaves_the_signature_good(signed, signer):
+    from app.core.notes import new_note
+    from app.core.saving import save_to
+
+    doc = pymupdf.open("pdf", signed.read_bytes())
+    new_note(0, (100, 100), "Una nota").apply(doc)
+    save_to(doc, signed)
+    (report,) = check_signatures(signed, roots=[signer.signing_cert])
+    assert report.after == ANNOTATED and report.good

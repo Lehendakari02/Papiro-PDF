@@ -89,6 +89,7 @@ class CoverData:
                     graphics=pymupdf.PDF_REDACT_LINE_ART_REMOVE_IF_COVERED,
                     text=pymupdf.PDF_REDACT_TEXT_REMOVE,
                 )
+                _forget_how_it_was(doc, page.xref)
         except CommandError:
             raise
         except Exception as error:
@@ -161,6 +162,25 @@ def _take_away_what_touches(doc, page, rects) -> None:
             gone = True
     if gone:  # their fields leave the form too, unless another page has them
         _drop_fields(doc, before - _field_roots(doc, range(doc.page_count)))
+
+
+def _forget_how_it_was(doc, page_xref: int) -> None:
+    """Page numbers, watermarks and recognised text keep on the page how it was
+    before them, to undo them: that is the content from before covering, with
+    the data in it, and it would be saved with the PDF. Undoing the covering
+    brings it back with the page."""
+    from app.core import page_marks, text_layer
+
+    for key in (
+        page_marks.MARKS_KEY,
+        page_marks.BEFORE_KEY,
+        page_marks.ID_KEY,
+        text_layer.LAYER_KEY,
+        text_layer.BEFORE_KEY,
+        text_layer.ID_KEY,
+    ):
+        if doc.xref_get_key(page_xref, key)[0] != "null":
+            doc.xref_set_key(page_xref, key, "null")
 
 
 def _unlist_annotation(doc, page, xref: int) -> None:

@@ -34,6 +34,8 @@ class PageBefore:
     annots: tuple[tuple[int, str, str], ...]  # (xref, key, raw value)
     shown_before: tuple[float, float]
     shown_after: tuple[float, float]
+    # The scale and the shift given to the page (None: an order of an older version).
+    change: tuple[float, float, float] | None = None
 
 
 def _scale_for(box, rotation: int, size: tuple[float, float]):
@@ -66,6 +68,32 @@ def _moved(raw: str, key: str, scale: float, shift_x: float, shift_y: float) -> 
     return _NUMBER.sub(each, raw)
 
 
+def _moved_back(raw: str, key: str, change: tuple[float, float, float]) -> str:
+    """The opposite of ``_moved``."""
+    scale, shift_x, shift_y = change
+    return _moved(raw, key, 1 / scale, -shift_x / scale, -shift_y / scale)
+
+
+def _key_before(doc, page, key: str) -> str:
+    """A key of the page as the PDF writes it ("null": it had none). A box is
+    written out: one shared with other objects or taken from the tree of pages
+    may not be there, or not be the same, when the page is put back."""
+    from app.core.margins import _box
+
+    kind, value = doc.xref_get_key(page.xref, key)
+    if key != "Contents" and kind != "array":
+        box = None
+        if kind == "xref":
+            text = doc.xref_object(int(value.split()[0]), compressed=True)
+            box = [float(number) for number in _NUMBER.findall(text)]
+        elif key == "MediaBox" or key == "CropBox":
+            box = _box(doc, page, key)
+        if not box or len(box) != 4:
+            return "null"
+        return "[" + " ".join(f"{number:.4f}" for number in box) + "]"
+    return value if kind != "null" else "null"
+
+
 def planned(doc, pages: list[int], size: tuple[float, float]) -> list[PageBefore]:
     """What changing ``pages`` to ``size`` (points, width and height of an
     upright sheet) would change. A page lying down goes on the sheet lying
@@ -81,19 +109,24 @@ def planned(doc, pages: list[int], size: tuple[float, float]) -> list[PageBefore
             wanted = (size[1], size[0])  # a page lying down stays lying down
         if abs(shown[0] - wanted[0]) <= SLACK and abs(shown[1] - wanted[1]) <= SLACK:
             continue
-        keys = tuple(
-            (key, doc.xref_get_key(page.xref, key)[1] if doc.xref_get_key(page.xref, key)[0]
-             != "null" else "null")
-            for key in PAGE_KEYS
-        )  # fmt: skip
+        keys = tuple((key, _key_before(doc, page, key)) for key in PAGE_KEYS)
+        change = _scale_for(shown_box(doc, page), page.rotation, wanted)[:3]
         annots = []
         for annot_xref in _annot_xrefs(doc, page):
             for key in ANNOT_KEYS:
                 kind, value = doc.xref_get_key(annot_xref, key)
                 if kind != "null":
                     annots.append((annot_xref, key, value))
-        found.append(PageBefore(number, keys, tuple(annots), shown, wanted))
+        found.append(PageBefore(number, keys, tuple(annots), shown, wanted, change))
     return found
+
+
+def _alike(one: str, other: str) -> bool:
+    """Whether two values say the same places (they may be spaced differently)."""
+    first, second = ([float(n) for n in _NUMBER.findall(text)] for text in (one, other))
+    return len(first) == len(second) and all(
+        abs(a - b) < 0.01 for a, b in zip(first, second, strict=True)
+    )
 
 
 def _annot_xrefs(doc, page) -> list[int]:
@@ -161,13 +194,7 @@ class ResizePages:
         page = doc[before.page]
         box = shown_box(doc, page)
         scale, shift_x, shift_y, width, height = _scale_for(box, page.rotation, before.shown_after)
-        kind, contents = doc.xref_get_key(page.xref, "Contents")
-        if kind == "xref":
-            parts = [contents]
-        elif kind == "array":
-            parts = re.findall(r"\d+\s+0\s+R", contents)
-        else:
-            parts = []
+        parts = [f"{xref} 0 R" for xref in page.get_contents()]
         # Only what was shown (the crop box) is drawn, smaller or bigger.
         clip = f"{box[0]:.4f} {box[1]:.4f} {box[2] - box[0]:.4f} {box[3] - box[1]:.4f} re W n"
         start = _new_stream(
@@ -181,12 +208,20 @@ class ResizePages:
         doc.xref_set_key(page.xref, "MediaBox", f"[0 0 {width:.4f} {height:.4f}]")
         for key in ("CropBox", "TrimBox", "BleedBox", "ArtBox"):
             doc.xref_set_key(page.xref, key, "null")
-        for annot_xref, key, raw in before.annots:
-            doc.xref_set_key(annot_xref, key, _moved(raw, key, scale, shift_x, shift_y))
+        # The annotations there now, not the ones listed when the order was
+        # prepared: doing it again, they may have other numbers.
+        for annot_xref in _annot_xrefs(doc, page):
+            for key in ANNOT_KEYS:
+                kind, raw = doc.xref_get_key(annot_xref, key)
+                if kind != "null":
+                    doc.xref_set_key(annot_xref, key, _moved(raw, key, scale, shift_x, shift_y))
 
     def undo(self, doc) -> list[int]:
         for before in self.befores:
             if not 0 <= before.page < doc.page_count:
+                continue
+            if before.change is not None:
+                self._put_back(doc, before)
                 continue
             page = doc[before.page]
             for key, raw in before.keys:
@@ -194,6 +229,33 @@ class ResizePages:
             for annot_xref, key, raw in before.annots:
                 doc.xref_set_key(annot_xref, key, raw)
         return self.pages()
+
+    @staticmethod
+    def _put_back(doc, before: PageBefore) -> None:
+        """The page as it was, also when it has been put back from a copy since
+        (undoing «Tapar datos», for example): then its content and its
+        annotations are the same but have other numbers."""
+        page = doc[before.page]
+        parts = page.get_contents()
+        if len(parts) < 2 or not (doc.xref_stream(parts[0]) or b"").startswith(b"q "):
+            raise CommandError("the page is not as it was left when its size changed")
+        inside = " ".join(f"{xref} 0 R" for xref in parts[1:-1])
+        for key, raw in before.keys:
+            if key == "Contents":
+                as_written = " ".join(re.findall(r"\d+\s+0\s+R", raw))
+                if as_written != inside:
+                    raw = f"[{inside}]" if inside else "null"
+            doc.xref_set_key(page.xref, key, raw)
+        known = {(xref, key): raw for xref, key, raw in before.annots}
+        for xref in _annot_xrefs(doc, page):
+            for key in ANNOT_KEYS:
+                kind, now = doc.xref_get_key(xref, key)
+                if kind == "null":
+                    continue
+                raw = known.get((xref, key))
+                if raw is None or not _alike(_moved(raw, key, *before.change), now):
+                    raw = _moved_back(now, key, before.change)
+                doc.xref_set_key(xref, key, raw)
 
     def to_dict(self) -> dict:
         return {
@@ -205,6 +267,7 @@ class ResizePages:
                     "annots": [list(item) for item in before.annots],
                     "before": list(before.shown_before),
                     "after": list(before.shown_after),
+                    "change": list(before.change) if before.change is not None else None,
                 }
                 for before in self.befores
             ],
@@ -220,6 +283,7 @@ class ResizePages:
                     tuple((int(xref), str(key), str(raw)) for xref, key, raw in item["annots"]),
                     (float(item["before"][0]), float(item["before"][1])),
                     (float(item["after"][0]), float(item["after"][1])),
+                    tuple(float(v) for v in item["change"]) if item.get("change") else None,
                 )
                 for item in data["befores"]
             )

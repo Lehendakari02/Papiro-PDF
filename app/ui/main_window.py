@@ -1618,7 +1618,7 @@ class MainWindow(QMainWindow):
         view.finish_writing()
         if view.saving:
             return False
-        if not view.modified:
+        if not view.unsaved:
             return True
         if self.save_first_answer is not None:
             wanted = self.save_first_answer
@@ -5281,6 +5281,12 @@ class MainWindow(QMainWindow):
             self.restart_wanted = False
             self.after_exit_command = None
             return
+        if page.view.unsaved:
+            # Something changed after that saving had begun (it may have been
+            # one the program does by itself): it goes in too before closing.
+            if not self._save_checked(page):
+                self._saved_before_closing(page, False)
+            return
         self._saving_to_close.remove(page)
         if not self._saving_to_close and self._after_saving is not None:
             then, self._after_saving = self._after_saving, None
@@ -5298,7 +5304,7 @@ class MainWindow(QMainWindow):
         page.view.finish_writing()  # what is being typed goes in too
         if page.view.saving:
             return False
-        if not page.view.modified and page.converted_from is None:
+        if not page.view.unsaved and page.converted_from is None:
             # (A PDF made from a Word document can be kept even unchanged.)
             self.statusBar().showMessage(self.tr("No hay cambios que guardar."), STATUS_MESSAGE_MS)
             return False
@@ -6707,7 +6713,7 @@ class MainWindow(QMainWindow):
             return
         page = self.documents[index]
         page.view.finish_writing()  # what is being typed is not lost unasked
-        if ask and page.view.modified:
+        if ask and page.view.unsaved:
             self.document_tabs.setCurrentIndex(index)  # the one being asked about, in front
             answer = self._ask_unsaved([page])
             if answer == CANCEL:
@@ -6743,7 +6749,7 @@ class MainWindow(QMainWindow):
     @staticmethod
     def _set_changes_aside(page: DocumentPage) -> None:
         """A document is closed without saving: its changes are kept some days."""
-        if page.view.modified and page.view.journal is not None:
+        if page.view.unsaved and page.view.journal is not None:
             page.view.journal.discard()
 
     def show_properties(self) -> None:
@@ -6796,9 +6802,9 @@ class MainWindow(QMainWindow):
     def close_documents(self, pages: list[DocumentPage]) -> None:
         """Close several tabs at once, asking once about those with changes."""
         pages = [page for page in pages if page in self.documents]
-        changed = [page for page in pages if page.view.modified]
-        for page in changed:
-            page.view.finish_writing()
+        for page in pages:
+            page.view.finish_writing()  # what is being typed is not lost unasked
+        changed = [page for page in pages if page.view.unsaved]
         if changed:
             answer = self._ask_unsaved(changed)
             if answer == CANCEL:
@@ -8079,7 +8085,7 @@ class MainWindow(QMainWindow):
         view.finish_writing()
         if view.saving:
             return False
-        if view.modified:
+        if view.unsaved:
             if not self._save_before_signing(page):
                 return False
             self._sign_when_saved = page
@@ -8109,7 +8115,7 @@ class MainWindow(QMainWindow):
 
     def _certificate_placed(self, page: DocumentPage, number: int, rect) -> bool:
         """The place of a visible signature was chosen on ``page``."""
-        if page.path is None or page.view.modified:
+        if page.path is None or page.view.unsaved:
             # Changed after «Firmar con certificado» was pressed: start again.
             self.sign_with_certificate()
             return False
@@ -8801,7 +8807,7 @@ class MainWindow(QMainWindow):
     def closeEvent(self, event) -> None:  # noqa: N802 (Qt naming)
         for page in self.documents:
             page.view.finish_writing()  # what is being typed is not lost unasked
-        pending = [page for page in self.documents if page.view.modified]
+        pending = [page for page in self.documents if page.view.unsaved]
         if pending:
             answer = self._ask_unsaved(pending)
             if answer != DISCARD:
