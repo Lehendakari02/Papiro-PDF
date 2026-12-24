@@ -56,6 +56,8 @@ DEFAULTS: dict[str, tuple[str, ...]] = {
     "reading_cursor": ("F7",),
     "go_to_page": ("Ctrl+G",),
     "bookmark": ("Ctrl+M",),
+    "go_back": ("Alt+Left",),
+    "go_forward": ("Alt+Right",),
     "rotate_view": ("Ctrl+R",),
     "side_panel": ("F4",),
     "fit_comfortable": ("Ctrl+0",),
@@ -79,6 +81,8 @@ MAC_DEFAULTS: dict[str, tuple[str, ...]] = {
     "previous_tab": ("Meta+Shift+Tab",),
     "fullscreen": ("Ctrl+Shift+F",),
     "help": ("F1", "Ctrl+?"),
+    "go_back": ("Ctrl+[",),  # as in Safari and Preview: ⌥← belongs to the texts
+    "go_forward": ("Ctrl+]",),
 }
 
 

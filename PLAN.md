@@ -3156,7 +3156,7 @@ sus palabras en el buscador de funciones y sus textos en los cinco idiomas.
 | # | Tarea | Terminado cuando… | Estado |
 |---|-------|-------------------|--------|
 | **Bloque 1** | **Lo básico** | | |
-| H.1 | Abrir los enlaces del PDF: a una web o un correo (en el navegador o el programa de correo) y a otra página del mismo documento; y «Volver» al sitio de antes del salto | Pulso una línea del índice de un PDF y voy a su página; «Volver» me devuelve al índice; pulso una web y se abre en el navegador | ⬜ |
+| H.1 | Abrir los enlaces del PDF: a una web o un correo (en el navegador o el programa de correo) y a otra página del mismo documento; y «Volver» al sitio de antes del salto | Pulso una línea del índice de un PDF y voy a su página; «Volver» me devuelve al índice; pulso una web y se abre en el navegador | 🔶 hecho (ver notas de H.1); falta la prueba en el ordenador de Julen |
 | H.2 | El buscador de funciones (Ctrl+K) y la ayuda entienden las palabras de la calle | «firmar pdf» enseña «Firmar» la primera; «modo oscuro», «pdf a jpg» y «quitar permisos» encuentran algo útil | ⬜ |
 | H.3 | Poner una imagen en la página (elegirla, pegarla o arrastrarla), moverla y cambiarla de tamaño, sin guardarla antes como sello | Pego una captura en una página y Edge y Adobe la enseñan igual | ⬜ |
 | H.4 | Crear enlaces a una web y a otra página del mismo documento (hoy, solo a otro PDF), y cambiarlos o quitarlos | Selecciono unas palabras, pongo una dirección y en Adobe se abre al pulsarlas | ⬜ |
@@ -3178,6 +3178,19 @@ Notas de la revisión:
 - **Cómo se vio lo de los enlaces:** el programa solo lee los enlaces a otros PDF
   (`doc_links._target`, acción `GoToR`). Con un PDF de prueba, un clic en un enlace a una
   web o a otra página no hacía nada.
+- **H.1 (enlaces y «Volver»)** (`core/page_links.py`, `PdfView.follow_link`,
+  `remember_place`):
+  - Un clic abre las webs en el navegador, los correos en el programa de correo y las
+    páginas en su sitio exacto. Al pasar el ratón se ve a dónde lleva de verdad. Una
+    dirección sin «https://» («www.boe.es») también se abre.
+  - **Por seguridad** solo se abren webs y correos. Un enlace a un programa o a un archivo
+    del ordenador no se abre, y lo dice.
+  - **«Volver»** sale abajo, junto al número de página, solo después de un salto (enlace,
+    índice, miniatura, marcador, número de página, apartado o búsqueda; pasar por los
+    resultados de una búsqueda cuenta como un salto). Alt+Izquierda y Alt+Derecha (⌘[ y ⌘]
+    en Mac) y los botones laterales del ratón. Cada documento recuerda los suyos (50).
+  - Los sitios con nombre: `get_links` de PyMuPDF da su altura sin convertir (desde abajo
+    y sin el giro de la página); se pide con `resolve_link`.
 - **Se dejan fuera** pasar a PowerPoint y una impresora virtual. Leer en voz alta, medir,
   lo que funciona en línea y la IA ya estaban descartados (`docs/producto.md`, sección 6).
 - No salieron huecos grandes en firma, formularios ni organizar páginas, comparando

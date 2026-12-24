@@ -167,6 +167,7 @@ class ThumbnailList(QListWidget):
         self.scrollToItem(self.item(page), QListView.ScrollHint.EnsureVisible)
 
     def _go(self, item: QListWidgetItem) -> None:
+        self.view.remember_place()
         self.view.scroll_to_page(self.row(item))
 
     # ---- organising the pages --------------------------------------------
@@ -250,9 +251,14 @@ class ThumbnailList(QListWidget):
         super().keyPressEvent(event)
 
     def event(self, event) -> bool:  # noqa: D102
-        # Ctrl+C and Ctrl+V copy and paste pages here, not the text of the page.
+        # Ctrl+C and Ctrl+V copy and paste pages here, not the text of the page,
+        # and Alt+arrows move them ("Volver" has Alt+Left everywhere else).
         if event.type() == QEvent.Type.ShortcutOverride and (
-            event.matches(QKeySequence.StandardKey.Copy)
+            (
+                event.modifiers() & Qt.KeyboardModifier.AltModifier
+                and event.key() in (Qt.Key.Key_Left, Qt.Key.Key_Right)
+            )
+            or event.matches(QKeySequence.StandardKey.Copy)
             or event.matches(QKeySequence.StandardKey.Paste)
         ):
             event.accept()
