@@ -173,9 +173,13 @@ REQUESTS = {
         "Everyday", "poner sello; poner tic; marcar casilla; poner visto bueno; sello de pagado"
     ),
     "company_stamp": QT_TRANSLATE_NOOP(
+        "Everyday", "sello de la empresa; tampón de empresa; guardar logo; guardar sello"
+    ),
+    "add_image": QT_TRANSLATE_NOOP(
         "Everyday",
-        "añadir imagen; insertar imagen; poner imagen; poner foto; insertar foto; poner logo; "
-        "añadir logo; insertar logo; insertar foto en la página",
+        "añadir imagen; insertar imagen; poner imagen; pegar imagen; meter imagen; poner foto; "
+        "insertar foto; añadir foto; pegar captura; poner logo; añadir logo; insertar logo; "
+        "insertar foto en la página",
     ),
     "sign_drawn": QT_TRANSLATE_NOOP(
         "Everyday",

@@ -5,6 +5,7 @@ import shutil
 import pymupdf
 import pytest
 from PySide6.QtCore import QPoint, Qt
+from PySide6.QtGui import QGuiApplication
 from PySide6.QtTest import QTest
 
 from app.core.commands import HIGHLIGHT
@@ -19,8 +20,10 @@ NO_KEYS = Qt.KeyboardModifier.NoModifier
 @pytest.fixture(autouse=True)
 def nothing_copied():
     PdfView.copied = None
+    QGuiApplication.clipboard().clear()
     yield
     PdfView.copied = None
+    QGuiApplication.clipboard().clear()
 
 
 @pytest.fixture
@@ -344,7 +347,7 @@ def test_without_anything_picked_the_menu_says_how(window, opened):
     window.duplicate_picked()
     assert "clic" in window.statusBar().currentMessage()
     window.paste()
-    assert "copiada" in window.statusBar().currentMessage()
+    assert "copia antes" in window.statusBar().currentMessage()
 
 
 def test_duplicate_puts_a_copy_next_to_it_and_picks_it(window, with_box, wait_until):

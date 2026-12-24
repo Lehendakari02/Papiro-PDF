@@ -385,6 +385,10 @@ msgid "&Parar"
 msgstr "&Gelditu"
 
 #: app/ui/main_window.py
+msgid "&Pegar"
+msgstr "&Itsatsi"
+
+#: app/ui/main_window.py
 msgid "&Pegar anotación"
 msgstr "&Itsatsi oharra"
 
@@ -1698,8 +1702,17 @@ msgid "Añadir flechas, líneas, recuadros y óvalos"
 msgstr "Gehitu geziak, lerroak, laukiak eta obaloak"
 
 #: app/ui/everyday.py
+msgid "añadir imagen; insertar imagen; poner imagen; pegar imagen; meter imagen; poner foto; insertar foto; añadir foto; pegar captura; poner logo; añadir logo; insertar logo; insertar foto en la página"
+msgstr "irudia gehitu; irudia txertatu; irudia jarri; irudia itsatsi; irudia sartu; argazkia jarri; argazkia txertatu; argazkia gehitu; pantaila-argazkia itsatsi; logoa jarri; logoa gehitu; logoa txertatu; argazkia orrialdean txertatu"
+
+#: app/ui/everyday.py
 msgid "añadir imagen; insertar imagen; poner imagen; poner foto; insertar foto; poner logo; añadir logo; insertar logo; insertar foto en la página"
 msgstr "irudia gehitu; irudia txertatu; irudia jarri; argazkia jarri; argazkia txertatu; logoa jarri; logoa gehitu; logoa txertatu; argazkia orrialdean txertatu"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "añadir insertar imagen foto fotografía captura logo logotipo dibujo pegar arrastrar png jpg"
+msgstr "gehitu txertatu irudia argazkia pantaila-argazkia logoa logotipoa marrazkia itsatsi arrastatu png jpg"
 
 #: app/ui/batch_sign_dialog.py
 #: app/ui/organize_dialogs.py
@@ -1837,6 +1850,10 @@ msgstr "Ezabatu sinadura"
 #: app/ui/pdf_view.py
 msgid "Borrar la forma"
 msgstr "Ezabatu forma"
+
+#: app/ui/pdf_view.py
+msgid "Borrar la imagen"
+msgstr "Ezabatu irudia"
 
 #: app/ui/pdf_view.py
 msgid "Borrar la marca"
@@ -2807,6 +2824,10 @@ msgstr "Oharrik gabeko kopia gordeta: «{0}». Zure dokumentua ez da aldatu."
 #: app/ui/main_window.py
 msgid "Copia sin contraseña guardada: «{0}»."
 msgstr "Pasahitzik gabeko kopia gordeta: «{0}»."
+
+#: app/ui/help_topics.py
+msgid "Copia una captura de pantalla y pégala en la página con el botón derecho."
+msgstr "Kopiatu pantaila-argazki bat eta itsatsi orrialdean eskuineko botoiarekin."
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -4060,6 +4081,10 @@ msgstr "Aukeratu zigiluaren irudia"
 #: app/ui/main_window.py
 msgid "Elegir la imagen nueva"
 msgstr "Aukeratu irudi berria"
+
+#: app/ui/main_window.py
+msgid "Elegir la imagen que quieres poner"
+msgstr "Aukeratu jarri nahi duzun irudia"
 
 #: app/ui/photo_scan_dialog.py
 msgid "Elegir las fotos"
@@ -5701,6 +5726,10 @@ msgid "Grueso"
 msgstr "Lodia"
 
 #: app/ui/help_topics.py
+msgid "Guarda el documento."
+msgstr "Gorde dokumentua."
+
+#: app/ui/help_topics.py
 msgid "Guarda el sello de tu empresa una vez y ponlo con un clic, sin fondo."
 msgstr "Gorde zure enpresaren zigilua behin eta jarri klik batez, hondorik gabe."
 
@@ -5730,6 +5759,11 @@ msgstr "Gogokoetan gordeta: {0}."
 
 #: app/ui/main_window.py
 #: app/ui/settings_dialog.py
+msgid "Guardado"
+msgstr "Gordeta"
+
+# The tab of Ajustes, not the state of a document.
+msgctxt "SettingsDialog"
 msgid "Guardado"
 msgstr "Gordeta"
 
@@ -6195,6 +6229,11 @@ msgstr "Eskaneatuen testuaren hizkuntza"
 msgid "Idiomas descargados para traducir"
 msgstr "Itzultzeko deskargatutako hizkuntzak"
 
+#: app/ui/annotation_panel.py
+#: app/ui/pdf_view.py
+msgid "Imagen"
+msgstr "Irudia"
+
 #: app/core/other_formats.py
 msgid "imagen"
 msgstr "irudia"
@@ -6212,6 +6251,10 @@ msgstr "irudia png jpg testua txt word"
 #: app/ui/help_topics.py
 msgid "imagen png jpg txt texto convertir word"
 msgstr "irudia png jpg txt testua bihurtu word"
+
+#: app/ui/main_window.py
+msgid "Imagen puesta: arrástrala a su sitio y tira de una esquina para cambiar el tamaño (Supr la quita)."
+msgstr "Irudia jarrita: arrastatu bere lekura eta tira izkina batetik tamaina aldatzeko (Ezab teklak kentzen du)."
 
 #: app/ui/main_window.py
 msgid "Imagen sustituida. Deshacer (Ctrl+Z) la deja como estaba."
@@ -6553,6 +6596,10 @@ msgstr "Arkatzaren borragomak, edo bere botoiak, ezabatzen dute tresnaz aldatu g
 #: app/ui/help_topics.py
 msgid "La goma del lápiz, o su botón, borran."
 msgstr "Arkatzaren borragomak, edo bere botoiak, ezabatzen dute."
+
+#: app/ui/help_topics.py
+msgid "La imagen sale en la página que ves: arrástrala a su sitio y tira de una esquina para cambiar el tamaño."
+msgstr "Irudia ikusten ari zaren orrialdean agertzen da: arrastatu bere lekura eta tira izkina batetik tamaina aldatzeko."
 
 #: app/ui/main_window.py
 msgid "La impresora «{0}» no responde. Comprueba que está encendida."
@@ -7297,6 +7344,10 @@ msgstr "Sartu txartela irakurgailuan eta sinatu berriro."
 msgid "Mete una hoja de rayas o cuadriculada entre páginas para hacer esquemas."
 msgstr "Sartu orri marradun edo laukidun bat orrialdeen artean eskemak egiteko."
 
+#: app/ui/help_topics.py
+msgid "meter colocar pantallazo fotografía escudo plano mapa portapapeles"
+msgstr "sartu kokatu pantaila-kaptura argazkia armarria planoa mapa arbela"
+
 #: app/ui/attachments_dialog.py
 msgid "Meter dentro del PDF archivos del ordenador"
 msgstr "Sartu ordenagailuko fitxategiak PDFaren barruan"
@@ -7720,6 +7771,10 @@ msgstr "Ez dago ezer hitz horiekin. Probatu beste batzuekin: «batu», «eskanea
 #: app/ui/main_window.py
 msgid "No hay nada que deshacer."
 msgstr "Ez dago desegiteko ezer."
+
+#: app/ui/main_window.py
+msgid "No hay nada que pegar: copia antes una imagen o una anotación."
+msgstr "Ez dago ezer itsasteko: kopiatu lehenago irudi bat edo oharpen bat."
 
 #: app/ui/main_window.py
 msgid "No hay nada que recortar: las páginas ya están así, o se quedarían demasiado pequeñas."
@@ -8562,6 +8617,10 @@ msgid "Papiro PDF ya no está en el menú de aplicaciones."
 msgstr "Papiro PDF jada ez dago aplikazioen menuan."
 
 #: app/ui/help_topics.py
+msgid "Para abrir una foto como documento en lugar de ponerla, usa «Abrir» o suéltala fuera de la página, sobre los botones."
+msgstr "Argazki bat jarri beharrean dokumentu gisa irekitzeko, erabili «Ireki» edo jaregin orrialdetik kanpo, botoien gainean."
+
+#: app/ui/help_topics.py
 msgid "Para abrirlos con doble clic, haz que Papiro PDF sea tu programa de PDF (Ajustes → General → «Usar Papiro PDF para abrir los PDF…»)."
 msgstr "Klik bikoitzez irekitzeko, egin Papiro PDF zure PDF programa (Ezarpenak → Orokorra → «Erabili Papiro PDF PDFak irekitzeko…»)."
 
@@ -8604,6 +8663,10 @@ msgstr "Orrialdez orrialde irakurtzeko, aukeratu «Ikusi orrialde osoa»: Orri-a
 #: app/ui/help_topics.py
 msgid "Para meter un archivo dentro del PDF, pulsa «Añadir…» o arrástralo a la ventana. Guarda el documento para que se quede dentro."
 msgstr "Fitxategi bat PDFaren barruan sartzeko, sakatu «Gehitu…» edo arrastatu leihora. Gorde dokumentua barruan gera dadin."
+
+#: app/ui/help_topics.py
+msgid "Para mover o quitar una imagen que el PDF ya traía, usa «Editar imágenes». Para poner a menudo el mismo logotipo, guárdalo en «Sellos»."
+msgstr "PDFak lehendik zekarren irudi bat mugitzeko edo kentzeko, erabili «Editatu irudiak». Logotipo bera maiz jartzeko, gorde «Zigiluak» atalean."
 
 #: app/ui/help_topics.py
 msgid "Para mover un párrafo, arrástralo. Para quitarlo, haz clic en él y pulsa «Borrar». Con el punto de la derecha lo haces más ancho o más estrecho."
@@ -8860,6 +8923,11 @@ msgstr "Jarri hau"
 msgid "poner flecha; dibujar flecha; hacer un círculo; rodear; dibujar cuadrado; poner recuadro; hacer una línea"
 msgstr "gezia jarri; gezia marraztu; zirkulu bat egin; inguratu; karratua marraztu; laukia jarri; lerro bat egin"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Poner imagen"
+msgstr "Jarri irudia"
+
 #: app/ui/main_window.py
 msgid "Poner la fecha de hoy debajo de la firma"
 msgstr "Jarri gaurko data sinaduraren azpian"
@@ -8939,6 +9007,11 @@ msgstr "Jarri &ur-marka bat"
 #: app/ui/help_topics.py
 msgid "Poner una copia de las páginas elegidas justo detrás de ellas"
 msgstr "Jarri aukeratutako orrialdeen kopia bat justu haien atzean"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Poner una foto, una captura o un dibujo en la página, y moverlo o cambiar su tamaño"
+msgstr "Jarri argazki bat, pantaila-argazki bat edo marrazki bat orrialdean, eta mugitu edo aldatu tamaina"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -9409,6 +9482,10 @@ msgstr "Sakatu «Ordenatu orrialdeak»: koadro txikiak irekitzen dira."
 #: app/ui/help_topics.py
 msgid "Pulsa «Pantalla completa»: solo se ve el documento."
 msgstr "Sakatu «Pantaila osoa»: dokumentua bakarrik ikusten da."
+
+#: app/ui/help_topics.py
+msgid "Pulsa «Poner imagen» y elige la foto o el dibujo (o varios)."
+msgstr "Sakatu «Jarri irudia» eta aukeratu argazkia edo marrazkia (edo bat baino gehiago)."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Quitar páginas en blanco»: el programa mira todas las páginas y dice cuáles están en blanco."
@@ -9944,6 +10021,10 @@ msgstr "Ezagutu testua ingelesez"
 #: app/ui/features.py
 msgid "Reconocer texto, ver al lado, enlazar, carpeta de documentos, márgenes y hojas"
 msgstr "Ezagutu testua, ikusi ondoan, estekatu, dokumentuen karpeta, marjinak eta orriak"
+
+#: app/ui/features.py
+msgid "Reconocer texto, ver al lado, poner una imagen, enlazar, carpeta de documentos, márgenes y hojas"
+msgstr "Testua ezagutu, alboan ikusi, irudi bat jarri, estekatu, dokumentuen karpeta, marjinak eta orriak"
 
 #: app/ui/ocr_banner.py
 msgid "Reconociendo el texto: página {0} de {1}. Puedes seguir leyendo mientras tanto."
@@ -10560,6 +10641,10 @@ msgstr "Zure ordenagailuan itzultzen da: testua ez da handik ateratzen. Itzulpen
 msgid "Se traduce entre español, inglés, francés, alemán, italiano, portugués, catalán, euskera y gallego."
 msgstr "Gaztelania, ingelesa, frantsesa, alemana, italiera, portugesa, katalana, euskara eta galiziera artean itzultzen da."
 
+#: app/ui/help_topics.py
+msgid "Se ve igual en Adobe y en los navegadores. «Preparar para enviar» puede dejarla fija, para que nadie la mueva."
+msgstr "Berdin ikusten da Adoben eta nabigatzaileetan. «Prestatu bidaltzeko» aukerak finko utz dezake, inork mugi ez dezan."
+
 #: app/ui/everyday.py
 msgid "se ve torcido; se ve de lado; está al revés; ver del derecho"
 msgstr "okertuta ikusten da; alboz ikusten da; alderantziz dago; zuzen ikusi"
@@ -10641,6 +10726,10 @@ msgstr "Hautatu dena"
 #: app/ui/stamp_dialogs.py
 msgid "Sello de empresa"
 msgstr "Enpresaren zigilua"
+
+#: app/ui/everyday.py
+msgid "sello de la empresa; tampón de empresa; guardar logo; guardar sello"
+msgstr "enpresaren zigilua; kautxuzko zigilua; logoa gorde; zigilua gorde"
 
 #: app/ui/settings_dialog.py
 msgid "Sello de tiempo"
@@ -11324,6 +11413,10 @@ msgstr "Tauletan ere badabil (errenkada hazi egiten da behar izanez gero), zerre
 #: app/ui/help_topics.py
 msgid "También puedes arrastrar uno o varios PDF a la ventana: cada uno se abre en su pestaña."
 msgstr "PDF bat edo batzuk leihora arrastatu ditzakezu ere: bakoitza bere fitxan irekitzen da."
+
+#: app/ui/help_topics.py
+msgid "También puedes pegar una captura de pantalla o una foto copiada (botón derecho → «Pegar aquí»), o arrastrar el archivo hasta la página."
+msgstr "Pantaila-argazki bat edo kopiatutako argazki bat ere itsats dezakezu (eskuineko botoia → «Itsatsi hemen»), edo fitxategia orrialderaino arrastatu."
 
 #: app/ui/help_topics.py
 msgid "También resalta lo que tú has escrito en la página, como si fuera del documento."
@@ -13111,8 +13204,3 @@ msgstr "✓  Marka"
 #: app/ui/main_window.py
 msgid "✗  Cruz"
 msgstr "✗  Gurutzea"
-
-# The tab of Ajustes, not the state of a document.
-msgctxt "SettingsDialog"
-msgid "Guardado"
-msgstr "Gordeta"

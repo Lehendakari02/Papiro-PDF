@@ -169,7 +169,7 @@ from app.core.versions import FOLDER_NAME as VERSIONS_FOLDER
 from app.core.versions import Version, VersionError, Versions
 from app.core.windows_store import CardBlocked, NoCard, SigningCancelled, StoreError, WrongPin
 from app.core.xfa import XfaKind
-from app.ui import color_naming, help_topics, icons, paragraph_tool
+from app.ui import color_naming, help_topics, icons, paragraph_tool, picture_input
 from app.ui import spelling as spell_marks
 from app.ui import theme as theme_module
 from app.ui.about_dialog import AboutDialog
@@ -682,6 +682,8 @@ class MainWindow(QMainWindow):
         self._then_when_saved = None  # (page, what to do) once it is saved
         self.save_as_answer = None
         self.new_stamp_answer: str | None = None  # the tests answer without asking
+        # The files of «Poner imagen», for the tests.
+        self.add_image_answer: list[str] | None = None
         # (name, picture) of a new stamp made of a picture, and the settings of
         # «Recibido»: the tests answer without asking.
         self.picture_stamp_answer: tuple[str, bytes] | None = None
@@ -769,6 +771,7 @@ class MainWindow(QMainWindow):
             "clean_copy": lambda: self.save_clean_copy(),
             "beside": self.toggle_beside,
             "library": self.show_library,
+            "add_image": lambda: self.add_image(),
             "link": self.link_selection,
             "fill_form": self.fill_form,
             "my_data": self.show_my_data,
@@ -4071,9 +4074,11 @@ class MainWindow(QMainWindow):
         self.copy_action.setShortcut(QKeySequence(QKeySequence.StandardKey.Copy))
         self.copy_action.triggered.connect(lambda _checked=False: self.copy())
         edit_menu.addAction(self.copy_action)
-        self.paste_action = QAction(self.tr("&Pegar anotación"), self)
+        self.paste_action = QAction(self.tr("&Pegar"), self)
         self.paste_action.setShortcut(QKeySequence(QKeySequence.StandardKey.Paste))
         self.paste_action.triggered.connect(lambda _checked=False: self.paste())
+        # A picture copied in another program can be pasted too.
+        QApplication.clipboard().dataChanged.connect(self._clipboard_changed)
         edit_menu.addAction(self.paste_action)
         self.duplicate_action = QAction(self.tr("D&uplicar anotación"), self)
         self.duplicate_action.setShortcut(QKeySequence("Ctrl+D"))
@@ -4611,15 +4616,63 @@ class MainWindow(QMainWindow):
             )
         self._refresh_edit_actions()
 
+    def _clipboard_changed(self) -> None:
+        view = self.pdf_view
+        self.paste_action.setEnabled(view.page_count > 0 and view.can_paste())
+
+    def add_image(self, paths: list[str] | None = None, at: QPoint | None = None) -> bool:
+        """«Poner imagen»: pictures of files put on the page in sight (at a
+        place of the document's window, if they were dropped there), as wide
+        as they are seen on the screen. The last one stays picked."""
+        view = self.pdf_view
+        if view.page_count == 0:
+            self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
+            return False
+        paths = self.add_image_answer if paths is None else paths
+        if paths is None:
+            endings = " ".join(f"*.{kind}" for kind in page_orders.IMAGE_TYPES)
+            paths, _filter = QFileDialog.getOpenFileNames(
+                self,
+                self.tr("Elegir la imagen que quieres poner"),
+                "",
+                self.tr("Imágenes ({0})").format(endings),
+            )
+        put = 0
+        for path in paths:
+            picture = picture_input.from_file(path)
+            if picture is not None and view.put_image(picture, at, put):
+                put += 1
+        if put < len(paths):
+            self.statusBar().showMessage(
+                self.tr("No se ha podido leer esa imagen."), STATUS_MESSAGE_MS
+            )
+        elif put:
+            self._image_put()
+        return put > 0
+
+    def _image_put(self) -> None:
+        self.statusBar().showMessage(
+            self.tr(
+                "Imagen puesta: arrástrala a su sitio y tira de una esquina para cambiar el "
+                "tamaño (Supr la quita)."
+            ),
+            STATUS_MESSAGE_MS * 2,
+        )
+
     def paste(self) -> None:
-        """Put the annotation copied last where the pointer is, or on the page in sight."""
+        """Put what was copied last, a picture or an annotation, where the
+        pointer is, or on the page in sight."""
         view = self.pdf_view
         pointer = view.viewport().mapFromGlobal(QCursor.pos())
         at = pointer if view.viewport().underMouse() else None
-        if not view.paste(at):
+        picture = picture_input.has_pictures(QApplication.clipboard().mimeData())
+        if not view.paste_wanted(at):
             self.statusBar().showMessage(
-                self.tr("No hay ninguna anotación copiada."), STATUS_MESSAGE_MS
+                self.tr("No hay nada que pegar: copia antes una imagen o una anotación."),
+                STATUS_MESSAGE_MS,
             )
+        elif picture:
+            self._image_put()
 
     def duplicate_picked(self) -> None:
         if not self.pdf_view.duplicate_picked():
@@ -4683,7 +4736,7 @@ class MainWindow(QMainWindow):
             field = view.form_designer.picked()
             self.delete_action.setEnabled(field is not None and not field.locked)
             self.duplicate_action.setEnabled(field is not None and field.editable)
-        self.paste_action.setEnabled(PdfView.copied is not None and view.page_count > 0)
+        self.paste_action.setEnabled(view.page_count > 0 and view.can_paste())
         if hasattr(self, "favourites_bar"):
             self.favourites_bar.set_current(self._current_favourite())
         for kind in (*STYLED_KINDS, ERASER):
@@ -8916,8 +8969,20 @@ class MainWindow(QMainWindow):
         self.welcome_card.style().unpolish(self.welcome_card)
         self.welcome_card.style().polish(self.welcome_card)
 
+    def _picture_place(self, event) -> QPoint | None:
+        """Where on the document's window pictures are being dropped, or None
+        if they are not pictures or not over a page: then they are opened."""
+        view = self.pdf_view
+        if view.page_count == 0 or not view.isVisible():
+            return None
+        if not picture_input.has_pictures(event.mimeData()):
+            return None
+        where = view.viewport().mapFrom(self, event.position().toPoint())
+        return where if view.viewport().rect().contains(where) else None
+
     def dragEnterEvent(self, event) -> None:  # noqa: N802 (Qt naming)
-        if self._dropped_pdfs(event):
+        pictures = picture_input.has_pictures(event.mimeData()) and self.pdf_view.page_count > 0
+        if pictures or self._dropped_pdfs(event):
             self._show_dropping(True)
             event.acceptProposedAction()
 
@@ -8926,6 +8991,15 @@ class MainWindow(QMainWindow):
 
     def dropEvent(self, event) -> None:  # noqa: N802
         self._show_dropping(False)
+        where = self._picture_place(event)
+        if where is not None:  # on the page, as in Word
+            event.acceptProposedAction()
+            if picture_input.files_of(event.mimeData()):
+                self.add_image(picture_input.files_of(event.mimeData()), where)
+            else:  # a picture dragged from a web
+                for step, picture in enumerate(picture_input.from_data(event.mimeData())):
+                    self.pdf_view.put_image(picture, where, step)
+            return
         paths = self._dropped_pdfs(event)
         if paths:
             event.acceptProposedAction()

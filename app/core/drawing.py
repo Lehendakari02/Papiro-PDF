@@ -37,7 +37,7 @@ from app.core.commands import (
     register_reader,
 )
 from app.core.foreign import OTHER, OTHER_TYPES, Foreign, families_of, foreign_of, key_of
-from app.core.pictures import AddPicture, picture_of
+from app.core.pictures import AddPicture, is_image, picture_of
 from app.core.search import Rect
 
 INK = "ink"
@@ -628,8 +628,9 @@ class PageDrawing:
     fill: bool = False  # a shape filled with a light tone of its colour
     dashed: bool = False
     foreign: Foreign | None = None  # made by another program: only taken away
-    picture: bytes = b""  # a picture: what it shows (PNG)
+    picture: bytes = b""  # a picture: what it shows (PNG or JPEG)
     description: str = ""  # a picture: how other readers call it ("Firma")
+    image: bool = False  # a picture that is not a signature nor a stamp
 
     @property
     def ours(self) -> bool:
@@ -646,7 +647,15 @@ class PageDrawing:
         if self.foreign is not None:
             return self.foreign
         if self.kind == PICTURE:
-            return AddPicture(self.page, self.rect, self.picture, self.name, self.description)
+            return AddPicture(
+                self.page,
+                self.rect,
+                self.picture,
+                self.name,
+                self.description,
+                signs=not self.image,
+                image=self.image,
+            )
         if self.kind in MARKUP_KINDS:
             mark = Mark(self.page, self.rects, self.name)
             return AddMarkup(self.kind, (mark,), self.color, self.opacity)
@@ -880,6 +889,7 @@ def page_drawings(doc, page_number: int) -> list[PageDrawing]:
                         PageDrawing(PICTURE, page_number, name, rect, (), color, 0.0, opacity),
                         picture=picture,
                         description=str(annotation.info.get("content") or ""),
+                        image=is_image(doc, annotation),
                     )
                 )
         elif kind in _MARKUP_TYPES and len(vertices) >= 4:

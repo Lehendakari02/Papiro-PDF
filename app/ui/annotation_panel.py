@@ -23,6 +23,7 @@ from PySide6.QtWidgets import (
 
 from app.core.annotation_list import (
     DRAWINGS,
+    IMAGE,
     MARKS,
     NOTES,
     Entry,
@@ -214,6 +215,7 @@ class AnnotationPanel(QWidget):
             TEXT_BOX: self.tr("Texto"),
             INK: self.tr("Dibujo"),
             PICTURE: self.tr("Firma"),
+            IMAGE: self.tr("Imagen"),
         }
         if kind in names:
             return names[kind]

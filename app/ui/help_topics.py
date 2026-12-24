@@ -672,6 +672,25 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         ),
         "dos documentos a la vez tema y ley comparar",
     ),
+    "add_image": (
+        (
+            "Pulsa «Poner imagen» y elige la foto o el dibujo (o varios).",
+            "La imagen sale en la página que ves: arrástrala a su sitio y tira de una esquina "
+            "para cambiar el tamaño.",
+            "Guarda el documento.",
+        ),
+        (
+            "También puedes pegar una captura de pantalla o una foto copiada (botón derecho → "
+            "«Pegar aquí»), o arrastrar el archivo hasta la página.",
+            "Para abrir una foto como documento en lugar de ponerla, usa «Abrir» o suéltala "
+            "fuera de la página, sobre los botones.",
+            "Para mover o quitar una imagen que el PDF ya traía, usa «Editar imágenes». Para "
+            "poner a menudo el mismo logotipo, guárdalo en «Sellos».",
+            "Se ve igual en Adobe y en los navegadores. «Preparar para enviar» puede dejarla "
+            "fija, para que nadie la mueva.",
+        ),
+        "meter colocar pantallazo fotografía escudo plano mapa portapapeles",
+    ),
     "link": (
         (
             "Selecciona unas palabras, botón derecho → «Enlazar a…».",
@@ -1947,6 +1966,7 @@ TIPS: list[tuple[str, str]] = [
     ("Mete una hoja de rayas o cuadriculada entre páginas para hacer esquemas.", "insert_sheet"),
     ("Los documentos escaneados se pueden reconocer para buscar y subrayar en ellos.", "ocr"),
     ("Guarda tus herramientas favoritas, como «rotulador amarillo fino».", "favourites"),
+    ("Copia una captura de pantalla y pégala en la página con el botón derecho.", "add_image"),
     ("Un enlace puede abrir otro PDF justo en la página o el apartado que citas.", "link"),
     ("«Versiones anteriores» te deja volver a como estaba un PDF esta mañana.", "versions"),
     ("Puedes tapar un DNI de verdad antes de enviar un documento.", "redact"),
