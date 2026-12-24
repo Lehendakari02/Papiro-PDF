@@ -1094,10 +1094,6 @@ msgstr "eranskin eranskinak fitxategi artxibo barruan klip faktura elektronikoa 
 msgid "Adjuntos"
 msgstr "Eranskinak"
 
-#: app/ui/features.py
-msgid "Adjuntos, comprimir y contraseña"
-msgstr "Eranskinak, konprimitu eta pasahitza"
-
 #: app/ui/my_data_dialog.py
 msgid "Administrador único, gerente…"
 msgstr "Administratzaile bakarra, kudeatzailea…"
@@ -1357,6 +1353,10 @@ msgstr "aurrealde atzealde eskaner"
 #: app/ui/help_topics.py
 msgid "apagón luz cuelgue bloqueo perder trabajo recuperar"
 msgstr "itzalaldi argi zintzilikatu blokeo lana galdu berreskuratu"
+
+#: app/ui/side_panel.py
+msgid "Apartado añadido al índice. Arrástralo para cambiarlo de sitio."
+msgstr "Atala aurkibidean gehituta. Arrastatu lekuz aldatzeko."
 
 #: app/ui/help_topics.py
 msgid "apartados capítulos panel lateral"
@@ -1699,6 +1699,22 @@ msgstr "{0} fitxategi gehituta. Gordetzean PDFaren barruan gordetzen dira; Deseg
 msgid "Añadir"
 msgstr "Gehitu"
 
+#: app/ui/side_panel.py
+msgid "Añadir apartado al índice"
+msgstr "Gehitu atala aurkibidean"
+
+#: app/ui/side_panel.py
+msgid "Añadir apartado debajo…"
+msgstr "Gehitu atala azpian…"
+
+#: app/ui/side_panel.py
+msgid "Añadir apartado dentro…"
+msgstr "Gehitu atala barruan…"
+
+#: app/ui/side_panel.py
+msgid "Añadir apartado…"
+msgstr "Gehitu atala…"
+
 #: app/ui/page_marks_dialog.py
 msgid "Añadir el número de página, la fecha o el nombre"
 msgstr "Gehitu orrialde-zenbakia, data edo izena"
@@ -1788,6 +1804,11 @@ msgstr "Gehitu orri zuri bat, marraduna edo laukiduna"
 msgid "Añadir «{0}» al diccionario"
 msgstr "Gehitu «{0}» hiztegira"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Añadir, renombrar, ordenar y quitar apartados del índice del PDF, o hacerle uno si no tiene"
+msgstr "PDFaren aurkibideko atalak gehitu, izenez aldatu, ordenatu eta kendu, edo aurkibide bat egin ez badu"
+
 #: app/ui/main_window.py
 msgid "Aún no has copiado páginas: elige «Copiar páginas» en el documento del que las quieres coger."
 msgstr "Oraindik ez duzu orrialderik kopiatu: aukeratu «Kopiatu orrialdeak» haiek hartu nahi dituzun dokumentuan."
@@ -1795,6 +1816,10 @@ msgstr "Oraindik ez duzu orrialderik kopiatu: aukeratu «Kopiatu orrialdeak» ha
 #: app/ui/annotation_panel.py
 msgid "Aún no hay nada subrayado ni anotado en este documento.\n\nLo que subrayes, escribas o dibujes aparecerá aquí, en orden."
 msgstr "Oraindik ez dago ezer azpimarratuta edo oharrekin dokumentu honetan.\n\nAzpimarratzen, idazten edo marrazten duzuna hemen agertuko da, ordenan."
+
+#: app/ui/side_panel.py
+msgid "Bajar"
+msgstr "Jaitsi"
 
 #: app/ui/settings_dialog.py
 msgid "Barra de herramientas"
@@ -2192,6 +2217,11 @@ msgstr "Aldatu ordena orrialdeak arrastatuz"
 msgid "Cambiar el tamaño de las páginas"
 msgstr "Aldatu orrialdeen tamaina"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Cambiar el índice"
+msgstr "Aldatu aurkibidea"
+
 #: app/ui/help_topics.py
 msgid "Cambiar las teclas"
 msgstr "Aldatu teklak"
@@ -2203,6 +2233,10 @@ msgstr "Aldatu nire sinadura…"
 #: app/ui/main_window.py
 msgid "Cambiar mis iniciales…"
 msgstr "Aldatu nire inizialak…"
+
+#: app/ui/side_panel.py
+msgid "Cambiar nombre del apartado"
+msgstr "Aldatu atalaren izena"
 
 #: app/ui/side_panel.py
 msgid "Cambiar nombre del marcador"
@@ -2322,6 +2356,10 @@ msgstr "Kapturatu"
 #: app/ui/help_topics.py
 msgid "Capturar zona"
 msgstr "Kapturatu eremua"
+
+#: app/ui/help_topics.py
+msgid "capítulos tabla de contenidos sumario crear apartado título"
+msgstr "kapituluak edukien taula laburpena sortu atala izenburua"
 
 #: app/ui/my_data_dialog.py
 msgid "Cargo"
@@ -2621,6 +2659,10 @@ msgid "Con el botón derecho las renombras, mueves o quitas."
 msgstr "Eskuineko botoiarekin izena aldatzen diezu, mugitzen dituzu edo kentzen dituzu."
 
 #: app/ui/help_topics.py
+msgid "Con el botón derecho les cambias el nombre, haces que lleven a otro sitio o los quitas."
+msgstr "Eskuineko botoiarekin izena aldatzen diezu, beste leku batera eramatea egiten duzu edo kentzen dituzu."
+
+#: app/ui/help_topics.py
 msgid "Con el botón derecho sobre un marcador le cambias el nombre o lo quitas."
 msgstr "Laster-marka baten gainean eskuineko botoiarekin izena aldatzen diozu edo kentzen duzu."
 
@@ -2655,6 +2697,10 @@ msgstr "Errotuladorea eskuan, klik bikoitzak hitz bat nabarmentzen du."
 #: app/ui/help_topics.py
 msgid "Con el rotulador, el subrayado o el tachado en la mano marcas palabras de tu texto; el buscador también lo encuentra."
 msgstr "Errotuladorea, azpimarra edo marratua eskuan, zure testuko hitzak markatzen dituzu; bilatzaileak ere aurkitzen du."
+
+#: app/ui/help_topics.py
+msgid "Con el teclado: F2 cambia el nombre, Supr quita el apartado y Alt+flechas lo mueven."
+msgstr "Teklatuarekin: F2 teklak izena aldatzen du, Ezabatu teklak atala kentzen du eta Alt+geziek mugitzen dute."
 
 #: app/ui/help_topics.py
 msgid "Con F1 sobre una función de la lista, ves cómo se usa."
@@ -3016,6 +3062,10 @@ msgstr "Sortu edo aldatu gordetako sinadura: marraztuz, zure izena idatziz edo a
 #: app/ui/series_dialog.py
 msgid "Crear {0} PDF"
 msgstr "Sortu {0} PDF"
+
+#: app/ui/everyday.py
+msgid "crear índice; hacer un índice; poner índice; añadir índice; añadir capítulo; editar índice; cambiar nombre de un capítulo; quitar índice; borrar índice; crear tabla de contenidos; crear sumario"
+msgstr "aurkibidea sortu; aurkibidea egin; aurkibidea jarri; aurkibidea gehitu; kapitulua gehitu; aurkibidea editatu; kapitulu baten izena aldatu; aurkibidea kendu; aurkibidea ezabatu; edukien taula sortu"
 
 #: app/ui/scan_dialog.py
 msgid "Cristal (una hoja cada vez)"
@@ -5145,8 +5195,8 @@ msgid "Este documento no tiene páginas escaneadas: su texto es el suyo propio."
 msgstr "Dokumentu honek ez du eskaneatutako orrialderik: bere testua berea da."
 
 #: app/ui/side_panel.py
-msgid "Este documento no trae índice.\n\nPuedes moverte con las miniaturas o escribiendo el número de página. Con Marcador (Ctrl+M) guardas aquí los sitios a los que quieras volver."
-msgstr "Dokumentu honek ez du aurkibiderik.\n\nKoadro txikiekin edo orrialde-zenbakia idatziz mugi zaitezke. Laster-marka (Ctrl+M) aukerarekin itzuli nahi duzun lekuak hemen gordetzen dituzu."
+msgid "Este documento no trae índice.\n\nPuedes moverte con las miniaturas o escribiendo el número de página. Con Marcador (Ctrl+M) guardas aquí los sitios a los que quieras volver, y con «Añadir apartado» le haces un índice."
+msgstr "Dokumentu honek ez du aurkibiderik.\n\nKoadro txikiekin edo orrialde-zenbakia idatziz mugi zaitezke. Laster-marka (Ctrl+M) aukerarekin itzuli nahi duzun lekuak hemen gordetzen dituzu, eta «Gehitu atala» aukerarekin aurkibide bat egiten diozu."
 
 #: app/ui/organize_dialogs.py
 msgid "Este documento pide contraseña al abrirlo. Se crea una copia con lo que elijas; el documento no cambia."
@@ -7387,6 +7437,10 @@ msgstr "Sartu orri marradun edo laukidun bat orrialdeen artean eskemak egiteko."
 msgid "meter colocar pantallazo fotografía escudo plano mapa portapapeles"
 msgstr "sartu kokatu pantaila-kaptura argazkia armarria planoa mapa arbela"
 
+#: app/ui/side_panel.py
+msgid "Meter dentro del anterior"
+msgstr "Sartu aurrekoaren barruan"
+
 #: app/ui/attachments_dialog.py
 msgid "Meter dentro del PDF archivos del ordenador"
 msgstr "Sartu ordenagailuko fitxategiak PDFaren barruan"
@@ -8715,6 +8769,10 @@ msgstr "Paragrafo bat mugitzeko, arrastatu. Kentzeko, egin klik bertan eta sakat
 msgid "Para no numerar la portada, elige «Desde la 2» y que la primera lleve el número 1."
 msgstr "Azala ez zenbakitzeko, aukeratu «2.etik» eta lehenak 1 zenbakia eraman dezala."
 
+#: app/ui/help_topics.py
+msgid "Para ordenarlos, arrástralos. Si sueltas uno encima de otro, queda dentro de él."
+msgstr "Ordenatzeko, arrastatu. Bat beste baten gainean askatzen baduzu, haren barruan geratzen da."
+
 #: app/ui/settings_dialog.py
 msgid "Para pantallas táctiles y lápices. No hace falta tocar nada: con dos dedos se mueve y se amplía la página, y el lápiz dibuja con la herramienta elegida."
 msgstr "Ukipen-pantailetarako eta arkatzetarako. Ez da ezer ukitu behar: bi hatzekin orrialdea mugitu eta handitzen da, eta arkatzak aukeratutako tresnarekin marrazten du."
@@ -9367,6 +9425,10 @@ msgid "Pulsa «Borrador» y toca lo que quieras quitar, o pasa por encima de var
 msgstr "Sakatu «Borragoma» eta ukitu kendu nahi duzuna, edo pasatu hainbat gauzaren gainetik."
 
 #: app/ui/help_topics.py
+msgid "Pulsa «Cambiar el índice» (en Organizar, dentro de «Más»): se abre el panel con el índice del documento."
+msgstr "Sakatu «Aldatu aurkibidea» (Antolatu moduan, «Gehiago» barruan): dokumentuaren aurkibidea duen panela irekitzen da."
+
+#: app/ui/help_topics.py
 msgid "Pulsa «Capturar zona» (modo Leer) y arrastra un recuadro sobre lo que quieras."
 msgstr "Sakatu «Kapturatu eremua» (Irakurri modua) eta arrastatu koadro bat nahi duzunaren gainean."
 
@@ -9776,6 +9838,10 @@ msgstr "Paragrafoa mugitu da. Desegin (Ctrl+Z) aukerak bere lekura itzultzen du.
 msgid "Párrafo quitado. Deshacer (Ctrl+Z) lo devuelve."
 msgstr "Paragrafoa kendu da. Desegin (Ctrl+Z) aukerak itzultzen du."
 
+#: app/ui/side_panel.py
+msgid "Que lleve a donde estoy ahora"
+msgstr "Orain nagoen lekura eraman dezala"
+
 #: app/ui/prepare_dialog.py
 msgid "Que no ocupe más de"
 msgstr "Ez dezala hartu hau baino gehiago:"
@@ -9832,6 +9898,14 @@ msgstr "{0} fitxategi kenduta. Desegin (Ctrl+Z) aukerak itzultzen ditu."
 #: app/ui/form_bar.py
 msgid "Quitar"
 msgstr "Kendu"
+
+#: app/ui/side_panel.py
+msgid "Quitar apartado"
+msgstr "Kendu atala"
+
+#: app/ui/side_panel.py
+msgid "Quitar apartado, con los de dentro"
+msgstr "Kendu atala, barrukoekin"
 
 #: app/ui/organize_dialogs.py
 msgid "Quitar de este documento las páginas"
@@ -9970,6 +10044,10 @@ msgstr "Kendu baita zure eskuzko &sinadurak eta zigiluak ere ({0})"
 #: app/ui/everyday.py
 msgid "quitar todos los subrayados; borrar todas las anotaciones; quitar todas las notas; quitar todos los comentarios; pdf sin subrayar; dejar el pdf limpio"
 msgstr "azpimarra guztiak kendu; oharpen guztiak ezabatu; ohar guztiak kendu; iruzkin guztiak kendu; azpimarrarik gabeko pdf-a; pdf-a garbi utzi"
+
+#: app/ui/help_topics.py
+msgid "Quitar un apartado no borra ninguna página, y Deshacer lo devuelve."
+msgstr "Atal bat kentzeak ez du orrialderik ezabatzen, eta Desegin aukerak itzultzen du."
 
 #: app/ui/main_window.py
 msgid "Quitar un sello"
@@ -10425,6 +10503,10 @@ msgstr "Atera PDFan edo Word-en azpimarratutako eta oharrekin dagoen guztia, orr
 msgid "Sacar las páginas elegidas a un documento nuevo"
 msgstr "Atera aukeratutako orrialdeak dokumentu berri batera"
 
+#: app/ui/side_panel.py
+msgid "Sacar un nivel"
+msgstr "Atera maila bat"
+
 #: app/ui/everyday.py
 msgid "sacar una página; guardar solo una página; guardar una página suelta; separar páginas; quedarme con unas páginas"
 msgstr "orrialde bat atera; orrialde bat bakarrik gorde; orrialde solte bat gorde; orrialdeak banatu; orrialde batzuekin gelditu"
@@ -10563,6 +10645,10 @@ msgstr "Orrialdeetan idazten dira eta edozein programatan berdin ikusten dira, b
 #: app/ui/batch_sign_dialog.py
 msgid "Se firman todos con el mismo certificado. Cada uno se guarda como «nombre-firmado.pdf» en su misma carpeta; los originales no se tocan."
 msgstr "Denak ziurtagiri berarekin sinatzen dira. Bakoitza «izena-sinatua.pdf» gisa gordetzen da bere karpeta berean; jatorrizkoak ez dira ukitzen."
+
+#: app/ui/help_topics.py
+msgid "Se guarda en el PDF como un índice normal: Adobe, Edge y los demás lo enseñan."
+msgstr "PDFan aurkibide normal gisa gordetzen da: Adobek, Edgek eta gainerakoek erakusten dute."
 
 #: app/ui/help_topics.py
 msgid "Se guarda solo en este ordenador."
@@ -10917,8 +11003,8 @@ msgid "Si el PDF lleva archivos dentro, al abrirlo sale una franja arriba que lo
 msgstr "PDFak fitxategiak baditu barruan, irekitzean goian marra bat ateratzen da hala esanez: sakatu «Ikusi eranskinak». Bestela, «Antolatu» atalean, sakatu «Eranskinak»."
 
 #: app/ui/help_topics.py
-msgid "Si el PDF no trae índice, lo dice. Para ir a un apartado por su número, usa «Ir a apartado»."
-msgstr "PDFak aurkibiderik ez badu, esan egiten du. Atal batera haren zenbakiaz joateko, erabili «Joan atalera»."
+msgid "Si el PDF no trae índice, lo dice, y con «Añadir apartado» le haces uno. Para ir a un apartado por su número, usa «Ir a apartado»."
+msgstr "PDFak aurkibiderik ez badu, esan egiten du, eta «Gehitu atala» aukerarekin bat egiten diozu. Atal batera haren zenbakiaz joateko, erabili «Joan atalera»."
 
 #: app/ui/help_topics.py
 msgid "Si el PDF ocupa más de 20 MB, ofrece enviar una copia más ligera, porque muchos correos no admiten adjuntos tan grandes. Tu documento no cambia."
@@ -11256,6 +11342,10 @@ msgstr "Bikoitiak bakarrik (2, 4, 6…)"
 #: app/ui/settings_dialog.py
 msgid "Solo mueve la página"
 msgstr "Orrialdea mugitzen du bakarrik"
+
+#: app/ui/side_panel.py
+msgid "Subir"
+msgstr "Igo"
 
 #: app/ui/annotation_panel.py
 #: app/ui/main_window.py
@@ -11872,6 +11962,10 @@ msgstr "Zure oharrak, estekak eta eremuak testu beraren gainean geratzen dira, e
 msgid "Tus subrayados y los textos que escribiste en la página pueden ir o no."
 msgstr "Zure azpimarrak eta orrialdean idatzi zenituen testuak joan daitezke edo ez."
 
+#: app/ui/side_panel.py
+msgid "Título (llevará a la página {0}, donde estás ahora):"
+msgstr "Izenburua ({0}. orrialdera eramango du, orain zauden lekura):"
+
 #: app/ui/main_window.py
 msgid "Título, autor, versión, tamaño de página, letras y protección"
 msgstr "Izenburua, egilea, bertsioa, orrialde-tamaina, letrak eta babesa"
@@ -11880,6 +11974,14 @@ msgstr "Izenburua, egilea, bertsioa, orrialde-tamaina, letrak eta babesa"
 #: app/ui/help_topics.py
 msgid "Título, autor, versión, tamaño de página, letras y protección del PDF; cambiar el título y el autor"
 msgstr "PDFaren izenburua, egilea, bertsioa, orrialde-tamaina, letrak eta babesa; izenburua eta egilea aldatu"
+
+#: app/ui/side_panel.py
+msgid "Título:"
+msgstr "Izenburua:"
+
+#: app/ui/side_panel.py
+msgid "Un apartado nuevo que lleva a donde estás leyendo; si seleccionas antes un título, lo usa"
+msgstr "Irakurtzen ari zaren lekura daraman atal berri bat; aurretik izenburu bat hautatzen baduzu, hura erabiltzen du"
 
 #: app/ui/settings_dialog.py
 msgid "Un botón pequeño para quien quiera ayudar al proyecto. Sigue en Menú → Ayuda aunque lo quites de aquí"
@@ -12129,6 +12231,10 @@ msgid "Vale para los textos que escribes en la página, las notas, los campos de
 msgstr "Orrialdean idazten dituzun testuetarako, oharretarako, formularioetako eremuetarako eta «Editatu testua» aukerarako balio du. Sistemaren hiztegiak erabiltzen ditu, LibreOfficerenak berak: internetik gabe dabiltza. Hemen eransten dituzun hitzak programa honetan bakarrik gordetzen dira."
 
 #: app/ui/help_topics.py
+msgid "Vale también para el índice que ya traía el PDF."
+msgstr "PDFak lehendik zuen aurkibiderako ere balio du."
+
+#: app/ui/help_topics.py
 msgid "validar verificar firma válida"
 msgstr "balioztatu egiaztatu sinadura baliozkoa"
 
@@ -12151,6 +12257,10 @@ msgstr "Joan beste dokumentuaren fitxara, aukeratu non eta sakatu «Itsatsi orri
 #: app/ui/side_by_side.py
 msgid "Ve al sitio al que quieres enlazar «{0}» y pulsa «Enlazar aquí»."
 msgstr "Joan «{0}» estekatu nahi duzun lekura eta sakatu «Estekatu hemen»."
+
+#: app/ui/help_topics.py
+msgid "Ve al sitio donde empieza un apartado, o selecciona su título, y pulsa «Añadir apartado…». Se coloca solo en el orden de las páginas."
+msgstr "Joan atal bat hasten den lekura, edo hautatu haren izenburua, eta sakatu «Gehitu atala…». Bere kabuz kokatzen da orrialdeen ordenan."
 
 #: app/ui/main_window.py
 msgid "Ver"
@@ -12850,6 +12960,10 @@ msgstr "«Fitxategia eta PDFa» atalak orrialde-tamaina (A4, Gutuna…), bertsio
 msgid "«artículo 14» no encuentra «artículo 140»"
 msgstr "«14. artikulua» bilatuta ez da «140. artikulua» aurkitzen"
 
+#: app/ui/main_window.py
+msgid "«Añadir apartado» pone uno nuevo. Arrástralos para ordenarlos; con el botón derecho les cambias el nombre o los quitas."
+msgstr "«Gehitu atala» aukerak berri bat jartzen du. Arrastatu ordenatzeko; eskuineko botoiarekin izena aldatzen diezu edo kentzen dituzu."
+
 #: app/ui/help_topics.py
 msgid "«Buscar en todos los documentos» busca a la vez en todos, con las reglas del buscador."
 msgstr "«Bilatu dokumentu guztietan» aukerak guztietan batera bilatzen du, bilatzailearen arauekin."
@@ -13018,6 +13132,10 @@ msgstr "«{0}» diskoan aldatu da ireki zenuenetik. Hemen gordetzen baduzu, best
 msgid "«{0}» ha vuelto a como estaba {1}."
 msgstr "«{0}» {1} zegoen bezala itzuli da."
 
+#: app/ui/side_panel.py
+msgid "«{0}» lleva ahora a la página {1}."
+msgstr "«{0}» atalak {1}. orrialdera darama orain."
+
 #: app/ui/main_window.py
 msgid "«{0}» no es un número o una fecha válida para «{1}»: se ha escrito tal cual."
 msgstr "«{0}» ez da «{1}» eremurako zenbaki edo data baliozkoa: dagoen bezala idatzi da."
@@ -13089,6 +13207,10 @@ msgstr "«{0}» oraindik ez dago erabilgarri. {1}."
 #: app/ui/keys_tab.py
 msgid "«{0}» vuelve a tener su tecla de siempre."
 msgstr "«{0}» funtzioak bere betiko tekla du berriro."
+
+#: app/ui/side_panel.py
+msgid "«{0}» ya no está en el índice; sus páginas siguen. Deshacer lo devuelve."
+msgstr "«{0}» ez dago jada aurkibidean; haren orrialdeek hor jarraitzen dute. Desegin aukerak itzultzen du."
 
 #: app/ui/keys_tab.py
 msgid "«{0}» ya no tiene tecla."
@@ -13187,6 +13309,10 @@ msgid "¿Un impreso en papel o en PDF sin campos? «Crear formulario» le pone c
 msgstr "Paperezko inprimaki bat edo eremurik gabeko PDF bat? «Sortu inprimakia» aukerak laukiak, laukitxoak eta zerrendak jartzen dizkio, besteek edozein irakurgailutan bete dezaten."
 
 #: app/ui/help_topics.py
+msgid "¿Un PDF largo sin índice? Selecciona cada título, pulsa «Añadir apartado» y le haces uno."
+msgstr "Aurkibiderik gabeko PDF luze bat? Hautatu izenburu bakoitza, sakatu «Gehitu atala» eta egin aurkibidea."
+
+#: app/ui/help_topics.py
 msgid "¿Una copia para entregar? «Números y marca de agua» numera las páginas y le pone «COPIA» en diagonal."
 msgstr "Kopia bat entregatzeko? «Zenbakiak eta ur-marka» aukerak orrialdeak zenbakitzen ditu eta «KOPIA» jartzen dio diagonalean."
 
@@ -13208,9 +13334,18 @@ msgstr "Ireki programan bere pasahitzarekin eta sinatu berriro."
 msgid "Índice"
 msgstr "Aurkibidea"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "índice apartados capítulos tabla de contenidos sumario crear hacer poner esquema marcadores bookmarks títulos"
+msgstr "aurkibidea atalak kapituluak edukien taula laburpena sortu egin jarri eskema laster-markak bookmarks izenburuak"
+
 #: app/ui/side_panel.py
 msgid "Índice del documento"
 msgstr "Dokumentuaren aurkibidea"
+
+#: app/ui/features.py
+msgid "Índice, adjuntos, comprimir y contraseña"
+msgstr "Aurkibidea, eranskinak, konprimitu eta pasahitza"
 
 #: app/ui/main_window.py
 msgid "Óvalo"

@@ -1094,10 +1094,6 @@ msgstr "attachment attachments file inside annex clip electronic invoice xml fac
 msgid "Adjuntos"
 msgstr "Attachments"
 
-#: app/ui/features.py
-msgid "Adjuntos, comprimir y contraseña"
-msgstr "Attachments, compress and password"
-
 #: app/ui/my_data_dialog.py
 msgid "Administrador único, gerente…"
 msgstr "Sole director, manager…"
@@ -1357,6 +1353,10 @@ msgstr "front back scanner both sides"
 #: app/ui/help_topics.py
 msgid "apagón luz cuelgue bloqueo perder trabajo recuperar"
 msgstr "power cut blackout freeze crash lose work recover"
+
+#: app/ui/side_panel.py
+msgid "Apartado añadido al índice. Arrástralo para cambiarlo de sitio."
+msgstr "Section added to the contents. Drag it to move it."
 
 #: app/ui/help_topics.py
 msgid "apartados capítulos panel lateral"
@@ -1699,6 +1699,22 @@ msgstr "{0} files added. They go inside the PDF when you save; Undo removes them
 msgid "Añadir"
 msgstr "Add"
 
+#: app/ui/side_panel.py
+msgid "Añadir apartado al índice"
+msgstr "Add section to the contents"
+
+#: app/ui/side_panel.py
+msgid "Añadir apartado debajo…"
+msgstr "Add section below…"
+
+#: app/ui/side_panel.py
+msgid "Añadir apartado dentro…"
+msgstr "Add section inside…"
+
+#: app/ui/side_panel.py
+msgid "Añadir apartado…"
+msgstr "Add section…"
+
 #: app/ui/page_marks_dialog.py
 msgid "Añadir el número de página, la fecha o el nombre"
 msgstr "Add the page number, the date or the name"
@@ -1788,6 +1804,11 @@ msgstr "Add a blank, lined or squared sheet"
 msgid "Añadir «{0}» al diccionario"
 msgstr "Add “{0}” to the dictionary"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Añadir, renombrar, ordenar y quitar apartados del índice del PDF, o hacerle uno si no tiene"
+msgstr "Add, rename, order and remove sections of the PDF's contents, or make them if it has none"
+
 #: app/ui/main_window.py
 msgid "Aún no has copiado páginas: elige «Copiar páginas» en el documento del que las quieres coger."
 msgstr "You have not copied pages yet: choose “Copy pages” in the document you want to take them from."
@@ -1795,6 +1816,10 @@ msgstr "You have not copied pages yet: choose “Copy pages” in the document y
 #: app/ui/annotation_panel.py
 msgid "Aún no hay nada subrayado ni anotado en este documento.\n\nLo que subrayes, escribas o dibujes aparecerá aquí, en orden."
 msgstr "Nothing is underlined or annotated in this document yet.\n\nWhat you underline, write or draw will appear here, in order."
+
+#: app/ui/side_panel.py
+msgid "Bajar"
+msgstr "Move down"
 
 #: app/ui/settings_dialog.py
 msgid "Barra de herramientas"
@@ -2192,6 +2217,11 @@ msgstr "Change the order by dragging the pages"
 msgid "Cambiar el tamaño de las páginas"
 msgstr "Change the size of the pages"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Cambiar el índice"
+msgstr "Change the contents"
+
 #: app/ui/help_topics.py
 msgid "Cambiar las teclas"
 msgstr "Change the keys"
@@ -2203,6 +2233,10 @@ msgstr "Change my signature…"
 #: app/ui/main_window.py
 msgid "Cambiar mis iniciales…"
 msgstr "Change my initials…"
+
+#: app/ui/side_panel.py
+msgid "Cambiar nombre del apartado"
+msgstr "Rename section"
 
 #: app/ui/side_panel.py
 msgid "Cambiar nombre del marcador"
@@ -2322,6 +2356,10 @@ msgstr "Capture"
 #: app/ui/help_topics.py
 msgid "Capturar zona"
 msgstr "Capture area"
+
+#: app/ui/help_topics.py
+msgid "capítulos tabla de contenidos sumario crear apartado título"
+msgstr "chapters table of contents summary create section title"
 
 #: app/ui/my_data_dialog.py
 msgid "Cargo"
@@ -2621,6 +2659,10 @@ msgid "Con el botón derecho las renombras, mueves o quitas."
 msgstr "Right-click renames, moves or removes them."
 
 #: app/ui/help_topics.py
+msgid "Con el botón derecho les cambias el nombre, haces que lleven a otro sitio o los quitas."
+msgstr "With the right button you rename them, make them lead somewhere else or remove them."
+
+#: app/ui/help_topics.py
 msgid "Con el botón derecho sobre un marcador le cambias el nombre o lo quitas."
 msgstr "Right-clicking a bookmark renames or removes it."
 
@@ -2655,6 +2697,10 @@ msgstr "With the highlighter in hand, a double click highlights a word."
 #: app/ui/help_topics.py
 msgid "Con el rotulador, el subrayado o el tachado en la mano marcas palabras de tu texto; el buscador también lo encuentra."
 msgstr "With the highlighter, underline or strikethrough in hand you mark words of your text; the search finds it too."
+
+#: app/ui/help_topics.py
+msgid "Con el teclado: F2 cambia el nombre, Supr quita el apartado y Alt+flechas lo mueven."
+msgstr "With the keyboard: F2 renames, Delete removes the section and Alt+arrows move it."
 
 #: app/ui/help_topics.py
 msgid "Con F1 sobre una función de la lista, ves cómo se usa."
@@ -3016,6 +3062,10 @@ msgstr "Create or change your saved signature: drawing it, writing your name or 
 #: app/ui/series_dialog.py
 msgid "Crear {0} PDF"
 msgstr "Create {0} PDFs"
+
+#: app/ui/everyday.py
+msgid "crear índice; hacer un índice; poner índice; añadir índice; añadir capítulo; editar índice; cambiar nombre de un capítulo; quitar índice; borrar índice; crear tabla de contenidos; crear sumario"
+msgstr "create contents; make a table of contents; add table of contents; add contents; add chapter; edit contents; edit bookmarks; add bookmarks; rename a chapter; remove contents; create an outline; edit outline"
 
 #: app/ui/scan_dialog.py
 msgid "Cristal (una hoja cada vez)"
@@ -5145,8 +5195,8 @@ msgid "Este documento no tiene páginas escaneadas: su texto es el suyo propio."
 msgstr "This document has no scanned pages: its text is its own."
 
 #: app/ui/side_panel.py
-msgid "Este documento no trae índice.\n\nPuedes moverte con las miniaturas o escribiendo el número de página. Con Marcador (Ctrl+M) guardas aquí los sitios a los que quieras volver."
-msgstr "This document has no contents.\n\nYou can move with the thumbnails or by typing the page number. With Bookmark (Ctrl+M) you keep here the places you want to come back to."
+msgid "Este documento no trae índice.\n\nPuedes moverte con las miniaturas o escribiendo el número de página. Con Marcador (Ctrl+M) guardas aquí los sitios a los que quieras volver, y con «Añadir apartado» le haces un índice."
+msgstr "This document has no contents.\n\nYou can move with the thumbnails or by typing the page number. With Bookmark (Ctrl+M) you keep here the places you want to come back to, and with “Add section” you make its contents."
 
 #: app/ui/organize_dialogs.py
 msgid "Este documento pide contraseña al abrirlo. Se crea una copia con lo que elijas; el documento no cambia."
@@ -7387,6 +7437,10 @@ msgstr "Put a lined or squared sheet between pages to make diagrams."
 msgid "meter colocar pantallazo fotografía escudo plano mapa portapapeles"
 msgstr "place position screen capture snapshot crest plan map clipboard"
 
+#: app/ui/side_panel.py
+msgid "Meter dentro del anterior"
+msgstr "Put inside the one above"
+
 #: app/ui/attachments_dialog.py
 msgid "Meter dentro del PDF archivos del ordenador"
 msgstr "Put files from the computer inside the PDF"
@@ -8715,6 +8769,10 @@ msgstr "To move a paragraph, drag it. To remove it, click it and press “Delete
 msgid "Para no numerar la portada, elige «Desde la 2» y que la primera lleve el número 1."
 msgstr "So the cover is not numbered, choose “From the 2nd” and have the first one carry the number 1."
 
+#: app/ui/help_topics.py
+msgid "Para ordenarlos, arrástralos. Si sueltas uno encima de otro, queda dentro de él."
+msgstr "To put them in order, drag them. If you drop one onto another, it goes inside it."
+
 #: app/ui/settings_dialog.py
 msgid "Para pantallas táctiles y lápices. No hace falta tocar nada: con dos dedos se mueve y se amplía la página, y el lápiz dibuja con la herramienta elegida."
 msgstr "For touch screens and pens. There is no need to touch anything: two fingers move and zoom the page, and the pen draws with the chosen tool."
@@ -9367,6 +9425,10 @@ msgid "Pulsa «Borrador» y toca lo que quieras quitar, o pasa por encima de var
 msgstr "Press “Eraser” and touch what you want to remove, or pass over several things."
 
 #: app/ui/help_topics.py
+msgid "Pulsa «Cambiar el índice» (en Organizar, dentro de «Más»): se abre el panel con el índice del documento."
+msgstr "Press “Change the contents” (in Organize, inside “More”): the panel with the document's contents opens."
+
+#: app/ui/help_topics.py
 msgid "Pulsa «Capturar zona» (modo Leer) y arrastra un recuadro sobre lo que quieras."
 msgstr "Press “Capture area” (Read mode) and drag a box over what you want."
 
@@ -9776,6 +9838,10 @@ msgstr "Paragraph moved. Undo (Ctrl+Z) puts it back in its place."
 msgid "Párrafo quitado. Deshacer (Ctrl+Z) lo devuelve."
 msgstr "Paragraph removed. Undo (Ctrl+Z) brings it back."
 
+#: app/ui/side_panel.py
+msgid "Que lleve a donde estoy ahora"
+msgstr "Make it lead to where I am now"
+
 #: app/ui/prepare_dialog.py
 msgid "Que no ocupe más de"
 msgstr "No bigger than"
@@ -9832,6 +9898,14 @@ msgstr "{0} files removed. Undo (Ctrl+Z) brings them back."
 #: app/ui/form_bar.py
 msgid "Quitar"
 msgstr "Remove"
+
+#: app/ui/side_panel.py
+msgid "Quitar apartado"
+msgstr "Remove section"
+
+#: app/ui/side_panel.py
+msgid "Quitar apartado, con los de dentro"
+msgstr "Remove section, with those inside"
 
 #: app/ui/organize_dialogs.py
 msgid "Quitar de este documento las páginas"
@@ -9970,6 +10044,10 @@ msgstr "Also remove your handwritten &signatures and stamps ({0})"
 #: app/ui/everyday.py
 msgid "quitar todos los subrayados; borrar todas las anotaciones; quitar todas las notas; quitar todos los comentarios; pdf sin subrayar; dejar el pdf limpio"
 msgstr "remove all highlights; delete all annotations; remove all notes; remove all comments; pdf without highlights; clean pdf"
+
+#: app/ui/help_topics.py
+msgid "Quitar un apartado no borra ninguna página, y Deshacer lo devuelve."
+msgstr "Removing a section deletes no page, and Undo brings it back."
 
 #: app/ui/main_window.py
 msgid "Quitar un sello"
@@ -10425,6 +10503,10 @@ msgstr "Get everything underlined and annotated as a PDF or a Word file, page by
 msgid "Sacar las páginas elegidas a un documento nuevo"
 msgstr "Take the chosen pages out to a new document"
 
+#: app/ui/side_panel.py
+msgid "Sacar un nivel"
+msgstr "Move out one level"
+
 #: app/ui/everyday.py
 msgid "sacar una página; guardar solo una página; guardar una página suelta; separar páginas; quedarme con unas páginas"
 msgstr "take out one page; save only one page; save a single page; separate pages; keep some pages; extract page"
@@ -10563,6 +10645,10 @@ msgstr "They are written on the pages and look the same in any program, also whe
 #: app/ui/batch_sign_dialog.py
 msgid "Se firman todos con el mismo certificado. Cada uno se guarda como «nombre-firmado.pdf» en su misma carpeta; los originales no se tocan."
 msgstr "They are all signed with the same certificate. Each one is saved as “name-signed.pdf” in its same folder; the originals are not touched."
+
+#: app/ui/help_topics.py
+msgid "Se guarda en el PDF como un índice normal: Adobe, Edge y los demás lo enseñan."
+msgstr "It is saved in the PDF as normal contents (bookmarks): Adobe, Edge and the others show them."
 
 #: app/ui/help_topics.py
 msgid "Se guarda solo en este ordenador."
@@ -10917,8 +11003,8 @@ msgid "Si el PDF lleva archivos dentro, al abrirlo sale una franja arriba que lo
 msgstr "If the PDF has files inside, when you open it a strip at the top says so: press “See attachments”. If not, in “Organize”, press “Attachments”."
 
 #: app/ui/help_topics.py
-msgid "Si el PDF no trae índice, lo dice. Para ir a un apartado por su número, usa «Ir a apartado»."
-msgstr "If the PDF has no contents, it says so. To go to a section by its number, use “Go to section”."
+msgid "Si el PDF no trae índice, lo dice, y con «Añadir apartado» le haces uno. Para ir a un apartado por su número, usa «Ir a apartado»."
+msgstr "If the PDF has no contents, it says so, and with “Add section” you make them. To go to a section by its number, use “Go to section”."
 
 #: app/ui/help_topics.py
 msgid "Si el PDF ocupa más de 20 MB, ofrece enviar una copia más ligera, porque muchos correos no admiten adjuntos tan grandes. Tu documento no cambia."
@@ -11256,6 +11342,10 @@ msgstr "Only the even ones (2, 4, 6…)"
 #: app/ui/settings_dialog.py
 msgid "Solo mueve la página"
 msgstr "It only moves the page"
+
+#: app/ui/side_panel.py
+msgid "Subir"
+msgstr "Move up"
 
 #: app/ui/annotation_panel.py
 #: app/ui/main_window.py
@@ -11872,6 +11962,10 @@ msgstr "Your notes, links and fields stay on the same text, and the text can sti
 msgid "Tus subrayados y los textos que escribiste en la página pueden ir o no."
 msgstr "Your highlights and the texts you wrote on the page can go in or not."
 
+#: app/ui/side_panel.py
+msgid "Título (llevará a la página {0}, donde estás ahora):"
+msgstr "Title (it will lead to page {0}, where you are now):"
+
 #: app/ui/main_window.py
 msgid "Título, autor, versión, tamaño de página, letras y protección"
 msgstr "Title, author, version, page size, fonts and protection"
@@ -11880,6 +11974,14 @@ msgstr "Title, author, version, page size, fonts and protection"
 #: app/ui/help_topics.py
 msgid "Título, autor, versión, tamaño de página, letras y protección del PDF; cambiar el título y el autor"
 msgstr "Title, author, version, page size, fonts and protection of the PDF; change the title and the author"
+
+#: app/ui/side_panel.py
+msgid "Título:"
+msgstr "Title:"
+
+#: app/ui/side_panel.py
+msgid "Un apartado nuevo que lleva a donde estás leyendo; si seleccionas antes un título, lo usa"
+msgstr "A new section that leads to where you are reading; if you select a title first, it uses it"
 
 #: app/ui/settings_dialog.py
 msgid "Un botón pequeño para quien quiera ayudar al proyecto. Sigue en Menú → Ayuda aunque lo quites de aquí"
@@ -12129,6 +12231,10 @@ msgid "Vale para los textos que escribes en la página, las notas, los campos de
 msgstr "It works for the texts you write on the page, the notes, the form fields and «Edit text». It uses the system's dictionaries, the same as LibreOffice: they work without internet. The words you add here are kept only in this program."
 
 #: app/ui/help_topics.py
+msgid "Vale también para el índice que ya traía el PDF."
+msgstr "It also works for the contents the PDF already had."
+
+#: app/ui/help_topics.py
 msgid "validar verificar firma válida"
 msgstr "validate verify valid signature"
 
@@ -12151,6 +12257,10 @@ msgstr "Go to the tab of the other document, choose where and press “Paste pag
 #: app/ui/side_by_side.py
 msgid "Ve al sitio al que quieres enlazar «{0}» y pulsa «Enlazar aquí»."
 msgstr "Go to the place you want to link “{0}” to and press “Link here”."
+
+#: app/ui/help_topics.py
+msgid "Ve al sitio donde empieza un apartado, o selecciona su título, y pulsa «Añadir apartado…». Se coloca solo en el orden de las páginas."
+msgstr "Go to the place where a section starts, or select its title, and press “Add section…”. It is placed by itself in the order of the pages."
 
 #: app/ui/main_window.py
 msgid "Ver"
@@ -12850,6 +12960,10 @@ msgstr "“File and PDF” says the page size (A4, Letter…), the version and w
 msgid "«artículo 14» no encuentra «artículo 140»"
 msgstr "“article 14” does not find “article 140”"
 
+#: app/ui/main_window.py
+msgid "«Añadir apartado» pone uno nuevo. Arrástralos para ordenarlos; con el botón derecho les cambias el nombre o los quitas."
+msgstr "“Add section” puts a new one. Drag them to put them in order; with the right button you rename or remove them."
+
 #: app/ui/help_topics.py
 msgid "«Buscar en todos los documentos» busca a la vez en todos, con las reglas del buscador."
 msgstr "“Search in all the documents” searches all of them at once, with the rules of the search."
@@ -13018,6 +13132,10 @@ msgstr "“{0}” has changed on the disk since you opened it. If you save here,
 msgid "«{0}» ha vuelto a como estaba {1}."
 msgstr "“{0}” has gone back to how it was {1}."
 
+#: app/ui/side_panel.py
+msgid "«{0}» lleva ahora a la página {1}."
+msgstr "“{0}” now leads to page {1}."
+
 #: app/ui/main_window.py
 msgid "«{0}» no es un número o una fecha válida para «{1}»: se ha escrito tal cual."
 msgstr "“{0}” is not a valid number or date for “{1}”: it has been written as it is."
@@ -13089,6 +13207,10 @@ msgstr "“{0}” is not available yet. {1}."
 #: app/ui/keys_tab.py
 msgid "«{0}» vuelve a tener su tecla de siempre."
 msgstr "“{0}” has its usual key again."
+
+#: app/ui/side_panel.py
+msgid "«{0}» ya no está en el índice; sus páginas siguen. Deshacer lo devuelve."
+msgstr "“{0}” is no longer in the contents; its pages are still there. Undo brings it back."
 
 #: app/ui/keys_tab.py
 msgid "«{0}» ya no tiene tecla."
@@ -13187,6 +13309,10 @@ msgid "¿Un impreso en papel o en PDF sin campos? «Crear formulario» le pone c
 msgstr "A paper form or a PDF without fields? “Create form” gives it boxes, check boxes and lists so that others can fill it in in any reader."
 
 #: app/ui/help_topics.py
+msgid "¿Un PDF largo sin índice? Selecciona cada título, pulsa «Añadir apartado» y le haces uno."
+msgstr "A long PDF with no contents? Select each title, press “Add section” and make them."
+
+#: app/ui/help_topics.py
 msgid "¿Una copia para entregar? «Números y marca de agua» numera las páginas y le pone «COPIA» en diagonal."
 msgstr "A copy to hand in? “Numbers and watermark” numbers the pages and puts “COPY” on it diagonally."
 
@@ -13208,9 +13334,18 @@ msgstr "Open it in the program with its password and sign again."
 msgid "Índice"
 msgstr "Contents"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "índice apartados capítulos tabla de contenidos sumario crear hacer poner esquema marcadores bookmarks títulos"
+msgstr "contents sections chapters table of contents summary create make add outline bookmarks titles toc"
+
 #: app/ui/side_panel.py
 msgid "Índice del documento"
 msgstr "Contents of the document"
+
+#: app/ui/features.py
+msgid "Índice, adjuntos, comprimir y contraseña"
+msgstr "Contents, attachments, compress and password"
 
 #: app/ui/main_window.py
 msgid "Óvalo"

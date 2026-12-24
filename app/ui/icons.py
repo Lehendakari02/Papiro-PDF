@@ -115,6 +115,10 @@ ICONS: dict[str, str] = {
         '<path d="M4 6h16M9 12h11M9 18h11"/>'
         '<circle cx="5" cy="12" r=".7"/><circle cx="5" cy="18" r=".7"/>'
     ),
+    "edit_outline": (
+        '<path d="M4 6h16M9 12h5M9 18h3"/><circle cx="5" cy="12" r=".7"/>'
+        '<circle cx="5" cy="18" r=".7"/><path d="M15 18.8l5-5 1.7 1.7-5 5-2.2.5z"/>'
+    ),
     "thumbnails": _GRID,
     "save": ('<path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4"/><path d="M8 20v-6h8v6"/>'),
     "save_as": (

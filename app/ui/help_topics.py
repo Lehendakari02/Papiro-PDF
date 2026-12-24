@@ -372,8 +372,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         ),
         (
             "Arriba del todo salen tus marcadores («Mis marcadores»).",
-            "Si el PDF no trae índice, lo dice. Para ir a un apartado por su número, usa "
-            "«Ir a apartado».",
+            "Si el PDF no trae índice, lo dice, y con «Añadir apartado» le haces uno. Para ir a "
+            "un apartado por su número, usa «Ir a apartado».",
         ),
         "apartados capítulos panel lateral",
     ),
@@ -1386,6 +1386,24 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         "excel csv tabla lista clientes combinar correspondencia lote masivo varios "
         "plantilla carta circular recibos certificados diplomas serie",
     ),
+    "edit_outline": (
+        (
+            "Pulsa «Cambiar el índice» (en Organizar, dentro de «Más»): se abre el panel con el "
+            "índice del documento.",
+            "Ve al sitio donde empieza un apartado, o selecciona su título, y pulsa «Añadir "
+            "apartado…». Se coloca solo en el orden de las páginas.",
+            "Para ordenarlos, arrástralos. Si sueltas uno encima de otro, queda dentro de él.",
+            "Con el botón derecho les cambias el nombre, haces que lleven a otro sitio o los "
+            "quitas.",
+        ),
+        (
+            "Vale también para el índice que ya traía el PDF.",
+            "Con el teclado: F2 cambia el nombre, Supr quita el apartado y Alt+flechas lo mueven.",
+            "Quitar un apartado no borra ninguna página, y Deshacer lo devuelve.",
+            "Se guarda en el PDF como un índice normal: Adobe, Edge y los demás lo enseñan.",
+        ),
+        "capítulos tabla de contenidos sumario crear apartado título",
+    ),
     "attachments": (
         (
             "Si el PDF lleva archivos dentro, al abrirlo sale una franja arriba que lo dice: "
@@ -1953,6 +1971,10 @@ TIPS: list[tuple[str, str]] = [
     (
         "Escribe «3.2» o «capítulo II» en la casilla de la página y te lleva a ese apartado.",
         "go_to_article",
+    ),
+    (
+        "¿Un PDF largo sin índice? Selecciona cada título, pulsa «Añadir apartado» y le haces uno.",
+        "edit_outline",
     ),
     ("Si dijiste «No guardar» con prisa, aún puedes recuperar los cambios.", "recover_discarded"),
     ("Puedes ver dos documentos a la vez, uno al lado del otro.", "beside"),

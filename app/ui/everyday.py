@@ -67,6 +67,12 @@ REQUESTS = {
     "outline": QT_TRANSLATE_NOOP(
         "Everyday", "ver índice; tabla de contenidos; sumario; ir a un capítulo; ver capítulos"
     ),
+    "edit_outline": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "crear índice; hacer un índice; poner índice; añadir índice; añadir capítulo; "
+        "editar índice; cambiar nombre de un capítulo; quitar índice; borrar índice; "
+        "crear tabla de contenidos; crear sumario",
+    ),
     "save": QT_TRANSLATE_NOOP("Everyday", "guardar pdf; guardar cambios"),
     "save_as": QT_TRANSLATE_NOOP(
         "Everyday", "guardar copia; hacer una copia; cambiar nombre; guardar en otra carpeta"

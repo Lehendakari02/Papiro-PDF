@@ -3200,7 +3200,7 @@ sus palabras en el buscador de funciones y sus textos en los cinco idiomas.
 | H.4 | Crear enlaces a una web y a otra página del mismo documento (hoy, solo a otro PDF), y cambiarlos o quitarlos | Selecciono unas palabras, pongo una dirección y en Adobe se abre al pulsarlas | 🔶 hecho (ver notas de H.4); falta verlo en Adobe |
 | **Bloque 2** | **Editor y estudio completos** | | |
 | H.5 | Buscar y reemplazar en todo el documento (después de «Editar texto») | Cambio un nombre en todo un contrato y cada sitio queda natural | ⬜ |
-| H.6 | Cambiar el índice del documento: añadir, renombrar, mover, anidar y quitar apartados, también los que ya traía | Un PDF sin índice sale con el suyo, y Adobe lo enseña | ⬜ |
+| H.6 | Cambiar el índice del documento: añadir, renombrar, mover, anidar y quitar apartados, también los que ya traía | Un PDF sin índice sale con el suyo, y Adobe lo enseña | 🔶 hecho (ver notas de H.6); falta verlo en Adobe |
 | H.7 | Resaltar una zona en páginas escaneadas sin reconocer antes el texto | Paso el rotulador por una línea de un escaneo y queda marcada | ⬜ |
 | H.8 | Partir en dos los escaneos a doble página | Un libro escaneado de dos en dos queda página a página, en orden | ⬜ |
 | H.9 | Reconocer texto en catalán, euskera y gallego (hoy, español e inglés); antes, mirar cuánto ocupan y si se descargan solo cuando se piden, como en «Traducir» | Un escaneado en euskera se puede buscar | ⬜ |
@@ -3259,6 +3259,15 @@ Notas de la revisión:
     enlace a una página apunta a la página misma: si se cambia el orden, sigue yendo a ella.
   - Se quitan como las anotaciones de otros programas (`foreign.Foreign`): Deshacer los
     devuelve también después de guardar. «Copia sin anotaciones» quita los hechos aquí.
+- **H.6 (cambiar el índice)** (`core/outline_orders.py`, `OutlineTree` en `ui/side_panel.py`):
+  - En el panel «Índice», «Añadir apartado…» pone uno que lleva a donde se lee, con el título
+    seleccionado (o el primero que se ve) y colocado en el orden de las páginas. Arrastrar
+    ordena y anida; el botón derecho y el teclado (F2, Supr, Alt+flechas) hacen lo demás.
+  - Vale para el índice que ya traía el PDF: solo se escribe el apartado que cambia, así que
+    los colores, los sitios con nombre y los enlaces de los otros se quedan como estaban.
+    Deshacer lo devuelve también después de guardar.
+  - **De paso:** un clic en el índice va ahora a la altura exacta del título («Artículo 5»),
+    y no al principio de su página. Y el índice no se cierra al cambiarlo.
 - **Se dejan fuera** pasar a PowerPoint y una impresora virtual. Leer en voz alta, medir,
   lo que funciona en línea y la IA ya estaban descartados (`docs/producto.md`, sección 6).
 - No salieron huecos grandes en firma, formularios ni organizar páginas, comparando
