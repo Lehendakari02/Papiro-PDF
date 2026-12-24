@@ -1,0 +1,367 @@
+"""Tests for «Editar texto»: whole paragraphs are found, rewritten, moved and
+taken away, and what lies under them makes room."""
+
+import json
+
+import pymupdf
+import pytest
+
+from app.core import paragraphs, text_edit
+from app.core.commands import CommandError, command_from_dict
+from app.core.paragraphs import CENTRED, JUSTIFIED, LEFT, RIGHT, edit_paragraph, page_paragraphs
+
+LONG = (
+    "La duración del contrato será de cinco años desde la fecha de la firma. Llegado el "
+    "vencimiento, el contrato se prorrogará por plazos anuales hasta un máximo de tres años."
+)
+ALIGN = {LEFT: 0, CENTRED: 1, RIGHT: 2, JUSTIFIED: 3}
+
+
+@pytest.fixture(autouse=True)
+def no_fonts_of_this_computer(monkeypatch):
+    monkeypatch.setattr(text_edit, "font_folders", lambda: [])
+    monkeypatch.setattr(text_edit, "_installed", None)
+
+
+def new_doc(*pieces, width=400, height=400):
+    """A page with pieces of text: (text, top, align) or (text, box, align)."""
+    doc = pymupdf.open()
+    page = doc.new_page(width=width, height=height)
+    for text, where, align in pieces:
+        box = where if isinstance(where, tuple) else (50, where, width - 50, height)
+        left = page.insert_textbox(box, text, fontsize=11, fontname="helv", align=ALIGN[align])
+        assert left >= 0, "the test writes more than fits"
+    return doc
+
+
+def found(doc, start, page=0):
+    everything, _why = page_paragraphs(doc, page)
+    return next(one for one in everything if one.text.startswith(start))
+
+
+def texts(doc, page=0):
+    return [one.text for one in page_paragraphs(doc, page)[0]]
+
+
+def change(doc, start, text, page=0, **more):
+    order = edit_paragraph(found(doc, start, page), text, **more).prepared(doc)
+    order.apply(doc)
+    return order
+
+
+# ---- finding them ------------------------------------------------------------
+
+
+def test_the_lines_of_a_paragraph_go_together():
+    doc = new_doc(("Un título corto", 40, LEFT), (LONG, 70, JUSTIFIED), ("Otro más.", 150, LEFT))
+    assert texts(doc) == ["Un título corto", LONG, "Otro más."]
+    assert found(doc, "La duración").align == JUSTIFIED
+
+
+@pytest.mark.parametrize("align", [LEFT, CENTRED, JUSTIFIED])
+def test_how_it_is_aligned(align):
+    doc = new_doc((LONG, 60, align))
+    assert [one.align for one in page_paragraphs(doc, 0)[0]] == [align]
+
+
+def test_a_line_against_the_right_margin():
+    doc = new_doc((LONG, 60, JUSTIFIED), ("En Vitoria, a 3 de mayo", 150, RIGHT))
+    assert found(doc, "En Vitoria").align == RIGHT
+
+
+def test_two_columns_do_not_mix():
+    left = "Texto de la columna de la izquierda, que ocupa varias líneas seguidas."
+    right = "Texto de la columna de la derecha, que también ocupa varias líneas."
+    doc = new_doc((left, (50, 60, 190, 200), LEFT), (right, (210, 60, 350, 200), LEFT))
+    assert sorted(texts(doc)) == sorted([left, right])
+
+
+def test_a_word_cut_by_a_hyphen_is_whole():
+    doc = pymupdf.open()
+    page = doc.new_page(width=300, height=200)
+    page.insert_text((50, 60), "los interesados podrán presentar alega-", fontsize=11)
+    page.insert_text((50, 74), "ciones en diez días.", fontsize=11)
+    assert texts(doc) == ["los interesados podrán presentar alegaciones en diez días."]
+
+
+def test_a_bullet_is_not_part_of_the_text():
+    doc = pymupdf.open()
+    page = doc.new_page(width=400, height=200)
+    page.insert_text((50, 60), "1.", fontsize=11)
+    page.insert_text((70, 60), "Primer punto", fontsize=11)
+    assert texts(doc) == ["Primer punto"]
+    change(doc, "Primer", "")
+    assert not doc[0].get_text().strip(), "taken away, its number goes too"
+
+
+def test_scanned_pages_say_why_there_is_nothing(sample):
+    with pymupdf.open(sample("escaneado.pdf")) as doc:
+        assert page_paragraphs(doc, 0) == ([], text_edit.SCANNED)
+
+
+# ---- writing them again --------------------------------------------------------
+
+
+def test_the_lines_are_made_again():
+    doc = new_doc((LONG, 60, JUSTIFIED))
+    new = LONG.replace("cinco años", "diez años enteros y seguidos")
+    before = found(doc, "La duración")
+    change(doc, "La duración", new)
+    after = found(doc, "La duración")
+    assert after.text == new
+    assert after.align == JUSTIFIED
+    assert after.box[0] == pytest.approx(before.box[0], abs=0.5)
+    assert after.box[2] == pytest.approx(before.box[2], abs=1)
+
+
+def test_the_lines_before_the_change_are_not_touched():
+    doc = new_doc((LONG, 60, JUSTIFIED))
+    first = doc[0].get_text("dict")["blocks"][0]["lines"][0]
+    change(doc, "La duración", LONG.replace("tres años", "dos años"))
+    again = doc[0].get_text("dict")["blocks"][0]["lines"][0]
+    assert again["bbox"] == pytest.approx(first["bbox"], abs=0.01)
+
+
+def test_only_the_new_words_change_their_look():
+    doc = pymupdf.open()
+    page = doc.new_page(width=400, height=200)
+    page.insert_htmlbox((50, 40, 350, 150), "<p>Se firma a <b>tres de marzo</b> en Bilbao.</p>")
+    change(doc, "Se firma", "Se firma siempre a tres de abril en Bilbao.")
+    bold = "".join(
+        span["text"]
+        for block in doc[0].get_text("dict")["blocks"]
+        for line in block["lines"]
+        for span in line["spans"]
+        if "Bold" in span["font"] or span["flags"] & 16
+    )
+    assert "".join(bold.split()) == "tresdeabril"
+
+
+def test_what_is_under_it_makes_room_and_comes_back():
+    doc = new_doc((LONG, 60, JUSTIFIED), ("Lo que sigue.", 125, LEFT))
+    before = found(doc, "Lo que sigue").box
+    order = change(doc, "La duración", LONG + " " + LONG)
+    after = found(doc, "Lo que sigue").box
+    assert after[1] > before[1] + 20
+    assert found(doc, "La duración").box[3] < after[1]
+    order.undo(doc)
+    assert found(doc, "Lo que sigue").box == pytest.approx(before, abs=0.01)
+    assert found(doc, "La duración").text == LONG
+
+
+def test_taking_it_away_closes_the_gap():
+    doc = new_doc(("Antes.", 40, LEFT), (LONG, 65, JUSTIFIED), ("Después.", 130, LEFT))
+    before = found(doc, "Después").box
+    change(doc, "La duración", "")
+    after = found(doc, "Después").box
+    assert texts(doc) == ["Antes.", "Después."]
+    assert after[1] < before[1] - 30
+    assert after[1] > found(doc, "Antes").box[3], "it does not touch what is above"
+
+
+def test_nothing_else_moves_if_it_is_not_wanted():
+    doc = new_doc(("Antes.", 40, LEFT), (LONG, 65, JUSTIFIED), ("Después.", 130, LEFT))
+    before = found(doc, "Después").box
+    change(doc, "La duración", "", flow=False)
+    assert found(doc, "Después").box == before
+    doc = new_doc((LONG, 65, JUSTIFIED), ("Después.", 130, LEFT))
+    with pytest.raises(CommandError, match=paragraphs.NO_ROOM):
+        change(doc, "La duración", LONG + " " + LONG, flow=False)
+
+
+def test_the_foot_of_the_page_never_moves():
+    doc = new_doc((LONG, 60, JUSTIFIED), ("Página 1", 380, LEFT))
+    foot = found(doc, "Página").box
+    change(doc, "La duración", LONG + " " + LONG)
+    assert found(doc, "Página").box == foot
+    change(doc, "La duración", "")
+    assert found(doc, "Página").box == foot
+
+
+def test_what_does_not_fit_in_the_page_is_refused():
+    doc = new_doc((LONG, 250, JUSTIFIED), ("Página 1", 380, LEFT))
+    before = doc[0].get_text()
+    with pytest.raises(CommandError, match=paragraphs.NO_ROOM):
+        change(doc, "La duración", " ".join([LONG] * 5))
+    assert doc[0].get_text() == before
+
+
+def test_it_is_moved_and_made_narrower():
+    doc = new_doc((LONG, 60, LEFT))
+    before = found(doc, "La duración")
+    change(doc, "La duración", LONG, dx=20, dy=100)
+    after = found(doc, "La duración")
+    assert after.box[0] == pytest.approx(before.box[0] + 20, abs=0.1)
+    assert after.box[1] == pytest.approx(before.box[1] + 100, abs=0.1)
+    change(doc, "La duración", LONG, width=150)
+    narrow = found(doc, "La duración")
+    assert narrow.box[2] - narrow.box[0] <= 151
+    assert narrow.box[3] > after.box[3] + 20
+
+
+def test_it_cannot_leave_the_page():
+    doc = new_doc((LONG, 60, LEFT))
+    with pytest.raises(CommandError, match=paragraphs.NO_ROOM):
+        change(doc, "La duración", LONG, dy=-300)
+
+
+def test_a_line_broken_on_purpose():
+    doc = new_doc(("Uno dos tres cuatro", 60, LEFT))
+    change(doc, "Uno", "Uno dos\ntres cuatro")
+    lines = [line for line in doc[0].get_text().splitlines() if line.strip()]
+    assert [line.strip() for line in lines] == ["Uno dos", "tres cuatro"]
+
+
+# ---- tables and frames ------------------------------------------------------------
+
+
+def table_doc():
+    doc = pymupdf.open()
+    page = doc.new_page(width=400, height=400)
+    for y in (50, 80, 110):
+        page.draw_line((50, y), (350, y))
+    for x in (50, 200, 350):
+        page.draw_line((x, 50), (x, 110))
+    for x, y, text in ((55, 70, "Folios"), (205, 70, "4,20"), (55, 100, "Carpetas"),
+                       (205, 100, "1,10"), (50, 140, "Debajo de la tabla.")):  # fmt: skip
+        page.insert_text((x, y), text, fontsize=11)
+    return doc
+
+
+def rules(doc):
+    return sorted(
+        tuple(round(value) for value in drawing["rect"]) for drawing in doc[0].get_drawings()
+    )
+
+
+def test_each_cell_is_apart():
+    assert sorted(texts(table_doc())) == sorted(
+        ["Folios", "4,20", "Carpetas", "1,10", "Debajo de la tabla."]
+    )
+
+
+def test_a_row_of_a_table_grows_with_its_text():
+    doc = table_doc()
+    change(doc, "Folios", "Folios de papel reciclado blanco para la oficina de abajo")
+    down = found(doc, "Carpetas").box[1] - found(table_doc(), "Carpetas").box[1]
+    assert down > 10
+    assert found(doc, "1,10").box[1] == pytest.approx(found(doc, "Carpetas").box[1], abs=0.1)
+    assert found(doc, "4,20").box == found(table_doc(), "4,20").box
+    assert found(doc, "Folios").box[2] < 200, "it does not leave its cell"
+    across = [rule[1] for rule in rules(doc) if rule[1] == rule[3]]
+    assert sorted(across) == pytest.approx([50, 80 + down, 110 + down], abs=1)
+    upright = [rule for rule in rules(doc) if rule[0] == rule[2]]
+    assert all(rule[1] == 50 and rule[3] == pytest.approx(110 + down, abs=1) for rule in upright)
+
+
+def test_a_box_with_a_background_grows_and_does_not_hide_the_text():
+    doc = pymupdf.open()
+    page = doc.new_page(width=400, height=300)
+    page.draw_rect((50, 50, 350, 75), fill=(0.8, 0.9, 1), color=(0, 0, 0))
+    page.insert_text((55, 67), "Un aviso dentro de un recuadro.", fontsize=11)
+    change(doc, "Un aviso", "Un aviso dentro de un recuadro, bastante más largo que antes.")
+    assert found(doc, "Un aviso").box[3] < rules(doc)[0][3]
+    picture = doc[0].get_pixmap(clip=(55, 55, 345, 90))
+    assert min(picture.samples) < 90, "the letters are seen over the background"
+
+
+# ---- the rest --------------------------------------------------------------------
+
+
+def test_links_go_with_their_words():
+    doc = new_doc(("Consulta la ley de contratos en la red.", 60, LEFT))
+    rect = doc[0].search_for("contratos")[0]
+    doc[0].insert_link({"kind": pymupdf.LINK_URI, "from": rect, "uri": "https://example.org"})
+    change(doc, "Consulta", "Consulta siempre antes la ley de contratos en la red.")
+    link = doc[0].get_links()[0]
+    now = doc[0].search_for("contratos")[0]
+    assert link["from"].x0 == pytest.approx(now.x0, abs=1)
+    assert link["uri"] == "https://example.org"
+
+
+def marked(doc):
+    page = doc[0]
+    (annot,) = page.annots()
+    return pymupdf.Rect(annot.vertices[0], annot.vertices[3])
+
+
+def test_a_highlight_goes_with_its_words():
+    doc = new_doc((LONG, 60, JUSTIFIED))
+    page = doc[0]
+    page.add_highlight_annot(page.search_for("vencimiento"))
+    order = change(doc, "La duración", LONG.replace("cinco años", "cinco años enteros y seguidos"))
+    now = doc[0].search_for("vencimiento")[0]
+    box = marked(doc)
+    assert (box.x0, box.x1) == pytest.approx((now.x0, now.x1), abs=1)
+    assert (box.y0, box.y1) == pytest.approx((now.y0, now.y1), abs=1)
+    order.undo(doc)
+    change(doc, "La duración", LONG, dy=100)
+    box = marked(doc)
+    assert box.y0 == pytest.approx(doc[0].search_for("vencimiento")[0].y0, abs=1)
+    change(doc, "La duración", "")
+    assert not list(doc[0].annots())
+
+
+def test_letters_drawn_joined_are_read_apart():
+    doc = pymupdf.open()
+    page = doc.new_page(width=400, height=200)
+    page.insert_htmlbox((50, 40, 350, 150), "<p>Se firma en la oficina de Bilbao.</p>")
+    assert texts(doc) == ["Se firma en la oficina de Bilbao."]
+    change(doc, "Se firma", "Se firma en la oficina de Vitoria.")
+    assert texts(doc) == ["Se firma en la oficina de Vitoria."]
+
+
+def test_an_underline_goes_with_its_words():
+    doc = new_doc(("Lee la palabra subrayada ahora.", 60, LEFT))
+    rect = doc[0].search_for("subrayada")[0]
+    doc[0].draw_line((rect.x0, rect.y1 - 1.5), (rect.x1, rect.y1 - 1.5), width=0.6)
+    change(doc, "Lee", "Lee con calma la palabra subrayada ahora.")
+    now = doc[0].search_for("subrayada")[0]
+    (line,) = doc[0].get_drawings()
+    assert (line["rect"].x0, line["rect"].x1) == pytest.approx((now.x0, now.x1), abs=1)
+
+
+def test_the_new_text_is_read_in_its_place():
+    doc = new_doc(("Uno.", 40, LEFT), (LONG, 60, LEFT), ("Tres.", 150, LEFT))
+    change(doc, "La duración", "Dos, muy corto.")
+    words = [word[4] for word in doc[0].get_text("words", sort=False)]
+    assert words == ["Uno.", "Dos,", "muy", "corto.", "Tres."]
+
+
+def test_the_order_is_written_down_and_read_back():
+    doc = new_doc((LONG, 60, LEFT))
+    order = edit_paragraph(found(doc, "La"), "Otra cosa.", dx=5, dy=5, width=120).prepared(doc)
+    again = command_from_dict(json.loads(json.dumps(order.to_dict())))
+    assert again == order
+    again.apply(doc)
+    assert texts(doc) == ["Otra cosa."]
+    again.undo(doc)
+    assert texts(doc) == [LONG]
+
+
+def test_nothing_changed_is_no_order():
+    doc = new_doc((LONG, 60, LEFT))
+    assert edit_paragraph(found(doc, "La"), LONG + "  ") is None
+
+
+def test_a_paragraph_that_is_not_there_any_more():
+    doc = new_doc((LONG, 60, LEFT))
+    order = edit_paragraph(found(doc, "La"), "Otra")
+    with pytest.raises(CommandError, match=text_edit.NOT_THERE):
+        order.prepared(new_doc(("Nada que ver.", 60, LEFT)))
+
+
+def test_a_real_law(sample):
+    """Every paragraph of a page of the BOE can be changed and put back."""
+    with pymupdf.open(sample("boe.pdf")) as doc:
+        before = doc[5].get_text("words")
+        everything, _why = page_paragraphs(doc, 5)
+        assert len(everything) > 20
+        for one in everything[3:15:4]:
+            new = one.text + " " + one.text.split()[0]  # letters its font has
+            order = edit_paragraph(one, new).prepared(doc)
+            assert order.look == text_edit.LOOK_SAME
+            order.apply(doc)
+            assert new in texts(doc, 5)
+            order.undo(doc)
+            assert doc[5].get_text("words") == before

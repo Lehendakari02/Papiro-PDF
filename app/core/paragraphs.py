@@ -1,0 +1,2285 @@
+"""Editing the text of a document by paragraphs («Editar texto»).
+
+A PDF only keeps letters put at exact places. Here they are gathered into
+lines and paragraphs, the way a reader sees them, so that a whole paragraph
+can be rewritten, moved, made narrower or taken away:
+
+1. The paragraph is found by its place and by what it says.
+2. What was typed is compared with what it said: the words that stay keep
+   their own letter (bold, italic, colour, size); the new ones take the look
+   of the words beside them.
+3. The lines are made again **from the first one that changes** and only as
+   far as needed: a line that says the same stays exactly as it was.
+4. If there are more or fewer lines, what lies under it in its column makes
+   room or comes up, as in a word processor (``app.core.page_flow``); a wide
+   blank gap absorbs it and the foot of the page never moves. Inside a cell
+   or a frame nothing leaves it.
+
+The letters are read and written with the tools of «Corregir texto»
+(``app.core.text_edit``): the document's own font, or the same one of the
+computer when the document's lacks a letter.
+
+If anything that had to stay would change, the page is put back as it was and
+the order says why it cannot be done.
+"""
+
+from __future__ import annotations
+
+import contextlib
+import difflib
+import re
+import unicodedata
+from bisect import bisect_left
+from dataclasses import dataclass, field, replace
+from functools import cached_property
+from statistics import median
+
+from app.core import page_flow, pdf_content, text_edit
+from app.core.commands import CommandError, register_reader
+from app.core.page_orders import MAX_JOURNAL_COPY, DeletePages, copy_of_pages, put_back_pages
+from app.core.text_edit import (
+    BOLD,
+    CROWDED,
+    INVISIBLE,
+    ITALIC,
+    MONO,
+    NOT_LEVEL,
+    NOT_THERE,
+    SCANNED,
+    SERIF,
+    WORD_GAP,
+)
+
+Box = tuple[float, float, float, float]
+
+NO_ROOM = "text_edit:no_room"  # the paragraph does not fit: page, cell or frame
+
+LEFT, JUSTIFIED, CENTRED, RIGHT = "left", "justified", "centred", "right"
+
+BULLETS = frozenset("•●○▪▫■□◦‣⁃∙·–—-*➢➤✓✔❖\uf0b7\uf0a7\uf0d8\uf076\uf0fc\uf02d")
+_NUMBERED = re.compile(r"^\(?([0-9]{1,3}|[A-Za-z]|[ivxlcdm]{1,6})([.)º:ª]|\.[0-9.]+|\.?[-–])+$")
+_HYPHENS = "-\u00ad\u2010"
+TOKENS = re.compile(r"\n|[^\S\n]+|\S+")
+
+SMALLEST_WIDTH = 30.0  # points: a paragraph is never made narrower than this
+FOOT = 0.92  # what starts lower than this (of the page) is its foot: it stays
+PAGE_EDGE = 20.0  # points kept free at the bottom of the page
+BIG_GAP = 1.6  # a blank gap wider than this (in letters) takes the change
+MANY_DRAWINGS = 20000
+
+
+# ---- reading the paragraphs ------------------------------------------------
+
+
+@dataclass(frozen=True)
+class PageParagraph:
+    """A paragraph as the window needs it to show it and write over it."""
+
+    page: int
+    box: Box  # as seen on the page
+    text: str
+    size: float
+    color: tuple[float, float, float]
+    family: str  # "sans", "serif" or "mono"
+    bold: bool
+    italic: bool
+    align: str
+    baseline: float  # of its first line
+    step: float  # from one line to the next
+    left: float  # where its lines can start
+    width: float  # and how wide they can be
+    font: str  # its name, as people know it
+
+
+@dataclass
+class _Letter:
+    """A letter (or a ligature) with everything drawn with it."""
+
+    glyph: text_edit._Glyph
+    text: str
+    height: float
+    riders: list = field(default_factory=list)
+    twins: list = field(default_factory=list)  # the same letter drawn again (false bold)
+
+    @property
+    def x(self) -> float:
+        return self.glyph.x
+
+    @property
+    def end(self) -> float:
+        return self.glyph.box[2] if not self.riders else self.riders[-1].box[2]
+
+    @property
+    def y(self) -> float:
+        return self.glyph.y
+
+    def all(self) -> list:
+        return [self.glyph, *self.riders, *self.twins]
+
+
+@dataclass
+class _Line:
+    letters: list[_Letter]
+    y: float  # of its baseline
+    size: float
+    marker: list[_Letter] = field(default_factory=list)  # its bullet or number
+    words: list[list[_Letter]] = field(default_factory=list)
+
+    @cached_property  # (its letters do not change once the row is cut)
+    def left(self) -> float:
+        return self.letters[0].x
+
+    @cached_property
+    def right(self) -> float:
+        return max(letter.end for letter in self.letters)
+
+    @property
+    def middle(self) -> float:
+        return (self.left + self.right) / 2
+
+
+@dataclass
+class _Word:
+    """A word of the text: its letters, and where a hyphen cut it in two."""
+
+    letters: list[_Letter]
+    line: int
+    cut: int | None = None  # letters before the cut (the hyphen is apart)
+    hyphen: _Letter | None = None
+
+    @property
+    def text(self) -> str:
+        return "".join(letter.text for letter in self.letters)
+
+
+@dataclass
+class _Paragraph:
+    lines: list[_Line]
+    align: str = LEFT
+    column: float = 0.0  # the right edge its lines can reach
+    start: float = 0.0  # and the left one
+    pitch: float = 0.0  # between the lines of others like it, if it has only one
+    words: list[_Word] = field(default_factory=list)
+
+    @property
+    def left(self) -> float:
+        return min(line.left for line in self.lines)
+
+    @property
+    def right(self) -> float:
+        return max(line.right for line in self.lines)
+
+    @property
+    def body(self) -> float:
+        """Where its lines start (the first one may be indented)."""
+        rest = self.lines[1:] or self.lines
+        return min(line.left for line in rest)
+
+    @property
+    def size(self) -> float:
+        return max(line.size for line in self.lines)
+
+    @property
+    def top(self) -> float:
+        return self.lines[0].y - 0.8 * self.lines[0].size
+
+    @property
+    def bottom(self) -> float:
+        return self.lines[-1].y + 0.25 * self.lines[-1].size
+
+    @property
+    def step(self) -> float:
+        if len(self.lines) > 1:
+            return (self.lines[-1].y - self.lines[0].y) / (len(self.lines) - 1)
+        return self.pitch or 1.2 * self.size
+
+    @property
+    def text(self) -> str:
+        return " ".join(word.text for word in self.words)
+
+    def everything(self) -> list[_Letter]:
+        return [letter for line in self.lines for letter in (*line.marker, *line.letters)]
+
+
+@dataclass
+class _Rule:
+    """A straight line drawn on the page, or the edge of a box."""
+
+    x0: float
+    y0: float
+    x1: float
+    y1: float
+
+
+class _Page:
+    """What a page says and draws, gathered for editing it."""
+
+    def __init__(self, page) -> None:
+        self.page = page
+        self.spans, self.glyphs = text_edit._read_trace(page)
+        self.scanned = any(
+            self.spans[g.span].kind == INVISIBLE and not g.space for g in self.glyphs if g.letter
+        )
+        self.across, self.upright, self.frames, self.thin = _rules(page)
+        letters = self._letters()
+        self.lines = [
+            line for row in self._rows(letters) for line in self._pieces(row) if line.letters
+        ]
+        self.lines.sort(key=lambda line: (line.y, line.left))
+        self.paragraphs = self._gather()
+
+    # -- letters
+
+    def _letters(self) -> list[_Letter]:
+        found: list[_Letter] = []
+        places: dict[tuple, list[_Letter]] = {}
+        last: _Letter | None = None
+        for glyph in self.glyphs:
+            span = self.spans[glyph.span]
+            if not glyph.letter or not span.level or span.kind == INVISIBLE:
+                last = None
+                continue
+            if glyph.rider:
+                if last is not None:
+                    last.riders.append(glyph)
+                    last.text += _spelled(glyph.letter)
+                continue
+            height = max(span.height, 1.0)
+            if glyph.space:
+                last = _Letter(glyph, " ", height)
+                continue
+            letter = _Letter(glyph, _spelled(glyph.letter), height)
+            last = letter
+            twin = None
+            near = (round(glyph.x / 2), round(glyph.y / 2))
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    for other in places.get((near[0] + dx, near[1] + dy, glyph.letter), ()):
+                        reach = 0.06 * height
+                        if abs(other.x - glyph.x) <= reach and abs(other.y - glyph.y) <= reach:
+                            twin = other
+            if twin is not None:
+                twin.twins.append(glyph)
+                last = None
+                continue
+            places.setdefault((*near, glyph.letter), []).append(letter)
+            found.append(letter)
+        return found
+
+    # -- lines
+
+    def _rows(self, letters: list[_Letter]) -> list[list[_Letter]]:
+        """Letters on the same baseline, with the small ones above or under it
+        (superscripts) that touch them."""
+        by_height: dict[float, list[_Letter]] = {}
+        rows: list[list] = []  # [baseline, height, letters]
+        for letter in sorted(letters, key=lambda one: (round(one.y, 1), one.x)):
+            by_height.setdefault(round(letter.y, 1), []).append(letter)
+        for y in sorted(by_height):
+            group = by_height[y]
+            height = max(letter.height for letter in group)
+            joined = None
+            for row in reversed(rows[-6:]):
+                if abs(row[0] - y) <= 0.12 * min(height, row[1]):
+                    joined = row
+                    break
+            if joined is None:
+                rows.append([y, height, list(group)])
+            else:
+                joined[2] += group
+                joined[1] = max(joined[1], height)
+        # Superscripts and subscripts go to the row of the letters they touch.
+        for at, row in enumerate(rows):
+            for other in rows[max(0, at - 6) : at + 7]:
+                away = abs(other[0] - row[0])
+                if other is row or row[1] >= 0.85 * other[1] or away > 0.6 * other[1]:
+                    continue
+                stay = []
+                for letter in row[2]:
+                    beside = any(
+                        letter.height < 0.85 * one.height
+                        and away <= 0.6 * one.height
+                        and -0.15 * one.height <= letter.x - one.end <= 1.2 * one.height
+                        for one in other[2]
+                    )
+                    (other[2] if beside else stay).append(letter)
+                row[2] = stay
+        whole = [row for row in rows if row[2]]
+        return [sorted(row[2], key=lambda one: one.x) for row in whole]
+
+    def _wall(self, x0: float, x1: float, y: float, height: float) -> bool:
+        """Whether an upright rule stands between two letters of a line."""
+        middle = y - 0.3 * height
+        at = bisect_left(self.upright, x0 - 0.5, key=lambda rule: rule.x0)
+        while at < len(self.upright) and self.upright[at].x0 <= x1 + 0.5:
+            if self.upright[at].y0 <= middle <= self.upright[at].y1:
+                return True
+            at += 1
+        return False
+
+    def _pieces(self, row: list[_Letter]) -> list[_Line]:
+        """The row cut where it jumps from one column or cell to another."""
+        height = median(letter.height for letter in row)
+        gaps = [
+            after.x - before.end
+            for before, after in zip(row, row[1:], strict=False)
+            if after.x - before.end > WORD_GAP * height
+        ]
+        even = len(gaps) >= 3 and max(gaps) <= 1.6 * median(gaps) and max(gaps) < 4 * height
+        limit = 1e9 if even else 1.8 * height
+        # Among ordinary spaces, one much wider than the rest is a jump too.
+        if not even and len(gaps) >= 4:
+            limit = min(limit, max(3.2 * median(gaps), 0.9 * height))
+        pieces, piece = [], [row[0]]
+        for before, after in zip(row, row[1:], strict=False):
+            gap = after.x - max(one.end for one in piece[-3:])
+            if gap > limit or (
+                gap > -0.2 * height and self._wall(before.end, after.x, after.y, height)
+            ):
+                pieces.append(piece)
+                piece = []
+            piece.append(after)
+        pieces.append(piece)
+        lines = [self._line(piece) for piece in pieces]
+        # A bullet far from its text is still its bullet.
+        joined: list[_Line] = []
+        for line in lines:
+            before = joined[-1] if joined else None
+            if (
+                before is not None
+                and not before.marker
+                and _is_marker("".join(one.text for one in before.letters), far=True)
+                and line.left - before.right < 5 * height
+                and not self._wall(before.right, line.left, line.y, height)
+            ):
+                line.marker = before.letters
+                joined.pop()
+            joined.append(line)
+        return joined
+
+    def _line(self, letters: list[_Letter]) -> _Line:
+        sizes = [letter.height for letter in letters]
+        size = max(sizes, key=lambda one: (sizes.count(one), one)) if len(sizes) < 400 else sizes[0]
+        base = [letter.y for letter in letters if letter.height >= 0.85 * size]
+        line = _Line(letters, median(base or [letters[0].y]), size)
+        words = _words_of(letters)
+        if len(words) > 1:
+            first = "".join(letter.text for letter in words[0])
+            gap = words[1][0].x - max(one.end for one in words[0])
+            others = [
+                after[0].x - max(one.end for one in before)
+                for before, after in zip(words[1:], words[2:], strict=False)
+            ]
+            usual = median(others) if others else 0.28 * size
+            wide = gap > max(1.45 * usual, 0.4 * size)
+            if _is_marker(first, far=wide) and (wide or first[0] in "•●○▪▫■□◦‣⁃∙➢➤✓✔❖\uf0b7\uf0a7"):
+                line.marker = words[0]
+                line.letters = [letter for word in words[1:] for letter in word]
+        return line
+
+    # -- paragraphs
+
+    def _fence(self, x0: float, x1: float, y0: float, y1: float) -> bool:
+        """Whether a rule across (not an underline) lies between two lines."""
+        at = bisect_left(self.across, y0, key=lambda rule: rule.y0)
+        while at < len(self.across) and self.across[at].y0 <= y1:
+            rule = self.across[at]
+            if min(rule.x1, x1) - max(rule.x0, x0) > 0.5 * (x1 - x0) and (
+                rule.x0 < x0 - 1.2 and rule.x1 > x1 + 1.2
+            ):
+                return True
+            at += 1
+        return False
+
+    def _edges(self) -> dict[int, float]:
+        """For each line, how far right the ones that start as it does go."""
+        starts = sorted(range(len(self.lines)), key=lambda at: self.lines[at].left)
+        lefts = [self.lines[at].left for at in starts]
+        found = {}
+        for number, line in enumerate(self.lines):
+            low = bisect_left(lefts, line.left - 2)
+            high = bisect_left(lefts, line.left + 2)
+            alike = [
+                self.lines[at].right
+                for at in starts[low:high]
+                if abs(self.lines[at].size - line.size) <= 0.12 * line.size
+            ]
+            beside = min(
+                (
+                    other.marker[0].x if other.marker else other.left
+                    for other in self._beside(line)
+                    if other.left > line.right
+                ),
+                default=1e9,
+            )
+            for rule in self._walls_right(line):
+                beside = min(beside, rule.x0 + 0.3 * line.size)
+            # Another column, or the side of its cell, is where its own ends.
+            found[number] = max(line.right, min(max(alike), beside - 0.5 * line.size))
+        return found
+
+    def _walls_right(self, line: _Line):
+        middle = line.y - 0.3 * line.size
+        at = bisect_left(self.upright, line.right - 1, key=lambda rule: rule.x0)
+        while at < len(self.upright):
+            if self.upright[at].y0 <= middle <= self.upright[at].y1:
+                yield self.upright[at]
+                return
+            at += 1
+
+    def _beside(self, line: _Line):
+        """The other lines at the same height as this one."""
+        at = bisect_left(self.lines, line.y - line.size, key=lambda one: one.y)
+        while at < len(self.lines) and self.lines[at].y <= line.y + line.size:
+            other = self.lines[at]
+            if other is not line and abs(other.y - line.y) < 0.8 * max(line.size, other.size):
+                yield other
+            at += 1
+
+    def _gather(self) -> list[_Paragraph]:
+        edges = self._edges()
+        done: list[_Paragraph] = []
+        limits: list[float] = []
+        open_: list[int] = []
+        for number, line in enumerate(self.lines):
+            open_ = [
+                at for at in open_ if line.y - done[at].lines[-1].y <= 2.4 * done[at].lines[-1].size
+            ]
+            chosen = None
+            for at in reversed(open_):
+                if self._goes_on(done[at], line, max(limits[at], edges[number])):
+                    chosen = at
+                    break
+            if chosen is None:
+                done.append(_Paragraph([line]))
+                limits.append(edges[number])
+                open_.append(len(done) - 1)
+            else:
+                done[chosen].lines.append(line)
+                limits[chosen] = max(limits[chosen], edges[number])
+        for paragraph, limit in zip(done, limits, strict=True):
+            self._finish(paragraph, limit)
+        steps = [(one.size, one.step) for one in done if len(one.lines) > 1]
+        for paragraph in done:
+            alike = [step for size, step in steps if abs(size - paragraph.size) <= 0.3]
+            if len(paragraph.lines) == 1 and alike:
+                paragraph.pitch = min(median(alike), 1.6 * paragraph.size)
+        return done
+
+    def _goes_on(self, paragraph: _Paragraph, line: _Line, limit: float) -> bool:
+        last = paragraph.lines[-1]
+        size = max(last.size, line.size)
+        down = line.y - last.y
+        if line.marker or not 0.7 * size <= down <= 2.2 * size:
+            return False
+        if abs(last.size - line.size) > 0.12 * size:
+            return False
+        if min(last.right, line.right) - max(last.left, line.left) <= 0:
+            return False
+        if len(paragraph.lines) > 1 and abs(down - paragraph.step) > 0.12 * paragraph.step + 0.5:
+            return False
+        if self._fence(
+            max(last.left, line.left),
+            min(last.right, line.right),
+            last.y + 0.02 * size,
+            line.y - 0.6 * size,
+        ):
+            return False
+        if (
+            self._all_bold(last) != self._all_bold(line)
+            and all(self._all_bold(one) == self._all_bold(last) for one in paragraph.lines)
+            and (self._all_bold(last) or len(paragraph.lines) > 1)
+        ):
+            return False  # a title and its text
+        first_word = _words_of(line.letters)[0]
+        needed = max(one.end for one in first_word) - first_word[0].x + 0.2 * size
+        full = last.right + needed > limit - 0.02 * (limit - last.left)
+        if full and last.letters[-1].text in ".:;!?…" and not line.letters[0].text.islower():
+            # A sentence ends there: a short list of phrases, unless there is
+            # a real margin that several lines reach.
+            reaching = sum(
+                abs(one.right - last.right) <= 0.12 * size or one.right > last.right
+                for one in self.lines
+                if abs(one.left - line.left) <= 2 and abs(one.size - size) <= 0.12 * size
+            )
+            full = reaching >= 3 or last.right > self._wide
+        near = max(1.5, 0.15 * size)
+        if self._at_the_right(last) and self._at_the_right(line):
+            return True
+        if len(paragraph.lines) == 1:
+            if abs(line.left - last.left) <= near:
+                return full
+            if abs(line.middle - last.middle) <= 2.0:
+                return True
+            if abs(line.right - last.right) <= 1.0 and line.left > last.left:
+                return False
+            if last.left - 6 * size <= line.left < last.left:  # the first line is indented
+                return full
+            return bool(last.left < line.left <= last.left + 4 * size and full)
+        body = paragraph.lines[1].left
+        if abs(line.left - body) <= near:
+            return full or self._looks_centred(paragraph)
+        return self._looks_centred(paragraph) and abs(line.middle - last.middle) <= 2.0
+
+    @cached_property
+    def _edge(self) -> float:
+        """Where the text of the page ends on the right."""
+        return max(line.right for line in self.lines)
+
+    @cached_property
+    def _wide(self) -> float:
+        """What reaches this far has the look of a full line of the page."""
+        return self.page.cropbox.width - 1.35 * self._margin()
+
+    def _at_the_right(self, line: _Line) -> bool:
+        """A line written against the right margin (a date, a signature), or a
+        column of figures that ends at the same place."""
+        if line.marker:
+            return False
+        size = line.size
+        alike = [one for one in self.lines if abs(one.right - line.right) <= 0.8]
+        same_start = any(
+            abs(one.left - line.left) <= 1.0 and abs(one.right - line.right) > 2
+            for one in self.lines
+            if one is not line and one.size == size
+        )
+        if same_start:
+            return False
+        if self._edge - line.right <= 2 and line.left > 0.4 * self.page.cropbox.width:
+            return True
+        ragged = sum(abs(one.left - line.left) > 2 for one in alike)
+        return ragged >= 2 and line.right - line.left < 12 * size
+
+    @staticmethod
+    def _looks_centred(paragraph: _Paragraph) -> bool:
+        lines = paragraph.lines
+        middles = [line.middle for line in lines]
+        lefts = [line.left for line in lines]
+        return (
+            len(lines) > 1
+            and max(middles) - min(middles) <= 2.0
+            and max(lefts) - min(lefts) > max(2.0, 0.15 * paragraph.size)
+        )
+
+    def _all_bold(self, line: _Line) -> bool:
+        return all(self.is_bold(letter) for letter in line.letters)
+
+    def is_bold(self, letter: _Letter) -> bool:
+        span = self.spans[letter.glyph.span]
+        return bool(span.flags & BOLD) or "bold" in span.font_name.lower() or bool(letter.twins)
+
+    def _finish(self, paragraph: _Paragraph, limit: float) -> None:
+        """Its words, how it is aligned and how wide it can be."""
+        lines = paragraph.lines
+        width = self.page.cropbox.width
+        size = paragraph.size
+        if all(self._at_the_right(line) for line in lines):
+            paragraph.align = RIGHT
+        elif self._looks_centred(paragraph):
+            paragraph.align = CENTRED
+        elif len(lines) == 1:
+            line = lines[0]
+            if not line.marker and self._in_the_middle(line, width):
+                paragraph.align = CENTRED
+        else:
+            ends = [line.right for line in lines[:-1]]
+            tight = sum(abs(end - max(ends)) <= max(1.0, 0.1 * size) for end in ends)
+            if tight >= 0.8 * len(ends) and (len(lines) > 2 or self._stretched(lines[0])):
+                paragraph.align = JUSTIFIED
+        if paragraph.align == JUSTIFIED:
+            paragraph.column = max(line.right for line in lines[:-1])
+        elif paragraph.align == RIGHT:
+            paragraph.column = paragraph.right
+        elif paragraph.align == CENTRED:
+            half = max(paragraph.right - paragraph.left, 0.0) / 2
+            middle = median(line.middle for line in lines)
+            margin = min(middle, width - middle) - self._margin()
+            paragraph.column = middle + max(half, margin)
+        else:
+            paragraph.column = max(limit, width - self._margin()) if len(lines) == 1 else limit
+        self._keep_clear(paragraph)
+        for number, line in enumerate(lines):
+            line.words = _words_of(line.letters)
+            for at, letters in enumerate(line.words):
+                before = paragraph.words[-1] if paragraph.words else None
+                if (
+                    at == 0
+                    and before is not None
+                    and before.line == number - 1
+                    and before.cut is None
+                    and len(before.letters) > 2
+                    and before.letters[-1].text in _HYPHENS
+                    and before.letters[-2].text[-1:].islower()
+                    and letters[0].text[:1].islower()
+                ):
+                    before.hyphen = before.letters.pop()
+                    before.cut = len(before.letters)
+                    before.letters = before.letters + letters
+                    before.line = number  # where it ends: the next cut is measured from here
+                    continue
+                paragraph.words.append(_Word(list(letters), number))
+
+    def _in_the_middle(self, line: _Line, width: float) -> bool:
+        """A line alone in the middle of the page, or of its text."""
+        left = min(one.left for one in self.lines)
+        right = max(one.right for one in self.lines)
+        middle = (left + right) / 2 if right - left > 0.5 * width else width / 2
+        far = line.left > max(0.15 * width, left + 0.08 * width)
+        return far and min(abs(line.middle - width / 2), abs(line.middle - middle)) <= 2.5
+
+    def _stretched(self, line: _Line) -> bool:
+        words = _words_of(line.letters)
+        gaps = [
+            after[0].x - max(one.end for one in before)
+            for before, after in zip(words, words[1:], strict=False)
+        ]
+        return bool(gaps) and not 0.2 * line.size <= median(gaps) <= 0.3 * line.size
+
+    def _margin(self) -> float:
+        """The left margin of the page (the right one is taken to be the same)."""
+        lefts = [line.left for line in self.lines]
+        width = self.page.cropbox.width
+        return min(max(min(lefts, default=36.0), 18.0), 0.2 * width)
+
+    def _keep_clear(self, paragraph: _Paragraph) -> None:
+        """Its column ends before a rule or another text on its right."""
+        size = paragraph.size
+        top, bottom = paragraph.top, paragraph.bottom
+        right = paragraph.right
+        limit = paragraph.column
+        walls = [rule for rule in self.upright if rule.y0 < bottom and rule.y1 > top]
+        # In a cell, as far from its right side as it is from its left one.
+        before = [rule.x1 for rule in walls if rule.x1 <= paragraph.left + 1]
+        pad = min(max(paragraph.left - max(before), 2.0), size) if before else 2.0
+        for rule in walls:
+            if right - 1 <= rule.x0 < limit + pad:
+                limit = min(limit, rule.x0 - pad)
+        for line in self.lines:
+            if line.left >= limit or line.y < top or line.y - 0.8 * line.size > bottom:
+                continue
+            start = line.marker[0].x if line.marker else line.left
+            if start >= right - 0.5 and line not in paragraph.lines:
+                limit = min(limit, start - 0.5 * size)
+        cut = max(limit, right)
+        if paragraph.align == CENTRED:
+            middle = median(line.middle for line in paragraph.lines)
+            for rule in self.upright:  # the same room on both sides
+                if (
+                    middle - (cut - middle) - 2 < rule.x1 <= paragraph.left + 1
+                    and rule.y0 < bottom
+                    and rule.y1 > top
+                ):
+                    cut = max(right, min(cut, 2 * middle - rule.x1 - 2))
+        paragraph.column = cut
+        paragraph.start = min(paragraph.left, paragraph.body)
+        if paragraph.align == CENTRED:
+            paragraph.start = 2 * median(line.middle for line in paragraph.lines) - cut
+        elif paragraph.align == RIGHT:
+            start = min(paragraph.left, self._margin())
+            for rule in walls:
+                if rule.x1 <= paragraph.left + 1:
+                    start = max(start, rule.x1 + 2)
+            for line in self.lines:
+                if (
+                    line.right < paragraph.left
+                    and top <= line.y
+                    and line.y - 0.8 * line.size <= bottom
+                ):
+                    start = max(start, line.right + 0.5 * size)
+            paragraph.start = min(start, paragraph.left)
+
+
+def _is_marker(text: str, far: bool) -> bool:
+    if len(text) == 1 and text in BULLETS:
+        return far or text not in "-–—*·"
+    return far and len(text) <= 8 and bool(_NUMBERED.match(text))
+
+
+def _words_of(letters: list[_Letter]) -> list[list[_Letter]]:
+    words: list[list[_Letter]] = []
+    end = None
+    for letter in letters:
+        if end is None or letter.x - end > WORD_GAP * max(letter.height, words[-1][-1].height) * (
+            0.75
+        ):
+            words.append([])
+        words[-1].append(letter)
+        end = letter.end if len(words[-1]) == 1 else max(end, letter.end)
+    return words
+
+
+def _rules(page):
+    """The straight lines drawn on the page: across and upright, the boxes
+    drawn, and every thin drawing (what may be an underline)."""
+    across: list[_Rule] = []
+    upright: list[_Rule] = []
+    frames: list[_Rule] = []
+    thin: list[dict] = []
+    try:
+        drawings = page.get_cdrawings()
+    except Exception:
+        drawings = []
+    if len(drawings) > MANY_DRAWINGS:
+        drawings = []
+
+    def add(x0, y0, x1, y1) -> None:
+        x0, x1 = min(x0, x1), max(x0, x1)
+        y0, y1 = min(y0, y1), max(y0, y1)
+        if y1 - y0 <= 2.5 and x1 - x0 > 3:
+            across.append(_Rule(x0, y0, x1, y1))
+        elif x1 - x0 <= 2.5 and y1 - y0 > 3:
+            upright.append(_Rule(x0, y0, x1, y1))
+
+    for drawing in drawings:
+        items = drawing.get("items") or ()
+        for item in items:
+            if item[0] == "l":
+                add(*item[1], *item[2])
+            elif item[0] == "re":
+                x0, y0, x1, y1 = item[1]
+                if min(x1 - x0, y1 - y0) <= 2.5:
+                    add(x0, y0, x1, y1)
+                else:
+                    add(x0, y0, x1, y0)
+                    add(x0, y1, x1, y1)
+                    add(x0, y0, x0, y1)
+                    add(x1, y0, x1, y1)
+                    frames.append(_Rule(x0, y0, x1, y1))
+        if len(items) == 1 and items[0][0] in ("l", "re"):
+            box = drawing["rect"]
+            if box[3] - box[1] <= 3 and box[2] - box[0] > 1:
+                thin.append(drawing)
+    across.sort(key=lambda rule: rule.y0)
+    upright.sort(key=lambda rule: rule.x0)
+    return across, upright, frames, thin
+
+
+def _color(span) -> tuple[float, float, float]:
+    color = tuple(float(value) for value in span.color)
+    if len(color) == 1:
+        return color * 3
+    if len(color) == 3:
+        return color
+    if len(color) == 4:
+        c, m, y, k = color
+        return ((1 - c) * (1 - k), (1 - m) * (1 - k), (1 - y) * (1 - k))
+    return (0.0, 0.0, 0.0)
+
+
+_SANS_NAMES = ("sans", "arial", "helvetica", "calibri", "verdana", "tahoma", "segoe", "carlito",
+               "arimo", "roboto", "gothic", "futura", "univers", "frutiger", "aptos")  # fmt: skip
+
+
+def _kind_of(name: str, flags: int) -> str:
+    """ "sans", "serif" or "mono": some programs mark every font as serif."""
+    plain = text_edit._plain_name(name)
+    if flags & MONO or "courier" in plain or "mono" in plain:
+        return "mono"
+    if any(word in plain for word in _SANS_NAMES):
+        return "sans"
+    return "serif" if flags & SERIF or "times" in plain else "sans"
+
+
+def _known_name(name: str) -> str:
+    name = re.sub(r"^[A-Z]{6}\+", "", name)
+    name = re.split(r"[-,]", name)[0]
+    name = re.sub(r"(PSMT|PS|MT)$", "", name)
+    return re.sub(r"(?<=[a-z])(?=[A-Z])", " ", name)
+
+
+def page_paragraphs(doc, number: int) -> tuple[list[PageParagraph], str]:
+    """The paragraphs of a page that can be edited, and why there are none
+    ("" if there are; SCANNED or NOT_LEVEL if that is the reason)."""
+    import pymupdf
+
+    if not 0 <= number < doc.page_count:
+        return [], NOT_THERE
+    page = doc[number]
+    read = _Page(page)
+    turn = page.rotation_matrix
+    found = []
+    for paragraph in read.paragraphs:
+        lines = paragraph.lines
+        letters = [letter for line in lines for letter in line.letters]
+        first = letters[len(letters) // 2] if len(letters) > 2 else letters[0]
+        span = read.spans[first.glyph.span]
+        flags = span.flags
+        family = _kind_of(span.font_name, flags)
+
+        box = pymupdf.Rect(paragraph.left, paragraph.top, paragraph.right, paragraph.bottom)
+        bold = sum(read.is_bold(letter) for letter in letters) * 2 > len(letters)
+        found.append(
+            PageParagraph(
+                number,
+                tuple((box * turn).normalize()),
+                paragraph.text,
+                round(paragraph.size, 2),
+                _color(span),
+                family,
+                bold,
+                bool(flags & ITALIC),
+                paragraph.align,
+                lines[0].y,
+                paragraph.step,
+                paragraph.start,
+                max(paragraph.column - paragraph.start, 1.0),
+                _known_name(span.font_name),
+            )
+        )
+    if found and not page.rotation:
+        return found, ""
+    if page.rotation and any(glyph.letter.strip() for glyph in read.glyphs):
+        return [], NOT_LEVEL
+    if read.scanned or page.get_images():
+        return [], SCANNED
+    if any(glyph.letter.strip() for glyph in read.glyphs):
+        return [], NOT_LEVEL
+    return [], NOT_THERE
+
+
+# ---- writing it again ----------------------------------------------------------
+
+
+@dataclass
+class _Piece:
+    """A letter to write: where it goes, measured from the start of its word."""
+
+    glyph: text_edit._Glyph
+    style: tuple
+    dx: float
+    end: float  # where it ends, from the start of the word too
+    up: float = 0.0  # a superscript is written this much higher
+    source: _Letter | None = None  # the letter of the page it was
+    text: str = ""
+
+
+@dataclass
+class _NewWord:
+    pieces: list[_Piece]
+    word: _Word | None = None  # the word of the page it is, untouched
+
+    @property
+    def width(self) -> float:
+        return max((piece.end for piece in self.pieces), default=0.0)
+
+
+@dataclass
+class _NewLine:
+    items: list[tuple[_Piece, float]]  # each letter and its x
+    y: float
+    same: int | None = None  # the line of the page it repeats
+
+
+class _Fonts:
+    """Writes letters with the fonts of the page, or borrowed ones."""
+
+    def __init__(self, doc, read: _Page) -> None:
+        self.read = read
+        self.fonts = text_edit._PageFonts(doc, read.page, read.spans, read.glyphs)
+        self.borrowed: dict = {}
+        self.look = ""
+
+    def dress(self, letter: _Letter) -> None:
+        riders = "".join(glyph.letter for glyph in letter.riders)
+        for glyph in (letter.glyph, *letter.twins):
+            if not glyph.style:
+                self.fonts.dress(glyph, riders if glyph is letter.glyph else "")
+
+    def new(self, text: str, model: _Letter) -> list[_Piece]:
+        """The pieces that write ``text`` (without spaces) as ``model`` looks."""
+        span = self.read.spans[model.glyph.span]
+        self.dress(model)
+        like = model.glyph if model.glyph.style else None
+        written, look, borrowed = text_edit._new_letters(text, like, span, self.fonts, 0.0)
+        self.borrowed.update(borrowed)
+        self.look = self.look or look
+        pieces, x = [], 0.0
+        base = 0.0
+        for glyph, style in written:
+            pieces.append(_Piece(glyph, style, x, x + glyph.width, base, None, glyph.letter))
+            x += glyph.width
+        return pieces
+
+    def again(self, letter: _Letter, start: float, base: float) -> list[_Piece]:
+        """The pieces that write a letter of the page again, as it was."""
+        self.dress(letter)
+        if not letter.glyph.style:  # its font cannot be written with: a similar one
+            pieces = self.new(letter.text, letter)
+            for piece in pieces:
+                piece.dx += letter.x - start
+                piece.end += letter.x - start
+                piece.up = base - letter.y
+            return pieces
+        width = letter.end if not letter.glyph.width else letter.x + letter.glyph.width
+        pieces = [
+            _Piece(
+                letter.glyph,
+                letter.glyph.style,
+                letter.x - start,
+                width - start,
+                base - letter.y,
+                letter,
+                letter.text,
+            )
+        ]
+        for twin in letter.twins:
+            if twin.style:
+                place = twin.x - start
+                pieces.append(_Piece(twin, twin.style, place, width - start, base - twin.y, letter))
+        return pieces
+
+
+def _spelled(letter: str) -> str:
+    """Letters drawn joined in one («ﬁ») as the letters they are."""
+    return unicodedata.normalize("NFKC", letter) if "\ufb00" <= letter <= "\ufb06" else letter
+
+
+def _kept_word(fonts: _Fonts, word: _Word, lines: list[_Line], whole_line: int) -> _NewWord:
+    """A word of the page, joined again if a hyphen cut it in two."""
+    pieces: list[_Piece] = []
+    parts = [word.letters]
+    first_line = word.line
+    if word.cut is not None:
+        parts = [word.letters[: word.cut], word.letters[word.cut :]]
+        first_line = word.line - 1
+    at = 0.0
+    for number, letters in enumerate(parts):
+        if not letters:
+            continue
+        base = lines[first_line + number].y if len(parts) > 1 else lines[word.line].y
+        start = letters[0].x
+        part = [piece for letter in letters for piece in fonts.again(letter, start, base)]
+        for piece in part:
+            piece.dx += at
+            piece.end += at
+        pieces += part
+        at = max((piece.end for piece in part), default=at)
+    return _NewWord(pieces, word)
+
+
+def _changed_word(fonts: _Fonts, word: _Word, new: str, lines: list[_Line]) -> _NewWord:
+    """``word`` turned into ``new``: the letters at its start and its end that
+    stay keep their look; the ones in the middle look as those beside them."""
+    letters = word.letters
+    start = 0
+    said = 0
+    while start < len(letters) and new.startswith(letters[start].text, said):
+        said += len(letters[start].text)
+        start += 1
+    stop, tail = len(letters), len(new)
+    while (
+        stop > start
+        and tail - len(letters[stop - 1].text) >= said
+        and new.endswith(letters[stop - 1].text, 0, tail)
+    ):
+        tail -= len(letters[stop - 1].text)
+        stop -= 1
+    model = letters[start - 1] if start else letters[min(start, len(letters) - 1)]
+    pieces: list[_Piece] = []
+    at = 0.0
+
+    def add(more: list[_Piece]) -> None:
+        nonlocal at
+        for piece in more:
+            piece.dx += at
+            piece.end += at
+        pieces.extend(more)
+        at = max((piece.end for piece in more), default=at)
+
+    def keep(some: list[_Letter]) -> None:
+        if not some:
+            return
+        cut = word.cut
+        groups = [some]
+        if cut is not None:
+            numbers = {id(letter): number for number, letter in enumerate(letters)}
+            groups = [
+                [letter for letter in some if numbers[id(letter)] < cut],
+                [letter for letter in some if numbers[id(letter)] >= cut],
+            ]
+        for number, group in enumerate(groups):
+            if group:
+                line = word.line - 1 + number if cut is not None else word.line
+                base = lines[line].y
+                add([p for one in group for p in fonts.again(one, group[0].x, base)])
+
+    keep(letters[:start])
+    if said < tail:
+        more = fonts.new(new[said:tail], model)
+        add(more)
+    keep(letters[stop:])
+    return _NewWord(pieces)
+
+
+def _new_words(fonts: _Fonts, paragraph: _Paragraph, text: str) -> list:
+    """The words of the new text, each with its look; "\\n" between two words
+    where a line was broken on purpose."""
+    old = [word.text for word in paragraph.words]
+    new = [token for token in TOKENS.findall(text) if token == "\n" or not token.isspace()]
+    out: list = []
+    matcher = difflib.SequenceMatcher(None, old, new, autojunk=False)
+    for tag, a0, a1, b0, b1 in matcher.get_opcodes():
+        if tag == "equal":
+            out += [
+                _kept_word(fonts, paragraph.words[at], paragraph.lines, a0) for at in range(a0, a1)
+            ]
+            continue
+        if tag == "delete":
+            continue
+        fresh = new[b0:b1]
+        pairs = _paired(old[a0:a1], fresh)
+        for at, token in enumerate(fresh):
+            if token == "\n":
+                out.append("\n")
+                continue
+            if at in pairs:
+                word = paragraph.words[a0 + pairs[at]]
+                out.append(_changed_word(fonts, word, token, paragraph.lines))
+                continue
+            near = a0 + min(at, max(a1 - a0 - 1, 0)) if a1 > a0 else a0 - 1
+            near = min(max(near, 0), len(paragraph.words) - 1)
+            word = paragraph.words[near]
+            model = word.letters[-1 if a1 == a0 and a0 > 0 else 0]
+            if model.height < 0.85 * paragraph.size:  # never as small as a superscript
+                model = max(word.letters, key=lambda letter: letter.height)
+            out.append(_NewWord(fonts.new(token, model)))
+    return out
+
+
+def _paired(old: list[str], new: list[str]) -> dict[int, int]:
+    """Which of the words taken away each new one was, if it was one."""
+    pairs: dict[int, int] = {}
+    last = -1
+    for at, token in enumerate(new):
+        best, best_score = None, 0.5
+        for number in range(last + 1, min(len(old), last + 8)):
+            score = difflib.SequenceMatcher(None, old[number], token).ratio()
+            if score > best_score:
+                best, best_score = number, score
+        if best is not None:
+            pairs[at] = best
+            last = best
+    return pairs
+
+
+@dataclass
+class _Shape:
+    """The room the lines have."""
+
+    first: float  # where the first line starts
+    body: float  # and the others
+    right: float  # where they end
+    space: float  # between two words
+    align: str
+
+
+def _space_of(fonts: _Fonts, paragraph: _Paragraph) -> float:
+    """The room between two words when nothing stretches it."""
+    size = paragraph.size
+    lines = paragraph.lines
+    if paragraph.align == JUSTIFIED:
+        lines = lines[-1:]  # the last line of a justified paragraph is not stretched
+    gaps = []
+    for line in lines:
+        gaps += [
+            after[0].x - max(one.end for one in before)
+            for before, after in zip(line.words, line.words[1:], strict=False)
+        ]
+    if len(gaps) >= 2 or (gaps and paragraph.align != JUSTIFIED):
+        return min(max(median(gaps), 0.15 * size), 0.6 * size)
+    letter = paragraph.words[0].letters[0]
+    fonts.dress(letter)
+    font = letter.glyph.font
+    code = font.code_for_new(" ") if font is not None else None
+    if code is not None and font.width(code) > 0:
+        return font.width(code) * fonts.read.spans[letter.glyph.span].size / 1000
+    return 0.25 * size
+
+
+def _wrapped(words: list, paragraph: _Paragraph, shape: _Shape, reshape: bool) -> list[_NewLine]:
+    """The words in lines. A line that would say the same as one of the page
+    is that line, untouched."""
+    lines = paragraph.lines
+    old = paragraph.words
+    order = {id(word): number for number, word in enumerate(old)}
+    firsts: dict[int, int] = {}  # first word of each line → that line
+    for number, word in enumerate(old):
+        line = word.line if word.cut is None else word.line - 1
+        if word.cut is None or number and line not in firsts:
+            firsts.setdefault(line, number)
+    starts = {number: line for line, number in firsts.items()}
+    # Lines of the page that begin or end inside a word cut by a hyphen can
+    # only be repeated together with the next one: they are handled as a run.
+    out: list[_NewLine] = []
+    step = paragraph.step
+    at = 0
+
+    def height(number: int) -> float:
+        if number < len(lines):
+            return lines[number].y
+        return lines[-1].y + step * (number - len(lines) + 1)
+
+    def number_of(item) -> int | None:
+        if item == "\n" or item.word is None:
+            return None
+        return order[id(item.word)]
+
+    def repeats(at: int) -> tuple[int, int, int] | None:
+        """The lines of the page that can be repeated from word ``at`` on:
+        (first line, how many, where the words go on)."""
+        first = number_of(words[at])
+        if first is None or first not in starts or reshape:
+            return None
+        line = starts[first]
+        if (line == 0) != (not out):
+            return None  # the first line may be indented
+        end = first
+        last = line
+        while end < len(old) and (
+            (old[end].line if old[end].cut is None else old[end].line - 1) <= last
+        ):
+            if old[end].cut is not None and old[end].line > last:
+                last = old[end].line
+            end += 1
+        count = end - first
+        if at + count > len(words):
+            return None
+        if any(number_of(words[at + n]) != first + n for n in range(count)):
+            return None
+        after = words[at + count] if at + count < len(words) else None
+        closing = last == len(lines) - 1
+        if after is None:
+            if not closing and shape.align == JUSTIFIED:
+                return None  # it was stretched and now it is the last one
+        elif after != "\n" and not (number_of(after) == end and not closing):
+            # What follows is not what followed: would its first word have
+            # come up to this line?
+            right = lines[last].right
+            if closing or right + shape.space + after.width <= shape.right + 0.3:
+                return None
+        return line, last - line + 1, at + count
+
+    while at < len(words):
+        if words[at] == "\n":
+            at += 1
+            if at < len(words) and words[at] == "\n":  # an empty line
+                out.append(_NewLine([], height(len(out))))
+            continue
+        again = repeats(at)
+        if again is not None:
+            first, count, at = again
+            for number in range(first, first + count):
+                out.append(_NewLine([], height(len(out)), number))
+            continue
+        left = shape.first if not out else shape.body
+        room = shape.right - left
+        chosen = [words[at]]
+        wide = words[at].width
+        at += 1
+        while at < len(words) and words[at] != "\n":
+            more = shape.space + words[at].width
+            if wide + more > room + 0.3:
+                break
+            wide += more
+            chosen.append(words[at])
+            at += 1
+        closing = at >= len(words) or words[at] == "\n"
+        space = shape.space
+        x = left
+        if shape.align == JUSTIFIED and not closing and len(chosen) > 1:
+            space += (room - wide) / (len(chosen) - 1)
+        elif shape.align == CENTRED:
+            x = left + (room - wide) / 2
+        elif shape.align == RIGHT:
+            x = left + room - wide
+        items = []
+        for word in chosen:
+            items += [(piece, x + piece.dx) for piece in word.pieces]
+            x += word.width + space
+        out.append(_NewLine(items, height(len(out))))
+    return out
+
+
+# ---- the change ---------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class EditParagraph:
+    """Write ``text`` in a paragraph that says ``old`` in ``box`` (as seen),
+    move it ``dx``, ``dy`` points, make it ``width`` points wide (0: as it
+    is) or, with no text, take it away. ``flow``: what lies under it makes
+    room or comes up. ``copy`` keeps the page as it was; ``look`` says which
+    font had to be borrowed."""
+
+    page: int
+    box: Box
+    old: str
+    text: str
+    dx: float = 0.0
+    dy: float = 0.0
+    width: float = 0.0
+    flow: bool = True
+    copy: DeletePages | None = None
+    look: str = ""
+
+    text_change = True  # the letters of this page are different afterwards
+
+    def pages(self) -> list[int]:
+        return [self.page]
+
+    def prepared(self, doc) -> EditParagraph:
+        if not 0 <= self.page < doc.page_count:
+            raise CommandError(f"{NOT_THERE}: there is no page {self.page + 1}")
+        look = _Change(doc, self).look  # it fails here, before touching anything
+        return replace(self, copy=copy_of_pages(doc, [self.page]), look=look)
+
+    def apply(self, doc) -> list[int]:
+        if not 0 <= self.page < doc.page_count:
+            raise CommandError(f"{NOT_THERE}: there is no page {self.page + 1}")
+        change = _Change(doc, self)
+        try:
+            change.carry_out()
+        except CommandError:
+            self._put_back(doc)
+            raise
+        except Exception as error:  # PyMuPDF raises several unrelated error types
+            self._put_back(doc)
+            raise CommandError(f"text_edit: cannot change the paragraph: {error}") from error
+        return [self.page]
+
+    def _put_back(self, doc) -> None:
+        if self.copy is not None and self.copy.kept:
+            with contextlib.suppress(CommandError):
+                put_back_pages(doc, self.copy)
+
+    def undo(self, doc) -> list[int]:
+        return put_back_pages(doc, self.copy)
+
+    def to_dict(self) -> dict:
+        copy = self.copy.to_dict() if self.copy is not None else None
+        if copy is not None and len(self.copy.kept) > MAX_JOURNAL_COPY:
+            copy["kept"] = ""
+        return {
+            "what": "edit_paragraph",
+            "page": self.page,
+            "box": list(self.box),
+            "old": self.old,
+            "new": self.text,
+            "dx": self.dx,
+            "dy": self.dy,
+            "width": self.width,
+            "flow": self.flow,
+            "copy": copy,
+            "look": self.look,
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict) -> EditParagraph:
+        copy = data.get("copy")
+        return cls(
+            int(data["page"]),
+            tuple(float(value) for value in data["box"]),
+            str(data["old"]),
+            str(data["new"]),
+            float(data.get("dx") or 0),
+            float(data.get("dy") or 0),
+            float(data.get("width") or 0),
+            bool(data.get("flow", True)),
+            DeletePages.from_dict(copy) if copy else None,
+            str(data.get("look") or ""),
+        )
+
+
+def clean(text: str) -> str:
+    """The text as it is written: single spaces, lines broken on purpose."""
+    text = unicodedata.normalize("NFC", text).replace("\r\n", "\n").replace("\u2029", "\n")
+    text = text.replace("\u2028", "\n")
+    lines = [re.sub(r"[^\S\n]+", " ", line).strip() for line in text.split("\n")]
+    return "\n".join(lines).strip()
+
+
+def edit_paragraph(
+    paragraph: PageParagraph,
+    text: str,
+    dx: float = 0.0,
+    dy: float = 0.0,
+    width: float = 0.0,
+    flow: bool = True,
+) -> EditParagraph | None:
+    """The order that leaves ``paragraph`` saying ``text``, there and that
+    wide. None if nothing changes."""
+    text = clean(text)
+    moved = abs(dx) > 0.05 or abs(dy) > 0.05
+    reshaped = width > 0 and abs(width - paragraph.width) > 0.5
+    if text == paragraph.text and not moved and not reshaped:
+        return None
+    return EditParagraph(
+        paragraph.page,
+        paragraph.box,
+        paragraph.text,
+        text,
+        float(dx) if moved else 0.0,
+        float(dy) if moved else 0.0,
+        max(float(width), SMALLEST_WIDTH) if reshaped else 0.0,
+        bool(flow),
+    )
+
+
+class _Change:
+    """A change worked out against the page as it is, ready to be made."""
+
+    def __init__(self, doc, order: EditParagraph) -> None:
+        self.doc, self.order = doc, order
+        self.number = order.page
+        page = doc[order.page]
+        if page.rotation:
+            raise CommandError(f"{NOT_LEVEL}: the page is turned")
+        self.read = read = _Page(page)
+        self.paragraph = paragraph = self._find()
+        self.fonts = _Fonts(doc, read)
+        self.moved = bool(order.dx or order.dy)
+        self.letters = paragraph.everything()
+        self.deleted = not order.text
+        self.untouched = order.text == order.old and not order.width
+        if self.deleted:
+            self.lines: list[_NewLine] = []
+        else:
+            self.lines = self._new_lines()
+        self.look = self.fonts.look
+        # The lines that stay exactly where they are are not even taken out.
+        self.still = {
+            line.same
+            for number, line in enumerate(self.lines)
+            if line.same is not None and line.same == number and not self.moved
+        }
+        self.things: list = []
+        self.stretched: list = []  # rules and boxes made longer, and how much
+        self._make_room()
+
+    def _find(self) -> _Paragraph:
+        order = self.order
+        best, best_away = None, 1e9
+        for paragraph in self.read.paragraphs:
+            if not text_edit._same_letters(paragraph.text, order.old):
+                continue
+            away = abs(paragraph.left - order.box[0]) + abs(paragraph.top - order.box[1])
+            if away < best_away:
+                best, best_away = paragraph, away
+        if best is None or best_away > 40:
+            if self.read.scanned and not self.read.paragraphs:
+                raise CommandError(f"{SCANNED}: these letters were recognised in a picture")
+            raise CommandError(f"{NOT_THERE}: the paragraph is not there")
+        return best
+
+    # -- the lines
+
+    def _new_lines(self) -> list[_NewLine]:
+        paragraph, order = self.paragraph, self.order
+        if self.untouched:
+            return [_NewLine([], line.y, at) for at, line in enumerate(paragraph.lines)]
+        first = paragraph.lines[0].left
+        body = paragraph.body if len(paragraph.lines) > 1 else first
+        right = paragraph.column
+        align = paragraph.align
+        left = min(first, body)
+        if order.width:
+            if align == CENTRED:
+                middle = median(line.middle for line in paragraph.lines)
+                first = body = middle - order.width / 2
+                right = middle + order.width / 2
+            elif align == RIGHT:
+                first = body = right - order.width
+            else:
+                right = left + order.width
+        elif align in (CENTRED, RIGHT):
+            first = body = paragraph.start
+        shape = _Shape(first, body, right, _space_of(self.fonts, paragraph), align)
+        words = _new_words(self.fonts, paragraph, order.text)
+        lines = _wrapped(words, paragraph, shape, bool(order.width))
+        if any(
+            x + piece.end - piece.dx > right + 1.0 and len(line.items) > 1
+            for line in lines
+            for piece, x in line.items[-1:]
+            if (x + piece.end - piece.dx) > self.read.page.cropbox.width - 4 - order.dx
+        ):
+            raise CommandError(f"{NO_ROOM}: a word is wider than the page")
+        return lines
+
+    # -- the room
+
+    def _make_room(self) -> None:
+        """What moves under it, and how much. NO_ROOM if it does not fit."""
+        paragraph, order, page = self.paragraph, self.order, self.read.page
+        size = paragraph.size
+        height = page.cropbox.height
+        old_bottom = paragraph.bottom
+        new_bottom = paragraph.top if self.deleted else self.lines[-1].y + 0.25 * size
+        floor, framed = self._floor()
+        if self.moved:
+            x0 = paragraph.left + order.dx
+            if (
+                x0 < -0.5
+                or paragraph.top + order.dy < -0.5
+                or new_bottom + order.dy > height + 0.5
+                or x0 > page.cropbox.width - 5
+            ):
+                raise CommandError(f"{NO_ROOM}: it would leave the page")
+            return  # it goes where it is put, over whatever is there
+        grown = new_bottom - old_bottom
+        if abs(grown) < 0.05:
+            return
+        self.things = self._drawn_things()
+        under = self._under(old_bottom, floor)
+        bands = _bands(under)
+        if grown > 0:
+            self._push(bands, grown, new_bottom, floor, framed)
+        elif order.flow and bands:
+            self._pull(bands, -grown, old_bottom)
+
+    def _floor(self) -> tuple[float, bool]:
+        """How far down it can grow: the bottom of its cell or frame, or of
+        the page."""
+        paragraph, read = self.paragraph, self.read
+        page = read.page
+        size = paragraph.size
+        floor = page.cropbox.height - PAGE_EDGE
+        framed = False
+        for frame in read.frames:
+            if (
+                frame.x0 <= paragraph.left + 1
+                and frame.x1 >= paragraph.right - 1
+                and frame.y0 <= paragraph.top + 0.3 * size
+                and frame.y1 >= paragraph.bottom - 0.3 * size
+                and frame.y1 < floor
+                and frame.y1 - frame.y0 < 0.9 * page.cropbox.height
+            ):
+                floor, framed = frame.y1, True
+        walls = [
+            rule
+            for rule in read.upright
+            if rule.y0 <= paragraph.top + 0.5 * size and rule.y1 >= paragraph.bottom - 0.5 * size
+        ]
+        left = [rule for rule in walls if rule.x1 <= paragraph.left + 1]
+        right = [rule for rule in walls if rule.x0 >= paragraph.right - 1]
+        if left and right:
+            wall_left = max(rule.x1 for rule in left)
+            wall_right = min(rule.x0 for rule in right)
+            for rule in read.across:
+                if (
+                    rule.y0 >= paragraph.bottom - 0.3 * size
+                    and rule.x0 <= wall_left + 2.5
+                    and rule.x1 >= wall_right - 2.5
+                    and rule.y0 < floor
+                ):
+                    floor, framed = rule.y0, True
+        return floor, framed
+
+    def _drawn_things(self) -> list[tuple[str, Box, object]]:
+        """Everything the page draws, in the measures of the letters: the
+        lines of text, the drawings and the pictures, and what lies on it."""
+        page = self.read.page
+        self.data = page.read_contents()
+        try:
+            self.drawn = page_flow.drawn(self.data, page_flow.object_boxes(self.doc, page))
+        except pdf_content.ContentError as error:
+            raise CommandError(f"{CROWDED}: {error}") from error
+        things = []
+        for thing in self.drawn:
+            if thing.kind in (page_flow.PATH, page_flow.OBJECT) and thing.box is not None:
+                things.append(("drawing", self._seen(thing.box), thing))
+        mine = {id(line) for line in self.paragraph.lines}
+        for line in self.read.lines:
+            if id(line) not in mine:
+                left = line.marker[0].x if line.marker else line.left
+                box = (left, line.y - 0.8 * line.size, line.right, line.y + 0.25 * line.size)
+                things.append(("line", box, line))
+        for glyph in self.read.glyphs:  # text that is not level, or recognised
+            span = self.read.spans[glyph.span]
+            if glyph.letter.strip() and (not span.level or span.kind == INVISIBLE):
+                things.append(("other", tuple(glyph.box), glyph))
+        for annot in page.annots() or ():
+            things.append(("annot", tuple(annot.rect), annot.xref))
+        for widget in page.widgets() or ():
+            things.append(("annot", tuple(widget.rect), widget.xref))
+        for link in page.get_links():
+            if link.get("xref"):
+                things.append(("annot", tuple(link["from"]), link["xref"]))
+        return things
+
+    def _seen(self, box: Box) -> Box:
+        """From PDF space to the measures of the letters (y down)."""
+        page = self.read.page
+        left = page.cropbox_position.x
+        top = page.mediabox.y1 - page.cropbox.y0
+        return (box[0] - left, top - box[3], box[2] - left, top - box[1])
+
+    def _under(self, bottom: float, floor: float) -> list:
+        """What lies under the paragraph, in its column, down to ``floor``."""
+        paragraph = self.paragraph
+        size = paragraph.size
+        # An underline of its last line is its own.
+        below = [
+            thing
+            for thing in self.things
+            if thing[1][1] >= bottom - 0.12 * size and thing[1][1] < floor - 0.5
+        ]
+        below = [
+            thing
+            for thing in below
+            if not (
+                thing[0] == "drawing"
+                and thing[1][3] - thing[1][1] <= 3
+                and thing[1][1] <= bottom + 0.05 * size
+                and thing[1][0] >= paragraph.left - 1
+                and thing[1][2] <= paragraph.right + 1
+            )
+        ]
+        chosen = self._column(below, paragraph.left, max(paragraph.right, paragraph.column))
+        x0, x1 = self.reach
+        # Widened to the other column, what stands beside the paragraph would
+        # be left over a hole: then everything has to stay.
+        self.beside = any(
+            thing[0] in ("line", "drawing", "other")
+            and thing[1][3] > paragraph.top + 0.3 * size
+            and thing[1][1] < bottom - 0.12 * size
+            and thing[1][3] - thing[1][1] < 0.5 * self.read.page.cropbox.height
+            and min(x1, thing[1][2]) - max(x0, thing[1][0]) > 0
+            and (thing[1][0] > paragraph.right or thing[1][2] < paragraph.left)
+            for thing in self.things
+        )
+        return chosen
+
+    def _push(self, bands: list, grown: float, new_bottom: float, floor, framed) -> None:
+        paragraph = self.paragraph
+        size = paragraph.size
+        limit = floor - (0.5 if framed else 0.0)
+        failed = None
+        # If it does not fit with the gaps as they are, a little tighter.
+        for tight in (1.0, 0.8, 0.6):
+            try:
+                self.moves = self._pushed(bands, grown, paragraph.bottom, limit, tight)
+            except CommandError as error:
+                failed = error
+                continue
+            if new_bottom <= floor + (0.15 * size if framed else 0.0):
+                return
+            failed = CommandError(f"{NO_ROOM}: it does not fit")
+            break
+        if framed and self.order.flow:
+            self._widen(bands, grown, new_bottom, floor)
+            return
+        raise failed
+
+    def _pushed(self, bands: list, grown: float, previous: float, limit, tight=1.0) -> list:
+        """How far down each band goes when what is above it grows."""
+        size = self.paragraph.size
+        height = self.read.page.cropbox.height
+        usual = BIG_GAP * size
+        shift = grown
+        moves = []
+        for top, bottom, things in bands:
+            gap = top - previous
+            keep = gap
+            if gap > 0:
+                keep = min(gap, usual) * tight if self.order.flow else 0.0
+            shift = max(0.0, shift - (gap - keep))
+            if shift < 0.05:
+                break
+            if not self.order.flow:
+                raise CommandError(f"{NO_ROOM}: there is something under it")
+            if top > FOOT * height and gap > 0.5 * size:
+                raise CommandError(f"{NO_ROOM}: the foot of the page is under it")
+            if bottom + shift > limit:
+                raise CommandError(f"{NO_ROOM}: it would go past the end")
+            moves.append((things, shift))
+            previous = bottom
+        return moves
+
+    def _widen(self, bands: list, grown: float, new_bottom: float, floor: float) -> None:
+        """Make its cell or frame taller: the row of the table grows, its
+        rules and boxes with it, and what is under it goes down."""
+        paragraph, read = self.paragraph, self.read
+        page = read.page
+        inside = self._pushed(bands, grown, paragraph.bottom, 1e9)
+        lowest = max(
+            [new_bottom] + [thing[1][3] + down for things, down in inside for thing in things]
+        )
+        was = max([paragraph.bottom] + [thing[1][3] for band in bands for thing in band[2]])
+        more = lowest + max(min(floor - was, 0.6 * paragraph.size), 0.0) - floor
+        if more < 0.05:
+            self.moves = inside
+            return
+        # How wide the table (or the frame) is: the rules that go on from one
+        # another at that height.
+        x0, x1 = paragraph.left, paragraph.right
+        changed = True
+        while changed:
+            changed = False
+            for rule in read.across:
+                if abs(rule.y0 - floor) > 2.5 or rule.x0 > x1 + 3 or rule.x1 < x0 - 3:
+                    continue
+                if rule.x0 < x0 - 0.01 or rule.x1 > x1 + 0.01:
+                    x0, x1 = min(x0, rule.x0), max(x1, rule.x1)
+                    changed = True
+        under, taller = [], []
+        for thing in self.things:
+            kind, box, what = thing
+            if box[1] >= floor - 1.5:
+                under.append(thing)
+                continue
+            if box[2] < x0 - 3 or box[0] > x1 + 3 or box[3] < floor - 2.5:
+                continue
+            if box[3] - box[1] > 0.9 * page.cropbox.height and box[3] > floor + more:
+                continue  # the paper itself, or a frame round the whole page
+            if box[3] - box[1] <= 3 and kind == "drawing":
+                under.append(thing)
+                continue
+            if kind != "drawing" and box[3] <= floor + 1.5:
+                continue  # it is in the same row: it stays where it is
+            if kind == "annot":
+                continue
+            if kind != "drawing" or page_flow.longer(what, more) is None:
+                raise CommandError(f"{NO_ROOM}: its cell cannot be made taller")
+            taller.append((what, more))
+        below = self._column(under, x0, x1)
+        moves = self._pushed(_bands(below), more, floor - 1.5, page.cropbox.height - PAGE_EDGE)
+        done = {id(thing[2]) for things, _down in moves for thing in things}
+        if any(id(thing[2]) not in done for thing in under if abs(thing[1][1] - floor) < 2.5):
+            # The rule under the cell always goes with it.
+            first = [
+                thing
+                for thing in below
+                if abs(thing[1][1] - floor) < 2.5 and id(thing[2]) not in done
+            ]
+            if first:
+                moves.append((first, more))
+        self.moves = inside + moves
+        self.stretched = taller
+
+    def _column(self, things: list, x0: float, x1: float) -> list:
+        """The ones in that column, and in those they reach."""
+        chosen: list = []
+        rest = sorted(things, key=lambda thing: thing[1][1])
+        changed = True
+        while changed:
+            changed = False
+            for thing in list(rest):
+                box = thing[1]
+                if box[0] < x1 + 0.01 and box[2] > x0 - 0.01:
+                    chosen.append(thing)
+                    rest.remove(thing)
+                    x0, x1 = min(x0, box[0]), max(x1, box[2])
+                    changed = True
+        self.reach = (x0, x1)
+        return chosen
+
+    def _pull(self, bands: list, shrunk: float, bottom: float) -> None:
+        """What is right under it comes up, until the first wide gap."""
+        size = self.paragraph.size
+        height = self.read.page.cropbox.height
+        if self.beside:
+            return
+        previous = bottom
+        moves = []
+        for at, (top, low, things) in enumerate(bands):
+            if top - previous > 2.5 * size or top > FOOT * height:
+                break
+            if at == 0 and self.deleted:
+                # The wider of the two gaps it had, above and under it, stays.
+                above = self._gap_above()
+                shrunk = top - self.paragraph.top + min(above, 0.0)
+                shrunk -= max(0.0, min(top - bottom, 2.5 * size) - max(above, 0.0))
+            moves.append((things, -shrunk))
+            previous = low
+        self.moves = moves
+
+    def _gap_above(self) -> float:
+        paragraph = self.paragraph
+        bottoms = [
+            box[3]
+            for kind, box, _what in self.things
+            if kind in ("line", "drawing")
+            and box[3] <= paragraph.top + 0.3 * paragraph.size
+            and min(box[2], paragraph.right) - max(box[0], paragraph.left) > 0
+        ]
+        return paragraph.top - max(bottoms) if bottoms else 0.0
+
+    # -- making it
+
+    moves: list = []
+
+    def carry_out(self) -> None:
+        page = self.read.page
+        removed = [
+            letter
+            for number, line in enumerate(self.paragraph.lines)
+            for letter in self._leaving(number, line)
+        ]
+        glyphs = [glyph for letter in removed for glyph in letter.all()]
+        gone = {id(glyph) for glyph in glyphs}
+        # The spaces between them go too.
+        spaces = self._spaces(removed)
+        gone |= {id(glyph) for glyph in spaces}
+        kept = [g for g in self.read.glyphs if id(g) not in gone and g.letter]
+        marks = self._own_marks(page)
+        lines_drawn = self._underlines()
+        links_before = text_edit._link_xrefs(page)
+        under = self._drawn_under(page, glyphs)
+        if glyphs:
+            self._take_out(page, glyphs, kept)
+            text_edit._keep_links(self.doc, page, links_before)
+        page = self.doc[self.number]
+        self._write(page, kept, removed, lines_drawn, under)
+        page = self.doc[self.number]
+        self._follow(page, marks)
+        self._check(self.doc[self.number], kept)
+
+    def _drawn_under(self, page, glyphs: list):
+        """The drawing under these letters: a coloured background must stay
+        under the new ones too."""
+        if not glyphs:
+            return None
+        first = glyphs[0]
+        try:
+            things = page_flow.drawn(page.read_contents(), page_flow.object_boxes(self.doc, page))
+        except pdf_content.ContentError:
+            return None
+        return page_flow.background(things, text_edit._pdf_point(page, first.x, first.y))
+
+    def _leaving(self, number: int, line: _Line) -> list[_Letter]:
+        if number in self.still:
+            return []
+        marker = line.marker if self.deleted or self.moved else []
+        return [*marker, *line.letters]
+
+    def _spaces(self, removed: list[_Letter]) -> list:
+        """The spaces written between the letters that go."""
+        rows: dict[int, list[_Letter]] = {}
+        for letter in removed:
+            rows.setdefault(round(letter.y), []).append(letter)
+        spans = {
+            y: (min(one.x for one in row), max(one.end for one in row), row[0].height)
+            for y, row in rows.items()
+        }
+        found = []
+        for glyph in self.read.glyphs:
+            if not glyph.letter or not glyph.space or glyph.rider:
+                continue
+            if self.read.spans[glyph.span].kind == INVISIBLE:
+                continue
+            for y in (round(glyph.y), round(glyph.y) - 1, round(glyph.y) + 1):
+                place = spans.get(y)
+                if place and place[0] - 0.5 <= glyph.x <= place[1] + 0.35 * place[2]:
+                    found.append(glyph)
+                    break
+        return found
+
+    def _take_out(self, page, glyphs: list, kept: list) -> None:
+        import pymupdf
+
+        spans = self.read.spans
+        rows: dict[int, list] = {}
+        for glyph in kept:
+            if not glyph.space:
+                for band in range(int(glyph.box[1] // 20), int(glyph.box[3] // 20) + 1):
+                    rows.setdefault(band, []).append(glyph)
+        letters: dict[int, list] = {}
+        for glyph in glyphs:
+            letters.setdefault(int(glyph.y // 20), []).append(glyph)
+        points = []
+        for group in letters.values():
+            bands = range(
+                int(min(glyph.box[1] for glyph in group) // 20),
+                int(max(glyph.box[3] for glyph in group) // 20) + 1,
+            )
+            near = {id(other): other for band in bands for other in rows.get(band, ())}
+            points += text_edit._take_out_points(group, list(near.values()), spans)
+        for x, y in points:
+            page.add_redact_annot(pymupdf.Rect(x - 0.1, y - 0.1, x + 0.1, y + 0.1), fill=False)
+        page.apply_redactions(
+            images=pymupdf.PDF_REDACT_IMAGE_NONE,
+            graphics=pymupdf.PDF_REDACT_LINE_ART_NONE,
+            text=pymupdf.PDF_REDACT_TEXT_REMOVE,
+        )
+
+    def _underlines(self) -> list[dict]:
+        """The lines drawn under (or through) its words, with those words."""
+        found = []
+        for drawing in self.read.thin:
+            x0, y0, x1, y1 = drawing["rect"]
+            middle = (y0 + y1) / 2
+            for number, line in enumerate(self.paragraph.lines):
+                if number in self.still or not line.words:
+                    continue
+                size = line.size
+                away = middle - line.y
+                under = -0.02 * size <= away <= 0.3 * size
+                through = -0.45 * size <= away <= -0.15 * size
+                if not (under or through) or x0 < line.left - 1.5 or x1 > line.right + 1.5:
+                    continue
+                letters = [
+                    letter
+                    for letter in line.letters
+                    if x0 - 0.5 <= (letter.x + letter.end) / 2 <= x1
+                ]
+                if letters:
+                    color = drawing.get("fill") or drawing.get("color") or (0.0,)
+                    thick = max(y1 - y0, float(drawing.get("width") or 0) or 0.3)
+                    found.append(
+                        {
+                            "box": (x0, y0, x1, y1),
+                            "letters": {id(letter) for letter in letters},
+                            "away": away,
+                            "thick": thick,
+                            "color": tuple(color),
+                        }
+                    )
+                break
+        return found
+
+    def _write(self, page, kept: list, removed: list, underlines: list[dict], under) -> None:
+        """Move what has to move and put the new letters in their place."""
+        data = page.read_contents()
+        busy = self.moves or underlines or self.stretched
+        flow = page_flow.drawn(data, page_flow.object_boxes(self.doc, page)) if busy else []
+        moves, lifted = self._matched(flow)
+        gone = []
+        for line in underlines:
+            for thing in flow:
+                if thing.kind == page_flow.PATH and _same_box(
+                    self._seen(thing.box), line["box"], 1.2 + line["thick"]
+                ):
+                    gone.append(thing)
+                    line["found"] = True
+                    break
+        taken = {id(thing) for thing in gone}
+        moves = [move for move in moves if id(move[0]) not in taken]
+        taller = []
+        for what, more in self.stretched:
+            for thing in flow:
+                if thing.kind == what.kind and _same_box(thing.box, what.box, 0.2):
+                    taller.append((thing, page_flow.longer(thing, more)))
+                    break
+        # The same drawing (a box and its colour) may be there twice.
+        taller = list({id(one[0]): one for one in taller}.values())
+        if moves or gone or taller:
+            data = page_flow.rewritten(data, moves, gone, taller)
+        self.lifted = lifted
+        self.rows = rows = self._rows_to_write()
+        if rows:
+            entries = [entry for _y, row in rows for entry in row]
+            order = {id(glyph): at for at, glyph in enumerate(self.read.glyphs)}
+            first = min(
+                (order[id(g)] for letter in removed for g in letter.all()),
+                default=0,
+            )
+            stays = {id(glyph) for glyph in kept}
+            before = next(
+                (
+                    glyph
+                    for glyph in reversed(self.read.glyphs[:first])
+                    if id(glyph) in stays and glyph.letter.strip() and not glyph.rider
+                ),
+                None,
+            )
+            plan = text_edit._Plan(
+                self.number, [], entries, kept, [], self.fonts.borrowed, self.look
+            )
+            names = text_edit._font_names(self.doc, page, plan)
+            content = b"".join(
+                _row_content(page, y, row, names) for y, row in rows
+            ) + self._underline_content(page, underlines)
+            whole = self._joined(page, data, content, before, under)
+            self._put(page, whole)
+            if self._all_seen(self.doc[self.number]):
+                return
+            # Written there it is cut by a clipping path: at the end, over all.
+            data = b"q\n" + data + b"\nQ\n" + content
+        self._put(page, data)
+
+    def _all_seen(self, page) -> bool:
+        """Whether the letters just written are really seen on the page."""
+        seen = {
+            (round(char["origin"][0]), round(char["origin"][1]))
+            for block in page.get_text("rawdict")["blocks"]
+            for line in block.get("lines", ())
+            for span in line["spans"]
+            for char in span["chars"]
+        }
+        return all(
+            any((round(x) + dx, round(y) + dy) in seen for dx in (0, -1, 1) for dy in (0, -1, 1))
+            for y, row in self.rows
+            for glyph, x, _style in row
+            if glyph.letter.strip() and not glyph.rider
+        )
+
+    def _put(self, page, data: bytes) -> None:
+        xref = self.doc.get_new_xref()
+        self.doc.update_object(xref, "<<>>")
+        self.doc.update_stream(xref, data, compress=True)
+        self.doc.xref_set_key(page.xref, "Contents", f"{xref} 0 R")
+
+    def _joined(self, page, data: bytes, content: bytes, before, under) -> bytes:
+        after = None
+        if before is not None:
+            down = self.lifted.get(id(before), 0.0)
+            after = text_edit._pdf_point(page, before.x, before.y + down)
+        try:
+            things = page_flow.drawn(data, page_flow.object_boxes(self.doc, page))
+            # The underlines taken out were drawings too.
+            beyond = page_flow.end_of(things, under)
+            if self.moved:  # over whatever there is where it goes now
+                corners = [
+                    text_edit._pdf_point(page, x, y - 1)
+                    for y, row in self.rows
+                    for _glyph, x, _style in row
+                ]
+                beyond = max(beyond, page_flow.covering(things, corners))
+            place = pdf_content.insertion_point(data, after, beyond)
+            return pdf_content.splice(data, place, content)
+        except pdf_content.ContentError:
+            return b"q\n" + data + b"\nQ\n" + content
+
+    def _matched(self, flow: list) -> tuple[list, dict[int, float]]:
+        """The orders of the content that draw what moves (up is positive),
+        and how far down each letter goes."""
+        moves: list = []
+        lifted: dict[int, float] = {}
+        if not self.moves:
+            return moves, lifted
+        texts = [thing for thing in flow if thing.kind == page_flow.TEXT]
+        others = [thing for thing in flow if thing.kind != page_flow.TEXT and thing.box is not None]
+        used: set[int] = set()
+        for things, down in self.moves:
+            for kind, box, what in things:
+                if kind == "line":
+                    size = what.size
+                    left = box[0] - 0.6
+                    for letter in (*what.marker, *what.letters):
+                        for glyph in letter.all():
+                            lifted[id(glyph)] = down
+                    for thing in texts:
+                        x, y = thing.box[0], thing.box[1]
+                        seen = self._seen((x, y, x, thing.box[3]))
+                        base = seen[3] - 0.25 * (seen[3] - seen[1])
+                        if (
+                            id(thing) not in used
+                            and abs(base - what.y) <= 0.45 * size
+                            and left - 0.4 * size <= seen[0] <= box[2] + 0.4 * size
+                        ):
+                            used.add(id(thing))
+                            moves.append((thing, -down))
+                elif kind == "drawing":
+                    for thing in others:
+                        if (
+                            id(thing) not in used
+                            and thing.kind == what.kind
+                            and _same_box(self._seen(thing.box), box, 0.2)
+                        ):
+                            used.add(id(thing))
+                            moves.append((thing, -down))
+                            break
+                elif kind == "other":
+                    raise CommandError(f"{NO_ROOM}: there is slanted text under it")
+            zone = _whole([box for _kind, box, _what in things])
+            for thing in others:  # what cuts out what moves, moves with it
+                if thing.kind == page_flow.CLIP and id(thing) not in used:
+                    seen = self._seen(thing.box)
+                    if (
+                        seen[1] >= zone[1] - 6
+                        and seen[3] <= zone[3] + 6
+                        and seen[2] > zone[0]
+                        and seen[0] < zone[2]
+                    ):
+                        used.add(id(thing))
+                        moves.append((thing, -down))
+        return moves, lifted
+
+    def _rows_to_write(self) -> list[tuple[float, list]]:
+        """For each baseline, the letters: (glyph, x, style)."""
+        order = self.order
+        rows: dict[float, list] = {}
+        self.placed: dict[int, tuple[float, float, float]] = {}
+
+        def put(piece: _Piece, x: float, y: float) -> None:
+            x, y = x + order.dx, y + order.dy
+            rows.setdefault(round(y - piece.up, 3), []).append((piece.glyph, x, piece.style))
+            if piece.source is not None:
+                self.placed[id(piece.source)] = (x, y, x + piece.end - piece.dx)
+
+        for number, line in enumerate(self.lines):
+            if line.same is None:
+                for piece, x in line.items:
+                    put(piece, x, line.y)
+            elif number not in self.still or line.same != number:
+                source = self.paragraph.lines[line.same]
+                for letter in source.letters:
+                    for piece in self.fonts.again(letter, 0.0, source.y):
+                        put(piece, piece.dx, line.y)
+        if self.moved:
+            for line in self.paragraph.lines:
+                for letter in line.marker:
+                    for piece in self.fonts.again(letter, 0.0, line.y):
+                        put(piece, piece.dx, line.y)
+        return sorted(rows.items())
+
+    def _underline_content(self, page, underlines: list[dict]) -> bytes:
+        out = []
+        for line in underlines:
+            if not line.get("found"):
+                continue
+            places = sorted(
+                (self.placed[key][1], self.placed[key][0], self.placed[key][2])
+                for key in line["letters"]
+                if key in self.placed
+            )
+            runs: list[list[float]] = []
+            for y, x0, x1 in places:
+                if runs and abs(runs[-1][0] - y) < 0.01 and x0 - runs[-1][2] < self.paragraph.size:
+                    runs[-1][2] = max(runs[-1][2], x1)
+                else:
+                    runs.append([y, x0, x1])
+            for y, x0, x1 in runs:
+                px, py = text_edit._pdf_point(page, x0, y + line["away"] + line["thick"] / 2)
+                numbers = (px, py, x1 - x0, line["thick"])
+                color = " ".join(pdf_content.number(value) for value in line["color"])
+                paint = {1: "g", 3: "rg", 4: "k"}.get(len(line["color"]), "g")
+                box = " ".join(pdf_content.number(value) for value in numbers)
+                out.append(f"q {color} {paint} {box} re f Q\n")
+        return "".join(out).encode()
+
+    # -- what lies over it (links, marks, fields)
+
+    def _own_marks(self, page) -> list[tuple[int, str, Box]]:
+        """The links and marks over its words: (xref, kind, box)."""
+        paragraph = self.paragraph
+        found = []
+        reach = 0.4 * paragraph.size
+        top, bottom = paragraph.top - reach, paragraph.bottom + reach
+        for annot in page.annots() or ():
+            rect = annot.rect
+            if (
+                annot.type[0] in (8, 9, 10, 11)
+                and rect.x0 < paragraph.right
+                and rect.x1 > paragraph.left
+                and rect.y0 < paragraph.bottom
+                and rect.y1 > paragraph.top
+            ):
+                found.append((annot.xref, "mark", tuple(annot.rect)))
+        boxes = [
+            ("link", link["xref"], link["from"]) for link in page.get_links() if link.get("xref")
+        ]
+        for kind, xref, rect in boxes:
+            if (
+                rect.y0 >= top
+                and rect.y1 <= bottom
+                and rect.x0 >= paragraph.left - 4
+                and rect.x1 <= paragraph.right + 4
+            ):
+                found.append((xref, kind, tuple(rect)))
+        return found
+
+    def _follow(self, page, marks: list[tuple[int, str, Box]]) -> None:
+        """What lay over the words that changed place goes with them."""
+        order = self.order
+        for things, down in self.moves:
+            for kind, _box, what in things:
+                if kind == "annot":
+                    _move_annotation(self.doc, what, 0.0, -down)
+        for xref, kind, box in marks:
+            if kind == "mark":
+                self._mark_to_words(xref)
+            elif self.deleted:
+                self._drop(page, xref)
+            elif self.untouched:
+                _move_annotation(self.doc, xref, order.dx, -order.dy)
+            elif kind == "link":
+                self._link_to_words(page, xref, box)
+
+    def _drop(self, page, xref: int) -> None:
+        left = [x for x, _kind, _id in page.annot_xrefs() if x != xref]
+        self.doc.xref_set_key(page.xref, "Annots", "[" + " ".join(f"{x} 0 R" for x in left) + "]")
+
+    def _mark_to_words(self, xref: int) -> None:
+        """A highlight (or a line under or through the words) goes where the
+        words it lay on are now, line by line."""
+        page = self.doc[self.number]
+        annot = next((one for one in page.annots() or () if one.xref == xref), None)
+        corners = annot.vertices if annot is not None else None
+        if not corners or len(corners) % 4:
+            return
+        quads: list[Box] = []
+        touched = False
+        for at in range(0, len(corners), 4):
+            four = corners[at : at + 4]
+            box = (
+                min(x for x, _ in four),
+                min(y for _, y in four),
+                max(x for x, _ in four),
+                max(y for _, y in four),
+            )
+            lies = False
+            rows: dict[float, list] = {}
+            for number, line in enumerate(self.paragraph.lines):
+                if not box[1] <= line.y - 0.3 * line.size <= box[3]:
+                    continue
+                for letter in line.letters:
+                    if not box[0] <= (letter.x + letter.end) / 2 <= box[2]:
+                        continue
+                    lies = True
+                    place = (letter.x, letter.y, letter.end)
+                    if number not in self.still:
+                        place = self.placed.get(id(letter))
+                        touched = True
+                    if place is not None:
+                        shift = place[1] - letter.y
+                        rows.setdefault(round(shift + line.y, 1), []).append(place)
+                over, under = box[1] - line.y, box[3] - line.y
+            if not lies:
+                quads.append(box)
+                continue
+            for y, row in rows.items():
+                x0, x1 = min(one[0] for one in row), max(one[2] for one in row)
+                quads.append((x0, y + over, x1, y + under))
+        if not touched:
+            return
+        if not quads:
+            self._drop(page, xref)
+            return
+        points = [
+            pdf_content.number(value)
+            for x0, y0, x1, y1 in quads
+            for x, y in ((x0, y0), (x1, y0), (x0, y1), (x1, y1))
+            for value in text_edit._pdf_point(page, x, y)
+        ]
+        self.doc.xref_set_key(xref, "QuadPoints", "[" + " ".join(points) + "]")
+        annot.update()
+
+    def _link_to_words(self, page, xref: int, box: Box) -> None:
+        """A link goes where the words it lay on are now."""
+        places = []
+        touched = False
+        for number, line in enumerate(self.paragraph.lines):
+            for letter in line.letters:
+                x, y = (letter.x + letter.end) / 2, letter.y - 0.3 * letter.height
+                if box[0] <= x <= box[2] and box[1] <= y <= box[3]:
+                    if number in self.still:
+                        return
+                    touched = True
+                    if id(letter) in self.placed:
+                        places.append(self.placed[id(letter)])
+        if not touched:
+            return
+        if not places:
+            self._drop(page, xref)
+            return
+        rows: dict[float, list] = {}
+        for x0, y, x1 in places:
+            rows.setdefault(round(y, 1), []).append((x0, x1))
+        y, row = max(rows.items(), key=lambda one: sum(x1 - x0 for x0, x1 in one[1]))
+        size = self.paragraph.size
+        x0, y0 = text_edit._pdf_point(page, min(x for x, _ in row), y + 0.25 * size)
+        x1, y1 = text_edit._pdf_point(page, max(x for _, x in row), y - 0.8 * size)
+        self.doc.xref_set_key(
+            xref, "Rect", "[" + " ".join(pdf_content.number(v) for v in (x0, y0, x1, y1)) + "]"
+        )
+        if self.doc.xref_get_key(xref, "QuadPoints")[0] != "null":
+            self.doc.xref_set_key(xref, "QuadPoints", "null")
+
+    # -- the proof
+
+    def _check(self, page, kept: list) -> None:
+        """Every letter that was to stay is there, and the ones that move
+        have moved exactly as much as they had to."""
+        _spans, after = text_edit._read_trace(page)
+        places: dict[tuple, list] = {}
+        for glyph in after:
+            if glyph.letter.strip():
+                key = (glyph.letter, round(glyph.x), round(glyph.y))
+                places.setdefault(key, []).append(glyph)
+        for glyph in kept:
+            if not glyph.letter.strip():
+                continue
+            y = glyph.y + self.lifted.get(id(glyph), 0.0)
+            found = None
+            for dx in (0, -1, 1):
+                for dy in (0, -1, 1):
+                    for other in places.get((glyph.letter, round(glyph.x) + dx, round(y) + dy), ()):
+                        if abs(other.x - glyph.x) <= 0.3 and abs(other.y - y) <= 0.3:
+                            found = other
+                            break
+                    if found is not None:
+                        break
+                if found is not None:
+                    break
+            if found is None:
+                raise CommandError(f"{CROWDED}: other letters would change")
+
+
+def _same_box(one: Box, other: Box, reach: float) -> bool:
+    return all(abs(a - b) <= reach for a, b in zip(one, other, strict=True))
+
+
+def _whole(boxes: list[Box]) -> Box:
+    return (
+        min(box[0] for box in boxes),
+        min(box[1] for box in boxes),
+        max(box[2] for box in boxes),
+        max(box[3] for box in boxes),
+    )
+
+
+def _bands(things: list) -> list[tuple[float, float, list]]:
+    """Things side by side go together: (top, bottom, things), downwards."""
+    bands: list[list] = []
+    for thing in sorted(things, key=lambda one: one[1][1]):
+        top, bottom = thing[1][1], thing[1][3]
+        if bands and top < bands[-1][1] - 0.2:
+            bands[-1][1] = max(bands[-1][1], bottom)
+            bands[-1][2].append(thing)
+        else:
+            bands.append([top, bottom, [thing]])
+    return [tuple(band) for band in bands]
+
+
+def _row_content(page, y: float, row: list, names: dict) -> bytes:
+    """The orders that write the letters of one line."""
+    entries = []
+    for glyph, x, style in row:
+        copy = replace(glyph)
+        copy.y = y
+        entries.append((copy, x, style))
+    plan = text_edit._Plan(page.number, [], entries, [], [])
+    return text_edit._content(page, plan, names)
+
+
+_POINTS = ("QuadPoints", "Vertices", "L", "CL", "InkList")
+
+
+def _move_annotation(doc, xref: int, right: float, up: float) -> None:
+    """Move an annotation (a link, a mark, a note, a field) by so many points."""
+
+    def moved(text: str) -> str:
+        numbers = re.split(r"([\[\]\s]+)", text)
+        at = 0
+        out = []
+        for part in numbers:
+            try:
+                value = float(part)
+            except ValueError:
+                out.append(part)
+                continue
+            out.append(pdf_content.number(value + (right if at % 2 == 0 else up)))
+            at += 1
+        return "".join(out)
+
+    for key in ("Rect", *_POINTS):
+        kind, value = doc.xref_get_key(xref, key)
+        if kind == "xref":
+            value = doc.xref_object(int(value.split()[0]), compressed=True)
+            kind = "array"
+        if kind == "array" and "R" not in value:
+            doc.xref_set_key(xref, key, moved(value))
+
+
+register_reader("edit_paragraph", EditParagraph.from_dict)

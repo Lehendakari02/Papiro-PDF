@@ -36,7 +36,7 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from statistics import median
 
-from app.core import pdf_content
+from app.core import page_flow, pdf_content
 from app.core.commands import CommandError, register_reader
 from app.core.page_orders import MAX_JOURNAL_COPY, DeletePages, copy_of_pages, put_back_pages
 
@@ -1369,6 +1369,7 @@ def _carry_out(doc, plan: _Plan) -> None:
     import pymupdf
 
     page = doc[plan.page]
+    under = _drawn_under(doc, page, plan)
     if plan.points:
         links = _link_xrefs(page)
         for x, y in plan.points:
@@ -1387,7 +1388,20 @@ def _carry_out(doc, plan: _Plan) -> None:
         return
     names = _font_names(doc, page, plan)
     content = _content(page, plan, names)
-    _put_content(doc, page, plan, content)
+    _put_content(doc, page, plan, content, under)
+
+
+def _drawn_under(doc, page, plan: _Plan):
+    """The drawing the page has under the letters taken out, if any: the new
+    ones go after it (a coloured background would hide them)."""
+    if not plan.remove:
+        return None
+    first = plan.remove[0]
+    try:
+        things = page_flow.drawn(page.read_contents(), page_flow.object_boxes(doc, page))
+    except pdf_content.ContentError:
+        return None
+    return page_flow.background(things, _pdf_point(page, first.x, first.y))
 
 
 def _link_xrefs(page) -> list[int]:
@@ -1551,7 +1565,7 @@ def _content(page, plan: _Plan, names: dict) -> bytes:
     return ("\n".join(out) + "\n").encode("latin-1")
 
 
-def _put_content(doc, page, plan: _Plan, content: bytes) -> None:
+def _put_content(doc, page, plan: _Plan, content: bytes, under=None) -> None:
     """Put the new letters among the drawing orders of the page, right after
     the letter drawn before them, so that every program reads them in their
     place (search, selection, copying, screen readers). If the page's own
@@ -1561,7 +1575,11 @@ def _put_content(doc, page, plan: _Plan, content: bytes) -> None:
         after = None
         if plan.before is not None:
             after = _pdf_point(page, plan.before.x, plan.before.y)
-        place = pdf_content.insertion_point(data, after)
+        beyond = 0
+        if under is not None:
+            things = page_flow.drawn(data, page_flow.object_boxes(doc, page))
+            beyond = page_flow.end_of(things, under)
+        place = pdf_content.insertion_point(data, after, beyond)
         joined = pdf_content.splice(data, place, content)
     except pdf_content.ContentError:
         if not page.is_wrapped:
