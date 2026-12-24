@@ -13,8 +13,9 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from app.core import plain_words
 from app.core.text import normalize_for_search
-from app.ui import icons
+from app.ui import everyday, icons
 from app.ui.features import Feature, MenuCommand, search_features, translate
 from app.ui.item_delegates import FeatureDelegate
 
@@ -103,6 +104,10 @@ class CommandPalette(QDialog):
         # A function that is turned on and off says what it will do now
         # («Mostrar anotaciones» while they are hidden), as on its button.
         actions = getattr(self.parentWidget(), "feature_actions", {})
+        commands = self._menu_commands(text)
+        for command, asked in commands:
+            if asked:  # «modo oscuro»: Ajustes, before what only has the words
+                self._add_command(command)
         for feature in search_features(text):
             action = actions.get(feature.id)
             name = action.text() if action is not None else translate(feature.name)
@@ -111,10 +116,9 @@ class CommandPalette(QDialog):
             item = QListWidgetItem(label)
             item.setData(Qt.ItemDataRole.UserRole, feature)
             self.results.addItem(item)
-        for command in self._menu_commands(text):
-            item = QListWidgetItem(f"{command.name}\n{command.place} · {command.description}")
-            item.setData(Qt.ItemDataRole.UserRole, command)
-            self.results.addItem(item)
+        for command, asked in commands:
+            if not asked:
+                self._add_command(command)
         found = self.results.count() > 0
         self.results.setVisible(found)
         self.empty.setVisible(not found)
@@ -122,10 +126,16 @@ class CommandPalette(QDialog):
         if found:
             self.results.setCurrentRow(0)
 
-    def _menu_commands(self, text: str) -> list[MenuCommand]:
+    def _add_command(self, command: MenuCommand) -> None:
+        item = QListWidgetItem(f"{command.name}\n{command.place} · {command.description}")
+        item.setData(Qt.ItemDataRole.UserRole, command)
+        self.results.addItem(item)
+
+    def _menu_commands(self, text: str) -> list[tuple[MenuCommand, bool]]:
         """The commands of the menu that have no button, when the typed words
-        name them: so «ajustes» finds Ajustes, which is only in the menu."""
-        words = normalize_for_search(text).split()
+        name them: so «ajustes» finds Ajustes, which is only in the menu. True
+        with those that are just what was asked for."""
+        words = normalize_for_search(everyday.words_that_matter(text)).split()
         commands = getattr(self.parentWidget(), "key_commands", {})
         if not words or not commands:
             return []
@@ -137,8 +147,14 @@ class CommandPalette(QDialog):
             where = self.tr("Menú {0}").format(command.group)
             name = normalize_for_search(command.name)
             details = normalize_for_search(f"{description} {keywords} {where}")
-            if all(word in name or word in details for word in words):
-                found.append(MenuCommand(command_id, command.name, where, description))
+            asked = everyday.fit(command_id, text)
+            if asked is not None or all(word in name or word in details for word in words):
+                found.append(
+                    (
+                        MenuCommand(command_id, command.name, where, description),
+                        asked == plain_words.EXACT,
+                    )
+                )
         return found
 
     def _menu_texts(self) -> dict[str, tuple[str, str]]:

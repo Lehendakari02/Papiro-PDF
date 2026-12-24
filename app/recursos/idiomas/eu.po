@@ -659,6 +659,10 @@ msgstr "_bidaltzeko"
 msgid "a"
 msgstr "-"
 
+#: app/ui/everyday.py
+msgid "a al de del el la lo los las un una unos unas en con por para y o que mi mis tu tus su este esta ese esa como se me quiero puedo hacer pdf pdfs archivo documento"
+msgstr "a ak an ra tik ko en eta edo bat batzuk nire zure hau hori nola nahi dut ahal egin pdf pdfa pdfak fitxategi fitxategia dokumentu dokumentua"
+
 #: app/ui/field_dialog.py
 #: app/ui/margin_dialog.py
 #: app/ui/page_marks_dialog.py
@@ -929,6 +933,10 @@ msgstr "Ireki berriro itxitako azken dokumentua, bere orrialdean"
 msgid "Abrir otra vez la última pestaña cerrada"
 msgstr "Ireki berriro itxitako azken fitxa"
 
+#: app/ui/everyday.py
+msgid "abrir pdf; ver pdf; leer pdf; word a pdf; pasar word a pdf; convertir word a pdf; excel a pdf; convertir excel a pdf; powerpoint a pdf; convertir a pdf; abrir word; abrir pdf con contraseña"
+msgstr "pdf-a ireki; pdf-a ikusi; pdf-a irakurri; word pdf-ra; word pdf bihurtu; word pdf-ra pasatu; excel pdf-ra; excel pdf bihurtu; powerpoint pdf-ra; pdf bihurtu; word ireki; pasahitza duen pdf-a ireki"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
@@ -1010,6 +1018,14 @@ msgstr "eguneratu eguneraketa bertsio berria"
 msgid "Actualizar ahora"
 msgstr "Eguneratu orain"
 
+#: app/ui/everyday.py
+msgid "actualizar programa; actualizar papiro; última versión; qué versión tengo"
+msgstr "programa eguneratu; papiro eguneratu; azken bertsioa; zer bertsio daukat"
+
+#: app/ui/everyday.py
+msgid "actualizar programa; última versión"
+msgstr "programa eguneratu; azken bertsioa"
+
 #: app/ui/help_topics.py
 msgid "actualizar versión nueva"
 msgstr "eguneratu bertsio berria"
@@ -1035,6 +1051,10 @@ msgstr "Gainera, &PDF bat denak batera (inprimatzeko)"
 #: app/ui/main_window.py
 msgid "Adjunta «{0}» al correo nuevo con el clip de adjuntar."
 msgstr "Erantsi «{0}» mezu berriari klipa sakatuta."
+
+#: app/ui/everyday.py
+msgid "adjuntar archivo; ver adjuntos; meter un archivo dentro; sacar adjunto"
+msgstr "fitxategia erantsi; eranskinak ikusi; fitxategi bat barruan sartu; eranskina atera"
 
 #: app/ui/help_topics.py
 msgid "adjunto adjuntos archivo dentro anexo clip factura electronica xml facturae factur-x zugferd incrustado embebido portafolio extraer sacar guardar añadir meter"
@@ -1325,6 +1345,10 @@ msgstr "atalak kapituluak alboko panela"
 #: app/ui/my_data_dialog.py
 msgid "Apellidos"
 msgstr "Abizenak"
+
+#: app/ui/everyday.py
+msgid "aplanar pdf; que no lo cambien; que no se pueda editar; no editable; bloquear edición; quitar metadatos; borrar metadatos; subir a la sede electrónica; pasar a pdf/a"
+msgstr "pdf-a lautu; ez dezatela aldatu; ezin editatzeko; ez editagarria; edizioa blokeatu; metadatuak kendu; metadatuak ezabatu; egoitza elektronikora igo; pdf/a bihurtu"
 
 #: app/ui/properties_dialog.py
 msgid "Aplicar"
@@ -1673,10 +1697,18 @@ msgstr "Gehitu zuriune bat oharretarako"
 msgid "Añadir flechas, líneas, recuadros y óvalos"
 msgstr "Gehitu geziak, lerroak, laukiak eta obaloak"
 
+#: app/ui/everyday.py
+msgid "añadir imagen; insertar imagen; poner imagen; poner foto; insertar foto; poner logo; añadir logo; insertar logo; insertar foto en la página"
+msgstr "irudia gehitu; irudia txertatu; irudia jarri; argazkia jarri; argazkia txertatu; logoa jarri; logoa gehitu; logoa txertatu; argazkia orrialdean txertatu"
+
 #: app/ui/batch_sign_dialog.py
 #: app/ui/organize_dialogs.py
 msgid "Añadir los &abiertos"
 msgstr "Gehitu &irekiak"
+
+#: app/ui/everyday.py
+msgid "añadir marcador; poner marcador; poner marcapáginas; guardar página; por dónde iba; guardar dónde me quedé"
+msgstr "laster-marka gehitu; laster-marka jarri; orri-markatzailea jarri; orrialdea gorde; non nengoen; non gelditu naizen gorde"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -1701,10 +1733,22 @@ msgstr "gehitu sartu orrialde irudi argazki"
 msgid "Añadir persona"
 msgstr "Gehitu pertsona"
 
+#: app/ui/everyday.py
+msgid "añadir página en blanco; insertar página en blanco; añadir hoja en blanco; poner hoja en blanco; añadir hoja"
+msgstr "orrialde zuria gehitu; orrialde zuria txertatu; orri zuria gehitu; orri zuria jarri; orria gehitu"
+
+#: app/ui/everyday.py
+msgid "añadir página; añadir pdf a otro; meter página; meter un pdf en otro"
+msgstr "orrialdea gehitu; pdf bat beste bati gehitu; orrialdea sartu; pdf bat bestean sartu"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Añadir páginas de otro PDF o imágenes"
 msgstr "Gehitu beste PDF bateko orrialdeak edo irudiak"
+
+#: app/ui/everyday.py
+msgid "añadir texto; poner texto; insertar texto; meter texto; escribir en el pdf; escribir encima; editar pdf; cambiar letra; cambiar fuente; negrita; color de letra; tamaño de letra; poner fecha"
+msgstr "testua gehitu; testua jarri; testua txertatu; testua sartu; pdf-an idatzi; gainean idatzi; pdf-a editatu; letra aldatu; letra-tipoa aldatu; lodia; letraren kolorea; letraren tamaina; data jarri"
 
 #: app/ui/settings_dialog.py
 msgid "Añadir un &sello de tiempo (necesita internet)"
@@ -1802,6 +1846,10 @@ msgstr "Ezabatu marka"
 msgid "Borrar la nota"
 msgstr "Ezabatu oharra"
 
+#: app/ui/everyday.py
+msgid "borrar página; quitar página; eliminar hoja; quitar hoja; borrar hoja"
+msgstr "orrialdea ezabatu; orrialdea kendu; orria ezabatu; orria kendu"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "borrar quitar"
@@ -1810,6 +1858,10 @@ msgstr "ezabatu kendu"
 #: app/ui/help_topics.py
 msgid "borrar quitar páginas"
 msgstr "ezabatu kendu orrialdeak"
+
+#: app/ui/everyday.py
+msgid "borrar subrayado; quitar subrayado; quitar resaltado; borrar nota; borrar anotaciones; borrar dibujo; quitar comentario; goma de borrar"
+msgstr "azpimarra ezabatu; azpimarra kendu; nabarmendua kendu; oharra ezabatu; oharpenak ezabatu; marrazkia ezabatu; iruzkina kendu; borragoma"
 
 #: app/ui/settings_dialog.py
 msgid "Botones con nombre"
@@ -1903,6 +1955,10 @@ msgstr "Bilatu dokumentu guztietan"
 msgid "Buscar en todos los documentos…"
 msgstr "Bilatu dokumentu guztietan…"
 
+#: app/ui/everyday.py
+msgid "buscar en varios pdf; buscar en todos los pdf; buscar en una carpeta; mis documentos"
+msgstr "hainbat pdf-tan bilatu; pdf guztietan bilatu; karpeta batean bilatu; nire dokumentuak"
+
 #: app/ui/form_bar.py
 msgid "Buscar huecos"
 msgstr "Bilatu hutsuneak"
@@ -1915,6 +1971,10 @@ msgstr "Bilatu hutsuneak orrialde honetan"
 #: app/ui/help_topics.py
 msgid "Buscar las hojas en blanco de un escaneo y quitarlas de una vez"
 msgstr "Bilatu eskaneatze bateko orri zuriak eta kendu denak batera"
+
+#: app/ui/everyday.py
+msgid "buscar palabra; buscar texto; buscar en el pdf; encontrar palabra"
+msgstr "hitza bilatu; testua bilatu; pdf-an bilatu; hitza aurkitu"
 
 #: app/ui/main_window.py
 msgid "Buscar palabras dentro del documento"
@@ -2052,6 +2112,10 @@ msgstr "Testua aldatzen…"
 msgid "Cambiar"
 msgstr "Aldatu"
 
+#: app/ui/everyday.py
+msgid "cambiar atajos; atajos de teclado; teclas rápidas"
+msgstr "lasterbideak aldatu; teklatuko lasterbideak; tekla azkarrak"
+
 #: app/ui/form_designer.py
 msgid "Cambiar cómo es…"
 msgstr "Aldatu nolakoa den…"
@@ -2102,6 +2166,10 @@ msgstr "Aldatu laster-markaren izena"
 #: app/ui/side_panel.py
 msgid "Cambiar nombre…"
 msgstr "Aldatu izena…"
+
+#: app/ui/everyday.py
+msgid "cambiar tamaño de página; pasar a a4; a3 a a4; cambiar tamaño del papel"
+msgstr "orrialdearen tamaina aldatu; a4-ra pasatu; a3 a4-ra; paperaren tamaina aldatu"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -2187,6 +2255,10 @@ msgstr "Bertan behera utzita: ez da kopia sortu."
 #: app/ui/updater.py
 msgid "Cancelar"
 msgstr "Utzi"
+
+#: app/ui/everyday.py
+msgid "captura de pantalla; hacer captura; copiar imagen; copiar tabla; copiar un trozo de página; recortar un trozo"
+msgstr "pantaila-argazkia; pantaila-argazkia egin; irudia kopiatu; taula kopiatu; orriaren zati bat kopiatu; zati bat moztu"
 
 #: app/ui/help_topics.py
 msgid "captura imagen pantallazo esquema"
@@ -2446,6 +2518,10 @@ msgstr "Konparatzen…"
 msgid "Comparar"
 msgstr "Konparatu"
 
+#: app/ui/everyday.py
+msgid "comparar pdf; ver diferencias; ver cambios; comparar versiones; qué cambia"
+msgstr "pdf-ak konparatu; desberdintasunak ikusi; aldaketak ikusi; bertsioak konparatu; zer aldatu da"
+
 #: app/ui/compare_window.py
 msgid "Comparar versiones"
 msgstr "Konparatu bertsioak"
@@ -2465,6 +2541,10 @@ msgstr "Konprimitzen…"
 #: app/ui/organize_dialogs.py
 msgid "Comprimir"
 msgstr "Konprimitu"
+
+#: app/ui/everyday.py
+msgid "comprimir pdf; reducir pdf; reducir tamaño; reducir peso; bajar peso; pesa mucho; ocupa mucho; demasiado grande; hacer que pese menos; que ocupe menos; no me deja adjuntar"
+msgstr "pdf-a konprimitu; pdf-a txikitu; tamaina txikitu; pisua txikitu; pisua jaitsi; asko pisatzen du; asko okupatzen du; handiegia; gutxiago pisatzeko; gutxiago okupatzeko; ez dit eransten uzten"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -2785,6 +2865,10 @@ msgstr "Kopiatu orrialdeak, beren oharrekin, dokumentu honetan edo irekitako bes
 msgid "Copiar texto:"
 msgstr "Kopiatu testua:"
 
+#: app/ui/everyday.py
+msgid "copiar texto; copiar párrafo; copiar y pegar; seleccionar texto"
+msgstr "testua kopiatu; paragrafoa kopiatu; kopiatu eta itsatsi; testua hautatu"
+
 #: app/ui/print_dialog.py
 msgid "Copias"
 msgstr "Kopiak"
@@ -2792,6 +2876,10 @@ msgstr "Kopiak"
 #: app/ui/features.py
 msgid "Corregir"
 msgstr "Zuzendu"
+
+#: app/ui/everyday.py
+msgid "corregir faltas; revisar ortografía"
+msgstr "akatsak zuzendu; ortografia berrikusi"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -2819,6 +2907,10 @@ msgstr "Helbide elektronikoa"
 msgid "Corrige una nota, un dibujo o un subrayado sin hacerlo otra vez."
 msgstr "Zuzendu ohar bat, marrazki bat edo azpimarra bat berriro egin gabe."
 
+#: app/ui/everyday.py
+msgid "cortar página; recortar pdf; quitar márgenes; quitar bordes; borde negro"
+msgstr "orrialdea moztu; pdf-a moztu; marjinak kendu; ertzak kendu; ertz beltza"
+
 #: app/ui/help_topics.py
 msgid "Crea tu firma de una de tres formas: dibujándola, escribiendo tu nombre con letra manuscrita o desde una foto de tu firma en papel."
 msgstr "Sortu zure sinadura hiru modutatik batean: marraztuz, zure izena eskuz idatzitako letraz idatziz edo paperezko sinaduraren argazki batetik."
@@ -2838,6 +2930,10 @@ msgstr "Sortu &PDFa"
 #: app/ui/help_topics.py
 msgid "crear firma foto imagen iniciales"
 msgstr "sortu sinadura argazki irudi inizialak"
+
+#: app/ui/everyday.py
+msgid "crear firma; hacer mi firma; cambiar mi firma; subir mi firma"
+msgstr "sinadura sortu; nire sinadura egin; nire sinadura aldatu; nire sinadura igo"
 
 #: app/ui/features.py
 #: app/ui/form_bar.py
@@ -3622,6 +3718,10 @@ msgstr "Editatu nire datuak"
 #: app/ui/main_window.py
 msgid "Editar mis datos…"
 msgstr "Editatu nire datuak…"
+
+#: app/ui/everyday.py
+msgid "editar pdf; editar texto; cambiar texto; modificar texto; modificar pdf; borrar texto; quitar texto; eliminar texto; borrar palabra; cambiar palabra; sustituir palabra; corregir error; corregir errata"
+msgstr "pdf-a editatu; testua editatu; testua aldatu; testua moldatu; pdf-a aldatu; testua ezabatu; testua kendu; testua borratu; hitza ezabatu; hitza aldatu; hitza ordezkatu; akatsa zuzendu; errata zuzendu"
 
 #: app/ui/about_dialog.py
 msgid "Editor de PDF gratuito y libre. Tus documentos no salen de tu ordenador: sin cuentas, sin anuncios y sin enviar datos."
@@ -4493,6 +4593,10 @@ msgstr "Denen artean &har dezakete:"
 msgid "Enviar así"
 msgstr "Bidali horrela"
 
+#: app/ui/everyday.py
+msgid "enviar pdf; mandar por correo; mandar por email; enviar por gmail"
+msgstr "pdf-a bidali; posta bidez bidali; emailez bidali; gmail bidez bidali"
+
 #: app/ui/main_window.py
 msgid "Enviar por &correo…"
 msgstr "Bidali &posta bidez…"
@@ -4618,6 +4722,10 @@ msgstr "eskaneatu eskaner mugikor argazki irudi bihurtu"
 msgid "Escanear hojas desde el escáner o la impresora multifunción a un PDF"
 msgstr "Eskaneatu orriak eskanerretik edo funtzio anitzeko inprimagailutik PDF batera"
 
+#: app/ui/everyday.py
+msgid "escanear pdf; escanear documento; escanear a pdf; usar el escáner"
+msgstr "pdf-a eskaneatu; dokumentua eskaneatu; pdf-ra eskaneatu; eskanerra erabili"
+
 #: app/ui/field_dialog.py
 msgid "Escribe al menos una opción, una por línea."
 msgstr "Idatzi aukera bat gutxienez, bat lerro bakoitzeko."
@@ -4724,15 +4832,27 @@ msgstr "Idatzi"
 msgid "Escribir &con:"
 msgstr "Idazteko &posta:"
 
+#: app/ui/everyday.py
+msgid "escribir a mano; pintar; hacer un dibujo; garabatear"
+msgstr "eskuz idatzi; margotu; marrazki bat egin; zirriborroak egin"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "escribir apunte"
 msgstr "idatzi apunte"
 
+#: app/ui/everyday.py
+msgid "escribir con el lápiz; escribir con el dedo"
+msgstr "arkatzarekin idatzi; hatzarekin idatzi"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Escribir en cualquier parte, también en documentos escaneados o sin campos"
 msgstr "Idatzi edozein lekutan, baita eskaneatutako dokumentuetan edo eremurik gabekoetan ere"
+
+#: app/ui/everyday.py
+msgid "escribir en el pdf; rellenar escaneado; rellenar sin campos; rellenar un impreso; poner una cruz; poner una x"
+msgstr "pdf-an idatzi; eskaneatua bete; eremurik gabe bete; inprimaki bat bete; gurutze bat jarri; x bat jarri"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -5026,6 +5146,10 @@ msgstr "{0} dokumentu hauek gorde gabeko aldaketak dituzte:"
 msgid "Estrecho (3 cm)"
 msgstr "Estua (3 cm)"
 
+#: app/ui/everyday.py
+msgid "estudiar; preguntarme la lección; aprender de memoria; preparar examen"
+msgstr "ikasi; ikasgaia galdetu; buruz ikasi; azterketa prestatu"
+
 #: app/ui/help_topics.py
 msgid "Está apagado cuando no hay nada pendiente."
 msgstr "Itzalita dago ezer zain ez dagoenean."
@@ -5312,9 +5436,21 @@ msgstr "sinatu sinadura digital elektroniko"
 msgid "firmar lote varios muchos documentos certificado digital todos"
 msgstr "sinatu sorta hainbat asko dokumentu ziurtagiri digital denak"
 
+#: app/ui/everyday.py
+msgid "firmar pdf; firma digital; firma electrónica; firmar con dni; firmar con dnie; firmar digitalmente; autofirma; firma con validez legal; certificado digital"
+msgstr "pdf-a sinatu; sinadura digitala; sinadura elektronikoa; nan-arekin sinatu; dnie-rekin sinatu; digitalki sinatu; autofirma; legezko balioa duen sinadura; ziurtagiri digitala"
+
+#: app/ui/everyday.py
+msgid "firmar pdf; firmar documento; firmar contrato; firmar a mano; poner mi firma; poner firma; añadir firma; insertar firma; firma escaneada; firmar con el ratón"
+msgstr "pdf-a sinatu; dokumentua sinatu; kontratua sinatu; eskuz sinatu; nire sinadura jarri; sinadura jarri; sinadura gehitu; sinadura txertatu; sinadura eskaneatua; saguarekin sinatu"
+
 #: app/ui/main_window.py
 msgid "Firmar sin sello de tiempo"
 msgstr "Sinatu denbora-zigilurik gabe"
+
+#: app/ui/everyday.py
+msgid "firmar todas las páginas; firmar todas las hojas; rubricar contrato"
+msgstr "orrialde guztiak sinatu; orri guztiak sinatu; kontratua errubrikatu"
 
 #: app/ui/batch_sign_dialog.py
 #: app/ui/features.py
@@ -5478,6 +5614,10 @@ msgstr "biratu buelta eman"
 #: app/ui/help_topics.py
 msgid "Girar las páginas para leerlas del derecho (no cambia el archivo)"
 msgstr "Biratu orrialdeak zuzen irakurtzeko (ez du fitxategia aldatzen)"
+
+#: app/ui/everyday.py
+msgid "girar página; girar pdf; poner en horizontal; poner en vertical; dar la vuelta"
+msgstr "orrialdea biratu; pdf-a biratu; horizontalean jarri; bertikalean jarri; buelta eman"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -5651,6 +5791,10 @@ msgstr "Gorde «-sinatua» gisa"
 msgid "Guardar como…"
 msgstr "Gorde honela…"
 
+#: app/ui/everyday.py
+msgid "guardar copia; hacer una copia; cambiar nombre; guardar en otra carpeta"
+msgstr "kopia gorde; kopia bat egin; izena aldatu; beste karpeta batean gorde"
+
 #: app/ui/attachments_dialog.py
 msgid "Guardar el archivo adjunto"
 msgstr "Gorde fitxategi erantsia"
@@ -5742,6 +5886,10 @@ msgstr "Gorde aukeratutako fitxategiak ordenagailuan"
 msgid "Guardar los cambios en el mismo archivo (Ctrl+S)"
 msgstr "Gorde aldaketak fitxategi berean (Ctrl+S)"
 
+#: app/ui/everyday.py
+msgid "guardar pdf; guardar cambios"
+msgstr "pdf-a gorde; aldaketak gorde"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Guardar páginas como imagen, como texto o como documento de Word"
@@ -5804,6 +5952,14 @@ msgstr "Aurrekotik berrira aldatu da"
 #: app/ui/error_reporting.py
 msgid "Ha ocurrido un error"
 msgstr "Errore bat gertatu da"
+
+#: app/ui/everyday.py
+msgid "hacer formulario; pdf rellenable; hacer pdf rellenable; poner casillas; campo para escribir; formulario editable"
+msgstr "formularioa egin; pdf betegarria; pdf betegarria egin; laukiak jarri; idazteko eremua; formulario editagarria"
+
+#: app/ui/everyday.py
+msgid "hacer resumen; sacar lo subrayado; copiar lo subrayado; imprimir solo lo subrayado; exportar notas"
+msgstr "laburpena egin; azpimarratutakoa atera; azpimarratutakoa kopiatu; azpimarratutakoa bakarrik inprimatu; oharrak esportatu"
 
 #: app/ui/library_window.py
 msgid "Has llegado a la página {0} de {1}"
@@ -6068,6 +6224,10 @@ msgstr "Inprimatu"
 msgid "Imprimir el documento o unas páginas"
 msgstr "Inprimatu dokumentua edo orrialde batzuk"
 
+#: app/ui/everyday.py
+msgid "imprimir pdf; imprimir folleto; imprimir a doble cara; imprimir por las dos caras; imprimir dos páginas por hoja; varias páginas por hoja; imprimir en blanco y negro; sacar por la impresora"
+msgstr "pdf-a inprimatu; liburuxka inprimatu; bi aldeetatik inprimatu; aurki-ifrentzu inprimatu; orriko bi orrialde inprimatu; hainbat orrialde orriko; zuri-beltzean inprimatu; inprimagailutik atera"
+
 #: app/ui/properties_dialog.py
 msgid "Imprimir:"
 msgstr "Inprimatu:"
@@ -6239,6 +6399,10 @@ msgstr "Ezkerrean:"
 msgid "JPG (ocupa menos, para fotos)"
 msgstr "JPG (gutxiago hartzen du, argazkietarako)"
 
+#: app/ui/everyday.py
+msgid "jpg a pdf; pasar jpg a pdf; convertir jpg a pdf; foto a pdf; pasar fotos a pdf; imagen a pdf; imágenes a pdf; convertir imagen a pdf; png a pdf; escanear con el móvil"
+msgstr "jpg pdf-ra; jpg pdf-ra pasatu; jpg pdf bihurtu; argazkia pdf-ra; argazkiak pdf-ra pasatu; irudia pdf-ra; irudiak pdf-ra; irudia pdf bihurtu; png pdf-ra; mugikorrarekin eskaneatu"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "juntar combinar fusionar"
@@ -6247,6 +6411,10 @@ msgstr "elkartu konbinatu batu"
 #: app/ui/help_topics.py
 msgid "juntar combinar varios en uno"
 msgstr "elkartu konbinatu hainbat bakarrean"
+
+#: app/ui/everyday.py
+msgid "juntar pdf; unir pdf; combinar pdf; fusionar pdf; varios pdf en uno; hacer un solo pdf; pegar dos pdf; juntar archivos"
+msgstr "pdf-ak elkartu; pdf-ak batu; pdf-ak konbinatu; pdf-ak bateratu; hainbat pdf bakarrean; pdf bakarra egin; bi pdf itsatsi; fitxategiak elkartu"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -6641,6 +6809,10 @@ msgstr "Irakurri orrialde eskaneatuen testua, itzuli ahal izateko"
 msgid "Leer el texto…"
 msgstr "Irakurri testua…"
 
+#: app/ui/everyday.py
+msgid "leer en voz alta; que me lo lea; escuchar pdf; pdf a voz"
+msgstr "ozen irakurri; irakur diezadala; pdf-a entzun; pdf-a ahotsera"
+
 #: app/ui/pdf_view.py
 msgid "Leer la nota…"
 msgstr "Irakurri oharra…"
@@ -7007,6 +7179,10 @@ msgstr "Markatu &akatsak idazten dudan bitartean"
 msgid "Marcar texto con rotulador"
 msgstr "Markatu testua errotuladorearekin"
 
+#: app/ui/everyday.py
+msgid "marcar texto; subrayar con rotulador; subrayar en amarillo; pintar texto"
+msgstr "testua markatu; errotuladorez azpimarratu; horiz nabarmendu; testua margotu"
+
 #: app/ui/text_editor.py
 msgid "Marcas"
 msgstr "Markak"
@@ -7197,6 +7373,18 @@ msgstr "Irakurketa modua"
 msgid "Modo lectura: papel en tono cálido. Pulsa otra vez para volver al blanco."
 msgstr "Irakurketa modua: tonu beroko papera. Sakatu berriro zurira itzultzeko."
 
+#: app/ui/everyday.py
+msgid "modo noche; fondo amarillo; cansancio de ojos; cansar menos la vista"
+msgstr "gau modua; atzealde horia; begietako nekea; begiak gutxiago nekatu"
+
+#: app/ui/everyday.py
+msgid "modo oscuro; tema oscuro; fondo negro; cambiar idioma; botones más grandes; letra más grande"
+msgstr "modu iluna; gai iluna; atzealde beltza; hizkuntza aldatu; botoi handiagoak; letra handiagoa"
+
+#: app/ui/everyday.py
+msgid "modo oscuro; tema oscuro; fondo negro; poner en negro; cambiar idioma; cambiar atajos; botones más grandes; ajustes"
+msgstr "modu iluna; gai iluna; atzealde beltza; beltzean jarri; hizkuntza aldatu; lasterbideak aldatu; botoi handiagoak; ezarpenak"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Modo repaso"
@@ -7267,6 +7455,10 @@ msgstr "mugitu aldatu kolore tamaina ezabatu kopiatu itsatsi ohar"
 #: app/ui/text_editor.py
 msgid "Mover el texto"
 msgstr "Mugitu testua"
+
+#: app/ui/everyday.py
+msgid "mover página; cambiar orden; cambiar páginas de sitio; ordenar pdf; organizar páginas"
+msgstr "orrialdea mugitu; ordena aldatu; orrialdeak lekuz aldatu; pdf-a ordenatu; orrialdeak antolatu"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -7420,6 +7612,10 @@ msgstr "Ez ditut orrialde horiek ulertzen. Idatzi horrela: 3-5, 8."
 msgid "No entiendo «{0}». Escribe, por ejemplo: 1-5, 8, 12-"
 msgstr "Ez dut «{0}» ulertzen. Idatzi, adibidez: 1-5, 8, 12-"
 
+#: app/ui/everyday.py
+msgid "no funciona; da error; informar de un fallo"
+msgstr "ez dabil; errorea ematen du; akats baten berri eman"
+
 #: app/ui/settings_dialog.py
 msgid "No guardar nunca sin que lo pida"
 msgstr "Ez gorde inoiz eskatu gabe"
@@ -7543,6 +7739,10 @@ msgstr "sartu gabe"
 #: app/ui/spelling.py
 msgid "No marcar esta palabra hasta cerrar el programa"
 msgstr "Ez markatu hitz hau programa itxi arte"
+
+#: app/ui/everyday.py
+msgid "no me deja subrayar; no puedo copiar el texto; no puedo buscar; subrayar escaneado; resaltar escaneado; copiar texto de una foto; sacar texto de una imagen; foto a texto; imagen a texto; escaneado a texto; pasar escaneado a texto"
+msgstr "ezin dut azpimarratu; ezin dut testua kopiatu; ezin dut bilatu; eskaneatua azpimarratu; eskaneatua nabarmendu; argazki bateko testua kopiatu; irudi batetik testua atera; argazkia testura; irudia testura; eskaneatua testura; eskaneatua testu bihurtu"
 
 #: app/ui/help_topics.py
 msgid "No pierdes lo que estabas haciendo."
@@ -8003,6 +8203,10 @@ msgstr "zenbakitu zenbaki orrialde orrialdekatu goiburu orri-oin ur-marka kopia 
 msgid "numerar número de página paginar encabezado pie de página cabecera marca de agua copia borrador confidencial original anulado sello fondo"
 msgstr "zenbakitu orrialde-zenbaki orrialdekatu goiburu orri-oin ur-marka kopia zirriborro konfidentzial jatorrizko baliogabetua zigilu hondo"
 
+#: app/ui/everyday.py
+msgid "numerar páginas; poner número de página; poner encabezado; poner pie de página; poner marca de agua; quitar marca de agua"
+msgstr "orrialdeak zenbakitu; orrialde-zenbakia jarri; goiburua jarri; orri-oina jarri; ur-marka jarri; ur-marka kendu"
+
 #: app/ui/help_topics.py
 msgid "Nunca se actualiza sin que lo pidas."
 msgstr "Ez da inoiz eguneratzen zuk eskatu gabe."
@@ -8443,6 +8647,14 @@ msgstr "Word-era pasatu"
 msgid "pasar mover otro documento pestaña"
 msgstr "pasatu mugitu beste dokumentu fitxa"
 
+#: app/ui/everyday.py
+msgid "pdf a jpg; pasar pdf a jpg; convertir pdf a jpg; pdf a imagen; pdf a png; pdf a foto; convertir pdf a imagen; guardar como imagen; pdf a texto; pdf a txt; convertir pdf"
+msgstr "pdf-a jpg-ra; pdf-a jpg-ra pasatu; pdf-a jpg bihurtu; pdf-a irudira; pdf-a png-ra; pdf-a argazkira; pdf-a irudi bihurtu; irudi gisa gorde; pdf-a testura; pdf-a txt-ra; pdf-a bihurtu"
+
+#: app/ui/everyday.py
+msgid "pdf a word; pasar pdf a word; convertir pdf a word; convertir a word; convertir pdf; abrir en word; editar en word; editar pdf"
+msgstr "pdf-a word-era; pdf-a word-era pasatu; pdf-a word bihurtu; word bihurtu; pdf-a bihurtu; word-en ireki; word-en editatu; pdf-a editatu"
+
 #: app/ui/main_window.py
 msgid "PDF creado con 1 página: «{0}»."
 msgstr "PDFa sortuta orrialde 1ekin: «{0}»."
@@ -8583,9 +8795,21 @@ msgstr "Jarri hemen"
 msgid "Poner aquí las páginas copiadas, aunque vengan de otro documento"
 msgstr "Jarri hemen kopiatutako orrialdeak, beste dokumentu batetik etorri arren"
 
+#: app/ui/everyday.py
+msgid "poner comentario; añadir comentario; añadir nota; poner nota; comentar; escribir nota; hacer una anotación"
+msgstr "iruzkina jarri; iruzkina gehitu; oharra gehitu; oharra jarri; iruzkindu; oharra idatzi; oharpena egin"
+
+#: app/ui/everyday.py
+msgid "poner contraseña; quitar contraseña; proteger pdf; proteger con contraseña; bloquear pdf; desbloquear pdf; desproteger pdf; quitar permisos; quitar restricciones; quitar protección; pdf protegido; no me deja imprimir; no me deja copiar"
+msgstr "pasahitza jarri; pasahitza kendu; pdf-a babestu; pasahitzarekin babestu; pdf-a blokeatu; pdf-a desblokeatu; pdf-aren babesa kendu; baimenak kendu; murrizketak kendu; babesa kendu; pdf babestua; ez dit inprimatzen uzten; ez dit kopiatzen uzten"
+
 #: app/ui/keys_tab.py
 msgid "Poner esta"
 msgstr "Jarri hau"
+
+#: app/ui/everyday.py
+msgid "poner flecha; dibujar flecha; hacer un círculo; rodear; dibujar cuadrado; poner recuadro; hacer una línea"
+msgstr "gezia jarri; gezia marraztu; zirkulu bat egin; inguratu; karratua marraztu; laukia jarri; lerro bat egin"
 
 #: app/ui/main_window.py
 msgid "Poner la fecha de hoy debajo de la firma"
@@ -8595,6 +8819,10 @@ msgstr "Jarri gaurko data sinaduraren azpian"
 msgid "Poner la hora además de la fecha"
 msgstr "Jarri ordua dataz gain"
 
+#: app/ui/everyday.py
+msgid "poner margen; más sitio para escribir; espacio para notas; agrandar margen"
+msgstr "marjina jarri; idazteko leku gehiago; oharretarako lekua; marjina handitu"
+
 #: app/ui/settings_dialog.py
 msgid "Poner mi &firma manuscrita en el recuadro"
 msgstr "Jarri nire eskuzko &sinadura laukian"
@@ -8602,6 +8830,10 @@ msgstr "Jarri nire eskuzko &sinadura laukian"
 #: app/ui/main_window.py
 msgid "Poner mi firma"
 msgstr "Jarri nire sinadura"
+
+#: app/ui/everyday.py
+msgid "poner mi nombre; poner mi dni; rellenar con mis datos; rellenar solo"
+msgstr "nire izena jarri; nire nan-a jarri; nire datuekin bete; bakarrik bete"
 
 #: app/ui/pdf_view.py
 msgid "Poner mis datos"
@@ -8622,6 +8854,10 @@ msgstr "Jarri izena zure koloreei"
 #: app/ui/stamp_dialogs.py
 msgid "Poner número de entrada (uno más cada vez)"
 msgstr "Jarri sarrera-zenbakia (bat gehiago aldi bakoitzean)"
+
+#: app/ui/everyday.py
+msgid "poner sello; poner tic; marcar casilla; poner visto bueno; sello de pagado"
+msgstr "zigilua jarri; tik bat jarri; laukia markatu; oniritzia jarri; ordaindutako zigilua"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -8784,6 +9020,10 @@ msgstr "Prestatu"
 #: app/ui/prepare_dialog.py
 msgid "Preparar para enviar"
 msgstr "Prestatu bidaltzeko"
+
+#: app/ui/everyday.py
+msgid "presentación a pantalla completa; proyectar; modo presentación; presentar"
+msgstr "aurkezpena pantaila osoan; proiektatu; aurkezpen modua; aurkeztu"
 
 #: app/core/other_formats.py
 msgid "presentación de PowerPoint"
@@ -9454,6 +9694,10 @@ msgstr "Kendu testua orrialdetik"
 msgid "Quitar el último cambio (Ctrl+Z)"
 msgstr "Kendu azken aldaketa (Ctrl+Z)"
 
+#: app/ui/everyday.py
+msgid "quitar imagen; borrar imagen; borrar foto; cambiar imagen; mover imagen; mover foto; quitar logo; editar pdf"
+msgstr "irudia kendu; irudia ezabatu; argazkia ezabatu; irudia aldatu; irudia mugitu; argazkia mugitu; logoa kendu; pdf-a editatu"
+
 #: app/ui/pdf_view.py
 msgid "Quitar la imagen"
 msgstr "Kendu irudia"
@@ -9518,6 +9762,10 @@ msgstr "Kendu baita gehitu zenituen &marjinak eta orriak ere ({0})"
 msgid "Quitar también tus &firmas a mano y sellos ({0})"
 msgstr "Kendu baita zure eskuzko &sinadurak eta zigiluak ere ({0})"
 
+#: app/ui/everyday.py
+msgid "quitar todos los subrayados; borrar todas las anotaciones; quitar todas las notas; quitar todos los comentarios; pdf sin subrayar; dejar el pdf limpio"
+msgstr "azpimarra guztiak kendu; oharpen guztiak ezabatu; ohar guztiak kendu; iruzkin guztiak kendu; azpimarrarik gabeko pdf-a; pdf-a garbi utzi"
+
 #: app/ui/main_window.py
 msgid "Quitar un sello"
 msgstr "Kendu zigilu bat"
@@ -9541,6 +9789,10 @@ msgstr "Zer egiten duen programak eta nola erabiltzen den funtzio bakoitza"
 #: app/ui/xfa_banner.py
 msgid "Qué hago"
 msgstr "Zer egiten dut"
+
+#: app/ui/everyday.py
+msgid "qué letra usa; qué fuente usa; cuántas páginas tiene; cuánto ocupa; quién lo hizo; cambiar autor; cambiar título"
+msgstr "zer letra erabiltzen du; zer letra-tipo du; zenbat orrialde ditu; zenbat okupatzen du; nork egin du; egilea aldatu; izenburua aldatu"
 
 #: app/ui/command_palette.py
 msgid "Qué quieres hacer"
@@ -9681,9 +9933,17 @@ msgstr "Berreskuratu &baztertutako aldaketak…"
 msgid "Recuperar cambios descartados"
 msgstr "Berreskuratu baztertutako aldaketak"
 
+#: app/ui/everyday.py
+msgid "recuperar cambios; no guardé; se me olvidó guardar; cerré sin guardar; he perdido los cambios; recuperar lo no guardado"
+msgstr "aldaketak berreskuratu; ez nuen gorde; gordetzea ahaztu zait; gorde gabe itxi nuen; aldaketak galdu ditut; gorde gabekoa berreskuratu"
+
 #: app/ui/command_palette.py
 msgid "Recuperar lo que no se guardó al cerrar"
 msgstr "Berreskuratu ixtean gorde ez zena"
+
+#: app/ui/everyday.py
+msgid "recuperar versión; versión anterior; volver a la versión anterior; recuperar original; he guardado sin querer; copia de seguridad"
+msgstr "bertsioa berreskuratu; aurreko bertsioa; aurreko bertsiora itzuli; jatorrizkoa berreskuratu; nahi gabe gorde dut; segurtasun-kopia"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -9769,6 +10029,14 @@ msgstr "Bete seriean"
 #: app/ui/properties_dialog.py
 msgid "Rellenar formularios:"
 msgstr "Bete inprimakiak:"
+
+#: app/ui/everyday.py
+msgid "rellenar muchos pdf; rellenar desde excel; cartas a varios clientes"
+msgstr "pdf asko bete; excel-etik bete; gutunak hainbat bezerori"
+
+#: app/ui/everyday.py
+msgid "rellenar pdf; rellenar formulario; rellenar solicitud; marcar casilla"
+msgstr "pdf-a bete; formularioa bete; eskaera bete; laukia markatu"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -9951,6 +10219,10 @@ msgstr "Atera PDFan edo Word-en azpimarratutako eta oharrekin dagoen guztia, orr
 #: app/ui/help_topics.py
 msgid "Sacar las páginas elegidas a un documento nuevo"
 msgstr "Atera aukeratutako orrialdeak dokumentu berri batera"
+
+#: app/ui/everyday.py
+msgid "sacar una página; guardar solo una página; guardar una página suelta; separar páginas; quedarme con unas páginas"
+msgstr "orrialde bat atera; orrialde bat bakarrik gorde; orrialde solte bat gorde; orrialdeak banatu; orrialde batzuekin gelditu"
 
 #: app/ui/organize_dialogs.py
 msgid "Saldrán {0} documentos."
@@ -10219,6 +10491,10 @@ msgstr "Zure ordenagailuan itzultzen da: testua ez da handik ateratzen. Itzulpen
 msgid "Se traduce entre español, inglés, francés, alemán, italiano, portugués, catalán, euskera y gallego."
 msgstr "Gaztelania, ingelesa, frantsesa, alemana, italiera, portugesa, katalana, euskara eta galiziera artean itzultzen da."
 
+#: app/ui/everyday.py
+msgid "se ve torcido; se ve de lado; está al revés; ver del derecho"
+msgstr "okertuta ikusten da; alboz ikusten da; alderantziz dago; zuzen ikusi"
+
 #: app/ui/prepare_dialog.py
 msgid "Se ven igual, pero ya no se pueden mover ni borrar. De las notas adhesivas queda el icono, no el texto de dentro."
 msgstr "Berdin ikusten dira, baina ezin dira mugitu edo ezabatu. Ohar itsaskorretatik ikonoa geratzen da, ez barruko testua."
@@ -10340,6 +10616,10 @@ msgstr "bereizi atera zatitu"
 #: app/ui/help_topics.py
 msgid "separar partir trocear"
 msgstr "bereizi zatitu zatikatu"
+
+#: app/ui/everyday.py
+msgid "separar pdf; dividir pdf; partir pdf; cortar pdf; separar páginas"
+msgstr "pdf-a banatu; pdf-a zatitu; pdf-a moztu; orrialdeak banatu"
 
 #: app/ui/main_window.py
 msgid "Sepia (modo lectura)"
@@ -10869,6 +11149,10 @@ msgstr "marratu ezkutatu zentsuratu nan kontu pribatu dni"
 msgid "Tachar texto"
 msgstr "Marratu testua"
 
+#: app/ui/everyday.py
+msgid "tachar texto; tachar palabra; ponerle una raya"
+msgstr "testua zirriborratu; hitza marratu; testua marratu; marra bat jarri"
+
 #: app/ui/page_marks_dialog.py
 msgid "Tama&ño:"
 msgstr "Tamai&na:"
@@ -10992,6 +11276,10 @@ msgstr "tanpoia zigilua logoa goiburua"
 #: app/ui/main_window.py
 msgid "Tapar datos"
 msgstr "Estali datuak"
+
+#: app/ui/everyday.py
+msgid "tapar dni; tachar dni; tachar datos; borrar datos; ocultar datos; ocultar texto; tapar texto; tapar nombre; poner negro; censurar pdf; típex; blanquear; anonimizar; protección de datos"
+msgstr "nan-a estali; nan-a zirriborratu; datuak zirriborratu; datuak ezabatu; datuak ezkutatu; testua ezkutatu; testua estali; izena estali; beltza jarri; pdf-a zentsuratu; tipexa; zuritu; anonimizatu; datuen babesa"
 
 #: app/ui/main_window.py
 msgid "Tapar el texto seleccionado"
@@ -11317,6 +11605,10 @@ msgstr "Itzuli saguarekin hautatu duzun testua"
 #: app/ui/translate_panel.py
 msgid "Traducir la página que estás leyendo"
 msgstr "Itzuli irakurtzen ari zaren orrialdea"
+
+#: app/ui/everyday.py
+msgid "traducir pdf; traducir al español; traducir del inglés; pasar a otro idioma"
+msgstr "pdf-a itzuli; euskarara itzuli; ingelesetik itzuli; beste hizkuntza batera pasatu"
 
 #: app/ui/help_topics.py
 msgid "Tras un apagón o un cierre inesperado"
@@ -11673,6 +11965,10 @@ msgstr "Ikusi nola egiten den"
 msgid "Ver dos documentos a la vez, uno junto al otro"
 msgstr "Ikusi bi dokumentu batera, bata bestearen ondoan"
 
+#: app/ui/everyday.py
+msgid "ver dos pdf a la vez; dos pantallas; pantalla dividida; partir pantalla; dos documentos a la vez; abrir otra ventana; ventana nueva"
+msgstr "bi pdf batera ikusi; bi pantaila; pantaila zatitua; pantaila zatitu; bi dokumentu batera; beste leiho bat ireki; leiho berria"
+
 #: app/ui/about_dialog.py
 msgid "Ver el &código fuente"
 msgstr "Ikusi iturburu-&kodea"
@@ -11691,6 +11987,10 @@ msgstr "Ikusi dokumentua handiago"
 #: app/ui/help_topics.py
 msgid "Ver el documento más pequeño"
 msgstr "Ikusi dokumentua txikiago"
+
+#: app/ui/everyday.py
+msgid "ver firma; firma válida; saber si está firmado; quién firma; validar firma"
+msgstr "sinadura ikusi; baliozko sinadura; sinatuta dagoen jakin; nork sinatu du; sinadura balioztatu"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -11715,9 +12015,21 @@ msgstr "Ikusi orrialdeak binaka, liburu ireki bat bezala (ez du fitxategia aldat
 msgid "Ver los apartados del documento y saltar a ellos"
 msgstr "Ikusi dokumentuaren atalak eta haietara jauzi egin"
 
+#: app/ui/everyday.py
+msgid "ver mis notas; ver subrayados; lista de comentarios; ver comentarios"
+msgstr "nire oharrak ikusi; azpimarratuak ikusi; iruzkinen zerrenda; iruzkinak ikusi"
+
+#: app/ui/everyday.py
+msgid "ver más grande; letra más grande; hacer más grande; no veo bien; agrandar"
+msgstr "handiago ikusi; letra handiagoa; handiagoa egin; ez dut ondo ikusten; handitu"
+
 #: app/ui/tool_strip.py
 msgid "Ver más herramientas a la derecha"
 msgstr "Ikusi tresna gehiago eskuinean"
+
+#: app/ui/everyday.py
+msgid "ver más pequeño; hacer más pequeño; achicar"
+msgstr "txikiago ikusi; txikiagoa egin; txikitu"
 
 #: app/ui/updater.py
 msgid "Ver novedades"
@@ -11764,6 +12076,10 @@ msgstr "Ikusi orrialde guztiak txikian"
 #: app/ui/annotation_panel.py
 msgid "Ver todos los colores"
 msgstr "Ikusi kolore guztiak"
+
+#: app/ui/everyday.py
+msgid "ver índice; tabla de contenidos; sumario; ir a un capítulo; ver capítulos"
+msgstr "aurkibidea ikusi; edukien taula; edukiak; kapitulu batera joan; kapituluak ikusi"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -11915,6 +12231,10 @@ msgstr "Ikusi berriro zure azpimarrak, oharrak eta marrazkiak"
 #: app/ui/help_topics.py
 msgid "Volver al tamaño con el que se abrió el documento (Ctrl+0)"
 msgstr "Itzuli dokumentua ireki zeneko tamainara (Ctrl+0)"
+
+#: app/ui/everyday.py
+msgid "volver atrás; página anterior; volver al sitio"
+msgstr "atzera joan; aurreko orrialdea; lekura itzuli"
 
 #: app/ui/help_topics.py
 msgid "Vuelve a como estaba el PDF antes de guardarlo."

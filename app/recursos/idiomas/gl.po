@@ -659,6 +659,10 @@ msgstr "_para_enviar"
 msgid "a"
 msgstr "a"
 
+#: app/ui/everyday.py
+msgid "a al de del el la lo los las un una unos unas en con por para y o que mi mis tu tus su este esta ese esa como se me quiero puedo hacer pdf pdfs archivo documento"
+msgstr "a ao aos á ás o os as de do da dos das un unha uns unhas en no na con por para e ou que meu miña meus miñas teu túa este esta como se me quero podo facer pdf pdfs arquivo ficheiro documento"
+
 #: app/ui/field_dialog.py
 #: app/ui/margin_dialog.py
 #: app/ui/page_marks_dialog.py
@@ -929,6 +933,10 @@ msgstr "Abrir outra vez o último documento que se pechou, na súa páxina"
 msgid "Abrir otra vez la última pestaña cerrada"
 msgstr "Abrir outra vez a última lapela pechada"
 
+#: app/ui/everyday.py
+msgid "abrir pdf; ver pdf; leer pdf; word a pdf; pasar word a pdf; convertir word a pdf; excel a pdf; convertir excel a pdf; powerpoint a pdf; convertir a pdf; abrir word; abrir pdf con contraseña"
+msgstr "abrir pdf; ver pdf; ler pdf; word a pdf; pasar word a pdf; converter word a pdf; excel a pdf; converter excel a pdf; powerpoint a pdf; converter a pdf; abrir word; abrir pdf con contrasinal"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
@@ -1010,6 +1018,14 @@ msgstr "actualizar actualización versión nova"
 msgid "Actualizar ahora"
 msgstr "Actualizar agora"
 
+#: app/ui/everyday.py
+msgid "actualizar programa; actualizar papiro; última versión; qué versión tengo"
+msgstr "actualizar programa; actualizar papiro; última versión; que versión teño"
+
+#: app/ui/everyday.py
+msgid "actualizar programa; última versión"
+msgstr "actualizar programa; última versión"
+
 #: app/ui/help_topics.py
 msgid "actualizar versión nueva"
 msgstr "actualizar versión nova"
@@ -1035,6 +1051,10 @@ msgstr "Ademais, &un PDF con todos xuntos (para imprimir)"
 #: app/ui/main_window.py
 msgid "Adjunta «{0}» al correo nuevo con el clip de adjuntar."
 msgstr "Anexa «{0}» ao correo novo co clip de anexar."
+
+#: app/ui/everyday.py
+msgid "adjuntar archivo; ver adjuntos; meter un archivo dentro; sacar adjunto"
+msgstr "anexar arquivo; ver anexos; meter un arquivo dentro; sacar anexo"
 
 #: app/ui/help_topics.py
 msgid "adjunto adjuntos archivo dentro anexo clip factura electronica xml facturae factur-x zugferd incrustado embebido portafolio extraer sacar guardar añadir meter"
@@ -1325,6 +1345,10 @@ msgstr "apartados capítulos panel lateral"
 #: app/ui/my_data_dialog.py
 msgid "Apellidos"
 msgstr "Apelidos"
+
+#: app/ui/everyday.py
+msgid "aplanar pdf; que no lo cambien; que no se pueda editar; no editable; bloquear edición; quitar metadatos; borrar metadatos; subir a la sede electrónica; pasar a pdf/a"
+msgstr "aplanar pdf; que non o cambien; que non se poida editar; non editable; bloquear edición; quitar metadatos; borrar metadatos; subir á sede electrónica; pasar a pdf/a"
 
 #: app/ui/properties_dialog.py
 msgid "Aplicar"
@@ -1673,10 +1697,18 @@ msgstr "Engadir espazo en branco para apuntamentos"
 msgid "Añadir flechas, líneas, recuadros y óvalos"
 msgstr "Engadir frechas, liñas, recadros e óvalos"
 
+#: app/ui/everyday.py
+msgid "añadir imagen; insertar imagen; poner imagen; poner foto; insertar foto; poner logo; añadir logo; insertar logo; insertar foto en la página"
+msgstr "engadir imaxe; inserir imaxe; poñer imaxe; poñer foto; inserir foto; poñer logo; engadir logo; inserir logo; inserir foto na páxina"
+
 #: app/ui/batch_sign_dialog.py
 #: app/ui/organize_dialogs.py
 msgid "Añadir los &abiertos"
 msgstr "Engadir os &abertos"
+
+#: app/ui/everyday.py
+msgid "añadir marcador; poner marcador; poner marcapáginas; guardar página; por dónde iba; guardar dónde me quedé"
+msgstr "engadir marcador; poñer marcador; poñer marcapáxinas; gardar páxina; por onde ía; gardar onde quedei"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -1701,10 +1733,22 @@ msgstr "engadir meter páxinas imaxe foto"
 msgid "Añadir persona"
 msgstr "Engadir persoa"
 
+#: app/ui/everyday.py
+msgid "añadir página en blanco; insertar página en blanco; añadir hoja en blanco; poner hoja en blanco; añadir hoja"
+msgstr "engadir páxina en branco; inserir páxina en branco; engadir folla en branco; poñer folla en branco; engadir folla"
+
+#: app/ui/everyday.py
+msgid "añadir página; añadir pdf a otro; meter página; meter un pdf en otro"
+msgstr "engadir páxina; engadir pdf a outro; meter páxina; meter un pdf noutro"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Añadir páginas de otro PDF o imágenes"
 msgstr "Engadir páxinas doutro PDF ou imaxes"
+
+#: app/ui/everyday.py
+msgid "añadir texto; poner texto; insertar texto; meter texto; escribir en el pdf; escribir encima; editar pdf; cambiar letra; cambiar fuente; negrita; color de letra; tamaño de letra; poner fecha"
+msgstr "engadir texto; poñer texto; inserir texto; meter texto; escribir no pdf; escribir enriba; editar pdf; cambiar letra; cambiar fonte; negra; color de letra; cor de letra; tamaño de letra; poñer data"
 
 #: app/ui/settings_dialog.py
 msgid "Añadir un &sello de tiempo (necesita internet)"
@@ -1802,6 +1846,10 @@ msgstr "Borrar a marca"
 msgid "Borrar la nota"
 msgstr "Borrar a nota"
 
+#: app/ui/everyday.py
+msgid "borrar página; quitar página; eliminar hoja; quitar hoja; borrar hoja"
+msgstr "borrar páxina; quitar páxina; eliminar folla; quitar folla; borrar folla"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "borrar quitar"
@@ -1810,6 +1858,10 @@ msgstr "borrar quitar"
 #: app/ui/help_topics.py
 msgid "borrar quitar páginas"
 msgstr "borrar quitar páxinas"
+
+#: app/ui/everyday.py
+msgid "borrar subrayado; quitar subrayado; quitar resaltado; borrar nota; borrar anotaciones; borrar dibujo; quitar comentario; goma de borrar"
+msgstr "borrar subliñado; quitar subliñado; quitar resaltado; borrar nota; borrar anotacións; borrar debuxo; quitar comentario; goma de borrar"
 
 #: app/ui/settings_dialog.py
 msgid "Botones con nombre"
@@ -1903,6 +1955,10 @@ msgstr "Buscar en todos os documentos"
 msgid "Buscar en todos los documentos…"
 msgstr "Buscar en todos os documentos…"
 
+#: app/ui/everyday.py
+msgid "buscar en varios pdf; buscar en todos los pdf; buscar en una carpeta; mis documentos"
+msgstr "buscar en varios pdf; buscar en todos os pdf; buscar nun cartafol; os meus documentos"
+
 #: app/ui/form_bar.py
 msgid "Buscar huecos"
 msgstr "Buscar ocos"
@@ -1915,6 +1971,10 @@ msgstr "Buscar ocos nesta páxina"
 #: app/ui/help_topics.py
 msgid "Buscar las hojas en blanco de un escaneo y quitarlas de una vez"
 msgstr "Buscar as follas en branco dun escaneo e quitalas dunha vez"
+
+#: app/ui/everyday.py
+msgid "buscar palabra; buscar texto; buscar en el pdf; encontrar palabra"
+msgstr "buscar palabra; buscar texto; buscar no pdf; atopar palabra"
 
 #: app/ui/main_window.py
 msgid "Buscar palabras dentro del documento"
@@ -2052,6 +2112,10 @@ msgstr "Cambiando o texto…"
 msgid "Cambiar"
 msgstr "Cambiar"
 
+#: app/ui/everyday.py
+msgid "cambiar atajos; atajos de teclado; teclas rápidas"
+msgstr "cambiar atallos; atallos de teclado; teclas rápidas"
+
 #: app/ui/form_designer.py
 msgid "Cambiar cómo es…"
 msgstr "Cambiar como é…"
@@ -2102,6 +2166,10 @@ msgstr "Cambiar o nome do marcador"
 #: app/ui/side_panel.py
 msgid "Cambiar nombre…"
 msgstr "Cambiar o nome…"
+
+#: app/ui/everyday.py
+msgid "cambiar tamaño de página; pasar a a4; a3 a a4; cambiar tamaño del papel"
+msgstr "cambiar tamaño de páxina; pasar a a4; a3 a a4; cambiar tamaño do papel"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -2187,6 +2255,10 @@ msgstr "Cancelado: non se creou a copia."
 #: app/ui/updater.py
 msgid "Cancelar"
 msgstr "Cancelar"
+
+#: app/ui/everyday.py
+msgid "captura de pantalla; hacer captura; copiar imagen; copiar tabla; copiar un trozo de página; recortar un trozo"
+msgstr "captura de pantalla; facer captura; copiar imaxe; copiar táboa; copiar un anaco de páxina; recortar un anaco"
 
 #: app/ui/help_topics.py
 msgid "captura imagen pantallazo esquema"
@@ -2446,6 +2518,10 @@ msgstr "Comparando…"
 msgid "Comparar"
 msgstr "Comparar"
 
+#: app/ui/everyday.py
+msgid "comparar pdf; ver diferencias; ver cambios; comparar versiones; qué cambia"
+msgstr "comparar pdf; ver diferenzas; ver cambios; comparar versións; que cambia"
+
 #: app/ui/compare_window.py
 msgid "Comparar versiones"
 msgstr "Comparar versións"
@@ -2465,6 +2541,10 @@ msgstr "Comprimindo…"
 #: app/ui/organize_dialogs.py
 msgid "Comprimir"
 msgstr "Comprimir"
+
+#: app/ui/everyday.py
+msgid "comprimir pdf; reducir pdf; reducir tamaño; reducir peso; bajar peso; pesa mucho; ocupa mucho; demasiado grande; hacer que pese menos; que ocupe menos; no me deja adjuntar"
+msgstr "comprimir pdf; reducir pdf; reducir tamaño; reducir peso; baixar peso; pesa moito; ocupa moito; demasiado grande; facer que pese menos; que ocupe menos; non me deixa anexar"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -2785,6 +2865,10 @@ msgstr "Copiar páxinas, coas súas notas, para pegalas neste documento ou noutr
 msgid "Copiar texto:"
 msgstr "Copiar texto:"
 
+#: app/ui/everyday.py
+msgid "copiar texto; copiar párrafo; copiar y pegar; seleccionar texto"
+msgstr "copiar texto; copiar parágrafo; copiar e pegar; seleccionar texto"
+
 #: app/ui/print_dialog.py
 msgid "Copias"
 msgstr "Copias"
@@ -2792,6 +2876,10 @@ msgstr "Copias"
 #: app/ui/features.py
 msgid "Corregir"
 msgstr "Corrixir"
+
+#: app/ui/everyday.py
+msgid "corregir faltas; revisar ortografía"
+msgstr "corrixir faltas; revisar ortografía"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -2819,6 +2907,10 @@ msgstr "Correo electrónico"
 msgid "Corrige una nota, un dibujo o un subrayado sin hacerlo otra vez."
 msgstr "Corrixe unha nota, un debuxo ou un subliñado sen facelo outra vez."
 
+#: app/ui/everyday.py
+msgid "cortar página; recortar pdf; quitar márgenes; quitar bordes; borde negro"
+msgstr "cortar páxina; recortar pdf; quitar marxes; quitar bordos; bordo negro"
+
 #: app/ui/help_topics.py
 msgid "Crea tu firma de una de tres formas: dibujándola, escribiendo tu nombre con letra manuscrita o desde una foto de tu firma en papel."
 msgstr "Crea a túa sinatura dunha de tres formas: debuxándoa, escribindo o teu nome con letra manuscrita ou desde unha foto da túa sinatura en papel."
@@ -2838,6 +2930,10 @@ msgstr "Crear &PDF"
 #: app/ui/help_topics.py
 msgid "crear firma foto imagen iniciales"
 msgstr "crear sinatura foto imaxe iniciais"
+
+#: app/ui/everyday.py
+msgid "crear firma; hacer mi firma; cambiar mi firma; subir mi firma"
+msgstr "crear sinatura; facer a miña sinatura; cambiar a miña sinatura; subir a miña sinatura"
 
 #: app/ui/features.py
 #: app/ui/form_bar.py
@@ -3622,6 +3718,10 @@ msgstr "Editar os meus datos"
 #: app/ui/main_window.py
 msgid "Editar mis datos…"
 msgstr "Editar os meus datos…"
+
+#: app/ui/everyday.py
+msgid "editar pdf; editar texto; cambiar texto; modificar texto; modificar pdf; borrar texto; quitar texto; eliminar texto; borrar palabra; cambiar palabra; sustituir palabra; corregir error; corregir errata"
+msgstr "editar pdf; editar texto; cambiar texto; modificar texto; modificar pdf; borrar texto; quitar texto; eliminar texto; borrar palabra; cambiar palabra; substituír palabra; corrixir erro; corrixir errata"
 
 #: app/ui/about_dialog.py
 msgid "Editor de PDF gratuito y libre. Tus documentos no salen de tu ordenador: sin cuentas, sin anuncios y sin enviar datos."
@@ -4493,6 +4593,10 @@ msgstr "Entre todas poden &ocupar:"
 msgid "Enviar así"
 msgstr "Enviar así"
 
+#: app/ui/everyday.py
+msgid "enviar pdf; mandar por correo; mandar por email; enviar por gmail"
+msgstr "enviar pdf; mandar por correo; mandar por email; enviar por gmail"
+
 #: app/ui/main_window.py
 msgid "Enviar por &correo…"
 msgstr "Enviar por &correo…"
@@ -4618,6 +4722,10 @@ msgstr "escanear escáner móbil foto imaxe converter"
 msgid "Escanear hojas desde el escáner o la impresora multifunción a un PDF"
 msgstr "Escanear follas desde o escáner ou a impresora multifunción a un PDF"
 
+#: app/ui/everyday.py
+msgid "escanear pdf; escanear documento; escanear a pdf; usar el escáner"
+msgstr "escanear pdf; escanear documento; escanear a pdf; usar o escáner"
+
 #: app/ui/field_dialog.py
 msgid "Escribe al menos una opción, una por línea."
 msgstr "Escribe polo menos unha opción, unha por liña."
@@ -4724,15 +4832,27 @@ msgstr "Escribir"
 msgid "Escribir &con:"
 msgstr "Escribir &con:"
 
+#: app/ui/everyday.py
+msgid "escribir a mano; pintar; hacer un dibujo; garabatear"
+msgstr "escribir a man; pintar; facer un debuxo; garabatear"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "escribir apunte"
 msgstr "escribir apuntamento"
 
+#: app/ui/everyday.py
+msgid "escribir con el lápiz; escribir con el dedo"
+msgstr "escribir co lapis; escribir co dedo"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Escribir en cualquier parte, también en documentos escaneados o sin campos"
 msgstr "Escribir en calquera parte, tamén en documentos escaneados ou sen campos"
+
+#: app/ui/everyday.py
+msgid "escribir en el pdf; rellenar escaneado; rellenar sin campos; rellenar un impreso; poner una cruz; poner una x"
+msgstr "escribir no pdf; cubrir escaneado; cubrir sen campos; cubrir un impreso; poñer unha cruz; poñer un x"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -5026,6 +5146,10 @@ msgstr "Estes {0} documentos teñen cambios sen gardar:"
 msgid "Estrecho (3 cm)"
 msgstr "Estreito (3 cm)"
 
+#: app/ui/everyday.py
+msgid "estudiar; preguntarme la lección; aprender de memoria; preparar examen"
+msgstr "estudar; preguntarme a lección; aprender de memoria; preparar exame"
+
 #: app/ui/help_topics.py
 msgid "Está apagado cuando no hay nada pendiente."
 msgstr "Está apagado cando non hai nada pendente."
@@ -5312,9 +5436,21 @@ msgstr "asinar sinatura dixital electrónica"
 msgid "firmar lote varios muchos documentos certificado digital todos"
 msgstr "asinar lote varios moitos documentos certificado dixital todos"
 
+#: app/ui/everyday.py
+msgid "firmar pdf; firma digital; firma electrónica; firmar con dni; firmar con dnie; firmar digitalmente; autofirma; firma con validez legal; certificado digital"
+msgstr "asinar pdf; sinatura dixital; sinatura electrónica; asinar con dni; asinar con dnie; asinar dixitalmente; autofirma; sinatura con validez legal; certificado dixital"
+
+#: app/ui/everyday.py
+msgid "firmar pdf; firmar documento; firmar contrato; firmar a mano; poner mi firma; poner firma; añadir firma; insertar firma; firma escaneada; firmar con el ratón"
+msgstr "asinar pdf; asinar documento; asinar contrato; asinar a man; poñer a miña sinatura; poñer sinatura; engadir sinatura; inserir sinatura; sinatura escaneada; asinar co rato"
+
 #: app/ui/main_window.py
 msgid "Firmar sin sello de tiempo"
 msgstr "Asinar sen selo de tempo"
+
+#: app/ui/everyday.py
+msgid "firmar todas las páginas; firmar todas las hojas; rubricar contrato"
+msgstr "asinar todas as páxinas; asinar todas as follas; rubricar contrato"
 
 #: app/ui/batch_sign_dialog.py
 #: app/ui/features.py
@@ -5478,6 +5614,10 @@ msgstr "xirar dar a volta"
 #: app/ui/help_topics.py
 msgid "Girar las páginas para leerlas del derecho (no cambia el archivo)"
 msgstr "Xirar as páxinas para lelas do dereito (non cambia o ficheiro)"
+
+#: app/ui/everyday.py
+msgid "girar página; girar pdf; poner en horizontal; poner en vertical; dar la vuelta"
+msgstr "xirar páxina; xirar pdf; poñer en horizontal; poñer en vertical; dar a volta"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -5651,6 +5791,10 @@ msgstr "Gardar como «-asinado»"
 msgid "Guardar como…"
 msgstr "Gardar como…"
 
+#: app/ui/everyday.py
+msgid "guardar copia; hacer una copia; cambiar nombre; guardar en otra carpeta"
+msgstr "gardar copia; facer unha copia; cambiar nome; gardar noutro cartafol"
+
 #: app/ui/attachments_dialog.py
 msgid "Guardar el archivo adjunto"
 msgstr "Gardar o ficheiro anexo"
@@ -5742,6 +5886,10 @@ msgstr "Gardar os ficheiros escollidos no ordenador"
 msgid "Guardar los cambios en el mismo archivo (Ctrl+S)"
 msgstr "Gardar os cambios no mesmo ficheiro (Ctrl+S)"
 
+#: app/ui/everyday.py
+msgid "guardar pdf; guardar cambios"
+msgstr "gardar pdf; gardar cambios"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Guardar páginas como imagen, como texto o como documento de Word"
@@ -5804,6 +5952,14 @@ msgstr "Cambiou da anterior á nova"
 #: app/ui/error_reporting.py
 msgid "Ha ocurrido un error"
 msgstr "Produciuse un erro"
+
+#: app/ui/everyday.py
+msgid "hacer formulario; pdf rellenable; hacer pdf rellenable; poner casillas; campo para escribir; formulario editable"
+msgstr "facer formulario; pdf cubrible; facer pdf cubrible; poñer cadros; campo para escribir; formulario editable"
+
+#: app/ui/everyday.py
+msgid "hacer resumen; sacar lo subrayado; copiar lo subrayado; imprimir solo lo subrayado; exportar notas"
+msgstr "facer resumo; sacar o subliñado; copiar o subliñado; imprimir só o subliñado; exportar notas"
 
 #: app/ui/library_window.py
 msgid "Has llegado a la página {0} de {1}"
@@ -6068,6 +6224,10 @@ msgstr "Imprimir"
 msgid "Imprimir el documento o unas páginas"
 msgstr "Imprimir o documento ou unhas páxinas"
 
+#: app/ui/everyday.py
+msgid "imprimir pdf; imprimir folleto; imprimir a doble cara; imprimir por las dos caras; imprimir dos páginas por hoja; varias páginas por hoja; imprimir en blanco y negro; sacar por la impresora"
+msgstr "imprimir pdf; imprimir folleto; imprimir a dobre cara; imprimir polas dúas caras; imprimir dúas páxinas por folla; varias páxinas por folla; imprimir en branco e negro; sacar pola impresora"
+
 #: app/ui/properties_dialog.py
 msgid "Imprimir:"
 msgstr "Imprimir:"
@@ -6239,6 +6399,10 @@ msgstr "Esquerda:"
 msgid "JPG (ocupa menos, para fotos)"
 msgstr "JPG (ocupa menos, para fotos)"
 
+#: app/ui/everyday.py
+msgid "jpg a pdf; pasar jpg a pdf; convertir jpg a pdf; foto a pdf; pasar fotos a pdf; imagen a pdf; imágenes a pdf; convertir imagen a pdf; png a pdf; escanear con el móvil"
+msgstr "jpg a pdf; pasar jpg a pdf; converter jpg a pdf; foto a pdf; pasar fotos a pdf; imaxe a pdf; imaxes a pdf; converter imaxe a pdf; png a pdf; escanear co móbil"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "juntar combinar fusionar"
@@ -6247,6 +6411,10 @@ msgstr "xuntar combinar fusionar"
 #: app/ui/help_topics.py
 msgid "juntar combinar varios en uno"
 msgstr "xuntar combinar varios nun"
+
+#: app/ui/everyday.py
+msgid "juntar pdf; unir pdf; combinar pdf; fusionar pdf; varios pdf en uno; hacer un solo pdf; pegar dos pdf; juntar archivos"
+msgstr "xuntar pdf; unir pdf; combinar pdf; fusionar pdf; varios pdf nun; facer un só pdf; pegar dous pdf; xuntar arquivos"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -6641,6 +6809,10 @@ msgstr "Ler o texto das páxinas escaneadas para poder traducilo"
 msgid "Leer el texto…"
 msgstr "Ler o texto…"
 
+#: app/ui/everyday.py
+msgid "leer en voz alta; que me lo lea; escuchar pdf; pdf a voz"
+msgstr "ler en voz alta; que mo lea; escoitar pdf; pdf a voz"
+
 #: app/ui/pdf_view.py
 msgid "Leer la nota…"
 msgstr "Ler a nota…"
@@ -7007,6 +7179,10 @@ msgstr "Marcar as &faltas mentres escribo"
 msgid "Marcar texto con rotulador"
 msgstr "Marcar texto con rotulador"
 
+#: app/ui/everyday.py
+msgid "marcar texto; subrayar con rotulador; subrayar en amarillo; pintar texto"
+msgstr "marcar texto; subliñar con rotulador; resaltar en amarelo; pintar texto"
+
 #: app/ui/text_editor.py
 msgid "Marcas"
 msgstr "Marcas"
@@ -7197,6 +7373,18 @@ msgstr "Modo lectura"
 msgid "Modo lectura: papel en tono cálido. Pulsa otra vez para volver al blanco."
 msgstr "Modo lectura: papel en ton cálido. Preme outra vez para volver ao branco."
 
+#: app/ui/everyday.py
+msgid "modo noche; fondo amarillo; cansancio de ojos; cansar menos la vista"
+msgstr "modo noite; fondo amarelo; cansazo de ollos; cansar menos a vista"
+
+#: app/ui/everyday.py
+msgid "modo oscuro; tema oscuro; fondo negro; cambiar idioma; botones más grandes; letra más grande"
+msgstr "modo escuro; tema escuro; fondo negro; cambiar idioma; botóns máis grandes; letra máis grande"
+
+#: app/ui/everyday.py
+msgid "modo oscuro; tema oscuro; fondo negro; poner en negro; cambiar idioma; cambiar atajos; botones más grandes; ajustes"
+msgstr "modo escuro; tema escuro; fondo negro; poñer en negro; cambiar idioma; cambiar atallos; botóns máis grandes; axustes"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Modo repaso"
@@ -7267,6 +7455,10 @@ msgstr "mover cambiar cor tamaño borrar copiar pegar anotación"
 #: app/ui/text_editor.py
 msgid "Mover el texto"
 msgstr "Mover o texto"
+
+#: app/ui/everyday.py
+msgid "mover página; cambiar orden; cambiar páginas de sitio; ordenar pdf; organizar páginas"
+msgstr "mover páxina; cambiar orde; cambiar páxinas de sitio; ordenar pdf; organizar páxinas"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -7420,6 +7612,10 @@ msgstr "Non entendo esas páxinas. Escríbeas así: 3-5, 8."
 msgid "No entiendo «{0}». Escribe, por ejemplo: 1-5, 8, 12-"
 msgstr "Non entendo «{0}». Escribe, por exemplo: 1-5, 8, 12-"
 
+#: app/ui/everyday.py
+msgid "no funciona; da error; informar de un fallo"
+msgstr "non funciona; dá erro; informar dun fallo"
+
 #: app/ui/settings_dialog.py
 msgid "No guardar nunca sin que lo pida"
 msgstr "Non gardar nunca sen que o pida"
@@ -7543,6 +7739,10 @@ msgstr "non incluída"
 #: app/ui/spelling.py
 msgid "No marcar esta palabra hasta cerrar el programa"
 msgstr "Non marcar esta palabra ata pechar o programa"
+
+#: app/ui/everyday.py
+msgid "no me deja subrayar; no puedo copiar el texto; no puedo buscar; subrayar escaneado; resaltar escaneado; copiar texto de una foto; sacar texto de una imagen; foto a texto; imagen a texto; escaneado a texto; pasar escaneado a texto"
+msgstr "non me deixa subliñar; non podo copiar o texto; non podo buscar; subliñar escaneado; resaltar escaneado; copiar texto dunha foto; sacar texto dunha imaxe; foto a texto; imaxe a texto; escaneado a texto; pasar escaneado a texto"
 
 #: app/ui/help_topics.py
 msgid "No pierdes lo que estabas haciendo."
@@ -8003,6 +8203,10 @@ msgstr "numerar numero paxina paxinar cabeceira pe marca de auga copia borrador 
 msgid "numerar número de página paginar encabezado pie de página cabecera marca de agua copia borrador confidencial original anulado sello fondo"
 msgstr "numerar número de páxina paxinar cabeceira pé de páxina marca de auga copia borrador confidencial orixinal anulado selo fondo"
 
+#: app/ui/everyday.py
+msgid "numerar páginas; poner número de página; poner encabezado; poner pie de página; poner marca de agua; quitar marca de agua"
+msgstr "numerar páxinas; poñer número de páxina; poñer cabeceira; poñer pé de páxina; poñer marca de auga; quitar marca de auga"
+
 #: app/ui/help_topics.py
 msgid "Nunca se actualiza sin que lo pidas."
 msgstr "Nunca se actualiza sen que o pidas."
@@ -8443,6 +8647,14 @@ msgstr "Pasar a Word"
 msgid "pasar mover otro documento pestaña"
 msgstr "pasar mover outro documento lapela"
 
+#: app/ui/everyday.py
+msgid "pdf a jpg; pasar pdf a jpg; convertir pdf a jpg; pdf a imagen; pdf a png; pdf a foto; convertir pdf a imagen; guardar como imagen; pdf a texto; pdf a txt; convertir pdf"
+msgstr "pdf a jpg; pasar pdf a jpg; converter pdf a jpg; pdf a imaxe; pdf a png; pdf a foto; converter pdf a imaxe; gardar como imaxe; pdf a texto; pdf a txt; converter pdf"
+
+#: app/ui/everyday.py
+msgid "pdf a word; pasar pdf a word; convertir pdf a word; convertir a word; convertir pdf; abrir en word; editar en word; editar pdf"
+msgstr "pdf a word; pasar pdf a word; converter pdf a word; converter a word; converter pdf; abrir en word; editar en word; editar pdf"
+
 #: app/ui/main_window.py
 msgid "PDF creado con 1 página: «{0}»."
 msgstr "PDF creado con 1 páxina: «{0}»."
@@ -8583,9 +8795,21 @@ msgstr "Poñer aquí"
 msgid "Poner aquí las páginas copiadas, aunque vengan de otro documento"
 msgstr "Poñer aquí as páxinas copiadas, aínda que veñan doutro documento"
 
+#: app/ui/everyday.py
+msgid "poner comentario; añadir comentario; añadir nota; poner nota; comentar; escribir nota; hacer una anotación"
+msgstr "poñer comentario; engadir comentario; engadir nota; poñer nota; comentar; escribir nota; facer unha anotación"
+
+#: app/ui/everyday.py
+msgid "poner contraseña; quitar contraseña; proteger pdf; proteger con contraseña; bloquear pdf; desbloquear pdf; desproteger pdf; quitar permisos; quitar restricciones; quitar protección; pdf protegido; no me deja imprimir; no me deja copiar"
+msgstr "poñer contrasinal; quitar contrasinal; protexer pdf; protexer con contrasinal; bloquear pdf; desbloquear pdf; desprotexer pdf; quitar permisos; quitar restricións; quitar protección; pdf protexido; non me deixa imprimir; non me deixa copiar"
+
 #: app/ui/keys_tab.py
 msgid "Poner esta"
 msgstr "Poñer esta"
+
+#: app/ui/everyday.py
+msgid "poner flecha; dibujar flecha; hacer un círculo; rodear; dibujar cuadrado; poner recuadro; hacer una línea"
+msgstr "poñer frecha; debuxar frecha; facer un círculo; rodear; debuxar cadrado; poñer recadro; facer unha liña"
 
 #: app/ui/main_window.py
 msgid "Poner la fecha de hoy debajo de la firma"
@@ -8595,6 +8819,10 @@ msgstr "Poñer a data de hoxe debaixo da sinatura"
 msgid "Poner la hora además de la fecha"
 msgstr "Poñer a hora ademais da data"
 
+#: app/ui/everyday.py
+msgid "poner margen; más sitio para escribir; espacio para notas; agrandar margen"
+msgstr "poñer marxe; máis sitio para escribir; espazo para notas; agrandar marxe"
+
 #: app/ui/settings_dialog.py
 msgid "Poner mi &firma manuscrita en el recuadro"
 msgstr "Poñer a miña &sinatura manuscrita no recadro"
@@ -8602,6 +8830,10 @@ msgstr "Poñer a miña &sinatura manuscrita no recadro"
 #: app/ui/main_window.py
 msgid "Poner mi firma"
 msgstr "Poñer a miña sinatura"
+
+#: app/ui/everyday.py
+msgid "poner mi nombre; poner mi dni; rellenar con mis datos; rellenar solo"
+msgstr "poñer o meu nome; poñer o meu dni; cubrir cos meus datos; cubrir só"
 
 #: app/ui/pdf_view.py
 msgid "Poner mis datos"
@@ -8622,6 +8854,10 @@ msgstr "Poñer nome ás túas cores"
 #: app/ui/stamp_dialogs.py
 msgid "Poner número de entrada (uno más cada vez)"
 msgstr "Poñer número de entrada (un máis cada vez)"
+
+#: app/ui/everyday.py
+msgid "poner sello; poner tic; marcar casilla; poner visto bueno; sello de pagado"
+msgstr "poñer selo; poñer tic; marcar cadro; poñer visto e prace; selo de pagado"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -8784,6 +9020,10 @@ msgstr "Preparar"
 #: app/ui/prepare_dialog.py
 msgid "Preparar para enviar"
 msgstr "Preparar para enviar"
+
+#: app/ui/everyday.py
+msgid "presentación a pantalla completa; proyectar; modo presentación; presentar"
+msgstr "presentación a pantalla completa; proxectar; modo presentación; presentar"
 
 #: app/core/other_formats.py
 msgid "presentación de PowerPoint"
@@ -9454,6 +9694,10 @@ msgstr "Quitar o texto da páxina"
 msgid "Quitar el último cambio (Ctrl+Z)"
 msgstr "Quitar o último cambio (Ctrl+Z)"
 
+#: app/ui/everyday.py
+msgid "quitar imagen; borrar imagen; borrar foto; cambiar imagen; mover imagen; mover foto; quitar logo; editar pdf"
+msgstr "quitar imaxe; borrar imaxe; borrar foto; cambiar imaxe; mover imaxe; mover foto; quitar logo; editar pdf"
+
 #: app/ui/pdf_view.py
 msgid "Quitar la imagen"
 msgstr "Quitar a imaxe"
@@ -9518,6 +9762,10 @@ msgstr "Quitar tamén as &marxes e follas que engadiches ({0})"
 msgid "Quitar también tus &firmas a mano y sellos ({0})"
 msgstr "Quitar tamén as túas &sinaturas a man e selos ({0})"
 
+#: app/ui/everyday.py
+msgid "quitar todos los subrayados; borrar todas las anotaciones; quitar todas las notas; quitar todos los comentarios; pdf sin subrayar; dejar el pdf limpio"
+msgstr "quitar todos os subliñados; borrar todas as anotacións; quitar todas as notas; quitar todos os comentarios; pdf sen subliñar; deixar o pdf limpo"
+
 #: app/ui/main_window.py
 msgid "Quitar un sello"
 msgstr "Quitar un selo"
@@ -9541,6 +9789,10 @@ msgstr "Que fai o programa e como se usa cada función"
 #: app/ui/xfa_banner.py
 msgid "Qué hago"
 msgstr "Que fago"
+
+#: app/ui/everyday.py
+msgid "qué letra usa; qué fuente usa; cuántas páginas tiene; cuánto ocupa; quién lo hizo; cambiar autor; cambiar título"
+msgstr "que letra usa; que fonte usa; cantas páxinas ten; canto ocupa; quen o fixo; cambiar autor; cambiar título"
 
 #: app/ui/command_palette.py
 msgid "Qué quieres hacer"
@@ -9681,9 +9933,17 @@ msgstr "Recuperar cambios &descartados…"
 msgid "Recuperar cambios descartados"
 msgstr "Recuperar cambios descartados"
 
+#: app/ui/everyday.py
+msgid "recuperar cambios; no guardé; se me olvidó guardar; cerré sin guardar; he perdido los cambios; recuperar lo no guardado"
+msgstr "recuperar cambios; non gardei; esquecín gardar; pechei sen gardar; perdín os cambios; recuperar o non gardado"
+
 #: app/ui/command_palette.py
 msgid "Recuperar lo que no se guardó al cerrar"
 msgstr "Recuperar o que non se gardou ao pechar"
+
+#: app/ui/everyday.py
+msgid "recuperar versión; versión anterior; volver a la versión anterior; recuperar original; he guardado sin querer; copia de seguridad"
+msgstr "recuperar versión; versión anterior; volver á versión anterior; recuperar orixinal; gardei sen querer; copia de seguridade"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -9769,6 +10029,14 @@ msgstr "Encher en serie"
 #: app/ui/properties_dialog.py
 msgid "Rellenar formularios:"
 msgstr "Encher formularios:"
+
+#: app/ui/everyday.py
+msgid "rellenar muchos pdf; rellenar desde excel; cartas a varios clientes"
+msgstr "cubrir moitos pdf; cubrir desde excel; cartas a varios clientes"
+
+#: app/ui/everyday.py
+msgid "rellenar pdf; rellenar formulario; rellenar solicitud; marcar casilla"
+msgstr "cubrir pdf; encher pdf; cubrir formulario; encher formulario; cubrir solicitude; marcar cadro"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -9951,6 +10219,10 @@ msgstr "Sacar en PDF ou en Word todo o subliñado e anotado, páxina a páxina"
 #: app/ui/help_topics.py
 msgid "Sacar las páginas elegidas a un documento nuevo"
 msgstr "Sacar as páxinas escollidas a un documento novo"
+
+#: app/ui/everyday.py
+msgid "sacar una página; guardar solo una página; guardar una página suelta; separar páginas; quedarme con unas páginas"
+msgstr "sacar unha páxina; gardar só unha páxina; gardar unha páxina solta; separar páxinas; quedar cunhas páxinas"
 
 #: app/ui/organize_dialogs.py
 msgid "Saldrán {0} documentos."
@@ -10219,6 +10491,10 @@ msgstr "Tradúcese no teu ordenador: o texto non sae del. É unha tradución aut
 msgid "Se traduce entre español, inglés, francés, alemán, italiano, portugués, catalán, euskera y gallego."
 msgstr "Tradúcese entre castelán, inglés, francés, alemán, italiano, portugués, catalán, éuscaro e galego."
 
+#: app/ui/everyday.py
+msgid "se ve torcido; se ve de lado; está al revés; ver del derecho"
+msgstr "vese torto; vese de lado; está do revés; ver do dereito"
+
 #: app/ui/prepare_dialog.py
 msgid "Se ven igual, pero ya no se pueden mover ni borrar. De las notas adhesivas queda el icono, no el texto de dentro."
 msgstr "Vense igual, pero xa non se poden mover nin borrar. Das notas adhesivas queda a icona, non o texto de dentro."
@@ -10340,6 +10616,10 @@ msgstr "separar extraer partir"
 #: app/ui/help_topics.py
 msgid "separar partir trocear"
 msgstr "separar partir trocear"
+
+#: app/ui/everyday.py
+msgid "separar pdf; dividir pdf; partir pdf; cortar pdf; separar páginas"
+msgstr "separar pdf; dividir pdf; partir pdf; cortar pdf; separar páxinas"
 
 #: app/ui/main_window.py
 msgid "Sepia (modo lectura)"
@@ -10869,6 +11149,10 @@ msgstr "riscar ocultar censurar dni conta privado"
 msgid "Tachar texto"
 msgstr "Riscar texto"
 
+#: app/ui/everyday.py
+msgid "tachar texto; tachar palabra; ponerle una raya"
+msgstr "riscar texto; riscar palabra; tachar texto; poñerlle unha raia"
+
 #: app/ui/page_marks_dialog.py
 msgid "Tama&ño:"
 msgstr "Tama&ño:"
@@ -10992,6 +11276,10 @@ msgstr "tampón cuño logo membrete selo"
 #: app/ui/main_window.py
 msgid "Tapar datos"
 msgstr "Tapar datos"
+
+#: app/ui/everyday.py
+msgid "tapar dni; tachar dni; tachar datos; borrar datos; ocultar datos; ocultar texto; tapar texto; tapar nombre; poner negro; censurar pdf; típex; blanquear; anonimizar; protección de datos"
+msgstr "tapar dni; riscar dni; riscar datos; borrar datos; ocultar datos; ocultar texto; tapar texto; tapar nome; poñer negro; censurar pdf; típex; branquear; anonimizar; protección de datos"
 
 #: app/ui/main_window.py
 msgid "Tapar el texto seleccionado"
@@ -11317,6 +11605,10 @@ msgstr "Traducir o texto que seleccionaches co rato"
 #: app/ui/translate_panel.py
 msgid "Traducir la página que estás leyendo"
 msgstr "Traducir a páxina que estás a ler"
+
+#: app/ui/everyday.py
+msgid "traducir pdf; traducir al español; traducir del inglés; pasar a otro idioma"
+msgstr "traducir pdf; traducir ao galego; traducir do inglés; pasar a outro idioma"
 
 #: app/ui/help_topics.py
 msgid "Tras un apagón o un cierre inesperado"
@@ -11673,6 +11965,10 @@ msgstr "Ver como se fai"
 msgid "Ver dos documentos a la vez, uno junto al otro"
 msgstr "Ver dous documentos á vez, un ao lado do outro"
 
+#: app/ui/everyday.py
+msgid "ver dos pdf a la vez; dos pantallas; pantalla dividida; partir pantalla; dos documentos a la vez; abrir otra ventana; ventana nueva"
+msgstr "ver dous pdf á vez; dúas pantallas; pantalla dividida; partir pantalla; dous documentos á vez; abrir outra xanela; xanela nova"
+
 #: app/ui/about_dialog.py
 msgid "Ver el &código fuente"
 msgstr "Ver o &código fonte"
@@ -11691,6 +11987,10 @@ msgstr "Ver o documento máis grande"
 #: app/ui/help_topics.py
 msgid "Ver el documento más pequeño"
 msgstr "Ver o documento máis pequeno"
+
+#: app/ui/everyday.py
+msgid "ver firma; firma válida; saber si está firmado; quién firma; validar firma"
+msgstr "ver sinatura; sinatura válida; saber se está asinado; quen asina; validar sinatura"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -11715,9 +12015,21 @@ msgstr "Ver as páxinas de dúas en dúas, coma un libro aberto (non cambia o fi
 msgid "Ver los apartados del documento y saltar a ellos"
 msgstr "Ver os apartados do documento e saltar a eles"
 
+#: app/ui/everyday.py
+msgid "ver mis notas; ver subrayados; lista de comentarios; ver comentarios"
+msgstr "ver as miñas notas; ver subliñados; lista de comentarios; ver comentarios"
+
+#: app/ui/everyday.py
+msgid "ver más grande; letra más grande; hacer más grande; no veo bien; agrandar"
+msgstr "ver máis grande; letra máis grande; facer máis grande; non vexo ben; agrandar"
+
 #: app/ui/tool_strip.py
 msgid "Ver más herramientas a la derecha"
 msgstr "Ver máis ferramentas á dereita"
+
+#: app/ui/everyday.py
+msgid "ver más pequeño; hacer más pequeño; achicar"
+msgstr "ver máis pequeno; facer máis pequeno; achicar"
 
 #: app/ui/updater.py
 msgid "Ver novedades"
@@ -11764,6 +12076,10 @@ msgstr "Ver todas as páxinas en pequeno"
 #: app/ui/annotation_panel.py
 msgid "Ver todos los colores"
 msgstr "Ver todas as cores"
+
+#: app/ui/everyday.py
+msgid "ver índice; tabla de contenidos; sumario; ir a un capítulo; ver capítulos"
+msgstr "ver índice; táboa de contidos; sumario; ir a un capítulo; ver capítulos"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -11915,6 +12231,10 @@ msgstr "Volver ver os teus subliñados, notas e debuxos"
 #: app/ui/help_topics.py
 msgid "Volver al tamaño con el que se abrió el documento (Ctrl+0)"
 msgstr "Volver ao tamaño co que se abriu o documento (Ctrl+0)"
+
+#: app/ui/everyday.py
+msgid "volver atrás; página anterior; volver al sitio"
+msgstr "volver atrás; páxina anterior; volver ao sitio"
 
 #: app/ui/help_topics.py
 msgid "Vuelve a como estaba el PDF antes de guardarlo."

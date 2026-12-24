@@ -17,8 +17,10 @@ from dataclasses import dataclass
 
 from PySide6.QtCore import QT_TRANSLATE_NOOP, QCoreApplication
 
+from app.core import plain_words
 from app.core.settings import Settings
 from app.core.text import normalize_for_search
+from app.ui import everyday
 from app.ui.features import FEATURES, MODES, Feature, Mode, menu_name, mode_words
 
 _CONTEXT = "Help"
@@ -2046,27 +2048,38 @@ def _text_of(item: Topic) -> tuple[str, str, str]:
 
 
 def search_topics(query: str) -> list[Topic]:
-    """The pages that have every typed word, the best first.
+    """The pages for a request in everyday words («firmar pdf»), or that have
+    every typed word that matters, the best first.
 
     Accents and capitals do not count ("firmar" finds "Firmar"; "ñ" is still
     not "n"). A word may be the start of a longer one ("escan" finds
-    "escaneado").
+    "escaneado"). If a long request finds nothing, the known ones are
+    tried again without one of its words.
     """
-    words = normalize_for_search(query).split()
-    if not words:
+    if not query.split():
         return list(TOPICS)
+    return _find_topics(query) or everyday.nearly(query, TOPICS)
+
+
+def _find_topics(query: str) -> list[Topic]:
+    words = normalize_for_search(everyday.words_that_matter(query)).split()
     scored = []
     for position, item in enumerate(TOPICS):
+        asked = everyday.fit(item.id, query)
         title, short, rest = _text_of(item)
         everything = f"{title} {short} {rest}"
-        if not all(word in everything for word in words):
-            continue
-        if all(word in title for word in words):
-            rank = 0 if title.startswith(words[0]) else 1
-        elif all(word in title or word in short for word in words):
-            rank = 2
-        else:
+        if asked == plain_words.EXACT:
+            rank = 0
+        elif all(word in title for word in words):
+            rank = 1 if title.startswith(words[0]) else 2
+        elif asked == plain_words.CLOSE:
             rank = 3
+        elif all(word in title or word in short for word in words):
+            rank = 4
+        elif all(word in everything for word in words):
+            rank = 5
+        else:
+            continue
         scored.append((rank, position, item))
     return [item for _, _, item in sorted(scored, key=lambda entry: entry[:2])]
 
