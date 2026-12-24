@@ -2899,6 +2899,10 @@ msgstr "Kontuz: azken saiakera da. PINa zuzena ez bada, txartela blokeatu egiten
 msgid "Cuidado: hay un programa. Ábrelo solo si confías en quien te envió el PDF."
 msgstr "Kontuz: programa bat dago. Ireki soilik PDFa bidali dizunaz fidatzen bazara."
 
+#: app/ui/paragraph_editor.py
+msgid "Cursiva (Ctrl+I)"
+msgstr "Etzana (Ctrl+I)"
+
 #: app/ui/signature_dialog.py
 msgid "Cursiva normal"
 msgstr "Etzana normala"
@@ -3583,12 +3587,12 @@ msgstr "Editatu nire datuak…"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "editar pdf cambiar modificar corregir texto original párrafo palabra frase errata error sustituir reemplazar borrar quitar eliminar mover escribir word"
-msgstr "editatu pdf aldatu zuzendu jatorrizko testu paragrafo hitz esaldi akats errore ordeztu ordezkatu ezabatu kendu mugitu idatzi word"
+msgid "editar pdf cambiar modificar corregir texto original párrafo palabra frase errata error sustituir reemplazar borrar quitar eliminar mover escribir word negrita cursiva tamaño color letra"
+msgstr "editatu pdf aldatu zuzendu jatorrizko testu paragrafo hitz esaldi akats errore ordeztu ordezkatu ezabatu kendu mugitu idatzi word lodi etzan tamaina kolore letra"
 
 #: app/ui/help_topics.py
-msgid "editar pdf cambiar palabra párrafo errata error fecha nombre modificar sustituir reemplazar borrar quitar eliminar mover word"
-msgstr "editatu pdf aldatu hitz paragrafo akats errore data izen ordeztu ordezkatu ezabatu kendu mugitu word"
+msgid "editar pdf cambiar palabra párrafo errata error fecha nombre modificar sustituir reemplazar borrar quitar eliminar mover word negrita cursiva tamaño color letra"
+msgstr "editatu pdf aldatu hitz paragrafo akats errore data izen ordeztu ordezkatu ezabatu kendu mugitu word lodi etzan tamaina kolore letra"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -6233,6 +6237,10 @@ msgstr "Adobek, Edgek, Chromek eta edozein irakurgailuk irekitzen dute, eta gero
 #: app/ui/command_palette.py
 msgid "La ayuda explica también lo que no tiene botón"
 msgstr "Laguntzak botoirik ez duena ere azaltzen du"
+
+#: app/ui/help_topics.py
+msgid "La barra cambia el tamaño, la negrita, la cursiva y el color: de lo que tengas seleccionado o, si no hay nada, de todo el párrafo."
+msgstr "Barrak tamaina, lodia, etzana eta kolorea aldatzen ditu: hautatuta duzunarenak edo, ezer ez badago, paragrafo osoarenak."
 
 #: app/ui/main_window.py
 msgid "La barra de favoritas está llena ({0}). Quita alguna con el botón derecho."
@@ -10883,6 +10891,7 @@ msgstr "Letraren tamaina"
 msgid "Tamaño de la letra de los campos nuevos"
 msgstr "Eremu berrien letraren tamaina"
 
+#: app/ui/paragraph_editor.py
 #: app/ui/text_editor.py
 msgid "Tamaño de la letra: {0}"
 msgstr "Letraren tamaina: {0}"

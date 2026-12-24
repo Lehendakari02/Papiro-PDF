@@ -181,6 +181,32 @@ def test_what_lies_under_it_can_be_left_alone(window, opened, wait_until, settin
     assert view.paragraph_tool.of(0)[1].box == pytest.approx(before, abs=0.1)
 
 
+def test_the_bar_changes_the_look(window, opened, wait_until):
+    view, _path = opened
+    take(window, view, wait_until)
+    click(view, middle(view, 1))
+    editor = view.note_panel
+    assert editor.size_label.text() == "12"
+    editor.bigger_button.click()  # nothing selected: all of it
+    editor.select_words("segundo")
+    editor.bold_button.click()
+    editor.ink_buttons[2].click()
+    assert editor.bold_button.isChecked()
+    draft = view.draft_order()
+    assert draft.text == SECOND and draft.formats
+    editor.save()
+    settle(view, wait_until)
+    assert "Texto cambiado" in window.statusBar().currentMessage()
+    one = next(one for one in view.paragraph_tool.of(0) if one.text == SECOND)
+    assert one.size > 12.5 and not one.bold
+    ((start, end, bold, _italic, color),) = one.looks
+    assert (one.text[start:end], bold) == ("segundo", True)
+    assert color[0] > 0.7 and color[1] < 0.3
+    click(view, middle(view, 1))
+    view.note_panel.save()
+    assert not view._changing, "opened and closed, nothing changes"
+
+
 def test_a_page_without_text_says_so(window, opened, wait_until):
     view, _path = opened
     take(window, view, wait_until)

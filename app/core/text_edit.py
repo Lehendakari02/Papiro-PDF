@@ -38,6 +38,7 @@ from statistics import median
 
 from app.core import page_flow, pdf_content
 from app.core.commands import CommandError, register_reader
+from app.core.font_heights import real_heights
 from app.core.page_orders import MAX_JOURNAL_COPY, DeletePages, copy_of_pages, put_back_pages
 
 Box = tuple[float, float, float, float]
@@ -417,7 +418,7 @@ def _load_font(doc, xref: int) -> _Font | None:
     if subtype == "/Type0":
         if doc.xref_get_key(xref, "Encoding") != ("name", "/Identity-H"):
             return None
-        descendant = _ref(doc.xref_get_key(xref, "DescendantFonts")[1])
+        descendant = _ref(_value(doc, xref, "DescendantFonts")[1])  # (the list may be apart)
         if descendant is None:
             return None
         widths = _cid_widths(_value(doc, descendant, "W")[1])
@@ -532,9 +533,40 @@ class _Span:
     flags: int
 
 
+@contextlib.contextmanager
+def _unturned(page):
+    """The engine's own page, read as if it was not turned."""
+    from pymupdf import mupdf
+
+    turned = page.rotation
+    if turned:
+        page.set_rotation(0)
+    try:
+        yield mupdf.FzPage(page.this)
+    finally:
+        if turned:
+            page.set_rotation(turned)
+
+
+def _own_trace(page) -> list[dict]:
+    """As ``page.get_texttrace()``, but without the letters of the notes and
+    fields over the page: they are not in its content."""
+    if page.first_annot is None and page.first_widget is None:
+        return page.get_texttrace()
+    from pymupdf import extra, mupdf
+
+    found: list[dict] = []
+    with _unturned(page) as inner:
+        device = extra.JM_new_texttrace_device(found)
+        device.ptm = mupdf.FzMatrix(1, 0, 0, -1, 0, mupdf.fz_bound_page(inner).y1)
+        mupdf.fz_run_page_contents(inner, device, mupdf.FzMatrix(), mupdf.FzCookie())
+        mupdf.fz_close_device(device)
+    return found
+
+
 def _read_trace(page) -> tuple[list[_Span], list[_Glyph]]:
     spans, glyphs = [], []
-    for number, span in enumerate(page.get_texttrace()):
+    for number, span in enumerate(_own_trace(page)):
         direction = span.get("dir", (1.0, 0.0))
         box = span.get("bbox") or (0, 0, 0, 0)
         spans.append(
@@ -951,6 +983,10 @@ def _right_limit(page, glyphs, line, spans, line_box, block_box, word_gap) -> fl
     return limit
 
 
+# How tall a letter is taken to be when a point inside it is what takes it out.
+LETTERS = (0.8, 0.25)
+
+
 def _take_out_points(removed, keep, spans) -> list[tuple[float, float]]:
     """A point inside each letter to take out that is not inside any letter
     that stays (MuPDF takes out every letter whose box touches the area)."""
@@ -960,8 +996,8 @@ def _take_out_points(removed, keep, spans) -> list[tuple[float, float]]:
             continue
         span = spans[glyph.span]
         x0, y0, x1, y1 = glyph.box
-        if x1 - x0 < 0.2:  # an empty box: nothing to take out there
-            continue
+        if x1 - x0 < 0.2 and not glyph.letter.strip():
+            continue  # an empty box: nothing to take out there
         near = [
             other
             for other in keep
@@ -1045,7 +1081,11 @@ class _PageFonts:
             if any(code is None for code in codes):
                 continue
             if any(
-                font.width(code) <= 0 and not glyph.space and not glyph.rider
+                font.width(code) <= 0
+                and not glyph.space
+                and not glyph.rider
+                and glyph.box[2] - glyph.box[0] > 0.02 * span.height
+                and not unicodedata.combining(glyph.letter[0])
                 for glyph, code in zip(letters, codes, strict=True)
             ):
                 continue  # a letter this font does not have: another font draws it
@@ -1053,6 +1093,7 @@ class _PageFonts:
                 font.from_code.get(code, glyph.letter) not in (glyph.letter, "")
                 and not glyph.rider
                 and not font.from_code.get(code, "").startswith(glyph.letter)
+                and not _accent_of(font.from_code.get(code, ""), glyph)
                 for glyph, code in zip(letters, codes, strict=True)
             ):
                 continue  # its drawing of that number is another letter
@@ -1120,6 +1161,14 @@ class _PageFonts:
                     code = font.code(glyph.letter, glyph.gid)
                     if code is not None:
                         font.seen[glyph.letter] = code
+
+
+def _accent_of(drawn: str, glyph: _Glyph) -> bool:
+    """Whether a letter is only the accent of the one the document says it
+    is (the two drawn apart, one over the other)."""
+    return glyph.box[2] - glyph.box[0] < 0.5 and (
+        not drawn.strip() or unicodedata.combining(drawn[0]) > 0
+    )
 
 
 def _width_agreement(letters, codes, font: _Font, size: float) -> float:
@@ -1374,11 +1423,12 @@ def _carry_out(doc, plan: _Plan) -> None:
         links = _link_xrefs(page)
         for x, y in plan.points:
             page.add_redact_annot(pymupdf.Rect(x - 0.1, y - 0.1, x + 0.1, y + 0.1), fill=False)
-        page.apply_redactions(
-            images=pymupdf.PDF_REDACT_IMAGE_NONE,
-            graphics=pymupdf.PDF_REDACT_LINE_ART_NONE,
-            text=pymupdf.PDF_REDACT_TEXT_REMOVE,
-        )
+        with real_heights(page, *LETTERS):
+            page.apply_redactions(
+                images=pymupdf.PDF_REDACT_IMAGE_NONE,
+                graphics=pymupdf.PDF_REDACT_LINE_ART_NONE,
+                text=pymupdf.PDF_REDACT_TEXT_REMOVE,
+            )
         _check_nothing_else_went(page, plan)
         # Taking letters out takes away the links over them too (the engine
         # does it to cover data): a link on the corrected words stays.

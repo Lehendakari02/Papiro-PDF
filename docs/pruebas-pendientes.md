@@ -166,13 +166,15 @@ Con una copia de un PDF hecho con Word (un contrato, un tema) y con el BOE:
 3. **Mover:** arrastra un párrafo a otro sitio de la página → se queda ahí.
 4. **Una tabla:** escribe en una casilla algo que no quepa en una línea → la fila crece
    y el resto de la tabla baja.
-5. **Una letra que el documento no usa** (por ejemplo una «Ñ» o una «Q» mayúscula) →
+5. **Formato:** clic en un título → A+ dos veces y «N» → sale más grande y en negrita, y
+   lo de debajo baja. Selecciona unas palabras y ponlas en rojo → solo cambian esas.
+6. **Una letra que el documento no usa** (por ejemplo una «Ñ» o una «Q» mayúscula) →
    abajo dice qué letra de Windows ha usado; ¿se nota?
-6. **No cabe:** pega un texto larguísimo → dice que no cabe, no cambia nada y el texto
+7. **No cabe:** pega un texto larguísimo → dice que no cabe, no cambia nada y el texto
    sigue ahí para acortarlo.
-7. **Deshacer, guardar y Edge:** Ctrl+Z lo devuelve; vuelve a cambiarlo, guarda y abre
+8. **Deshacer, guardar y Edge:** Ctrl+Z lo devuelve; vuelve a cambiarlo, guarda y abre
    el PDF en Edge y en Adobe → se ve igual, se puede buscar y copiar en su orden.
-8. **Escaneado:** en una página escaneada dice que es una foto y recomienda «Pasar a Word».
+9. **Escaneado:** en una página escaneada dice que es una foto y recomienda «Pasar a Word».
 
 ## Revisión de las Fases 5 y 6 (tarea 6.1b)
 

@@ -36,6 +36,7 @@ from statistics import median
 
 from app.core import page_flow, pdf_content, text_edit
 from app.core.commands import CommandError, register_reader
+from app.core.font_heights import real_heights
 from app.core.page_orders import MAX_JOURNAL_COPY, DeletePages, copy_of_pages, put_back_pages
 from app.core.text_edit import (
     BOLD,
@@ -96,6 +97,35 @@ class PageParagraph:
     probe: tuple[str, float] = ("", 0.0)
 
 
+@dataclass(frozen=True)
+class Format:
+    """Another look for part of the new text, from ``start`` to ``end``: only
+    what is given changes. ``scale`` is how many times bigger it is."""
+
+    start: int
+    end: int
+    bold: bool | None = None
+    italic: bool | None = None
+    color: tuple[float, float, float] | None = None
+    scale: float | None = None
+
+    def to_list(self) -> list:
+        color = list(self.color) if self.color is not None else None
+        return [self.start, self.end, self.bold, self.italic, color, self.scale]
+
+    @classmethod
+    def from_list(cls, data) -> Format:
+        start, end, bold, italic, color, scale = data
+        return cls(
+            int(start),
+            int(end),
+            None if bold is None else bool(bold),
+            None if italic is None else bool(italic),
+            None if color is None else tuple(float(value) for value in color),
+            None if scale is None else float(scale),
+        )
+
+
 @dataclass
 class _Letter:
     """A letter (or a ligature) with everything drawn with it."""
@@ -120,6 +150,16 @@ class _Letter:
 
     def all(self) -> list:
         return [self.glyph, *self.riders, *self.twins]
+
+
+@dataclass
+class _Run:
+    """Text that the content writes in one go, on one line."""
+
+    things: list
+    left: float
+    y: float
+    right: float = 1e9
 
 
 @dataclass
@@ -239,7 +279,7 @@ class _Page:
         found: list[_Letter] = []
         places: dict[tuple, list[_Letter]] = {}
         last: _Letter | None = None
-        for glyph in self.glyphs:
+        for at, glyph in enumerate(self.glyphs):
             span = self.spans[glyph.span]
             if not glyph.letter or not span.level or span.kind == INVISIBLE:
                 last = None
@@ -253,7 +293,18 @@ class _Page:
             if glyph.space:
                 last = _Letter(glyph, " ", height)
                 continue
+            whole = _accented(last, glyph, self._room(at)) if last is not None else ""
+            if whole:  # an accent drawn by itself over the letter before it
+                last.twins.append(glyph)
+                last.text = whole
+                continue
             letter = _Letter(glyph, _spelled(glyph.letter), height)
+            if glyph.letter == "\ufffd" and at + 1 < len(self.glyphs):
+                # Some fonts have a narrow «f» for before an «i», and the
+                # document does not say which letter it is.
+                following = unicodedata.normalize("NFD", self.glyphs[at + 1].letter or " ")
+                if following[0] in "iılj":
+                    letter.text = "f"
             last = letter
             twin = None
             near = (round(glyph.x / 2), round(glyph.y / 2))
@@ -270,6 +321,16 @@ class _Page:
             places.setdefault((*near, glyph.letter), []).append(letter)
             found.append(letter)
         return found
+
+    def _room(self, at: int) -> float:
+        """How much a letter takes: up to where the next one starts."""
+        glyph = self.glyphs[at]
+        room = glyph.box[2] - glyph.box[0]
+        if at + 1 < len(self.glyphs):
+            following = self.glyphs[at + 1]
+            if abs(following.y - glyph.y) < 0.1 and following.x > glyph.x - 0.1:
+                room = min(room, following.x - glyph.x)
+        return room
 
     # -- lines
 
@@ -515,7 +576,12 @@ class _Page:
             if abs(line.left - last.left) <= near:
                 return full
             if abs(line.middle - last.middle) <= 2.0:
-                return True
+                # Two centred lines, unless the second begins a text of its
+                # own: a title over a paragraph as wide as the page.
+                return last.left < line.left or not any(
+                    0.7 * size <= one.y - line.y <= 2.2 * size and abs(one.left - line.left) <= near
+                    for one in self.lines
+                )
             if abs(line.right - last.right) <= 1.0 and line.left > last.left:
                 return False
             if last.left - 6 * size <= line.left < last.left:  # the first line is indented
@@ -694,6 +760,24 @@ class _Page:
             paragraph.start = min(start, paragraph.left)
 
 
+def _accented(letter: _Letter, glyph, room: float) -> str:
+    """The letter with the accent that ``glyph`` draws over it, which takes
+    (almost) no ``room`` of its own. "" if it is not that."""
+    apart = unicodedata.normalize("NFD", glyph.letter)
+    marks = "".join(one for one in apart if unicodedata.combining(one))
+    if not marks or not letter.text.strip():
+        return ""
+    near = 0.3 * letter.height
+    if (
+        room > 0.05 * letter.height
+        or abs(glyph.y - letter.y) > 0.05 * letter.height
+        or not letter.x - near <= glyph.x <= letter.end + near
+    ):
+        return ""
+    base = {"ı": "i", "ȷ": "j"}.get(letter.text, letter.text)
+    return unicodedata.normalize("NFC", base + marks)
+
+
 def _is_marker(text: str, far: bool) -> bool:
     if len(text) == 1 and text in BULLETS:
         return far or text not in "-–—*·"
@@ -713,6 +797,23 @@ def _words_of(letters: list[_Letter]) -> list[list[_Letter]]:
     return words
 
 
+def _own_drawings(page) -> list[dict]:
+    """The page's own drawings: a mark or a note over it is not one of them."""
+    drawings = page.get_cdrawings()
+    if len(drawings) > MANY_DRAWINGS or (page.first_annot is None and page.first_widget is None):
+        return drawings
+    import pymupdf
+    from pymupdf import mupdf
+
+    found: list[dict] = []
+    with text_edit._unturned(page) as inner:
+        device = pymupdf.JM_new_lineart_device_Device(found, False, None)
+        device.ptm = mupdf.FzMatrix(1, 0, 0, -1, 0, mupdf.fz_bound_page(inner).y1)
+        mupdf.fz_run_page_contents(inner, device, mupdf.FzMatrix(), mupdf.FzCookie())
+        mupdf.fz_close_device(device)
+    return found
+
+
 def _rules(page):
     """The straight lines drawn on the page: across and upright, the boxes
     drawn, and every thin drawing (what may be an underline)."""
@@ -721,7 +822,7 @@ def _rules(page):
     frames: list[_Rule] = []
     thin: list[dict] = []
     try:
-        drawings = page.get_cdrawings()
+        drawings = _own_drawings(page)
     except Exception:
         drawings = []
     if len(drawings) > MANY_DRAWINGS:
@@ -887,6 +988,7 @@ class _Piece:
 class _NewWord:
     pieces: list[_Piece]
     word: _Word | None = None  # the word of the page it is, untouched
+    scale: float = 1.0  # how many times bigger it was made
 
     @property
     def width(self) -> float:
@@ -898,6 +1000,10 @@ class _NewLine:
     items: list[tuple[_Piece, float]]  # each letter and its x
     y: float
     same: int | None = None  # the line of the page it repeats
+    shifted: bool = False  # not at the height the lines of the page have
+
+    def tallest(self, size: float) -> float:
+        return max((piece.style[5] for piece, _x in self.items if piece.style), default=size)
 
 
 class _Fonts:
@@ -908,6 +1014,8 @@ class _Fonts:
         self.fonts = text_edit._PageFonts(doc, read.page, read.spans, read.glyphs)
         self.borrowed: dict = {}
         self.look = ""
+        self.plain = None  # the span of most of the paragraph
+        self.others: dict = {}  # a letter of the page in each look asked for
 
     def dress(self, letter: _Letter) -> None:
         riders = "".join(glyph.letter for glyph in letter.riders)
@@ -929,6 +1037,63 @@ class _Fonts:
             pieces.append(_Piece(glyph, style, x, x + glyph.width, base, None, glyph.letter))
             x += glyph.width
         return pieces
+
+    def restyled(self, piece: _Piece, look: Format, span) -> _Piece:
+        """The same letter with another look, in the same place."""
+        font_key, kind, space, color, stroke, height, size = piece.style
+        scale = look.scale or 1.0
+        glyph = piece.glyph
+        width = piece.end - piece.dx
+        now = self._look_of(span)
+        wanted = (
+            now[0],
+            now[1] if look.bold is None else look.bold,
+            now[2] if look.italic is None else look.italic,
+        )
+        if wanted != now and piece.text:
+            if wanted not in self.others:
+                self.others[wanted] = next(
+                    (
+                        other
+                        for other in self.read.glyphs
+                        if other.letter.strip()
+                        and not other.rider
+                        and self._look_of(self.read.spans[other.span]) == wanted
+                    ),
+                    None,
+                )
+            like = self.others[wanted]
+            if like is not None and not like.style:
+                self.fonts.dress(like, "")
+            name = wanted[0] + ("-" if wanted[1] or wanted[2] else "")
+            name += ("Bold" if wanted[1] else "") + ("Italic" if wanted[2] else "")
+            flags = span.flags & ~(BOLD | ITALIC)
+            flags |= (BOLD if wanted[1] else 0) | (ITALIC if wanted[2] else 0)
+            written, _look, borrowed = text_edit._new_letters(
+                piece.text,
+                like if like is not None and like.style else None,
+                replace(span, font_name=name, flags=flags, size=size),
+                self.fonts,
+                0.0,
+            )
+            # (Which font it is is not told: another look was asked for.)
+            self.borrowed.update(borrowed)
+            glyph, style = written[0]
+            font_key, width = style[0], glyph.width
+        if look.color is not None:
+            space, color = 3, look.color
+            stroke = stroke if kind == text_edit.STROKE else 0.0
+        return replace(
+            piece,
+            glyph=replace(glyph, width=glyph.width * scale),
+            style=(font_key, kind, space, color, stroke, height * scale, size * scale),
+            end=piece.dx + width * scale,
+            up=piece.up * scale,
+        )
+
+    def _look_of(self, span) -> tuple[str, bool, bool]:
+        family, bold, italic = text_edit._family(span.font_name)
+        return family, bold or bool(span.flags & BOLD), italic or bool(span.flags & ITALIC)
 
     def again(self, letter: _Letter, start: float, base: float) -> list[_Piece]:
         """The pieces that write a letter of the page again, as it was."""
@@ -1076,6 +1241,58 @@ def _new_words(fonts: _Fonts, paragraph: _Paragraph, text: str) -> list:
     return out
 
 
+def _together(looks: list[Format]) -> Format:
+    """Several looks over the same letter: of each thing, the last one said."""
+    said = {}
+    for look in looks:
+        for name in ("bold", "italic", "color", "scale"):
+            value = getattr(look, name)
+            if value is not None:
+                said[name] = value
+    return Format(looks[0].start, looks[0].end, **said)
+
+
+def _with_looks(fonts: _Fonts, words: list, text: str, formats: tuple) -> list:
+    """The words with the looks asked for on parts of them."""
+    out = []
+    tokens = [
+        one for one in TOKENS.finditer(text) if one.group() == "\n" or not one.group().isspace()
+    ]
+    for word, token in zip(words, tokens, strict=True):
+        looks = [one for one in formats if one.start < token.end() and one.end > token.start()]
+        if word == "\n" or not looks:
+            out.append(word)
+            continue
+        pieces: list[_Piece] = []
+        at = place = token.start()
+        was = now = shift = 0.0  # where the letter before ended, before and after
+        for piece in word.pieces:
+            if piece.text:
+                place = at
+                at += len(piece.text)
+            twin = not piece.text  # the same letter drawn again, to look bolder
+            new = piece
+            here = [look for look in looks if look.start <= place < look.end]
+            if here:
+                look = _together(here)
+                if twin and look.bold is False:
+                    continue
+                source = piece.source.glyph.span if piece.source else piece.glyph.span
+                span = fonts.read.spans[source] if source >= 0 else fonts.plain
+                new = fonts.restyled(piece, look, span)
+            if not twin:
+                shift = now - was
+                was, now = piece.end, new.end + shift
+            pieces.append(replace(new, dx=new.dx + shift, end=new.end + shift))
+        whole = [
+            one.scale
+            for one in looks
+            if one.scale and one.start <= token.start() and one.end >= token.end()
+        ]
+        out.append(_NewWord(pieces, scale=whole[-1] if whole else 1.0))
+    return out
+
+
 def _paired(old: list[str], new: list[str]) -> dict[int, int]:
     """Which of the words taken away each new one was, if it was one."""
     pairs: dict[int, int] = {}
@@ -1207,27 +1424,42 @@ def _wrapped(words: list, paragraph: _Paragraph, shape: _Shape, reshape: bool) -
         wide = words[at].width
         at += 1
         while at < len(words) and words[at] != "\n":
-            more = shape.space + words[at].width
+            more = shape.space * min(chosen[-1].scale, words[at].scale) + words[at].width
             if wide + more > room + 0.3:
                 break
             wide += more
             chosen.append(words[at])
             at += 1
         closing = at >= len(words) or words[at] == "\n"
-        space = shape.space
+        spare = 0.0  # what each space is stretched
         x = left
         if shape.align == JUSTIFIED and not closing and len(chosen) > 1:
-            space += (room - wide) / (len(chosen) - 1)
+            spare = (room - wide) / (len(chosen) - 1)
         elif shape.align == CENTRED:
             x = left + (room - wide) / 2
         elif shape.align == RIGHT:
             x = left + room - wide
         items = []
-        for word in chosen:
+        for word, following in zip(chosen, [*chosen[1:], None], strict=True):
             items += [(piece, x + piece.dx) for piece in word.pieces]
-            x += word.width + space
+            if following is not None:
+                x += word.width + shape.space * min(word.scale, following.scale) + spare
         out.append(_NewLine(items, height(len(out))))
     return out
+
+
+def _spread(lines: list[_NewLine], paragraph: _Paragraph) -> None:
+    """Lines with bigger (or smaller) letters need more room (or less)."""
+    size = paragraph.size
+    drop = 0.0
+    for number, line in enumerate(lines):
+        more = line.tallest(size) / size - 1
+        if line.same is not None or abs(more) < 0.01:
+            more = 0.0
+        drop += more * (0.8 * size if number == 0 else paragraph.step)
+        if abs(drop) > 0.01:
+            line.y += drop
+            line.shifted = True
 
 
 # ---- the change ---------------------------------------------------------------
@@ -1251,8 +1483,13 @@ class EditParagraph:
     flow: bool = True
     copy: DeletePages | None = None
     look: str = ""
+    formats: tuple[Format, ...] = ()  # other looks for parts of ``text``
 
     text_change = True  # the letters of this page are different afterwards
+
+    @property
+    def only_moves(self) -> bool:
+        return self.text == self.old and not self.formats and bool(self.dx or self.dy)
 
     def pages(self) -> list[int]:
         return [self.page]
@@ -1301,6 +1538,7 @@ class EditParagraph:
             "flow": self.flow,
             "copy": copy,
             "look": self.look,
+            "formats": [one.to_list() for one in self.formats],
         }
 
     @classmethod
@@ -1317,6 +1555,7 @@ class EditParagraph:
             bool(data.get("flow", True)),
             DeletePages.from_dict(copy) if copy else None,
             str(data.get("look") or ""),
+            tuple(Format.from_list(one) for one in data.get("formats") or ()),
         )
 
 
@@ -1328,6 +1567,21 @@ def clean(text: str) -> str:
     return "\n".join(lines).strip()
 
 
+def cleaned(text: str, formats) -> tuple[Format, ...]:
+    """The looks of parts of a text as it was typed, for the text as it is
+    written (``clean``): its letters are the same, only the spaces change."""
+    letters = [0]
+    for letter in text:
+        letters.append(letters[-1] + (not letter.isspace()))
+    places = [at for at, letter in enumerate(clean(text)) if not letter.isspace()]
+    out = []
+    for one in formats:
+        first, last = letters[min(one.start, len(text))], letters[min(one.end, len(text))]
+        if first < last <= len(places):
+            out.append(replace(one, start=places[first], end=places[last - 1] + 1))
+    return tuple(out)
+
+
 def edit_paragraph(
     paragraph: PageParagraph,
     text: str,
@@ -1335,13 +1589,15 @@ def edit_paragraph(
     dy: float = 0.0,
     width: float = 0.0,
     flow: bool = True,
+    formats: tuple[Format, ...] = (),
 ) -> EditParagraph | None:
     """The order that leaves ``paragraph`` saying ``text``, there and that
     wide. None if nothing changes."""
     text = clean(text)
     moved = abs(dx) > 0.05 or abs(dy) > 0.05
     reshaped = width > 0 and abs(width - paragraph.width) > 0.5
-    if text == paragraph.text and not moved and not reshaped:
+    formats = tuple(one for one in formats if one.start < min(one.end, len(text)))
+    if text == paragraph.text and not moved and not reshaped and not formats:
         return None
     return EditParagraph(
         paragraph.page,
@@ -1352,6 +1608,7 @@ def edit_paragraph(
         float(dy) if moved else 0.0,
         max(float(width), SMALLEST_WIDTH) if reshaped else 0.0,
         bool(flow),
+        formats=formats,
     )
 
 
@@ -1370,7 +1627,7 @@ class _Change:
         self.moved = bool(order.dx or order.dy)
         self.letters = paragraph.everything()
         self.deleted = not order.text
-        self.untouched = order.text == order.old and not order.width
+        self.untouched = order.text == order.old and not order.width and not order.formats
         if self.deleted:
             self.lines: list[_NewLine] = []
         else:
@@ -1380,7 +1637,7 @@ class _Change:
         self.still = {
             line.same
             for number, line in enumerate(self.lines)
-            if line.same is not None and line.same == number and not self.moved
+            if line.same is not None and line.same == number and not self.moved and not line.shifted
         }
         self.things: list = []
         self.stretched: list = []  # rules and boxes made longer, and how much
@@ -1425,7 +1682,12 @@ class _Change:
             first = body = paragraph.start
         shape = _Shape(first, body, right, _space_of(self.fonts, paragraph), align)
         words = _new_words(self.fonts, paragraph, order.text)
+        if order.formats:
+            self.fonts.plain = self.read.spans[self.letters[0].glyph.span]
+            words = _with_looks(self.fonts, words, order.text, order.formats)
         lines = _wrapped(words, paragraph, shape, bool(order.width))
+        if order.formats:
+            _spread(lines, paragraph)
         if any(
             x + piece.end - piece.dx > right + 1.0 and len(line.items) > 1
             for line in lines
@@ -1443,7 +1705,11 @@ class _Change:
         size = paragraph.size
         height = page.cropbox.height
         old_bottom = paragraph.bottom
-        new_bottom = paragraph.top if self.deleted else self.lines[-1].y + 0.25 * size
+        new_bottom = paragraph.top
+        if not self.deleted:
+            last = self.lines[-1]
+            deep = last.tallest(size) if order.formats else size
+            new_bottom = last.y + 0.25 * deep
         floor, framed = self._floor()
         if self.moved:
             x0 = paragraph.left + order.dx
@@ -1826,11 +2092,12 @@ class _Change:
             points += text_edit._take_out_points(group, list(near.values()), spans)
         for x, y in points:
             page.add_redact_annot(pymupdf.Rect(x - 0.1, y - 0.1, x + 0.1, y + 0.1), fill=False)
-        page.apply_redactions(
-            images=pymupdf.PDF_REDACT_IMAGE_NONE,
-            graphics=pymupdf.PDF_REDACT_LINE_ART_NONE,
-            text=pymupdf.PDF_REDACT_TEXT_REMOVE,
-        )
+        with real_heights(page, *text_edit.LETTERS):
+            page.apply_redactions(
+                images=pymupdf.PDF_REDACT_IMAGE_NONE,
+                graphics=pymupdf.PDF_REDACT_LINE_ART_NONE,
+                text=pymupdf.PDF_REDACT_TEXT_REMOVE,
+            )
 
     def _underlines(self) -> list[dict]:
         """The lines drawn under (or through) its words, with those words."""
@@ -1970,6 +2237,30 @@ class _Change:
         except pdf_content.ContentError:
             return b"q\n" + data + b"\nQ\n" + content
 
+    def _runs(self, flow: list) -> list[_Run]:
+        """The text of the content by stretches written one after another
+        without setting a new place, with how far each may reach: up to the
+        next one that starts on its line."""
+        runs: list[_Run] = []
+        for thing in flow:
+            if thing.kind != page_flow.TEXT:
+                continue
+            if thing.follows and runs:
+                runs[-1].things.append(thing)
+                continue
+            x, y = thing.box[0], thing.box[1]
+            seen = self._seen((x, y, x, thing.box[3]))
+            runs.append(_Run([thing], seen[0], seen[3] - 0.25 * (seen[3] - seen[1])))
+        order = sorted(runs, key=lambda run: run.y)
+        heights = [run.y for run in order]
+        for run in runs:
+            low, high = bisect_left(heights, run.y - 1), bisect_left(heights, run.y + 1)
+            run.right = min(
+                (other.left for other in order[low:high] if other.left > run.left + 0.5),
+                default=1e9,
+            )
+        return runs
+
     def _matched(self, flow: list) -> tuple[list, dict[int, float]]:
         """The orders of the content that draw what moves (up is positive),
         and how far down each letter goes."""
@@ -1977,7 +2268,7 @@ class _Change:
         lifted: dict[int, float] = {}
         if not self.moves:
             return moves, lifted
-        texts = [thing for thing in flow if thing.kind == page_flow.TEXT]
+        texts = self._runs(flow)
         others = [thing for thing in flow if thing.kind != page_flow.TEXT and thing.box is not None]
         used: set[int] = set()
         for things, down in self.moves:
@@ -1988,17 +2279,14 @@ class _Change:
                     for letter in (*what.marker, *what.letters):
                         for glyph in letter.all():
                             lifted[id(glyph)] = down
-                    for thing in texts:
-                        x, y = thing.box[0], thing.box[1]
-                        seen = self._seen((x, y, x, thing.box[3]))
-                        base = seen[3] - 0.25 * (seen[3] - seen[1])
+                    for run in texts:
                         if (
-                            id(thing) not in used
-                            and abs(base - what.y) <= 0.45 * size
-                            and left - 0.4 * size <= seen[0] <= box[2] + 0.4 * size
+                            abs(run.y - what.y) <= 0.45 * size
+                            and run.left <= box[2] + 0.4 * size
+                            and (run.left >= left - 0.4 * size or run.right > left + 0.4 * size)
                         ):
-                            used.add(id(thing))
-                            moves.append((thing, -down))
+                            moves += [(thing, -down) for thing in run.things]
+                            run.things = []
                 elif kind == "drawing":
                     for thing in others:
                         if (

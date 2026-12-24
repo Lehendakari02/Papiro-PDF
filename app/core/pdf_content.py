@@ -142,6 +142,11 @@ def _dict_end(data: bytes, at: int) -> int:
                 return at
         elif data[at] == ord("("):
             at = _string_end(data, at)
+        elif data[at] == ord("<"):  # a hex string: its ">" may touch the ">>"
+            end = data.find(b">", at)
+            if end < 0:
+                break
+            at = end + 1
         else:
             at += 1
     raise ContentError("a dictionary without end")

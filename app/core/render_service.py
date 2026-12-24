@@ -1554,6 +1554,9 @@ class RenderService:
         """
         try:
             callback(*values)
+        except RuntimeError as error:
+            if "deleted" not in str(error):  # (its window was closed meanwhile)
+                sys.excepthook(*sys.exc_info())
         except Exception:
             sys.excepthook(*sys.exc_info())
 

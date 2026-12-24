@@ -593,7 +593,8 @@ FEATURES: list[Feature] = [
         "Editar texto",
         "Cambiar, borrar o mover el texto del propio documento, como en Word",
         "editar pdf cambiar modificar corregir texto original párrafo palabra frase errata "
-        "error sustituir reemplazar borrar quitar eliminar mover escribir word",
+        "error sustituir reemplazar borrar quitar eliminar mover escribir word negrita "
+        "cursiva tamaño color letra",
     ),
     _f(
         "to_word",

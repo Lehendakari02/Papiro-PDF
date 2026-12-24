@@ -51,6 +51,7 @@ class Drawn:
     scale: float = 0.0  # text: page units for each unit of rise (0: not level)
     rise: float = 0.0  # text: the rise it is written with
     heights: tuple[float, ...] = ()  # a drawing: the heights of its points
+    follows: bool = False  # text: it goes on where the one before it ended
 
 
 @dataclass
@@ -87,6 +88,7 @@ def drawn(data: bytes, object_box: Callable[[bytes], Box | None]) -> list[Drawn]
     operands: list[bytes] = []
     first = None
     path_start, points, clips = None, [], False
+    follows = False
 
     def numbers(count: int) -> list[float]:
         if len(operands) < count:
@@ -134,6 +136,7 @@ def drawn(data: bytes, object_box: Callable[[bytes], Box | None]) -> list[Drawn]
             state.ctm = multiply(tuple(numbers(6)), state.ctm)
         elif op == b"BT":
             tm = tlm = IDENTITY
+            follows = False
         elif op == b"Tf":
             state.size = numbers(1)[0]
         elif op == b"TL":
@@ -145,13 +148,17 @@ def drawn(data: bytes, object_box: Callable[[bytes], Box | None]) -> list[Drawn]
             if op == b"TD":
                 state.leading = -y
             tm = tlm = multiply((1, 0, 0, 1, x, y), tlm)
+            follows = False
         elif op == b"Tm":
             tm = tlm = tuple(numbers(6))
+            follows = False
         elif op == b"T*":
             tm = tlm = multiply((1, 0, 0, 1, 0, -state.leading), tlm)
+            follows = False
         elif op in SHOW:
             if op in (b"'", b'"'):
                 tm = tlm = multiply((1, 0, 0, 1, 0, -state.leading), tlm)
+                follows = False
             whole = multiply(tm, state.ctm)
             level = abs(whole[2]) < 1e-3 * abs(whole[3] or 1) and whole[3] != 0
             x, y = _at(whole, 0, state.rise)
@@ -160,7 +167,10 @@ def drawn(data: bytes, object_box: Callable[[bytes], Box | None]) -> list[Drawn]
             size = abs(state.size * whole[3])
             box = (x, y - 0.25 * size, x, y + 0.75 * size)
             scale = whole[3] if level else 0.0
-            found.append(Drawn(TEXT, begin, end, box, state.ctm, scale, state.rise))
+            found.append(
+                Drawn(TEXT, begin, end, box, state.ctm, scale, state.rise, follows=follows)
+            )
+            follows = True
         elif op == b"Do":
             own = object_box(operands[-1]) if operands else None
             box = square(state.ctm, own) if own is not None else None

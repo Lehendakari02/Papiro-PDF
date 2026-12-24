@@ -1227,6 +1227,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "Las líneas se rehacen solas, con la misma letra, tamaño y color, y lo que hay "
             "debajo baja o sube para dejar el hueco justo. Si prefieres que no se mueva, "
             "quita la marca de «Mover lo de debajo».",
+            "La barra cambia el tamaño, la negrita, la cursiva y el color: de lo que tengas "
+            "seleccionado o, si no hay nada, de todo el párrafo.",
             "Para mover un párrafo, arrástralo. Para quitarlo, haz clic en él y pulsa "
             "«Borrar». Con el punto de la derecha lo haces más ancho o más estrecho.",
             "También funciona en las tablas (la fila crece si hace falta), en las listas y "
@@ -1257,7 +1259,7 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "certificado, al guardar la firma deja de valer.",
         ),
         "editar pdf cambiar palabra párrafo errata error fecha nombre modificar sustituir "
-        "reemplazar borrar quitar eliminar mover word",
+        "reemplazar borrar quitar eliminar mover word negrita cursiva tamaño color letra",
     ),
     "redact": (
         (

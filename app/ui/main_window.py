@@ -1571,7 +1571,7 @@ class MainWindow(QMainWindow):
         look = order.look
         if isinstance(order, EditParagraph) and not order.text:
             message = self.tr("Párrafo quitado. Deshacer (Ctrl+Z) lo devuelve.")
-        elif isinstance(order, EditParagraph) and order.text == order.old:
+        elif isinstance(order, EditParagraph) and order.only_moves:
             message = self.tr("Párrafo movido. Deshacer (Ctrl+Z) lo devuelve a su sitio.")
         elif look:
             message = self.tr(

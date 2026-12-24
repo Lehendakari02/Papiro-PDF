@@ -290,7 +290,7 @@ class ParagraphTool(QObject):
             return x - origin[0], y - origin[1]
 
         def keep(text: str) -> None:
-            if self._send(one, text, *by(), editor.width_chosen, editor.flow):
+            if self._send(one, text, *by(), editor.width_chosen, editor.flow, editor.formats):
                 self._leave_ghost(one, editor)
 
         editor.saved.connect(keep)
@@ -304,6 +304,7 @@ class ParagraphTool(QObject):
             editor.width_chosen = kept["width"]
             editor.edit.selectAll()
             editor.edit.insertPlainText(kept["text"])
+            editor.show_formats(kept["formats"])
             if kept["dx"] or kept["dy"]:
                 view._editor_moved(kept["dx"], kept["dy"])
                 editor._shift = (kept["dx"], kept["dy"])
@@ -369,9 +370,16 @@ class ParagraphTool(QObject):
     # ---- making the change --------------------------------------------------------------
 
     def _send(
-        self, one: PageParagraph, text: str, dx: float, dy: float, width: float, flow: bool
+        self,
+        one: PageParagraph,
+        text: str,
+        dx: float,
+        dy: float,
+        width: float,
+        flow: bool,
+        formats: tuple = (),
     ) -> bool:
-        order = paragraphs.edit_paragraph(one, text, dx, dy, width, flow)
+        order = paragraphs.edit_paragraph(one, text, dx, dy, width, flow, formats)
         if order is None or not self.view._do(order):
             return False
         if self.view._drafting is None:
@@ -382,6 +390,7 @@ class ParagraphTool(QObject):
                 "dx": dx,
                 "dy": dy,
                 "width": width,
+                "formats": formats,
             }
         return True
 
@@ -395,7 +404,9 @@ class ParagraphTool(QObject):
             return
         self._tried = self._ghost = None
         one = tried["paragraph"]
-        written = tried["text"] and (tried["text"] != one.text or tried["width"])
+        written = tried["text"] and (
+            tried["text"] != one.text or tried["width"] or tried["formats"]
+        )
         if written and self.view.note_panel is None and not self.view.rotation:
             self.open(one, kept=tried)
 

@@ -1977,8 +1977,8 @@ Notas de la Fase 5:
 |---|-------|-------------------|--------|
 | 6.1 | Corregir texto puntual | Cambio una palabra del documento y se ve natural | 🔶 hecho; falta tu prueba (`docs/pruebas-pendientes.md`, «Corregir texto») |
 | 6.1b | Arreglos de la revisión del código de las Fases 5 y 6 | «Buscar y tapar» tapa todas las apariciones; una foto del móvil se inserta derecha | 🔶 hecho; falta tu prueba (`docs/pruebas-pendientes.md`, «Revisión de las Fases 5 y 6») |
-| 6.2 | Editar texto por párrafos, como en Word (pedido por Julen el 24/12/2026: a un familiar suyo le faltaba editar, borrar y mover el texto) | Hago clic en un párrafo, escribo en la página, y lo de debajo se recoloca; lo arrastro y se mueve; lo borro y se cierra el hueco | 🔶 hecho; falta probarlo con PDF hechos con Word de verdad (`docs/pruebas-pendientes.md`, «Editar texto») |
-| 6.3 | Formato del párrafo en «Editar texto»: negrita, tamaño y color | Selecciono un título, lo pongo más grande y en negrita, y lo de debajo se recoloca | ⬜ |
+| 6.2 | Editar texto por párrafos, como en Word (pedido por Julen el 24/12/2026: a un familiar suyo le faltaba editar, borrar y mover el texto) | Hago clic en un párrafo, escribo en la página, y lo de debajo se recoloca; lo arrastro y se mueve; lo borro y se cierra el hueco | 🔶 hecho; falta tu prueba (`docs/pruebas-pendientes.md`, «Editar texto») |
+| 6.3 | Formato en «Editar texto»: negrita, cursiva, tamaño y color | Selecciono un título, lo pongo más grande y en negrita, y lo de debajo se recoloca | 🔶 hecho; falta tu prueba (`docs/pruebas-pendientes.md`, «Editar texto») |
 
 Notas de la Fase 6:
 - **6.2 Editar texto (24/12/2026)** (`core/paragraphs.py`, `core/page_flow.py`,
@@ -1993,6 +1993,18 @@ Notas de la Fase 6:
     párrafo justificado, centrado o a la derecha lo sigue siendo. Lo de debajo de la
     misma columna baja o sube; las filas de las tablas y los recuadros crecen; el pie
     de página no se mueve nunca. «Mover lo de debajo» se puede quitar (se recuerda).
+  - **PDF hechos con Word** (probado con uno real de 16 páginas; pruebas en
+    `tests/core/test_word_files.py`): Cambria dice medir el triple de lo que
+    miden sus letras, y al quitar una palabra el motor se llevaba letras de los
+    renglones vecinos. Pasaba también en «Corregir texto» y en **«Tapar datos»**
+    (borraba de más, nunca de menos). Todo lo que quite letras va dentro de
+    `font_heights.real_heights`. Además: la lista de medidas de una fuente puede
+    estar en otro objeto, los acentos pueden ir dibujados aparte, y los
+    subrayados y las notas no cuentan como dibujos de la página.
+  - **Formato (6.3):** la barra cambia tamaño, negrita, cursiva y color de lo
+    seleccionado, o de todo el párrafo si no hay nada seleccionado. La negrita y la cursiva
+    usan la letra del documento si la página ya la tiene; si no, la misma del ordenador o
+    la estándar más parecida (`paragraphs.Format`).
   - **Seguro:** se hace en el proceso ayudante, se comprueba que ninguna otra letra ha
     cambiado y, si algo falla, la página se queda como estaba y lo escrito vuelve al
     editor para no teclearlo otra vez.

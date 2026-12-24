@@ -8,7 +8,16 @@ import pytest
 
 from app.core import paragraphs, text_edit
 from app.core.commands import CommandError, command_from_dict
-from app.core.paragraphs import CENTRED, JUSTIFIED, LEFT, RIGHT, edit_paragraph, page_paragraphs
+from app.core.paragraphs import (
+    CENTRED,
+    JUSTIFIED,
+    LEFT,
+    RIGHT,
+    Format,
+    cleaned,
+    edit_paragraph,
+    page_paragraphs,
+)
 
 LONG = (
     "La duración del contrato será de cinco años desde la fecha de la firma. Llegado el "
@@ -365,3 +374,68 @@ def test_a_real_law(sample):
             assert new in texts(doc, 5)
             order.undo(doc)
             assert doc[5].get_text("words") == before
+
+
+# ---- another look ------------------------------------------------------------------
+
+
+def looks_of(doc) -> dict:
+    """What each word looks like: (bold, italics, size, colour)."""
+    found = {}
+    for block in doc[0].get_text("dict")["blocks"]:
+        for line in block["lines"]:
+            for span in line["spans"]:
+                for word in span["text"].split():
+                    found[word] = (
+                        "Bold" in span["font"],
+                        "Oblique" in span["font"] or "Italic" in span["font"],
+                        round(span["size"], 1),
+                        span["color"],
+                    )
+    return found
+
+
+def test_some_words_get_another_look():
+    doc = new_doc((LONG, 60, JUSTIFIED))
+    at = LONG.index("cinco años")
+    looks = (
+        Format(at, at + 10, bold=True, color=(1.0, 0.0, 0.0)),
+        Format(at, at + 5, italic=True),
+    )
+    order = change(doc, "La duración", LONG, formats=looks)
+    now = looks_of(doc)
+    assert now["cinco"] == (True, True, 11.0, 0xFF0000)
+    assert now["años"][:2] in ((True, False), (False, False))
+    assert now["contrato"] == (False, False, 11.0, 0)
+    assert texts(doc) == [LONG]
+    again = command_from_dict(json.loads(json.dumps(order.to_dict())))
+    assert again == order
+    order.undo(doc)
+    assert looks_of(doc)["cinco"] == (False, False, 11.0, 0)
+
+
+def test_a_bigger_title_makes_room():
+    doc = new_doc(("Un título", 40, CENTRED), (LONG, 60, JUSTIFIED))
+    title, below = found(doc, "Un título"), found(doc, "La duración")
+    change(doc, "Un título", "Un título", formats=(Format(0, 9, scale=2.0),))
+    now = found(doc, "Un título")
+    assert now.size == pytest.approx(22, abs=0.1)
+    assert now.box[1] == pytest.approx(title.box[1], abs=0.5), "it grows downwards"
+    middle = (title.box[0] + title.box[2]) / 2
+    assert (now.box[0] + now.box[2]) / 2 == pytest.approx(middle, abs=1), "still centred"
+    assert found(doc, "La duración").box[1] > below.box[1] + 8
+
+
+def test_bold_is_taken_away():
+    doc = pymupdf.open()
+    page = doc.new_page(width=400, height=200)
+    page.insert_text((50, 60), "Todo en negrita", fontsize=11, fontname="hebo")
+    change(doc, "Todo", "Todo en negrita", formats=(Format(8, 15, bold=False),))
+    now = looks_of(doc)
+    assert now["Todo"][0] and not now["negrita"][0]
+
+
+def test_the_looks_follow_the_letters_when_spaces_are_tidied():
+    raw = "  uno   dos tres "
+    (one,) = cleaned(raw, [Format(8, 11, bold=True)])
+    assert "uno dos tres"[one.start : one.end] == "dos"

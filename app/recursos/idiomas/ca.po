@@ -2899,6 +2899,10 @@ msgstr "Compte: és l'últim intent. Si el PIN no és correcte, la targeta es bl
 msgid "Cuidado: hay un programa. Ábrelo solo si confías en quien te envió el PDF."
 msgstr "Compte: hi ha un programa. Obre'l només si confies en qui t'ha enviat el PDF."
 
+#: app/ui/paragraph_editor.py
+msgid "Cursiva (Ctrl+I)"
+msgstr "Cursiva (Ctrl+I)"
+
 #: app/ui/signature_dialog.py
 msgid "Cursiva normal"
 msgstr "Cursiva normal"
@@ -3583,12 +3587,12 @@ msgstr "Editar les meves dades…"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "editar pdf cambiar modificar corregir texto original párrafo palabra frase errata error sustituir reemplazar borrar quitar eliminar mover escribir word"
-msgstr "editar pdf canviar modificar corregir text original paràgraf paraula frase errata error substituir reemplaçar esborrar treure eliminar moure escriure word"
+msgid "editar pdf cambiar modificar corregir texto original párrafo palabra frase errata error sustituir reemplazar borrar quitar eliminar mover escribir word negrita cursiva tamaño color letra"
+msgstr "editar pdf canviar modificar corregir text original paràgraf paraula frase errata error substituir reemplaçar esborrar treure eliminar moure escriure word negreta cursiva mida color lletra"
 
 #: app/ui/help_topics.py
-msgid "editar pdf cambiar palabra párrafo errata error fecha nombre modificar sustituir reemplazar borrar quitar eliminar mover word"
-msgstr "editar pdf canviar paraula paràgraf errata error data nom modificar substituir reemplaçar esborrar treure eliminar moure word"
+msgid "editar pdf cambiar palabra párrafo errata error fecha nombre modificar sustituir reemplazar borrar quitar eliminar mover word negrita cursiva tamaño color letra"
+msgstr "editar pdf canviar paraula paràgraf errata error data nom modificar substituir reemplaçar esborrar treure eliminar moure word negreta cursiva mida color lletra"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -6233,6 +6237,10 @@ msgstr "L'obren l'Adobe, l'Edge, el Chrome i qualsevol lector, i després es pot
 #: app/ui/command_palette.py
 msgid "La ayuda explica también lo que no tiene botón"
 msgstr "L'ajuda explica també el que no té botó"
+
+#: app/ui/help_topics.py
+msgid "La barra cambia el tamaño, la negrita, la cursiva y el color: de lo que tengas seleccionado o, si no hay nada, de todo el párrafo."
+msgstr "La barra canvia la mida, la negreta, la cursiva i el color: del que tinguis seleccionat o, si no hi ha res, de tot el paràgraf."
 
 #: app/ui/main_window.py
 msgid "La barra de favoritas está llena ({0}). Quita alguna con el botón derecho."
@@ -10883,6 +10891,7 @@ msgstr "Mida de la lletra"
 msgid "Tamaño de la letra de los campos nuevos"
 msgstr "Mida de la lletra dels camps nous"
 
+#: app/ui/paragraph_editor.py
 #: app/ui/text_editor.py
 msgid "Tamaño de la letra: {0}"
 msgstr "Mida de la lletra: {0}"
