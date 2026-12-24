@@ -26,6 +26,7 @@ to the page as it is shown (``OcrPage.matrix``).
 import math
 import multiprocessing
 import queue
+import re
 import sys
 import threading
 import time
@@ -38,11 +39,18 @@ from app.core.settings import Settings
 
 SPANISH = "spa"
 ENGLISH = "eng"
+CATALAN = "cat"
+BASQUE = "eus"
+GALICIAN = "glg"
+LANGUAGES = (SPANISH, ENGLISH, CATALAN, BASQUE, GALICIAN)
+# Basque is read with the Spanish file: the same letters, and Tesseract's own
+# file for Basque is far worse ("hamabost" comes out as "barnabozi").
+FILE_OF = {BASQUE: SPANISH}
 LANGUAGE = SPANISH  # the language a page is read in first
 # Which language the pages are read in (a setting): find it out page by page,
 # or always one.
 AUTOMATIC = "auto"
-CHOICES = (AUTOMATIC, SPANISH, ENGLISH)
+CHOICES = (AUTOMATIC, *LANGUAGES)
 LANGUAGE_SETTING = "reconocer_texto_idioma"
 MIN_DPI = 150
 MAX_DPI = 300
@@ -126,7 +134,7 @@ def tessdata_dir() -> Path:
 
 
 def has_language(language: str) -> bool:
-    return (tessdata_dir() / f"{language}.traineddata").is_file()
+    return (tessdata_dir() / f"{FILE_OF.get(language, language)}.traineddata").is_file()
 
 
 def missing_language(choice: str = AUTOMATIC) -> str | None:
@@ -208,7 +216,40 @@ were what when where which who will with would you your bill lading shipper cons
 notify port loading discharge vessel voyage freight goods carrier cargo weight gross net
 container containers packages description number date total invoice order received"""
 ENGLISH_WORDS = frozenset(_COMMON_ENGLISH.split())
-COMMON_WORDS = SPANISH_WORDS | ENGLISH_WORDS
+_COMMON_CATALAN = """a al als amb aquest aquesta aquests això cada com cal dels del des dia el els
+en entre és era són estan està ha han fins hi i jo la les li llei llur més mentre mes molt ni no o
+on per però perquè pel pels què qual quan que qui sense ser serà seu seva seus sobre també tot
+tots totes un una uns any anys altres article dret persones"""
+CATALAN_WORDS = frozenset(_COMMON_CATALAN.split())
+_COMMON_BASQUE = """eta da dira ez du dute dituzte ditu zen ziren izan izango bat bere beren hau
+hori horiek hauek edo ere baina egin egingo behar bezala arabera artean dela den diren duen duten
+dituen honen honetan hartan legea lege artikulua urte urteko eguna egun euskal herri bidez
+buruz arte beste guztiak guzti baino zer nor non gabe dago daude zaio epea dagokion"""
+BASQUE_WORDS = frozenset(_COMMON_BASQUE.split())
+_COMMON_GALICIAN = """a ao aos as á ás ata cada coa co cos coas como con cando da das de do dos e é
+el ela en entre era esta este foi ha han lle lles lei mais máis moi na nas nin no nos non o os
+ou outra outro para pero por porque que se segundo ser será sen sobre son seu súa seus súas tamén
+ten todo todos toda unha un unhas uns xa artigo ano anos día dereito"""
+GALICIAN_WORDS = frozenset(_COMMON_GALICIAN.split())
+WORDS_OF = {
+    SPANISH: SPANISH_WORDS,
+    ENGLISH: ENGLISH_WORDS,
+    CATALAN: CATALAN_WORDS,
+    BASQUE: BASQUE_WORDS,
+    GALICIAN: GALICIAN_WORDS,
+}
+# Lone letters are not enough to tell a page the right way up from noise.
+COMMON_WORDS = (
+    SPANISH_WORDS
+    | ENGLISH_WORDS
+    | {
+        word
+        for words in (CATALAN_WORDS, BASQUE_WORDS, GALICIAN_WORDS)
+        for word in words
+        if len(word) > 1
+    }
+)
+CLEARLY = 1.15  # so many times more words of another language, to change to it
 _EDGES = ".,;:()[]«»“”\"'¿?¡!-–—"
 
 
@@ -218,7 +259,7 @@ def _clean(words) -> list[str]:
 
 
 def quality(words, common: frozenset[str] = COMMON_WORDS) -> float:
-    """The share of the words read that are common Spanish or English words.
+    """The share of the words read that are common words of the languages known.
 
     A page read the wrong way up gives bits and symbols: it scores low.
     """
@@ -228,14 +269,22 @@ def quality(words, common: frozenset[str] = COMMON_WORDS) -> float:
     return sum(1 for text in words if text in common) / len(words)
 
 
-def language_of(words) -> str | None:
-    """Whether the words read look Spanish or English (None: cannot tell)."""
+def language_of(words, now: str | None = None) -> str | None:
+    """The language the words read look written in (None: cannot tell).
+
+    Spanish, Galician and Catalan share many words: with ``now``, the language
+    they were read in, another one has to win clearly."""
     words = _clean(words)
-    spanish = sum(1 for text in words if text in SPANISH_WORDS)
-    english = sum(1 for text in words if text in ENGLISH_WORDS)
-    if spanish == english:
-        return None
-    return ENGLISH if english > spanish else SPANISH
+    counts = {
+        language: sum(1 for text in words if text in common)
+        for language, common in WORDS_OF.items()
+    }
+    best = max(counts, key=counts.__getitem__)
+    if not counts[best] or sum(1 for count in counts.values() if count == counts[best]) > 1:
+        return now if now is not None and counts.get(now) == counts[best] else None
+    if now is not None and counts[best] < counts.get(now, 0) * CLEARLY + 1:
+        return now
+    return best
 
 
 def _dark_points(gray) -> list[tuple[int, int]]:
@@ -323,15 +372,22 @@ def _turned(gray, dpi: int, degrees: float):
     return picture, tuple(back)
 
 
+# The dot of the Catalan "l·l" is often read as a hyphen or an apostrophe.
+_GEMINATE = re.compile(r"(?<=[aeiouAEIOU][lL])[-'’.•](?=[lL][aeiouàèéíòóúAEIOU])")
+
+
 def _read_picture(picture, language: str = LANGUAGE) -> tuple[list[OcrWord], str]:
     """Run Tesseract on a colour picture: its words, and its text line by line."""
     import pymupdf
 
-    data = picture.pdfocr_tobytes(language=language, tessdata=str(tessdata_dir()))
+    file = FILE_OF.get(language, language)
+    data = picture.pdfocr_tobytes(language=file, tessdata=str(tessdata_dir()))
     with pymupdf.open("pdf", data) as read:
         found = read[0].get_text("words")
     words, lines, line, last = [], [], [], None
     for x0, y0, x1, y1, text, block, line_number, _ in found:
+        if language == CATALAN:
+            text = _GEMINATE.sub("·", text)
         words.append(OcrWord((x0, y0, x1, y1), text))
         if (block, line_number) != last and line:
             lines.append(" ".join(line))
@@ -349,7 +405,7 @@ def read_picture(
     """Straighten a grey picture of a page and read its words. Blocks for a while.
 
     ``choice`` is the language to read in, or ``AUTOMATIC``: read in ``first``
-    (Spanish if not given) and, if the words look like the other language,
+    (Spanish if not given) and, if the words look like another language,
     read again in that one.
     """
     if choice not in CHOICES:
@@ -373,10 +429,12 @@ def read_picture(
                 break  # read the right way up (or nothing to read)
         _, words, text, matrix, degrees, picture = best
         if automatic:
-            found = language_of(word.text for word in words)
-            if found is not None and found != language:
+            found = language_of((word.text for word in words), language)
+            if found is not None and found != language and has_language(found):
+                same_file = FILE_OF.get(found, found) == FILE_OF.get(language, language)
                 language = found  # read it again with the model of its language
-                words, text = _read_picture(picture, language)
+                if not same_file:
+                    words, text = _read_picture(picture, language)
     except OcrError:
         raise
     except Exception as exc:

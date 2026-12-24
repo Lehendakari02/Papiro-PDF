@@ -54,7 +54,7 @@ EXCLUDED_MODULES = [
 
 # Files the program reads while running; they keep the same path inside it.
 DATA_FOLDERS = [
-    "app/recursos/tessdata",  # Spanish and English language files for text recognition
+    "app/recursos/tessdata",  # the language files for text recognition
     "app/recursos/interfaz",  # small pictures of the interface
     "app/recursos/letras",  # the font of the arrows and symbols written on the pages
     "app/recursos/idiomas",  # the interface in other languages (English…)

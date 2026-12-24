@@ -3203,7 +3203,7 @@ sus palabras en el buscador de funciones y sus textos en los cinco idiomas.
 | H.6 | Cambiar el índice del documento: añadir, renombrar, mover, anidar y quitar apartados, también los que ya traía | Un PDF sin índice sale con el suyo, y Adobe lo enseña | 🔶 hecho (ver notas de H.6); falta verlo en Adobe |
 | H.7 | Resaltar una zona en páginas escaneadas sin reconocer antes el texto | Paso el rotulador por una línea de un escaneo y queda marcada | 🔶 hecho (ver notas de H.7) |
 | H.8 | Partir en dos los escaneos a doble página | Un libro escaneado de dos en dos queda página a página, en orden | 🔶 hecho (ver notas de H.8) |
-| H.9 | Reconocer texto en catalán, euskera y gallego (hoy, español e inglés); antes, mirar cuánto ocupan y si se descargan solo cuando se piden, como en «Traducir» | Un escaneado en euskera se puede buscar | ⬜ |
+| H.9 | Reconocer texto en catalán, euskera y gallego (antes, español e inglés) | Un escaneado en euskera se puede buscar | 🔶 hecho (ver notas de H.9) |
 | H.10 | «Unir» acepta también fotos, Word y lo demás que abre el programa; «Nuevo PDF en blanco»; cursiva en los cuadros de texto | Uno un Word, dos fotos y un PDF de una vez | ⬜ |
 | **Bloque 3** | **Oficina** | | |
 | H.11 | Pasar tablas a Excel (`openpyxl` ya está en el programa) | La tabla de un PDF sale en Excel con sus filas, columnas y números | ⬜ |
@@ -3283,6 +3283,14 @@ Notas de la revisión:
     vez, así que no pierde calidad ni engorda el archivo. Las notas van con su mitad.
   - **Cuidado al tocarlo:** cada mitad sigue teniendo dentro la otra, sin verse. Por eso las dos
     llevan la marca `/LectorPDFHalf`, y «Tapar datos» en una tapa también lo mismo en la otra.
+- **H.9 (reconocer catalán, euskera y gallego)** (`core/ocr.py`, `LANGUAGES`, `FILE_OF`):
+  - El programa averigua solo el idioma de cada página entre los cinco, o se fija uno en
+    Ajustes → General. Un idioma parecido (gallego y español) solo gana si gana con claridad.
+  - Van dentro del programa, sin descargas: el catalán ocupa 1,1 MB y el gallego 2,4 MB.
+  - El euskera se lee con el archivo del español. El de Tesseract para euskera (4,9 MB) lee
+    mucho peor: «hamabost» salía «barnabozi» en una página limpia, y con el del español salen
+    bien todas las palabras de la prueba.
+  - El punto de la «l·l» catalana salía como guion o apóstrofo: se corrige al leer.
 - **Se dejan fuera** pasar a PowerPoint y una impresora virtual. Leer en voz alta, medir,
   lo que funciona en línea y la IA ya estaban descartados (`docs/producto.md`, sección 6).
 - No salieron huecos grandes en firma, formularios ni organizar páginas, comparando

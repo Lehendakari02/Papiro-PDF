@@ -629,7 +629,7 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         ),
         (
             "La página se sigue viendo igual: el texto va invisible encima.",
-            "Lee español e inglés: cada página en el idioma en que está escrita.",
+            "Lee español, inglés, catalán, euskera y gallego: cada página en su idioma.",
             "Todo se hace en tu ordenador.",
         ),
         "ocr escaneado escanear foto imagen sin texto",
@@ -1578,21 +1578,23 @@ _EXTRA: list[Topic] = [
     Topic(
         "ocr_language",
         Mode.STUDY.value,
-        "Reconocer texto en inglés",
-        "Los escaneados en inglés (cartas, contratos, facturas) se leen en inglés.",
+        "Reconocer texto en otros idiomas",
+        "Los escaneados se leen en español, inglés, catalán, euskera o gallego.",
         (
             "Pulsa «Reconocer texto» como siempre: el programa mira en qué idioma está "
-            "cada página y la lee en español o en inglés.",
+            "cada página y la lee con las letras y palabras de ese idioma.",
             "Después busca, subraya y copia como en cualquier documento.",
             "Si tus escaneados están siempre en un idioma, fíjalo en Ajustes → General → "
             "Documentos escaneados → «Idioma del texto».",
         ),
         (
-            "Un documento con páginas en los dos idiomas sale bien: cada página va aparte.",
-            "Si un escaneado en inglés trae un texto malo de otro programa, usa «Volver a "
-            "reconocer texto».",
+            "Un documento con páginas en varios idiomas sale bien: cada página va aparte.",
+            "Si una página corta sale en el idioma que no es, fija el idioma en los ajustes y usa "
+            "«Volver a reconocer texto».",
+            "Si un escaneado trae un texto malo de otro programa, usa «Volver a reconocer texto».",
         ),
-        "inglés english idioma lengua conocimiento de embarque bill of lading manifiesto "
+        "inglés english catalán català valenciano euskera euskara vasco gallego galego idioma "
+        "lengua conocimiento de embarque bill of lading manifiesto "
         "manifest naviera consignataria factura extranjera ocr escaneado",
         feature="ocr",
     ),

@@ -2787,12 +2787,12 @@ msgid "Con varios perfiles, «Mis datos» ofrece rellenar con cada uno: eliges c
 msgstr "Amb diversos perfils, «Les meves dades» ofereix emplenar amb cadascun: tries amb quins s'emplena el formulari."
 
 #: app/ui/settings_dialog.py
-msgid "Con «Español o inglés» cada página se lee en el idioma en que está escrita: una carta en español, un contrato en inglés."
-msgstr "Amb «Espanyol o anglès» cada pàgina es llegeix en l'idioma en què està escrita: una carta en espanyol, un contracte en anglès."
-
-#: app/ui/settings_dialog.py
 msgid "Con «Guardar solo» activado, al cerrar también se guarda sin preguntar."
 msgstr "Amb «Desar sol» activat, en tancar també es desa sense preguntar."
+
+#: app/ui/settings_dialog.py
+msgid "Con «Lo averigua solo» cada página se lee en el idioma en que está escrita: español, inglés, catalán, euskera o gallego."
+msgstr "Amb «Ho esbrina sol» cada pàgina es llegeix en l’idioma en què està escrita: espanyol, anglès, català, basc o gallec."
 
 #: app/ui/help_topics.py
 msgid "Con «Mis datos» rellenas tu DNI y tu dirección en un formulario de una vez."
@@ -5382,6 +5382,10 @@ msgid "fallo error problema informe"
 msgstr "fallada error problema informe"
 
 #: app/ui/main_window.py
+msgid "Falta el archivo de ese idioma. Vuelve a instalar el programa o elige otro en Ajustes → General."
+msgstr "Falta el fitxer d’aquest idioma. Torna a instal·lar el programa o tria’n un altre a Configuració → General."
+
+#: app/ui/main_window.py
 msgid "Falta el archivo del idioma español. Vuelve a instalar el programa."
 msgstr "Falta el fitxer de l'idioma castellà. Torna a instal·lar el programa."
 
@@ -6458,8 +6462,8 @@ msgid "Inglés"
 msgstr "Anglès"
 
 #: app/ui/help_topics.py
-msgid "inglés english idioma lengua conocimiento de embarque bill of lading manifiesto manifest naviera consignataria factura extranjera ocr escaneado"
-msgstr "anglès english idioma llengua coneixement d'embarcament bill of lading manifest naviliera consignatària factura estrangera ocr escanejat"
+msgid "inglés english catalán català valenciano euskera euskara vasco gallego galego idioma lengua conocimiento de embarque bill of lading manifiesto manifest naviera consignataria factura extranjera ocr escaneado"
+msgstr "anglès english català valencià basc èuscar euskara gallec idioma llengua coneixement d’embarcament bill of lading manifest naviera consignatària factura estrangera ocr escanejat"
 
 #: app/ui/main_window.py
 msgid "Iniciales"
@@ -6970,8 +6974,8 @@ msgid "Lector de pantalla (VoiceOver)"
 msgstr "Lector de pantalla (VoiceOver)"
 
 #: app/ui/help_topics.py
-msgid "Lee español e inglés: cada página en el idioma en que está escrita."
-msgstr "Llegeix castellà i anglès: cada pàgina en l'idioma en què està escrita."
+msgid "Lee español, inglés, catalán, euskera y gallego: cada página en su idioma."
+msgstr "Llegeix espanyol, anglès, català, basc i gallec: cada pàgina en el seu idioma."
 
 #: app/ui/ocr_banner.py
 msgid "Lee las letras de las páginas escaneadas para poder buscar, subrayar y copiar. Se hace en tu ordenador; la página se sigue viendo igual."
@@ -7118,6 +7122,10 @@ msgstr "A punt per enviar: «{0}» ({1})."
 #: app/ui/main_window.py
 msgid "Llave { }"
 msgstr "Clau { }"
+
+#: app/ui/settings_dialog.py
+msgid "Lo averigua solo, página a página"
+msgstr "Ho esbrina sol, pàgina a pàgina"
 
 #: app/ui/help_topics.py
 msgid "Lo copiado sale como texto seguido: las líneas de un párrafo se unen y las palabras partidas con guion vuelven a estar enteras."
@@ -7272,8 +7280,8 @@ msgid "Los enlaces a webs y a páginas funcionan en cualquier lector. Los que va
 msgstr "Els enllaços a webs i a pàgines funcionen en qualsevol lector. Els que van a un altre document, a Adobe; els navegadors (Edge, Chrome) solen bloquejar-los."
 
 #: app/ui/help_topics.py
-msgid "Los escaneados en inglés (cartas, contratos, facturas) se leen en inglés."
-msgstr "Els escanejats en anglès (cartes, contractes, factures) es llegeixen en anglès."
+msgid "Los escaneados se leen en español, inglés, catalán, euskera o gallego."
+msgstr "Els escanejats es llegeixen en espanyol, anglès, català, basc o gallec."
 
 #: app/ui/help_topics.py
 msgid "Los idiomas descargados se pueden borrar en Ajustes → General → Traducir."
@@ -9660,8 +9668,8 @@ msgid "Pulsa «Quitar páginas en blanco»: el programa mira todas las páginas 
 msgstr "Prem «Treure pàgines en blanc»: el programa mira totes les pàgines i diu quines estan en blanc."
 
 #: app/ui/help_topics.py
-msgid "Pulsa «Reconocer texto» como siempre: el programa mira en qué idioma está cada página y la lee en español o en inglés."
-msgstr "Prem «Reconèixer el text» com sempre: el programa mira en quin idioma està cada pàgina i la llegeix en castellà o en anglès."
+msgid "Pulsa «Reconocer texto» como siempre: el programa mira en qué idioma está cada página y la lee con las letras y palabras de ese idioma."
+msgstr "Prem «Reconèixer el text» com sempre: el programa mira en quin idioma està cada pàgina i la llegeix amb les lletres i paraules d’aquell idioma."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Recortar páginas»."
@@ -10215,8 +10223,8 @@ msgid "Reconocer texto"
 msgstr "Reconèixer el text"
 
 #: app/ui/help_topics.py
-msgid "Reconocer texto en inglés"
-msgstr "Reconèixer text en anglès"
+msgid "Reconocer texto en otros idiomas"
+msgstr "Reconèixer text en altres idiomes"
 
 #: app/ui/features.py
 msgid "Reconocer texto, ver al lado, poner una imagen, enlazar, carpeta de documentos, márgenes y hojas"
@@ -11242,12 +11250,16 @@ msgid "Si un DNI, un CIF o un IBAN no cuadra (una cifra mal escrita), te avisa a
 msgstr "Si un DNI, un CIF o un IBAN no quadra (una xifra mal escrita), t'avisa en escriure'l. Es desa igual."
 
 #: app/ui/help_topics.py
-msgid "Si un escaneado en inglés trae un texto malo de otro programa, usa «Volver a reconocer texto»."
-msgstr "Si un escanejat en anglès porta un text dolent d'un altre programa, fes servir «Tornar a reconèixer el text»."
+msgid "Si un escaneado trae un texto malo de otro programa, usa «Volver a reconocer texto»."
+msgstr "Si un escanejat porta un text dolent d’un altre programa, fes servir «Tornar a reconèixer text»."
 
 #: app/ui/help_topics.py
 msgid "Si un formulario sale en blanco o solo dice «Please wait…», está hecho con Adobe LiveCycle (se llaman formularios XFA). Te lo avisa una franja arriba."
 msgstr "Si un formulari surt en blanc o només diu «Please wait…», està fet amb Adobe LiveCycle (s'anomenen formularis XFA). Te n'avisa una franja a dalt."
+
+#: app/ui/help_topics.py
+msgid "Si una página corta sale en el idioma que no es, fija el idioma en los ajustes y usa «Volver a reconocer texto»."
+msgstr "Si una pàgina curta surt en l’idioma que no és, fixa l’idioma a la configuració i fes servir «Tornar a reconèixer text»."
 
 #: app/ui/help_topics.py
 msgid "Si ya llevas un registro en papel, escribe ahí el número por el que vas."
@@ -11362,6 +11374,10 @@ msgid "Solo cambia lo que ves: el PDF y lo que se imprime no cambian."
 msgstr "Només canvia el que veus: el PDF i el que s'imprimeix no canvien."
 
 #: app/ui/settings_dialog.py
+msgid "Solo catalán"
+msgstr "Només català"
+
+#: app/ui/settings_dialog.py
 msgid "Solo con lápices que notan la presión. Sin esto, todo el trazo tiene el grosor elegido."
 msgstr "Només amb llapis que noten la pressió. Sense això, tot el traç té el gruix triat."
 
@@ -11385,6 +11401,14 @@ msgstr "Només castellà"
 #: app/ui/margin_dialog.py
 msgid "Solo esta página ({0})"
 msgstr "Només aquesta pàgina ({0})"
+
+#: app/ui/settings_dialog.py
+msgid "Solo euskera"
+msgstr "Només basc"
+
+#: app/ui/settings_dialog.py
+msgid "Solo gallego"
+msgstr "Només gallec"
 
 #: app/ui/settings_dialog.py
 msgid "Solo iconos (más sitio para el documento)"
@@ -12083,8 +12107,8 @@ msgid "Un clic te lleva a su sitio."
 msgstr "Un clic et porta al seu lloc."
 
 #: app/ui/help_topics.py
-msgid "Un documento con páginas en los dos idiomas sale bien: cada página va aparte."
-msgstr "Un document amb pàgines en els dos idiomes surt bé: cada pàgina va a part."
+msgid "Un documento con páginas en varios idiomas sale bien: cada página va aparte."
+msgstr "Un document amb pàgines en diversos idiomes surt bé: cada pàgina va a part."
 
 #: app/ui/organize_dialogs.py
 msgid "Un documento de &Word (.docx) para editarlo"

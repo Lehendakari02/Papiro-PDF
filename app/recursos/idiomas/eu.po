@@ -2787,12 +2787,12 @@ msgid "Con varios perfiles, «Mis datos» ofrece rellenar con cada uno: eliges c
 msgstr "Hainbat profilekin, «Nire datuak» aukerak bakoitzarekin betetzea eskaintzen du: inprimakia zeintzuekin betetzen den aukeratzen duzu."
 
 #: app/ui/settings_dialog.py
-msgid "Con «Español o inglés» cada página se lee en el idioma en que está escrita: una carta en español, un contrato en inglés."
-msgstr "«Gaztelania edo ingelesa» aukerarekin, orrialde bakoitza idatzita dagoen hizkuntzan irakurtzen da: gutun bat gaztelaniaz, kontratu bat ingelesez."
-
-#: app/ui/settings_dialog.py
 msgid "Con «Guardar solo» activado, al cerrar también se guarda sin preguntar."
 msgstr "«Gorde bakarrik» aktibatuta, ixtean ere galdetu gabe gordetzen da."
+
+#: app/ui/settings_dialog.py
+msgid "Con «Lo averigua solo» cada página se lee en el idioma en que está escrita: español, inglés, catalán, euskera o gallego."
+msgstr "«Bere kabuz asmatzen du» aukerarekin, orrialde bakoitza idatzita dagoen hizkuntzan irakurtzen da: gaztelania, ingelesa, katalana, euskara edo galegoa."
 
 #: app/ui/help_topics.py
 msgid "Con «Mis datos» rellenas tu DNI y tu dirección en un formulario de una vez."
@@ -5382,6 +5382,10 @@ msgid "fallo error problema informe"
 msgstr "hutsegite errore arazo txosten"
 
 #: app/ui/main_window.py
+msgid "Falta el archivo de ese idioma. Vuelve a instalar el programa o elige otro en Ajustes → General."
+msgstr "Hizkuntza horren fitxategia falta da. Instalatu berriro programa edo aukeratu beste bat Ezarpenak → Orokorra atalean."
+
+#: app/ui/main_window.py
 msgid "Falta el archivo del idioma español. Vuelve a instalar el programa."
 msgstr "Gaztelaniaren hizkuntza-fitxategia falta da. Instalatu berriro programa."
 
@@ -6458,8 +6462,8 @@ msgid "Inglés"
 msgstr "Ingelesa"
 
 #: app/ui/help_topics.py
-msgid "inglés english idioma lengua conocimiento de embarque bill of lading manifiesto manifest naviera consignataria factura extranjera ocr escaneado"
-msgstr "ingeles english hizkuntza ontziratze-ezagutza bill of lading manifestu manifest itsas konpainia kontsignatario atzerriko faktura ocr eskaneatu"
+msgid "inglés english catalán català valenciano euskera euskara vasco gallego galego idioma lengua conocimiento de embarque bill of lading manifiesto manifest naviera consignataria factura extranjera ocr escaneado"
+msgstr "ingelesa english katalana valentziera euskara galegoa hizkuntza ontziratze-agiria bill of lading manifestua ontzi-enpresa faktura atzerritarra ocr eskaneatua"
 
 #: app/ui/main_window.py
 msgid "Iniciales"
@@ -6970,8 +6974,8 @@ msgid "Lector de pantalla (VoiceOver)"
 msgstr "Pantaila-irakurgailua (VoiceOver)"
 
 #: app/ui/help_topics.py
-msgid "Lee español e inglés: cada página en el idioma en que está escrita."
-msgstr "Gaztelania eta ingelesa irakurtzen ditu: orrialde bakoitza idatzita dagoen hizkuntzan."
+msgid "Lee español, inglés, catalán, euskera y gallego: cada página en su idioma."
+msgstr "Gaztelania, ingelesa, katalana, euskara eta galegoa irakurtzen ditu: orrialde bakoitza bere hizkuntzan."
 
 #: app/ui/ocr_banner.py
 msgid "Lee las letras de las páginas escaneadas para poder buscar, subrayar y copiar. Se hace en tu ordenador; la página se sigue viendo igual."
@@ -7118,6 +7122,10 @@ msgstr "Bidaltzeko prest: «{0}» ({1})."
 #: app/ui/main_window.py
 msgid "Llave { }"
 msgstr "Giltza { }"
+
+#: app/ui/settings_dialog.py
+msgid "Lo averigua solo, página a página"
+msgstr "Bere kabuz asmatzen du, orrialdez orrialde"
 
 #: app/ui/help_topics.py
 msgid "Lo copiado sale como texto seguido: las líneas de un párrafo se unen y las palabras partidas con guion vuelven a estar enteras."
@@ -7272,8 +7280,8 @@ msgid "Los enlaces a webs y a páginas funcionan en cualquier lector. Los que va
 msgstr "Webguneetarako eta orrialdeetarako estekek edozein irakurgailutan funtzionatzen dute. Beste dokumentu baterakoek, Adoben; nabigatzaileek (Edge, Chrome) blokeatu egin ohi dituzte."
 
 #: app/ui/help_topics.py
-msgid "Los escaneados en inglés (cartas, contratos, facturas) se leen en inglés."
-msgstr "Ingelesezko eskaneatuak (gutunak, kontratuak, fakturak) ingelesez irakurtzen dira."
+msgid "Los escaneados se leen en español, inglés, catalán, euskera o gallego."
+msgstr "Eskaneatuak gaztelaniaz, ingelesez, katalanez, euskaraz edo galegoz irakurtzen dira."
 
 #: app/ui/help_topics.py
 msgid "Los idiomas descargados se pueden borrar en Ajustes → General → Traducir."
@@ -9660,8 +9668,8 @@ msgid "Pulsa «Quitar páginas en blanco»: el programa mira todas las páginas 
 msgstr "Sakatu «Kendu orrialde zuriak»: programak orrialde guztiak begiratzen ditu eta zein dauden zuri esaten du."
 
 #: app/ui/help_topics.py
-msgid "Pulsa «Reconocer texto» como siempre: el programa mira en qué idioma está cada página y la lee en español o en inglés."
-msgstr "Sakatu «Ezagutu testua» beti bezala: programak orrialde bakoitza zein hizkuntzatan dagoen begiratzen du eta gaztelaniaz edo ingelesez irakurtzen du."
+msgid "Pulsa «Reconocer texto» como siempre: el programa mira en qué idioma está cada página y la lee con las letras y palabras de ese idioma."
+msgstr "Sakatu «Ezagutu testua» beti bezala: programak orrialde bakoitza zein hizkuntzatan dagoen begiratzen du, eta hizkuntza horretako letra eta hitzekin irakurtzen du."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Recortar páginas»."
@@ -10215,8 +10223,8 @@ msgid "Reconocer texto"
 msgstr "Ezagutu testua"
 
 #: app/ui/help_topics.py
-msgid "Reconocer texto en inglés"
-msgstr "Ezagutu testua ingelesez"
+msgid "Reconocer texto en otros idiomas"
+msgstr "Testua beste hizkuntza batzuetan ezagutu"
 
 #: app/ui/features.py
 msgid "Reconocer texto, ver al lado, poner una imagen, enlazar, carpeta de documentos, márgenes y hojas"
@@ -11242,12 +11250,16 @@ msgid "Si un DNI, un CIF o un IBAN no cuadra (una cifra mal escrita), te avisa a
 msgstr "NAN, IFK edo IBAN bat bat ez badator (gaizki idatzitako zifra bat), idaztean abisatzen dizu. Berdin gordetzen da."
 
 #: app/ui/help_topics.py
-msgid "Si un escaneado en inglés trae un texto malo de otro programa, usa «Volver a reconocer texto»."
-msgstr "Ingelesezko eskaneatu batek beste programa bateko testu txarra badakar, erabili «Ezagutu testua berriro»."
+msgid "Si un escaneado trae un texto malo de otro programa, usa «Volver a reconocer texto»."
+msgstr "Eskaneatu batek beste programa bateko testu txarra badakar, erabili «Ezagutu testua berriro»."
 
 #: app/ui/help_topics.py
 msgid "Si un formulario sale en blanco o solo dice «Please wait…», está hecho con Adobe LiveCycle (se llaman formularios XFA). Te lo avisa una franja arriba."
 msgstr "Inprimaki bat zuri ateratzen bada edo «Please wait…» bakarrik esaten badu, Adobe LiveCycle-rekin egina dago (XFA inprimakiak deitzen dira). Goiko marra batek abisatzen dizu."
+
+#: app/ui/help_topics.py
+msgid "Si una página corta sale en el idioma que no es, fija el idioma en los ajustes y usa «Volver a reconocer texto»."
+msgstr "Orrialde labur bat okerreko hizkuntzan irakurtzen bada, finkatu hizkuntza ezarpenetan eta erabili «Ezagutu testua berriro»."
 
 #: app/ui/help_topics.py
 msgid "Si ya llevas un registro en papel, escribe ahí el número por el que vas."
@@ -11362,6 +11374,10 @@ msgid "Solo cambia lo que ves: el PDF y lo que se imprime no cambian."
 msgstr "Ikusten duzuna bakarrik aldatzen du: PDFa eta inprimatzen dena ez dira aldatzen."
 
 #: app/ui/settings_dialog.py
+msgid "Solo catalán"
+msgstr "Katalana bakarrik"
+
+#: app/ui/settings_dialog.py
 msgid "Solo con lápices que notan la presión. Sin esto, todo el trazo tiene el grosor elegido."
 msgstr "Presioa nabaritzen duten arkatzekin bakarrik. Hau gabe, trazu osoak aukeratutako lodiera du."
 
@@ -11385,6 +11401,14 @@ msgstr "Gaztelania bakarrik"
 #: app/ui/margin_dialog.py
 msgid "Solo esta página ({0})"
 msgstr "Orrialde hau bakarrik ({0})"
+
+#: app/ui/settings_dialog.py
+msgid "Solo euskera"
+msgstr "Euskara bakarrik"
+
+#: app/ui/settings_dialog.py
+msgid "Solo gallego"
+msgstr "Galegoa bakarrik"
 
 #: app/ui/settings_dialog.py
 msgid "Solo iconos (más sitio para el documento)"
@@ -12083,8 +12107,8 @@ msgid "Un clic te lleva a su sitio."
 msgstr "Klik batek bere lekura eramaten zaitu."
 
 #: app/ui/help_topics.py
-msgid "Un documento con páginas en los dos idiomas sale bien: cada página va aparte."
-msgstr "Bi hizkuntzetako orrialdeak dituen dokumentu bat ondo ateratzen da: orrialde bakoitza bere aldetik doa."
+msgid "Un documento con páginas en varios idiomas sale bien: cada página va aparte."
+msgstr "Hizkuntza batean baino gehiagotan dauden orrialdeak dituen dokumentua ondo ateratzen da: orrialde bakoitza bere aldetik doa."
 
 #: app/ui/organize_dialogs.py
 msgid "Un documento de &Word (.docx) para editarlo"

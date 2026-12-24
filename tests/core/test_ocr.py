@@ -298,3 +298,70 @@ def test_without_the_english_file_pages_are_read_in_spanish(sample, monkeypatch)
         assert result.language == ocr.SPANISH
         with pytest.raises(OcrError):
             recognize_page(doc[0], choice=ocr.ENGLISH)
+
+
+# ---- Catalan, Basque and Galician -------------------------------------------
+
+OTHER_LANGUAGES = {
+    ocr.CATALAN: (
+        "Aquest ajuntament ha acordat que les persones interessades puguin presentar les seves "
+        "al·legacions en un termini de quinze dies. La sol·licitud s'ha de fer amb el "
+        "formulari que és a disposició de tothom a la seu de l'administració, i també per "
+        "correu. Els documents han de ser originals o còpies, però no cal que siguin nous.",
+        ("Aquest", "però", "també", "sol·licitud", "administració"),
+    ),
+    ocr.BASQUE: (
+        "Udalak erabaki du interesdunek hamabost eguneko epea izango dutela beren alegazioak "
+        "aurkezteko. Eskaera formularioarekin egin behar da, eta hori administrazioaren egoitzan "
+        "dago guztientzat. Agiriak jatorrizkoak edo kopiak izan daitezke, baina ez dira berriak "
+        "izan behar. Lege honen arabera, epea amaitu ondoren ez da eskaerarik onartuko.",
+        ("Udalak", "erabaki", "hamabost", "guztientzat.", "eskaerarik"),
+    ),
+    ocr.GALICIAN: (
+        "O concello acordou que as persoas interesadas poidan presentar as súas alegacións nun "
+        "prazo de quince días. A solicitude debe facerse co formulario que está á disposición de "
+        "todos na sede da administración, e tamén por correo. Os documentos poden ser orixinais "
+        "ou copias, pero non é necesario que sexan novos. Unha vez rematado o prazo, xa non se "
+        "admitirá ningunha solicitude.",
+        ("concello", "alegacións", "tamén", "orixinais", "ningunha"),
+    ),
+}
+
+
+def scan_of(text):
+    """The text as a scanned page (only the picture of it)."""
+    with pymupdf.open() as doc:
+        page = doc.new_page(width=595, height=842)
+        page.insert_htmlbox((60, 60, 535, 700), f"<p style='font-size:13px'>{text}</p>")
+        return page.get_pixmap(dpi=200, colorspace=pymupdf.csGRAY, alpha=False)
+
+
+@pytest.mark.parametrize("language", OTHER_LANGUAGES)
+@pytest.mark.parametrize("first", [None, ocr.ENGLISH])
+def test_each_page_is_read_in_its_own_language(language, first):
+    text, expected = OTHER_LANGUAGES[language]
+    result = ocr.read_picture(scan_of(text), 200, first=first)
+    assert result.language == language
+    for word in expected:
+        assert word in result.text, f"{word!r} was not read"
+
+
+@pytest.mark.parametrize("language", [ocr.CATALAN, ocr.GALICIAN])
+def test_the_other_language_files_are_the_published_ones(language):
+    data = (ocr.tessdata_dir() / f"{language}.traineddata").read_bytes()
+    readme = (ocr.tessdata_dir() / "LEEME.md").read_text(encoding="utf-8")
+    assert hashlib.sha256(data).hexdigest() in readme
+
+
+def test_a_doubtful_page_stays_in_the_language_it_was_read_in():
+    shared = ["de", "que", "se", "por", "para", "entre"]  # both Spanish and Galician
+    assert ocr.language_of(shared, ocr.SPANISH) == ocr.SPANISH
+    assert ocr.language_of(shared, ocr.GALICIAN) == ocr.GALICIAN
+
+
+def test_without_the_file_of_a_language_the_page_is_still_read(monkeypatch):
+    real = ocr.has_language
+    monkeypatch.setattr(ocr, "has_language", lambda code: code != ocr.GALICIAN and real(code))
+    result = ocr.read_picture(scan_of(OTHER_LANGUAGES[ocr.GALICIAN][0]), 200)
+    assert result.language == ocr.SPANISH and result.words
+    assert ocr.missing_language() is None, "nothing the automatic choice cannot do without"
