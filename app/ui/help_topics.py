@@ -490,6 +490,9 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         ),
         (
             "Con el rotulador en la mano, doble clic resalta una palabra.",
+            "En una página escaneada, pasa el rotulador por encima de los renglones: se marcan "
+            "aunque no haya texto que seleccionar. Con Ctrl, también sobre una imagen dentro de "
+            "un texto.",
             "También resalta lo que tú has escrito en la página, como si fuera del documento.",
             "Para cambiar el color de algo ya resaltado, haz clic en él y elige otro en "
             "la barra pequeña que sale.",

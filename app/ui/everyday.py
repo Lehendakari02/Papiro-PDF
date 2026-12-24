@@ -87,7 +87,9 @@ REQUESTS = {
         "Everyday", "enviar pdf; mandar por correo; mandar por email; enviar por gmail"
     ),
     "highlight": QT_TRANSLATE_NOOP(
-        "Everyday", "marcar texto; subrayar con rotulador; subrayar en amarillo; pintar texto"
+        "Everyday",
+        "marcar texto; subrayar con rotulador; subrayar en amarillo; pintar texto; "
+        "marcar en un escaneado; resaltar sin reconocer texto",
     ),
     "strikeout": QT_TRANSLATE_NOOP("Everyday", "tachar texto; tachar palabra; ponerle una raya"),
     "note": QT_TRANSLATE_NOOP(

@@ -554,6 +554,10 @@ msgstr "(tria un apartat de l'índex)"
 msgid "(Sin sugerencias)"
 msgstr "(Sense suggeriments)"
 
+#: app/ui/main_window.py
+msgid "(sobre una imagen: míralo en la página)"
+msgstr "(sobre una imatge: mira-ho a la pàgina)"
+
 #: app/ui/settings_dialog.py
 msgid "(Todavía ninguna)"
 msgstr "(Encara cap)"
@@ -4583,6 +4587,10 @@ msgstr "En una casella, «sí», «x» o «1» la marquen; buit o «no» la deix
 msgid "En una página escaneada no hay texto que copiar: primero «Reconocer texto» (modo Anotar)."
 msgstr "En una pàgina escanejada no hi ha text per copiar: primer «Reconèixer el text» (mode Anotar)."
 
+#: app/ui/help_topics.py
+msgid "En una página escaneada, pasa el rotulador por encima de los renglones: se marcan aunque no haya texto que seleccionar. Con Ctrl, también sobre una imagen dentro de un texto."
+msgstr "En una pàgina escanejada, passa el retolador per sobre dels renglons: es marquen encara que no hi hagi text per seleccionar. Amb Ctrl, també sobre una imatge dins d'un text."
+
 #: app/ui/print_dialog.py
 msgid "En {0} hojas de papel."
 msgstr "En {0} fulls de paper."
@@ -7334,6 +7342,10 @@ msgstr "Marca al text: es canvia pel valor de la columna"
 msgid "Marca «Numerar las páginas» y elige dónde va el número y cómo se escribe, por ejemplo «Página 1 de 12»."
 msgstr "Marca «Numerar les pàgines» i tria on va el número i com s'escriu, per exemple «Pàgina 1 de 12»."
 
+#: app/ui/main_window.py
+msgid "Marcado sobre la imagen. Para marcar palabra a palabra y poder buscar, usa «Reconocer texto»."
+msgstr "Marcat sobre la imatge. Per marcar paraula a paraula i poder cercar, fes servir «Reconèixer el text»."
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Marcador"
@@ -7353,8 +7365,8 @@ msgid "Marcar texto con rotulador"
 msgstr "Marcar text amb retolador"
 
 #: app/ui/everyday.py
-msgid "marcar texto; subrayar con rotulador; subrayar en amarillo; pintar texto"
-msgstr "marcar text; subratllar amb retolador; ressaltar en groc; pintar text"
+msgid "marcar texto; subrayar con rotulador; subrayar en amarillo; pintar texto; marcar en un escaneado; resaltar sin reconocer texto"
+msgstr "marcar text; subratllar amb retolador; ressaltar en groc; pintar text; marcar en un escanejat; ressaltar sense reconèixer el text"
 
 #: app/ui/text_editor.py
 msgid "Marcas"

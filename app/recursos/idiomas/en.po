@@ -554,6 +554,10 @@ msgstr "(choose a section of the outline)"
 msgid "(Sin sugerencias)"
 msgstr "(No suggestions)"
 
+#: app/ui/main_window.py
+msgid "(sobre una imagen: míralo en la página)"
+msgstr "(on a picture: see it on the page)"
+
 #: app/ui/settings_dialog.py
 msgid "(Todavía ninguna)"
 msgstr "(None yet)"
@@ -4583,6 +4587,10 @@ msgstr "In a checkbox, “yes”, “x” or “1” tick it; empty or “no” 
 msgid "En una página escaneada no hay texto que copiar: primero «Reconocer texto» (modo Anotar)."
 msgstr "On a scanned page there is no text to copy: first “Recognize text” (Annotate mode)."
 
+#: app/ui/help_topics.py
+msgid "En una página escaneada, pasa el rotulador por encima de los renglones: se marcan aunque no haya texto que seleccionar. Con Ctrl, también sobre una imagen dentro de un texto."
+msgstr "On a scanned page, pass the marker over the lines: they are marked even if there is no text to select. With Ctrl, also over a picture inside a text."
+
 #: app/ui/print_dialog.py
 msgid "En {0} hojas de papel."
 msgstr "On {0} sheets of paper."
@@ -7334,6 +7342,10 @@ msgstr "Mark in the text: it is replaced by the value of the column"
 msgid "Marca «Numerar las páginas» y elige dónde va el número y cómo se escribe, por ejemplo «Página 1 de 12»."
 msgstr "Tick “Number the pages” and choose where the number goes and how it is written, for example “Page 1 of 12”."
 
+#: app/ui/main_window.py
+msgid "Marcado sobre la imagen. Para marcar palabra a palabra y poder buscar, usa «Reconocer texto»."
+msgstr "Marked on the picture. To mark word by word and be able to search, use “Recognize text”."
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Marcador"
@@ -7353,8 +7365,8 @@ msgid "Marcar texto con rotulador"
 msgstr "Mark text with a highlighter"
 
 #: app/ui/everyday.py
-msgid "marcar texto; subrayar con rotulador; subrayar en amarillo; pintar texto"
-msgstr "mark text; highlight text; highlight in yellow; highlighter; paint text"
+msgid "marcar texto; subrayar con rotulador; subrayar en amarillo; pintar texto; marcar en un escaneado; resaltar sin reconocer texto"
+msgstr "mark text; highlight text; highlight in yellow; highlighter; paint text; mark a scan; highlight without recognizing text"
 
 #: app/ui/text_editor.py
 msgid "Marcas"

@@ -34,6 +34,7 @@ LABELS = {
     STRIKEOUT: "Tachado",
     NOTE: "Nota",
     TEXT_BOX: "Texto",
+    "picture": "(sobre una imagen: míralo en la página)",
     "empty": "Este documento no tiene nada subrayado ni anotado.",
 }
 KINDS = (HIGHLIGHT, UNDERLINE, STRIKEOUT, NOTE, TEXT_BOX)
@@ -75,9 +76,12 @@ def summary_of(
     labels: dict | None = None,
 ) -> Summary:
     """The summary of the annotations of a document, in reading order."""
+    labels = {**LABELS, **(labels or {})}
     pages: dict[int, list[Item]] = {}
     for entry in entries:
         text = " ".join(entry.text.split())
+        if entry.kind in MARK_KINDS:  # on a scanned page there are no words to copy
+            text = text or labels["picture"]
         if entry.kind not in KINDS or not text:
             continue
         pages.setdefault(entry.page, []).append(
@@ -86,7 +90,7 @@ def summary_of(
     return Summary(
         title,
         tuple(Page(number, tuple(items)) for number, items in sorted(pages.items())),
-        {**LABELS, **(labels or {})},
+        labels,
     )
 
 

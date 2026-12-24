@@ -631,6 +631,7 @@ class PageDrawing:
     picture: bytes = b""  # a picture: what it shows (PNG or JPEG)
     description: str = ""  # a picture: how other readers call it ("Firma")
     image: bool = False  # a picture that is not a signature nor a stamp
+    slants: tuple[float, ...] = ()  # a text mark on a crooked scan (see commands.Mark)
 
     @property
     def ours(self) -> bool:
@@ -657,7 +658,7 @@ class PageDrawing:
                 image=self.image,
             )
         if self.kind in MARKUP_KINDS:
-            mark = Mark(self.page, self.rects, self.name)
+            mark = Mark(self.page, self.rects, self.name, self.slants)
             return AddMarkup(self.kind, (mark,), self.color, self.opacity)
         if self.kind == INK:
             return AddInk(
@@ -893,11 +894,13 @@ def page_drawings(doc, page_number: int) -> list[PageDrawing]:
                     )
                 )
         elif kind in _MARKUP_TYPES and len(vertices) >= 4:
-            rects = []
+            rects, slants = [], []
             for index in range(0, len(vertices) - 3, 4):
                 corners = [_shown(page, p) for p in vertices[index : index + 4]]
                 xs, ys = [c[0] for c in corners], [c[1] for c in corners]
                 rects.append((min(xs), min(ys), max(xs), max(ys)))
+                slant = ys[1] - ys[0]  # of its top side; more is a mark that is upright
+                slants.append(round(slant, 2) if 0.05 < abs(slant) < xs[1] - xs[0] else 0.0)
             found.append(
                 PageDrawing(
                     _MARKUP_TYPES[kind],
@@ -909,6 +912,7 @@ def page_drawings(doc, page_number: int) -> list[PageDrawing]:
                     width,
                     opacity,
                     tuple(rects),
+                    slants=tuple(slants) if any(slants) else (),
                 )
             )
         if len(found) == before and kind in OTHER_TYPES:

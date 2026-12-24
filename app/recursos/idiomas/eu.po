@@ -554,6 +554,10 @@ msgstr "(aukeratu aurkibideko atal bat)"
 msgid "(Sin sugerencias)"
 msgstr "(Iradokizunik ez)"
 
+#: app/ui/main_window.py
+msgid "(sobre una imagen: míralo en la página)"
+msgstr "(irudi baten gainean: ikusi orrialdean)"
+
 #: app/ui/settings_dialog.py
 msgid "(Todavía ninguna)"
 msgstr "(Bat ere ez oraindik)"
@@ -4583,6 +4587,10 @@ msgstr "Lauki batean, «bai», «x» edo «1» markatzen dute; hutsik edo «ez»
 msgid "En una página escaneada no hay texto que copiar: primero «Reconocer texto» (modo Anotar)."
 msgstr "Eskaneatutako orrialde batean ez dago kopiatzeko testurik: lehenik «Ezagutu testua» (Oharrak hartu modua)."
 
+#: app/ui/help_topics.py
+msgid "En una página escaneada, pasa el rotulador por encima de los renglones: se marcan aunque no haya texto que seleccionar. Con Ctrl, también sobre una imagen dentro de un texto."
+msgstr "Orrialde eskaneatu batean, pasatu errotuladorea lerroen gainetik: markatu egiten dira, hautatzeko testurik ez egon arren. Ctrl teklarekin, testu baten barruko irudi baten gainean ere bai."
+
 #: app/ui/print_dialog.py
 msgid "En {0} hojas de papel."
 msgstr "{0} paper-orritan."
@@ -7334,6 +7342,10 @@ msgstr "Marka testuan: zutabearen balioarekin ordezten da"
 msgid "Marca «Numerar las páginas» y elige dónde va el número y cómo se escribe, por ejemplo «Página 1 de 12»."
 msgstr "Markatu «Zenbakitu orrialdeak» eta aukeratu non doan zenbakia eta nola idazten den, adibidez «1. orrialdea / 12»."
 
+#: app/ui/main_window.py
+msgid "Marcado sobre la imagen. Para marcar palabra a palabra y poder buscar, usa «Reconocer texto»."
+msgstr "Irudiaren gainean markatuta. Hitzez hitz markatzeko eta bilatu ahal izateko, erabili «Ezagutu testua»."
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Marcador"
@@ -7353,8 +7365,8 @@ msgid "Marcar texto con rotulador"
 msgstr "Markatu testua errotuladorearekin"
 
 #: app/ui/everyday.py
-msgid "marcar texto; subrayar con rotulador; subrayar en amarillo; pintar texto"
-msgstr "testua markatu; errotuladorez azpimarratu; horiz nabarmendu; testua margotu"
+msgid "marcar texto; subrayar con rotulador; subrayar en amarillo; pintar texto; marcar en un escaneado; resaltar sin reconocer texto"
+msgstr "testua markatu; errotuladorez azpimarratu; horiz nabarmendu; testua margotu; eskaneatu batean markatu; testua ezagutu gabe nabarmendu"
 
 #: app/ui/text_editor.py
 msgid "Marcas"

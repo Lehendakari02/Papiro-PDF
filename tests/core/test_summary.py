@@ -26,7 +26,9 @@ def entries():
 
 def test_marks_notes_and_texts_by_page_without_drawings():
     made = summary_of("tema 5", entries(), lambda c: "Definiciones" if c == YELLOW else "")
-    assert [page.number for page in made.pages] == [0, 2, 4]
+    assert [page.number for page in made.pages] == [0, 1, 2, 4]
+    # A mark on a scanned page has no words: the summary says where it is.
+    assert made.pages[1].items[0].text == "(sobre una imagen: míralo en la página)"
     first = made.pages[0].items
     assert [item.kind for item in first] == ["underline", "note"]
     assert first[0].text == LONG.strip(), "nothing cut"
