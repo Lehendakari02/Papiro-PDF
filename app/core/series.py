@@ -38,6 +38,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 from app.core.combine import CombineError, Source, _open, _write, free_name, safe_name
+from app.core.page_orders import copy_pages
 from app.core.text import normalize_for_search
 
 MAX_TABLE_BYTES = 20_000_000
@@ -578,7 +579,7 @@ def fill(
                 if together is not None:
                     if not plan.flatten:
                         _fix(copy)  # one name per field in the whole PDF
-                    together.insert_pdf(copy)
+                    copy_pages(copy, together)
             finally:
                 copy.close()
                 if progress is not None:

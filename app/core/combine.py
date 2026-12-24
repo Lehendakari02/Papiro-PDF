@@ -16,6 +16,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from app.core.i18n import tr
+from app.core.page_orders import copy_pages
 
 EVERY = "cada"  # cut every so many pages
 RANGES = "rangos"  # cut where the user says: "1-3, 4-10, 11-"
@@ -138,7 +139,7 @@ def merge(sources: list[Source], target: Path, titles: list[str] | None = None) 
             with doc:
                 start = result.page_count
                 try:
-                    result.insert_pdf(doc)
+                    copy_pages(doc, result)
                 except Exception as error:
                     raise CombineError(f"{source.path.name} cannot be joined: {error}") from error
                 title = titles[index] if titles and index < len(titles) else source.path.stem
@@ -293,7 +294,7 @@ def split(
             part = pymupdf.open()
             try:
                 for page in pages:
-                    part.insert_pdf(doc, from_page=page, to_page=page)
+                    copy_pages(doc, part, [page])
                 _links_between(doc, part, pages)
                 with suppress(Exception):
                     part.set_toc(_clean_outline(_outline_of(doc, pages)))
