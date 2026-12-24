@@ -3145,6 +3145,44 @@ Notas de la Fase 7:
   Las dependencias nuevas (si alguna, p. ej. para el Llavero o PKCS#11) se
   consultan antes, como siempre.
 
+## Huecos frente a otros editores (24/12/2026)
+Un familiar de Julen echó en falta editar el texto como en Word («Editar texto», en su
+propia tarea), y Julen pidió revisar qué más falta: quiere un programa completo en todo
+(leer, estudiar, editar, rellenar, firmar y organizar). Se comparó la 1.3.2 con PDFgear,
+PDF-XChange, PDF24 y Smallpdf. **Julen eligió los tres bloques, en este orden**
+(24/12/2026). Una tarea y un pull request cada una; cada función nueva, con su ayuda (F1),
+sus palabras en el buscador de funciones y sus textos en los cinco idiomas.
+
+| # | Tarea | Terminado cuando… | Estado |
+|---|-------|-------------------|--------|
+| **Bloque 1** | **Lo básico** | | |
+| H.1 | Abrir los enlaces del PDF: a una web o un correo (en el navegador o el programa de correo) y a otra página del mismo documento; y «Volver» al sitio de antes del salto | Pulso una línea del índice de un PDF y voy a su página; «Volver» me devuelve al índice; pulso una web y se abre en el navegador | ⬜ |
+| H.2 | El buscador de funciones (Ctrl+K) y la ayuda entienden las palabras de la calle | «firmar pdf» enseña «Firmar» la primera; «modo oscuro», «pdf a jpg» y «quitar permisos» encuentran algo útil | ⬜ |
+| H.3 | Poner una imagen en la página (elegirla, pegarla o arrastrarla), moverla y cambiarla de tamaño, sin guardarla antes como sello | Pego una captura en una página y Edge y Adobe la enseñan igual | ⬜ |
+| H.4 | Crear enlaces a una web y a otra página del mismo documento (hoy, solo a otro PDF), y cambiarlos o quitarlos | Selecciono unas palabras, pongo una dirección y en Adobe se abre al pulsarlas | ⬜ |
+| **Bloque 2** | **Editor y estudio completos** | | |
+| H.5 | Buscar y reemplazar en todo el documento (después de «Editar texto») | Cambio un nombre en todo un contrato y cada sitio queda natural | ⬜ |
+| H.6 | Cambiar el índice del documento: añadir, renombrar, mover, anidar y quitar apartados, también los que ya traía | Un PDF sin índice sale con el suyo, y Adobe lo enseña | ⬜ |
+| H.7 | Resaltar una zona en páginas escaneadas sin reconocer antes el texto | Paso el rotulador por una línea de un escaneo y queda marcada | ⬜ |
+| H.8 | Partir en dos los escaneos a doble página | Un libro escaneado de dos en dos queda página a página, en orden | ⬜ |
+| H.9 | Reconocer texto en catalán, euskera y gallego (hoy, español e inglés); antes, mirar cuánto ocupan y si se descargan solo cuando se piden, como en «Traducir» | Un escaneado en euskera se puede buscar | ⬜ |
+| H.10 | «Unir» acepta también fotos, Word y lo demás que abre el programa; «Nuevo PDF en blanco»; cursiva en los cuadros de texto | Uno un Word, dos fotos y un PDF de una vez | ⬜ |
+| **Bloque 3** | **Oficina** | | |
+| H.11 | Pasar tablas a Excel (`openpyxl` ya está en el programa) | La tabla de un PDF sale en Excel con sus filas, columnas y números | ⬜ |
+| H.12 | Comprimir, convertir y reconocer texto de muchos archivos a la vez | Elijo una carpeta y salen todos hechos, con la lista de los que han fallado | ⬜ |
+| H.13 | Sacar las imágenes de un PDF, con su calidad original | Guardo en una carpeta las fotos de un documento | ⬜ |
+| H.14 | Proteger un PDF contra copiar, imprimir o cambiar, dejando que se abra sin contraseña (y decir que es una protección débil: hay programas que no la respetan) | En Adobe se abre y no deja imprimir | ⬜ |
+| H.15 | Responder y editar las notas hechas con otros programas. Cambia lo decidido en la 2.13e (16/11/2026: solo borrarlas) | Respondo a una nota de Adobe y Adobe enseña la respuesta | ⬜ |
+
+Notas de la revisión:
+- **Cómo se vio lo de los enlaces:** el programa solo lee los enlaces a otros PDF
+  (`doc_links._target`, acción `GoToR`). Con un PDF de prueba, un clic en un enlace a una
+  web o a otra página no hacía nada.
+- **Se dejan fuera** pasar a PowerPoint y una impresora virtual. Leer en voz alta, medir,
+  lo que funciona en línea y la IA ya estaban descartados (`docs/producto.md`, sección 6).
+- No salieron huecos grandes en firma, formularios ni organizar páginas, comparando
+  funciones; no se volvió a probar cada una.
+
 ## Después de la publicación y de la Fase 7
 Tareas que se harán cuando estén terminadas R.5 (publicación) y la Fase 7.
 

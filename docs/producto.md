@@ -259,6 +259,13 @@ inglés (y catalán, euskera y gallego), pasar un PDF a Word editable, crear
 formularios, «Enviar por correo» y traducir (ver el principio 8). Tareas R.6 a
 R.11 de `PLAN.md`. Cada una con su ayuda (F1) y, si conviene, su consejo.
 
+### Huecos frente a otros editores (decidido el 24/12/2026)
+Julen quiere un programa completo en todo. Tareas H.1 a H.15 de `PLAN.md`, en tres bloques
+y en ese orden: lo básico (abrir y crear enlaces, un buscador de funciones que entienda
+cualquier palabra, poner imágenes), el editor y el estudio (buscar y reemplazar, índice,
+escaneados, más idiomas al reconocer) y la oficina (Excel, muchos archivos a la vez,
+notas de otros programas, que ya no serán solo de borrar).
+
 ### Fase 7 – Versión para Mac (y Linux)
 Decidido el 29/11/2026. Orden: terminar lo de oficina y una versión de Windows
 completa y pulida; después Mac y Linux; después Android e iPhone.
