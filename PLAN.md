@@ -3151,7 +3151,7 @@ Tareas que se harán cuando estén terminadas R.5 (publicación) y la Fase 7.
 | # | Tarea | Terminado cuando… | Estado |
 |---|-------|-------------------|--------|
 | P.1 | Medir el rendimiento con PDFs reales (decidido por Julen el 17/12/2026): con documentos de verdad (un PDF largo de apuntes como el «Tema 6», un BOE, un escaneado), medir cuánto tarda en abrirse el programa, cuánto en abrir cada PDF, cómo van los saltos de página y el dibujado al desplazarse, y cuánta memoria usa con PDFs muy grandes. Se arregla solo lo que se note de verdad al usarlo | Hay una tabla con las medidas y, si algo se notaba, el arreglo con las medidas de antes y después; si no sale nada notable, se apunta así y la tarea se cierra sin cambios | ⬜ |
-| P.2 | Arreglos de la auditoría de Windows, Mac y Linux (pedida por Julen el 24/12/2026; ocho fallos, todos con su prueba, en `tests/core/test_undo_after_saving.py`, `test_signature_check.py`, `test_journal.py`, `test_saving.py` y `tests/ui/test_changes_on_their_way.py`) | Quito una imagen de una página, guardo y pulso Deshacer: la página vuelve entera. Tapo un dato en una página numerada, guardo y no queda en el archivo | ✅ fusionado (PR 202, 24/12/2026). Va en la versión 1.3.2, con [`docs/novedades-1.3.2.md`](docs/novedades-1.3.2.md): falta publicar la Release `v1.3.2` |
+| P.2 | Arreglos de la auditoría de Windows, Mac y Linux (pedida por Julen el 24/12/2026; diez fallos, todos con su prueba, en `tests/core/test_undo_after_saving.py`, `test_answers_travel.py`, `test_signature_check.py`, `test_journal.py`, `test_saving.py` y `tests/ui/test_changes_on_their_way.py`) | Quito una imagen de una página, guardo y pulso Deshacer: la página vuelve entera. Tapo un dato en una página numerada, guardo y no queda en el archivo | ✅ fusionado (PR 202 y 203, 24/12/2026). Va en la versión 1.3.2, con [`docs/novedades-1.3.2.md`](docs/novedades-1.3.2.md): falta que Julen publique la Release `v1.3.2` |
 
 Notas de P.1:
 - La idea salió de una comparación pública de lectores de PDF (pdf-arena). Papiro
@@ -3186,6 +3186,16 @@ Notas de P.2 (síntoma → causa → arreglo):
   (`journal.write_seal`), y el documento guardado se lee antes de ponerlo en su sitio.
 - **Guardar a través de un enlace** (Mac y Linux) lo convertía en un archivo →
   `disk.real_file`. **Nombres larguísimos** → nombre temporal corto (`disk.beside`).
+- **Rehacer el borrado de una nota de otro programa fallaba** si la página se había
+  vuelto a poner desde una copia (deshacer «Tapar datos», rehacer páginas añadidas) →
+  la nota se buscaba por su número, que en la copia es otro → si no está, se busca la
+  que dice exactamente lo mismo (`foreign._on_the_page`). Las respuestas a una
+  respuesta se van también con la nota.
+- **Se perdían las respuestas a las notas y sus ventanitas** (las de Adobe, por ejemplo)
+  al deshacer «Tapar datos», «Corregir texto» o «Eliminar páginas», al duplicar o
+  añadir páginas y al unir o dividir PDF → el motor no las copia, y además las
+  desata en el documento del que copia → `page_orders.copy_pages`, que se usa
+  siempre en lugar de `insert_pdf`.
 
 ## Ideas para más adelante
 - **Móvil (Android e iPhone) y tableta: proyecto propio, después de Mac y

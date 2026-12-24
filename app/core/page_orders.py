@@ -337,7 +337,7 @@ class DeletePages:
         try:
             with copy:
                 for index, page in enumerate(self.pages_):  # in order: each at its place
-                    doc.insert_pdf(copy, from_page=index, to_page=index, start_at=page)
+                    copy_pages(copy, doc, [index], page)
             self._mend(doc)
         except Exception as error:
             raise CommandError(f"cannot put the pages back: {error}") from error
@@ -422,7 +422,7 @@ def copy_of_pages(doc, pages) -> DeletePages:
         copy = pymupdf.open()
         for page in pages:
             with _keys_packed(doc, page):
-                copy.insert_pdf(doc, from_page=page, to_page=page)
+                copy_pages(doc, copy, [page])
         # Not garbage=3: it makes one of two streams that say the same, and
         # the marks of a page are told from its content by their numbers.
         kept = copy.tobytes(garbage=2, deflate=True)
@@ -486,14 +486,21 @@ def _written_key(doc, xref: int, key: str) -> str:
 @contextlib.contextmanager
 def _keys_packed(doc, number: int):
     """While it lasts, the page has its own keys inside its resources too."""
-    from app.core.text_layer import _inherited_resources
-
     xref = doc.page_xref(number)
     keys = [(key, _written_key(doc, xref, key)) for key in _own_keys()]
-    keys = [(key, value) for key, value in keys if value != "null"]
+    with _in_resources(doc, number, _PACKED, [item for item in keys if item[1] != "null"]):
+        yield
+
+
+@contextlib.contextmanager
+def _in_resources(doc, number: int, name: str, keys: list[tuple[str, str]]):
+    """While it lasts, ``keys`` travel with the page as ``name`` in its resources."""
+    from app.core.text_layer import _inherited_resources
+
     if not keys:
         yield
         return
+    xref = doc.page_xref(number)
     kind, before = doc.xref_get_key(xref, "Resources")
     if kind == "xref":
         resources = doc.xref_object(int(before.split()[0]), compressed=True)
@@ -503,7 +510,7 @@ def _keys_packed(doc, number: int):
         resources, before = _inherited_resources(doc, xref), "null"
     packed = "".join(f"/{key} {value} " for key, value in keys)
     end = resources.rindex(">>")
-    doc.xref_set_key(xref, "Resources", f"{resources[:end]} /{_PACKED} <<{packed}>> >>")
+    doc.xref_set_key(xref, "Resources", f"{resources[:end]} /{name} <<{packed}>> >>")
     try:
         yield
     finally:
@@ -513,22 +520,103 @@ def _keys_packed(doc, number: int):
 def _unpack_keys(doc, number: int) -> None:
     """Give a page put back the keys it carries inside its resources."""
     xref = doc.page_xref(number)
+    for key, written in _taken_out(doc, number, _PACKED, _own_keys()).items():
+        doc.xref_set_key(xref, key, written)
+
+
+def _taken_out(doc, number: int, name: str, keys) -> dict[str, str]:
+    """What the page carries as ``name`` in its resources, which is taken out."""
+    xref = doc.page_xref(number)
     kind, value = doc.xref_get_key(xref, "Resources")
-    holder, path = (int(value.split()[0]), _PACKED) if kind == "xref" else (
-        xref, f"Resources/{_PACKED}"
-    )  # fmt: skip
+    holder, path = (int(value.split()[0]), name) if kind == "xref" else (xref, f"Resources/{name}")
     kind, value = doc.xref_get_key(holder, path)
     if kind == "null":
-        return
+        return {}
     if kind == "xref":
         inside, start = int(value.split()[0]), ""
     else:
         inside, start = holder, path + "/"
-    for key in _own_keys():
-        written = _written_key(doc, inside, start + key)
-        if written != "null":
-            doc.xref_set_key(xref, key, written)
+    found = {key: _written_key(doc, inside, start + key) for key in keys}
     doc.xref_set_key(holder, path, "null")
+    return {key: written for key, written in found.items() if written != "null"}
+
+
+# Nor does it copy the replies to a note or the pop-up windows, and it even
+# unties the ones of the document it copies from. They travel the same way.
+_ANSWERS = "LectorPDFAnswers"
+
+
+@contextlib.contextmanager
+def _answers_packed(doc, number: int):
+    """While it lasts, the page has its replies and pop-ups inside its
+    resources too; afterwards, its annotations are tied together as before."""
+    from app.core.foreign import _annotations, _subtype
+
+    listed = [xref for xref, _ in _annotations(doc, number)[0]]
+    listed = [xref for xref in listed if _subtype(doc, xref) not in ("Link", "Widget", "")]
+    popups = []  # each note, and its pop-up after it
+    ties = []
+    left = False  # whether the engine would leave something behind
+    for xref in listed:
+        for key in ("P", "Popup"):  # through the page the whole document would come
+            kind, value = doc.xref_get_key(xref, key)
+            if kind == "null":
+                continue
+            ties.append((xref, key, value))
+            if key == "Popup" and kind == "xref" and int(value.split()[0]) in listed:
+                popups += [xref, int(value.split()[0])]
+        for key in ("IRT", "Parent"):
+            kind, value = doc.xref_get_key(xref, key)
+            if kind == "xref" and int(value.split()[0]) in listed:
+                left = True
+    keys = [
+        (key, "[" + " ".join(f"{xref} 0 R" for xref in xrefs) + "]")
+        for key, xrefs in (("All", listed), ("Popups", popups))
+        if xrefs and (left or popups)
+    ]
+    try:
+        for xref, key, _value in ties:
+            doc.xref_set_key(xref, key, "null")
+        with _in_resources(doc, number, _ANSWERS, keys):
+            yield
+    finally:
+        for xref, key, value in ties:
+            doc.xref_set_key(xref, key, value)
+
+
+def _unpack_answers(doc, number: int) -> None:
+    from app.core.foreign import _REFERENCE, _annotations, _write
+
+    found = _taken_out(doc, number, _ANSWERS, ("All", "Popups"))
+    if not found:
+        return
+    everything, popups = (
+        [int(xref) for xref, _ in _REFERENCE.findall(found.get(key, ""))]
+        for key in ("All", "Popups")
+    )
+    listed, holder = _annotations(doc, number)
+    rest = [entry for entry in listed if entry[0] not in everything]  # links and fields
+    _write(doc, number, [(xref, 0) for xref in everything] + rest, holder)
+    for xref in everything:
+        doc.xref_set_key(xref, "P", f"{doc.page_xref(number)} 0 R")
+    for note, popup in zip(popups[::2], popups[1::2], strict=True):
+        doc.xref_set_key(note, "Popup", f"{popup} 0 R")
+
+
+def copy_pages(source, target, pages=None, at: int = -1) -> None:
+    """Copy pages of ``source`` (from 0, one after the other; None: all) into
+    ``target`` at place ``at`` (-1: the end), with everything written on them,
+    also the replies to the notes and their pop-ups."""
+    pages = list(range(source.page_count)) if pages is None else list(pages)
+    if not pages:
+        return
+    first = target.page_count if at < 0 else at
+    with contextlib.ExitStack() as stack:
+        for page in pages:
+            stack.enter_context(_answers_packed(source, page))
+        target.insert_pdf(source, from_page=pages[0], to_page=pages[-1], start_at=at)
+    for place in range(first, first + len(pages)):
+        _unpack_answers(target, place)
 
 
 def _outline_keys(doc) -> tuple[dict, ...]:
@@ -596,7 +684,7 @@ def put_back_pages(doc, copy: "DeletePages | None") -> list[int]:
             # Each copy goes after its page, which then becomes what it was.
             for index in reversed(range(len(copy.pages_))):
                 page = copy.pages_[index]
-                doc.insert_pdf(kept, from_page=index, to_page=index, start_at=page + 1)
+                copy_pages(kept, doc, [index], page + 1)
                 roots |= _field_roots(doc, [page])
                 _become(doc, page, page + 1)
             _drop_fields(doc, roots - _field_roots(doc, range(doc.page_count)))
@@ -656,7 +744,7 @@ class InsertPages:
             with pymupdf.open("pdf", self.kept) as source:
                 if source.page_count != len(self.sizes):
                     raise CommandError("the pages to put are not all there")
-                doc.insert_pdf(source, start_at=self.at)
+                copy_pages(source, doc, at=self.at)
         except CommandError:
             raise
         except Exception as error:
@@ -738,7 +826,7 @@ def insert_pages(at: int, sources) -> InsertPages:
                 pages = list(range(doc.page_count)) if chosen is None else list(chosen)
                 for page in pages:
                     if 0 <= page < doc.page_count:
-                        result.insert_pdf(doc, from_page=page, to_page=page)
+                        copy_pages(doc, result, [page])
         if result.page_count == 0:
             raise CommandError("no pages to put")
         sizes = tuple((page.rect.width, page.rect.height) for page in result)
@@ -761,7 +849,7 @@ def kept_pages(doc, pages) -> tuple[bytes, tuple[Size, ...]]:
     try:
         for page in pages:
             if 0 <= page < doc.page_count:
-                result.insert_pdf(doc, from_page=page, to_page=page)
+                copy_pages(doc, result, [page])
         if result.page_count == 0:
             raise CommandError("no pages to copy")
         sizes = tuple((page.rect.width, page.rect.height) for page in result)

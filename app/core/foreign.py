@@ -31,6 +31,7 @@ OTHER_TYPES = frozenset(
     {"Polygon", "PolyLine", "Squiggly", "Stamp", "Caret", "FileAttachment", "Sound"}
 )
 _REFERENCE = re.compile(r"(\d+)\s+(\d+)\s+R")
+_TIES = frozenset({"P", "Popup", "IRT", "Parent"})  # where an annotation belongs
 # A copy is kept only of what is reasonably small: beyond this, taking it away
 # and saving cannot be undone (the window says so before saving).
 MAX_KEPT_OBJECTS = 64
@@ -88,24 +89,56 @@ class Foreign:
         there = {xref for xref, _ in listed}
         listed += [(xref, 0) for xref in self.xrefs if xref not in there]
         _write(doc, self.page, listed, holder)
+        # Its page may be another object now (taken away and put back since):
+        # the old one, with all it had, must not stay in the file for this.
+        page = f"{doc.page_xref(self.page)} 0 R"
+        for xref in self.xrefs:
+            kind, value = doc.xref_get_key(xref, "P")
+            if kind == "xref" and value != page:
+                doc.xref_set_key(xref, "P", page)
+            kind, value = doc.xref_get_key(xref, "IRT")
+            answered = int(value.split()[0]) if kind == "xref" else xref
+            if answered not in there and answered not in self.xrefs:
+                now = _same_one(doc, _what_it_says(doc, answered), there)
+                if now is not None:
+                    doc.xref_set_key(xref, "IRT", f"{now} 0 R")
         return self.pages()
 
     def undo(self, doc) -> list[int]:
-        self._check(doc)
+        self._check_page(doc)
         listed, holder = _annotations(doc, self.page)
-        if self.xrefs[0] not in {xref for xref, _ in listed}:
-            raise CommandError("the annotation is not on its page")
-        gone = set(self.xrefs)
+        gone = self._on_the_page(doc, {xref for xref, _ in listed})
         _write(doc, self.page, [entry for entry in listed if entry[0] not in gone], holder)
         return self.pages()
+
+    def _on_the_page(self, doc, listed: set[int]) -> set[int]:
+        """The numbers it has on its page now, with its family.
+
+        They are others when the page was put back from a copy (undoing
+        «Tapar datos», redoing pages put in…): it is then the annotation that
+        says exactly the same."""
+        if self.xrefs[0] in listed and self._is_there(doc):
+            return set(self.xrefs)
+        wanted = None
+        if self.kept:
+            wanted = _what_text_says(self.kept[0][1])
+        elif self._is_there(doc):
+            wanted = _what_it_says(doc, self.xrefs[0])
+        now = _same_one(doc, wanted, listed) if wanted else None
+        if now is None:
+            raise CommandError("the annotation is not on its page")
+        return set(_family_of(doc, now, families_of(doc, self.page)))
 
     def _is_there(self, doc) -> bool:
         xref = self.xrefs[0]
         return 0 < xref < doc.xref_length() and _subtype(doc, xref) == self.subtype
 
-    def _check(self, doc) -> None:
+    def _check_page(self, doc) -> None:
         if not 0 <= self.page < doc.page_count:
             raise CommandError(f"no page {self.page}")
+
+    def _check(self, doc) -> None:
+        self._check_page(doc)
         xref = self.xrefs[0]
         if not 0 < xref < doc.xref_length() or _subtype(doc, xref) != self.subtype:
             raise CommandError("that annotation is not in this document")
@@ -180,7 +213,12 @@ def foreign_of(
     """The order for an annotation of another program, with its family:
     its pop-up and the replies to it (with theirs)."""
     families = families or families_of(doc, page_number)
-    xref = annotation.xref
+    family = _family_of(doc, annotation.xref, families)
+    return Foreign(page_number, family, annotation.type[1], rect)
+
+
+def _family_of(doc, xref: int, families: PageFamilies) -> tuple[int, ...]:
+    """An annotation, its pop-up and the replies to it (with theirs)."""
     family = [xref]
 
     def with_popup(member: int) -> None:
@@ -191,11 +229,41 @@ def foreign_of(
                 family.append(popup)
 
     with_popup(xref)
-    for reply in families.replies.get(xref, ()):
-        if reply not in family:
-            family.append(reply)  # a reply to it: it goes with it
-            with_popup(reply)
-    return Foreign(page_number, tuple(family), annotation.type[1], rect)
+    answered = [xref]
+    for member in answered:  # it grows: a reply may have replies of its own
+        for reply in families.replies.get(member, ()):
+            if reply not in family:
+                family.append(reply)  # a reply to it: it goes with it
+                with_popup(reply)
+                answered.append(reply)
+    return tuple(family)
+
+
+def _what_it_says(doc, xref: int) -> dict[str, tuple[str, str]]:
+    """What an annotation has, without the numbers of the objects it points to
+    nor what ties it to its page and to others: the same for an annotation
+    and for a copy of it."""
+    said = {}
+    for key in doc.xref_get_keys(xref):
+        kind, value = doc.xref_get_key(xref, key)
+        if kind != "null" and key not in _TIES:
+            said[key] = (kind, value if kind == "string" else _REFERENCE.sub("R", value))
+    return said
+
+
+def _same_one(doc, wanted: dict, listed) -> int | None:
+    """The annotation of a page that says just that, if there is one."""
+    return next((xref for xref in sorted(listed) if _what_it_says(doc, xref) == wanted), None)
+
+
+def _what_text_says(text: str) -> dict[str, tuple[str, str]]:
+    """The same, of an object as a copy of it keeps it (``Kept``)."""
+    import pymupdf
+
+    with pymupdf.open() as scratch:
+        xref = scratch.get_new_xref()
+        scratch.update_object(xref, text)
+        return _what_it_says(scratch, xref)
 
 
 def _subtype(doc, xref: int) -> str:
