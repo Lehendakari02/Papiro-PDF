@@ -96,6 +96,7 @@ from app.core import (
     sheets,
     shortcuts,
     signature_check,
+    split_pages,
     stamps,
     symbols,
     tab_sleep,
@@ -215,6 +216,7 @@ from app.ui.organize_dialogs import (
     ReplaceDialog,
     ResizeDialog,
     SplitDialog,
+    SplitPagesDialog,
 )
 from app.ui.page_box import PageBox
 from app.ui.page_marks_dialog import SETTING as PAGE_MARKS_SETTING
@@ -635,6 +637,7 @@ class MainWindow(QMainWindow):
         # The tests answer «Sustituir páginas» without asking: (file, first, last, theirs).
         self.replace_answer: tuple | None = None
         self.reorder_answer: tuple[str, bool] | None = None  # (way, backs reversed)
+        self.split_pages_answer: tuple[list[int], bool] | None = None  # (pages, by the fold)
         self.blank_answer: bool | None = None  # the tests answer «¿Las quito?»
         self.resize_answer: tuple | None = None  # the tests answer (size, pages)
         # «Copiar páginas»: (PDF bytes, sizes, how many) to paste in any tab.
@@ -796,6 +799,7 @@ class MainWindow(QMainWindow):
             "rotate": lambda: self.rotate_pages(90),
             "replace_pages": self.replace_pages,
             "interleave_pages": self.interleave_pages,
+            "split_pages": self.split_pages,
             "duplicate_pages": lambda: self.duplicate_pages(),
             "copy_pages": lambda: self.copy_pages(),
             "paste_pages": lambda: self.paste_pages(),
@@ -2110,6 +2114,35 @@ class MainWindow(QMainWindow):
             return False
         self.statusBar().showMessage(
             self.tr("Páginas ordenadas. Deshacer (Ctrl+Z) las deja como estaban."),
+            STATUS_MESSAGE_MS,
+        )
+        return True
+
+    def split_pages(self) -> bool:
+        """«Partir páginas dobles»: a book scanned open, page by page."""
+        view = self.pdf_view
+        if view.page_count == 0:
+            self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
+            return False
+        wide = [
+            number
+            for number, size in enumerate(view.page_sizes())
+            if split_pages.two_on_it(size.width, size.height)
+        ]
+        answer = self.split_pages_answer
+        if answer is None:
+            dialog = SplitPagesDialog(self, wide, max(0, view.current_page))
+            try:
+                if dialog.exec() != QDialog.DialogCode.Accepted:
+                    return False
+                answer = (dialog.pages, dialog.by_fold)
+            finally:
+                dialog.deleteLater()
+        pages, by_fold = answer
+        if not view.split_pages(pages, by_fold):
+            return False
+        self.statusBar().showMessage(
+            self.tr("Páginas partidas. Deshacer (Ctrl+Z) las vuelve a juntar."),
             STATUS_MESSAGE_MS,
         )
         return True

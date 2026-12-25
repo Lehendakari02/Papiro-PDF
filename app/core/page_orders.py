@@ -459,7 +459,7 @@ _PACKED = "LectorPDFKeys"
 
 
 def _own_keys() -> tuple[str, ...]:
-    from app.core import margins, page_marks, sheets, text_layer
+    from app.core import margins, page_marks, sheets, split_pages, text_layer
 
     return (
         margins.MARGINS_KEY,
@@ -471,6 +471,7 @@ def _own_keys() -> tuple[str, ...]:
         text_layer.LAYER_KEY,
         text_layer.BEFORE_KEY,
         text_layer.ID_KEY,
+        split_pages.HALF_KEY,
         "Group",  # how the page mixes its transparent parts
     )
 

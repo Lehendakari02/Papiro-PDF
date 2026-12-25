@@ -67,6 +67,11 @@ REQUESTS = {
     "outline": QT_TRANSLATE_NOOP(
         "Everyday", "ver índice; tabla de contenidos; sumario; ir a un capítulo; ver capítulos"
     ),
+    "split_pages": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "dividir página en dos; partir página por la mitad; separar páginas dobles; "
+        "dos páginas en una hoja; libro escaneado; cortar página por la mitad",
+    ),
     "edit_outline": QT_TRANSLATE_NOOP(
         "Everyday",
         "crear índice; hacer un índice; poner índice; añadir índice; añadir capítulo; "

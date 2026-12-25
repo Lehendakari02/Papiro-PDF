@@ -137,6 +137,10 @@ msgstr "&Esborrar l'idioma"
 msgid "&Buscar"
 msgstr "&Cercar"
 
+#: app/ui/organize_dialogs.py
+msgid "&Buscar el pliegue en cada una (si no, justo por la mitad)"
+msgstr "&Buscar el plec a cadascuna (si no, just per la meitat)"
+
 #: app/ui/photo_scan_dialog.py
 msgid "&Buscar la hoja"
 msgstr "&Cercar el full"
@@ -508,6 +512,10 @@ msgstr "&Totes les pàgines"
 #: app/ui/organize_dialogs.py
 msgid "&Todas las páginas ({0})"
 msgstr "&Totes les pàgines ({0})"
+
+#: app/ui/organize_dialogs.py
+msgid "&Todas las que son más anchas que altas ({0})"
+msgstr "&Totes les que són més amples que altes ({0})"
 
 #: app/ui/properties_dialog.py
 msgid "&Título:"
@@ -3581,6 +3589,15 @@ msgstr "Dividit en {0} documents, a «{1}»."
 msgid "Dividir"
 msgstr "Dividir"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "dividir cortar mitad doble libro escaneado hoja dos páginas pliegue separar"
+msgstr "dividir tallar meitat doble llibre escanejat full dues pàgines plec separar"
+
+#: app/ui/everyday.py
+msgid "dividir página en dos; partir página por la mitad; separar páginas dobles; dos páginas en una hoja; libro escaneado; cortar página por la mitad"
+msgstr "dividir pàgina en dues; partir pàgina per la meitat; separar pàgines dobles; dues pàgines en un full; llibre escanejat; tallar pàgina per la meitat"
+
 #: app/ui/organize_dialogs.py
 msgid "Dividir «{0}»"
 msgstr "Dividir «{0}»"
@@ -4355,6 +4372,10 @@ msgstr "Tria què vols treure i prem «Desar la còpia». Proposa el nom «nom (
 #: app/ui/help_topics.py
 msgid "Elige si el programa pregunta al cerrar o guarda por su cuenta."
 msgstr "Tria si el programa pregunta en tancar o desa pel seu compte."
+
+#: app/ui/help_topics.py
+msgid "Elige si se parten todas las hojas que son más anchas que altas o solo la que estás viendo."
+msgstr "Tria si es parteixen tots els fulls que són més amples que alts o només el que estàs veient."
 
 #: app/ui/main_window.py
 msgid "Elige texto de una sola línea."
@@ -7055,6 +7076,10 @@ msgstr "llibre d'Excel"
 msgid "libro electrónico"
 msgstr "llibre electrònic"
 
+#: app/ui/help_topics.py
+msgid "libro escaneado abierto hoja mitad pliegue dividir"
+msgstr "llibre escanejat obert full meitat plec dividir"
+
 #: app/ui/about_dialog.py
 msgid "Licencia y software que usa el programa"
 msgstr "Llicència i programari que fa servir el programa"
@@ -8817,6 +8842,10 @@ msgstr "Per traduir {0} → {1} cal baixar-lo una sola vegada ({2}). Després es
 msgid "Para un escáner que solo lee una cara: escanea las de delante, da la vuelta al montón y escanea las de detrás en el mismo documento."
 msgstr "Per a un escàner que només llegeix una cara: escaneja les del davant, gira la pila i escaneja les del darrere al mateix document."
 
+#: app/ui/organize_dialogs.py
+msgid "Para un libro escaneado abierto: de cada hoja salen dos páginas, primero la izquierda y después la derecha. No pierde calidad, y lo que hayas escrito va con su mitad. Si las hojas salen tumbadas, gíralas antes."
+msgstr "Per a un llibre escanejat obert: de cada full en surten dues pàgines, primer l'esquerra i després la dreta. No perd qualitat, i el que hagis escrit va amb la seva meitat. Si els fulls surten ajaguts, gira'ls abans."
+
 #: app/ui/main_window.py
 msgid "Para un sitio de este mismo documento, elige «A otra página»."
 msgstr "Per a un lloc d'aquest mateix document, tria «A una altra pàgina»."
@@ -8857,6 +8886,16 @@ msgstr "S'aturarà després d'aquest full…"
 #: app/ui/main_window.py
 msgid "Parar"
 msgstr "Aturar"
+
+#: app/ui/organize_dialogs.py
+msgid "Partir"
+msgstr "Partir"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+#: app/ui/organize_dialogs.py
+msgid "Partir páginas dobles"
+msgstr "Partir pàgines dobles"
 
 #: app/ui/main_window.py
 msgid "Pasa por encima de un dibujo, una marca o una nota para borrarlo (Esc: dejarlo)."
@@ -9605,6 +9644,14 @@ msgid "Pulsa «Pantalla completa»: solo se ve el documento."
 msgstr "Prem «Pantalla completa»: només es veu el document."
 
 #: app/ui/help_topics.py
+msgid "Pulsa «Partir páginas dobles» (en Organizar, en la flecha de «Ordenar páginas»)."
+msgstr "Prem «Partir pàgines dobles» (a Organitzar, a la fletxa d'«Ordenar pàgines»)."
+
+#: app/ui/help_topics.py
+msgid "Pulsa «Partir»: de cada hoja salen dos páginas, en orden."
+msgstr "Prem «Partir»: de cada full en surten dues pàgines, en ordre."
+
+#: app/ui/help_topics.py
 msgid "Pulsa «Poner imagen» y elige la foto o el dibujo (o varios)."
 msgstr "Prem «Posar imatge» i tria la foto o el dibuix (o més d'un)."
 
@@ -9792,6 +9839,10 @@ msgstr "Pàgines inserides des de la pàgina {0}. Desfer (Ctrl+Z) les treu."
 msgid "Páginas ordenadas. Deshacer (Ctrl+Z) las deja como estaban."
 msgstr "Pàgines ordenades. Desfer (Ctrl+Z) les deixa com estaven."
 
+#: app/ui/main_window.py
+msgid "Páginas partidas. Deshacer (Ctrl+Z) las vuelve a juntar."
+msgstr "Pàgines partides. Desfer (Ctrl+Z) les torna a ajuntar."
+
 #: app/ui/print_dialog.py
 msgid "Páginas por hoja"
 msgstr "Pàgines per full"
@@ -9849,6 +9900,10 @@ msgstr "Paràgraf mogut. Desfer (Ctrl+Z) el torna al seu lloc."
 #: app/ui/main_window.py
 msgid "Párrafo quitado. Deshacer (Ctrl+Z) lo devuelve."
 msgstr "Paràgraf tret. Desfer (Ctrl+Z) el recupera."
+
+#: app/ui/help_topics.py
+msgid "Pártelas antes de «Reconocer texto»: lee mejor cada página por separado."
+msgstr "Parteix-les abans de «Reconèixer el text»: llegeix millor cada pàgina per separat."
 
 #: app/ui/side_panel.py
 msgid "Que lleve a donde estoy ahora"
@@ -10611,6 +10666,10 @@ msgid "Se copia tal como se ve, con tus subrayados y notas, y al tamaño de la p
 msgstr "Es copia tal com es veu, amb els teus subratllats i notes, i a la mida de la pantalla: apropa el zoom abans si el vols més nítid."
 
 #: app/ui/help_topics.py
+msgid "Se corta por el pliegue del libro, que se busca en cada hoja; si no lo tiene, por el hueco entre los dos textos."
+msgstr "Es talla pel plec del llibre, que es busca a cada full; si no en té, per l'espai entre els dos textos."
+
+#: app/ui/help_topics.py
 msgid "Se crea un documento nuevo con ellas, que se abre."
 msgstr "Es crea un document nou amb elles, que s'obre."
 
@@ -11073,6 +11132,10 @@ msgstr "Si la que vas triar era la nova, prem «Intercanviar»."
 #: app/ui/help_topics.py
 msgid "Si la tecla ya era de otra función, te lo dice y se la quita."
 msgstr "Si la tecla ja era d'una altra funció, t'ho diu i l'hi treu."
+
+#: app/ui/help_topics.py
+msgid "Si las hojas salen tumbadas, gíralas antes con «Rotar»."
+msgstr "Si els fulls surten ajaguts, gira'ls abans amb «Rotar»."
 
 #: app/ui/help_topics.py
 msgid "Si lo escribes otra vez, te lleva al siguiente con ese número."
@@ -12051,6 +12114,11 @@ msgstr "Un enllaç pot obrir un altre PDF just a la pàgina o l'apartat que cite
 msgid "Un hueco para firmar con certificado"
 msgstr "Un espai per signar amb certificat"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Un libro escaneado abierto, con dos páginas en cada hoja, queda página a página"
+msgstr "Un llibre escanejat obert, amb dues pàgines a cada full, queda pàgina a pàgina"
+
 #: app/ui/help_topics.py
 msgid "Un PDF firmado nunca se guarda solo."
 msgstr "Un PDF signat mai no es desa sol."
@@ -12150,6 +12218,10 @@ msgstr "Una línia vermella sota les paraules mal escrites en els teus textos, n
 #: app/ui/main_window.py
 msgid "Una marca sobre el texto no se puede copiar: va con sus palabras."
 msgstr "Una marca sobre el text no es pot copiar: va amb les seves paraules."
+
+#: app/ui/help_topics.py
+msgid "Una portada escaneada sola, que es más alta que ancha, se queda como está."
+msgstr "Una portada escanejada sola, que és més alta que ampla, es queda com està."
 
 #: app/ui/ocr_banner.py
 msgid "Una página de este documento está escaneada (es una imagen, sin texto)."

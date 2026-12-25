@@ -79,6 +79,7 @@ from app.core import (
     properties,
     redaction,
     sheets,
+    split_pages,
     text_edit,
     zone_marks,
 )
@@ -3722,6 +3723,14 @@ class PdfView(QAbstractScrollArea):
             return False
         return self._do(page_size.resize_pages(pages, size))
 
+    def split_pages(self, pages, by_fold: bool = True) -> bool:
+        """Split pages with two on each one (a book scanned open). Deshacer
+        puts them together again."""
+        pages = tuple(sorted({page for page in pages if 0 <= page < self.page_count}))
+        if self._document is None or not pages:
+            return False
+        return self._do(split_pages.SplitPages(pages, by_fold))
+
     def reorder_pages(self, order: list[int]) -> bool:
         """Every page to a new place: ``order`` has, for each place, the page
         that goes there. Deshacer puts them back."""
@@ -5916,6 +5925,11 @@ def _breaks_signatures(order) -> bool:
             sheets.InsertSheet,
             AddTextLayer,
             bookmarks.AddBookmark,
+            outline_orders.AddSection,
+            outline_orders.ChangeSection,
+            outline_orders.MoveSection,
+            outline_orders.RemoveSection,
+            split_pages.SplitPages,
             page_orders.RotatePages,
             page_orders.MovePages,
             page_orders.DeletePages,
