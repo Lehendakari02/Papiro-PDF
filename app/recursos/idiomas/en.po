@@ -1805,8 +1805,8 @@ msgid "Añadir flechas, líneas, recuadros y óvalos"
 msgstr "Add arrows, lines, boxes and ovals"
 
 #: app/ui/everyday.py
-msgid "añadir imagen; insertar imagen; poner imagen; pegar imagen; meter imagen; poner foto; insertar foto; añadir foto; pegar captura; poner logo; añadir logo; insertar logo; insertar foto en la página"
-msgstr "add image; insert image; put image; paste image; add picture; insert picture; add photo; insert photo; paste screenshot; add logo; insert logo; put logo"
+msgid "añadir imagen; insertar imagen; poner imagen; pegar imagen; meter imagen; poner foto; meter foto; insertar foto; añadir foto; pegar captura; poner logo; añadir logo; insertar logo; insertar foto en la página"
+msgstr "add image; insert image; put image; paste image; add picture; insert picture; add photo; put photo; insert photo; paste screenshot; add logo; insert logo; put logo"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py

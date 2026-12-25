@@ -1805,8 +1805,8 @@ msgid "Añadir flechas, líneas, recuadros y óvalos"
 msgstr "Afegir fletxes, línies, requadres i òvals"
 
 #: app/ui/everyday.py
-msgid "añadir imagen; insertar imagen; poner imagen; pegar imagen; meter imagen; poner foto; insertar foto; añadir foto; pegar captura; poner logo; añadir logo; insertar logo; insertar foto en la página"
-msgstr "afegir imatge; inserir imatge; posar imatge; enganxar imatge; ficar imatge; posar foto; inserir foto; afegir foto; enganxar captura; posar logo; afegir logo; inserir logo; inserir foto a la pàgina"
+msgid "añadir imagen; insertar imagen; poner imagen; pegar imagen; meter imagen; poner foto; meter foto; insertar foto; añadir foto; pegar captura; poner logo; añadir logo; insertar logo; insertar foto en la página"
+msgstr "afegir imatge; inserir imatge; posar imatge; enganxar imatge; ficar imatge; posar foto; ficar foto; inserir foto; afegir foto; enganxar captura; posar logo; afegir logo; inserir logo; inserir foto a la pàgina"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py

@@ -196,8 +196,8 @@ REQUESTS = {
     "add_image": QT_TRANSLATE_NOOP(
         "Everyday",
         "añadir imagen; insertar imagen; poner imagen; pegar imagen; meter imagen; poner foto; "
-        "insertar foto; añadir foto; pegar captura; poner logo; añadir logo; insertar logo; "
-        "insertar foto en la página",
+        "meter foto; insertar foto; añadir foto; pegar captura; poner logo; añadir logo; "
+        "insertar logo; insertar foto en la página",
     ),
     "sign_drawn": QT_TRANSLATE_NOOP(
         "Everyday",
