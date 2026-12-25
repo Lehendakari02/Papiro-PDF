@@ -10,6 +10,7 @@ What an order writes is always standard PDF: the marks made here are ordinary
 PDF annotations that Adobe Reader, Edge and any other viewer show the same.
 """
 
+import re
 import uuid
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -51,6 +52,35 @@ class Mark:
     page: int
     rects: tuple[Rect, ...]  # in the coordinates the page is shown and read with
     name: str
+    # On a crooked scan the lines go up or down: for each rectangle (which holds
+    # the slanted mark), how much lower its right end is. Empty: all straight.
+    slants: tuple[float, ...] = ()
+
+    def corners(self) -> list[tuple[tuple[float, float], ...]]:
+        """The four corners of each line: top left, top right and the two below."""
+        found = []
+        for index, (x0, y0, x1, y1) in enumerate(self.rects):
+            slant = self.slants[index] if index < len(self.slants) else 0.0
+            slant = max(y0 - y1, min(y1 - y0, slant))
+            left, right = max(0.0, -slant), max(0.0, slant)
+            found.append(((x0, y0 + left), (x1, y0 + right), (x0, y1 - right), (x1, y1 - left)))
+        return found
+
+
+# Taller than any line of writing: a zone marked on a picture.
+TALL_MARK = 36.0
+_ROUND_END = re.compile(rb"\S+ \S+ \S+ \S+ (\S+ \S+) c\b")
+
+
+def _square_ends(doc, xref: int, mark: Mark) -> None:
+    """The engine draws a highlight with round ends, as tall as it is: on a
+    big zone that makes a barrel of it. Those get straight ends."""
+    if all(y1 - y0 <= TALL_MARK for _x0, y0, _x1, y1 in mark.rects):
+        return
+    kind, value = doc.xref_get_key(xref, "AP/N")
+    if kind == "xref":
+        look = int(value.split()[0])
+        doc.update_stream(look, _ROUND_END.sub(rb"\1 l", doc.xref_stream(look)))
 
 
 def find_annotation(page, name: str):
@@ -87,7 +117,9 @@ class AddMarkup:
                 # The rectangles come from the page as it is shown; an annotation
                 # is stored in the page's own coordinates, which differ when the
                 # page is kept turned inside the file.
-                quads = [pymupdf.Rect(rect).quad * page.derotation_matrix for rect in mark.rects]
+                quads = [
+                    pymupdf.Quad(*corners) * page.derotation_matrix for corners in mark.corners()
+                ]
                 if not quads:
                     continue
                 add = {
@@ -99,6 +131,8 @@ class AddMarkup:
                 annotation.set_colors(stroke=self.color)
                 annotation.set_opacity(max(0.05, min(1.0, self.opacity)))
                 annotation.update()
+                if self.kind == HIGHLIGHT:
+                    _square_ends(doc, annotation.xref, mark)
                 doc.xref_set_key(annotation.xref, "NM", f"({mark.name})")
                 done.append(mark)
         except CommandError:
@@ -133,7 +167,12 @@ class AddMarkup:
             "color": list(self.color),
             "opacity": self.opacity,
             "marks": [
-                {"page": mark.page, "name": mark.name, "rects": [list(r) for r in mark.rects]}
+                {
+                    "page": mark.page,
+                    "name": mark.name,
+                    "rects": [list(r) for r in mark.rects],
+                    **({"slants": list(mark.slants)} if any(mark.slants) else {}),
+                }
                 for mark in self.marks
             ],
         }
@@ -145,6 +184,7 @@ class AddMarkup:
                 int(mark["page"]),
                 tuple(tuple(float(v) for v in rect) for rect in mark["rects"]),
                 str(mark["name"]),
+                tuple(float(v) for v in mark.get("slants") or ()),
             )
             for mark in data["marks"]
         )

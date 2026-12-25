@@ -5177,6 +5177,7 @@ class MainWindow(QMainWindow):
                 STRIKEOUT: self.tr("Tachado"),
                 NOTE: self.tr("Nota"),
                 TEXT_BOX: self.tr("Texto"),
+                "picture": self.tr("(sobre una imagen: míralo en la página)"),
                 "empty": self.tr("Este documento no tiene nada subrayado ni anotado."),
             },
         )
@@ -6333,6 +6334,7 @@ class MainWindow(QMainWindow):
         view.document_failed.connect(self._document_failed)
         view.text_copied.connect(self._text_copied)
         view.no_text_to_select.connect(self._no_text_to_select)
+        view.zone_marked.connect(self._zone_marked)
         view.scanned_found.connect(
             lambda pages, count, p=page: self._scanned_found(p, pages, count)
         )
@@ -8979,6 +8981,15 @@ class MainWindow(QMainWindow):
             self.tr(
                 "No te lo volveré a ofrecer en este documento. «Reconocer texto» sigue "
                 "en el modo Anotar."
+            ),
+            STATUS_MESSAGE_MS,
+        )
+
+    def _zone_marked(self) -> None:
+        self.statusBar().showMessage(
+            self.tr(
+                "Marcado sobre la imagen. Para marcar palabra a palabra y poder buscar, usa "
+                "«Reconocer texto»."
             ),
             STATUS_MESSAGE_MS,
         )

@@ -80,9 +80,11 @@ from app.core import (
     redaction,
     sheets,
     text_edit,
+    zone_marks,
 )
 from app.core.batch_signing import Placement, corner_box
 from app.core.commands import (
+    DEFAULT_COLORS,
     HIGHLIGHT,
     MARKUP_KINDS,
     STRIKEOUT,
@@ -201,6 +203,7 @@ REDACT_TOOL = "redact"
 REDACT_COLOR = (0.0, 0.0, 0.0)
 # «Capturar zona»: a box dragged on the page is copied as a picture.
 SNAPSHOT_TOOL = "snapshot"
+ZONE = "zone"  # what a marker draws on a page with no text to select
 # «Editar imágenes»: the pictures of the document itself are picked, dragged,
 # resized by a corner, taken away or swapped.
 IMAGE_TOOL = "images"
@@ -390,6 +393,7 @@ class PdfView(QAbstractScrollArea):
     translation_wanted = Signal()
     # Someone tried to select on a page that is only a picture (a scan).
     no_text_to_select = Signal()
+    zone_marked = Signal()  # a marker was passed over a page with no text
     _open_failed = Signal(str)
     _outline_ready = Signal(object)
     _text_ready = Signal(int, object)
@@ -862,6 +866,27 @@ class PdfView(QAbstractScrollArea):
         self._changing[number] = "do"
         self.clear_selection()
         return True
+
+    def _zone_color(self, kind: str):
+        return self.markup_colors.get(kind) or DEFAULT_COLORS.get(kind, (1.0, 0.9, 0.2))
+
+    def mark_zone(self, kind: str, page: int, start, stop) -> bool:
+        """Mark what is between two points of a page, with no text to select
+        (a scanned page): the lines of writing the marker went over."""
+        if kind not in MARKUP_KINDS or self._document is None or not 0 <= page < self.page_count:
+            return False
+        order = zone_marks.MarkZone(
+            kind,
+            page,
+            start,
+            stop,
+            self.markup_colors.get(kind),
+            self.markup_opacity.get(kind, 1.0),
+        )
+        if self._do(order):
+            self.zone_marked.emit()
+            return True
+        return False
 
     @property
     def can_undo(self) -> bool:
@@ -2511,8 +2536,8 @@ class PdfView(QAbstractScrollArea):
             kind, color, width, opacity = self._sketch_style(self._sketch[1])
             pressed = (self._sketch_pressures,) if self._sketch_pressures else ()
             look = (self.shape_fill, self.shape_dashed) if kind != INK else (False, False)
-            if self._sketch[1] == REDACT_TOOL:
-                look = (True, False)  # the black box it will be
+            if self._sketch[1] in (REDACT_TOOL, ZONE):
+                look = (True, False)  # the black box, or the mark, it will be
             elif self._sketch[1] == SNAPSHOT_TOOL:
                 look = (False, True)  # a dashed frame round what is copied
             waiting.append(
@@ -2664,6 +2689,9 @@ class PdfView(QAbstractScrollArea):
             return INK, self.draw_color, self.draw_width, self.draw_opacity
         if tool == REDACT_TOOL:
             return drawing.BOX, REDACT_COLOR, 1.0, 0.6
+        if tool == ZONE:
+            kind = self._markup_tool
+            return drawing.BOX, self._zone_color(kind), 1.0, 0.5
         if tool == SNAPSHOT_TOOL:
             return drawing.BOX, (0.15, 0.35, 0.85), 1.0, 1.0
         return self.shape_kind, self.shape_color, self.shape_width, self.shape_opacity
@@ -4135,6 +4163,13 @@ class PdfView(QAbstractScrollArea):
         page, tool, points = self._sketch
         self._sketch = None
         pressures, self._sketch_pressures = self._sketch_pressures, None
+        if tool == ZONE:
+            if len(points) < 2 or self._is_tap(page, points):
+                self.pick(self.item_under(self._sketch_from))  # a click on a mark picks it
+            else:
+                self.mark_zone(self._markup_tool, page, points[0], points[1])
+            self.viewport().update()
+            return
         if tool == SNAPSHOT_TOOL:
             if len(points) == 2 and not self._is_tap(page, points):
                 (x0, y0), (x1, y1) = points
@@ -5140,6 +5175,15 @@ class PdfView(QAbstractScrollArea):
             return
         if self._markup_tool in MARKUP_KINDS:
             self.pick(None)  # a click on a mark picks it again when the button is let go
+            point = self._point_on_page(position)
+            zone = modifiers & Qt.KeyboardModifier.ControlModifier
+            if point is not None and (zone or self._is_picture_page(position)):
+                # No text to select (or Ctrl held down, for a picture in the
+                # middle of the text): the marker goes over the paper.
+                self.clear_selection()
+                self._sketch = (point[0], ZONE, [point[1:]])
+                self._sketch_from = position
+                return
         # A link opens when the button is let go on it (a drag selects its words).
         self._link_pressed = None if self._markup_tool else self.link_under(position)
         place = self._caret_at(position)
