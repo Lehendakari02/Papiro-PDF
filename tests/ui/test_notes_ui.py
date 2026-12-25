@@ -6,7 +6,6 @@ import pymupdf
 import pytest
 from PySide6.QtCore import QPoint, Qt
 from PySide6.QtTest import QTest
-from PySide6.QtWidgets import QLabel
 
 from app.core.notes import MONO, NOTE, SERIF, TEXT_BOX
 from app.ui.features import Mode
@@ -194,9 +193,7 @@ def test_the_note_has_the_colour_chosen_for_the_tool(window, opened, wait_until)
     assert all(abs(a - b) < 0.01 for a, b in zip(note.color, (0.47, 0.82, 1.0), strict=True))
 
 
-def test_a_note_of_another_program_can_be_read_and_removed_but_not_changed(
-    window, sample, tmp_path, wait_until
-):
+def test_a_note_of_another_program_can_be_read_and_removed(window, sample, tmp_path, wait_until):
     path = tmp_path / "ajeno.pdf"
     with pymupdf.open(sample("boe.pdf")) as doc:
         page = doc[0]
@@ -210,11 +207,10 @@ def test_a_note_of_another_program_can_be_read_and_removed_but_not_changed(
     assert not note.ours
     click(view, place(view, 0, 306, 206))
     panel = view.note_panel
-    assert panel.edit.isReadOnly() and panel.edit.toPlainText() == "de otro programa"
-    assert not panel.save_button.isVisible() and not panel.remove_button.isHidden()
-    assert "borrar" in panel.findChild(QLabel).text()
+    assert panel.thread[0].text == "de otro programa"  # answered in test_conversation_ui
+    assert not panel.remove_button.isHidden()
     panel.cancel()
-    assert not view.change_note(note, "otra cosa")
+    assert not view.change_note(note, "otra cosa")  # nor made one of ours
     assert not view.modified
     assert view.remove_note(note)
     wait_until(lambda: not view._changing and view._notes.get(0) == [])

@@ -144,7 +144,6 @@ def test_every_box_where_one_writes_has_it(qt_app, speller):
     assert marked(editor.edit) == ["mudno"]
     panel = NotePanel(NOTE, "hola mudno")
     assert marked(panel.edit) == ["mudno"]
-    assert NotePanel(NOTE, "mudno", editable=False).spelling is None  # only to read
     field = FieldEditor(
         FormField(page=0, xref=1, name="a", kind=TEXT, rect=(0, 0, 90, 20), value="mudno"),
         None,

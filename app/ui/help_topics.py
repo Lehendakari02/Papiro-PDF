@@ -525,9 +525,12 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         (
             "Un clic en una nota la abre para leerla, cambiarla o borrarla. Al pasar el "
             "ratón por encima se lee.",
+            "Una nota de otra persona (hecha con Adobe, Edge…) se abre igual: lees lo que "
+            "dice, le respondes y firmas con tu nombre. La respuesta se ve en su programa.",
+            "Si alguien comentó un subrayado, haz doble clic en él para leerlo y responder.",
             "Desde una nota puedes enlazar a otro documento (botón derecho).",
         ),
-        "comentario post-it pósit adhesiva",
+        "comentario post-it pósit adhesiva responder respuesta contestar nota de otro adobe",
     ),
     "text_box": (
         (
@@ -1801,7 +1804,8 @@ _EXTRA: list[Topic] = [
         ),
         (
             "Supr lo borra; Ctrl+C, Ctrl+V y Ctrl+D lo copian, pegan y duplican.",
-            "Lo hecho con otros programas solo se puede borrar.",
+            "Lo hecho con otros programas no se mueve: se puede borrar, y sus notas y "
+            "comentarios se pueden responder y corregir.",
         ),
         "mover cambiar color tamaño borrar copiar pegar anotación",
     ),
