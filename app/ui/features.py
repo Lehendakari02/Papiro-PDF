@@ -669,6 +669,14 @@ FEATURES: list[Feature] = [
         "libreoffice calc csv",
     ),
     _f(
+        "many_files",
+        ORGANIZE,
+        "Varios archivos a la vez",
+        "Comprimir, convertir o reconocer el texto de muchos archivos o de una carpeta entera",
+        "lote muchos varios archivos documentos carpeta entera todos masivo comprimir convertir "
+        "reconocer pdf word excel imágenes",
+    ),
+    _f(
         "edit_images",
         ORGANIZE,
         "Editar imágenes",
@@ -822,6 +830,7 @@ IN_MENU = {
     "export": "convert",
     "to_word": "convert",
     "to_excel": "convert",
+    "many_files": "convert",
     "edit_outline": "more_organize",
     "attachments": "more_organize",
     "compress": "more_organize",

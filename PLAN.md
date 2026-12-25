@@ -3207,7 +3207,7 @@ sus palabras en el buscador de funciones y sus textos en los cinco idiomas.
 | H.10 | «Unir» acepta también fotos, Word y lo demás que abre el programa; «Nuevo PDF en blanco»; cursiva en los cuadros de texto | Uno un Word, dos fotos y un PDF de una vez | 🔶 hecho (ver notas de H.10) |
 | **Bloque 3** | **Oficina** | | |
 | H.11 | Pasar tablas a Excel (`openpyxl` ya está en el programa) | La tabla de un PDF sale en Excel con sus filas, columnas y números | 🔶 hecho (ver notas de H.11) |
-| H.12 | Comprimir, convertir y reconocer texto de muchos archivos a la vez | Elijo una carpeta y salen todos hechos, con la lista de los que han fallado | ⬜ |
+| H.12 | Comprimir, convertir y reconocer texto de muchos archivos a la vez | Elijo una carpeta y salen todos hechos, con la lista de los que han fallado | 🔶 |
 | H.13 | Sacar las imágenes de un PDF, con su calidad original | Guardo en una carpeta las fotos de un documento | ⬜ |
 | H.14 | Proteger un PDF contra copiar, imprimir o cambiar, dejando que se abra sin contraseña (y decir que es una protección débil: hay programas que no la respetan) | En Adobe se abre y no deja imprimir | ⬜ |
 | H.15 | Responder y editar las notas hechas con otros programas. Cambia lo decidido en la 2.13e (16/11/2026: solo borrarlas) | Respondo a una nota de Adobe y Adobe enseña la respuesta | ⬜ |
@@ -3310,6 +3310,13 @@ Notas de la revisión:
     números el resto del documento. Los códigos con ceros delante y las cuentas quedan como
     texto, y «=…» nunca es una fórmula.
   - Límite: en una tabla sin líneas con las columnas muy juntas, dos pueden salir en una.
+- **H.12 (varios archivos a la vez)** (`core/many_files.py`, `ui/many_files_dialog.py`):
+  - Una sola ventana, en Archivo y en Organizar → «Convertir»: comprimir, reconocer texto, o
+    pasar a PDF, Word, Excel, texto o imágenes. Admite carpetas (con subcarpetas si se
+    marca) y todo lo que abre el programa.
+  - Siempre copias: junto a cada original o todas en una carpeta. Va en un proceso aparte;
+    si un archivo lo rompe, se apunta ese y otro proceso sigue con los demás.
+  - Los que piden contraseña solo se hacen si están abiertos en el programa.
 - **Se dejan fuera** pasar a PowerPoint y una impresora virtual. Leer en voz alta, medir,
   lo que funciona en línea y la IA ya estaban descartados (`docs/producto.md`, sección 6).
 - No salieron huecos grandes en firma, formularios ni organizar páginas, comparando

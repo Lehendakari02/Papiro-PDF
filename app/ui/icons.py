@@ -339,6 +339,11 @@ ICONS: dict[str, str] = {
         '<rect x="4" y="4.5" width="16" height="15" rx="2"/>'
         '<path d="M4 9.5h16M4 14.5h16M10 4.5v15"/>'
     ),
+    "many_files": (
+        '<rect x="9" y="3" width="11" height="14" rx="1.5"/>'
+        '<path d="M6.5 6v11.5A2 2 0 0 0 8.5 19.5H17M4 9v11a2 2 0 0 0 2 2h8"/>'
+        '<path d="M12 10l2 2 3.5-4"/>'
+    ),
     "to_word": (
         '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>'
         '<path d="M8.5 11l1.5 6 2-4.5 2 4.5 1.5-6"/>'

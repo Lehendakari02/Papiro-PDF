@@ -79,6 +79,7 @@ from app.core import (
     file_work,
     i18n,
     mail,
+    many_files,
     my_data,
     my_signature,
     ocr,
@@ -201,6 +202,7 @@ from app.ui.key_names import KeyCommand, key_hint
 from app.ui.library_window import LibraryWindow
 from app.ui.link_dialog import LinkDialog, LinkTarget
 from app.ui.mail_dialog import MailChoiceDialog
+from app.ui.many_files_dialog import ManyFilesDialog, ManyFilesResult
 from app.ui.margin_dialog import MarginChoice, MarginDialog
 from app.ui.margin_dialog import remember as remember_margin
 from app.ui.margin_dialog import remembered as remembered_margin
@@ -276,6 +278,7 @@ def signed_suffix() -> str:
 
 
 EXPORT_SETTING = "exportar"  # what «Exportar» took out last time
+MANY_FILES_SETTING = "varios_archivos/opciones"  # what was chosen last time
 COMPRESS_SETTING = "comprimir/nivel"  # the level «Comprimir» used last time
 PREPARE_SETTING = "preparar_envio"  # what «Preparar para enviar» chose last time
 CLEAN_SETTING = "copia_sin_anotaciones"  # what «Copia sin anotaciones» chose last time
@@ -623,6 +626,7 @@ class MainWindow(QMainWindow):
         self.timestamp_failed_answer: bool | None = None
         # For the tests: the documents and the placement «Firmar varios» answers.
         self.sign_many_answer = None
+        self.many_files_answer = None  # the tests fill the window in instead of a person
         if sys.platform.startswith("linux"):  # Linux asks no PIN for a card: we do (7.6)
             from app.core import linux_card
 
@@ -734,6 +738,7 @@ class MainWindow(QMainWindow):
             "search": self.show_search,
             "sign_certificate": self.sign_with_certificate,
             "sign_many": self.sign_many,
+            "many_files": lambda: self.do_many_files(),
             "reopen_tab": self.reopen_closed_tab,
             "go_back": self.go_back,
             "go_forward": self.go_forward,
@@ -934,6 +939,7 @@ class MainWindow(QMainWindow):
             ("email", self.email_action, file_group),
             ("properties", self.properties_action, file_group),
             ("sign_many", self.sign_many_action, file_group),
+            ("many_files", self.many_files_action, file_group),
             ("versions", self.versions_action, file_group),
             ("recover_discarded", self.recover_discarded_action, file_group),
             ("settings", self.settings_action, file_group),
@@ -4211,6 +4217,12 @@ class MainWindow(QMainWindow):
         )
         self.sign_many_action.triggered.connect(lambda _checked=False: self.sign_many())
         file_menu.addAction(self.sign_many_action)
+        self.many_files_action = QAction(self.tr("&Varios archivos a la vez…"), self)
+        self.many_files_action.setStatusTip(
+            self.tr("Comprimir, convertir o reconocer el texto de muchos archivos de una vez")
+        )
+        self.many_files_action.triggered.connect(lambda _checked=False: self.do_many_files())
+        file_menu.addAction(self.many_files_action)
         file_menu.addSeparator()
         self.versions_action = QAction(self.tr("Versiones &anteriores…"), self)
         self.versions_action.setStatusTip(
@@ -8727,6 +8739,76 @@ class MainWindow(QMainWindow):
                 )
         self._tell_batch(outcomes, len(paths), cancelled)
         return any(outcome.result == batch_signing.SIGNED for outcome in outcomes)
+
+    def do_many_files(self) -> bool:
+        """«Varios archivos a la vez»: compress, convert or recognise the text
+        of many documents, each one into a copy."""
+        title = self.tr("Varios archivos a la vez")
+        dialog = ManyFilesDialog(
+            self,
+            [
+                (page.converted_from or page.path, page.view.modified)
+                for page in self.documents
+                if page.path is not None
+            ],
+            self.settings.get(MANY_FILES_SETTING),
+        )
+        if self.many_files_answer is not None:
+            go_on = self.many_files_answer(dialog)
+        else:
+            go_on = dialog.exec() == ManyFilesDialog.DialogCode.Accepted
+        tasks = dialog.tasks
+        options = replace(dialog.options, language=ocr.language_choice(self.settings))
+        remembered = dialog.remembered()
+        dialog.deleteLater()
+        if not go_on or not tasks:
+            return False
+        self.settings.set(MANY_FILES_SETTING, remembered)
+        passwords = {
+            page.path: page.view._document.password
+            for page in self.documents
+            if page.path is not None and page.view._document is not None
+        }
+        tasks = [replace(task, password=passwords.get(task.path)) for task in tasks]
+
+        progress = QProgressDialog(self.tr("Empezando…"), self.tr("Parar"), 0, len(tasks), self)
+        progress.setWindowTitle(title)
+        progress.setWindowModality(Qt.WindowModality.WindowModal)
+        progress.setMinimumDuration(400)
+        progress.setAutoClose(False)
+        progress.setAutoReset(False)
+        work = many_files.ManyFiles(tasks, options)
+        while not work.finished:
+            if progress.wasCanceled() and not work.stopped:
+                work.stop()
+                self.statusBar().showMessage(self.tr("Parando…"))
+            elif not work.stopped and work.current is not None:
+                done = len(work.outcomes)
+                text = self.tr("«{0}» ({1} de {2})").format(
+                    work.current.path.name, done + 1, len(tasks)
+                )
+                if work.pages is not None and work.pages[1] > 1:
+                    page_now, pages = min(work.pages[0] + 1, work.pages[1]), work.pages[1]
+                    text += "\n" + self.tr("Página {0} de {1}").format(page_now, pages)
+                progress.setLabelText(text)
+                progress.setValue(done)
+            QApplication.processEvents(QEventLoop.ProcessEventsFlag.AllEvents, 50)
+            time.sleep(0.02)
+            work.poll()
+        progress.close()
+        progress.deleteLater()
+        for outcome in work.outcomes:
+            if outcome.result == many_files.FAILED:
+                error = combine.CombineError(outcome.details)
+                self.reporter.log.record(type(error), error, None, "varios archivos")
+        result = ManyFilesResult(self, options, work.outcomes, len(tasks), work.stopped)
+        # The tests read what it says.
+        self.many_files_summary = "\n".join([result.summary, *result.failures, *result.warnings])
+        self.statusBar().showMessage(result.summary.replace("\n", " "), STATUS_MESSAGE_MS)
+        if self.show_problem_dialogs:
+            result.exec()
+        result.deleteLater()
+        return any(outcome.result == many_files.DONE for outcome in work.outcomes)
 
     def _tell_batch(self, outcomes, asked: int, cancelled: bool) -> None:
         signed = [outcome for outcome in outcomes if outcome.result == batch_signing.SIGNED]

@@ -10,6 +10,10 @@ msgstr "  (it has unsaved changes: what is saved gets signed)"
 msgid "  (tiene cambios sin guardar: se une lo guardado)"
 msgstr "  (it has unsaved changes: what is saved gets joined)"
 
+#: app/ui/many_files_dialog.py
+msgid "  (tiene cambios sin guardar: se usa lo guardado)"
+msgstr "  (it has unsaved changes: what is saved is used)"
+
 #: app/ui/search_panel.py
 msgid " (buscando…)"
 msgstr " (searching…)"
@@ -107,6 +111,10 @@ msgstr "&Author:"
 #: app/ui/settings_dialog.py
 msgid "&Avisarme cuando haya una versión nueva"
 msgstr "&Tell me when there is a new version"
+
+#: app/ui/many_files_dialog.py
+msgid "&Añadir archivos…"
+msgstr "&Add files…"
 
 #: app/ui/batch_sign_dialog.py
 #: app/ui/organize_dialogs.py
@@ -268,6 +276,10 @@ msgstr "&Save to the PDF by itself when I stop editing"
 msgid "&Guardar todos"
 msgstr "Save &all"
 
+#: app/ui/many_files_dialog.py
+msgid "&Guardar:"
+msgstr "Sa&ve:"
+
 #: app/ui/attachments_dialog.py
 msgid "&Guardar…"
 msgstr "&Save…"
@@ -410,6 +422,7 @@ msgstr "&Pages per sheet:"
 
 #: app/ui/attachments_dialog.py
 #: app/ui/batch_sign_dialog.py
+#: app/ui/many_files_dialog.py
 #: app/ui/organize_dialogs.py
 #: app/ui/photo_scan_dialog.py
 #: app/ui/settings_dialog.py
@@ -431,6 +444,10 @@ msgstr "&Remove page"
 #: app/ui/keys_tab.py
 msgid "&Quitar teclas"
 msgstr "&Remove keys"
+
+#: app/ui/many_files_dialog.py
+msgid "&Qué hacer:"
+msgstr "W&hat to do:"
 
 #: app/ui/scan_dialog.py
 msgid "&Reconocer el texto para poder buscar en él"
@@ -528,6 +545,10 @@ msgstr "&Value when ticked:"
 #: app/ui/field_dialog.py
 msgid "&Varias líneas"
 msgstr "Se&veral lines"
+
+#: app/ui/main_window.py
+msgid "&Varios archivos a la vez…"
+msgstr "&Many files at once…"
 
 #: app/ui/main_window.py
 #: app/ui/versions_dialog.py
@@ -949,6 +970,7 @@ msgstr "Open that version in another tab, without changing anything"
 
 #: app/ui/attachments_dialog.py
 #: app/ui/main_window.py
+#: app/ui/many_files_dialog.py
 msgid "Abrir la carpeta"
 msgstr "Open the folder"
 
@@ -1242,6 +1264,10 @@ msgid "Al recuperarlos vuelven al documento como cambios sin guardar: el PDF no 
 msgstr "When recovered they come back to the document as unsaved changes: the PDF does not change until you press Save."
 
 #: app/ui/help_topics.py
+msgid "Al terminar te dice cuántos ha hecho y enseña uno a uno los que no: con contraseña, dañados, sin tablas…"
+msgstr "At the end it tells you how many it has done and shows one by one those it has not: with a password, damaged, without tables…"
+
+#: app/ui/help_topics.py
 msgid "Al terminar una palabra mal escrita, sale subrayada en rojo."
 msgstr "When you finish a misspelled word, it gets a red underline."
 
@@ -1307,6 +1333,7 @@ msgstr "Alt + the arrows move the chosen pages from the keyboard."
 msgid "Alta (300 ppp, para letra muy pequeña)"
 msgstr "High (300 dpi, for very small print)"
 
+#: app/ui/many_files_dialog.py
 #: app/ui/organize_dialogs.py
 msgid "Alta, para imprimir (300 ppp)"
 msgstr "High, for printing (300 dpi)"
@@ -1459,9 +1486,17 @@ msgstr "Attached files of the document"
 msgid "Archivos adjuntos:"
 msgstr "Attached files:"
 
+#: app/ui/many_files_dialog.py
+msgid "Archivos que conviene mirar"
+msgstr "Files worth a look"
+
 #: app/ui/attachments_dialog.py
 msgid "Archivos que meter dentro del PDF"
 msgstr "Files to put inside the PDF"
+
+#: app/ui/many_files_dialog.py
+msgid "Archivos que se van a hacer"
+msgstr "Files to be done"
 
 #: app/ui/attachments_dialog.py
 msgid "Archivos que van dentro de este PDF, como el XML de una factura electrónica o un anexo. Ábrelos, guárdalos en una carpeta o añade otros (también arrastrándolos aquí)."
@@ -1814,6 +1849,10 @@ msgstr "add text; put text; insert text; type on pdf; write on pdf; write on top
 #: app/ui/settings_dialog.py
 msgid "Añadir un &sello de tiempo (necesita internet)"
 msgstr "Add a &timestamp (needs internet)"
+
+#: app/ui/many_files_dialog.py
+msgid "Añadir una &carpeta…"
+msgstr "Add a &folder…"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -2181,6 +2220,14 @@ msgstr "calculate calculation sum total subtotal taxable base vat tax amount inv
 msgid "Calidad"
 msgstr "Quality"
 
+#: app/ui/many_files_dialog.py
+msgid "Calidad de las imágenes"
+msgstr "Quality of the pictures"
+
+#: app/ui/many_files_dialog.py
+msgid "Calidad:"
+msgstr "Quality:"
+
 #: app/ui/properties_dialog.py
 msgid "Cambia la descripción. El archivo cambia al guardar."
 msgstr "Change the description. The file changes when you save."
@@ -2343,6 +2390,7 @@ msgstr "Cancelled: the copy has not been made."
 #: app/ui/link_dialog.py
 #: app/ui/mail_dialog.py
 #: app/ui/main_window.py
+#: app/ui/many_files_dialog.py
 #: app/ui/margin_dialog.py
 #: app/ui/my_data_dialog.py
 #: app/ui/note_panel.py
@@ -2416,6 +2464,10 @@ msgstr "Folder to save the attachments in"
 msgid "Carpeta donde se guardan"
 msgstr "Folder where they are saved"
 
+#: app/ui/many_files_dialog.py
+msgid "Carpeta para las copias"
+msgstr "Folder for the copies"
+
 #: app/ui/main_window.py
 msgid "Carpeta para las imágenes"
 msgstr "Folder for the images"
@@ -2456,6 +2508,7 @@ msgstr "Centred"
 #: app/ui/error_reporting.py
 #: app/ui/help_window.py
 #: app/ui/main_window.py
+#: app/ui/many_files_dialog.py
 #: app/ui/note_panel.py
 #: app/ui/properties_dialog.py
 #: app/ui/recovery_dialog.py
@@ -2653,9 +2706,26 @@ msgstr "Compressing…"
 msgid "Comprimir"
 msgstr "Compress"
 
+#: app/ui/many_files_dialog.py
+msgid "Comprimir (que ocupen menos)"
+msgstr "Compress (make them smaller)"
+
 #: app/ui/everyday.py
 msgid "comprimir pdf; reducir pdf; reducir tamaño; reducir peso; bajar peso; pesa mucho; ocupa mucho; demasiado grande; hacer que pese menos; que ocupe menos; no me deja adjuntar"
 msgstr "compress pdf; reduce pdf; reduce size; shrink pdf; too big; file too large; make it smaller; cannot attach; too heavy"
+
+#: app/ui/everyday.py
+msgid "comprimir varios pdf; comprimir muchos pdf; convertir varios archivos; convertir una carpeta; pasar muchos word a pdf; varias fotos a la vez; hacer lo mismo con todos; reconocer varios pdf; por lotes"
+msgstr "compress several pdfs; compress many pdfs; convert several files; convert a folder; many word files to pdf; several photos at once; same thing for every file; batch convert; batch ocr"
+
+#: app/ui/main_window.py
+msgid "Comprimir, convertir o reconocer el texto de muchos archivos de una vez"
+msgstr "Compress, convert or recognize the text of many files in one go"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Comprimir, convertir o reconocer el texto de muchos archivos o de una carpeta entera"
+msgstr "Compress, convert or recognize the text of many files or of a whole folder"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -2774,6 +2844,10 @@ msgstr "With serifs (like Times)"
 msgid "Con renglones, como un cuaderno"
 msgstr "With lines, like a notebook"
 
+#: app/ui/many_files_dialog.py
+msgid "Con sus &subcarpetas"
+msgstr "With its &subfolders"
+
 #: app/ui/mail_dialog.py
 msgid "Con tu programa de correo, el PDF va ya adjunto en un correo nuevo. Con un correo en el navegador, se abre un correo nuevo y la carpeta con el PDF marcado: arrástralo al correo."
 msgstr "With your email program, the PDF is already attached to a new email. With an email in the browser, a new email opens along with the folder with the PDF selected: drag it into the email."
@@ -2801,6 +2875,10 @@ msgstr "With a company profile, “Company name”, “Tax ID” or “Tax ID of
 #: app/ui/help_topics.py
 msgid "Con varios perfiles, «Mis datos» ofrece rellenar con cada uno: eliges con cuáles se rellena el formulario."
 msgstr "With several profiles, “My details” offers to fill in with each one: you choose which ones fill in the form."
+
+#: app/ui/help_topics.py
+msgid "Con «Con sus subcarpetas» entra también lo que hay dentro de las carpetas, y las copias se guardan en las mismas subcarpetas."
+msgstr "With “With its subfolders”, what is inside the folders is included too, and the copies are saved in the same subfolders."
 
 #: app/ui/settings_dialog.py
 msgid "Con «Guardar solo» activado, al cerrar también se guarda sin preguntar."
@@ -3181,6 +3259,10 @@ msgstr "Which of them"
 msgid "Cuántas se conservan se elige en Ajustes → Guardado."
 msgstr "How many are kept is chosen in Settings → Saving."
 
+#: app/ui/many_files_dialog.py
+msgid "Cuánto comprimir"
+msgstr "How much to compress"
+
 #: app/ui/color_menu.py
 msgid "Cuánto tapa el color: a la izquierda, más transparente"
 msgstr "How much the colour covers: to the left, more transparent"
@@ -3532,6 +3614,10 @@ msgid "Detener"
 msgstr "Stop"
 
 #: app/ui/help_topics.py
+msgid "Di qué hacer: comprimir, reconocer el texto de los escaneados, o pasar a PDF, Word, Excel, texto o imágenes."
+msgstr "Say what to do: compress, recognize the text of scans, or turn into PDF, Word, Excel, text or pictures."
+
+#: app/ui/help_topics.py
 msgid "Di qué páginas de tu documento se quitan y cuáles del otro se ponen en su lugar, y pulsa «Sustituir»."
 msgstr "Say which pages of your document are removed and which of the other one go in their place, and press “Replace”."
 
@@ -3662,6 +3748,7 @@ msgid "Documento"
 msgstr "Document"
 
 #: app/core/export.py
+#: app/core/many_files.py
 msgid "documento"
 msgstr "document"
 
@@ -3741,6 +3828,10 @@ msgstr "XPS document"
 #: app/ui/link_dialog.py
 msgid "Documentos"
 msgstr "Documents"
+
+#: app/ui/many_files_dialog.py
+msgid "Documentos ({0})"
+msgstr "Documents ({0})"
 
 #: app/ui/main_window.py
 msgid "Documentos ({0});;PDF (*.pdf);;Word (*.docx *.doc);;Excel (*.xlsx *.xls);;PowerPoint (*.pptx *.ppt);;LibreOffice (*.odt);;RTF (*.rtf);;Libros electrónicos (*.epub *.mobi *.fb2);;Todos los archivos (*)"
@@ -3834,6 +3925,10 @@ msgstr "Duplicate pages"
 #: app/ui/settings_dialog.py
 msgid "Días que se conservan los cambios descartados"
 msgstr "Days the discarded changes are kept"
+
+#: app/ui/many_files_dialog.py
+msgid "Dónde se guardan las copias"
+msgstr "Where the copies are saved"
 
 #: app/ui/page_marks_dialog.py
 msgid "Dónde va el texto"
@@ -4210,6 +4305,10 @@ msgstr "Choose the PDF with the new pages"
 msgid "Elegir imagen…"
 msgstr "Choose image…"
 
+#: app/ui/many_files_dialog.py
+msgid "Elegir la carpeta…"
+msgstr "Choose the folder…"
+
 #: app/ui/signature_dialog.py
 msgid "Elegir la imagen de la firma"
 msgstr "Choose the image of the signature"
@@ -4234,6 +4333,10 @@ msgstr "Choose the photos"
 msgid "Elegir las fotos de los documentos"
 msgstr "Choose the photos of the documents"
 
+#: app/ui/many_files_dialog.py
+msgid "Elegir los archivos"
+msgstr "Choose the files"
+
 #: app/ui/batch_sign_dialog.py
 msgid "Elegir los documentos que se van a firmar"
 msgstr "Choose the documents to be signed"
@@ -4253,6 +4356,10 @@ msgstr "Choose a colour"
 #: app/ui/zoom_control.py
 msgid "Elegir un tamaño"
 msgstr "Choose a size"
+
+#: app/ui/many_files_dialog.py
+msgid "Elegir una carpeta"
+msgstr "Choose a folder"
 
 #: app/ui/signature_dialog.py
 msgid "Elegir una foto o imagen de tu firma…"
@@ -4415,6 +4522,10 @@ msgid "Elige si el programa pregunta al cerrar o guarda por su cuenta."
 msgstr "Choose whether the program asks when closing or saves by itself."
 
 #: app/ui/help_topics.py
+msgid "Elige si las copias van junto a cada original o todas en una carpeta, y pulsa «Empezar»."
+msgstr "Choose whether the copies go beside each original or all in one folder, and press “Start”."
+
+#: app/ui/help_topics.py
 msgid "Elige si se parten todas las hojas que son más anchas que altas o solo la que estás viendo."
 msgstr "Choose whether to split all the sheets wider than tall or only the one you are viewing."
 
@@ -4450,6 +4561,10 @@ msgstr "Choose “Interleave scanned sides” and press “Arrange”: they end 
 msgid "Elige «Los márgenes blancos» para que quede solo lo impreso, con 6 mm de papel alrededor (cámbialo en «Dejar alrededor»; 0 lo deja pegado al texto), o pon cuántos milímetros quitar de cada lado (para el borde negro de un escaneo). La próxima vez recuerda lo que elegiste."
 msgstr "Choose “The white margins” so only what is printed is left, with 6 mm of paper around it (change it in “Leave around it”; 0 leaves it tight to the text), or say how many millimetres to remove from each side (for the black edge of a scan). Next time it remembers what you chose."
 
+#: app/ui/help_topics.py
+msgid "Elige «Varios archivos a la vez» (en Archivo, o en Organizar, en «Convertir»)."
+msgstr "Choose “Many files at once” (in File, or in Organize, under “Convert”)."
+
 #: app/ui/features.py
 msgid "Eliminar"
 msgstr "Delete"
@@ -4472,6 +4587,18 @@ msgstr "Delete page…"
 #: app/ui/help_topics.py
 msgid "email e-mail mail correo electrónico mandar adjuntar compartir gmail outlook hotmail thunderbird yahoo"
 msgstr "email e-mail mail send attach attachment share gmail outlook hotmail thunderbird yahoo"
+
+#: app/ui/main_window.py
+msgid "Empezando…"
+msgstr "Starting…"
+
+#: app/ui/many_files_dialog.py
+msgid "Empezar"
+msgstr "Start"
+
+#: app/ui/many_files_dialog.py
+msgid "Empezar con {0} archivos"
+msgstr "Start with {0} files"
 
 #: app/ui/stamp_dialogs.py
 msgid "Empezar en el 1 cada año (2026/0001)"
@@ -4706,6 +4833,10 @@ msgstr "In “Pages” you can put all of them, the one you are looking at or so
 msgid "En «{0}» has quitado algo hecho con otro programa que es demasiado grande para guardar una copia. Si guardas, Deshacer ya no podrá devolverlo (seguirá en Archivo → Versiones anteriores).\n\nSi no estás seguro, guarda una copia."
 msgstr "In “{0}” you have removed something made with another program that is too big to keep a copy of. If you save, Undo will no longer be able to bring it back (it will still be in File → Previous versions).\n\nIf you are not sure, save a copy."
 
+#: app/ui/many_files_dialog.py
+msgid "En «{0}» no hay archivos para esto."
+msgstr "There are no files for this in “{0}”."
+
 #: app/ui/pdf_view.py
 msgid "En «{field}» va {wanted}. Se ha dejado como estaba."
 msgstr "“{field}” needs {wanted}. It has been left as it was."
@@ -4796,6 +4927,10 @@ msgstr "Among those pages there are none of the ones you ask for."
 msgid "Entre todas pueden &ocupar:"
 msgstr "Together they can &take up:"
 
+#: app/ui/many_files_dialog.py
+msgid "Entre todos ocupan {0} menos."
+msgstr "Together they take up {0} less."
+
 #: app/ui/main_window.py
 msgid "Enviar así"
 msgstr "Send as it is"
@@ -4840,6 +4975,10 @@ msgstr "It is the same file. Choose the other version of the document."
 #: app/ui/main_window.py
 msgid "Es PDF/A-2b."
 msgstr "It is PDF/A-2b."
+
+#: app/ui/many_files_dialog.py
+msgid "es un escaneado sin texto: reconócelo antes."
+msgstr "it is a scan without text: recognize its text first."
 
 #: app/ui/prepare_dialog.py
 msgid "Es un formulario de Adobe (XFA): en la copia, también Adobe mostrará lo que ves aquí."
@@ -5803,6 +5942,10 @@ msgstr "Photos, in the order of the pages"
 msgid "Francés"
 msgstr "French"
 
+#: app/ui/many_files_dialog.py
+msgid "Fuerte: las fotos y las páginas escaneadas pierden algo de nitidez"
+msgstr "Strong: photos and scanned pages lose some sharpness"
+
 #: app/ui/main_window.py
 msgid "Funciones   Ctrl+K"
 msgstr "Functions   Ctrl+K"
@@ -6225,6 +6368,10 @@ msgstr "There are documents with unsaved changes: save them first if you want th
 msgid "Hay documentos con cambios sin guardar: guárdalos antes si quieres firmarlos."
 msgstr "There are documents with unsaved changes: save them first if you want to sign them."
 
+#: app/ui/many_files_dialog.py
+msgid "Hay documentos con cambios sin guardar: se usa lo que está guardado."
+msgstr "Some documents have unsaved changes: what is saved is used."
+
 #: app/ui/help_topics.py
 msgid "Hay formularios XFA que también traen campos normales. Esos se pueden rellenar aquí, pero en Adobe Reader, y para quien lo reciba, pueden salir vacíos. Si lo vas a enviar a la administración o a un banco, rellénalo en Adobe Reader."
 msgstr "Some XFA forms also have normal fields. Those can be filled in here, but in Adobe Reader, and for whoever receives it, they may come out empty. If you are going to send it to the administration or a bank, fill it in in Adobe Reader."
@@ -6337,6 +6484,14 @@ msgstr "Done"
 msgid "Hecho con:"
 msgstr "Made with:"
 
+#: app/ui/many_files_dialog.py
+msgid "hecho, pero alguna página escaneada se ha quedado sin texto."
+msgstr "done, but some scanned page was left without text."
+
+#: app/ui/many_files_dialog.py
+msgid "hecho, pero en la copia su firma con certificado ya no vale."
+msgstr "done, but in the copy its certificate signature is no longer valid."
+
 #: app/ui/settings_dialog.py
 msgid "Hecho. Ahora, clic derecho en un PDF → Abrir con → Elegir otra aplicación → Papiro PDF → Siempre."
 msgstr "Done. Now, right-click a PDF → Open with → Choose another app → Papiro PDF → Always."
@@ -6356,6 +6511,10 @@ msgstr "Done. Put the next sheet and press “Scan another sheet”, or “Creat
 #: app/ui/scan_dialog.py
 msgid "Hecho: {0} páginas."
 msgstr "Done: {0} pages."
+
+#: app/ui/many_files_dialog.py
+msgid "Hechos {0} de {1} archivos."
+msgstr "Done: {0} of {1} files."
 
 #: app/ui/main_window.py
 msgid "Herramienta favorita {0}"
@@ -6515,6 +6674,10 @@ msgstr "Images (*.{0})"
 msgid "Imágenes ({0})"
 msgstr "Images ({0})"
 
+#: app/ui/many_files_dialog.py
+msgid "Imágenes:"
+msgstr "Pictures:"
+
 #: app/ui/properties_dialog.py
 msgid "incluida"
 msgstr "embedded"
@@ -6664,6 +6827,10 @@ msgstr "Left:"
 msgid "JPG (ocupa menos, para fotos)"
 msgstr "JPG (smaller, for photos)"
 
+#: app/ui/many_files_dialog.py
+msgid "JPG (ocupan menos, para fotos)"
+msgstr "JPG (smaller, for photos)"
+
 #: app/ui/everyday.py
 msgid "jpg a pdf; pasar jpg a pdf; convertir jpg a pdf; foto a pdf; pasar fotos a pdf; imagen a pdf; imágenes a pdf; convertir imagen a pdf; png a pdf; escanear con el móvil"
 msgstr "jpg to pdf; convert jpg to pdf; photo to pdf; photos to pdf; image to pdf; images to pdf; picture to pdf; convert image to pdf; png to pdf; scan with phone"
@@ -6685,6 +6852,10 @@ msgstr "Join several documents into one PDF: PDF, Word, photos…"
 #: app/ui/everyday.py
 msgid "juntar pdf; unir pdf; combinar pdf; fusionar pdf; varios pdf en uno; hacer un solo pdf; pegar dos pdf; juntar archivos; unir fotos en un pdf; juntar word y pdf; unir imágenes"
 msgstr "merge pdf; join pdf; combine pdf; put pdfs together; several pdfs into one; make one pdf; join files; combine files; join photos into a pdf; combine word and pdf; join images"
+
+#: app/ui/many_files_dialog.py
+msgid "Junto a cada original"
+msgstr "Beside each original"
 
 #: app/ui/help_topics.py
 msgid "La abren Adobe, Edge, Chrome y cualquier lector, y después se puede firmar con certificado."
@@ -7314,6 +7485,10 @@ msgstr "What is underlined and annotated, page by page."
 msgid "Localidad"
 msgstr "Town"
 
+#: app/ui/many_files_dialog.py
+msgid "Los a&biertos"
+msgstr "The &open ones"
+
 #: app/ui/help_topics.py
 msgid "Los adjuntos se ven igual en Adobe Reader (el clip de la barra de la izquierda). «Preparar para enviar» puede quitarlos, si la sede no los quiere."
 msgstr "Attachments look the same in Adobe Reader (the paper clip on the left bar). “Prepare to send” can remove them, if the website does not want them."
@@ -7398,6 +7573,10 @@ msgstr "The numbers 1 to 9 take the favourites in their order."
 msgid "Los números empiezan otra vez en el 1 cada año, salvo que quites esa marca."
 msgstr "The numbers start again at 1 every year, unless you untick that."
 
+#: app/ui/help_topics.py
+msgid "Los originales no se tocan nunca. Si un nombre ya existe, la copia lleva un «(2)»."
+msgstr "The originals are never touched. If a name already exists, the copy gets a “(2)”."
+
 #: app/ui/settings_dialog.py
 msgid "Los que se ponen en los huecos no lo llevan: el papel ya tiene su línea"
 msgstr "Those put in the blanks do not: the paper already has its line"
@@ -7407,8 +7586,17 @@ msgid "Los totales y los importes de las facturas se calculan y se ponen con su 
 msgstr "The totals and amounts of invoices are calculated and put with their format, as when filling in by hand."
 
 #: app/ui/help_topics.py
+msgid "lote masivo muchos carpeta entera todos comprimir convertir reconocer ocr word excel imagenes texto"
+msgstr "batch bulk many whole folder all compress convert recognize ocr word excel pictures images text"
+
+#: app/ui/help_topics.py
 msgid "lote muchos a la vez"
 msgstr "batch many at once"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "lote muchos varios archivos documentos carpeta entera todos masivo comprimir convertir reconocer pdf word excel imágenes"
+msgstr "batch many several files documents whole folder all bulk compress convert recognize pdf word excel pictures"
 
 #: app/ui/help_topics.py
 msgid "lupa palabra frase tildes aproximada escaneado resultados"
@@ -7889,6 +8077,10 @@ msgstr "No scanner"
 msgid "Ningún idioma descargado. Cada uno se descarga desde «Traducir» la primera vez que hace falta."
 msgstr "No language downloaded. Each one is downloaded from “Translate” the first time it is needed."
 
+#: app/ui/many_files_dialog.py
+msgid "Nivel:"
+msgstr "Level:"
+
 #: app/ui/properties_dialog.py
 msgid "No"
 msgstr "No"
@@ -8129,6 +8321,10 @@ msgstr "not made: “{0}” does not fit where {1} is. Leave more room in the do
 msgid "No se ha encontrado en ningún documento."
 msgstr "It has not been found in any document."
 
+#: app/ui/many_files_dialog.py
+msgid "no se ha encontrado ninguna tabla."
+msgstr "no table was found."
+
 #: app/ui/main_window.py
 msgid "No se ha encontrado «{0}»: ve tú al sitio."
 msgstr "“{0}” has not been found: go to the place yourself."
@@ -8221,6 +8417,10 @@ msgstr "The change could not be made."
 msgid "No se ha podido hacer el cambio: ahí no hay texto que marcar."
 msgstr "The change could not be made: there is no text to mark there."
 
+#: app/ui/many_files_dialog.py
+msgid "no se ha podido hacer: está dañado o no es un documento."
+msgstr "it could not be done: it is damaged or is not a document."
+
 #: app/ui/main_window.py
 msgid "No se ha podido leer esa imagen."
 msgstr "That image could not be read."
@@ -8272,6 +8472,10 @@ msgstr "None has been seen, but it is checked all the same when preparing."
 #: app/ui/main_window.py
 msgid "No se han encontrado huecos. Pon los campos a mano: elige en la barra qué es y haz clic donde va."
 msgstr "No blanks were found. Put the fields by hand: choose in the bar what it is and click where it goes."
+
+#: app/ui/many_files_dialog.py
+msgid "no se han encontrado letras."
+msgstr "no letters were found."
 
 #: app/ui/main_window.py
 msgid "No se han encontrado tablas"
@@ -8332,6 +8536,10 @@ msgstr "The page cannot be shown."
 #: app/ui/main_window.py
 msgid "No se puede escanear"
 msgstr "It cannot scan"
+
+#: app/ui/many_files_dialog.py
+msgid "no se puede escribir en la carpeta (no deja, o el disco está lleno)."
+msgstr "the folder cannot be written to (not allowed, or the disk is full)."
 
 #: app/ui/main_window.py
 msgid "No se puede escribir en la carpeta de «{0}». Firma una copia en otro sitio (por ejemplo, en Documentos)."
@@ -8400,6 +8608,10 @@ msgstr "I will not offer it again in this document. “Recognize text” is stil
 #: app/ui/clean_dialog.py
 msgid "No tiene anotaciones tuyas: la copia saldrá igual que el documento."
 msgstr "It has no annotations of yours: the copy will come out the same as the document."
+
+#: app/ui/many_files_dialog.py
+msgid "no tiene páginas escaneadas sin texto."
+msgstr "it has no scanned pages without text."
 
 #: app/ui/help_topics.py
 msgid "No viene nada de fábrica: si no los usas, son simplemente colores."
@@ -8470,6 +8682,7 @@ msgstr "Name:"
 msgid "Normal"
 msgstr "Normal"
 
+#: app/ui/many_files_dialog.py
 #: app/ui/organize_dialogs.py
 msgid "Normal (150 ppp)"
 msgstr "Normal (150 dpi)"
@@ -8481,6 +8694,10 @@ msgstr "Normal (200 dpi, recommended)"
 #: app/ui/margin_dialog.py
 msgid "Normal (5 cm)"
 msgstr "Normal (5 cm)"
+
+#: app/ui/many_files_dialog.py
+msgid "Normal: todo se ve exactamente igual"
+msgstr "Normal: everything looks exactly the same"
 
 #: app/ui/annotation_panel.py
 #: app/ui/features.py
@@ -8825,6 +9042,7 @@ msgstr "side panel"
 msgid "panel resumen lista subrayados notas colores filtrar"
 msgstr "panel summary list underlines notes colours filter"
 
+#: app/ui/many_files_dialog.py
 #: app/ui/organize_dialogs.py
 msgid "Pantalla (96 ppp)"
 msgstr "Screen (96 dpi)"
@@ -9019,6 +9237,10 @@ msgstr "Stopped. The PDFs already made ({0}) stay in the folder."
 msgid "Parando después de esta hoja…"
 msgstr "Stopping after this sheet…"
 
+#: app/ui/main_window.py
+msgid "Parando…"
+msgstr "Stopping…"
+
 #: app/ui/library_window.py
 #: app/ui/main_window.py
 msgid "Parar"
@@ -9038,11 +9260,28 @@ msgstr "Split double pages"
 msgid "Pasa por encima de un dibujo, una marca o una nota para borrarlo (Esc: dejarlo)."
 msgstr "Pass over a drawing, a mark or a note to delete it (Esc: leave it)."
 
+#: app/ui/many_files_dialog.py
+msgid "Pasar a PDF (Word, Excel, fotos…)"
+msgstr "Turn into PDF (Word, Excel, photos…)"
+
+#: app/ui/many_files_dialog.py
+msgid "Pasar a texto"
+msgstr "Turn into text"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
+#: app/ui/many_files_dialog.py
 msgid "Pasar a Word"
 msgstr "Convert to Word"
+
+#: app/ui/many_files_dialog.py
+msgid "Pasar las páginas a imágenes"
+msgstr "Turn the pages into pictures"
+
+#: app/ui/many_files_dialog.py
+msgid "Pasar las tablas a Excel"
+msgstr "Tables to Excel"
 
 #: app/ui/help_topics.py
 msgid "pasar mover otro documento pestaña"
@@ -9159,6 +9398,10 @@ msgstr "Card PIN"
 
 #: app/ui/organize_dialogs.py
 msgid "PNG (nítida, para documentos)"
+msgstr "PNG (sharp, for documents)"
+
+#: app/ui/many_files_dialog.py
+msgid "PNG (nítidas, para documentos)"
 msgstr "PNG (sharp, for documents)"
 
 #: app/ui/crop_dialog.py
@@ -9623,6 +9866,10 @@ msgid "Pulsa «Añadir margen» y elige dónde (derecha, izquierda, los dos lado
 msgstr "Press “Add margin” and choose where (right, left, both sides or bottom), how much and on which pages."
 
 #: app/ui/help_topics.py
+msgid "Pulsa «Añadir una carpeta…» o «Añadir archivos…», o arrástralos a la lista."
+msgstr "Press “Add a folder…” or “Add files…”, or drag them onto the list."
+
+#: app/ui/help_topics.py
 msgid "Pulsa «Borrador» y toca lo que quieras quitar, o pasa por encima de varias cosas."
 msgstr "Press “Eraser” and touch what you want to remove, or pass over several things."
 
@@ -9943,6 +10190,7 @@ msgstr "Page {0}"
 msgid "Página {0} de la anterior"
 msgstr "Page {0} of the previous one"
 
+#: app/ui/main_window.py
 #: app/ui/page_reader.py
 msgid "Página {0} de {1}"
 msgstr "Page {0} of {1}"
@@ -10296,6 +10544,10 @@ msgstr "Which annotations to see"
 msgid "Qué hace el programa y cómo se usa cada función"
 msgstr "What the program does and how each function is used"
 
+#: app/ui/many_files_dialog.py
+msgid "Qué hacer con ellos"
+msgstr "What to do with them"
+
 #: app/ui/xfa_banner.py
 msgid "Qué hago"
 msgstr "What to do"
@@ -10362,6 +10614,10 @@ msgstr "received register entry number date time stamp seal acknowledgement"
 #: app/ui/recognize_again_dialog.py
 msgid "Reconocer de nuevo"
 msgstr "Recognize again"
+
+#: app/ui/many_files_dialog.py
+msgid "Reconocer el texto de los escaneados"
+msgstr "Recognize the text of scans"
 
 #: app/ui/main_window.py
 msgid "Reconocer las páginas escaneadas sin texto"
@@ -10934,6 +11190,10 @@ msgstr "It has been removed from “{0}”."
 msgid "Se hace en segundo plano: puedes seguir leyendo. «Cancelar» lo para y conserva las páginas ya leídas."
 msgstr "It is done in the background: you can keep reading. “Cancel” stops it and keeps the pages already read."
 
+#: app/ui/many_files_dialog.py
+msgid "Se hace lo mismo con todos, uno detrás de otro. De cada uno sale una copia; los originales no se tocan."
+msgstr "The same is done to all of them, one after another. Each one gives a copy; the originals are not touched."
+
 #: app/ui/help_topics.py
 msgid "Se hacen los cálculos que pone Adobe Acrobat al crear el formulario: suma, producto, media, mínimo, máximo y operaciones como «precio × cantidad». Por seguridad, el programa nunca ejecuta programas metidos en el PDF; un cálculo hecho a medida no se hace, y ese campo se rellena a mano."
 msgstr "The calculations Adobe Acrobat puts when creating the form are done: sum, product, average, minimum, maximum and operations such as “price × quantity”. For safety, the program never runs programs put inside the PDF; a custom calculation is not done, and that field is filled in by hand."
@@ -10977,6 +11237,10 @@ msgstr "It is moved and resized like any drawing."
 #: app/ui/help_topics.py
 msgid "Se mueve y se cambia de tamaño como tu firma. «Tamaño» elige lo grande que sale."
 msgstr "It is moved and resized like your signature. “Size” chooses how big it comes out."
+
+#: app/ui/many_files_dialog.py
+msgid "Se paró antes de terminar; los demás no se han hecho."
+msgstr "It was stopped before the end; the others have not been done."
 
 #: app/ui/main_window.py
 msgid "Se paró antes de terminar; los demás no se han tocado."
@@ -12011,6 +12275,10 @@ msgstr "Time without editing before saving"
 msgid "Tiempo sin mirar una pestaña"
 msgstr "Time without looking at a tab"
 
+#: app/ui/many_files_dialog.py
+msgid "tiene contraseña: ábrelo antes en el programa."
+msgstr "it has a password: open it in the program first."
+
 #: app/ui/search_panel.py
 msgid "Tiene en cuenta las tildes y las mayúsculas"
 msgstr "It takes accents and capitals into account"
@@ -12035,6 +12303,10 @@ msgstr "Ink:"
 msgid "Tipo de campo"
 msgstr "Type of field"
 
+#: app/ui/many_files_dialog.py
+msgid "Tipo de imagen"
+msgstr "Type of picture"
+
 #: app/ui/main_window.py
 msgid "Tipo de letra"
 msgstr "Font"
@@ -12046,6 +12318,10 @@ msgstr "All"
 #: app/ui/organize_dialogs.py
 msgid "Todas ({0})"
 msgstr "All ({0})"
+
+#: app/ui/many_files_dialog.py
+msgid "Todas en una carpeta"
+msgstr "All in one folder"
 
 #: app/ui/main_window.py
 #: app/ui/margin_dialog.py
@@ -12262,6 +12538,10 @@ msgstr "A click on one takes you to it."
 #: app/ui/help_topics.py
 msgid "Un clic te lleva a su sitio."
 msgstr "A click takes you to its place."
+
+#: app/ui/help_topics.py
+msgid "Un documento con contraseña se puede hacer si lo tienes abierto en el programa."
+msgstr "A document with a password can be done if you have it open in the program."
 
 #: app/ui/help_topics.py
 msgid "Un documento con páginas en varios idiomas sale bien: cada página va aparte."
@@ -12514,6 +12794,13 @@ msgstr "Value when ticked"
 #: app/ui/print_dialog.py
 msgid "Varias páginas en cada cara del papel, más pequeñas. «Folleto» pone dos por cara en el orden justo para doblar las hojas como un libro"
 msgstr "Several pages on each side of the paper, smaller. “Booklet” puts two per side in the right order to fold the sheets like a book"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+#: app/ui/main_window.py
+#: app/ui/many_files_dialog.py
+msgid "Varios archivos a la vez"
+msgstr "Many files at once"
 
 #: app/ui/help_topics.py
 msgid "varios documentos abiertos"
@@ -12898,6 +13185,10 @@ msgstr "and {0} more"
 msgid "Y «{0}», con todos juntos."
 msgstr "And “{0}”, with all of them together."
 
+#: app/ui/many_files_dialog.py
+msgid "ya es un PDF."
+msgstr "it is already a PDF."
+
 #: app/ui/main_window.py
 msgid "Ya estaba en favoritas: {0}."
 msgstr "It was already in favourites: {0}."
@@ -12905,6 +13196,14 @@ msgstr "It was already in favourites: {0}."
 #: app/ui/field_dialog.py
 msgid "Ya hay otro campo que se llama «{name}». Elige otro nombre."
 msgstr "There is already another field called “{name}”. Choose another name."
+
+#: app/ui/many_files_dialog.py
+msgid "ya ocupa casi lo mínimo: no se ha hecho copia."
+msgstr "it is already nearly as small as possible: no copy was made."
+
+#: app/ui/many_files_dialog.py
+msgid "ya ocupaba casi lo mínimo: se ha copiado tal cual."
+msgstr "it was already nearly as small as possible: it has been copied as it was."
 
 #: app/ui/settings_dialog.py
 msgid "Ya se ha usado un lápiz en este ordenador: el dedo solo mueve la página, para poder apoyar la mano al escribir."
@@ -12980,6 +13279,7 @@ msgstr "{0} % (normal)"
 msgid "{0} (al lado)"
 msgstr "{0} (beside)"
 
+#: app/core/many_files.py
 #: app/ui/main_window.py
 msgid "{0} (comprimido)"
 msgstr "{0} (compressed)"
@@ -12987,6 +13287,10 @@ msgstr "{0} (compressed)"
 #: app/ui/main_window.py
 msgid "{0} (con contraseña)"
 msgstr "{0} (with password)"
+
+#: app/core/many_files.py
+msgid "{0} (con texto)"
+msgstr "{0} (with text)"
 
 #: app/ui/properties_dialog.py
 msgid "{0} (no todas iguales)"
@@ -13298,6 +13602,10 @@ msgid "«Ocultar anotaciones» solo cambia lo que ves: lo que guardas sigue llev
 msgstr "“Hide annotations” only changes what you see: what you save still has them. To pass on the document clean, use this function."
 
 #: app/ui/help_topics.py
+msgid "«Parar» deja lo que ya está hecho."
+msgstr "“Stop” keeps what is already done."
+
+#: app/ui/help_topics.py
 msgid "«Pasar a Word» convierte un PDF en un documento de Word para cambiarlo a tu gusto."
 msgstr "“Convert to Word” turns a PDF into a Word document you can change as you like."
 
@@ -13346,6 +13654,10 @@ msgid "«Traducir» enseña al lado la página en tu idioma, sin enviar el texto
 msgstr "“Translate” shows the page in your language alongside it, without sending the text to the Internet."
 
 #: app/ui/help_topics.py
+msgid "«Varios archivos a la vez» comprime o convierte una carpeta entera de una vez."
+msgstr "“Many files at once” compresses or converts a whole folder in one go."
+
+#: app/ui/help_topics.py
 msgid "«Versiones anteriores» te deja volver a como estaba un PDF esta mañana."
 msgstr "“Previous versions” lets you go back to how a PDF was this morning."
 
@@ -13356,6 +13668,10 @@ msgstr "“View” opens that version in another tab; “Restore” leaves the d
 #: app/ui/help_topics.py
 msgid "«Yo» siempre está: es el nombre que se propone al hacer tu firma."
 msgstr "“Me” is always there: it is the name suggested when making your signature."
+
+#: app/ui/main_window.py
+msgid "«{0}» ({1} de {2})"
+msgstr "“{0}” ({1} of {2})"
 
 #: app/ui/keys_tab.py
 msgid "«{0}» es ahora la tecla de «{1}»."
@@ -13480,6 +13796,10 @@ msgstr "“{0}” has unsaved changes. So they go in, they are saved first."
 #: app/ui/main_window.py
 msgid "«{0}» tiene contraseña y no se ha abierto."
 msgstr "“{0}” has a password and has not been opened."
+
+#: app/ui/many_files_dialog.py
+msgid "«{0}» tiene muchísimos archivos: se han añadido los {1} primeros."
+msgstr "“{0}” has a great many files: the first {1} have been added."
 
 #: app/ui/main_window.py
 msgid "«{0}» todavía no está disponible. {1}."
