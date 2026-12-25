@@ -129,6 +129,7 @@ class MarkerStyles:
     text_font: str = SANS  # the text written on the page: one of notes.FONTS
     text_size: float = TEXT_SIZE
     text_bold: bool = False
+    text_italic: bool = False
     # The pen and the shapes: how thick their line is, and the shape in hand.
     widths: dict[str, float] = field(
         default_factory=lambda: dict.fromkeys(LINE_KINDS, DEFAULT_WIDTH)
@@ -160,6 +161,9 @@ class MarkerStyles:
     def set_text_bold(self, bold: object) -> None:
         self.text_bold = bold is True
 
+    def set_text_italic(self, italic: object) -> None:
+        self.text_italic = italic is True
+
     def width_of(self, kind: str) -> float:
         return self.widths.get(kind, DEFAULT_WIDTH)
 
@@ -187,7 +191,8 @@ class MarkerStyles:
             },
             "recent": [to_hex(color) for color in self.recent],
             "text": {"font": self.text_font, "size": self.text_size}
-            | ({"bold": True} if self.text_bold else {}),
+            | ({"bold": True} if self.text_bold else {})
+            | ({"italic": True} if self.text_italic else {}),
             "shape": self.shape,
             **({"shape_fill": True} if self.shape_fill else {}),
             **({"shape_dashed": True} if self.shape_dashed else {}),
@@ -216,6 +221,7 @@ class MarkerStyles:
             result.set_text_font(text.get("font"))
             result.text_size = clamp_size(text.get("size"))
             result.set_text_bold(text.get("bold"))
+            result.set_text_italic(text.get("italic"))
         recent = value.get("recent")
         if isinstance(recent, list):
             for text in recent:

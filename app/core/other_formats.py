@@ -272,6 +272,13 @@ def converted_path(original: str | Path) -> Path:
     return folder / suggested_pdf_name(original)
 
 
+def new_document_path(name: str) -> Path:
+    """A place of its own in the temporary folder for a new document that has
+    not been saved yet."""
+    folder = Path(tempfile.mkdtemp(prefix="nuevo-", dir=converted_folder()))
+    return folder / name
+
+
 def convert(
     source: str | Path, target: str | Path, kind: str | None = None, use_apps: bool = True
 ) -> int:

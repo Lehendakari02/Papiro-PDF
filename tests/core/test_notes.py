@@ -328,6 +328,36 @@ def test_bold_is_heavier_and_is_read_back(doc, font):
     assert "FreeText" in look
 
 
+@pytest.mark.parametrize("font", [SANS, SERIF, MONO])
+@pytest.mark.parametrize("bold", [False, True])
+def test_italics_are_written_and_read_back(doc, font, bold):
+    order = new_text_box(0, (40, 40), "Muy importante", font, 14, bold=bold, italic=True)
+    order.apply(doc)
+    assert command_from_dict(order.to_dict()) == order
+    again = saved_again(doc)
+    (note,) = page_notes(again, 0)
+    assert note.italic and note.bold is bold and note.order().italic
+    look = int(again.xref_get_key(again[0].first_annot.xref, "AP/N")[1].split()[0])
+    letter = again.xref_get_key(look, f"Resources/Font/{notes.FONTS[font]}")[1].split()[0]
+    written = again.xref_get_key(int(letter), "BaseFont")[1]
+    assert ("Italic" in written or "Oblique" in written) and ("Bold" in written) is bold
+
+
+def test_symbols_lean_with_the_italics_and_stay_in_their_place(doc):
+    text = "de Łódź → fin\n\notra ✓ línea"
+    new_text_box(0, (40, 40), text, SERIF, 14, italic=True).apply(doc)
+    lines = notes.own_box_lines(doc[0])
+    assert ["".join(letter for letter, _rect in line) for _name, _start, line in lines] == [
+        "de Łódź → fin",
+        "otra ✓ línea",
+    ]
+    # What any reader finds is where this program says it is.
+    places = {word[4]: word[0] for word in doc[0].get_text("words")}
+    for _name, _start, letters in lines:
+        last = "".join(letter for letter, _rect in letters).split()[-1]
+        assert places[last] == pytest.approx(letters[-len(last)][1][0], abs=1.0)
+
+
 def test_bold_letters_are_wider_so_the_lines_are_cut_for_them():
     assert notes.text_width("Muy importante", SANS, 12, bold=True) > notes.text_width(
         "Muy importante", SANS, 12

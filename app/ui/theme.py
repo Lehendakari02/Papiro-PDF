@@ -506,6 +506,7 @@ QFrame#textEditorBar QToolButton:checked {{
     background: {c.accent_soft}; border-color: {c.accent};
 }}
 QFrame#textEditorBar QToolButton#textEditorBold {{ font-weight: 800; }}
+QFrame#textEditorBar QToolButton#textEditorItalic {{ font-style: italic; }}
 QFrame#textEditorBar QPushButton {{ padding: 3px 10px; }}
 QLabel#textEditorSize {{ color: {c.text}; }}
 QFrame#textEditorBar QToolButton::menu-indicator {{ image: none; }}

@@ -15,6 +15,7 @@ from PySide6.QtCore import (
     QByteArray,
     QEvent,
     QEventLoop,
+    QLocale,
     QPoint,
     QProcess,
     QSize,
@@ -638,6 +639,7 @@ class MainWindow(QMainWindow):
         self.replace_answer: tuple | None = None
         self.reorder_answer: tuple[str, bool] | None = None  # (way, backs reversed)
         self.split_pages_answer: tuple[list[int], bool] | None = None  # (pages, by the fold)
+        self.new_document_answer: str | None = None  # the tests choose the sheet
         self.blank_answer: bool | None = None  # the tests answer «¿Las quito?»
         self.resize_answer: tuple | None = None  # the tests answer (size, pages)
         # «Copiar páginas»: (PDF bytes, sizes, how many) to paste in any tab.
@@ -811,6 +813,7 @@ class MainWindow(QMainWindow):
             "split": self.split_document,
             "extract_pages": lambda: self.extract_pages(),
             "insert_pages": lambda: self.insert_pages(),
+            "new_document": self.new_document,
             "photo_to_pdf": lambda: self.photo_to_pdf(),
             "scan": lambda: self.scan_document(),
             "export": lambda: self.export_pages(),
@@ -1784,12 +1787,18 @@ class MainWindow(QMainWindow):
 
     def merge_documents(self) -> bool:
         """«Unir»: several documents into a new one, which is opened."""
-        opened = [(page.path, page.view.modified) for page in self.documents if page.path]
+        opened = [
+            (page.converted_from or page.path, page.view.modified)
+            for page in self.documents
+            if page.path and (page.converted_from is None or page.converted_from.exists())
+        ]
         if self.merge_answer is not None:
             paths = list(self.merge_answer)
         else:
-            current = self.current_document.path if self.pdf_view.page_count else None
-            dialog = MergeDialog(self, opened, [current] if current else [])
+            page = self.current_document
+            current = (page.converted_from or page.path) if self.pdf_view.page_count else None
+            there = current is not None and current in [path for path, _modified in opened]
+            dialog = MergeDialog(self, opened, [current] if there else [])
             if dialog.exec() != MergeDialog.DialogCode.Accepted:
                 return False
             paths = dialog.paths
@@ -1803,11 +1812,15 @@ class MainWindow(QMainWindow):
         passwords = {
             page.path: self._source_of(page).password for page in self.documents if page.path
         }
-        sources = [combine.Source(path, passwords.get(path)) for path in paths]
+        files = self._as_pdfs(paths)
+        if files is None:
+            return False
+        titles = [path.stem for path in paths]
+        sources = [combine.Source(path, passwords.get(path)) for path in files]
         while True:
             QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
             try:
-                count = combine.merge(sources, target)
+                count = combine.merge(sources, target, titles)
             except combine.NeedsPassword as locked:
                 QApplication.restoreOverrideCursor()
                 unlocked = self.ask_password(locked.path)
@@ -1834,6 +1847,90 @@ class MainWindow(QMainWindow):
             STATUS_MESSAGE_MS,
         )
         return True
+
+    def _as_pdfs(self, paths: list[Path]) -> list[Path] | None:
+        """The same documents as PDF files: the ones that are not PDF (Word,
+        photos…) are written as one in the temporary folder. None: one of
+        them cannot be read (the user has been told)."""
+        files = []
+        for path in paths:
+            kind = other_formats.kind_of(path)
+            if kind in (other_formats.PDF, other_formats.UNKNOWN):
+                files.append(path)  # what is not a document is told when joining
+                continue
+            made = other_formats.converted_path(path)
+            if not made.exists():  # (it does if it is open in a tab)
+                self.statusBar().showMessage(self.tr("Convirtiendo «{0}»…").format(path.name))
+                QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
+                try:
+                    self._convert_waiting(path, made, kind)
+                except other_formats.ConvertError as error:
+                    self.reporter.log.record(type(error), error, None, f"unir {kind}")
+                    self._show_problem(
+                        self.tr("No se ha podido terminar"),
+                        self.tr(
+                            "«{0}» no se puede leer: está dañado o incompleto, o protegido con "
+                            "contraseña. Quítalo de la lista o arréglalo. No se ha cambiado nada."
+                        ).format(path.name),
+                    )
+                    return None
+                finally:
+                    QApplication.restoreOverrideCursor()
+            files.append(made)
+        return files
+
+    def new_document(self, kind: str | None = None) -> bool:
+        """«Nuevo PDF en blanco»: a document with one empty sheet, in a tab. It
+        gets its name and its place when it is saved."""
+        if kind is None:
+            kind = self.new_document_answer or self._ask_sheet_kind()
+        if kind not in sheets.SHEETS:
+            return False
+        documents = Path(
+            QStandardPaths.writableLocation(QStandardPaths.StandardLocation.DocumentsLocation)
+            or Path.home()
+        )
+        wanted = documents / (self.tr("Documento nuevo") + ".pdf")
+        taken = {page.converted_from for page in self.documents}
+        name, number = wanted, 2
+        while name.exists() or name in taken:
+            name = wanted.with_name(f"{wanted.stem} ({number}).pdf")
+            number += 1
+        letter = QLocale.system().measurementSystem() == QLocale.MeasurementSystem.ImperialUSSystem
+        try:
+            target = other_formats.new_document_path(name.name)
+            sheets.new_document(target, kind, (612.0, 792.0) if letter else (595.0, 842.0))
+        except Exception as error:  # no room or no temporary folder
+            self._combine_failed(error, "nuevo")
+            return False
+        if not self.open_document(target, remember=False):
+            return False
+        page = self.current_document
+        page.converted_from = name  # where «Guardar» proposes to put it
+        index = self.documents.index(page)
+        self.document_tabs.setTabText(index, self._tab_title(page))
+        self.document_tabs.setTabToolTip(
+            index, self.tr("Documento nuevo, sin guardar. Al guardar eliges el nombre.")
+        )
+        self.set_mode(Mode.STUDY)
+        self.statusBar().showMessage(
+            self.tr(
+                "Documento nuevo. Escribe, dibuja o pon imágenes; con «Insertar hoja» añades "
+                "más. Al guardar (Ctrl+S) eliges el nombre."
+            ),
+            STATUS_MESSAGE_MS * 2,
+        )
+        return True
+
+    def _ask_sheet_kind(self) -> str | None:
+        """Which sheet a new document starts with: a small menu under the mouse."""
+        menu = QMenu(self)
+        for kind, action in self.sheet_actions.items():
+            choice = menu.addAction(action.text())
+            choice.setData(kind)
+        chosen = menu.exec(QCursor.pos())
+        menu.deleteLater()
+        return chosen.data() if chosen is not None else None
 
     def split_document(self) -> bool:
         """«Dividir»: the document in front, cut into several new ones."""
@@ -3830,6 +3927,10 @@ class MainWindow(QMainWindow):
         self.marker_styles.set_text_bold(bold)
         self._text_style_chosen()
 
+    def set_text_italic(self, italic: bool) -> None:
+        self.marker_styles.set_text_italic(italic)
+        self._text_style_chosen()
+
     def text_style_used(self, look: dict) -> None:
         """The look given to a text while writing it is the one of the next texts."""
         if "color" in look:
@@ -3838,6 +3939,8 @@ class MainWindow(QMainWindow):
             self.marker_styles.set_text_size(look["size"])
         if "bold" in look:
             self.marker_styles.set_text_bold(look["bold"])
+        if "italic" in look:
+            self.marker_styles.set_text_italic(look["italic"])
         self.settings.set(MARKERS_SETTING, self.marker_styles.to_setting())
         self._show_marker_styles()
 
@@ -3897,15 +4000,18 @@ class MainWindow(QMainWindow):
             "font": self.marker_styles.text_font,
             "size": self.marker_styles.text_size,
             "bold": self.marker_styles.text_bold,
+            "italic": self.marker_styles.text_italic,
         }
         before = {
             "color": view.text_color,
             "font": view.text_font,
             "size": view.text_size,
             "bold": view.text_bold,
+            "italic": view.text_italic,
         }
         view.text_color, view.text_font = look["color"], look["font"]
         view.text_size, view.text_bold = look["size"], look["bold"]
+        view.text_italic = look["italic"]
         changed = {name: value for name, value in look.items() if value != before[name]}
         if changed:
             view.text_style_given(**changed)  # a text being written takes it at once
@@ -3985,6 +4091,7 @@ class MainWindow(QMainWindow):
         # The shortcut lives here: a tool bar button only answers while its mode is shown.
         self.feature_actions["open"].setShortcut(QKeySequence())
         file_menu.addAction(self.open_menu_action)
+        file_menu.addAction(self.feature_actions["new_document"])
         self.recent_menu = file_menu.addMenu(self.tr("Abrir &recientes"))
         self.recent_menu.aboutToShow.connect(self._fill_recent_menu)
         self.close_tab_action = QAction(self.tr("&Cerrar pestaña"), self)

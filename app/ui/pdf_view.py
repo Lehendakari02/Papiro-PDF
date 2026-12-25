@@ -756,6 +756,7 @@ class PdfView(QAbstractScrollArea):
         self.text_font = notes.SANS
         self.text_size = notes.TEXT_SIZE
         self.text_bold = False
+        self.text_italic = False
         self.typed_arrows = True  # "->" turns into an arrow while writing a text
         self.text_color = notes.TEXT_COLOR
         self._changed.connect(self._change_done)
@@ -3844,7 +3845,7 @@ class PdfView(QAbstractScrollArea):
         """Write text on a page, starting at that point.
 
         It is written with the letter, size, colour and weight in use, unless
-        ``look`` says otherwise (font, size, color, bold). With ``width`` its
+        ``look`` says otherwise (font, size, color, bold, italic). With ``width`` its
         lines are cut to fit in that many points.
         """
         if not text.strip() or not 0 <= page < self.page_count:
@@ -3861,6 +3862,7 @@ class PdfView(QAbstractScrollArea):
             look.get("color", self.text_color),
             width,
             look.get("bold", self.text_bold),
+            look.get("italic", self.text_italic),
         )
         marks = look.get("marks", ())
         if marks:
@@ -3877,7 +3879,7 @@ class PdfView(QAbstractScrollArea):
     def change_note(self, note: PageNote, text: str, **look) -> bool:
         """Change what a note or a text box says. Only the ones made here.
 
-        A text box can also change its look: font, size, color, bold, width.
+        A text box can also change its look: font, size, color, bold, italic, width.
         """
         if not note.ours or not text.strip():
             return False
@@ -4021,6 +4023,7 @@ class PdfView(QAbstractScrollArea):
                 size=self.text_size,
                 color=self.text_color,
                 bold=self.text_bold,
+                italic=self.text_italic,
                 parent=self.viewport(),
                 typed_arrows=self.typed_arrows,
                 mark_colors=self.markup_colors,
@@ -4035,6 +4038,7 @@ class PdfView(QAbstractScrollArea):
                     size=editor.size,
                     color=editor.color,
                     bold=editor.bold,
+                    italic=editor.italic,
                     marks=editor.marks,
                 )
             )
@@ -4059,6 +4063,7 @@ class PdfView(QAbstractScrollArea):
                 size=now.size,
                 color=now.color,
                 bold=now.bold,
+                italic=now.italic,
                 width=now.width,
                 parent=self.viewport(),
                 typed_arrows=self.typed_arrows,
@@ -4073,6 +4078,7 @@ class PdfView(QAbstractScrollArea):
                     size=editor.size,
                     color=editor.color,
                     bold=editor.bold,
+                    italic=editor.italic,
                     width=editor.width_chosen,
                     origin=self._editor_origin(now.origin),
                     marks=editor.marks,

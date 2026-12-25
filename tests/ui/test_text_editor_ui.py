@@ -174,6 +174,28 @@ def test_the_bar_gives_size_weight_and_colour(window, opened, wait_until, tmp_pa
     assert kept.of(TEXT_BOX).color == pytest.approx(RED, abs=0.01)
 
 
+def test_ctrl_i_writes_in_italics_and_the_next_text_too(window, opened, wait_until):
+    view, _ = opened()
+    editor = start(window, view)
+    editor.edit.setPlainText("En cursiva")
+    QTest.keyClick(editor.edit, Qt.Key.Key_I, Qt.KeyboardModifier.ControlModifier)
+    assert editor.italic and editor.italic_button.isChecked() and view.text_italic
+    assert editor.edit.document().defaultFont().italic()
+    editor.save()
+    settle(view, wait_until)
+    (box,) = view.notes_of(0)
+    assert box.italic and not box.bold
+    again = view.open_note(box)
+    assert again.italic
+    again.italic_button.click()
+    again.save()
+    settle(view, wait_until)
+    (box,) = view.notes_of(0)
+    assert not box.italic
+    kept = MarkerStyles.from_setting(window.settings.get(MARKERS_SETTING))
+    assert not kept.text_italic
+
+
 def test_ctrl_b_makes_it_bold(window, opened):
     view, _ = opened()
     editor = start(window, view)

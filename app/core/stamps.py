@@ -121,8 +121,14 @@ def text_look(stamp: Stamp, size: float = DEFAULT_SIZE) -> dict:
     """How the words of a stamp are written: the date like handwriting in
     black; a stamp in red, bold."""
     if stamp.kind == TODAY:
-        return {"font": notes.SANS, "size": size, "color": MARK_COLOR, "bold": False}
-    return {"font": notes.SANS, "size": size, "color": STAMP_COLOR, "bold": True}
+        return {
+            "font": notes.SANS,
+            "size": size,
+            "color": MARK_COLOR,
+            "bold": False,
+            "italic": False,
+        }
+    return {"font": notes.SANS, "size": size, "color": STAMP_COLOR, "bold": True, "italic": False}
 
 
 def stamp_width(text: str, size: float, bold: bool = False) -> float:
