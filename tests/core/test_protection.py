@@ -11,10 +11,14 @@ from pyhanko_certvalidator import ValidationContext
 
 from app.core.combine import NeedsPassword, Source
 from app.core.compress import STRONG, NotSmaller, compress, size_text
+from app.core.properties import read_properties
 from app.core.protection import (
+    ACTIONS,
     ProtectionError,
+    is_author,
     protect,
     protection_apart,
+    restrict,
     state_of,
     unprotect,
 )
@@ -53,6 +57,39 @@ def test_taking_the_password_off(sample, tmp_path):
         unprotect(Source(sample("con-contrasena.pdf")), tmp_path / "abierto.pdf")
     target = unprotect(Source(sample("con-contrasena.pdf"), "lector"), tmp_path / "abierto.pdf")
     assert state_of(target) == "none"
+
+
+@pytest.mark.parametrize("action", ACTIONS)
+def test_a_copy_that_opens_but_asks_for_something_not_to_be_done(sample, tmp_path, action):
+    before = sample("boe.pdf").read_bytes()
+    target = restrict(Source(sample("boe.pdf")), tmp_path / "r.pdf", "clave1", [action])
+    assert sample("boe.pdf").read_bytes() == before
+    assert state_of(target) == "restricted"
+    with pymupdf.open(target) as doc:
+        assert not doc.needs_pass and "Constitución" in doc[0].get_text()
+        allowed = read_properties(doc).permissions
+        assert doc.permissions & pymupdf.PDF_PERM_ACCESSIBILITY
+    expected = {"annotate" if action == "change" else action, action}
+    assert {name for name, yes in allowed.items() if not yes} == expected
+    assert is_author(target, "clave1")
+    assert not is_author(target, "otra") and not is_author(target, "")
+    # Nobody else takes it off; its author does.
+    for password in (None, "otra"):
+        with pytest.raises(ProtectionError):
+            unprotect(Source(target, password), tmp_path / "libre.pdf")
+    assert state_of(unprotect(Source(target, "clave1"), tmp_path / "libre.pdf")) == "none"
+    # As pyHanko, another reader, sees it.
+    with open(target, "rb") as file:
+        reader = PdfFileReader(file)
+        assert reader.decrypt("").status.name == "USER"
+        assert reader.root["/Pages"]["/Count"] > 0
+
+
+def test_forbidding_nothing_or_with_a_short_password_is_refused(sample, tmp_path):
+    for password, forbidden in (("clave1", []), ("abc", ["print"]), ("clave1", ["leer"])):
+        with pytest.raises(ProtectionError):
+            restrict(Source(sample("boe.pdf")), tmp_path / "x.pdf", password, forbidden)
+    assert list(tmp_path.iterdir()) == []
 
 
 def test_a_restricted_document_is_not_changed(sample, tmp_path):

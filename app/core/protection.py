@@ -6,6 +6,12 @@ strongest the PDF standard has, which Adobe Reader, browsers and other
 viewers open. Whoever knows the password can do everything with the
 document (print it, copy from it, fill it in, sign it).
 
+A copy can also open without a password but say what may not be done with it
+(«restricted»): print, copy, change or fill in. That is only a request that
+Adobe Reader, browsers and others attend to; the document can be read, so
+nothing really keeps a program from ignoring it, and the window says so. The
+password of the author takes it off again.
+
 PyMuPDF writes the protection inside the last part of the file (the
 trailer). The signing library needs it as an object of its own, as most
 programs write it, so a small part is added at the end of the file with the
@@ -21,6 +27,10 @@ from app.core import disk
 from app.core.combine import CombineError, NeedsPassword, Source, _open
 
 MIN_LENGTH = 4  # characters
+
+# What a copy may ask not to be done with it.
+PRINT, COPY, CHANGE, FILL = "print", "copy", "change", "fill"
+ACTIONS = (PRINT, COPY, CHANGE, FILL)
 
 
 class ProtectionError(CombineError):
@@ -59,8 +69,59 @@ def protect(source: Source, target: Path, password: str) -> Path:
     )
 
 
+def _allowed(forbidden) -> int:
+    """The permissions of a PDF without the ``forbidden`` actions. Reading it
+    aloud to who cannot see it is always allowed."""
+    import pymupdf
+
+    bits = {
+        PRINT: pymupdf.PDF_PERM_PRINT | pymupdf.PDF_PERM_PRINT_HQ,
+        COPY: pymupdf.PDF_PERM_COPY,
+        CHANGE: pymupdf.PDF_PERM_MODIFY | pymupdf.PDF_PERM_ANNOTATE | pymupdf.PDF_PERM_ASSEMBLE,
+        FILL: pymupdf.PDF_PERM_FORM,
+    }
+    allowed = pymupdf.PDF_PERM_ACCESSIBILITY
+    for action, bit in bits.items():
+        if action not in forbidden:
+            allowed |= bit
+    return allowed
+
+
+def restrict(source: Source, target: Path, password: str, forbidden) -> Path:
+    """A copy of ``source`` that anyone opens, but that asks for the
+    ``forbidden`` ACTIONS not to be done. ``password`` (the author's) takes it off."""
+    import pymupdf
+
+    forbidden = set(forbidden)
+    if len(password) < MIN_LENGTH:
+        raise ProtectionError("the password is too short")
+    if not forbidden or not forbidden <= set(ACTIONS):
+        raise ProtectionError("nothing to forbid")
+    return _write_copy(
+        source,
+        target,
+        None,
+        encryption=pymupdf.PDF_ENCRYPT_AES_256,
+        owner_pw=password,
+        user_pw="",
+        permissions=_allowed(forbidden),
+    )
+
+
+def is_author(path: str | Path, password: str) -> bool:
+    """Whether ``password`` is the author's of a «restricted» document."""
+    import pymupdf
+
+    try:
+        with pymupdf.open(path, filetype="pdf") as doc:
+            return bool(password and doc.authenticate(password) & 4)
+    except Exception as error:  # PyMuPDF raises several unrelated error types
+        raise ProtectionError(f"{Path(path).name} cannot be read: {error}") from error
+
+
 def unprotect(source: Source, target: Path) -> Path:
-    """A copy of ``source`` (opened with its password) that asks for none."""
+    """A copy of ``source`` (opened with its password, or the author's) that
+    asks for none and lets everything be done."""
     import pymupdf
 
     return _write_copy(source, target, None, encryption=pymupdf.PDF_ENCRYPT_NONE)
@@ -72,14 +133,19 @@ def _write_copy(source: Source, target: Path, password: str | None, **options) -
         raise ProtectionError("the copy cannot go over the original")
     doc = _open(source)
     try:
-        if state_of(source.path) == "restricted":
+        if state_of(source.path) == "restricted" and not is_author(
+            source.path, source.password or ""
+        ):
             raise ProtectionError("only its author can change this protection")
         temporary = target.with_name(f".{target.name}.tmp")
         try:
             doc.save(temporary, garbage=3, deflate=True, **options)
-            if password:
+            restricted = password is None and options.get("owner_pw")
+            if password or restricted:
                 protection_apart(temporary, password)
             _check(temporary, password, doc.page_count)
+            if restricted and state_of(temporary) != "restricted":
+                raise ProtectionError("the copy is not protected as it should be")
             os.replace(temporary, target)
         except (ProtectionError, NeedsPassword):
             temporary.unlink(missing_ok=True)

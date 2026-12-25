@@ -304,6 +304,10 @@ msgstr "&Hizkuntza:"
 msgid "&Impresora:"
 msgstr "&Inprimagailua:"
 
+#: app/ui/organize_dialogs.py
+msgid "&Imprimirla"
+msgstr "I&nprimatzen"
+
 #: app/ui/main_window.py
 msgid "&Imprimir…"
 msgstr "&Inprimatu…"
@@ -464,6 +468,10 @@ msgstr "&Berreskuratu"
 #: app/ui/main_window.py
 msgid "&Rehacer"
 msgstr "&Berregin"
+
+#: app/ui/organize_dialogs.py
+msgid "&Rellenar su formulario"
+msgstr "Bere inprimakia &betetzen"
 
 #: app/ui/organize_dialogs.py
 msgid "&Repítela:"
@@ -2128,6 +2136,10 @@ msgstr "Bilatu eta estali dokumentu osoan…"
 msgid "Buscarlo en la ayuda"
 msgstr "Bilatu laguntzan"
 
+#: app/ui/organize_dialogs.py
+msgid "C&opiar su texto y sus imágenes"
+msgstr "Testua eta irudiak k&opiatzen"
+
 #: app/ui/print_dialog.py
 msgid "C&uáles:"
 msgstr "&Zeintzuk:"
@@ -2231,6 +2243,10 @@ msgstr "Irudien kalitatea"
 #: app/ui/many_files_dialog.py
 msgid "Calidad:"
 msgstr "Kalitatea:"
+
+#: app/ui/organize_dialogs.py
+msgid "Cam&biarla o anotarla"
+msgstr "Al&datzen edo oharrak jartzen"
 
 #: app/ui/properties_dialog.py
 msgid "Cambia la descripción. El archivo cambia al guardar."
@@ -2927,6 +2943,14 @@ msgstr "Pasahitza"
 msgid "Contraseña &nueva:"
 msgstr "Pasahitz &berria:"
 
+#: app/ui/organize_dialogs.py
+msgid "Contraseña de &autor:"
+msgstr "&Egilearen pasahitza:"
+
+#: app/ui/organize_dialogs.py
+msgid "Contraseña de autor"
+msgstr "Egilearen pasahitza"
+
 #: app/ui/sign_dialog.py
 msgid "Contraseña de «{0}» (no se guarda):"
 msgstr "«{0}»(r)en pasahitza (ez da gordetzen):"
@@ -2993,6 +3017,10 @@ msgstr "Kopiatu errore-txostena nahi duzun lekuan itsasteko."
 #: app/ui/main_window.py
 msgid "Copia los últimos errores para que puedas pegarlos donde quieras"
 msgstr "Azken erroreak kopiatzen ditu nahi duzun lekuan itsatsi ahal izateko"
+
+#: app/ui/main_window.py
+msgid "Copia protegida guardada: «{0}»."
+msgstr "Kopia babestua gordeta: «{0}»."
 
 #: app/ui/help_topics.py
 msgid "copia repetir"
@@ -4997,6 +5025,10 @@ msgstr "Adoberen inprimaki bat da (XFA): kopian, Adobek ere hemen ikusten duzuna
 msgid "Es un formulario de Adobe (XFA): en las copias, también Adobe mostrará lo que se ve aquí."
 msgstr "Adoberen inprimaki bat da (XFA): kopietan, Adobek ere hemen ikusten dena erakutsiko du."
 
+#: app/ui/organize_dialogs.py
+msgid "Es una protección débil: Adobe Reader y los navegadores la respetan, pero hay programas que no, y siempre se puede hacer una foto. Para algo privado, usa la de arriba. La contraseña sirve para quitarla después."
+msgstr "Babes ahula da: Adobe Readerrek eta nabigatzaileek errespetatzen dute, baina programa batzuek ez, eta beti atera daiteke argazki bat. Zerbait pribatua bada, erabili goikoa. Pasahitza gero kentzeko balio du."
+
 #: app/ui/help_topics.py
 msgid "Es una página normal: en ella puedes escribir, dibujar y hacer esquemas."
 msgstr "Orrialde normal bat da: bertan idatzi, marraztu eta eskemak egin ditzakezu."
@@ -5012,6 +5044,10 @@ msgstr "ES00 0000 0000 0000 0000 0000"
 #: app/ui/password_dialog.py
 msgid "Esa contraseña no es correcta. Prueba otra vez."
 msgstr "Pasahitz hori ez da zuzena. Saiatu berriro."
+
+#: app/ui/organize_dialogs.py
+msgid "Esa no es la contraseña de autor de este documento."
+msgstr "Hori ez da dokumentu honen egilearen pasahitza."
 
 #: app/ui/main_window.py
 msgid "Esa página es una foto (escaneada): su texto no se puede cambiar. Puedes taparlo o escribir encima."
@@ -6276,6 +6312,10 @@ msgid "Guardar la copia para enviar como"
 msgstr "Gorde bidaltzeko kopia honela"
 
 #: app/ui/main_window.py
+msgid "Guardar la copia protegida como"
+msgstr "Gorde kopia babestua honela"
+
+#: app/ui/main_window.py
 msgid "Guardar la copia sin anotaciones como"
 msgstr "Gorde oharrik gabeko kopia honela"
 
@@ -7037,6 +7077,10 @@ msgstr "Posta-programarik ez badago, lehen aldian galdetzen du zein postarekin i
 msgid "La primera vez te pide crear tu firma."
 msgstr "Lehen aldian zure sinadura sortzeko eskatzen dizu."
 
+#: app/ui/organize_dialogs.py
+msgid "La protección de verdad: sin la contraseña no se puede leer. Quien la sepa puede hacer de todo con la copia."
+msgstr "Benetako babesa: pasahitzik gabe ezin da irakurri. Dakienak dena egin dezake kopiarekin."
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "La página entera cabe en la ventana"
@@ -7689,6 +7733,10 @@ msgstr "lerro markatu"
 msgid "mano alzada lápiz boli bolígrafo pintar"
 msgstr "eskuz arkatz boli boligrafo margotu"
 
+#: app/ui/organize_dialogs.py
+msgid "Marca al menos una cosa que no deje hacer."
+msgstr "Markatu gutxienez uzten ez duen gauza bat."
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "marca casilla sello empresa recibido"
@@ -8156,6 +8204,10 @@ msgstr "Ez du dokumentuko ezer aldatzen."
 #: app/ui/help_topics.py
 msgid "No cuenta como cambio dónde se parten las líneas o las páginas, ni el tipo de comillas. Sí cuentan una letra, una tilde o una coma."
 msgstr "Ez da aldaketatzat hartzen lerroak edo orrialdeak non zatitzen diren, ezta komatxo mota ere. Letra batek, azentu batek edo koma batek bai."
+
+#: app/ui/help_topics.py
+msgid "No dejar imprimir o copiar es una protección débil: Adobe Reader y los navegadores la respetan, pero otros programas no, tampoco este. Para algo privado, haz que pida la contraseña para abrirla."
+msgstr "Inprimatzen edo kopiatzen ez uztea babes ahula da: Adobe Readerrek eta nabigatzaileek errespetatzen dute, baina beste programa batzuek ez, honek ere ez. Zerbait pribatua bada, egin irekitzeko pasahitza eska dezan."
 
 #: app/ui/help_topics.py
 msgid "No distingue tildes ni mayúsculas: «camion» encuentra «CAMIÓN». La ñ no es una n: «año» no encuentra «ano»."
@@ -9234,6 +9286,10 @@ msgid "Para quitar el botón de abajo: Ajustes → General → «Apoyar el proye
 msgstr "Beheko botoia kentzeko: Ezarpenak → Orokorra → «Proiektua babestu»."
 
 #: app/ui/help_topics.py
+msgid "Para quitar esa protección, pulsa «Contraseña» y escribe la del autor."
+msgstr "Babes hori kentzeko, sakatu «Pasahitza» eta idatzi egilearena."
+
+#: app/ui/help_topics.py
 msgid "Para quitarla, pulsa Supr. Para poner otra en su lugar, clic derecho y «Sustituir la imagen…»: la nueva se pone derecha y del mismo tamaño, sin deformarse."
 msgstr "Kentzeko, sakatu Supr. Haren ordez beste bat jartzeko, eskuineko klik eta «Ordeztu irudia…»: berria zuzen eta tamaina berean jartzen da, deformatu gabe."
 
@@ -9522,8 +9578,8 @@ msgid "poner comentario; añadir comentario; añadir nota; poner nota; comentar;
 msgstr "iruzkina jarri; iruzkina gehitu; oharra gehitu; oharra jarri; iruzkindu; oharra idatzi; oharpena egin"
 
 #: app/ui/everyday.py
-msgid "poner contraseña; quitar contraseña; proteger pdf; proteger con contraseña; bloquear pdf; desbloquear pdf; desproteger pdf; quitar permisos; quitar restricciones; quitar protección; pdf protegido; no me deja imprimir; no me deja copiar"
-msgstr "pasahitza jarri; pasahitza kendu; pdf-a babestu; pasahitzarekin babestu; pdf-a blokeatu; pdf-a desblokeatu; pdf-aren babesa kendu; baimenak kendu; murrizketak kendu; babesa kendu; pdf babestua; ez dit inprimatzen uzten; ez dit kopiatzen uzten"
+msgid "poner contraseña; quitar contraseña; que no se pueda imprimir; que no se pueda copiar; que no se pueda modificar; proteger pdf; proteger con contraseña; bloquear pdf; desbloquear pdf; desproteger pdf; quitar permisos; quitar restricciones; quitar protección; pdf protegido; no me deja imprimir; no me deja copiar"
+msgstr "pasahitza jarri; pasahitza kendu; ezin inprimatzeko moduan; ezin kopiatzeko moduan; ezin aldatzeko moduan; pdf-a babestu; pasahitzarekin babestu; pdf-a blokeatu; pdf-a desblokeatu; pdf-aren babesa kendu; baimenak kendu; murrizketak kendu; babesa kendu; pdf babestua; ez dit inprimatzen uzten; ez dit kopiatzen uzten"
 
 #: app/ui/everyday.py
 msgid "poner enlace; añadir enlace; insertar enlace; crear enlace; enlace a una web; enlace a una página; quitar enlace; cambiar enlace; poner un link; hipervínculo"
@@ -9814,12 +9870,12 @@ msgstr "Dokumentuaren propietateak"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "proteger clave cifrar quitar cambiar"
-msgstr "babestu gako zifratu kendu aldatu"
+msgid "proteger clave cifrar quitar cambiar impedir imprimir copiar permisos restringir"
+msgstr "babestu gako zifratu kendu aldatu eragotzi inprimatu kopiatu baimenak mugatu"
 
 #: app/ui/help_topics.py
-msgid "proteger clave cifrar quitar contraseña bloquear"
-msgstr "babestu gako zifratu kendu pasahitz blokeatu"
+msgid "proteger clave cifrar quitar contraseña bloquear impedir imprimir copiar permisos restringir autor"
+msgstr "babestu gako zifratu kendu pasahitz blokeatu eragotzi inprimatu kopiatu baimenak mugatu egile"
 
 #: app/ui/properties_dialog.py
 msgid "Protegido por su autor."
@@ -9962,8 +10018,8 @@ msgid "Pulsa «Comprobar firmas»: sale cada firma del documento, quién firmó,
 msgstr "Sakatu «Egiaztatu sinadurak»: dokumentuko sinadura bakoitza ateratzen da, nork sinatu zuen, noiz eta baliozkoa den."
 
 #: app/ui/help_topics.py
-msgid "Pulsa «Contraseña». Si el PDF no tiene, escribe la nueva dos veces."
-msgstr "Sakatu «Pasahitza». PDFak ez badu, idatzi berria bi aldiz."
+msgid "Pulsa «Contraseña». Si el PDF no tiene, elige si la copia la pide para abrirla o si se abre sin ella pero no deja imprimir, copiar, cambiar o rellenar. Después escribe la contraseña dos veces."
+msgstr "Sakatu «Pasahitza». PDFak ez badu, aukeratu kopiak irekitzeko eskatzea, edo hura gabe irekitzea baina inprimatzen, kopiatzen, aldatzen edo betetzen ez uztea. Gero idatzi pasahitza bi aldiz."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Copiar», o el botón derecho → Copiar, y pégalo donde quieras."
@@ -10385,13 +10441,21 @@ msgstr "Orain nagoen lekura eraman dezala"
 msgid "Que no ocupe más de"
 msgstr "Ez dezala hartu hau baino gehiago:"
 
+#: app/ui/organize_dialogs.py
+msgid "Que pida la contraseña para &abrirla"
+msgstr "Pasahitza eska dezala &irekitzeko"
+
+#: app/ui/organize_dialogs.py
+msgid "Que se abra sin contraseña, pero no &deje:"
+msgstr "Pasahitzik gabe ireki dadila, baina ez dezala &utzi:"
+
 #: app/ui/help_topics.py
 msgid "Queda recto y sin sombras, como un escaneado."
 msgstr "Zuzen eta itzalik gabe geratzen da, eskaneatu bat bezala."
 
-#: app/ui/main_window.py
-msgid "Quien hizo este documento lo protegió para que no se pueda imprimir, copiar o cambiar del todo. Esa protección solo la puede quitar quien la puso, con su contraseña de autor."
-msgstr "Dokumentu hau egin zuenak babestu egin zuen, osorik inprimatu, kopiatu edo aldatu ezin izateko. Babes hori jarri zuenak bakarrik ken dezake, bere egile-pasahitzarekin."
+#: app/ui/organize_dialogs.py
+msgid "Quien hizo este documento lo protegió para que no se pueda imprimir, copiar o cambiar del todo. Si tienes su contraseña de autor, se crea una copia sin esa protección; el documento no cambia."
+msgstr "Dokumentu hau egin zuenak babestu egin zuen, osorik inprimatu, kopiatu edo aldatu ezin izateko. Egilearen pasahitza badaukazu, babes hori gabeko kopia bat sortzen da; dokumentua ez da aldatzen."
 
 #: app/ui/main_window.py
 msgid "Quien hizo este PDF lo protegió para que no se pueda rellenar ni firmar."
@@ -11189,8 +11253,8 @@ msgid "Se crea una copia junto al documento («con contraseña» o «sin contras
 msgstr "Kopia bat sortzen da dokumentuaren ondoan («pasahitzarekin» edo «pasahitzik gabe»); jatorrizkoa ez da aldatzen."
 
 #: app/ui/organize_dialogs.py
-msgid "Se crea una copia que pide esta contraseña al abrirla (en cualquier programa); el documento no cambia. Quien la sepa puede hacer de todo con la copia: leerla, imprimirla, rellenarla y firmarla."
-msgstr "Irekitzean pasahitz hau eskatzen duen kopia bat sortzen da (edozein programatan); dokumentua ez da aldatzen. Dakienak edozer egin dezake kopiarekin: irakurri, inprimatu, bete eta sinatu."
+msgid "Se crea una copia protegida; el documento no cambia. ¿Cómo quieres protegerla?"
+msgstr "Kopia babestu bat sortzen da; dokumentua ez da aldatzen. Nola babestu nahi duzu?"
 
 #: app/ui/help_topics.py
 msgid "Se crea una copia «nombre (comprimido).pdf» junto al documento; el original no cambia."
@@ -12697,8 +12761,8 @@ msgstr "Markatzeko laukitxo bat"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "Una copia con contraseña, o sin la que tiene"
-msgstr "Pasahitza duen kopia bat, edo duenik gabe"
+msgid "Una copia con contraseña, sin la que tiene, o que no deje imprimir ni copiar"
+msgstr "Kopia bat pasahitzarekin, daukana gabe, edo inprimatzen eta kopiatzen uzten ez duena"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -13381,6 +13445,10 @@ msgstr "{0} (testuarekin)"
 #: app/ui/properties_dialog.py
 msgid "{0} (no todas iguales)"
 msgstr "{0} (ez guztiak berdinak)"
+
+#: app/ui/main_window.py
+msgid "{0} (protegido)"
+msgstr "{0} (babestuta)"
 
 #: app/ui/side_panel.py
 msgid "{0} (página {1})"
