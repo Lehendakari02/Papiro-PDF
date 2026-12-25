@@ -362,6 +362,12 @@ QSlider#zoomSlider::handle:horizontal:hover {{ background: {c.accent_soft}; }}
 QSlider#zoomSlider::groove:horizontal:disabled {{ background: {c.hover}; }}
 QSlider#zoomSlider::sub-page:horizontal:disabled {{ background: {c.border}; }}
 QSlider#zoomSlider::handle:horizontal:disabled {{ border-color: {c.border}; }}
+QToolButton#foldButton {{
+    background: transparent; border: 1px solid transparent; border-radius: 6px;
+    padding: 4px 6px;
+}}
+QToolButton#foldButton:hover {{ background: {c.hover}; }}
+QToolButton#foldButton:focus {{ border-color: {c.accent}; }}
 QToolButton#zoomFigure {{
     background: transparent; color: {c.text}; font-size: 9pt; font-weight: 600;
     border: 1px solid transparent; border-radius: 7px; padding: 3px 8px;

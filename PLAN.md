@@ -3194,23 +3194,23 @@ sus palabras en el buscador de funciones y sus textos en los cinco idiomas.
 | # | Tarea | Terminado cuando… | Estado |
 |---|-------|-------------------|--------|
 | **Bloque 1** | **Lo básico** | | |
-| H.1 | Abrir los enlaces del PDF: a una web o un correo (en el navegador o el programa de correo) y a otra página del mismo documento; y «Volver» al sitio de antes del salto | Pulso una línea del índice de un PDF y voy a su página; «Volver» me devuelve al índice; pulso una web y se abre en el navegador | 🔶 hecho (ver notas de H.1); falta la prueba en el ordenador de Julen |
-| H.2 | El buscador de funciones (Ctrl+K) y la ayuda entienden las palabras de la calle | «firmar pdf» enseña «Firmar» la primera; «modo oscuro», «pdf a jpg» y «quitar permisos» encuentran algo útil | 🔶 hecho (ver notas de H.2) |
-| H.3 | Poner una imagen en la página (elegirla, pegarla o arrastrarla), moverla y cambiarla de tamaño, sin guardarla antes como sello | Pego una captura en una página y Edge y Adobe la enseñan igual | 🔶 hecho (ver notas de H.3); falta verlo en Adobe y en Edge |
-| H.4 | Crear enlaces a una web y a otra página del mismo documento (hoy, solo a otro PDF), y cambiarlos o quitarlos | Selecciono unas palabras, pongo una dirección y en Adobe se abre al pulsarlas | 🔶 hecho (ver notas de H.4); falta verlo en Adobe |
+| H.1 | Abrir los enlaces del PDF: a una web o un correo (en el navegador o el programa de correo) y a otra página del mismo documento; y «Volver» al sitio de antes del salto | Pulso una línea del índice de un PDF y voy a su página; «Volver» me devuelve al índice; pulso una web y se abre en el navegador | 🔶 fusionado (PR 206, 25/12/2026); falta la prueba en el ordenador de Julen |
+| H.2 | El buscador de funciones (Ctrl+K) y la ayuda entienden las palabras de la calle | «firmar pdf» enseña «Firmar» la primera; «modo oscuro», «pdf a jpg» y «quitar permisos» encuentran algo útil | ✅ fusionado (PR 207, 25/12/2026) |
+| H.3 | Poner una imagen en la página (elegirla, pegarla o arrastrarla), moverla y cambiarla de tamaño, sin guardarla antes como sello | Pego una captura en una página y Edge y Adobe la enseñan igual | 🔶 fusionado (PR 208, 25/12/2026); falta verlo en Adobe y en Edge |
+| H.4 | Crear enlaces a una web y a otra página del mismo documento (hoy, solo a otro PDF), y cambiarlos o quitarlos | Selecciono unas palabras, pongo una dirección y en Adobe se abre al pulsarlas | 🔶 fusionado (PR 209, 25/12/2026); falta verlo en Adobe |
 | **Bloque 2** | **Editor y estudio completos** | | |
-| H.5 | Buscar y reemplazar en todo el documento (después de «Editar texto») | Cambio un nombre en todo un contrato y cada sitio queda natural | ⬜ |
-| H.6 | Cambiar el índice del documento: añadir, renombrar, mover, anidar y quitar apartados, también los que ya traía | Un PDF sin índice sale con el suyo, y Adobe lo enseña | 🔶 hecho (ver notas de H.6); falta verlo en Adobe |
-| H.7 | Resaltar una zona en páginas escaneadas sin reconocer antes el texto | Paso el rotulador por una línea de un escaneo y queda marcada | 🔶 hecho (ver notas de H.7) |
-| H.8 | Partir en dos los escaneos a doble página | Un libro escaneado de dos en dos queda página a página, en orden | 🔶 hecho (ver notas de H.8) |
-| H.9 | Reconocer texto en catalán, euskera y gallego (antes, español e inglés) | Un escaneado en euskera se puede buscar | 🔶 hecho (ver notas de H.9) |
-| H.10 | «Unir» acepta también fotos, Word y lo demás que abre el programa; «Nuevo PDF en blanco»; cursiva en los cuadros de texto | Uno un Word, dos fotos y un PDF de una vez | 🔶 hecho (ver notas de H.10) |
+| H.5 | Buscar y reemplazar en todo el documento (después de «Editar texto») | Cambio un nombre en todo un contrato y cada sitio queda natural | ✅ fusionado (PR 220, 25/12/2026) |
+| H.6 | Cambiar el índice del documento: añadir, renombrar, mover, anidar y quitar apartados, también los que ya traía | Un PDF sin índice sale con el suyo, y Adobe lo enseña | 🔶 fusionado (PR 210, 25/12/2026); falta verlo en Adobe |
+| H.7 | Resaltar una zona en páginas escaneadas sin reconocer antes el texto | Paso el rotulador por una línea de un escaneo y queda marcada | ✅ fusionado (PR 211, 25/12/2026) |
+| H.8 | Partir en dos los escaneos a doble página | Un libro escaneado de dos en dos queda página a página, en orden | ✅ fusionado (PR 212, 25/12/2026) |
+| H.9 | Reconocer texto en catalán, euskera y gallego (antes, español e inglés) | Un escaneado en euskera se puede buscar | ✅ fusionado (PR 213, 25/12/2026) |
+| H.10 | «Unir» acepta también fotos, Word y lo demás que abre el programa; «Nuevo PDF en blanco»; cursiva en los cuadros de texto | Uno un Word, dos fotos y un PDF de una vez | ✅ fusionado (PR 214, 25/12/2026) |
 | **Bloque 3** | **Oficina** | | |
-| H.11 | Pasar tablas a Excel (`openpyxl` ya está en el programa) | La tabla de un PDF sale en Excel con sus filas, columnas y números | 🔶 hecho (ver notas de H.11) |
-| H.12 | Comprimir, convertir y reconocer texto de muchos archivos a la vez | Elijo una carpeta y salen todos hechos, con la lista de los que han fallado | 🔶 |
-| H.13 | Sacar las imágenes de un PDF, con su calidad original | Guardo en una carpeta las fotos de un documento | 🔶 |
-| H.14 | Proteger un PDF contra copiar, imprimir o cambiar, dejando que se abra sin contraseña (y decir que es una protección débil: hay programas que no la respetan) | En Adobe se abre y no deja imprimir | 🔶 |
-| H.15 | Responder y editar las notas hechas con otros programas. Cambia lo decidido en la 2.13e (16/11/2026: solo borrarlas) | Respondo a una nota de Adobe y Adobe enseña la respuesta | 🔶 |
+| H.11 | Pasar tablas a Excel (`openpyxl` ya está en el programa) | La tabla de un PDF sale en Excel con sus filas, columnas y números | ✅ fusionado (PR 215, 25/12/2026) |
+| H.12 | Comprimir, convertir y reconocer texto de muchos archivos a la vez | Elijo una carpeta y salen todos hechos, con la lista de los que han fallado | ✅ fusionado (PR 216, 25/12/2026) |
+| H.13 | Sacar las imágenes de un PDF, con su calidad original | Guardo en una carpeta las fotos de un documento | ✅ fusionado (PR 217, 25/12/2026) |
+| H.14 | Proteger un PDF contra copiar, imprimir o cambiar, dejando que se abra sin contraseña (y decir que es una protección débil: hay programas que no la respetan) | En Adobe se abre y no deja imprimir | 🔶 fusionado (PR 218, 25/12/2026); falta verlo en Adobe |
+| H.15 | Responder y editar las notas hechas con otros programas. Cambia lo decidido en la 2.13e (16/11/2026: solo borrarlas) | Respondo a una nota de Adobe y Adobe enseña la respuesta | 🔶 fusionado (PR 219, 25/12/2026); falta verlo en Adobe y en Edge |
 
 Notas de la revisión:
 - **Cómo se vio lo de los enlaces:** el programa solo lee los enlaces a otros PDF
@@ -3259,6 +3259,16 @@ Notas de la revisión:
     enlace a una página apunta a la página misma: si se cambia el orden, sigue yendo a ella.
   - Se quitan como las anotaciones de otros programas (`foreign.Foreign`): Deshacer los
     devuelve también después de guardar. «Copia sin anotaciones» quita los hechos aquí.
+- **H.5 (buscar y reemplazar)** (`core/replace_text.py`, plegado en el panel «Buscar»,
+  Ctrl+H; en Mac, ⌥⌘F):
+  - Usa lo de «Editar texto»: vuelve a escribir cada párrafo. Si no se puede (casilla sin
+    sitio, página girada), cambia las palabras en su línea, y si tampoco, lo deja como estaba
+    y dice cuántos son, en qué página y por qué. Vale también en los cuadros de texto propios.
+  - Se prueba antes en una copia de cada página: al documento solo pasa lo que sale bien.
+    Deshacer lo devuelve todo de una vez.
+  - Respeta las mayúsculas de lo que encuentra («JUAN» → «LUIS»), salvo con «Coincidencia
+    exacta». No se ofrece con la búsqueda aproximada: podría cambiar otra palabra.
+  - Tarda cerca de un cuarto de segundo por párrafo; con más de 300 sitios, avisa antes.
 - **H.6 (cambiar el índice)** (`core/outline_orders.py`, `OutlineTree` en `ui/side_panel.py`):
   - En el panel «Índice», «Añadir apartado…» pone uno que lleva a donde se lee, con el título
     seleccionado (o el primero que se ve) y colocado en el orden de las páginas. Arrastrar
@@ -3334,6 +3344,15 @@ Notas de la revisión:
   - Una nota nuestra que alguien respondió conserva sus respuestas al cambiarla, pero ya no
     se mueve ni cambia de color.
   - Cambia la 2.13e (solo borrar). Falta ver una respuesta en Adobe y en Edge.
+- **Fallos resueltos al unir H.1 a H.15** (síntoma → causa → arreglo):
+  - «Pegar aquí» salía en el menú de una prueba que no lo esperaba → el portapapeles guardaba
+    lo de la prueba anterior → cada ventana de prueba empieza con el portapapeles vacío.
+  - GitHub en rojo por textos sin usar en los idiomas → al juntar dos tareas, los `.po`
+    recuperaban textos ya borrados → tras juntar ramas se pasa siempre `python tools/idiomas.py`.
+  - Una prueba de enlaces fallaba solo en Windows → guardaba encima de un archivo que ella
+    misma tenía abierto, y Windows no lo deja → guarda en otro archivo.
+  - «editar pdf» llevaba primero a «Cuadro de texto» → esas palabras estaban en las dos
+    funciones → quedan solo en «Editar texto».
 - **Se dejan fuera** pasar a PowerPoint y una impresora virtual. Leer en voz alta, medir,
   lo que funciona en línea y la IA ya estaban descartados (`docs/producto.md`, sección 6).
 - No salieron huecos grandes en firma, formularios ni organizar páginas, comparando
@@ -3396,6 +3415,8 @@ Notas de P.2 (síntoma → causa → arreglo):
   tiene que llevar también esta función. El motor (`core/paragraphs.py`) sirve tal cual;
   la interfaz hay que pensarla para el dedo (elegir el párrafo con un toque, escribir con
   el teclado en pantalla sin taparlo).
+- **Lo nuevo de H.1 a H.15, también en el móvil** (Julen, 24/12/2026): la lógica está en
+  `core/` y sirve tal cual; falta la interfaz para el dedo.
 - **Móvil (Android e iPhone) y tableta: proyecto propio, después de Mac y
   Linux** (decidido con Julen el 29/11/2026). No es «la misma aplicación en
   pequeño»: la pantalla, el dedo, cómo se guardan los archivos y las tiendas

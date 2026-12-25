@@ -64,6 +64,7 @@ DEFAULTS: dict[str, tuple[str, ...]] = {
     "zoom_in": ("Ctrl++", "Ctrl+="),
     "zoom_out": ("Ctrl+-",),
     "search": ("Ctrl+F",),
+    "replace": ("Ctrl+H",),
     "finder": ("Ctrl+K",),
     "help": ("F1",),
     # The tools of Anotar, one letter each, and the favourite tools, a digit.
@@ -83,6 +84,7 @@ MAC_DEFAULTS: dict[str, tuple[str, ...]] = {
     "help": ("F1", "Ctrl+?"),
     "go_back": ("Ctrl+[",),  # as in Safari and Preview: ⌥← belongs to the texts
     "go_forward": ("Ctrl+]",),
+    "replace": ("Ctrl+Alt+F",),  # ⌘H hides the program
 }
 
 

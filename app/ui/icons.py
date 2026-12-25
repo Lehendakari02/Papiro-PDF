@@ -360,6 +360,11 @@ ICONS: dict[str, str] = {
         '<path d="M4 6.5h9M4 11h6M4 15.5h4"/>'
         '<path d="M17.5 6.5l2.5 2.5-7 7H10.5v-2.5z"/><path d="M4 20h16"/>'
     ),
+    "replace": (  # a line of text, and an arrow round to the one that comes
+        '<path d="M4 6h8M12 18h8"/><path d="M16 4.5a4 4 0 0 1 4 4V12"/>'
+        '<path d="M17.5 9.8L20 12.3l2.5-2.5"/><path d="M8 19.5a4 4 0 0 1-4-4V12"/>'
+        '<path d="M6.5 14.2L4 11.7l-2.5 2.5"/>'
+    ),
     "redact": (
         '<path d="M5 6h14M5 18.5h9"/>'
         '<rect x="4" y="9.5" width="16" height="5.5" rx="1" fill="{colour}"/>'

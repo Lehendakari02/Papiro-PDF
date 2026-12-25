@@ -1362,6 +1362,25 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         ),
         "foto logo mover quitar sustituir",
     ),
+    "replace": (
+        (
+            "Escribe lo que hay que buscar y, debajo, el texto nuevo.",
+            "«Reemplazar todo» lo cambia en todo el documento y dice cuántos sitios son.",
+            "«Reemplazar» cambia solo el resultado marcado y pasa al siguiente; la flecha "
+            "abajo se lo salta.",
+        ),
+        (
+            "Cada párrafo se vuelve a escribir: si el texto nuevo es más largo, las líneas se "
+            "acomodan. La letra es la del documento.",
+            "Respeta las mayúsculas: «JUAN» pasa a «LUIS» y «Juan», a «Luis». Con "
+            "«Coincidencia exacta» solo cambia lo que está escrito igual.",
+            "Lo que no se puede cambiar (un escaneado, una casilla sin sitio) se queda como "
+            "estaba, y te dice en qué página está.",
+            "Déjalo vacío para quitar el texto. Deshacer (Ctrl+Z) lo devuelve todo de una vez.",
+            "Para tapar un dato y que nadie pueda leerlo, usa «Tapar datos».",
+        ),
+        "buscar sustituir cambiar todos nombre contrato palabra repetida",
+    ),
     "edit_text": (
         (
             "Pulsa «Editar texto» (en Organizar, o con el botón derecho): cada párrafo del "

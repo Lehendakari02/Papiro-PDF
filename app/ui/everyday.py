@@ -304,6 +304,12 @@ REQUESTS = {
         "quitar texto; eliminar texto; borrar palabra; cambiar palabra; sustituir palabra; "
         "corregir error; corregir errata",
     ),
+    "replace": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "cambiar una palabra en todo el documento; cambiar un nombre en todo el pdf; "
+        "sustituir una palabra; reemplazar todo; cambiar todas las palabras; "
+        "buscar y sustituir; cambiar el nombre de un contrato",
+    ),
     "edit_images": QT_TRANSLATE_NOOP(
         "Everyday",
         "quitar imagen; borrar imagen; borrar foto; cambiar imagen; mover imagen; mover foto; "

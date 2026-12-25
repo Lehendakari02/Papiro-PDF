@@ -761,6 +761,7 @@ def _serve(connection: Connection) -> None:
                     try:
                         if kind == "mark":
                             _, _, _, mark_kind, start, stop, color, opacity = message
+                            at_once = None
                             order, undo = (
                                 _marks_for_selection(
                                     doc, page_texts, mark_kind, start, stop, color, opacity
@@ -770,12 +771,16 @@ def _serve(connection: Connection) -> None:
                         else:
                             _, _, _, order, undo = message
                             prepared = getattr(order, "prepared", None)
-                            if prepared is not None and not undo:
+                            at_once = None if undo else getattr(order, "carry_out", None)
+                            if at_once is None and prepared is not None and not undo:
                                 # Takes what it needs from the document first
                                 # (a copy of what it takes away, to undo it
                                 # after saving): the window gets this order back.
                                 order = prepared(doc)
-                        pages = order.undo(doc) if undo else order.apply(doc)
+                        if at_once is not None:  # both things together
+                            order, pages = at_once(doc)
+                        else:
+                            pages = order.undo(doc) if undo else order.apply(doc)
                     except Exception as exc:
                         connection.send(("change_failed", token, change_id, str(exc)))
                     else:
