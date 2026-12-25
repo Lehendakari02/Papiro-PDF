@@ -17,13 +17,14 @@ Rect = tuple[float, float, float, float]
 MARKS = "marks"
 NOTES = "notes"
 DRAWINGS = "drawings"
+IMAGE = "image"  # a picture put with «Poner imagen» (a signature is a "picture")
 OTHERS = "others"
 
 GROUPS = {
     **dict.fromkeys(MARKUP_KINDS, MARKS),
     NOTE: NOTES,
     TEXT_BOX: NOTES,
-    **dict.fromkeys(DRAWING_KINDS, DRAWINGS),
+    **dict.fromkeys((*DRAWING_KINDS, IMAGE), DRAWINGS),
 }
 
 LONGEST_TEXT = 300  # letters kept of what an entry says; the panel shows fewer
@@ -108,7 +109,12 @@ def page_entries(doc, page_number: int, longest: int | None = LONGEST_TEXT) -> l
             text = _marked_words(page, drawn.rects, words)
         entries.append(
             Entry(
-                page_number, drawn.kind, drawn.name, drawn.rect, drawn.color, _short(text, longest)
+                page_number,
+                IMAGE if drawn.image else drawn.kind,
+                drawn.name,
+                drawn.rect,
+                drawn.color,
+                _short(text, longest),
             )
         )
     for note in page_notes(doc, page_number):

@@ -385,8 +385,8 @@ msgid "&Parar"
 msgstr "&Stop"
 
 #: app/ui/main_window.py
-msgid "&Pegar anotación"
-msgstr "&Paste annotation"
+msgid "&Pegar"
+msgstr "&Paste"
 
 #: app/ui/page_marks_dialog.py
 msgid "&Poner"
@@ -1698,8 +1698,13 @@ msgid "Añadir flechas, líneas, recuadros y óvalos"
 msgstr "Add arrows, lines, boxes and ovals"
 
 #: app/ui/everyday.py
-msgid "añadir imagen; insertar imagen; poner imagen; poner foto; insertar foto; poner logo; añadir logo; insertar logo; insertar foto en la página"
-msgstr "add image; insert image; put image; add photo; insert photo; add picture; insert picture; add logo; insert logo; put logo"
+msgid "añadir imagen; insertar imagen; poner imagen; pegar imagen; meter imagen; poner foto; insertar foto; añadir foto; pegar captura; poner logo; añadir logo; insertar logo; insertar foto en la página"
+msgstr "add image; insert image; put image; paste image; add picture; insert picture; add photo; insert photo; paste screenshot; add logo; insert logo; put logo"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "añadir insertar imagen foto fotografía captura logo logotipo dibujo pegar arrastrar png jpg"
+msgstr "add insert image picture photo photograph screenshot logo drawing paste drag png jpg"
 
 #: app/ui/batch_sign_dialog.py
 #: app/ui/organize_dialogs.py
@@ -1837,6 +1842,10 @@ msgstr "Delete the signature"
 #: app/ui/pdf_view.py
 msgid "Borrar la forma"
 msgstr "Delete the shape"
+
+#: app/ui/pdf_view.py
+msgid "Borrar la imagen"
+msgstr "Delete the picture"
 
 #: app/ui/pdf_view.py
 msgid "Borrar la marca"
@@ -2807,6 +2816,10 @@ msgstr "Copy without annotations saved: “{0}”. Your document has not changed
 #: app/ui/main_window.py
 msgid "Copia sin contraseña guardada: «{0}»."
 msgstr "Copy without password saved: “{0}”."
+
+#: app/ui/help_topics.py
+msgid "Copia una captura de pantalla y pégala en la página con el botón derecho."
+msgstr "Copy a screenshot and paste it on the page with the right button."
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -4060,6 +4073,10 @@ msgstr "Choose the image of the stamp"
 #: app/ui/main_window.py
 msgid "Elegir la imagen nueva"
 msgstr "Choose the new image"
+
+#: app/ui/main_window.py
+msgid "Elegir la imagen que quieres poner"
+msgstr "Choose the picture to add"
 
 #: app/ui/photo_scan_dialog.py
 msgid "Elegir las fotos"
@@ -5701,6 +5718,10 @@ msgid "Grueso"
 msgstr "Thick"
 
 #: app/ui/help_topics.py
+msgid "Guarda el documento."
+msgstr "Save the document."
+
+#: app/ui/help_topics.py
 msgid "Guarda el sello de tu empresa una vez y ponlo con un clic, sin fondo."
 msgstr "Keep your company's stamp once and put it with one click, without a background."
 
@@ -6195,6 +6216,11 @@ msgstr "Language of the text of scanned documents"
 msgid "Idiomas descargados para traducir"
 msgstr "Languages downloaded for translating"
 
+#: app/ui/annotation_panel.py
+#: app/ui/pdf_view.py
+msgid "Imagen"
+msgstr "Picture"
+
 #: app/core/other_formats.py
 msgid "imagen"
 msgstr "image"
@@ -6212,6 +6238,10 @@ msgstr "image png jpg text txt word"
 #: app/ui/help_topics.py
 msgid "imagen png jpg txt texto convertir word"
 msgstr "image png jpg txt text convert word"
+
+#: app/ui/main_window.py
+msgid "Imagen puesta: arrástrala a su sitio y tira de una esquina para cambiar el tamaño (Supr la quita)."
+msgstr "Picture added: drag it into place and pull a corner to change its size (Del removes it)."
 
 #: app/ui/main_window.py
 msgid "Imagen sustituida. Deshacer (Ctrl+Z) la deja como estaba."
@@ -6553,6 +6583,10 @@ msgstr "The pen's eraser, or its button, erase without changing tools."
 #: app/ui/help_topics.py
 msgid "La goma del lápiz, o su botón, borran."
 msgstr "The pen's eraser, or its button, erase."
+
+#: app/ui/help_topics.py
+msgid "La imagen sale en la página que ves: arrástrala a su sitio y tira de una esquina para cambiar el tamaño."
+msgstr "The picture appears on the page you are looking at: drag it into place and pull a corner to change its size."
 
 #: app/ui/main_window.py
 msgid "La impresora «{0}» no responde. Comprueba que está encendida."
@@ -7297,6 +7331,10 @@ msgstr "Put the card in the reader and sign again."
 msgid "Mete una hoja de rayas o cuadriculada entre páginas para hacer esquemas."
 msgstr "Put a lined or squared sheet between pages to make diagrams."
 
+#: app/ui/help_topics.py
+msgid "meter colocar pantallazo fotografía escudo plano mapa portapapeles"
+msgstr "place position screen capture snapshot crest plan map clipboard"
+
 #: app/ui/attachments_dialog.py
 msgid "Meter dentro del PDF archivos del ordenador"
 msgstr "Put files from the computer inside the PDF"
@@ -7722,16 +7760,16 @@ msgid "No hay nada que deshacer."
 msgstr "There is nothing to undo."
 
 #: app/ui/main_window.py
+msgid "No hay nada que pegar: copia antes una imagen o una anotación."
+msgstr "There is nothing to paste: copy a picture or an annotation first."
+
+#: app/ui/main_window.py
 msgid "No hay nada que recortar: las páginas ya están así, o se quedarían demasiado pequeñas."
 msgstr "There is nothing to crop: the pages are already like that, or they would be too small."
 
 #: app/ui/main_window.py
 msgid "No hay nada que rehacer."
 msgstr "There is nothing to redo."
-
-#: app/ui/main_window.py
-msgid "No hay ninguna anotación copiada."
-msgstr "No annotation has been copied."
 
 #: app/ui/compare_window.py
 msgid "No hay ninguna diferencia en el texto."
@@ -8562,6 +8600,10 @@ msgid "Papiro PDF ya no está en el menú de aplicaciones."
 msgstr "Papiro PDF is no longer in the applications menu."
 
 #: app/ui/help_topics.py
+msgid "Para abrir una foto como documento en lugar de ponerla, usa «Abrir» o suéltala fuera de la página, sobre los botones."
+msgstr "To open a photo as a document instead of adding it, use “Open” or drop it outside the page, over the buttons."
+
+#: app/ui/help_topics.py
 msgid "Para abrirlos con doble clic, haz que Papiro PDF sea tu programa de PDF (Ajustes → General → «Usar Papiro PDF para abrir los PDF…»)."
 msgstr "To open them with a double click, make Papiro PDF your PDF program (Settings → General → “Use Papiro PDF to open PDFs…”)."
 
@@ -8604,6 +8646,10 @@ msgstr "To read page by page, choose “Whole page view”: Page Down, Page Up a
 #: app/ui/help_topics.py
 msgid "Para meter un archivo dentro del PDF, pulsa «Añadir…» o arrástralo a la ventana. Guarda el documento para que se quede dentro."
 msgstr "To put a file inside the PDF, press “Add…” or drag it to the window. Save the document so it stays inside."
+
+#: app/ui/help_topics.py
+msgid "Para mover o quitar una imagen que el PDF ya traía, usa «Editar imágenes». Para poner a menudo el mismo logotipo, guárdalo en «Sellos»."
+msgstr "To move or remove a picture the PDF already had, use “Edit images”. To add the same logo often, keep it in “Stamps”."
 
 #: app/ui/help_topics.py
 msgid "Para mover un párrafo, arrástralo. Para quitarlo, haz clic en él y pulsa «Borrar». Con el punto de la derecha lo haces más ancho o más estrecho."
@@ -8860,6 +8906,11 @@ msgstr "Put this one"
 msgid "poner flecha; dibujar flecha; hacer un círculo; rodear; dibujar cuadrado; poner recuadro; hacer una línea"
 msgstr "add arrow; draw arrow; make a circle; circle a word; draw square; add box; draw a line; draw rectangle"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Poner imagen"
+msgstr "Add picture"
+
 #: app/ui/main_window.py
 msgid "Poner la fecha de hoy debajo de la firma"
 msgstr "Put today's date below the signature"
@@ -8939,6 +8990,11 @@ msgstr "Put a &watermark"
 #: app/ui/help_topics.py
 msgid "Poner una copia de las páginas elegidas justo detrás de ellas"
 msgstr "Put a copy of the chosen pages right after them"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Poner una foto, una captura o un dibujo en la página, y moverlo o cambiar su tamaño"
+msgstr "Put a photo, a screenshot or a drawing on the page, and move it or change its size"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -9409,6 +9465,10 @@ msgstr "Press “Arrange pages”: the thumbnails open."
 #: app/ui/help_topics.py
 msgid "Pulsa «Pantalla completa»: solo se ve el documento."
 msgstr "Press “Full screen”: only the document is seen."
+
+#: app/ui/help_topics.py
+msgid "Pulsa «Poner imagen» y elige la foto o el dibujo (o varios)."
+msgstr "Press “Add picture” and choose the photo or drawing (or several)."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Quitar páginas en blanco»: el programa mira todas las páginas y dice cuáles están en blanco."
@@ -9942,8 +10002,8 @@ msgid "Reconocer texto en inglés"
 msgstr "Recognize text in English"
 
 #: app/ui/features.py
-msgid "Reconocer texto, ver al lado, enlazar, carpeta de documentos, márgenes y hojas"
-msgstr "Recognize text, see beside, link, document folder, margins and sheets"
+msgid "Reconocer texto, ver al lado, poner una imagen, enlazar, carpeta de documentos, márgenes y hojas"
+msgstr "Recognise text, view side by side, add a picture, link, document folder, margins and sheets"
 
 #: app/ui/ocr_banner.py
 msgid "Reconociendo el texto: página {0} de {1}. Puedes seguir leyendo mientras tanto."
@@ -10560,6 +10620,10 @@ msgstr "It is translated on your computer: the text does not leave it. It is a m
 msgid "Se traduce entre español, inglés, francés, alemán, italiano, portugués, catalán, euskera y gallego."
 msgstr "It translates between Spanish, English, French, German, Italian, Portuguese, Catalan, Basque and Galician."
 
+#: app/ui/help_topics.py
+msgid "Se ve igual en Adobe y en los navegadores. «Preparar para enviar» puede dejarla fija, para que nadie la mueva."
+msgstr "It looks the same in Adobe and in browsers. “Prepare to send” can fix it in place, so nobody moves it."
+
 #: app/ui/everyday.py
 msgid "se ve torcido; se ve de lado; está al revés; ver del derecho"
 msgstr "sideways; upside down; looks crooked; view the right way up"
@@ -10641,6 +10705,10 @@ msgstr "Select all"
 #: app/ui/stamp_dialogs.py
 msgid "Sello de empresa"
 msgstr "Company stamp"
+
+#: app/ui/everyday.py
+msgid "sello de la empresa; tampón de empresa; guardar logo; guardar sello"
+msgstr "company stamp; rubber stamp; save logo; save stamp"
 
 #: app/ui/settings_dialog.py
 msgid "Sello de tiempo"
@@ -11324,6 +11392,10 @@ msgstr "It also works in tables (the row grows if needed), in lists and in texts
 #: app/ui/help_topics.py
 msgid "También puedes arrastrar uno o varios PDF a la ventana: cada uno se abre en su pestaña."
 msgstr "You can also drag one or several PDFs to the window: each one opens in its tab."
+
+#: app/ui/help_topics.py
+msgid "También puedes pegar una captura de pantalla o una foto copiada (botón derecho → «Pegar aquí»), o arrastrar el archivo hasta la página."
+msgstr "You can also paste a screenshot or a copied photo (right button → “Paste here”), or drag the file onto the page."
 
 #: app/ui/help_topics.py
 msgid "También resalta lo que tú has escrito en la página, como si fuera del documento."

@@ -182,6 +182,10 @@ ICONS: dict[str, str] = {
     "library": (
         '<path d="M4.5 4h3v16h-3zM9.5 4h3v16h-3z"/><path d="M14.5 5.2l2.9-.8 3.6 14.4-2.9.8z"/>'
     ),
+    "add_image": (
+        '<rect x="3" y="4" width="13" height="13" rx="1.5"/><circle cx="7.5" cy="8.5" r="1.2"/>'
+        '<path d="M3 14l3.5-3.5L13 17M19 14v7M15.5 17.5h7"/>'
+    ),
     "link": (
         '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/>'
         '<path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'

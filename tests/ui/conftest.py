@@ -25,6 +25,7 @@ def settings(tmp_path):
 
 @pytest.fixture
 def window(qt_app, settings):
+    qt_app.clipboard().clear()  # what another test copied would be offered to be pasted
     main_window = MainWindow(settings)
     main_window.show()
     qt_app.processEvents()

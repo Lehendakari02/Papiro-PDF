@@ -3196,7 +3196,7 @@ sus palabras en el buscador de funciones y sus textos en los cinco idiomas.
 | **Bloque 1** | **Lo básico** | | |
 | H.1 | Abrir los enlaces del PDF: a una web o un correo (en el navegador o el programa de correo) y a otra página del mismo documento; y «Volver» al sitio de antes del salto | Pulso una línea del índice de un PDF y voy a su página; «Volver» me devuelve al índice; pulso una web y se abre en el navegador | 🔶 hecho (ver notas de H.1); falta la prueba en el ordenador de Julen |
 | H.2 | El buscador de funciones (Ctrl+K) y la ayuda entienden las palabras de la calle | «firmar pdf» enseña «Firmar» la primera; «modo oscuro», «pdf a jpg» y «quitar permisos» encuentran algo útil | 🔶 hecho (ver notas de H.2) |
-| H.3 | Poner una imagen en la página (elegirla, pegarla o arrastrarla), moverla y cambiarla de tamaño, sin guardarla antes como sello | Pego una captura en una página y Edge y Adobe la enseñan igual | ⬜ |
+| H.3 | Poner una imagen en la página (elegirla, pegarla o arrastrarla), moverla y cambiarla de tamaño, sin guardarla antes como sello | Pego una captura en una página y Edge y Adobe la enseñan igual | 🔶 hecho (ver notas de H.3); falta verlo en Adobe y en Edge |
 | H.4 | Crear enlaces a una web y a otra página del mismo documento (hoy, solo a otro PDF), y cambiarlos o quitarlos | Selecciono unas palabras, pongo una dirección y en Adobe se abre al pulsarlas | ⬜ |
 | **Bloque 2** | **Editor y estudio completos** | | |
 | H.5 | Buscar y reemplazar en todo el documento (después de «Editar texto») | Cambio un nombre en todo un contrato y cada sitio queda natural | ⬜ |
@@ -3236,8 +3236,19 @@ Notas de la revisión:
   - Las palabras que no dicen nada («de», «un», «pdf», «¿cómo…?») no cuentan, y «firmo»
     vale por «firmar». Una petición larga sin resultado se prueba quitándole una palabra.
   - Lo que el programa no hace no se apunta: «medir» sigue sin encontrar nada. **Cada
-    función nueva apunta aquí las suyas**; al terminar H.3, «poner imagen» debe pasar de
-    «Sello de empresa» a la función nueva.
+    función nueva apunta aquí las suyas.**
+- **H.3 (poner una imagen)** (`ui/picture_input.py`, `PdfView.put_image`,
+  `pictures.AddPicture(image=True)`):
+  - En Anotar → Más → «Poner imagen», pegando (Ctrl+V o «Pegar aquí») o soltando el archivo
+    sobre la página. Antes, una foto soltada sobre un documento abierto se abría aparte;
+    ahora eso pasa solo al soltarla fuera de la página.
+  - Es una imagen estándar del PDF, como la firma, con la marca `/LectorPDFImage` para no
+    confundirla con ella: no pide guardar «-firmado», y sale como «Imagen» en la lista de
+    anotaciones. «Copia sin anotaciones» la deja, como a la firma, salvo que se pida.
+  - Una foto se queda en JPEG también al moverla (antes, las imágenes movidas pasaban a PNG,
+    mucho más pesadas) y se reduce a 3508 puntos como mucho (un A4 a 300 por pulgada).
+  - Ctrl+V pone lo último que se copió, sea imagen o anotación: copiar una anotación pasa
+    ahora por el portapapeles del ordenador.
 - **Se dejan fuera** pasar a PowerPoint y una impresora virtual. Leer en voz alta, medir,
   lo que funciona en línea y la IA ya estaban descartados (`docs/producto.md`, sección 6).
 - No salieron huecos grandes en firma, formularios ni organizar páginas, comparando

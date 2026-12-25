@@ -21,6 +21,7 @@ from PySide6.QtCore import (
     QCoreApplication,
     QEvent,
     QEventLoop,
+    QMimeData,
     QPoint,
     QPointF,
     QRect,
@@ -119,7 +120,7 @@ from app.core.stamps import (
     text_look,
 )
 from app.core.text_layer import AddTextLayer, PageLayer
-from app.ui import theme
+from app.ui import picture_input, theme
 from app.ui.field_editor import FieldEditor
 from app.ui.form_designer import FormDesigner
 from app.ui.note_panel import NotePanel
@@ -186,6 +187,8 @@ END_OF_PAGE = 10**9  # a caret after the last letter, whatever the page has
 AUTOSCROLL_MS = 40  # while dragging a selection past the edge of the window
 # What can be held in hand: a marker, the notes, the text, the pen, the shapes
 # or the eraser.
+# On the clipboard when what was copied last is an annotation of a page.
+COPIED_HERE = "application/x-lectorpdf-annotation"
 STAMP_TOOL = "stamp"  # a mark or a stamp goes where the page is clicked
 SIGN_TOOL = "sign"  # one's signature (or initials) goes where the page is clicked
 # Where a signature with a certificate goes: a click says it and nothing is
@@ -4264,6 +4267,41 @@ class PdfView(QAbstractScrollArea):
         start = max(0.0, min(self._sizes[page].width - width - 2.0, x - width / 2))
         return self.put_text_box(page, start, y - 0.55 * size, text, **look)
 
+    def put_image(self, picture: bytes, at: QPoint | None = None, step: int = 0) -> bool:
+        """Any picture («Poner imagen»), centred on a place of the window or,
+        without one, in the middle of what is seen of the page. It stays
+        picked, to move it or change its size at once. ``step``: how many
+        were put there before it, not to cover them."""
+        if self._document is None or not self.page_count:
+            return False
+        middle = self.viewport().rect().center()
+        point = (self._point_on_page(at) if at is not None else None) or self._page_point(middle)
+        if point is None:
+            return False
+        page, x, y = point
+        size = self._sizes[page]
+        try:
+            width = pictures.first_size(picture, (size.width, size.height))
+            away = step * arrange.PASTE_STEP
+            x0, y0, x1, y1 = pictures.fitted(picture, x + away, y + away, width)
+        except Exception:
+            return False
+        dx = max(-x0, min(size.width - x1, 0.0))
+        dy = max(-y0, min(size.height - y1, 0.0))
+        self.set_markup_tool("")
+        self.clear_selection()
+        return self._put_copy(
+            pictures.AddPicture(
+                page,
+                (x0 + dx, y0 + dy, x1 + dx, y1 + dy),
+                picture,
+                new_name(),
+                self.tr("Imagen"),
+                signs=False,
+                image=True,
+            )
+        )
+
     def _put_stamp_picture(
         self, page: int, x: float, y: float, png: bytes, width: float, words: str
     ) -> bool:
@@ -4734,13 +4772,33 @@ class PdfView(QAbstractScrollArea):
         return self._do(notes.Remove(self._order_of(item)))
 
     def copy_picked(self) -> bool:
-        """Keep a copy of what is picked, to paste it here or in another document."""
+        """Keep a copy of what is picked, to paste it here or in another
+        document. It takes the place of what was on the clipboard, so Ctrl+V
+        always puts what was copied last."""
         item = self.picked_item()
         if item is None or not arrange.can_move(item.order()):
             return False
         PdfView.copied = self._order_of(item)
+        ours = QMimeData()
+        ours.setData(COPIED_HERE, b"1")
+        QGuiApplication.clipboard().setMimeData(ours)
         self.item_copied.emit()
         return True
+
+    @staticmethod
+    def can_paste() -> bool:
+        """Whether there is something to paste on a page."""
+        data = QGuiApplication.clipboard().mimeData()
+        return PdfView.copied is not None or picture_input.has_pictures(data)
+
+    def paste_wanted(self, at: QPoint | None = None) -> bool:
+        """Ctrl+V: the picture on the clipboard, if one was copied after the
+        last annotation (a screenshot, a photo of a folder); if not, that
+        annotation."""
+        found = picture_input.from_data(QGuiApplication.clipboard().mimeData())
+        if not found:
+            return self.paste(at)
+        return any([self.put_image(picture, at, step) for step, picture in enumerate(found)])
 
     def paste(self, at: QPoint | None = None) -> bool:
         """Put the annotation copied last: centred on a place of the window or,
@@ -5525,6 +5583,8 @@ class PdfView(QAbstractScrollArea):
                     if item.kind in MARKUP_KINDS
                     else self.tr("Borrar el dibujo")
                     if item.kind == INK
+                    else self.tr("Borrar la imagen")
+                    if item.kind == drawing.PICTURE and item.image
                     else self.tr("Borrar la firma")
                     if item.kind == drawing.PICTURE
                     else self.tr("Borrar la anotación")
@@ -5532,9 +5592,9 @@ class PdfView(QAbstractScrollArea):
                     else self.tr("Borrar la forma")
                 )
                 menu.addAction(name).triggered.connect(lambda _checked=False: self.remove_picked())
-        if PdfView.copied is not None and self._point_on_page(where) is not None:
+        if self.can_paste() and self._point_on_page(where) is not None:
             menu.addAction(self.tr("Pegar aquí")).triggered.connect(
-                lambda _checked=False: self.paste(where)
+                lambda _checked=False: self.paste_wanted(where)
             )
         if not menu.isEmpty():
             menu.addSeparator()

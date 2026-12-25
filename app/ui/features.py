@@ -322,6 +322,14 @@ FEATURES: list[Feature] = [
         "dos documentos lado a lado dividir pantalla comparar a la vez tema ley",
     ),
     _f(
+        "add_image",
+        STUDY,
+        "Poner imagen",
+        "Poner una foto, una captura o un dibujo en la página, y moverlo o cambiar su tamaño",
+        "añadir insertar imagen foto fotografía captura logo logotipo dibujo pegar arrastrar "
+        "png jpg",
+    ),
+    _f(
         "link",
         STUDY,
         "Enlazar a…",
@@ -727,7 +735,8 @@ GROUPS = {
             QT_TRANSLATE_NOOP("Features", "Más"),
             QT_TRANSLATE_NOOP(
                 "Features",
-                "Reconocer texto, ver al lado, enlazar, carpeta de documentos, márgenes y hojas",
+                "Reconocer texto, ver al lado, poner una imagen, enlazar, carpeta de documentos, "
+                "márgenes y hojas",
             ),
         ),
         Group(
@@ -759,6 +768,7 @@ IN_MENU = {
     "clean_copy": "annotations",
     "ocr": "more_study",
     "beside": "more_study",
+    "add_image": "more_study",
     "link": "more_study",
     "library": "more_study",
     "margins": "more_study",

@@ -1,5 +1,6 @@
 """A picture put on a page: one's handwritten signature or initials, or a
-stamp made of a picture (a company seal, «Recibido»).
+stamp made of a picture (a company seal, «Recibido»), or any picture
+(«Poner imagen»: a photo, a screenshot), which carries a mark of its own.
 
 It is a standard picture annotation (a "stamp" with an image), so every
 reader shows it, and it can be moved, resized, undone and taken away like
@@ -22,12 +23,16 @@ Rect = tuple[float, float, float, float]
 SIGNATURE_WIDTH = 140.0  # points: how wide a signature is put at first
 INITIALS_WIDTH = 48.0
 MIN_HEIGHT = 6.0
+IMAGE_KEY = "LectorPDFImage"  # on a picture that is neither a signature nor a stamp
+SCREEN_POINT = 0.75  # points: a pixel of a screenshot, as big as it was seen
+MOST_WIDTH, MOST_HEIGHT = 0.6, 0.5  # of the page: a picture is not put bigger at first
 _IMAGE = re.compile(r"(\d+)\s+0\s+R")
 _TURNS = {90: 270, 180: 180, 270: 90}  # page rotation -> how the picture is turned
 
 
 def _turned(png: bytes, degrees: int) -> bytes:
-    """The picture turned clockwise by ``degrees`` (0, 90, 180 or 270)."""
+    """The picture turned clockwise by ``degrees`` (0, 90, 180 or 270). A
+    photo stays a JPEG: as a PNG it would take many times more."""
     import pymupdf
 
     mode = {
@@ -37,7 +42,12 @@ def _turned(png: bytes, degrees: int) -> bytes:
     }.get(degrees % 360)
     if mode is None:
         return png
-    return pymupdf.Pixmap(png).flip_rotate(mode).tobytes("png")
+    turned = pymupdf.Pixmap(png).flip_rotate(mode)
+    return turned.tobytes("jpeg", jpg_quality=95) if _is_jpeg(png) else turned.tobytes("png")
+
+
+def _is_jpeg(picture: bytes) -> bool:
+    return picture.startswith(b"\xff\xd8\xff")
 
 
 def fitted(png: bytes, x: float, y: float, width: float) -> Rect:
@@ -49,6 +59,16 @@ def fitted(png: bytes, x: float, y: float, width: float) -> Rect:
     return (x - width / 2, y - height / 2, x + width / 2, y + height / 2)
 
 
+def first_size(picture: bytes, page: tuple[float, float]) -> float:
+    """How wide a picture is put at first on a ``page`` (width and height), in
+    points: as big as on the screen, but leaving room around it."""
+    wide, high = size_of_picture(picture)
+    scale = min(
+        SCREEN_POINT, page[0] * MOST_WIDTH / max(1, wide), page[1] * MOST_HEIGHT / max(1, high)
+    )
+    return wide * scale
+
+
 def size_of_picture(png: bytes) -> tuple[int, int]:
     """Width and height of a picture, in pixels."""
     from app.core.my_signature import size_of
@@ -58,7 +78,7 @@ def size_of_picture(png: bytes) -> tuple[int, int]:
 
 @dataclass(frozen=True)
 class AddPicture:
-    """A picture (PNG) put in ``rect`` of a page, as the page is shown."""
+    """A picture (PNG or JPEG) put in ``rect`` of a page, as the page is shown."""
 
     page: int
     rect: Rect
@@ -66,6 +86,7 @@ class AddPicture:
     name: str
     what: str = ""  # how it is described to other readers ("Firma")
     signs: bool = True  # False: a stamp (a company seal, «Recibido»), not a signature
+    image: bool = False  # any other picture («Poner imagen»)
 
     def pages(self) -> list[int]:
         return [self.page]
@@ -87,6 +108,8 @@ class AddPicture:
                     annotation.set_info(content=self.what)
                 annotation.update()
                 doc.xref_set_key(annotation.xref, "NM", f"({self.name})")
+                if self.image:
+                    doc.xref_set_key(annotation.xref, IMAGE_KEY, "true")
         except CommandError:
             raise
         except Exception as error:  # PyMuPDF raises several unrelated error types
@@ -111,7 +134,9 @@ class AddPicture:
             "png": base64.b64encode(self.png).decode("ascii"),
             "name": self.name,
             "description": self.what,
-        } | ({} if self.signs else {"signs": False})
+            **({} if self.signs else {"signs": False}),
+            **({"image": True} if self.image else {}),
+        }
 
     @classmethod
     def from_dict(cls, data: dict) -> AddPicture:
@@ -123,6 +148,7 @@ class AddPicture:
             str(data["name"]),
             str(data.get("description", "")),
             data.get("signs") is not False,
+            data.get("image") is True,
         )
 
 
@@ -195,7 +221,7 @@ def puts_picture(order) -> bool:
 
 def picture_of(doc, page, annotation) -> bytes:
     """The picture of a picture annotation, upright as the page is shown
-    (b"" if it has none that can be read)."""
+    (b"" if it has none that can be read). A photo comes as it is kept."""
     import pymupdf
 
     try:
@@ -210,6 +236,10 @@ def picture_of(doc, page, annotation) -> bytes:
         if found is None:
             return b""
         image = int(found.group(1))
+        back = _TURNS.get(page.rotation % 360, 0)
+        photo = _photo_in(doc, image)
+        if photo:
+            return _turned(photo, (360 - back) % 360)
         pix = pymupdf.Pixmap(doc, image)
         kind, mask = doc.xref_get_key(image, "SMask")
         if kind == "xref" and not pix.alpha:
@@ -217,7 +247,22 @@ def picture_of(doc, page, annotation) -> bytes:
         if pix.colorspace is None or pix.colorspace.n != 3:
             pix = pymupdf.Pixmap(pymupdf.csRGB, pix)
         png = pix.tobytes("png")
-        back = _TURNS.get(page.rotation % 360, 0)
         return _turned(png, (360 - back) % 360) if back else png
     except Exception:
         return b""
+
+
+def _photo_in(doc, image: int) -> bytes:
+    """The JPEG of a picture of the PDF, or b"" if it is kept another way or
+    has see-through parts apart."""
+    if doc.xref_get_key(image, "Filter")[1] != "/DCTDecode":
+        return b""
+    if any(doc.xref_get_key(image, key)[0] != "null" for key in ("SMask", "Mask", "Decode")):
+        return b""
+    data = doc.xref_stream_raw(image) or b""
+    return data if _is_jpeg(data) else b""
+
+
+def is_image(doc, annotation) -> bool:
+    """Whether a picture annotation is a picture put with «Poner imagen»."""
+    return doc.xref_get_key(annotation.xref, IMAGE_KEY)[1] == "true"
