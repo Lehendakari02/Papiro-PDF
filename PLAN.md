@@ -3206,7 +3206,7 @@ sus palabras en el buscador de funciones y sus textos en los cinco idiomas.
 | H.9 | Reconocer texto en catalán, euskera y gallego (antes, español e inglés) | Un escaneado en euskera se puede buscar | 🔶 hecho (ver notas de H.9) |
 | H.10 | «Unir» acepta también fotos, Word y lo demás que abre el programa; «Nuevo PDF en blanco»; cursiva en los cuadros de texto | Uno un Word, dos fotos y un PDF de una vez | 🔶 hecho (ver notas de H.10) |
 | **Bloque 3** | **Oficina** | | |
-| H.11 | Pasar tablas a Excel (`openpyxl` ya está en el programa) | La tabla de un PDF sale en Excel con sus filas, columnas y números | ⬜ |
+| H.11 | Pasar tablas a Excel (`openpyxl` ya está en el programa) | La tabla de un PDF sale en Excel con sus filas, columnas y números | 🔶 hecho (ver notas de H.11) |
 | H.12 | Comprimir, convertir y reconocer texto de muchos archivos a la vez | Elijo una carpeta y salen todos hechos, con la lista de los que han fallado | ⬜ |
 | H.13 | Sacar las imágenes de un PDF, con su calidad original | Guardo en una carpeta las fotos de un documento | ⬜ |
 | H.14 | Proteger un PDF contra copiar, imprimir o cambiar, dejando que se abra sin contraseña (y decir que es una protección débil: hay programas que no la respetan) | En Adobe se abre y no deja imprimir | ⬜ |
@@ -3302,6 +3302,14 @@ Notas de la revisión:
     de sus símbolos (→, ✓), y uno con símbolos o líneas vacías no salía al buscar ni se podía
     marcar. Causa: las líneas se contaban por las letras escritas, y una vacía no tiene. Ahora se
     cuentan por sus saltos (`notes._written_lines`).
+- **H.11 (pasar tablas a Excel)** (`core/excel_export.py`, opción nueva de «Exportar»):
+  - Encuentra las tablas con líneas (las mismas que «Pasar a Word») y las que solo tienen las
+    columnas alineadas, como los extractos del banco. Cada una va en una hoja; la que sigue en
+    otra página va en la misma, con sus títulos una vez.
+  - Importes, porcentajes y fechas salen como tales. «1.234» se lee según cómo escriba los
+    números el resto del documento. Los códigos con ceros delante y las cuentas quedan como
+    texto, y «=…» nunca es una fórmula.
+  - Límite: en una tabla sin líneas con las columnas muy juntas, dos pueden salir en una.
 - **Se dejan fuera** pasar a PowerPoint y una impresora virtual. Leer en voz alta, medir,
   lo que funciona en línea y la IA ya estaban descartados (`docs/producto.md`, sección 6).
 - No salieron huecos grandes en firma, formularios ni organizar páginas, comparando

@@ -165,3 +165,43 @@ def test_the_word_choices_come_back(qt_app):
     dialog.as_images.setChecked(True)
     assert not dialog.word_options.isEnabled()
     dialog.deleteLater()
+
+
+def test_the_tables_go_to_an_excel_book(window, tmp_path):
+    import openpyxl
+
+    from app.ui.organize_dialogs import EXCEL
+
+    path = tmp_path / "cuentas.pdf"
+    with pymupdf.open() as doc:
+        page = doc.new_page()
+        for y in (100, 120, 140):
+            page.draw_line((72, y), (330, y))
+        for x in (72, 200, 330):
+            page.draw_line((x, 100), (x, 140))
+        for place, word in (
+            ((76, 114), "Mes"),
+            ((204, 114), "Total"),
+            ((76, 134), "Mayo"),
+            ((204, 134), "7,5"),
+        ):
+            page.insert_text(place, word, fontsize=10)
+        doc.new_page()
+        doc.save(path)
+    assert window.open_document(path)
+    window.open_exported = False
+    titles, told = [], []
+    window.export_answer = lambda dialog: titles.append((dialog.what, dialog.windowTitle())) or True
+    window.export_target_answer = lambda proposal: proposal
+    window._show_problem = lambda title, text, *rest: told.append((title, text))
+    window.set_mode(Mode.ORGANIZE)
+    window.feature_actions["to_excel"].trigger()
+    assert titles == [(EXCEL, "Pasar tablas a Excel")]
+    (made,) = window.last_export
+    assert made.name.startswith("cuentas") and made.suffix == ".xlsx"
+    assert openpyxl.load_workbook(made).active["B2"].value == 7.5
+    assert "Lleva 1 tabla." in window.statusBar().currentMessage()
+    before = set(tmp_path.iterdir())
+    assert not window.export_pages({"what": EXCEL, "pages": [1]})
+    assert told[0][0] == "No se han encontrado tablas" and "Reconocer texto" in told[0][1]
+    assert set(tmp_path.iterdir()) == before
