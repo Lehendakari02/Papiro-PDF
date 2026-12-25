@@ -671,6 +671,10 @@ msgstr "orrialde 1 moztuta. Desegin (Ctrl+Z) lehen bezala uzten du."
 msgid "1 quitada"
 msgstr "1 kenduta"
 
+#: app/ui/search_panel.py
+msgid "1 sitio cambiado."
+msgstr "Leku 1 aldatu da."
+
 #: app/ui/prepare_dialog.py
 msgid "1 versión anterior guardada dentro"
 msgstr "aurreko bertsio 1 barruan gordeta"
@@ -1300,6 +1304,10 @@ msgstr "Zerbaitek huts egin du, baina programak irekita jarraitzen du."
 #: app/ui/main_window.py
 msgid "Alguna foto no se puede abrir"
 msgstr "Argazkiren bat ezin da ireki"
+
+#: app/core/replace_text.py
+msgid "Alguna letra no está en ninguna fuente del ordenador."
+msgstr "Letraren bat ez dago ordenagailuko letra-tipo batean ere."
 
 #: app/ui/help_topics.py
 msgid "Algunas imágenes forman parte de un dibujo y no se pueden elegir."
@@ -2116,6 +2124,15 @@ msgstr "Bilatu hitzak dokumentuaren barruan"
 msgid "Buscar palabras o frases en el documento"
 msgstr "Bilatu hitzak edo esaldiak dokumentuan"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "buscar reemplazar sustituir cambiar todo nombre palabra todas partes sitios editar texto"
+msgstr "bilatu ordeztu ordezkatu aldatu dena izena hitza leku guztiak editatu testua"
+
+#: app/ui/help_topics.py
+msgid "buscar sustituir cambiar todos nombre contrato palabra repetida"
+msgstr "bilatu ordeztu aldatu denak izena kontratua errepikatutako hitza"
+
 #: app/ui/command_palette.py
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
@@ -2129,6 +2146,11 @@ msgstr "Bilatu funtzio bat edo tekla bat"
 #: app/ui/main_window.py
 msgid "Buscar una función…"
 msgstr "Bilatu funtzio bat…"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Buscar y reemplazar"
+msgstr "Bilatu eta ordeztu"
 
 #: app/ui/main_window.py
 msgid "Buscar y tapar"
@@ -2202,6 +2224,10 @@ msgstr "Orrialde bakoitza handiagoa edo txikiagoa egiten da deformatu gabe eta p
 msgid "Cada página se hace más grande o más pequeña, sin deformarse, y se centra en el papel nuevo; las tumbadas siguen tumbadas. Notas, enlaces y campos van con ella, y el texto se sigue pudiendo buscar."
 msgstr "Orrialde bakoitza handiagoa edo txikiagoa egiten da, deformatu gabe, eta paper berrian erdiratzen da; etzanak etzanda jarraitzen dute. Oharrak, estekak eta eremuak berarekin doaz, eta testuan bilatzen jarrai daiteke."
 
+#: app/ui/help_topics.py
+msgid "Cada párrafo se vuelve a escribir: si el texto nuevo es más largo, las líneas se acomodan. La letra es la del documento."
+msgstr "Paragrafo bakoitza berriz idazten da: testu berria luzeagoa bada, lerroak egokitu egiten dira. Letra dokumentukoa da."
+
 #: app/ui/series_dialog.py
 msgid "Cada sitio tiene ya su columna. Revísalo y pulsa «Crear»."
 msgstr "Leku bakoitzak bere zutabea du dagoeneko. Berrikusi eta sakatu «Sortu»."
@@ -2254,9 +2280,17 @@ msgstr "Kalitatea:"
 msgid "Cam&biarla o anotarla"
 msgstr "Al&datzen edo oharrak jartzen"
 
+#: app/ui/search_panel.py
+msgid "Cambia el resultado marcado y pasa al siguiente (Intro)"
+msgstr "Markatutako emaitza aldatzen du eta hurrengora pasatzen da (Sartu)"
+
 #: app/ui/properties_dialog.py
 msgid "Cambia la descripción. El archivo cambia al guardar."
 msgstr "Deskribapena aldatzen du. Fitxategia gordetzean aldatzen da."
+
+#: app/ui/search_panel.py
+msgid "Cambia todos los sitios del documento. Deshacer los devuelve de una vez."
+msgstr "Dokumentuko leku guztiak aldatzen ditu. Desegin aukerak denak batera itzultzen ditu."
 
 #: app/ui/keys_tab.py
 msgid "Cambiada por ti"
@@ -2364,6 +2398,15 @@ msgstr "orrialdearen tamaina aldatu; a4-ra pasatu; a3 a4-ra; paperaren tamaina a
 #: app/ui/help_topics.py
 msgid "Cambiar tus datos o añadir los de una empresa (CIF, IBAN, representante)"
 msgstr "Aldatu zure datuak edo gehitu enpresa batenak (IFK, IBAN, ordezkaria)"
+
+#: app/ui/everyday.py
+msgid "cambiar una palabra en todo el documento; cambiar un nombre en todo el pdf; sustituir una palabra; reemplazar todo; cambiar todas las palabras; buscar y sustituir; cambiar el nombre de un contrato"
+msgstr "hitz bat dokumentu osoan aldatu; izen bat pdf osoan aldatu; hitz bat ordeztu; dena ordeztu; hitz guztiak aldatu; bilatu eta ordeztu; kontratu baten izena aldatu"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Cambiar una palabra o un nombre por otro en todo el documento"
+msgstr "Aldatu hitz bat edo izen bat beste batekin dokumentu osoan"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -3323,6 +3366,10 @@ msgstr "Zenbat konprimitu"
 msgid "Cuánto tapa el color: a la izquierda, más transparente"
 msgstr "Zenbat estaltzen duen koloreak: ezkerrean, gardenago"
 
+#: app/core/replace_text.py
+msgid "Cámbialo a mano con «Editar texto»."
+msgstr "Aldatu eskuz, «Editatu testua» erabiliz."
+
 #: app/ui/stamp_dialogs.py
 msgid "Cámbialo si ya llevas un registro de entrada en papel o en otro programa."
 msgstr "Aldatu, dagoeneko sarrera-erregistro bat baduzu paperean edo beste programa batean."
@@ -3562,6 +3609,10 @@ msgstr "Desegin"
 #: app/ui/help_topics.py
 msgid "Deshacer (Ctrl+Z) las quita."
 msgstr "Desegin (Ctrl+Z) aukerak kentzen ditu."
+
+#: app/ui/main_window.py
+msgid "Deshacer (Ctrl+Z) lo devuelve."
+msgstr "Desegin (Ctrl+Z) aukerak itzultzen du."
 
 #: app/ui/help_topics.py
 msgid "Deshacer (Ctrl+Z) quita lo escrito y deja los totales como estaban."
@@ -3979,6 +4030,10 @@ msgstr "Bikoiztu orrialdea"
 msgid "Duplicar páginas"
 msgstr "Bikoiztu orrialdeak"
 
+#: app/ui/help_topics.py
+msgid "Déjalo vacío para quitar el texto. Deshacer (Ctrl+Z) lo devuelve todo de una vez."
+msgstr "Utzi hutsik testua kentzeko. Desegin (Ctrl+Z) aukerak dena batera itzultzen du."
+
 #: app/ui/settings_dialog.py
 msgid "Días que se conservan los cambios descartados"
 msgstr "Baztertutako aldaketak gordetzen diren egunak"
@@ -4308,6 +4363,10 @@ msgstr "Orrialde honetako testua biratuta dago: hautatu aldatu nahi dituzun hitz
 #: app/ui/main_window.py
 msgid "El texto elegido ya no está ahí: vuelve a seleccionarlo."
 msgstr "Aukeratutako testua ez dago hor jada: hautatu berriro."
+
+#: app/core/replace_text.py
+msgid "El texto nuevo no cabe ahí."
+msgstr "Testu berria ez da hor sartzen."
 
 #: app/ui/main_window.py
 msgid "El texto nuevo no cabe en esa línea. Prueba con uno más corto; no se ha cambiado nada."
@@ -4665,6 +4724,10 @@ msgstr "Hasi 1ean urtero (2026/0001)"
 #: app/ui/help_topics.py
 msgid "Empezar un documento vacío, con una hoja lisa, de rayas o cuadriculada"
 msgstr "Hasi dokumentu huts bat, orri lau, marradun edo laukidun batekin"
+
+#: app/core/replace_text.py
+msgid "Empieza en una página y acaba en la siguiente."
+msgstr "Orri batean hasi eta hurrengoan amaitzen da."
 
 #: app/ui/print_dialog.py
 msgid "En &blanco y negro"
@@ -5045,6 +5108,10 @@ msgstr "Adoberen inprimaki bat da (XFA): kopian, Adobek ere hemen ikusten duzuna
 msgid "Es un formulario de Adobe (XFA): en las copias, también Adobe mostrará lo que se ve aquí."
 msgstr "Adoberen inprimaki bat da (XFA): kopietan, Adobek ere hemen ikusten dena erakutsiko du."
 
+#: app/core/replace_text.py
+msgid "Es una foto: su texto no se puede cambiar."
+msgstr "Argazki bat da: haren testua ezin da aldatu."
+
 #: app/ui/organize_dialogs.py
 msgid "Es una protección débil: Adobe Reader y los navegadores la respetan, pero hay programas que no, y siempre se puede hacer una foto. Para algo privado, usa la de arriba. La contraseña sirve para quitarla después."
 msgstr "Babes ahula da: Adobe Readerrek eta nabigatzaileek errespetatzen dute, baina programa batzuek ez, eta beti atera daiteke argazki bat. Zerbait pribatua bada, erabili goikoa. Pasahitza gero kentzeko balio du."
@@ -5176,6 +5243,10 @@ msgstr "Idatzi kopuruak nahi duzun bezala: «1234,5», «1.234,50» edo «1234,5
 #: app/ui/organize_dialogs.py
 msgid "Escribe las páginas así: 1-3, 7 (del 1 al {0})."
 msgstr "Idatzi orrialdeak horrela: 1-3, 7 (1etik {0}(e)ra)."
+
+#: app/ui/help_topics.py
+msgid "Escribe lo que hay que buscar y, debajo, el texto nuevo."
+msgstr "Idatzi zer bilatu behar den eta, azpian, testu berria."
 
 #: app/ui/main_window.py
 msgid "Escribe lo que quieres hacer y te lleva a la función, esté donde esté"
@@ -5339,6 +5410,10 @@ msgstr "PDF hori kopia bat da: zure aldaketekin gordetzeko, «Gorde» edo «Gord
 #: app/ui/main_window.py
 msgid "Ese texto está inclinado o en vertical: no se puede editar."
 msgstr "Testu hori makurtuta edo bertikalean dago: ezin da editatu."
+
+#: app/ui/main_window.py
+msgid "Ese texto no está en el documento: no se ha cambiado nada."
+msgstr "Testu hori ez dago dokumentuan: ez da ezer aldatu."
 
 #: app/ui/main_window.py
 msgid "Ese texto no está en el documento: no se ha tapado nada."
@@ -7563,6 +7638,10 @@ msgstr "Irudiaren gainean zegoena gainean jarraitzen du, eta testua ez da ukitze
 msgid "Lo que hay debajo baja o sube para dejar el hueco justo, como en Word"
 msgstr "Azpian dagoena jaitsi edo igo egiten da tarte egokia uzteko, Word-en bezala"
 
+#: app/ui/help_topics.py
+msgid "Lo que no se puede cambiar (un escaneado, una casilla sin sitio) se queda como estaba, y te dice en qué página está."
+msgstr "Aldatu ezin dena (eskaneatua, lekurik gabeko gelaxka) zegoen bezala geratzen da, eta zein orritan dagoen esaten dizu."
+
 #: app/ui/signature_dialog.py
 msgid "Lo que se escribe"
 msgstr "Idazten dena"
@@ -9326,6 +9405,10 @@ msgid "Para quitarla, pulsa Supr. Para poner otra en su lugar, clic derecho y «
 msgstr "Kentzeko, sakatu Supr. Haren ordez beste bat jartzeko, eskuineko klik eta «Ordeztu irudia…»: berria zuzen eta tamaina berean jartzen da, deformatu gabe."
 
 #: app/ui/help_topics.py
+msgid "Para tapar un dato y que nadie pueda leerlo, usa «Tapar datos»."
+msgstr "Datu bat estaltzeko eta inork irakurri ezin dezan, erabili «Estali datuak»."
+
+#: app/ui/help_topics.py
 msgid "Para textos largos es más cómodo un programa de escribir: guárdalo desde allí en PDF o abre aquí el Word."
 msgstr "Testu luzeetarako erosoagoa da idazteko programa bat: gorde handik PDF gisa edo ireki hemen Word-a."
 
@@ -10884,6 +10967,14 @@ msgstr "txikitu tamaina pisu bidali posta"
 msgid "reducir tamaño peso ocupa menos correo enviar adjuntar grande"
 msgstr "txikitu tamaina pisu gutxiago hartu posta bidali erantsi handi"
 
+#: app/ui/search_panel.py
+msgid "Reemplazando…"
+msgstr "Ordezten…"
+
+#: app/ui/search_panel.py
+msgid "Reemplazar"
+msgstr "Ordeztu"
+
 #: app/ui/help_topics.py
 msgid "reemplazar cambiar"
 msgstr "ordezkatu aldatu"
@@ -10892,6 +10983,18 @@ msgstr "ordezkatu aldatu"
 #: app/ui/help_topics.py
 msgid "reemplazar cambiar cambio sustituir página firmada escaneada anexo nueva versión"
 msgstr "ordezkatu aldatu aldaketa ordeztu orrialde sinatua eskaneatua eranskin bertsio berria"
+
+#: app/ui/search_panel.py
+msgid "Reemplazar por otro texto"
+msgstr "Ordeztu beste testu batekin"
+
+#: app/ui/search_panel.py
+msgid "Reemplazar por…"
+msgstr "Ordeztu honekin…"
+
+#: app/ui/search_panel.py
+msgid "Reemplazar todo"
+msgstr "Ordeztu dena"
 
 #: app/ui/help_topics.py
 msgid "registro entrada acuse cuño"
@@ -11033,6 +11136,10 @@ msgstr "Nabarmendu hautatutakoa"
 #: app/ui/organize_dialogs.py
 msgid "Resolución"
 msgstr "Bereizmena"
+
+#: app/ui/help_topics.py
+msgid "Respeta las mayúsculas: «JUAN» pasa a «LUIS» y «Juan», a «Luis». Con «Coincidencia exacta» solo cambia lo que está escrito igual."
+msgstr "Maiuskulak errespetatzen ditu: «JUAN» «LUIS» bihurtzen da, eta «Juan», «Luis». «Bat etortze zehatza» aukerarekin berdin idatzita dagoena bakarrik aldatzen du."
 
 #: app/ui/conversation_panel.py
 msgid "Responder"
@@ -11912,6 +12019,10 @@ msgstr "Hurrengo zenbakia:"
 msgid "sin anotaciones"
 msgstr "oharrik gabe"
 
+#: app/ui/search_panel.py
+msgid "Sin cambiar: {0} (página {1}). {2}"
+msgstr "Aldatu gabe: {0} ({1}. orria). {2}"
+
 #: app/ui/properties_dialog.py
 msgid "Sin letras: las páginas son imágenes (escaneadas)."
 msgstr "Letrarik gabe: orrialdeak irudiak dira (eskaneatuak)."
@@ -12068,6 +12179,10 @@ msgstr "Bikoitiak bakarrik (2, 4, 6…)"
 #: app/ui/settings_dialog.py
 msgid "Solo mueve la página"
 msgstr "Orrialdea mugitzen du bakarrik"
+
+#: app/ui/search_panel.py
+msgid "Son muchos sitios (más de {0}): puede tardar unos minutos, y mientras tanto las páginas no se mueven. ¿Seguir?"
+msgstr "Leku asko dira ({0} baino gehiago): minutu batzuk iraun ditzake, eta bitartean orriak ez dira mugituko. Jarraitu?"
 
 #: app/ui/side_panel.py
 msgid "Subir"
@@ -12444,6 +12559,7 @@ msgid "texto escribir encima rellenar escaneado sin campos datos"
 msgstr "testua idatzi gainean bete eskaneatua eremurik gabe datuak"
 
 #: app/ui/note_panel.py
+#: app/ui/search_panel.py
 #: app/ui/text_editor.py
 msgid "Texto nuevo"
 msgstr "Testu berria"
@@ -12980,6 +13096,10 @@ msgstr "Hustu zerrenda hau"
 #: app/ui/help_topics.py
 msgid "vacías escaneo"
 msgstr "hutsak eskaneatzea"
+
+#: app/ui/search_panel.py
+msgid "Vacío: se quita lo que encuentra"
+msgstr "Hutsik: aurkitutakoa kentzen da"
 
 #: app/ui/settings_dialog.py
 msgid "Vale para los textos que escribes en la página, las notas, los campos de los formularios y «Editar texto». Usa el corrector de Windows, el mismo de Word: funciona sin internet y ya conoce las palabras que le añadiste allí. Las que añadas aquí se guardan solo en este programa."
@@ -13711,6 +13831,10 @@ msgstr "{0} segundo"
 msgid "{0} sirve para moverse por el documento o las ventanas: elige otra."
 msgstr "{0} dokumentuan edo leihoetan mugitzeko da: aukeratu beste bat."
 
+#: app/ui/search_panel.py
+msgid "{0} sitios cambiados."
+msgstr "{0} leku aldatu dira."
+
 #: app/ui/series_dialog.py
 msgid "{0} sitios no tienen una columna con su nombre: elígela tú. Los que dejes así no se tocan."
 msgstr "{0} lekuk ez dute beren izena duen zutaberik: aukeratu zuk. Horrela uzten dituzunak ez dira ukitzen."
@@ -13866,6 +13990,14 @@ msgstr "«Jasota» zigiluak data, ordua eta sarrera-zenbakia jartzen ditu, bakoi
 #: app/ui/help_topics.py
 msgid "«Reconocer texto» lee también los escaneados en inglés."
 msgstr "«Ezagutu testua» aukerak ingelesezko eskaneatuak ere irakurtzen ditu."
+
+#: app/ui/help_topics.py
+msgid "«Reemplazar todo» lo cambia en todo el documento y dice cuántos sitios son."
+msgstr "«Ordeztu dena» aukerak dokumentu osoan aldatzen du eta zenbat leku diren esaten du."
+
+#: app/ui/help_topics.py
+msgid "«Reemplazar» cambia solo el resultado marcado y pasa al siguiente; la flecha abajo se lo salta."
+msgstr "«Ordeztu» aukerak markatutako emaitza bakarrik aldatzen du eta hurrengora pasatzen da; behera geziak saltatu egiten du."
 
 #: app/ui/help_topics.py
 msgid "«Restablecer todas» vuelve a las de siempre."

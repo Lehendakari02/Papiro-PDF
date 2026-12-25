@@ -80,6 +80,7 @@ from app.core import (
     places,
     properties,
     redaction,
+    replace_text,
     sheets,
     split_pages,
     text_edit,
@@ -213,6 +214,7 @@ ZONE = "zone"  # what a marker draws on a page with no text to select
 IMAGE_TOOL = "images"
 # «Editar texto»: the paragraphs of the document are written in, moved or
 # taken away (paragraph_tool).
+CORRECTIONS = (text_edit.ChangeText, paragraphs.EditParagraph, replace_text.ReplaceText)
 PARAGRAPH_TOOL = "edit_text"
 # «Crear formulario»: fields are put, picked, moved and changed (form_designer).
 FORM_TOOL = "form"
@@ -1034,7 +1036,7 @@ class PdfView(QAbstractScrollArea):
         self.pages_changed.emit(list(pages))
         if getattr(order, "text_change", False):
             self.text_changed.emit(list(pages))
-        if how == "do" and isinstance(order, (text_edit.ChangeText, paragraphs.EditParagraph)):
+        if how == "do" and isinstance(order, CORRECTIONS):
             self.text_corrected.emit(order)
         if getattr(order, "attachment_change", False):
             self.attachments_changed.emit()
@@ -3848,6 +3850,14 @@ class PdfView(QAbstractScrollArea):
             return False
         self.clear_selection()  # the letters of the page are different afterwards
         return self._do(text_edit.change_text(page, boxes, old, new))
+
+    def replace_text(self, query: str, new: str, options, hit=None) -> bool:
+        """Write ``new`` where ``query`` is found: everywhere, or only in
+        ``hit``. ``text_corrected`` brings what was done."""
+        if self._document is None or not query.strip():
+            return False
+        self.clear_selection()
+        return self._do(replace_text.replace_text(query, new, options, hit))
 
     def cover_text(self, query: str) -> bool:
         """Cover every place where this text is written. If it is not in the

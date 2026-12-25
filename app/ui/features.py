@@ -653,6 +653,13 @@ FEATURES: list[Feature] = [
         "cursiva tamaño color letra",
     ),
     _f(
+        "replace",
+        ORGANIZE,
+        "Buscar y reemplazar",
+        "Cambiar una palabra o un nombre por otro en todo el documento",
+        "buscar reemplazar sustituir cambiar todo nombre palabra todas partes sitios editar texto",
+    ),
+    _f(
         "to_word",
         ORGANIZE,
         "Pasar a Word",
@@ -814,6 +821,7 @@ GROUPS = {
 
 IN_MENU = {
     "edit_images": "edit_text",
+    "replace": "edit_text",
     "resize_pages": "crop_pages",
     "remove_blank_pages": "delete_pages",
     "interleave_pages": "pages",

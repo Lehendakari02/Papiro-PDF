@@ -671,6 +671,10 @@ msgstr "1 page cropped. Undo (Ctrl+Z) puts it back as it was."
 msgid "1 quitada"
 msgstr "1 removed"
 
+#: app/ui/search_panel.py
+msgid "1 sitio cambiado."
+msgstr "1 place changed."
+
 #: app/ui/prepare_dialog.py
 msgid "1 versión anterior guardada dentro"
 msgstr "1 previous version kept inside"
@@ -1300,6 +1304,10 @@ msgstr "Something went wrong, but the program is still open."
 #: app/ui/main_window.py
 msgid "Alguna foto no se puede abrir"
 msgstr "A photo cannot be opened"
+
+#: app/core/replace_text.py
+msgid "Alguna letra no está en ninguna fuente del ordenador."
+msgstr "Some letter is not in any font of the computer."
 
 #: app/ui/help_topics.py
 msgid "Algunas imágenes forman parte de un dibujo y no se pueden elegir."
@@ -2116,6 +2124,15 @@ msgstr "Search for words in the document"
 msgid "Buscar palabras o frases en el documento"
 msgstr "Search for words or phrases in the document"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "buscar reemplazar sustituir cambiar todo nombre palabra todas partes sitios editar texto"
+msgstr "find search replace substitute change all name word everywhere places edit text"
+
+#: app/ui/help_topics.py
+msgid "buscar sustituir cambiar todos nombre contrato palabra repetida"
+msgstr "find substitute change all name contract repeated word"
+
 #: app/ui/command_palette.py
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
@@ -2129,6 +2146,11 @@ msgstr "Find a function or a key"
 #: app/ui/main_window.py
 msgid "Buscar una función…"
 msgstr "Find a function…"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Buscar y reemplazar"
+msgstr "Find and replace"
 
 #: app/ui/main_window.py
 msgid "Buscar y tapar"
@@ -2202,6 +2224,10 @@ msgstr "Each page gets bigger or smaller without being distorted and is centred 
 msgid "Cada página se hace más grande o más pequeña, sin deformarse, y se centra en el papel nuevo; las tumbadas siguen tumbadas. Notas, enlaces y campos van con ella, y el texto se sigue pudiendo buscar."
 msgstr "Each page gets bigger or smaller, without being distorted, and is centred on the new paper; landscape pages stay landscape. Notes, links and fields go with it, and the text can still be searched."
 
+#: app/ui/help_topics.py
+msgid "Cada párrafo se vuelve a escribir: si el texto nuevo es más largo, las líneas se acomodan. La letra es la del documento."
+msgstr "Each paragraph is written again: if the new text is longer, the lines adjust. The letters are the ones of the document."
+
 #: app/ui/series_dialog.py
 msgid "Cada sitio tiene ya su columna. Revísalo y pulsa «Crear»."
 msgstr "Each place already has its column. Check it and press “Create”."
@@ -2254,9 +2280,17 @@ msgstr "Quality:"
 msgid "Cam&biarla o anotarla"
 msgstr "Chan&ging it or adding notes"
 
+#: app/ui/search_panel.py
+msgid "Cambia el resultado marcado y pasa al siguiente (Intro)"
+msgstr "Changes the marked result and goes on to the next one (Enter)"
+
 #: app/ui/properties_dialog.py
 msgid "Cambia la descripción. El archivo cambia al guardar."
 msgstr "Change the description. The file changes when you save."
+
+#: app/ui/search_panel.py
+msgid "Cambia todos los sitios del documento. Deshacer los devuelve de una vez."
+msgstr "Changes every place in the document. Undo brings them all back at once."
 
 #: app/ui/keys_tab.py
 msgid "Cambiada por ti"
@@ -2364,6 +2398,15 @@ msgstr "change page size; make it a4; a3 to a4; change paper size; letter to a4"
 #: app/ui/help_topics.py
 msgid "Cambiar tus datos o añadir los de una empresa (CIF, IBAN, representante)"
 msgstr "Change your details or add those of a company (tax ID, IBAN, representative)"
+
+#: app/ui/everyday.py
+msgid "cambiar una palabra en todo el documento; cambiar un nombre en todo el pdf; sustituir una palabra; reemplazar todo; cambiar todas las palabras; buscar y sustituir; cambiar el nombre de un contrato"
+msgstr "change a word in the whole document; change a name in the whole pdf; replace a word; replace all; change every word; find and replace; search and replace; change the name in a contract"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Cambiar una palabra o un nombre por otro en todo el documento"
+msgstr "Change a word or a name for another one in the whole document"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -3323,6 +3366,10 @@ msgstr "How much to compress"
 msgid "Cuánto tapa el color: a la izquierda, más transparente"
 msgstr "How much the colour covers: to the left, more transparent"
 
+#: app/core/replace_text.py
+msgid "Cámbialo a mano con «Editar texto»."
+msgstr "Change it by hand with “Edit text”."
+
 #: app/ui/stamp_dialogs.py
 msgid "Cámbialo si ya llevas un registro de entrada en papel o en otro programa."
 msgstr "Change it if you already keep an incoming register on paper or in another program."
@@ -3562,6 +3609,10 @@ msgstr "Undo"
 #: app/ui/help_topics.py
 msgid "Deshacer (Ctrl+Z) las quita."
 msgstr "Undo (Ctrl+Z) removes them."
+
+#: app/ui/main_window.py
+msgid "Deshacer (Ctrl+Z) lo devuelve."
+msgstr "Undo (Ctrl+Z) brings it back."
 
 #: app/ui/help_topics.py
 msgid "Deshacer (Ctrl+Z) quita lo escrito y deja los totales como estaban."
@@ -3979,6 +4030,10 @@ msgstr "Duplicate page"
 msgid "Duplicar páginas"
 msgstr "Duplicate pages"
 
+#: app/ui/help_topics.py
+msgid "Déjalo vacío para quitar el texto. Deshacer (Ctrl+Z) lo devuelve todo de una vez."
+msgstr "Leave it empty to take the text out. Undo (Ctrl+Z) brings everything back at once."
+
 #: app/ui/settings_dialog.py
 msgid "Días que se conservan los cambios descartados"
 msgstr "Days the discarded changes are kept"
@@ -4308,6 +4363,10 @@ msgstr "The text on this page is turned: select the words you want to change and
 #: app/ui/main_window.py
 msgid "El texto elegido ya no está ahí: vuelve a seleccionarlo."
 msgstr "The chosen text is no longer there: select it again."
+
+#: app/core/replace_text.py
+msgid "El texto nuevo no cabe ahí."
+msgstr "The new text does not fit there."
 
 #: app/ui/main_window.py
 msgid "El texto nuevo no cabe en esa línea. Prueba con uno más corto; no se ha cambiado nada."
@@ -4665,6 +4724,10 @@ msgstr "Start at 1 every year (2026/0001)"
 #: app/ui/help_topics.py
 msgid "Empezar un documento vacío, con una hoja lisa, de rayas o cuadriculada"
 msgstr "Start an empty document, with a plain, ruled or squared sheet"
+
+#: app/core/replace_text.py
+msgid "Empieza en una página y acaba en la siguiente."
+msgstr "It begins on one page and ends on the next."
 
 #: app/ui/print_dialog.py
 msgid "En &blanco y negro"
@@ -5045,6 +5108,10 @@ msgstr "It is an Adobe form (XFA): in the copy, Adobe will also show what you se
 msgid "Es un formulario de Adobe (XFA): en las copias, también Adobe mostrará lo que se ve aquí."
 msgstr "It is an Adobe form (XFA): in the copies, Adobe will also show what is seen here."
 
+#: app/core/replace_text.py
+msgid "Es una foto: su texto no se puede cambiar."
+msgstr "It is a photo: its text cannot be changed."
+
 #: app/ui/organize_dialogs.py
 msgid "Es una protección débil: Adobe Reader y los navegadores la respetan, pero hay programas que no, y siempre se puede hacer una foto. Para algo privado, usa la de arriba. La contraseña sirve para quitarla después."
 msgstr "It is a weak protection: Adobe Reader and browsers respect it, but some programs do not, and a photo can always be taken. For something private, use the one above. The password is for taking it off later."
@@ -5176,6 +5243,10 @@ msgstr "Type the amounts as you like: “1234.5”, “1,234.50” or “1234.50
 #: app/ui/organize_dialogs.py
 msgid "Escribe las páginas así: 1-3, 7 (del 1 al {0})."
 msgstr "Type the pages like this: 1-3, 7 (from 1 to {0})."
+
+#: app/ui/help_topics.py
+msgid "Escribe lo que hay que buscar y, debajo, el texto nuevo."
+msgstr "Type what to look for and, below, the new text."
 
 #: app/ui/main_window.py
 msgid "Escribe lo que quieres hacer y te lleva a la función, esté donde esté"
@@ -5339,6 +5410,10 @@ msgstr "That PDF is a copy: to keep it with your changes, “Save” or “Save 
 #: app/ui/main_window.py
 msgid "Ese texto está inclinado o en vertical: no se puede editar."
 msgstr "That text is slanted or vertical: it cannot be edited."
+
+#: app/ui/main_window.py
+msgid "Ese texto no está en el documento: no se ha cambiado nada."
+msgstr "That text is not in the document: nothing has been changed."
 
 #: app/ui/main_window.py
 msgid "Ese texto no está en el documento: no se ha tapado nada."
@@ -7563,6 +7638,10 @@ msgstr "What was over the image is still over it, and the text is not touched."
 msgid "Lo que hay debajo baja o sube para dejar el hueco justo, como en Word"
 msgstr "What is below moves down or up to leave just the right gap, as in Word"
 
+#: app/ui/help_topics.py
+msgid "Lo que no se puede cambiar (un escaneado, una casilla sin sitio) se queda como estaba, y te dice en qué página está."
+msgstr "What cannot be changed (a scan, a cell without room) stays as it was, and it tells you which page it is on."
+
 #: app/ui/signature_dialog.py
 msgid "Lo que se escribe"
 msgstr "What is written"
@@ -9326,6 +9405,10 @@ msgid "Para quitarla, pulsa Supr. Para poner otra en su lugar, clic derecho y «
 msgstr "To remove it, press Delete. To put another one in its place, right-click and “Replace the image…”: the new one goes straight and the same size, without being distorted."
 
 #: app/ui/help_topics.py
+msgid "Para tapar un dato y que nadie pueda leerlo, usa «Tapar datos»."
+msgstr "To cover something so that nobody can read it, use “Redact”."
+
+#: app/ui/help_topics.py
 msgid "Para textos largos es más cómodo un programa de escribir: guárdalo desde allí en PDF o abre aquí el Word."
 msgstr "For long texts a word processor is more comfortable: save it as PDF from there, or open the Word document here."
 
@@ -10884,6 +10967,14 @@ msgstr "reduce size weight send email"
 msgid "reducir tamaño peso ocupa menos correo enviar adjuntar grande"
 msgstr "reduce size weight smaller email send attach big"
 
+#: app/ui/search_panel.py
+msgid "Reemplazando…"
+msgstr "Replacing…"
+
+#: app/ui/search_panel.py
+msgid "Reemplazar"
+msgstr "Replace"
+
 #: app/ui/help_topics.py
 msgid "reemplazar cambiar"
 msgstr "replace change"
@@ -10892,6 +10983,18 @@ msgstr "replace change"
 #: app/ui/help_topics.py
 msgid "reemplazar cambiar cambio sustituir página firmada escaneada anexo nueva versión"
 msgstr "replace change swap substitute page signed scanned annex new version"
+
+#: app/ui/search_panel.py
+msgid "Reemplazar por otro texto"
+msgstr "Replace with another text"
+
+#: app/ui/search_panel.py
+msgid "Reemplazar por…"
+msgstr "Replace with…"
+
+#: app/ui/search_panel.py
+msgid "Reemplazar todo"
+msgstr "Replace all"
 
 #: app/ui/help_topics.py
 msgid "registro entrada acuse cuño"
@@ -11033,6 +11136,10 @@ msgstr "Highlight the selection"
 #: app/ui/organize_dialogs.py
 msgid "Resolución"
 msgstr "Resolution"
+
+#: app/ui/help_topics.py
+msgid "Respeta las mayúsculas: «JUAN» pasa a «LUIS» y «Juan», a «Luis». Con «Coincidencia exacta» solo cambia lo que está escrito igual."
+msgstr "It keeps the capitals: “JUAN” becomes “LUIS” and “Juan” becomes “Luis”. With “Exact match” it only changes what is written the same."
 
 #: app/ui/conversation_panel.py
 msgid "Responder"
@@ -11912,6 +12019,10 @@ msgstr "Next number:"
 msgid "sin anotaciones"
 msgstr "without annotations"
 
+#: app/ui/search_panel.py
+msgid "Sin cambiar: {0} (página {1}). {2}"
+msgstr "Not changed: {0} (page {1}). {2}"
+
 #: app/ui/properties_dialog.py
 msgid "Sin letras: las páginas son imágenes (escaneadas)."
 msgstr "No letters: the pages are images (scanned)."
@@ -12068,6 +12179,10 @@ msgstr "Only the even ones (2, 4, 6…)"
 #: app/ui/settings_dialog.py
 msgid "Solo mueve la página"
 msgstr "It only moves the page"
+
+#: app/ui/search_panel.py
+msgid "Son muchos sitios (más de {0}): puede tardar unos minutos, y mientras tanto las páginas no se mueven. ¿Seguir?"
+msgstr "There are many places (more than {0}): it may take a few minutes, and meanwhile the pages will not move. Go on?"
 
 #: app/ui/side_panel.py
 msgid "Subir"
@@ -12444,6 +12559,7 @@ msgid "texto escribir encima rellenar escaneado sin campos datos"
 msgstr "text write over fill in scanned without fields data"
 
 #: app/ui/note_panel.py
+#: app/ui/search_panel.py
 #: app/ui/text_editor.py
 msgid "Texto nuevo"
 msgstr "New text"
@@ -12980,6 +13096,10 @@ msgstr "Empty this list"
 #: app/ui/help_topics.py
 msgid "vacías escaneo"
 msgstr "empty scan"
+
+#: app/ui/search_panel.py
+msgid "Vacío: se quita lo que encuentra"
+msgstr "Empty: what is found is taken out"
 
 #: app/ui/settings_dialog.py
 msgid "Vale para los textos que escribes en la página, las notas, los campos de los formularios y «Editar texto». Usa el corrector de Windows, el mismo de Word: funciona sin internet y ya conoce las palabras que le añadiste allí. Las que añadas aquí se guardan solo en este programa."
@@ -13711,6 +13831,10 @@ msgstr "{0} seconds"
 msgid "{0} sirve para moverse por el documento o las ventanas: elige otra."
 msgstr "{0} is used to move around the document or the windows: choose another one."
 
+#: app/ui/search_panel.py
+msgid "{0} sitios cambiados."
+msgstr "{0} places changed."
+
 #: app/ui/series_dialog.py
 msgid "{0} sitios no tienen una columna con su nombre: elígela tú. Los que dejes así no se tocan."
 msgstr "{0} places have no column with their name: choose it yourself. Those you leave like that are not touched."
@@ -13866,6 +13990,14 @@ msgstr "“Received” puts the date, the time and the entry number, one more ea
 #: app/ui/help_topics.py
 msgid "«Reconocer texto» lee también los escaneados en inglés."
 msgstr "“Recognize text” also reads scans in English."
+
+#: app/ui/help_topics.py
+msgid "«Reemplazar todo» lo cambia en todo el documento y dice cuántos sitios son."
+msgstr "“Replace all” changes it in the whole document and says how many places there were."
+
+#: app/ui/help_topics.py
+msgid "«Reemplazar» cambia solo el resultado marcado y pasa al siguiente; la flecha abajo se lo salta."
+msgstr "“Replace” changes only the marked result and goes on to the next one; the down arrow skips it."
 
 #: app/ui/help_topics.py
 msgid "«Restablecer todas» vuelve a las de siempre."

@@ -158,6 +158,7 @@ from app.core.page_links import PageLink
 from app.core.paragraphs import NO_ROOM, EditParagraph
 from app.core.paths import data_dir, is_portable
 from app.core.printing import BOOKLET
+from app.core.replace_text import ACROSS, NOWHERE, ReplaceText, reason_said
 from app.core.search import SearchHit
 from app.core.settings import Settings
 from app.core.signing import (
@@ -835,6 +836,7 @@ class MainWindow(QMainWindow):
             "to_excel": lambda: self.export_pages(preset={"what": EXCEL}),
             "extract_images": lambda: self.export_pages(preset={"what": PICTURES}),
             "edit_text": self.edit_text,
+            "replace": self.show_replace,
             "edit_images": self.take_image_tool,
             "redact": lambda: self.cover_data(),
             "snapshot": self.take_snapshot_tool,
@@ -1619,6 +1621,9 @@ class MainWindow(QMainWindow):
             message = self.tr("Párrafo quitado. Deshacer (Ctrl+Z) lo devuelve.")
         elif isinstance(order, EditParagraph) and order.only_moves:
             message = self.tr("Párrafo movido. Deshacer (Ctrl+Z) lo devuelve a su sitio.")
+        elif isinstance(order, ReplaceText):
+            message = self.search_panel.what_was_done(order).replace("\n", " ")
+            message += " " + self.tr("Deshacer (Ctrl+Z) lo devuelve.")
         elif look:
             message = self.tr(
                 "Texto cambiado. Alguna letra no está en la fuente del documento y se ha "
@@ -5581,7 +5586,13 @@ class MainWindow(QMainWindow):
         self._refresh_toggles()
 
     def _edit_failed(self, details: str) -> None:
-        if details.startswith("text_edit:"):
+        if details.startswith("replace:"):
+            message = (
+                self.tr("Ese texto no está en el documento: no se ha cambiado nada.")
+                if details.startswith(NOWHERE)
+                else reason_said(ACROSS)
+            )
+        elif details.startswith("text_edit:"):
             message = self._correction_failed(details)
         elif "no text" in details:
             message = self.tr("No se ha podido hacer el cambio: ahí no hay texto que marcar.")
@@ -8325,6 +8336,14 @@ class MainWindow(QMainWindow):
             return
         self.search_dock.show()
         self.search_panel.start()
+
+    def show_replace(self) -> None:
+        """«Buscar y reemplazar»: the search panel with the box of the new text."""
+        if self.pdf_view.page_count == 0:
+            self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
+            return
+        self.search_dock.show()
+        self.search_panel.start_replacing()
 
     # ---- side panel: thumbnails and outline ------------------------------
 

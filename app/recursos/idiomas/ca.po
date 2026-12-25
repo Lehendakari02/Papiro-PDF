@@ -671,6 +671,10 @@ msgstr "1 pàgina retallada. Desfer (Ctrl+Z) la deixa com estava."
 msgid "1 quitada"
 msgstr "1 treta"
 
+#: app/ui/search_panel.py
+msgid "1 sitio cambiado."
+msgstr "1 lloc canviat."
+
 #: app/ui/prepare_dialog.py
 msgid "1 versión anterior guardada dentro"
 msgstr "1 versió anterior desada a dins"
@@ -1300,6 +1304,10 @@ msgstr "Alguna cosa ha fallat, però el programa continua obert."
 #: app/ui/main_window.py
 msgid "Alguna foto no se puede abrir"
 msgstr "Alguna foto no es pot obrir"
+
+#: app/core/replace_text.py
+msgid "Alguna letra no está en ninguna fuente del ordenador."
+msgstr "Alguna lletra no és a cap tipus de lletra de l'ordinador."
 
 #: app/ui/help_topics.py
 msgid "Algunas imágenes forman parte de un dibujo y no se pueden elegir."
@@ -2116,6 +2124,15 @@ msgstr "Cercar paraules dins del document"
 msgid "Buscar palabras o frases en el documento"
 msgstr "Cercar paraules o frases al document"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "buscar reemplazar sustituir cambiar todo nombre palabra todas partes sitios editar texto"
+msgstr "cercar buscar reemplaçar substituir canviar tot nom paraula arreu llocs editar text"
+
+#: app/ui/help_topics.py
+msgid "buscar sustituir cambiar todos nombre contrato palabra repetida"
+msgstr "cercar substituir canviar tots nom contracte paraula repetida"
+
 #: app/ui/command_palette.py
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
@@ -2129,6 +2146,11 @@ msgstr "Cercar una funció o una tecla"
 #: app/ui/main_window.py
 msgid "Buscar una función…"
 msgstr "Cercar una funció…"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Buscar y reemplazar"
+msgstr "Cercar i substituir"
 
 #: app/ui/main_window.py
 msgid "Buscar y tapar"
@@ -2202,6 +2224,10 @@ msgstr "Cada pàgina es fa més gran o més petita sense deformar-se i es centra
 msgid "Cada página se hace más grande o más pequeña, sin deformarse, y se centra en el papel nuevo; las tumbadas siguen tumbadas. Notas, enlaces y campos van con ella, y el texto se sigue pudiendo buscar."
 msgstr "Cada pàgina es fa més gran o més petita, sense deformar-se, i es centra al paper nou; les apaïsades continuen apaïsades. Notes, enllaços i camps van amb ella, i el text s'hi continua podent cercar."
 
+#: app/ui/help_topics.py
+msgid "Cada párrafo se vuelve a escribir: si el texto nuevo es más largo, las líneas se acomodan. La letra es la del documento."
+msgstr "Cada paràgraf es torna a escriure: si el text nou és més llarg, les línies s'acomoden. La lletra és la del document."
+
 #: app/ui/series_dialog.py
 msgid "Cada sitio tiene ya su columna. Revísalo y pulsa «Crear»."
 msgstr "Cada lloc ja té la seva columna. Revisa-ho i prem «Crear»."
@@ -2254,9 +2280,17 @@ msgstr "Qualitat:"
 msgid "Cam&biarla o anotarla"
 msgstr "Can&viar-la o anotar-la"
 
+#: app/ui/search_panel.py
+msgid "Cambia el resultado marcado y pasa al siguiente (Intro)"
+msgstr "Canvia el resultat marcat i passa al següent (Retorn)"
+
 #: app/ui/properties_dialog.py
 msgid "Cambia la descripción. El archivo cambia al guardar."
 msgstr "Canvia la descripció. El fitxer canvia en desar."
+
+#: app/ui/search_panel.py
+msgid "Cambia todos los sitios del documento. Deshacer los devuelve de una vez."
+msgstr "Canvia tots els llocs del document. Desfer els torna enrere d'un sol cop."
 
 #: app/ui/keys_tab.py
 msgid "Cambiada por ti"
@@ -2364,6 +2398,15 @@ msgstr "canviar mida de pàgina; passar a a4; a3 a a4; canviar mida del paper"
 #: app/ui/help_topics.py
 msgid "Cambiar tus datos o añadir los de una empresa (CIF, IBAN, representante)"
 msgstr "Canviar les teves dades o afegir les d'una empresa (CIF, IBAN, representant)"
+
+#: app/ui/everyday.py
+msgid "cambiar una palabra en todo el documento; cambiar un nombre en todo el pdf; sustituir una palabra; reemplazar todo; cambiar todas las palabras; buscar y sustituir; cambiar el nombre de un contrato"
+msgstr "canviar una paraula a tot el document; canviar un nom a tot el pdf; substituir una paraula; reemplaçar tot; canviar totes les paraules; cercar i substituir; canviar el nom d'un contracte"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Cambiar una palabra o un nombre por otro en todo el documento"
+msgstr "Canviar una paraula o un nom per un altre a tot el document"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -3323,6 +3366,10 @@ msgstr "Quant s'ha de comprimir"
 msgid "Cuánto tapa el color: a la izquierda, más transparente"
 msgstr "Quant tapa el color: a l'esquerra, més transparent"
 
+#: app/core/replace_text.py
+msgid "Cámbialo a mano con «Editar texto»."
+msgstr "Canvia-ho a mà amb «Editar el text»."
+
 #: app/ui/stamp_dialogs.py
 msgid "Cámbialo si ya llevas un registro de entrada en papel o en otro programa."
 msgstr "Canvia'l si ja portes un registre d'entrada en paper o en un altre programa."
@@ -3562,6 +3609,10 @@ msgstr "Desfer"
 #: app/ui/help_topics.py
 msgid "Deshacer (Ctrl+Z) las quita."
 msgstr "Desfer (Ctrl+Z) les treu."
+
+#: app/ui/main_window.py
+msgid "Deshacer (Ctrl+Z) lo devuelve."
+msgstr "Desfer (Ctrl+Z) ho torna enrere."
 
 #: app/ui/help_topics.py
 msgid "Deshacer (Ctrl+Z) quita lo escrito y deja los totales como estaban."
@@ -3979,6 +4030,10 @@ msgstr "Duplicar la pàgina"
 msgid "Duplicar páginas"
 msgstr "Duplicar pàgines"
 
+#: app/ui/help_topics.py
+msgid "Déjalo vacío para quitar el texto. Deshacer (Ctrl+Z) lo devuelve todo de una vez."
+msgstr "Deixa-ho buit per treure el text. Desfer (Ctrl+Z) ho torna tot enrere d'un sol cop."
+
 #: app/ui/settings_dialog.py
 msgid "Días que se conservan los cambios descartados"
 msgstr "Dies que es conserven els canvis descartats"
@@ -4308,6 +4363,10 @@ msgstr "El text d'aquesta pàgina està girat: selecciona les paraules que vulgu
 #: app/ui/main_window.py
 msgid "El texto elegido ya no está ahí: vuelve a seleccionarlo."
 msgstr "El text triat ja no és aquí: torna'l a seleccionar."
+
+#: app/core/replace_text.py
+msgid "El texto nuevo no cabe ahí."
+msgstr "El text nou no hi cap."
 
 #: app/ui/main_window.py
 msgid "El texto nuevo no cabe en esa línea. Prueba con uno más corto; no se ha cambiado nada."
@@ -4665,6 +4724,10 @@ msgstr "Començar per l'1 cada any (2026/0001)"
 #: app/ui/help_topics.py
 msgid "Empezar un documento vacío, con una hoja lisa, de rayas o cuadriculada"
 msgstr "Començar un document buit, amb un full llis, de ratlles o quadriculat"
+
+#: app/core/replace_text.py
+msgid "Empieza en una página y acaba en la siguiente."
+msgstr "Comença en una pàgina i acaba a la següent."
 
 #: app/ui/print_dialog.py
 msgid "En &blanco y negro"
@@ -5045,6 +5108,10 @@ msgstr "És un formulari d'Adobe (XFA): a la còpia, l'Adobe també mostrarà el
 msgid "Es un formulario de Adobe (XFA): en las copias, también Adobe mostrará lo que se ve aquí."
 msgstr "És un formulari d'Adobe (XFA): a les còpies, l'Adobe també mostrarà el que es veu aquí."
 
+#: app/core/replace_text.py
+msgid "Es una foto: su texto no se puede cambiar."
+msgstr "És una foto: el seu text no es pot canviar."
+
 #: app/ui/organize_dialogs.py
 msgid "Es una protección débil: Adobe Reader y los navegadores la respetan, pero hay programas que no, y siempre se puede hacer una foto. Para algo privado, usa la de arriba. La contraseña sirve para quitarla después."
 msgstr "És una protecció feble: l'Adobe Reader i els navegadors la respecten, però hi ha programes que no, i sempre es pot fer una foto. Per a una cosa privada, fes servir la de dalt. La contrasenya serveix per treure-la després."
@@ -5176,6 +5243,10 @@ msgstr "Escriu les quantitats com vulguis: «1234,5», «1.234,50» o «1234,50 
 #: app/ui/organize_dialogs.py
 msgid "Escribe las páginas así: 1-3, 7 (del 1 al {0})."
 msgstr "Escriu les pàgines així: 1-3, 7 (de l'1 al {0})."
+
+#: app/ui/help_topics.py
+msgid "Escribe lo que hay que buscar y, debajo, el texto nuevo."
+msgstr "Escriu el que cal cercar i, a sota, el text nou."
 
 #: app/ui/main_window.py
 msgid "Escribe lo que quieres hacer y te lleva a la función, esté donde esté"
@@ -5339,6 +5410,10 @@ msgstr "Aquest PDF és una còpia: per conservar-lo amb els teus canvis, «Desar
 #: app/ui/main_window.py
 msgid "Ese texto está inclinado o en vertical: no se puede editar."
 msgstr "Aquest text està inclinat o en vertical: no es pot editar."
+
+#: app/ui/main_window.py
+msgid "Ese texto no está en el documento: no se ha cambiado nada."
+msgstr "Aquest text no és al document: no s'ha canviat res."
 
 #: app/ui/main_window.py
 msgid "Ese texto no está en el documento: no se ha tapado nada."
@@ -7563,6 +7638,10 @@ msgstr "El que hi havia a sobre de la imatge continua a sobre, i el text no es t
 msgid "Lo que hay debajo baja o sube para dejar el hueco justo, como en Word"
 msgstr "El que hi ha a sota baixa o puja per deixar l'espai just, com a Word"
 
+#: app/ui/help_topics.py
+msgid "Lo que no se puede cambiar (un escaneado, una casilla sin sitio) se queda como estaba, y te dice en qué página está."
+msgstr "El que no es pot canviar (un escanejat, una casella sense lloc) es queda com estava, i et diu a quina pàgina és."
+
 #: app/ui/signature_dialog.py
 msgid "Lo que se escribe"
 msgstr "El que s'escriu"
@@ -9326,6 +9405,10 @@ msgid "Para quitarla, pulsa Supr. Para poner otra en su lugar, clic derecho y «
 msgstr "Per treure-la, prem Supr. Per posar-ne una altra al seu lloc, clic dret i «Substituir la imatge…»: la nova es posa dreta i de la mateixa mida, sense deformar-se."
 
 #: app/ui/help_topics.py
+msgid "Para tapar un dato y que nadie pueda leerlo, usa «Tapar datos»."
+msgstr "Per tapar una dada i que ningú la pugui llegir, fes servir «Tapar dades»."
+
+#: app/ui/help_topics.py
 msgid "Para textos largos es más cómodo un programa de escribir: guárdalo desde allí en PDF o abre aquí el Word."
 msgstr "Per a textos llargs és més còmode un programa d’escriure: desa’l des d’allà en PDF o obre aquí el Word."
 
@@ -10884,6 +10967,14 @@ msgstr "reduir mida pes enviar correu"
 msgid "reducir tamaño peso ocupa menos correo enviar adjuntar grande"
 msgstr "reduir mida pes ocupa menys correu enviar adjuntar gran"
 
+#: app/ui/search_panel.py
+msgid "Reemplazando…"
+msgstr "Substituint…"
+
+#: app/ui/search_panel.py
+msgid "Reemplazar"
+msgstr "Substituir"
+
 #: app/ui/help_topics.py
 msgid "reemplazar cambiar"
 msgstr "reemplaçar canviar"
@@ -10892,6 +10983,18 @@ msgstr "reemplaçar canviar"
 #: app/ui/help_topics.py
 msgid "reemplazar cambiar cambio sustituir página firmada escaneada anexo nueva versión"
 msgstr "reemplaçar canviar canvi substituir pàgina signada escanejada annex versió nova"
+
+#: app/ui/search_panel.py
+msgid "Reemplazar por otro texto"
+msgstr "Substituir per un altre text"
+
+#: app/ui/search_panel.py
+msgid "Reemplazar por…"
+msgstr "Substituir per…"
+
+#: app/ui/search_panel.py
+msgid "Reemplazar todo"
+msgstr "Substituir-ho tot"
 
 #: app/ui/help_topics.py
 msgid "registro entrada acuse cuño"
@@ -11033,6 +11136,10 @@ msgstr "Ressaltar el que s'ha seleccionat"
 #: app/ui/organize_dialogs.py
 msgid "Resolución"
 msgstr "Resolució"
+
+#: app/ui/help_topics.py
+msgid "Respeta las mayúsculas: «JUAN» pasa a «LUIS» y «Juan», a «Luis». Con «Coincidencia exacta» solo cambia lo que está escrito igual."
+msgstr "Respecta les majúscules: «JUAN» passa a «LUIS» i «Juan», a «Luis». Amb «Coincidència exacta» només canvia el que està escrit igual."
 
 #: app/ui/conversation_panel.py
 msgid "Responder"
@@ -11912,6 +12019,10 @@ msgstr "Número següent:"
 msgid "sin anotaciones"
 msgstr "sense anotacions"
 
+#: app/ui/search_panel.py
+msgid "Sin cambiar: {0} (página {1}). {2}"
+msgstr "Sense canviar: {0} (pàgina {1}). {2}"
+
 #: app/ui/properties_dialog.py
 msgid "Sin letras: las páginas son imágenes (escaneadas)."
 msgstr "Sense lletres: les pàgines són imatges (escanejades)."
@@ -12068,6 +12179,10 @@ msgstr "Només les parells (2, 4, 6…)"
 #: app/ui/settings_dialog.py
 msgid "Solo mueve la página"
 msgstr "Només mou la pàgina"
+
+#: app/ui/search_panel.py
+msgid "Son muchos sitios (más de {0}): puede tardar unos minutos, y mientras tanto las páginas no se mueven. ¿Seguir?"
+msgstr "Són molts llocs (més de {0}): pot trigar uns minuts, i mentrestant les pàgines no es mouen. Vols continuar?"
 
 #: app/ui/side_panel.py
 msgid "Subir"
@@ -12444,6 +12559,7 @@ msgid "texto escribir encima rellenar escaneado sin campos datos"
 msgstr "text escriure a sobre emplenar escanejat sense camps dades"
 
 #: app/ui/note_panel.py
+#: app/ui/search_panel.py
 #: app/ui/text_editor.py
 msgid "Texto nuevo"
 msgstr "Text nou"
@@ -12980,6 +13096,10 @@ msgstr "Buidar aquesta llista"
 #: app/ui/help_topics.py
 msgid "vacías escaneo"
 msgstr "buides escaneig"
+
+#: app/ui/search_panel.py
+msgid "Vacío: se quita lo que encuentra"
+msgstr "Buit: es treu el que troba"
 
 #: app/ui/settings_dialog.py
 msgid "Vale para los textos que escribes en la página, las notas, los campos de los formularios y «Editar texto». Usa el corrector de Windows, el mismo de Word: funciona sin internet y ya conoce las palabras que le añadiste allí. Las que añadas aquí se guardan solo en este programa."
@@ -13711,6 +13831,10 @@ msgstr "{0} segons"
 msgid "{0} sirve para moverse por el documento o las ventanas: elige otra."
 msgstr "{0} serveix per moure's pel document o les finestres: tria'n una altra."
 
+#: app/ui/search_panel.py
+msgid "{0} sitios cambiados."
+msgstr "{0} llocs canviats."
+
 #: app/ui/series_dialog.py
 msgid "{0} sitios no tienen una columna con su nombre: elígela tú. Los que dejes así no se tocan."
 msgstr "{0} llocs no tenen una columna amb el seu nom: tria-la tu. Els que deixis així no es toquen."
@@ -13866,6 +13990,14 @@ msgstr "«Rebut» posa la data, l'hora i el número d'entrada, un més cada vega
 #: app/ui/help_topics.py
 msgid "«Reconocer texto» lee también los escaneados en inglés."
 msgstr "«Reconèixer el text» també llegeix els escanejats en anglès."
+
+#: app/ui/help_topics.py
+msgid "«Reemplazar todo» lo cambia en todo el documento y dice cuántos sitios son."
+msgstr "«Substituir-ho tot» ho canvia a tot el document i diu quants llocs són."
+
+#: app/ui/help_topics.py
+msgid "«Reemplazar» cambia solo el resultado marcado y pasa al siguiente; la flecha abajo se lo salta."
+msgstr "«Substituir» canvia només el resultat marcat i passa al següent; la fletxa avall se'l salta."
 
 #: app/ui/help_topics.py
 msgid "«Restablecer todas» vuelve a las de siempre."
