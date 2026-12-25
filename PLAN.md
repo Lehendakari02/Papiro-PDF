@@ -1979,6 +1979,7 @@ Notas de la Fase 5:
 | 6.1b | Arreglos de la revisión del código de las Fases 5 y 6 | «Buscar y tapar» tapa todas las apariciones; una foto del móvil se inserta derecha | 🔶 hecho; falta tu prueba (`docs/pruebas-pendientes.md`, «Revisión de las Fases 5 y 6») |
 | 6.2 | Editar texto por párrafos, como en Word (pedido por Julen el 24/12/2026: a un familiar suyo le faltaba editar, borrar y mover el texto) | Hago clic en un párrafo, escribo en la página, y lo de debajo se recoloca; lo arrastro y se mueve; lo borro y se cierra el hueco | ✅ probado en Windows con un contrato con tabla, y visto en Edge, 25/12/2026 |
 | 6.3 | Formato en «Editar texto»: negrita, cursiva, tamaño y color | Selecciono un título, lo pongo más grande y en negrita, y lo de debajo se recoloca | ✅ probado en Windows con un contrato con tabla, y visto en Edge, 25/12/2026 |
+| 6.4 | «Editar texto» completo para la versión final (pedido por Julen el 25/12/2026): tipo de letra, tamaño exacto, subrayado, cualquier color, alineación y espacio entre líneas | Pongo un párrafo en Arial 14, centrado y con más espacio, y se ve igual en Edge | 🔶 en el pull request |
 
 Notas de la Fase 6:
 - **6.2 Editar texto (24/12/2026)** (`core/paragraphs.py`, `core/page_flow.py`,
@@ -2005,6 +2006,22 @@ Notas de la Fase 6:
     seleccionado, o de todo el párrafo si no hay nada seleccionado. La negrita y la cursiva
     usan la letra del documento si la página ya la tiene; si no, la misma del ordenador o
     la estándar más parecida (`paragraphs.Format`).
+  - **Completo (6.4):** la barra tiene dos filas: lo de las letras (tipo, tamaño exacto,
+    N, K, S y colores) y lo del párrafo entero (izquierda, centro, derecha, justificado y
+    espacio entre líneas). Lo que no se toca sigue como estaba (`EditParagraph.align` y
+    `.leading` vacíos). Un tipo de letra elegido va dentro del PDF solo con sus letras
+    latinas (unos 50 KB en vez de casi 1 MB); si hace falta otra letra, va entero
+    (`text_edit._lighten`). El subrayado es una línea dibujada, como la de Word, y se
+    reconoce al volver a abrir el párrafo. Un clic donde no hay texto recomienda
+    «Cuadro de texto».
+  - **Fallo encontrado y arreglado de paso (6.4):** un párrafo largo alineado a la derecha
+    se leía como dos al volver a abrirlo → sus líneas empiezan cada una en un sitio y
+    parecían párrafos distintos → se reconoce por el borde derecho (`_Page._flush_right`).
+  - **Otro fallo, visto por las pruebas de Windows y Mac antes de unirlo (6.4):** con
+    Courier New el texto se leía «E l s e g u n d o» → esas fuentes dicen el ancho una sola
+    vez para todas las letras, y al aligerarlas MuPDF lo dejaba a cero → se vuelve a poner
+    (`text_edit._with_last_width`). De paso, los espacios son los de la letra elegida y la
+    lista no ofrece fuentes sin letras normales (Wingdings).
   - **Seguro:** se hace en el proceso ayudante, se comprueba que ninguna otra letra ha
     cambiado y, si algo falla, la página se queda como estaba y lo escrito vuelve al
     editor para no teclearlo otra vez.

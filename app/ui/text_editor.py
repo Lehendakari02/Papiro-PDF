@@ -33,6 +33,7 @@ from PySide6.QtWidgets import (
     QPushButton,
     QTextEdit,
     QToolButton,
+    QVBoxLayout,
     QWidget,
     QWidgetAction,
 )
@@ -314,9 +315,12 @@ class TextEditor(QWidget):
 
         self.bar = QFrame(self)
         self.bar.setObjectName("textEditorBar")
-        row = QHBoxLayout(self.bar)
-        row.setContentsMargins(6, 4, 6, 4)
+        self.bar_rows = QVBoxLayout(self.bar)
+        self.bar_rows.setContentsMargins(6, 4, 6, 4)
+        self.bar_rows.setSpacing(4)
+        self.bar_row = row = QHBoxLayout()
         row.setSpacing(4)
+        self.bar_rows.addLayout(row)
         # Bigger on the left, smaller on the right (as Julen reads them).
         self.bigger_button = self._button("A+", self.tr("Letra más grande"), self.bigger)
         row.addWidget(self.bigger_button)

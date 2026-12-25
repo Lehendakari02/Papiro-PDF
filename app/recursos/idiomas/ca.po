@@ -1173,6 +1173,10 @@ msgstr "Ara ocupa {0}. Es crea una còpia que ocupa menys; el document no canvia
 msgid "Ahí hay letras de otras líneas encima: no se ha cambiado nada para no estropearlas."
 msgstr "Aquí hi ha lletres d'altres línies a sobre: no s'ha canviat res per no espatllar-les."
 
+#: app/ui/main_window.py
+msgid "Ahí no hay texto. Para escribir algo nuevo, usa «Cuadro de texto»."
+msgstr "Aquí no hi ha text. Per escriure alguna cosa nova, fes servir «Quadre de text»."
+
 #: app/ui/help_topics.py
 msgid "Ajusta el programa a tu vista y a tu pantalla."
 msgstr "Ajusta el programa a la teva vista i a la teva pantalla."
@@ -1340,6 +1344,14 @@ msgstr "Alimentador a doble cara"
 #: app/ui/field_dialog.py
 msgid "Alineación"
 msgstr "Alineació"
+
+#: app/ui/paragraph_editor.py
+msgid "Alinear a la derecha"
+msgstr "Alinear a la dreta"
+
+#: app/ui/paragraph_editor.py
+msgid "Alinear a la izquierda"
+msgstr "Alinear a l'esquerra"
 
 #: app/ui/help_topics.py
 msgid "Alt + las flechas mueven las páginas elegidas desde el teclado."
@@ -2581,6 +2593,10 @@ msgstr "Català"
 msgid "Centrado"
 msgstr "Centrat"
 
+#: app/ui/paragraph_editor.py
+msgid "Centrar"
+msgstr "Centrar"
+
 #: app/ui/about_dialog.py
 #: app/ui/attachments_dialog.py
 #: app/ui/compare_window.py
@@ -3329,7 +3345,6 @@ msgstr "Compte: és l'últim intent. Si el PIN no és correcte, la targeta es bl
 msgid "Cuidado: hay un programa. Ábrelo solo si confías en quien te envió el PDF."
 msgstr "Compte: hi ha un programa. Obre'l només si confies en qui t'ha enviat el PDF."
 
-#: app/ui/paragraph_editor.py
 #: app/ui/text_editor.py
 msgid "Cursiva (Ctrl+I)"
 msgstr "Cursiva (Ctrl+I)"
@@ -4082,12 +4097,12 @@ msgstr "Editar les meves dades…"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "editar pdf cambiar modificar corregir texto original párrafo palabra frase errata error sustituir reemplazar borrar quitar eliminar mover escribir word negrita cursiva tamaño color letra"
-msgstr "editar pdf canviar modificar corregir text original paràgraf paraula frase errata error substituir reemplaçar esborrar treure eliminar moure escriure word negreta cursiva mida color lletra"
+msgid "editar pdf cambiar modificar corregir texto original párrafo palabra frase errata error sustituir reemplazar borrar quitar eliminar mover escribir word negrita cursiva tamaño color letra tipo de letra fuente alinear centrar justificar interlineado"
+msgstr "editar pdf canviar modificar corregir text original paràgraf paraula frase errata error substituir reemplaçar esborrar treure eliminar moure escriure word negreta cursiva mida color lletra tipus de lletra font alinear centrar justificar interlineat"
 
 #: app/ui/help_topics.py
-msgid "editar pdf cambiar palabra párrafo errata error fecha nombre modificar sustituir reemplazar borrar quitar eliminar mover word negrita cursiva tamaño color letra"
-msgstr "editar pdf canviar paraula paràgraf errata error data nom modificar substituir reemplaçar esborrar treure eliminar moure word negreta cursiva mida color lletra"
+msgid "editar pdf cambiar palabra párrafo errata error fecha nombre modificar sustituir reemplazar borrar quitar eliminar mover word negrita cursiva tamaño color letra fuente tipografía alinear centrar justificar interlineado subrayado"
+msgstr "editar pdf canviar paraula paràgraf errata error data nom modificar substituir reemplaçar esborrar treure eliminar moure word negreta cursiva mida color lletra font tipografia alinear centrar justificar interlineat subratllat"
 
 #: app/ui/everyday.py
 msgid "editar pdf; editar texto; cambiar texto; modificar texto; modificar pdf; borrar texto; quitar texto; eliminar texto; borrar palabra; cambiar palabra; sustituir palabra; corregir error; corregir errata"
@@ -4465,6 +4480,7 @@ msgstr "Triar els documents que s'uniran"
 msgid "Elegir los PDF o las imágenes que se insertan"
 msgstr "Triar els PDF o les imatges que s'insereixen"
 
+#: app/ui/paragraph_editor.py
 #: app/ui/picked_bar.py
 msgid "Elegir un color"
 msgstr "Triar un color"
@@ -5422,6 +5438,10 @@ msgstr "Aquest text no és al document: no s'ha tapat res."
 #: app/ui/help_topics.py
 msgid "espacio apuntes blanco"
 msgstr "espai apunts blanc"
+
+#: app/ui/paragraph_editor.py
+msgid "Espacio entre líneas"
+msgstr "Espai entre línies"
 
 #: app/ui/settings_dialog.py
 msgid "Espacio para las versiones"
@@ -7038,6 +7058,10 @@ msgstr "ajuntar pdf; unir pdf; combinar pdf; fusionar pdf; diversos pdf en un; f
 msgid "Junto a cada original"
 msgstr "Al costat de cada original"
 
+#: app/ui/paragraph_editor.py
+msgid "Justificar"
+msgstr "Justificar"
+
 #: app/ui/help_topics.py
 msgid "La abren Adobe, Edge, Chrome y cualquier lector, y después se puede firmar con certificado."
 msgstr "L'obren l'Adobe, l'Edge, el Chrome i qualsevol lector, i després es pot signar amb certificat."
@@ -7045,10 +7069,6 @@ msgstr "L'obren l'Adobe, l'Edge, el Chrome i qualsevol lector, i després es pot
 #: app/ui/command_palette.py
 msgid "La ayuda explica también lo que no tiene botón"
 msgstr "L'ajuda explica també el que no té botó"
-
-#: app/ui/help_topics.py
-msgid "La barra cambia el tamaño, la negrita, la cursiva y el color: de lo que tengas seleccionado o, si no hay nada, de todo el párrafo."
-msgstr "La barra canvia la mida, la negreta, la cursiva i el color: del que tinguis seleccionat o, si no hi ha res, de tot el paràgraf."
 
 #: app/ui/main_window.py
 msgid "La barra de favoritas está llena ({0}). Quita alguna con el botón derecho."
@@ -7158,6 +7178,10 @@ msgstr "La impressora «{0}» no respon. Comprova que està engegada."
 msgid "La pestaña lleva el nombre del original («Informe.doc», «Informe.docx»), para distinguirlos aunque se llamen igual."
 msgstr "La pestanya porta el nom de l'original («Informe.doc», «Informe.docx»), per distingir-los encara que es diguin igual."
 
+#: app/ui/help_topics.py
+msgid "La primera fila de la barra cambia el tipo de letra, el tamaño, la negrita, la cursiva, el subrayado y el color: de lo que tengas seleccionado o, si no hay nada, de todo el párrafo."
+msgstr "La primera fila de la barra canvia el tipus de lletra, la mida, la negreta, la cursiva, el subratllat i el color: d'allò que tinguis seleccionat o, si no hi ha res, de tot el paràgraf."
+
 #: app/ui/page_marks_dialog.py
 msgid "La primera lleva el &número:"
 msgstr "La primera porta el &número:"
@@ -7219,6 +7243,10 @@ msgstr "La pàgina {0} no té text: és una imatge (escanejada). «Reconèixer e
 #: app/ui/help_topics.py
 msgid "La raya del medio se puede mover."
 msgstr "La ratlla del mig es pot moure."
+
+#: app/ui/help_topics.py
+msgid "La segunda fila es para el párrafo entero: alinearlo a la izquierda, al centro o a la derecha, justificarlo y separar o juntar sus líneas."
+msgstr "La segona fila és per a tot el paràgraf: alinear-lo a l'esquerra, al centre o a la dreta, justificar-lo i separar o ajuntar les seves línies."
 
 #: app/ui/main_window.py
 msgid "La tabla es demasiado grande (más de {0} filas). Divídela en varias."
@@ -9208,6 +9236,7 @@ msgid "Otro archivo…"
 msgstr "Un altre fitxer…"
 
 #: app/ui/annotation_panel.py
+#: app/ui/paragraph_editor.py
 msgid "Otro color"
 msgstr "Un altre color"
 
@@ -12193,6 +12222,10 @@ msgstr "Pujar"
 msgid "Subrayado"
 msgstr "Subratllat"
 
+#: app/ui/paragraph_editor.py
+msgid "Subrayado (Ctrl+U)"
+msgstr "Subratllat (Ctrl+U)"
+
 #: app/ui/library_window.py
 msgid "Subrayados"
 msgstr "Subratllats"
@@ -12320,6 +12353,7 @@ msgid "Tamaño de la l&etra:"
 msgstr "Mida de la l&letra:"
 
 #: app/ui/field_dialog.py
+#: app/ui/paragraph_editor.py
 msgid "Tamaño de la letra"
 msgstr "Mida de la lletra"
 
@@ -12630,6 +12664,7 @@ msgid "Tipo de imagen"
 msgstr "Tipus d'imatge"
 
 #: app/ui/main_window.py
+#: app/ui/paragraph_editor.py
 msgid "Tipo de letra"
 msgstr "Tipus de lletra"
 

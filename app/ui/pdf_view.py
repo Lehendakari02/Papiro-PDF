@@ -460,6 +460,7 @@ class PdfView(QAbstractScrollArea):
     picked_changed = Signal()  # an annotation is picked, or not any more
     _images_ready = Signal(int, object)
     _paragraphs_ready = Signal(int, object)
+    _fonts_ready = Signal(object)
     _picture_ready = Signal(int, object)
     # A picture of the document asked for with the right button: whether to
     # copy it (or save it), and the ``extract_images.Picture`` (or None).
@@ -605,6 +606,7 @@ class PdfView(QAbstractScrollArea):
             on_page_images=self._images_ready.emit,
             on_form_design=self._design_ready.emit,
             on_page_paragraphs=self._paragraphs_ready.emit,
+            on_font_families=self._fonts_ready.emit,
             on_picture=self._picture_ready.emit,
             on_attachments_exported=self.attachments_exported.emit,
         )
@@ -623,6 +625,7 @@ class PdfView(QAbstractScrollArea):
         self._design_ready.connect(self.form_designer.came)
         self.paragraph_tool = ParagraphTool(self)
         self._paragraphs_ready.connect(self.paragraph_tool.came)
+        self._fonts_ready.connect(self.paragraph_tool.fonts_came)
         self.page_drawn.connect(self.paragraph_tool.page_drawn)
         self._images: dict[int, list] = {}  # the pictures each page draws (page_images)
         self._asked_images: set[int] = set()
