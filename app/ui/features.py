@@ -10,7 +10,9 @@ from enum import Enum
 
 from PySide6.QtCore import QT_TRANSLATE_NOOP, QCoreApplication
 
+from app.core import plain_words
 from app.core.text import normalize_for_search
+from app.ui import everyday
 
 _CONTEXT = "Features"
 
@@ -797,31 +799,43 @@ def features_of(mode: Mode) -> list[Feature]:
 def search_features(query: str, features: list[Feature] | None = None) -> list[Feature]:
     """Find functions by what the user typed, ignoring accents and capitals.
 
-    Every typed word must appear in the name, the description, the keywords or
-    the mode. Matches in the name come first.
+    A function is found by what people call it («firmar pdf», «jpg a pdf», in
+    ``everyday``), or when every typed word that matters is in its name, its
+    description, its keywords or its mode. A known request comes first, then
+    the matches in the name. If a long request finds nothing, the known ones
+    are tried again without one of its words.
     """
-    words = normalize_for_search(query).split()
     candidates = FEATURES if features is None else features
-    if not words:
+    if not query.split():
         return list(candidates)
+    return _find_features(query, candidates) or everyday.nearly(query, candidates)
 
+
+def _find_features(query: str, candidates: list[Feature]) -> list[Feature]:
+    words = normalize_for_search(everyday.words_that_matter(query)).split()
     scored = []
     for position, feature in enumerate(candidates):
+        asked = everyday.fit(feature.id, query)
         name = normalize_for_search(translate(feature.name))
         keywords = translate(feature.keywords) if feature.keywords else ""
         details = normalize_for_search(f"{translate(feature.description)} {keywords}")
         mode = mode_words(feature.mode)
-        if not all(word in name or word in details or word in mode for word in words):
-            continue
-        if name.startswith(words[0]):
+        named = all(word in name or word in details or word in mode for word in words)
+        if asked == plain_words.EXACT:
             rank = 0
-        elif any(part.startswith(words[0]) for part in name.split()):
+        elif named and name.startswith(words[0]):
             rank = 1
-        elif all(word in name for word in words):
+        elif named and any(part.startswith(words[0]) for part in name.split()):
             rank = 2
-        elif all(word in name or word in details for word in words):
+        elif all(word in name for word in words):
             rank = 3
+        elif asked == plain_words.CLOSE:
+            rank = 4
+        elif all(word in name or word in details for word in words):
+            rank = 5
+        elif named:
+            rank = 6  # found only through the name of its mode
         else:
-            rank = 4  # found only through the name of its mode
+            continue
         scored.append((rank, position, feature))
     return [feature for _, _, feature in sorted(scored, key=lambda item: item[:2])]
