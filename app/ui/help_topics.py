@@ -534,7 +534,7 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "Pulsa «Cuadro de texto» y haz clic donde quieras escribir: se escribe en "
             "la propia página.",
             "Encima sale una barra pequeña: letra más grande o más pequeña (A+, A−), "
-            "negrita, resaltar (ab), subrayar (S), tachar (T) y colores.",
+            "negrita (N), cursiva (I), resaltar (ab), subrayar (S), tachar (T) y colores.",
             "Ctrl+Intro, «Hecho» o un clic fuera lo dejan puesto. Esc lo deja todo como estaba.",
         ),
         (
@@ -545,7 +545,7 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "texto; el buscador también lo encuentra.",
             "La flecha del botón elige el tipo de letra, el tamaño y el color.",
         ),
-        "escribir encima símbolos flecha negrita letra resaltar subrayar mis apuntes",
+        "escribir encima símbolos flecha negrita cursiva letra resaltar subrayar mis apuntes",
     ),
     "draw": (
         (
@@ -1192,11 +1192,30 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     ),
     "merge": (
         (
-            "Pulsa «Unir» y añade los documentos; ordénalos subiendo, bajando o arrastrando.",
+            "Pulsa «Unir» y añade los documentos, o arrástralos a la lista; ordénalos subiendo, "
+            "bajando o arrastrando.",
+            "Valen PDF, fotos, Word, Excel, PowerPoint, texto y todo lo que abre el programa: "
+            "lo que no es PDF se convierte solo.",
             "Se crea un PDF nuevo, que se abre. Los originales no se tocan.",
         ),
-        ("Cada documento queda como un apartado del índice.",),
-        "juntar combinar varios en uno",
+        (
+            "Cada documento queda como un apartado del índice.",
+            "Para enderezar fotos de papeles, usa antes «De foto a PDF».",
+        ),
+        "juntar combinar varios en uno fotos imágenes word",
+    ),
+    "new_document": (
+        (
+            "Pulsa «Nuevo PDF en blanco» y elige la hoja: lisa, de rayas o cuadriculada.",
+            "Escribe, dibuja o pon imágenes con las herramientas de Anotar.",
+            "Al guardar, eliges el nombre y la carpeta.",
+        ),
+        (
+            "Para más hojas: Anotar → Más → «Insertar hoja».",
+            "Para textos largos es más cómodo un programa de escribir: guárdalo desde allí en "
+            "PDF o abre aquí el Word.",
+        ),
+        "nuevo crear blanco vacío hoja cuaderno",
     ),
     "split": (
         (

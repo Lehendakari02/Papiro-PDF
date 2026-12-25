@@ -108,6 +108,15 @@ def new_sheet(at: int, kind: str = DEFAULT_SHEET, size=(595.0, 842.0)) -> Insert
     )
 
 
+def new_document(target, kind: str = DEFAULT_SHEET, size=(595.0, 842.0)) -> None:
+    """Write a new PDF with one empty sheet of that kind."""
+    import pymupdf
+
+    with pymupdf.open() as doc:
+        new_sheet(0, kind, size).apply(doc)
+        doc.save(target, garbage=3, deflate=True)
+
+
 def _find(doc, name: str) -> int | None:
     """The place of the sheet with that name, if it is in the document."""
     wanted = f"({name})"

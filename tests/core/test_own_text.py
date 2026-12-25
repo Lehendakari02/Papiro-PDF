@@ -310,3 +310,18 @@ def test_a_box_with_nothing_on_it_is_left_as_it_is(doc):
     _old_mark(doc, 0, HIGHLIGHT, 0, 3, own=False)  # «Tex» of the page itself, far above
     same, taken = notes.adopt_page_marks(order, doc[0].rect.width, page_drawings(doc, 0))
     assert taken == () and same is order
+
+
+@pytest.mark.parametrize("text", ["uno → dos", "uno\n\n→ dos", "uno\n \ndos", "✓ uno\n\n\ndos ✓"])
+def test_text_with_symbols_or_blank_lines_is_found_too(text):
+    """They came out as "?" after a blank line, and the finder and the marker
+    did not see any of the box."""
+    with pymupdf.open() as doc:
+        doc.new_page()
+        notes.new_text_box(0, (40, 40), text).apply(doc)
+        look = int(doc.xref_get_key(doc[0].first_annot.xref, "AP/N")[1].split()[0])
+        assert b"?" not in doc.xref_stream(look)
+        said = "".join(
+            letter for _name, _start, line in notes.own_box_lines(doc[0]) for letter, _rect in line
+        )
+        assert "uno" in said and "dos" in said

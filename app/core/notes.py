@@ -7,7 +7,7 @@ show them the same:
 - a **text box** is a "FreeText" annotation: text written on the page itself.
 
 Text boxes use only the three families every PDF reader has built in (without
-serifs, with serifs and typewriter), each in its normal and its bold weight.
+serifs, with serifs and typewriter), each in its normal and its bold weight, upright or in italics.
 Any other font would have to travel inside the file as a drawing to look the
 same elsewhere.
 
@@ -57,12 +57,20 @@ SERIF = "serif"
 MONO = "mono"
 # The fonts every PDF reader has, by the names PyMuPDF gives them.
 FONTS = {SANS: "Helv", SERIF: "TiRo", MONO: "Cour"}
-# Their bold weights: the name PyMuPDF measures with and the one PDF readers know.
-BOLD_FONTS = {
-    SANS: ("hebo", "Helvetica-Bold"),
-    SERIF: ("tibo", "Times-Bold"),
-    MONO: ("cobo", "Courier-Bold"),
+# Their other looks, by (font, bold, italic): the name PyMuPDF measures with and
+# the one PDF readers know.
+OTHER_FONTS = {
+    (SANS, True, False): ("hebo", "Helvetica-Bold"),
+    (SERIF, True, False): ("tibo", "Times-Bold"),
+    (MONO, True, False): ("cobo", "Courier-Bold"),
+    (SANS, False, True): ("heit", "Helvetica-Oblique"),
+    (SERIF, False, True): ("tiit", "Times-Italic"),
+    (MONO, False, True): ("coit", "Courier-Oblique"),
+    (SANS, True, True): ("hebi", "Helvetica-BoldOblique"),
+    (SERIF, True, True): ("tibi", "Times-BoldItalic"),
+    (MONO, True, True): ("cobi", "Courier-BoldOblique"),
 }
+ITALIC_LEAN = 0.21  # how far the symbols lean in italics (their font is only upright)
 # Where the document keeps the font of the symbols, normal and bold. The font of
 # version 0.6 and earlier (a smaller one, with other numbers for its drawings)
 # was kept under "LectorPDFSymbols": texts written with it keep it.
@@ -70,6 +78,7 @@ SYMBOL_FONT_KEYS = {False: "LectorPDFSymbols2", True: "LectorPDFSymbols2Bold"}
 SYMBOL_FONT_KEY = SYMBOL_FONT_KEYS[False]
 WIDTH_KEY = "LectorPDFWidth"  # where the annotation keeps a width chosen by hand
 BOLD_KEY = "LectorPDFBold"
+ITALIC_KEY = "LectorPDFItalic"
 MARKS_KEY = "LectorPDFMarks"  # what is highlighted, underlined or struck out inside
 MULTIPLY = "LectorPDFMultiply"  # how a highlight is laid under the letters
 TEXT_COLOR: Color = (0.1, 0.1, 0.1)
@@ -252,6 +261,7 @@ class AddTextBox:
     width: float = 0.0  # of the box, chosen by hand; 0: as wide as its longest line
     bold: bool = False
     marks: tuple[BoxMark, ...] = ()
+    italic: bool = False
 
     # Its letters are searched and selected like those of the page.
     own_text_change = True
@@ -277,6 +287,7 @@ class AddTextBox:
                     shown_page.width,
                     self.width,
                     self.bold,
+                    self.italic,
                 )
                 lines = [line for _start, line in spans]
                 rect = (pymupdf.Rect(shown) * page.derotation_matrix).normalize()
@@ -309,11 +320,15 @@ class AddTextBox:
                         MARKS_KEY,
                         pymupdf.get_pdf_str(json.dumps([mark.to_list() for mark in marks])),
                     )
-                    _draw_marks(doc, xref, spans, marks, self.font, self.size, self.bold)
-                if self.bold:
-                    _make_bold(doc, xref, self.font)
+                    _draw_marks(
+                        doc, xref, spans, marks, self.font, self.size, self.bold, self.italic
+                    )
+                if self.bold or self.italic:
+                    _change_font(doc, xref, self.font, self.bold, self.italic)
                 if special:
-                    _write_symbols(doc, page, xref, lines, self.font, self.size, self.bold)
+                    _write_symbols(
+                        doc, page, xref, lines, self.font, self.size, self.bold, self.italic
+                    )
         except CommandError:
             raise
         except Exception as error:
@@ -337,6 +352,7 @@ class AddTextBox:
             }
             | ({"width": self.width} if self.width > 0 else {})
             | ({"bold": True} if self.bold else {})
+            | ({"italic": True} if self.italic else {})
             | ({"marks": [mark.to_list() for mark in self.marks]} if self.marks else {})
         )
 
@@ -354,6 +370,7 @@ class AddTextBox:
             clamp_box_width(data.get("width", 0.0)),
             data.get("bold") is True,
             tuple(BoxMark.from_list(mark) for mark in data.get("marks", ())),
+            data.get("italic") is True,
         )
 
 
@@ -399,55 +416,76 @@ def _symbol_font(doc, page, bold: bool = False) -> int:
 
 
 def _write_symbols(
-    doc, page, xref: int, lines: list[str], font: str, size: float, bold: bool = False
+    doc,
+    page,
+    xref: int,
+    lines: list[str],
+    font: str,
+    size: float,
+    bold: bool = False,
+    italic: bool = False,
 ) -> None:
     """Write the lines again in the look of a text box, each symbol with its font.
 
     The engine wrote every line with one letter font and a "?" where a symbol
     goes. Each of those lines is written again in pieces: the plain letters as
-    they were, the symbols with the font of the symbols.
+    they were, the symbols with the font of the symbols (leaning, in italics).
     """
     look = doc.xref_get_key(xref, "AP/N")
     if look[0] != "xref":
         return
     look_xref = int(look[1].split()[0])
     stream = doc.xref_stream(look_xref).decode("latin-1").split("\n")
-    written = [i for i, row in enumerate(stream) if row.endswith(") Tj")]
+    written = _written_lines(stream)
     if len(written) != len(lines):
         return  # not the look that is known: left as the engine made it
     base = f"/{FONTS[font]} {size:g} Tf"
     name = symbols.font_name(bold)
     special = f"/{name} {size:g} Tf"
-    for place, line in zip(written, lines, strict=True):
+    for (left, y, place), line in zip(written, lines, strict=True):
+        if place is None:
+            continue  # a blank line
         pieces = []
+        x = left
         for is_special, piece in symbols.runs(line):
-            if is_special:
+            if is_special and italic:
+                pieces += [special, f"1 0 {ITALIC_LEAN} 1 {x:.3f} {y:.3f} Tm"]
+                pieces += [f"<{symbols.glyphs(piece, bold)}> Tj"]
+            elif is_special:
                 pieces += [special, f"<{symbols.glyphs(piece, bold)}> Tj"]
             else:
                 pieces += [base, _pdf_text(piece)]
+            x += text_width(piece, font, size, bold, italic)
+            if is_special and italic:  # upright again, where the symbols ended
+                pieces.append(f"1 0 0 1 {x:.3f} {y:.3f} Tm")
+        if italic:  # the next line is counted from where this one starts
+            pieces.append(f"1 0 0 1 {left:.3f} {y:.3f} Tm")
         stream[place] = "\n".join(pieces)
     doc.update_stream(look_xref, "\n".join(stream).encode("latin-1"))
     font_xref = _symbol_font(doc, page, bold)
     doc.xref_set_key(look_xref, f"Resources/Font/{name}", f"{font_xref} 0 R")
 
 
-def _make_bold(doc, xref: int, font: str) -> None:
-    """Give the look of a text box the bold weight of its font.
+def _change_font(doc, xref: int, font: str, bold: bool, italic: bool) -> None:
+    """Give the look of a text box the bold weight or the italics of its font.
 
-    The engine only writes with the normal weight; the look it made names its
-    font, and that name is pointed to the bold one. The lines were already
-    cut with the widths of the bold letters.
+    The engine only writes with the normal letter; the look it made names its
+    font, and that name is pointed to the other one. The lines were already
+    cut with the widths of its letters.
     """
     look = doc.xref_get_key(xref, "AP/N")
     if look[0] != "xref":
         return
-    bold = doc.get_new_xref()
+    other = doc.get_new_xref()
+    name = OTHER_FONTS[font, bold, italic][1]
     doc.update_object(
-        bold,
-        f"<</Type/Font/Subtype/Type1/BaseFont/{BOLD_FONTS[font][1]}/Encoding/WinAnsiEncoding>>",
+        other, f"<</Type/Font/Subtype/Type1/BaseFont/{name}/Encoding/WinAnsiEncoding>>"
     )
-    doc.xref_set_key(int(look[1].split()[0]), f"Resources/Font/{FONTS[font]}", f"{bold} 0 R")
-    doc.xref_set_key(xref, BOLD_KEY, "true")
+    doc.xref_set_key(int(look[1].split()[0]), f"Resources/Font/{FONTS[font]}", f"{other} 0 R")
+    if bold:
+        doc.xref_set_key(xref, BOLD_KEY, "true")
+    if italic:
+        doc.xref_set_key(xref, ITALIC_KEY, "true")
 
 
 @dataclass(frozen=True)
@@ -545,30 +583,37 @@ def _color(values) -> Color:
 # ---- the size of a text box ---------------------------------------------------
 
 
-def text_width(text: str, font: str, size: float, bold: bool = False) -> float:
+def text_width(
+    text: str, font: str, size: float, bold: bool = False, italic: bool = False
+) -> float:
     """How wide a line is, in points. Arrows and symbols have their own font."""
     text = symbols.tidy(text)
     if not symbols.has_symbols(text):
-        return _font(font, bold).text_length(text, size)
+        return _font(font, bold, italic).text_length(text, size)
     return sum(
-        symbols.width(piece, size, bold) if special else _font(font, bold).text_length(piece, size)
+        symbols.width(piece, size, bold)
+        if special
+        else _font(font, bold, italic).text_length(piece, size)
         for special, piece in symbols.runs(text)
     )
 
 
 @functools.cache
-def _font(font: str, bold: bool = False):
+def _font(font: str, bold: bool = False, italic: bool = False):
     import pymupdf
 
-    return pymupdf.Font(BOLD_FONTS[font][0] if bold else FONTS[font].lower())
+    other = OTHER_FONTS.get((font, bold, italic))
+    return pymupdf.Font(other[0] if other else FONTS[font].lower())
 
 
-def wrap_text(text: str, font: str, size: float, width: float, bold: bool = False) -> list[str]:
+def wrap_text(
+    text: str, font: str, size: float, width: float, bold: bool = False, italic: bool = False
+) -> list[str]:
     """The lines of ``text``, cutting at spaces those wider than ``width``.
 
     A word wider than the whole width is cut wherever it has to be.
     """
-    return [line for _start, line in wrap_spans(text, font, size, width, bold)]
+    return [line for _start, line in wrap_spans(text, font, size, width, bold, italic)]
 
 
 def one_kind_of_line_end(text: str) -> str:
@@ -576,7 +621,7 @@ def one_kind_of_line_end(text: str) -> str:
 
 
 def wrap_spans(
-    text: str, font: str, size: float, width: float, bold: bool = False
+    text: str, font: str, size: float, width: float, bold: bool = False, italic: bool = False
 ) -> list[tuple[int, str]]:
     """Like ``wrap_text``, with where each line starts in ``text`` (after
     ``one_kind_of_line_end``): the space where a line is cut is not in any."""
@@ -589,16 +634,16 @@ def wrap_spans(
             word_start = place
             place += len(word) + 1
             candidate = word if not current else f"{current} {word}"
-            if not current or text_width(candidate, font, size, bold) <= width:
+            if not current or text_width(candidate, font, size, bold, italic) <= width:
                 if not current:
                     current_start = word_start
                 current = candidate
             else:
                 lines.append((current_start, current))
                 current, current_start = word, word_start
-            while text_width(current, font, size, bold) > width and len(current) > 1:
+            while text_width(current, font, size, bold, italic) > width and len(current) > 1:
                 cut = len(current) - 1
-                while cut > 1 and text_width(current[:cut], font, size, bold) > width:
+                while cut > 1 and text_width(current[:cut], font, size, bold, italic) > width:
                     cut -= 1
                 lines.append((current_start, current[:cut]))
                 current, current_start = current[cut:], current_start + cut
@@ -615,6 +660,7 @@ def box_layout(
     page_width: float,
     width: float = 0.0,
     bold: bool = False,
+    italic: bool = False,
 ) -> tuple[list[str], Rect]:
     """The lines of a text box and the rectangle it takes, as the page is shown.
 
@@ -622,7 +668,7 @@ def box_layout(
     is that wide and its text is cut into lines to fit. Either way it never
     goes past the right edge of the page: lines that would are cut at a space.
     """
-    spans, rect = box_spans(text, font, size, origin, page_width, width, bold)
+    spans, rect = box_spans(text, font, size, origin, page_width, width, bold, italic)
     return [line for _start, line in spans], rect
 
 
@@ -634,18 +680,19 @@ def box_spans(
     page_width: float,
     width: float = 0.0,
     bold: bool = False,
+    italic: bool = False,
 ) -> tuple[list[tuple[int, str]], Rect]:
     """``box_layout`` with where each line starts in the text."""
     x, y = origin
     outer = max(MIN_BOX_WIDTH, page_width - PAGE_MARGIN - x)
     if width > 0:
         outer = min(outer, max(MIN_BOX_WIDTH, width))
-    spans = wrap_spans(text, font, size, (outer - 2 * PADDING - 2) / WIDTH_SLACK, bold)
+    spans = wrap_spans(text, font, size, (outer - 2 * PADDING - 2) / WIDTH_SLACK, bold, italic)
     lines = [line for _start, line in spans]
     if width > 0:
         wide = outer
     else:
-        widest = max(text_width(line, font, size, bold) for line in lines)
+        widest = max(text_width(line, font, size, bold, italic) for line in lines)
         wide = widest * WIDTH_SLACK + 2 * PADDING + 2
     height = len(lines) * size * LINE_HEIGHT + 2 * PADDING
     return spans, (x, y, x + wide, y + height)
@@ -665,35 +712,49 @@ def _look_of(doc, xref: int) -> int | None:
     return int(look[1].split()[0]) if look[0] == "xref" else None
 
 
-def line_places(rows: list[str]) -> list[tuple[float, float]]:
-    """Where each line of a text box starts (x, and the line its letters sit
-    on), in the look the engine made: one per line it writes."""
+def _written_lines(rows: list[str]) -> list[tuple[float, float, int | None]]:
+    """The lines of a text box in the look the engine made: where each starts
+    (x, and the line its letters sit on) and the row that writes its letters
+    (None for a blank line)."""
     x = y = 0.0
-    places = []
-    for row in rows:
+    lines: list[tuple[float, float, int | None]] = []
+    moves = 0
+    for index, row in enumerate(rows):
         moved = _TD.fullmatch(row.strip())
         if moved:
             x += float(moved.group(1))
             y += float(moved.group(2))
-        elif row.endswith(") Tj"):
-            places.append((x, y))
-    return places
+            moves += 1
+            if moves > 1:  # the first one only goes to the top of the box
+                lines.append((x, y, None))
+        elif row.endswith(") Tj") and lines and lines[-1][2] is None:
+            lines[-1] = (*lines[-1][:2], index)
+    return lines
 
 
-def _pieces(spans, marks, font: str, size: float, bold: bool, places):
+def line_places(rows: list[str]) -> list[tuple[float, float]]:
+    """Where each line of a text box starts (x, and the line its letters sit
+    on), in the look the engine made. Blank lines count, and so do those
+    written in pieces because they carry symbols."""
+    return [(x, y) for x, y, _row in _written_lines(rows)]
+
+
+def _pieces(spans, marks, font: str, size: float, bold: bool, italic: bool, places):
     """For every mark, the stretch of each line it covers: (mark, x0, x1, y)."""
     for mark in marks:
         for (start, line), (x, y) in zip(spans, places, strict=True):
             first, last = max(mark.start, start), min(mark.end, start + len(line))
             if first >= last:
                 continue
-            x0 = x + text_width(line[: first - start], font, size, bold)
-            x1 = x + text_width(line[: last - start], font, size, bold)
+            x0 = x + text_width(line[: first - start], font, size, bold, italic)
+            x1 = x + text_width(line[: last - start], font, size, bold, italic)
             if x1 - x0 > 0.1:
                 yield mark, x0, x1, y
 
 
-def _draw_marks(doc, xref: int, spans, marks, font: str, size: float, bold: bool) -> None:
+def _draw_marks(
+    doc, xref: int, spans, marks, font: str, size: float, bold: bool, italic: bool
+) -> None:
     """Draw the marks in the look of a text box, under its letters.
 
     Highlights are laid with "multiply", as a marker on paper: the letters
@@ -708,7 +769,7 @@ def _draw_marks(doc, xref: int, spans, marks, font: str, size: float, bold: bool
     if len(places) != len(spans) or not moved:
         return  # not the look that is known: the text stays without them
     drawing = ["q"]
-    for mark, x0, x1, y in _pieces(spans, marks, font, size, bold, places):
+    for mark, x0, x1, y in _pieces(spans, marks, font, size, bold, italic, places):
         red, green, blue = mark.color
         if mark.kind == HIGHLIGHT:
             drawing += [
@@ -765,6 +826,7 @@ def own_box_lines(page) -> list[tuple[str, int, list[tuple[str, Rect]]]]:
             size,
             clamp_box_width(wide[1]) if wide[0] in ("int", "float") else 0.0,
             doc.xref_get_key(xref, BOLD_KEY) == ("bool", "true"),
+            italic=doc.xref_get_key(xref, ITALIC_KEY) == ("bool", "true"),
         )
         found += [(name, start, letters) for start, letters in box_letters(doc, page, xref, note)]
     return found
@@ -784,7 +846,14 @@ def box_letters(doc, page, xref: int, note: "PageNote") -> list[tuple[int, list[
     places = line_places(rows)
     x0, _y0, _x1, y1 = note.rect
     spans, _shown = box_spans(
-        text, note.font, note.size, (x0, note.rect[1]), page.rect.width, note.width, note.bold
+        text,
+        note.font,
+        note.size,
+        (x0, note.rect[1]),
+        page.rect.width,
+        note.width,
+        note.bold,
+        note.italic,
     )
     if len(places) != len(spans):
         return []
@@ -795,7 +864,7 @@ def box_letters(doc, page, xref: int, note: "PageNote") -> list[tuple[int, list[
         letters = []
         left = x0 + x
         for index, letter in enumerate(line):
-            right = x0 + x + text_width(line[: index + 1], note.font, size, note.bold)
+            right = x0 + x + text_width(line[: index + 1], note.font, size, note.bold, note.italic)
             letters.append((letter, (left, top, right, bottom)))
             left = right
         if letters:
@@ -822,6 +891,7 @@ class PageNote:
     bold: bool = False  # text boxes only
     foreign: Foreign | None = None  # made by another program: only taken away
     marks: tuple[BoxMark, ...] = ()  # text boxes only
+    italic: bool = False  # text boxes only
 
     @property
     def ours(self) -> bool:
@@ -851,6 +921,7 @@ class PageNote:
             self.width,
             self.bold,
             self.marks,
+            self.italic,
         )
 
 
@@ -871,12 +942,13 @@ def page_notes(doc, page_number: int) -> list[PageNote]:
         info = annotation.info
         colors = annotation.colors or {}
         font, size, color = SANS, TEXT_SIZE, colors.get("stroke") or NOTE_COLOR
-        width, bold, marks = 0.0, False, ()
+        width, bold, marks, italic = 0.0, False, (), False
         if kind == TEXT_BOX:
             font, size, color = _text_style(doc, annotation.xref)
             wide = doc.xref_get_key(annotation.xref, WIDTH_KEY)
             width = clamp_box_width(wide[1]) if wide[0] in ("int", "float") else 0.0
             bold = doc.xref_get_key(annotation.xref, BOLD_KEY) == ("bool", "true")
+            italic = doc.xref_get_key(annotation.xref, ITALIC_KEY) == ("bool", "true")
             marks = _marks_of(doc, annotation.xref)
         name = str(info.get("id") or "")
         box = (rect.x0, rect.y0, rect.x1, rect.y1)
@@ -899,6 +971,7 @@ def page_notes(doc, page_number: int) -> list[PageNote]:
                 bold,
                 foreign,
                 marks,
+                italic,
             )
         )
     return found
@@ -955,9 +1028,19 @@ def new_text_box(
     color: Color = TEXT_COLOR,
     width: float = 0.0,
     bold: bool = False,
+    italic: bool = False,
 ) -> AddTextBox:
     return AddTextBox(
-        page, origin, text, font, size, color, new_name(), clamp_box_width(width), bool(bold)
+        page,
+        origin,
+        text,
+        font,
+        size,
+        color,
+        new_name(),
+        clamp_box_width(width),
+        bool(bold),
+        italic=bool(italic),
     )
 
 
@@ -1026,7 +1109,14 @@ def box_letter_places(order: AddTextBox, page_width: float) -> list[tuple[int, f
     Spaces are left out."""
     text = one_kind_of_line_end(symbols.tidy(order.text))
     spans, rect = box_spans(
-        text, order.font, order.size, order.origin, page_width, order.width, order.bold
+        text,
+        order.font,
+        order.size,
+        order.origin,
+        page_width,
+        order.width,
+        order.bold,
+        order.italic,
     )
     size = order.size
     places = []
@@ -1034,7 +1124,9 @@ def box_letter_places(order: AddTextBox, page_width: float) -> list[tuple[int, f
         y = rect[1] + (_LETTER_MIDDLE + _LINE_STEP * row) * size
         left = rect[0]
         for index, letter in enumerate(line):
-            right = rect[0] + text_width(line[: index + 1], order.font, size, order.bold)
+            right = rect[0] + text_width(
+                line[: index + 1], order.font, size, order.bold, order.italic
+            )
             if not letter.isspace():
                 places.append((start + index, (left + right) / 2, y))
             left = right
@@ -1062,7 +1154,14 @@ def adopt_page_marks(order: AddTextBox, page_width: float, items) -> tuple[AddTe
     """
     text = one_kind_of_line_end(symbols.tidy(order.text))
     _spans, box = box_spans(
-        text, order.font, order.size, order.origin, page_width, order.width, order.bold
+        text,
+        order.font,
+        order.size,
+        order.origin,
+        page_width,
+        order.width,
+        order.bold,
+        order.italic,
     )
     places = box_letter_places(order, page_width)
     marks, taken = tuple(order.marks), []

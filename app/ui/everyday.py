@@ -248,7 +248,13 @@ REQUESTS = {
     "merge": QT_TRANSLATE_NOOP(
         "Everyday",
         "juntar pdf; unir pdf; combinar pdf; fusionar pdf; varios pdf en uno; "
-        "hacer un solo pdf; pegar dos pdf; juntar archivos",
+        "hacer un solo pdf; pegar dos pdf; juntar archivos; unir fotos en un pdf; "
+        "juntar word y pdf; unir imágenes",
+    ),
+    "new_document": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "crear pdf; pdf vacío; documento nuevo; hoja en blanco; empezar de cero; "
+        "escribir un pdf nuevo; cuaderno en blanco",
     ),
     "split": QT_TRANSLATE_NOOP(
         "Everyday", "separar pdf; dividir pdf; partir pdf; cortar pdf; separar páginas"

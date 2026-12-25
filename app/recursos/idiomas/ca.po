@@ -1214,6 +1214,10 @@ msgid "Al final"
 msgstr "Al final"
 
 #: app/ui/help_topics.py
+msgid "Al guardar, eliges el nombre y la carpeta."
+msgstr "En desar, tries el nom i la carpeta."
+
+#: app/ui/help_topics.py
 msgid "Al guardar, propone el nombre con «-firmado» para no pisar el original."
 msgstr "En desar, proposa el nom amb «-signat» per no trepitjar l'original."
 
@@ -2864,6 +2868,10 @@ msgstr "Convertir fotos de documents en un PDF que sembla escanejat"
 msgid "Convertir un PDF en un formulario que se rellena: cajas para escribir, casillas, opciones, listas, fechas y huecos para firmar"
 msgstr "Convertir un PDF en un formulari que s'emplena: caixes per escriure, caselles, opcions, llistes, dates i espais per signar"
 
+#: app/ui/main_window.py
+msgid "Convirtiendo «{0}»…"
+msgstr "S’està convertint «{0}»…"
+
 #: app/ui/command_palette.py
 msgid "copia antigua restaurar historial atrás"
 msgstr "còpia antiga restaurar historial enrere"
@@ -3071,6 +3079,10 @@ msgstr "Crear les meves inicials…"
 msgid "Crear o cambiar tu firma guardada: dibujándola, escribiendo tu nombre o con una foto"
 msgstr "Crear o canviar la teva signatura desada: dibuixant-la, escrivint el teu nom o amb una foto"
 
+#: app/ui/everyday.py
+msgid "crear pdf; pdf vacío; documento nuevo; hoja en blanco; empezar de cero; escribir un pdf nuevo; cuaderno en blanco"
+msgstr "crear pdf; pdf buit; document nou; full en blanc; començar de zero; escriure un pdf nou; quadern en blanc"
+
 #: app/ui/series_dialog.py
 msgid "Crear {0} PDF"
 msgstr "Crear {0} PDF"
@@ -3129,6 +3141,7 @@ msgid "Cuidado: hay un programa. Ábrelo solo si confías en quien te envió el 
 msgstr "Compte: hi ha un programa. Obre'l només si confies en qui t'ha enviat el PDF."
 
 #: app/ui/paragraph_editor.py
+#: app/ui/text_editor.py
 msgid "Cursiva (Ctrl+I)"
 msgstr "Cursiva (Ctrl+I)"
 
@@ -3246,10 +3259,6 @@ msgstr "De cada &document es conserven:"
 #: app/ui/photo_scan_dialog.py
 msgid "De foto a PDF"
 msgstr "De foto a PDF"
-
-#: app/ui/features.py
-msgid "De foto a PDF, escanear, exportar y pasar a Word"
-msgstr "De foto a PDF, escanejar, exportar i passar a Word"
 
 #: app/ui/link_dialog.py
 msgid "De la carpeta de documentos"
@@ -3688,6 +3697,18 @@ msgstr "No s'ha trobat el document"
 msgid "Documento no encontrado: «{0}»."
 msgstr "No s'ha trobat el document: «{0}»."
 
+#: app/ui/main_window.py
+msgid "Documento nuevo"
+msgstr "Document nou"
+
+#: app/ui/main_window.py
+msgid "Documento nuevo, sin guardar. Al guardar eliges el nombre."
+msgstr "Document nou, sense desar. En desar-lo tries el nom."
+
+#: app/ui/main_window.py
+msgid "Documento nuevo. Escribe, dibuja o pon imágenes; con «Insertar hoja» añades más. Al guardar (Ctrl+S) eliges el nombre."
+msgstr "Document nou. Escriu, dibuixa o posa-hi imatges; amb «Inserir un full» n’afegeixes més. En desar (Ctrl+S) tries el nom."
+
 #: app/core/file_association.py
 msgid "Documento PDF"
 msgstr "Document PDF"
@@ -3742,6 +3763,10 @@ msgstr "Documents que es signaran"
 #: app/ui/organize_dialogs.py
 msgid "Documentos que se van a unir, en orden"
 msgstr "Documents que s'uniran, en ordre"
+
+#: app/ui/organize_dialogs.py
+msgid "Documentos y fotos ({0});;PDF (*.pdf);;Todos los archivos (*)"
+msgstr "Documents i fotos ({0});;PDF (*.pdf);;Tots els fitxers (*)"
 
 #: app/ui/my_data_dialog.py
 msgid "Domicilio fiscal"
@@ -4436,6 +4461,11 @@ msgstr "correu electrònic email e-mail mail enviar adjuntar compartir gmail out
 msgid "Empezar en el 1 cada año (2026/0001)"
 msgstr "Començar per l'1 cada any (2026/0001)"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Empezar un documento vacío, con una hoja lisa, de rayas o cuadriculada"
+msgstr "Començar un document buit, amb un full llis, de ratlles o quadriculat"
+
 #: app/ui/print_dialog.py
 msgid "En &blanco y negro"
 msgstr "En &blanc i negre"
@@ -4669,8 +4699,8 @@ msgid "Encima de «RECIBIDO»:"
 msgstr "A sobre de «REBUT»:"
 
 #: app/ui/help_topics.py
-msgid "Encima sale una barra pequeña: letra más grande o más pequeña (A+, A−), negrita, resaltar (ab), subrayar (S), tachar (T) y colores."
-msgstr "A sobre surt una barra petita: lletra més gran o més petita (A+, A−), negreta, ressaltar (ab), subratllar (S), ratllar (T) i colors."
+msgid "Encima sale una barra pequeña: letra más grande o más pequeña (A+, A−), negrita (N), cursiva (I), resaltar (ab), subrayar (S), tachar (T) y colores."
+msgstr "A sobre surt una barra petita: lletra més gran o més petita (A+, A−), negreta (N), cursiva (I), ressaltar (ab), subratllar (S), ratllar (T) i colors."
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -4967,6 +4997,10 @@ msgstr "Escriu i prem Tab per passar al camp següent; Esc per acabar."
 msgid "Escribe «3.2» o «capítulo II» en la casilla de la página y te lleva a ese apartado."
 msgstr "Escriu «3.2» o «capítulo II» a la casella de la pàgina i et porta a aquell apartat."
 
+#: app/ui/help_topics.py
+msgid "Escribe, dibuja o pon imágenes con las herramientas de Anotar."
+msgstr "Escriu, dibuixa o posa-hi imatges amb les eines d’Anotar."
+
 #: app/ui/main_window.py
 msgid "Escribiendo el documento de Word…"
 msgstr "S'està escrivint el document de Word…"
@@ -5017,8 +5051,8 @@ msgid "Escribir en los campos de un formulario, marcar casillas y elegir (Tab: e
 msgstr "Escriure als camps d'un formulari, marcar caselles i triar (Tab: el següent)"
 
 #: app/ui/help_topics.py
-msgid "escribir encima símbolos flecha negrita letra resaltar subrayar mis apuntes"
-msgstr "escriure a sobre símbols fletxa negreta lletra ressaltar subratllar els meus apunts"
+msgid "escribir encima símbolos flecha negrita cursiva letra resaltar subrayar mis apuntes"
+msgstr "escriure a sobre símbols fletxa negreta cursiva lletra ressaltar subratllar els meus apunts"
 
 #: app/ui/help_topics.py
 msgid "escribir encima texto sin campos"
@@ -6591,21 +6625,21 @@ msgstr "jpg a pdf; passar jpg a pdf; convertir jpg a pdf; foto a pdf; passar fot
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "juntar combinar fusionar"
-msgstr "ajuntar combinar fusionar"
+msgid "juntar combinar fusionar varios en uno"
+msgstr "ajuntar combinar fusionar diversos en un"
 
 #: app/ui/help_topics.py
-msgid "juntar combinar varios en uno"
-msgstr "ajuntar combinar diversos en un"
-
-#: app/ui/everyday.py
-msgid "juntar pdf; unir pdf; combinar pdf; fusionar pdf; varios pdf en uno; hacer un solo pdf; pegar dos pdf; juntar archivos"
-msgstr "ajuntar pdf; unir pdf; combinar pdf; fusionar pdf; diversos pdf en un; fer un sol pdf; enganxar dos pdf; ajuntar arxius"
+msgid "juntar combinar varios en uno fotos imágenes word"
+msgstr "ajuntar combinar diversos en un fotos imatges word"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "Juntar varios PDFs en uno"
-msgstr "Ajuntar diversos PDF en un"
+msgid "Juntar en un PDF varios documentos: PDF, Word, fotos…"
+msgstr "Ajuntar en un PDF diversos documents: PDF, Word, fotos…"
+
+#: app/ui/everyday.py
+msgid "juntar pdf; unir pdf; combinar pdf; fusionar pdf; varios pdf en uno; hacer un solo pdf; pegar dos pdf; juntar archivos; unir fotos en un pdf; juntar word y pdf; unir imágenes"
+msgstr "ajuntar pdf; unir pdf; combinar pdf; fusionar pdf; diversos pdf en un; fer un sol pdf; enganxar dos pdf; ajuntar arxius; unir fotos en un pdf; ajuntar word i pdf; unir imatges"
 
 #: app/ui/help_topics.py
 msgid "La abren Adobe, Edge, Chrome y cualquier lector, y después se puede firmar con certificado."
@@ -8407,6 +8441,20 @@ msgstr "Notes i marques fetes amb altres programes (Adobe, Edge…) o per altres
 msgid "Notas y textos"
 msgstr "Notes i textos"
 
+#: app/ui/help_topics.py
+msgid "nuevo crear blanco vacío hoja cuaderno"
+msgstr "nou crear blanc buit full quadern"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "nuevo crear blanco vacío hoja rayas cuadriculada cuaderno apuntes"
+msgstr "nou crear blanc buit full ratlles quadriculat quadern apunts"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Nuevo PDF en blanco"
+msgstr "PDF nou en blanc"
+
 #: app/ui/main_window.py
 msgid "Nuevo sello"
 msgstr "Segell nou"
@@ -8790,6 +8838,10 @@ msgstr "Per conservar-lo, prem «Desar…» i tria on. «Desar-los tots…» els
 msgid "Para de reconocer. Las páginas ya leídas conservan su texto."
 msgstr "Deixa de reconèixer. Les pàgines ja llegides conserven el seu text."
 
+#: app/ui/help_topics.py
+msgid "Para enderezar fotos de papeles, usa antes «De foto a PDF»."
+msgstr "Per redreçar fotos de papers, fes servir abans «De foto a PDF»."
+
 #: app/ui/print_dialog.py
 msgid "Para imprimir por las dos caras a mano: primero las impares, das la vuelta al papel y luego las pares"
 msgstr "Per imprimir per les dues cares a mà: primer les senars, gires el paper i després les parells"
@@ -8809,6 +8861,10 @@ msgstr "Per moure o treure una imatge que el PDF ja portava, fes servir «Editar
 #: app/ui/help_topics.py
 msgid "Para mover un párrafo, arrástralo. Para quitarlo, haz clic en él y pulsa «Borrar». Con el punto de la derecha lo haces más ancho o más estrecho."
 msgstr "Per moure un paràgraf, arrossega'l. Per treure'l, fes-hi clic i prem «Esborrar». Amb el punt de la dreta el fas més ample o més estret."
+
+#: app/ui/help_topics.py
+msgid "Para más hojas: Anotar → Más → «Insertar hoja»."
+msgstr "Per a més fulls: Anotar → Més → «Inserir un full»."
 
 #: app/ui/help_topics.py
 msgid "Para no numerar la portada, elige «Desde la 2» y que la primera lleve el número 1."
@@ -8837,6 +8893,10 @@ msgstr "Per treure el botó de baix: Configuració → General → «Donar supor
 #: app/ui/help_topics.py
 msgid "Para quitarla, pulsa Supr. Para poner otra en su lugar, clic derecho y «Sustituir la imagen…»: la nueva se pone derecha y del mismo tamaño, sin deformarse."
 msgstr "Per treure-la, prem Supr. Per posar-ne una altra al seu lloc, clic dret i «Substituir la imatge…»: la nova es posa dreta i de la mateixa mida, sense deformar-se."
+
+#: app/ui/help_topics.py
+msgid "Para textos largos es más cómodo un programa de escribir: guárdalo desde allí en PDF o abre aquí el Word."
+msgstr "Per a textos llargs és més còmode un programa d’escriure: desa’l des d’allà en PDF o obre aquí el Word."
 
 #: app/ui/help_topics.py
 msgid "Para traducir solo un trozo, selecciónalo con el ratón, pulsa con el botón derecho y elige «Traducir»."
@@ -8938,6 +8998,10 @@ msgstr "PDF creat amb {0} pàgines: «{1}»."
 #: app/ui/main_window.py
 msgid "PDF e imágenes (*.pdf {0});;PDF (*.pdf);;Imágenes ({0})"
 msgstr "PDF i imatges (*.pdf {0});;PDF (*.pdf);;Imatges ({0})"
+
+#: app/ui/features.py
+msgid "PDF en blanco, de foto a PDF, escanear, exportar y pasar a Word"
+msgstr "PDF en blanc, de foto a PDF, escanejar, exportar i passar a Word"
 
 #: app/ui/main_window.py
 msgid "PDF escaneado con 1 página: «{0}»."
@@ -9640,6 +9704,10 @@ msgid "Pulsa «Nota» y haz clic en la página donde quieres dejarla."
 msgstr "Prem «Nota» i fes clic a la pàgina on la vols deixar."
 
 #: app/ui/help_topics.py
+msgid "Pulsa «Nuevo PDF en blanco» y elige la hoja: lisa, de rayas o cuadriculada."
+msgstr "Prem «PDF nou en blanc» i tria el full: llis, de ratlles o quadriculat."
+
+#: app/ui/help_topics.py
 msgid "Pulsa «Ocultar anotaciones» para ver el documento limpio."
 msgstr "Prem «Amagar les anotacions» per veure el document net."
 
@@ -9716,8 +9784,8 @@ msgid "Pulsa «Traducir» (en Leer): al lado del documento sale la página que e
 msgstr "Prem «Traduir» (a Llegir): al costat del document surt la pàgina que estàs llegint traduïda al teu idioma."
 
 #: app/ui/help_topics.py
-msgid "Pulsa «Unir» y añade los documentos; ordénalos subiendo, bajando o arrastrando."
-msgstr "Prem «Unir» i afegeix els documents; ordena'ls pujant, baixant o arrossegant."
+msgid "Pulsa «Unir» y añade los documentos, o arrástralos a la lista; ordénalos subiendo, bajando o arrastrando."
+msgstr "Prem «Unir» i afegeix els documents, o arrossega’ls a la llista; ordena’ls pujant, baixant o arrossegant."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Ver al lado»: con dos documentos abiertos, el otro se pone a la derecha; con más, te pregunta cuál."
@@ -10810,8 +10878,8 @@ msgid "Se imprimirán {0} páginas."
 msgstr "S'imprimiran {0} pàgines."
 
 #: app/ui/organize_dialogs.py
-msgid "Se juntan en un documento nuevo, en el orden de la lista (arrastra para cambiarlo). Cada uno queda como un apartado del índice. Los originales no se tocan."
-msgstr "S'ajunten en un document nou, en l'ordre de la llista (arrossega per canviar-lo). Cadascun queda com un apartat de l'índex. Els originals no es toquen."
+msgid "Se juntan en un PDF nuevo, en el orden de la lista (arrastra para cambiarlo). Valen PDF, fotos, Word y lo demás que abre el programa. Cada uno queda como un apartado del índice. Los originales no se tocan."
+msgstr "S’ajunten en un PDF nou, en l’ordre de la llista (arrossega per canviar-lo). Valen PDF, fotos, Word i la resta de documents que obre el programa. Cadascun queda com un apartat de l’índex. Els originals no es toquen."
 
 #: app/ui/help_topics.py
 msgid "Se mueve y se cambia de tamaño como cualquier dibujo."
@@ -12343,6 +12411,10 @@ msgid "Vale también para el índice que ya traía el PDF."
 msgstr "Serveix també per a l'índex que ja portava el PDF."
 
 #: app/ui/help_topics.py
+msgid "Valen PDF, fotos, Word, Excel, PowerPoint, texto y todo lo que abre el programa: lo que no es PDF se convierte solo."
+msgstr "Valen PDF, fotos, Word, Excel, PowerPoint, text i tot el que obre el programa: el que no és PDF es converteix sol."
+
+#: app/ui/help_topics.py
 msgid "validar verificar firma válida"
 msgstr "validar verificar signatura vàlida"
 
@@ -13255,6 +13327,10 @@ msgstr "«{0}» no és una de les opcions de «{1}»: s'ha deixat buit."
 #: app/ui/main_window.py
 msgid "«{0}» no se guarda solo: {1}. Guárdalo tú con Guardar."
 msgstr "«{0}» no es desa sol: {1}. Desa'l tu amb Desar."
+
+#: app/ui/main_window.py
+msgid "«{0}» no se puede leer: está dañado o incompleto, o protegido con contraseña. Quítalo de la lista o arréglalo. No se ha cambiado nada."
+msgstr "«{0}» no es pot llegir: està malmès o incomplet, o protegit amb contrasenya. Treu-lo de la llista o arregla’l. No s’ha canviat res."
 
 #: app/ui/main_window.py
 msgid "«{0}» no tiene texto: sus páginas son imágenes. Reconoce el texto (modo Anotar) y vuelve a comparar."

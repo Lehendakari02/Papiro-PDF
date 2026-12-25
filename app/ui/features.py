@@ -599,7 +599,13 @@ FEATURES: list[Feature] = [
         "adjunto adjuntos archivo dentro anexo clip factura electrónica xml facturae "
         "factur-x zugferd incrustado embebido portafolio extraer sacar guardar añadir meter",
     ),
-    _f("merge", ORGANIZE, "Unir", "Juntar varios PDFs en uno", "juntar combinar fusionar"),
+    _f(
+        "merge",
+        ORGANIZE,
+        "Unir",
+        "Juntar en un PDF varios documentos: PDF, Word, fotos…",
+        "juntar combinar fusionar varios en uno",
+    ),
     _f("split", ORGANIZE, "Dividir", "Separar el documento en varios", "separar extraer partir"),
     _f(
         "extract_pages",
@@ -608,6 +614,13 @@ FEATURES: list[Feature] = [
         "Sacar las páginas elegidas a un documento nuevo",
         "sacar copiar separar páginas nuevo",
         toolbar=False,
+    ),
+    _f(
+        "new_document",
+        ORGANIZE,
+        "Nuevo PDF en blanco",
+        "Empezar un documento vacío, con una hoja lisa, de rayas o cuadriculada",
+        "nuevo crear blanco vacío hoja rayas cuadriculada cuaderno apuntes",
     ),
     _f(
         "photo_to_pdf",
@@ -708,6 +721,7 @@ GROUP_STARTS = frozenset(
         "margins",
         "sign_drawn",
         "merge",
+        "new_document",
         "photo_to_pdf",
         "edit_text",
         "compare",
@@ -760,7 +774,9 @@ GROUPS = {
             "convert",
             ORGANIZE,
             QT_TRANSLATE_NOOP("Features", "Convertir"),
-            QT_TRANSLATE_NOOP("Features", "De foto a PDF, escanear, exportar y pasar a Word"),
+            QT_TRANSLATE_NOOP(
+                "Features", "PDF en blanco, de foto a PDF, escanear, exportar y pasar a Word"
+            ),
         ),
         Group(
             "more_organize",
@@ -791,6 +807,7 @@ IN_MENU = {
     "library": "more_study",
     "margins": "more_study",
     "insert_sheet": "more_study",
+    "new_document": "convert",
     "photo_to_pdf": "convert",
     "scan": "convert",
     "export": "convert",

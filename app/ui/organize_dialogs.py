@@ -26,12 +26,45 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from app.core import other_formats
 from app.core.combine import EVERY, OUTLINE, RANGES, every, parse_ranges
 from app.core.compress import NORMAL, STRONG
 from app.core.export import IMAGE_KINDS, JPEG, PNG, RESOLUTIONS
 from app.core.protection import MIN_LENGTH
 
 PATH_ROLE = Qt.ItemDataRole.UserRole
+
+
+class _FileList(QListWidget):
+    """A list put in order by dragging, where files of the computer can be dropped."""
+
+    def __init__(self, dropped) -> None:
+        super().__init__()
+        self._dropped = dropped
+
+    @staticmethod
+    def _files(event) -> list[str]:
+        return [url.toLocalFile() for url in event.mimeData().urls() if url.isLocalFile()]
+
+    def dragEnterEvent(self, event) -> None:  # noqa: N802
+        if self._files(event):
+            event.acceptProposedAction()
+        else:
+            super().dragEnterEvent(event)
+
+    def dragMoveEvent(self, event) -> None:  # noqa: N802
+        if self._files(event):
+            event.acceptProposedAction()
+        else:
+            super().dragMoveEvent(event)
+
+    def dropEvent(self, event) -> None:  # noqa: N802
+        files = self._files(event)
+        if files:
+            event.acceptProposedAction()
+            self._dropped(files)
+        else:
+            super().dropEvent(event)
 
 
 class MergeDialog(QDialog):
@@ -51,14 +84,14 @@ class MergeDialog(QDialog):
 
         explanation = QLabel(
             self.tr(
-                "Se juntan en un documento nuevo, en el orden de la lista (arrastra para "
-                "cambiarlo). Cada uno queda como un apartado del índice. Los originales "
-                "no se tocan."
+                "Se juntan en un PDF nuevo, en el orden de la lista (arrastra para cambiarlo). "
+                "Valen PDF, fotos, Word y lo demás que abre el programa. Cada uno queda como "
+                "un apartado del índice. Los originales no se tocan."
             )
         )
         explanation.setWordWrap(True)
 
-        self.list = QListWidget()
+        self.list = _FileList(self.add)
         self.list.setAccessibleName(self.tr("Documentos que se van a unir, en orden"))
         self.list.setSelectionMode(QListWidget.SelectionMode.ExtendedSelection)
         self.list.setDragDropMode(QListWidget.DragDropMode.InternalMove)
@@ -115,7 +148,7 @@ class MergeDialog(QDialog):
     def add(self, paths) -> None:
         """Put documents at the end of the list. The same one may go twice."""
         for path in map(Path, paths):
-            if path.suffix.lower() != ".pdf":
+            if path.suffix.lower() not in other_formats.open_suffixes():
                 continue
             text = f"{path.name}  —  {path.parent}"
             if path in self.unsaved:
@@ -132,7 +165,12 @@ class MergeDialog(QDialog):
 
     def choose_files(self) -> None:
         chosen, _filter = QFileDialog.getOpenFileNames(
-            self, self.tr("Elegir los documentos que se van a unir"), "", "PDF (*.pdf)"
+            self,
+            self.tr("Elegir los documentos que se van a unir"),
+            "",
+            self.tr("Documentos y fotos ({0});;PDF (*.pdf);;Todos los archivos (*)").format(
+                other_formats.open_filter()
+            ),
         )
         self.add(chosen)
 

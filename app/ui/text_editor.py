@@ -214,7 +214,7 @@ class TextEditor(QWidget):
     """Write, change or remove one text of the page, in its place.
 
     ``saved`` carries the text to keep (its look is in ``font``, ``size``,
-    ``color``, ``bold`` and ``width``); ``removed`` asks to take it away;
+    ``color``, ``bold``, ``italic`` and ``width``); ``removed`` asks to take it away;
     ``closed`` comes whenever the editor goes, whatever the reason;
     ``style_chosen`` tells what was changed with the bar.
     """
@@ -237,6 +237,7 @@ class TextEditor(QWidget):
         size: float = notes.TEXT_SIZE,
         color: Color = notes.TEXT_COLOR,
         bold: bool = False,
+        italic: bool = False,
         width: float = 0.0,
         parent: QWidget | None = None,
         typed_arrows: bool = True,
@@ -257,6 +258,7 @@ class TextEditor(QWidget):
         self.size = float(size)
         self.color = tuple(color)
         self.bold = bool(bold)
+        self.italic = bool(italic)
         self.width_chosen = notes.clamp_box_width(width)  # in points; 0: as wide as the text
         self._original = (
             text,
@@ -264,6 +266,7 @@ class TextEditor(QWidget):
             self.size,
             self.color,
             self.bold,
+            self.italic,
             self.width_chosen,
             notes.tidy_marks(marks, len(text.strip())),
         )
@@ -328,6 +331,10 @@ class TextEditor(QWidget):
         self.bold_button.setCheckable(True)
         self.bold_button.setObjectName("textEditorBold")
         row.addWidget(self.bold_button)
+        self.italic_button = self._button("I", self.tr("Cursiva (Ctrl+I)"), self.set_italic)
+        self.italic_button.setCheckable(True)
+        self.italic_button.setObjectName("textEditorItalic")
+        row.addWidget(self.italic_button)
         self.mark_buttons: dict[str, QToolButton] = {}
         for kind, label, tip in (
             (HIGHLIGHT, "ab", self.tr("Resaltar lo seleccionado")),
@@ -375,6 +382,7 @@ class TextEditor(QWidget):
             self._shortcut(keys, self.save)
         self._shortcut("Esc", self.cancel)
         self._shortcut("Ctrl+B", lambda: self.set_bold(not self.bold))
+        self._shortcut("Ctrl+I", lambda: self.set_italic(not self.italic))
         self._show_style()
 
     def _button(self, text: str, tip: str, action) -> QToolButton:
@@ -598,6 +606,9 @@ class TextEditor(QWidget):
     def set_bold(self, bold: bool) -> None:
         self._restyle(bold=bool(bold))
 
+    def set_italic(self, italic: bool) -> None:
+        self._restyle(italic=bool(italic))
+
     def set_color(self, color: Color) -> None:
         self._restyle(color=tuple(color))
 
@@ -608,7 +619,7 @@ class TextEditor(QWidget):
         if told:
             self.style_chosen.emit(told)
 
-    def give_style(self, font=None, size=None, color=None, bold=None) -> dict:
+    def give_style(self, font=None, size=None, color=None, bold=None, italic=None) -> dict:
         """Take another look (only what is given). Returns what really changed."""
         changed: dict = {}
         if font is not None and font in SCREEN_FAMILIES and font != self.font_name:
@@ -619,6 +630,8 @@ class TextEditor(QWidget):
             self.color = changed["color"] = tuple(color)
         if bold is not None and bool(bold) != self.bold:
             self.bold = changed["bold"] = bool(bold)
+        if italic is not None and bool(italic) != self.italic:
+            self.italic = changed["italic"] = bool(italic)
         if changed:
             self._show_style()
         return changed
@@ -634,6 +647,7 @@ class TextEditor(QWidget):
         self.size_label.setText(str(number))
         self.size_label.setToolTip(self.tr("Tamaño de la letra: {0}").format(number))
         self.bold_button.setChecked(self.bold)
+        self.italic_button.setChecked(self.italic)
         for ink, button in zip(INKS, self.ink_buttons, strict=True):
             button.setChecked(same_color(ink, self.color))
         self.smaller_button.setEnabled(self.size > TEXT_SIZES[0])
@@ -669,6 +683,7 @@ class TextEditor(QWidget):
         font.setFamilies([*SCREEN_FAMILIES[self.font_name], symbols.FONT_FAMILY])
         font.setPixelSize(max(1, round(self.size * self._zoom)))
         font.setBold(self.bold)
+        font.setItalic(self.italic)
         font.setKerning(False)  # the PDF does not bring the letters closer either
         return font
 
@@ -808,6 +823,7 @@ class TextEditor(QWidget):
             self.size,
             self.color,
             self.bold,
+            self.italic,
             self.width_chosen,
             self.marks,
         )

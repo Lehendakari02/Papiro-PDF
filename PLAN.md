@@ -3204,7 +3204,7 @@ sus palabras en el buscador de funciones y sus textos en los cinco idiomas.
 | H.7 | Resaltar una zona en páginas escaneadas sin reconocer antes el texto | Paso el rotulador por una línea de un escaneo y queda marcada | 🔶 hecho (ver notas de H.7) |
 | H.8 | Partir en dos los escaneos a doble página | Un libro escaneado de dos en dos queda página a página, en orden | 🔶 hecho (ver notas de H.8) |
 | H.9 | Reconocer texto en catalán, euskera y gallego (antes, español e inglés) | Un escaneado en euskera se puede buscar | 🔶 hecho (ver notas de H.9) |
-| H.10 | «Unir» acepta también fotos, Word y lo demás que abre el programa; «Nuevo PDF en blanco»; cursiva en los cuadros de texto | Uno un Word, dos fotos y un PDF de una vez | ⬜ |
+| H.10 | «Unir» acepta también fotos, Word y lo demás que abre el programa; «Nuevo PDF en blanco»; cursiva en los cuadros de texto | Uno un Word, dos fotos y un PDF de una vez | 🔶 hecho (ver notas de H.10) |
 | **Bloque 3** | **Oficina** | | |
 | H.11 | Pasar tablas a Excel (`openpyxl` ya está en el programa) | La tabla de un PDF sale en Excel con sus filas, columnas y números | ⬜ |
 | H.12 | Comprimir, convertir y reconocer texto de muchos archivos a la vez | Elijo una carpeta y salen todos hechos, con la lista de los que han fallado | ⬜ |
@@ -3291,6 +3291,17 @@ Notas de la revisión:
     mucho peor: «hamabost» salía «barnabozi» en una página limpia, y con el del español salen
     bien todas las palabras de la prueba.
   - El punto de la «l·l» catalana salía como guion o apóstrofo: se corrige al leer.
+- **H.10 («Unir» con fotos y Word, «Nuevo PDF en blanco», cursiva)**:
+  - «Unir» acepta todo lo que abre el programa (también soltando archivos en la lista). Lo que
+    no es PDF se convierte antes en la carpeta temporal (`MainWindow._as_pdfs`).
+  - «Nuevo PDF en blanco» (Archivo, y Organizar → Convertir): hoja lisa, de rayas o cuadriculada,
+    A4 (Carta donde se usa). El nombre se elige al guardar.
+  - Cursiva en los cuadros de texto (botón «I», Ctrl+I), sola o con negrita. Los símbolos y las
+    letras de otros alfabetos se inclinan también (`notes.ITALIC_LEAN`).
+  - **Fallo encontrado y arreglado:** un cuadro de texto con una línea vacía enseñaba «?» en vez
+    de sus símbolos (→, ✓), y uno con símbolos o líneas vacías no salía al buscar ni se podía
+    marcar. Causa: las líneas se contaban por las letras escritas, y una vacía no tiene. Ahora se
+    cuentan por sus saltos (`notes._written_lines`).
 - **Se dejan fuera** pasar a PowerPoint y una impresora virtual. Leer en voz alta, medir,
   lo que funciona en línea y la IA ya estaban descartados (`docs/producto.md`, sección 6).
 - No salieron huecos grandes en firma, formularios ni organizar páginas, comparando

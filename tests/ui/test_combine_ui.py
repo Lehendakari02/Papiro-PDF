@@ -1,11 +1,12 @@
 """Tests for Unir, Dividir and Extraer páginas in the window."""
 
 import shutil
+import zipfile
 
 import pymupdf
 import pytest
 
-from app.core import combine
+from app.core import combine, sheets
 from app.core.combine import RANGES
 from app.core.document import PdfDocument
 from app.ui.main_window import Mode
@@ -95,6 +96,78 @@ def test_the_merge_dialog_orders_the_documents(qt_app, tmp_path):
     dialog.remove_selected()
     assert dialog.paths == [a, b]
     dialog.deleteLater()
+
+
+def test_unir_takes_photos_word_and_text(window, opened, sample, tmp_path, wait_until):
+    boe = opened()[1]
+    photo, text = tmp_path / "foto.png", tmp_path / "apuntes.txt"
+    pymupdf.Pixmap(pymupdf.csRGB, pymupdf.IRect(0, 0, 300, 200)).save(photo)
+    text.write_text("Mis apuntes", encoding="utf-8")
+    window.merge_answer = [photo, boe, text]
+    window.organize_target_answer = lambda suggested: str(suggested)
+    assert window.merge_documents()
+    made = window.current_document.path
+    assert made.parent == tmp_path, "beside the first one, not in the temporary folder"
+    assert count_of(made) == count_of(boe) + 2
+    with pymupdf.open(made) as doc:
+        assert [title for level, title, _page in doc.get_toc() if level == 1] == [
+            "foto",
+            boe.stem,
+            "apuntes",
+        ]
+        assert "Mis apuntes" in doc[-1].get_text()
+
+
+def test_unir_says_which_document_cannot_be_read(window, opened, tmp_path):
+    boe = opened()[1]
+    broken = tmp_path / "roto.docx"
+    with zipfile.ZipFile(broken, "w") as made:
+        made.writestr("word/document.xml", "<nada")
+        made.writestr("[Content_Types].xml", "<Types/>")
+    told = []
+    window._show_problem = lambda title, text, *rest: told.append(text)
+    window.merge_answer = [boe, broken]
+    window.organize_target_answer = lambda suggested: str(tmp_path / "junto.pdf")
+    assert not window.merge_documents()
+    assert "roto.docx" in told[0] and not (tmp_path / "junto.pdf").exists()
+
+
+def test_a_word_document_that_is_open_is_offered_by_its_own_name(window, tmp_path):
+    text = tmp_path / "apuntes.txt"
+    text.write_text("Mis apuntes", encoding="utf-8")
+    assert window.open_document(text)
+    dialog = MergeDialog(None, [(window.current_document.converted_from, False)])
+    dialog.add_open()
+    dialog.add([tmp_path / "otra.exe", tmp_path / "foto.JPG"])
+    assert dialog.paths == [text, tmp_path / "foto.JPG"], "what is not opened stays out"
+    dialog.deleteLater()
+
+
+@pytest.mark.parametrize("kind", sheets.SHEETS)
+def test_a_new_blank_document(window, tmp_path, wait_until, kind):
+    window.new_document_answer = kind
+    window.feature_actions["new_document"].trigger()
+    page = window.current_document
+    assert page.view.page_count == 1 and page.title.startswith("Documento nuevo")
+    assert not page.view.unsaved, "closing it untouched asks nothing"
+    assert window.new_document(kind)
+    assert window.current_document.title != page.title, "two new ones do not mix"
+    view = window.current_document.view
+    assert view.put_text_box(0, 60, 80, "Hola")
+    settle(view, wait_until)
+    proposed = []
+
+    def answer(suggested):
+        proposed.append(suggested)
+        return str(tmp_path / "mío.pdf")
+
+    window.save_as_answer = answer
+    assert window.save_document()
+    wait_until(lambda: window.current_document.path == tmp_path / "mío.pdf")
+    settle(view, wait_until)
+    assert proposed[0].name.startswith("Documento nuevo")
+    with pymupdf.open(tmp_path / "mío.pdf") as doc:
+        assert doc[0].first_annot.info["content"] == "Hola"
 
 
 def test_dividir_by_the_outline(window, opened, tmp_path, wait_until):

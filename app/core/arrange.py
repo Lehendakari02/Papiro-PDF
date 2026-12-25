@@ -66,6 +66,7 @@ def bounds(order: Command, page_width: float = 1e9) -> Rect:
             page_width,
             order.width,
             order.bold,
+            order.italic,
         )[1]
     if isinstance(order, AddInk):
         points = [point for stroke in order.strokes for point in stroke]
