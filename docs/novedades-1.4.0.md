@@ -9,7 +9,7 @@ Si la página ya tenía numeración, encabezado o marca de agua puestos con Papi
 ## Novedades
 
 **Editar**
-- **Editar texto** (en Organizar): haz clic en un párrafo y escribe sobre la página. También puedes moverlo, borrarlo y cambiar el tamaño, la negrita, la cursiva y el color. Lo de debajo se recoloca solo.
+- **Editar texto** (en Organizar): haz clic en un párrafo y escribe sobre la página. También puedes moverlo, borrarlo y cambiar el tipo de letra, el tamaño, la negrita, la cursiva, el subrayado, el color, la alineación y el espacio entre líneas. Lo de debajo se recoloca solo.
 - **Buscar y reemplazar** en todo el documento (Ctrl+H).
 - **Poner una imagen** en la página: elegida, pegada o arrastrada.
 - **Enlaces**: los del PDF se abren con un clic y «Volver» te devuelve a donde estabas. También puedes crear enlaces a una web o a otra página, cambiarlos y quitarlos.
@@ -40,6 +40,7 @@ Si la página ya tenía numeración, encabezado o marca de agua puestos con Papi
 - **Tapar datos** y **Corregir texto**: con algunas letras, como Cambria, se borraban también trozos de los renglones de al lado.
 - **Comprobar firmas** avisa también cuando se ha cambiado una imagen (por ejemplo, una hoja escaneada) o un texto incrustado después de firmar.
 - **Deshacer**: quitar, mover o cambiar una imagen se deshace bien también después de guardar (antes la página podía quedarse en blanco). También se deshacen bien los cambios anteriores a tapar datos, corregir texto o eliminar páginas.
+- **Imágenes, firmas y sellos**: Edge ya no les pone encima un globito rojo de comentario. Los PDF guardados antes conservan el suyo.
 - **Notas hechas con otros programas**: sus respuestas ya no se pierden al deshacer, al duplicar o añadir páginas ni al unir o dividir PDF.
 - **Guardar y cerrar**: un cambio hecho justo antes de cerrar o guardar ya no se pierde, y un corte de luz al guardar no repite cambios.
 - **Cuadros de texto** con símbolos o líneas vacías: se ven bien y se encuentran al buscar.

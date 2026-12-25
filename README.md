@@ -55,7 +55,8 @@ Versión 1.4: **leer, estudiar, editar, rellenar, firmar, organizar y el papeleo
   recortar, cambiar el tamaño, duplicar y sustituir páginas; quitar las páginas
   en blanco.
 - **Editar el texto del PDF como en Word**: haces clic en un párrafo y escribes,
-  lo borras o lo arrastras, y lo de debajo se recoloca; también en tablas. Y
+  lo borras o lo arrastras, y lo de debajo se recoloca; también en tablas. Con
+  tipo de letra, tamaño, color, alineación y espacio entre líneas. Y
   mover, cambiar, quitar o poner imágenes; buscar y reemplazar en todo el documento;
   hacer y cambiar enlaces y el índice.
 - **Nunca perder trabajo**: diario de recuperación tras un apagón, versiones
@@ -72,7 +73,7 @@ El avance está en [`PLAN.md`](PLAN.md).
 
 | Organizar | Editar el texto |
 | --- | --- |
-| ![El modo Organizar con las miniaturas de las páginas](docs/capturas/organizar.png) | ![Un párrafo abierto para escribir, con su barra de tamaño, negrita, cursiva y color](docs/capturas/editar-texto.png) |
+| ![El modo Organizar con las miniaturas de las páginas](docs/capturas/organizar.png) | ![Un párrafo abierto para escribir, con su barra de letra, tamaño, color y alineación](docs/capturas/editar-texto.png) |
 
 Los documentos de las capturas son de ejemplo.
 

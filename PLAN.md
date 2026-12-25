@@ -1979,7 +1979,7 @@ Notas de la Fase 5:
 | 6.1b | Arreglos de la revisión del código de las Fases 5 y 6 | «Buscar y tapar» tapa todas las apariciones; una foto del móvil se inserta derecha | 🔶 hecho; falta tu prueba (`docs/pruebas-pendientes.md`, «Revisión de las Fases 5 y 6») |
 | 6.2 | Editar texto por párrafos, como en Word (pedido por Julen el 24/12/2026: a un familiar suyo le faltaba editar, borrar y mover el texto) | Hago clic en un párrafo, escribo en la página, y lo de debajo se recoloca; lo arrastro y se mueve; lo borro y se cierra el hueco | ✅ probado en Windows con un contrato con tabla, y visto en Edge, 25/12/2026 |
 | 6.3 | Formato en «Editar texto»: negrita, cursiva, tamaño y color | Selecciono un título, lo pongo más grande y en negrita, y lo de debajo se recoloca | ✅ probado en Windows con un contrato con tabla, y visto en Edge, 25/12/2026 |
-| 6.4 | «Editar texto» completo para la versión final (pedido por Julen el 25/12/2026): tipo de letra, tamaño exacto, subrayado, cualquier color, alineación y espacio entre líneas | Pongo un párrafo en Arial 14, centrado y con más espacio, y se ve igual en Edge | 🔶 en el pull request |
+| 6.4 | «Editar texto» completo para la versión final (pedido por Julen el 25/12/2026): tipo de letra, tamaño exacto, subrayado, cualquier color, alineación y espacio entre líneas | Pongo un párrafo en Arial 14, centrado y con más espacio, y se ve igual en Edge | 🔶 fusionado (PR 223, 25/12/2026); falta probarlo a mano en Windows |
 
 Notas de la Fase 6:
 - **6.2 Editar texto (24/12/2026)** (`core/paragraphs.py`, `core/page_flow.py`,
