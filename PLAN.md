@@ -2017,6 +2017,11 @@ Notas de la Fase 6:
   - **Fallo encontrado y arreglado de paso (6.4):** un párrafo largo alineado a la derecha
     se leía como dos al volver a abrirlo → sus líneas empiezan cada una en un sitio y
     parecían párrafos distintos → se reconoce por el borde derecho (`_Page._flush_right`).
+  - **Otro fallo, visto por las pruebas de Windows y Mac antes de unirlo (6.4):** con
+    Courier New el texto se leía «E l s e g u n d o» → esas fuentes dicen el ancho una sola
+    vez para todas las letras, y al aligerarlas MuPDF lo dejaba a cero → se vuelve a poner
+    (`text_edit._with_last_width`). De paso, los espacios son los de la letra elegida y la
+    lista no ofrece fuentes sin letras normales (Wingdings).
   - **Seguro:** se hace en el proceso ayudante, se comprueba que ninguna otra letra ha
     cambiado y, si algo falla, la página se queda como estaba y lo escrito vuelve al
     editor para no teclearlo otra vez.

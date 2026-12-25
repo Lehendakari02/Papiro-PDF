@@ -31,6 +31,7 @@ page's own coordinates.
 import contextlib
 import os
 import re
+import struct
 import unicodedata
 from dataclasses import dataclass, field, replace
 from pathlib import Path
@@ -1346,6 +1347,7 @@ def font_folders() -> list[Path]:
 
 
 _installed: dict | None = None
+_with_our_letters: set[str] = set()  # not drawings (Wingdings) nor another writing
 BIGGEST_FONT_FILE = 6 * 1024 * 1024
 
 
@@ -1376,6 +1378,8 @@ def _installed_fonts() -> dict[tuple[str, bool, bool], Path]:
             except Exception:
                 continue
             family, bold, italic = _family(shape.name)
+            if all(shape.has_glyph(ord(letter)) for letter in "AZaz09"):
+                _with_our_letters.add(family)
             found.setdefault((family, bold, italic), path)
     _installed = found
     return found
@@ -1412,7 +1416,8 @@ def nearest_font(family: str, bold: bool, italic: bool) -> tuple[str, bool, bool
 
 def font_families() -> list[str]:
     """The families of the computer that can be chosen, as ``_family`` calls them."""
-    return sorted({family for family, _bold, _italic in _installed_fonts()})
+    _installed_fonts()
+    return sorted(_with_our_letters)
 
 
 # The letters of the languages written with ours, and their signs: a font of the
@@ -1440,7 +1445,47 @@ def _light_file(data: bytes) -> bytes | None:
             _name, kind, _type, light = doc.extract_font(xref)
     except Exception:
         return None
-    return light if kind == "ttf" and 0 < len(light) < 0.7 * len(data) else None
+    if kind != "ttf" or not 0 < len(light) < 0.7 * len(data):
+        return None
+    return _with_last_width(light, data)
+
+
+def _tables(data) -> dict[bytes, tuple[int, int, int]]:
+    """The tables of a TrueType file: name → (its entry, its start, its length)."""
+    found = {}
+    for entry in range(12, 12 + 16 * struct.unpack_from(">H", data, 4)[0], 16):
+        name, _sum, start, length = struct.unpack_from(">4sIII", data, entry)
+        found[name] = (entry, start, length)
+    return found
+
+
+def _with_last_width(light: bytes, whole: bytes) -> bytes | None:
+    """In a font whose letters are all as wide (Courier New), the file says the
+    width once, in the last of a short list, for every letter after it. Making
+    the font light leaves that one as 0 if its own letter is not kept: it is put
+    back, or each letter would look apart from the next to who reads the page."""
+    file = bytearray(light)
+    try:
+        places = []
+        for data in (whole, file):
+            tables = _tables(data)
+            last = struct.unpack_from(">H", data, tables[b"hhea"][1] + 34)[0] - 1
+            places.append((last, tables[b"hmtx"][1] + 4 * last))
+        if places[0][0] != places[1][0]:
+            return None
+        (width,) = struct.unpack_from(">H", whole, places[0][1])
+        (written,) = struct.unpack_from(">H", file, places[1][1])
+        if width != written:
+            struct.pack_into(">H", file, places[1][1], width)
+            more = (width - written) << 16  # what the sums of the file change
+            entry = tables[b"hmtx"][0] + 4
+            head = tables[b"head"][1] + 8
+            for at, change in ((entry, more), (head, -2 * more)):
+                (total,) = struct.unpack_from(">I", file, at)
+                struct.pack_into(">I", file, at, (total + change) & 0xFFFFFFFF)
+    except (KeyError, struct.error):
+        return None
+    return bytes(file)
 
 
 def _lighten(doc, xref: int, data: bytes) -> None:

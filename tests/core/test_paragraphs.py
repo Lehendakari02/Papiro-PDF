@@ -2,6 +2,7 @@
 taken away, and what lies under them makes room."""
 
 import json
+import struct
 
 import pymupdf
 import pytest
@@ -558,3 +559,40 @@ def test_a_font_of_the_computer_goes_in_light(monkeypatch):
     again = pymupdf.open("pdf", doc.tobytes())
     again[0].clean_contents()
     assert "Ω" in found(again, "La").text
+
+
+def test_a_light_font_keeps_the_width_all_its_letters_share(monkeypatch):
+    """Courier New says the width of its letters once: made light, it was lost."""
+    monkeypatch.undo()
+    monkeypatch.setattr(text_edit, "_installed", None)
+    path = text_edit._installed_fonts().get(("dejavusansmono", False, False))
+    if path is None:
+        pytest.skip("DejaVu Sans Mono is not in this computer")
+    whole = bytearray(path.read_bytes())
+    tables = text_edit._tables(whole)
+    entry, start, _length = tables[b"hmtx"]
+    count = tables[b"hhea"][1] + 34
+    (metrics,) = struct.unpack_from(">H", whole, count)
+    (glyphs,) = struct.unpack_from(">H", whole, tables[b"maxp"][1] + 4)
+    (width,) = struct.unpack_from(">H", whole, start + 4 * (metrics - 1))
+    # Three widths, as Courier New has: the last one is of a letter nobody writes.
+    struct.pack_into(">H", whole, count, 3)
+    struct.pack_into(f">{3 * 2 + glyphs - 3}H", whole, start, *[width, 0] * 3, *[0] * (glyphs - 3))
+    struct.pack_into(">I", whole, entry + 12, 4 * 3 + 2 * (glyphs - 3))
+    light = text_edit._light_file(bytes(whole))
+    assert light is not None and len(light) < 0.7 * len(whole)
+    written = struct.unpack_from(">H", light, text_edit._tables(light)[b"hmtx"][1] + 4 * 2)
+    assert written == (width,)
+
+
+@pytest.mark.parametrize("family", ["Liberation Mono", "DejaVu Sans Mono", "Courier New"])
+def test_a_typewriter_font_has_its_own_spaces(monkeypatch, family):
+    monkeypatch.undo()
+    monkeypatch.setattr(text_edit, "_installed", None)
+    doc = new_doc((LONG, 50, LEFT))
+    change(doc, "La", LONG, formats=(Format(0, len(LONG), font=family),))
+    one = found(doc, "La")
+    assert one.text == LONG and one.family == "mono"
+    letters = [c for s in doc[0].get_texttrace() for c in s["chars"] if chr(c[0]).strip()]
+    first, following = letters[1][2][0], letters[2][2][0]  # «La duración»
+    assert following - first == pytest.approx(2 * (first - letters[0][2][0]), abs=0.2)

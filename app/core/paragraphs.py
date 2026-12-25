@@ -1094,6 +1094,7 @@ class _NewWord:
     pieces: list[_Piece]
     word: _Word | None = None  # the word of the page it is, untouched
     scale: float = 1.0  # how many times bigger it was made
+    blank: float = 0.0  # how wide its font has the space, if it was given another
 
     @property
     def width(self) -> float:
@@ -1201,6 +1202,11 @@ class _Fonts:
             up=piece.up * scale,
             underline=look.underline,
         )
+
+    def blank_of(self, piece: _Piece) -> float:
+        """How wide a space is in the font a letter is to be written with."""
+        spare = self.borrowed.get(piece.style[0]) if piece.style else None
+        return spare.code(" ")[1] * piece.style[6] / 1000 if spare is not None else 0.0
 
     def _look_of(self, span) -> tuple[str, bool, bool]:
         family, bold, italic = text_edit._family(span.font_name)
@@ -1400,7 +1406,16 @@ def _with_looks(fonts: _Fonts, words: list, text: str, formats: tuple) -> list:
             for one in looks
             if one.scale and one.start <= token.start() and one.end >= token.end()
         ]
-        out.append(_NewWord(pieces, scale=whole[-1] if whole else 1.0))
+        in_font = any(
+            one.font and one.start <= token.start() and one.end >= token.end() for one in looks
+        )
+        out.append(
+            _NewWord(
+                pieces,
+                scale=whole[-1] if whole else 1.0,
+                blank=fonts.blank_of(pieces[0]) if in_font and pieces else 0.0,
+            )
+        )
     return out
 
 
@@ -1429,6 +1444,12 @@ class _Shape:
     right: float  # where they end
     space: float  # between two words
     align: str
+
+    def between(self, one: _NewWord, other: _NewWord) -> float:
+        """Between these two: as wide as their font has it if both got another."""
+        if one.blank and other.blank:
+            return min(one.blank, other.blank)
+        return self.space * min(one.scale, other.scale)
 
 
 def _space_of(fonts: _Fonts, paragraph: _Paragraph) -> float:
@@ -1535,7 +1556,7 @@ def _wrapped(words: list, paragraph: _Paragraph, shape: _Shape, reshape: bool) -
         wide = words[at].width
         at += 1
         while at < len(words) and words[at] != "\n":
-            more = shape.space * min(chosen[-1].scale, words[at].scale) + words[at].width
+            more = shape.between(chosen[-1], words[at]) + words[at].width
             if wide + more > room + 0.3:
                 break
             wide += more
@@ -1554,7 +1575,7 @@ def _wrapped(words: list, paragraph: _Paragraph, shape: _Shape, reshape: bool) -
         for word, following in zip(chosen, [*chosen[1:], None], strict=True):
             items += [(piece, x + piece.dx) for piece in word.pieces]
             if following is not None:
-                x += word.width + shape.space * min(word.scale, following.scale) + spare
+                x += word.width + shape.between(word, following) + spare
         out.append(_NewLine(items, height(len(out))))
     return out
 
