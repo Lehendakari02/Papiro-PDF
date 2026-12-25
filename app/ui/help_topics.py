@@ -1301,6 +1301,27 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         ),
         "excel xlsx tabla hoja cálculo números extracto banco csv calc",
     ),
+    "many_files": (
+        (
+            "Elige «Varios archivos a la vez» (en Archivo, o en Organizar, en «Convertir»).",
+            "Di qué hacer: comprimir, reconocer el texto de los escaneados, o pasar a PDF, Word, "
+            "Excel, texto o imágenes.",
+            "Pulsa «Añadir una carpeta…» o «Añadir archivos…», o arrástralos a la lista.",
+            "Elige si las copias van junto a cada original o todas en una carpeta, y pulsa "
+            "«Empezar».",
+        ),
+        (
+            "Los originales no se tocan nunca. Si un nombre ya existe, la copia lleva un «(2)».",
+            "Al terminar te dice cuántos ha hecho y enseña uno a uno los que no: con contraseña, "
+            "dañados, sin tablas…",
+            "Con «Con sus subcarpetas» entra también lo que hay dentro de las carpetas, y las "
+            "copias se guardan en las mismas subcarpetas.",
+            "Un documento con contraseña se puede hacer si lo tienes abierto en el programa.",
+            "«Parar» deja lo que ya está hecho.",
+        ),
+        "lote masivo muchos carpeta entera todos comprimir convertir reconocer ocr word excel "
+        "imagenes texto",
+    ),
     "edit_images": (
         (
             "Elige «Editar imágenes»: cada imagen del documento sale con un marco.",
@@ -2026,6 +2047,10 @@ TIPS: list[tuple[str, str]] = [
     (
         "«Pasar tablas a Excel» saca las tablas de un PDF con sus números listos para sumar.",
         "to_excel",
+    ),
+    (
+        "«Varios archivos a la vez» comprime o convierte una carpeta entera de una vez.",
+        "many_files",
     ),
     (
         "«Pasar a Word» convierte un PDF en un documento de Word para cambiarlo a tu gusto.",
