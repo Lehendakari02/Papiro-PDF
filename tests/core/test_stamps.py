@@ -118,8 +118,8 @@ def test_a_stamp_picture_is_not_a_signature(tmp_path):
     doc.save(tmp_path / "sellado.pdf")
     with pymupdf.open(tmp_path / "sellado.pdf") as saved:
         page = saved[0]
-        found = [(a.type[1], a.info["content"]) for a in page.annots()]
-    assert found == [("Stamp", "Sello")]
+        found = [(a.type[1], a.info["subject"], a.info["content"]) for a in page.annots()]
+    assert found == [("Stamp", "Sello", "")], "a comment would show a balloon over it in Edge"
 
 
 # ---- «Recibido» with its date, time and number ----------------------------------

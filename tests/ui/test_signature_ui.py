@@ -274,7 +274,7 @@ def test_initials_go_on_every_page_in_the_same_corner(window, tmp_path, wait_unt
             assert initials.type[1] == "Stamp"
             places.append((page.rect.width - initials.rect.x1, page.rect.height - initials.rect.y1))
         assert all(abs(a - places[0][0]) < 1 and abs(b - places[0][1]) < 1 for a, b in places)
-        assert next(doc[0].annots()).info["content"] == "Iniciales"
+        assert next(doc[0].annots()).info["subject"] == "Iniciales"
     view.undo()
     wait_until(lambda: view.modified)
 

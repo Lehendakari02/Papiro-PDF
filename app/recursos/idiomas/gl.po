@@ -13007,8 +13007,8 @@ msgid "Una marca sobre el texto no se puede copiar: va con sus palabras."
 msgstr "Unha marca sobre o texto non se pode copiar: vai coas súas palabras."
 
 #: app/ui/help_topics.py
-msgid "Una nota de otra persona (hecha con Adobe, Edge…) se abre igual: lees lo que dice, le respondes y firmas con tu nombre. La respuesta se ve en su programa."
-msgstr "Unha nota doutra persoa (feita con Adobe, Edge…) ábrese igual: les o que di, respóndeslle e asinas co teu nome. A resposta vese no seu programa."
+msgid "Una nota de otra persona (hecha con Adobe, Edge…) se abre igual: lees lo que dice, le respondes y firmas con tu nombre. La respuesta queda en el PDF para los programas que enseñan conversaciones; Edge solo enseña la nota."
+msgstr "Unha nota doutra persoa (feita con Adobe, Edge…) ábrese igual: les o que di, respóndeslle e asinas co teu nome. A resposta queda no PDF para os programas que amosan conversas; Edge só amosa a nota."
 
 #: app/ui/help_topics.py
 msgid "Una portada escaneada sola, que es más alta que ancha, se queda como está."

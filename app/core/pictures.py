@@ -104,9 +104,13 @@ class AddPicture:
                 annotation = page.add_stamp_annot(rect, stamp=picture)
                 # It fills the whole place given, not only a centred part.
                 annotation.set_rect(rect)
-                if self.what:
-                    annotation.set_info(content=self.what)
                 annotation.update()
+                # Its subject, not its "Contents": that is the text of a comment
+                # (PyMuPDF writes one), and Edge draws a red balloon over it.
+                doc.xref_set_key(annotation.xref, "Contents", "null")
+                if self.what:
+                    words = pymupdf.get_pdf_str(self.what)
+                    doc.xref_set_key(annotation.xref, "Subj", words)
                 doc.xref_set_key(annotation.xref, "NM", f"({self.name})")
                 if self.image:
                     doc.xref_set_key(annotation.xref, IMAGE_KEY, "true")
@@ -261,6 +265,13 @@ def _photo_in(doc, image: int) -> bytes:
         return b""
     data = doc.xref_stream_raw(image) or b""
     return data if _is_jpeg(data) else b""
+
+
+def description_of(annotation) -> str:
+    """How a picture is called: its subject, or the text of its comment in
+    the ones put by versions before 1.4."""
+    info = annotation.info
+    return str(info.get("subject") or info.get("content") or "")
 
 
 def is_image(doc, annotation) -> bool:

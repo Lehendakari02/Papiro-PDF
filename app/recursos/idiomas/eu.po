@@ -13007,8 +13007,8 @@ msgid "Una marca sobre el texto no se puede copiar: va con sus palabras."
 msgstr "Testuaren gaineko marka bat ezin da kopiatu: bere hitzekin doa."
 
 #: app/ui/help_topics.py
-msgid "Una nota de otra persona (hecha con Adobe, Edge…) se abre igual: lees lo que dice, le respondes y firmas con tu nombre. La respuesta se ve en su programa."
-msgstr "Beste norbaiten oharra (Adoberekin, Edgerekin… egina) berdin irekitzen da: dioena irakurri, erantzun eta zure izenarekin sinatzen duzu. Erantzuna haren programan ikusten da."
+msgid "Una nota de otra persona (hecha con Adobe, Edge…) se abre igual: lees lo que dice, le respondes y firmas con tu nombre. La respuesta queda en el PDF para los programas que enseñan conversaciones; Edge solo enseña la nota."
+msgstr "Beste norbaiten oharra (Adoberekin, Edgerekin… egina) berdin irekitzen da: dioena irakurri, erantzun eta zure izenarekin sinatzen duzu. Erantzuna PDFan geratzen da, elkarrizketak erakusten dituzten programentzat; Edgek oharra bakarrik erakusten du."
 
 #: app/ui/help_topics.py
 msgid "Una portada escaneada sola, que es más alta que ancha, se queda como está."

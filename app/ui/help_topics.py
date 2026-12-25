@@ -526,7 +526,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "Un clic en una nota la abre para leerla, cambiarla o borrarla. Al pasar el "
             "ratón por encima se lee.",
             "Una nota de otra persona (hecha con Adobe, Edge…) se abre igual: lees lo que "
-            "dice, le respondes y firmas con tu nombre. La respuesta se ve en su programa.",
+            "dice, le respondes y firmas con tu nombre. La respuesta queda en el "
+            "PDF para los programas que enseñan conversaciones; Edge solo enseña la nota.",
             "Si alguien comentó un subrayado, haz doble clic en él para leerlo y responder.",
             "Desde una nota puedes enlazar a otro documento (botón derecho).",
         ),
