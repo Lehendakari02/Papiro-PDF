@@ -320,6 +320,35 @@ def test_letters_drawn_joined_are_read_apart():
     assert texts(doc) == ["Se firma en la oficina de Vitoria."]
 
 
+def test_a_joined_letter_ends_where_it_is_drawn(monkeypatch):
+    """In «ti» drawn as one, the box of the «i» is empty and at the start of
+    the «t»: a space came out after it («menti ra»)."""
+    read = text_edit._read_trace
+
+    def joined(page):
+        spans, glyphs = read(page)
+        for one, other in zip(glyphs, glyphs[1:], strict=False):
+            if one.letter + other.letter == "ti":
+                one.box = (*one.box[:2], other.box[2], one.box[3])
+                other.gid, other.x = -1, one.x
+                other.box = (one.box[0], one.box[1], one.box[0], one.box[3])
+        return spans, glyphs
+
+    monkeypatch.setattr(text_edit, "_read_trace", joined)
+    assert texts(new_doc(("Es una mentira repartida.", 50, LEFT))) == ["Es una mentira repartida."]
+
+
+@pytest.mark.parametrize(
+    ("name", "serifs"),
+    [("Inter-Regular", False), ("Lato", False), ("Garamond", True), ("LiberationSerif", True)],
+)
+def test_the_serifs_of_a_font_that_says_nothing_of_them(name, serifs):
+    family = paragraphs._kind_of(f"ABCDEF+{name}", text_edit.SERIF)
+    assert family == ("serif" if serifs else "sans")
+    spare = text_edit._spare_font(name, text_edit.SERIF).label
+    assert spare == ("Times" if serifs else "Helvetica")
+
+
 def test_an_underline_goes_with_its_words():
     doc = new_doc(("Lee la palabra subrayada ahora.", 60, LEFT))
     rect = doc[0].search_for("subrayada")[0]

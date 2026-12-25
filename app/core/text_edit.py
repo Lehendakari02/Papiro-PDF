@@ -1373,6 +1373,24 @@ def _installed_fonts() -> dict[tuple[str, bool, bool], Path]:
     return found
 
 
+# Fonts without serifs. A document can say nothing about the serifs of its
+# fonts, and then MuPDF takes them all as if they had them.
+_SANS_NAMES = (
+    "sans", "arial", "arimo", "helvetica", "calibri", "carlito", "aptos", "verdana", "tahoma",
+    "segoe", "trebuchet", "candara", "corbel", "roboto", "lato", "montserrat", "poppins",
+    "raleway", "nunito", "ubuntu", "oswald", "rubik", "barlow", "manrope", "quicksand",
+    "worksans", "sourcesans", "myriad", "avenir", "futura", "univers", "frutiger", "gillsans",
+    "franklin", "gothic", "grotesk", "grotesque", "sanfrancisco", "bahnschrift", "impact",
+)  # fmt: skip
+
+
+def has_serifs(plain: str, flags: int) -> bool:
+    """Whether a font (its name in plain letters) is like Times, not like Arial."""
+    if plain.startswith("inter") or any(word in plain for word in _SANS_NAMES):
+        return False
+    return bool(flags & SERIF) or "times" in plain or "serif" in plain
+
+
 def _spare_font(name: str, flags: int) -> _Spare:
     """The font to borrow for a font of the document called ``name``: the
     same one installed in the computer, or the most similar standard one."""
@@ -1393,7 +1411,7 @@ def _spare_font(name: str, flags: int) -> _Spare:
             return _Spare(str(path), shape.name, data, shape)
     if flags & MONO or family in ("couriernew", "courier", "cousine"):
         base, label = "cour", "Courier"
-    elif flags & SERIF or "times" in family or "serif" in family:
+    elif has_serifs(family, flags):
         base, label = "tiro", "Times"
     else:
         base, label = "helv", "Helvetica"

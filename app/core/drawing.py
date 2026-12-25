@@ -38,7 +38,7 @@ from app.core.commands import (
 )
 from app.core.conversations import Message, conversation_of, is_an_answer
 from app.core.foreign import OTHER, OTHER_TYPES, Foreign, families_of, foreign_of, key_of
-from app.core.pictures import AddPicture, is_image, picture_of
+from app.core.pictures import AddPicture, description_of, is_image, picture_of
 from app.core.search import Rect
 
 INK = "ink"
@@ -897,7 +897,7 @@ def page_drawings(doc, page_number: int) -> list[PageDrawing]:
                     replace(
                         PageDrawing(PICTURE, page_number, name, rect, (), color, 0.0, opacity),
                         picture=picture,
-                        description=str(annotation.info.get("content") or ""),
+                        description=description_of(annotation),
                         image=is_image(doc, annotation),
                     )
                 )

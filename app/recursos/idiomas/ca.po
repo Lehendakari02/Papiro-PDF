@@ -1805,8 +1805,8 @@ msgid "Añadir flechas, líneas, recuadros y óvalos"
 msgstr "Afegir fletxes, línies, requadres i òvals"
 
 #: app/ui/everyday.py
-msgid "añadir imagen; insertar imagen; poner imagen; pegar imagen; meter imagen; poner foto; insertar foto; añadir foto; pegar captura; poner logo; añadir logo; insertar logo; insertar foto en la página"
-msgstr "afegir imatge; inserir imatge; posar imatge; enganxar imatge; ficar imatge; posar foto; inserir foto; afegir foto; enganxar captura; posar logo; afegir logo; inserir logo; inserir foto a la pàgina"
+msgid "añadir imagen; insertar imagen; poner imagen; pegar imagen; meter imagen; poner foto; meter foto; insertar foto; añadir foto; pegar captura; poner logo; añadir logo; insertar logo; insertar foto en la página"
+msgstr "afegir imatge; inserir imatge; posar imatge; enganxar imatge; ficar imatge; posar foto; ficar foto; inserir foto; afegir foto; enganxar captura; posar logo; afegir logo; inserir logo; inserir foto a la pàgina"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -13007,8 +13007,8 @@ msgid "Una marca sobre el texto no se puede copiar: va con sus palabras."
 msgstr "Una marca sobre el text no es pot copiar: va amb les seves paraules."
 
 #: app/ui/help_topics.py
-msgid "Una nota de otra persona (hecha con Adobe, Edge…) se abre igual: lees lo que dice, le respondes y firmas con tu nombre. La respuesta se ve en su programa."
-msgstr "Una nota d'una altra persona (feta amb Adobe, Edge…) s'obre igual: llegeixes el que diu, li respons i signes amb el teu nom. La resposta es veu al seu programa."
+msgid "Una nota de otra persona (hecha con Adobe, Edge…) se abre igual: lees lo que dice, le respondes y firmas con tu nombre. La respuesta queda en el PDF para los programas que enseñan conversaciones; Edge solo enseña la nota."
+msgstr "Una nota d'una altra persona (feta amb Adobe, Edge…) s'obre igual: llegeixes el que diu, li respons i signes amb el teu nom. La resposta queda al PDF per als programes que mostren converses; Edge només mostra la nota."
 
 #: app/ui/help_topics.py
 msgid "Una portada escaneada sola, que es más alta que ancha, se queda como está."

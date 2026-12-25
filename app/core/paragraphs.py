@@ -47,7 +47,6 @@ from app.core.text_edit import (
     NOT_LEVEL,
     NOT_THERE,
     SCANNED,
-    SERIF,
     WORD_GAP,
 )
 
@@ -142,7 +141,8 @@ class _Letter:
 
     @property
     def end(self) -> float:
-        return self.glyph.box[2] if not self.riders else self.riders[-1].box[2]
+        # (the box of a rider may be empty, at the start of the ligature)
+        return max(glyph.box[2] for glyph in (self.glyph, *self.riders))
 
     @property
     def y(self) -> float:
@@ -872,18 +872,12 @@ def _color(span) -> tuple[float, float, float]:
     return (0.0, 0.0, 0.0)
 
 
-_SANS_NAMES = ("sans", "arial", "helvetica", "calibri", "verdana", "tahoma", "segoe", "carlito",
-               "arimo", "roboto", "gothic", "futura", "univers", "frutiger", "aptos")  # fmt: skip
-
-
 def _kind_of(name: str, flags: int) -> str:
     """ "sans", "serif" or "mono": some programs mark every font as serif."""
     plain = text_edit._plain_name(name)
     if flags & MONO or "courier" in plain or "mono" in plain:
         return "mono"
-    if any(word in plain for word in _SANS_NAMES):
-        return "sans"
-    return "serif" if flags & SERIF or "times" in plain else "sans"
+    return "serif" if text_edit.has_serifs(plain, flags) else "sans"
 
 
 def _known_name(name: str) -> str:

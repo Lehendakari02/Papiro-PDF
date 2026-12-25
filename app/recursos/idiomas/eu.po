@@ -1805,8 +1805,8 @@ msgid "Añadir flechas, líneas, recuadros y óvalos"
 msgstr "Gehitu geziak, lerroak, laukiak eta obaloak"
 
 #: app/ui/everyday.py
-msgid "añadir imagen; insertar imagen; poner imagen; pegar imagen; meter imagen; poner foto; insertar foto; añadir foto; pegar captura; poner logo; añadir logo; insertar logo; insertar foto en la página"
-msgstr "irudia gehitu; irudia txertatu; irudia jarri; irudia itsatsi; irudia sartu; argazkia jarri; argazkia txertatu; argazkia gehitu; pantaila-argazkia itsatsi; logoa jarri; logoa gehitu; logoa txertatu; argazkia orrialdean txertatu"
+msgid "añadir imagen; insertar imagen; poner imagen; pegar imagen; meter imagen; poner foto; meter foto; insertar foto; añadir foto; pegar captura; poner logo; añadir logo; insertar logo; insertar foto en la página"
+msgstr "irudia gehitu; irudia txertatu; irudia jarri; irudia itsatsi; irudia sartu; argazkia jarri; argazkia sartu; argazkia txertatu; argazkia gehitu; pantaila-argazkia itsatsi; logoa jarri; logoa gehitu; logoa txertatu; argazkia orrialdean txertatu"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -13007,8 +13007,8 @@ msgid "Una marca sobre el texto no se puede copiar: va con sus palabras."
 msgstr "Testuaren gaineko marka bat ezin da kopiatu: bere hitzekin doa."
 
 #: app/ui/help_topics.py
-msgid "Una nota de otra persona (hecha con Adobe, Edge…) se abre igual: lees lo que dice, le respondes y firmas con tu nombre. La respuesta se ve en su programa."
-msgstr "Beste norbaiten oharra (Adoberekin, Edgerekin… egina) berdin irekitzen da: dioena irakurri, erantzun eta zure izenarekin sinatzen duzu. Erantzuna haren programan ikusten da."
+msgid "Una nota de otra persona (hecha con Adobe, Edge…) se abre igual: lees lo que dice, le respondes y firmas con tu nombre. La respuesta queda en el PDF para los programas que enseñan conversaciones; Edge solo enseña la nota."
+msgstr "Beste norbaiten oharra (Adoberekin, Edgerekin… egina) berdin irekitzen da: dioena irakurri, erantzun eta zure izenarekin sinatzen duzu. Erantzuna PDFan geratzen da, elkarrizketak erakusten dituzten programentzat; Edgek oharra bakarrik erakusten du."
 
 #: app/ui/help_topics.py
 msgid "Una portada escaneada sola, que es más alta que ancha, se queda como está."

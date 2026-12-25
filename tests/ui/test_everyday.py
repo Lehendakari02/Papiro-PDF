@@ -29,6 +29,8 @@ def found(query: str) -> list[str]:
         ("sacar una tabla", "to_excel"),
         ("quitar permisos", "password"),
         ("¿cómo quito la contraseña?", "password"),
+        ("meter una foto", "add_image"),
+        ("poner una foto", "add_image"),
         ("añadir texto", "text_box"),
         ("borrar texto", "edit_text"),
         ("juntar varios pdf en uno", "merge"),
