@@ -1918,6 +1918,7 @@ msgstr "Zuri-beltza"
 msgid "Borrador"
 msgstr "Borragoma"
 
+#: app/ui/conversation_panel.py
 #: app/ui/note_panel.py
 #: app/ui/picked_bar.py
 #: app/ui/signature_dialog.py
@@ -1963,9 +1964,14 @@ msgstr "Ezabatu irudia"
 msgid "Borrar la marca"
 msgstr "Ezabatu marka"
 
+#: app/ui/conversation_panel.py
 #: app/ui/pdf_view.py
 msgid "Borrar la nota"
 msgstr "Ezabatu oharra"
+
+#: app/ui/conversation_panel.py
+msgid "Borrar la respuesta de {0}"
+msgstr "Ezabatu honen erantzuna: {0}"
 
 #: app/ui/everyday.py
 msgid "borrar página; quitar página; eliminar hoja; quitar hoja; borrar hoja"
@@ -2264,6 +2270,7 @@ msgstr "Aldatuta: «{0}», «{1}» ordez"
 msgid "Cambiando el texto…"
 msgstr "Testua aldatzen…"
 
+#: app/ui/conversation_panel.py
 #: app/ui/main_window.py
 #: app/ui/organize_dialogs.py
 msgid "Cambiar"
@@ -2317,9 +2324,17 @@ msgstr "Aldatu orrialdeen tamaina"
 msgid "Cambiar el índice"
 msgstr "Aldatu aurkibidea"
 
+#: app/ui/conversation_panel.py
+msgid "Cambiar la nota"
+msgstr "Aldatu oharra"
+
 #: app/ui/help_topics.py
 msgid "Cambiar las teclas"
 msgstr "Aldatu teklak"
+
+#: app/ui/conversation_panel.py
+msgid "Cambiar lo que dice {0}"
+msgstr "Aldatu honek dioena: {0}"
 
 #: app/ui/main_window.py
 msgid "Cambiar mi firma…"
@@ -2405,6 +2420,7 @@ msgstr "Bertan behera utzita: ez da kopia sortu."
 
 #: app/ui/batch_sign_dialog.py
 #: app/ui/clean_dialog.py
+#: app/ui/conversation_panel.py
 #: app/ui/crop_dialog.py
 #: app/ui/keys_tab.py
 #: app/ui/link_dialog.py
@@ -2525,11 +2541,11 @@ msgstr "Erdian"
 #: app/ui/about_dialog.py
 #: app/ui/attachments_dialog.py
 #: app/ui/compare_window.py
+#: app/ui/conversation_panel.py
 #: app/ui/error_reporting.py
 #: app/ui/help_window.py
 #: app/ui/main_window.py
 #: app/ui/many_files_dialog.py
-#: app/ui/note_panel.py
 #: app/ui/properties_dialog.py
 #: app/ui/recovery_dialog.py
 #: app/ui/search_panel.py
@@ -2638,14 +2654,18 @@ msgstr "{0}(r)en zutabea"
 msgid "Columna que da nombre a cada archivo"
 msgstr "Fitxategi bakoitzari izena ematen dion zutabea"
 
+#: app/ui/pdf_view.py
+msgid "Comentario"
+msgstr "Iruzkina"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "comentario apunte post-it"
 msgstr "iruzkin ohar post-it"
 
 #: app/ui/help_topics.py
-msgid "comentario post-it pósit adhesiva"
-msgstr "iruzkin post-it ohar itsaskor"
+msgid "comentario post-it pósit adhesiva responder respuesta contestar nota de otro adobe"
+msgstr "iruzkin post-it ohar itsaskor erantzun erantzuna beste baten oharra adobe"
 
 #: app/ui/settings_dialog.py
 msgid "Como el Mac ({0})"
@@ -5177,6 +5197,10 @@ msgstr "Idatzi dokumentu osoan estali nahi duzuna (adibidez, zure NANa edo kontu
 msgid "Escribe qué páginas quieres, por ejemplo: 1-5, 8, 12-"
 msgstr "Idatzi zein orrialde nahi dituzun, adibidez: 1-5, 8, 12-"
 
+#: app/ui/conversation_panel.py
+msgid "Escribe tu respuesta…"
+msgstr "Idatzi zure erantzuna…"
+
 #: app/ui/field_dialog.py
 msgid "Escribe un nombre para el campo."
 msgstr "Idatzi eremuarentzako izen bat."
@@ -6189,6 +6213,7 @@ msgstr "Kopia gordetzen…"
 msgid "Guardando…"
 msgstr "Gordetzen…"
 
+#: app/ui/conversation_panel.py
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/my_data_dialog.py
@@ -6202,6 +6227,7 @@ msgstr "Gorde"
 msgid "Guardar &todos…"
 msgstr "Gorde &guztiak…"
 
+#: app/ui/conversation_panel.py
 #: app/ui/note_panel.py
 msgid "Guardar (Ctrl+Intro)"
 msgstr "Gorde (Ctrl+Sartu)"
@@ -7336,6 +7362,10 @@ msgstr "Irakurri, ohartu, bete eta sinatu zure PDFak. Dena zure ordenagailuan ge
 msgid "Leer"
 msgstr "Irakurri"
 
+#: app/ui/pdf_view.py
+msgid "Leer el comentario y responder…"
+msgstr "Irakurri iruzkina eta erantzun…"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Leer el texto de las páginas escaneadas para poder buscar, subrayar y copiar"
@@ -7360,6 +7390,10 @@ msgstr "Irakurri oharra…"
 #: app/ui/settings_dialog.py
 msgid "Leer la página con el &cursor de lectura (F7)"
 msgstr "Irakurri orrialdea &irakurketa-kurtsorearekin (F7)"
+
+#: app/ui/pdf_view.py
+msgid "Leer y responder…"
+msgstr "Irakurri eta erantzun…"
 
 #: app/ui/help_topics.py
 msgid "Leer, buscar, subrayar o imprimir un formulario XFA con campos funciona igual."
@@ -7494,8 +7528,8 @@ msgid "Lo escrito pasa a ser parte de la página: se ve igual en cualquier progr
 msgstr "Idatzitakoa orrialdearen zati bihurtzen da: edozein programatan berdin ikusten da eta inork ez du nahi gabe aldatzen."
 
 #: app/ui/help_topics.py
-msgid "Lo hecho con otros programas solo se puede borrar."
-msgstr "Beste programekin egindakoa ezabatu bakarrik egin daiteke."
+msgid "Lo hecho con otros programas no se mueve: se puede borrar, y sus notas y comentarios se pueden responder y corregir."
+msgstr "Beste programekin egindakoa ez da mugitzen: ezaba daiteke, eta haren oharrei eta iruzkinei erantzun eta zuzendu egin daitezke."
 
 #: app/ui/prepare_dialog.py
 msgid "Lo piden los juzgados (LexNET) y algunas sedes; si la sede no lo dice, no hace falta."
@@ -8808,20 +8842,14 @@ msgid "Normal: todo se ve exactamente igual"
 msgstr "Normala: dena berdin-berdin ikusten da"
 
 #: app/ui/annotation_panel.py
+#: app/ui/conversation_panel.py
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
 #: app/ui/note_panel.py
+#: app/ui/pdf_view.py
 msgid "Nota"
 msgstr "Oharra"
-
-#: app/ui/note_panel.py
-msgid "Nota de otro programa (se puede leer y borrar)"
-msgstr "Beste programa bateko oharra (irakurri eta ezabatu daiteke)"
-
-#: app/ui/note_panel.py
-msgid "Nota de otro programa (solo se puede leer)"
-msgstr "Beste programa bateko oharra (irakurri bakarrik egin daiteke)"
 
 #: app/ui/note_panel.py
 msgid "Nota nueva"
@@ -9281,6 +9309,10 @@ msgstr "Dokumentua zure oharrik gabe norbaiti pasatzeko, erabili «Oharrik gabek
 msgid "Para poner otro, elige en la barra qué es (Texto, Casilla, Opción, Desplegable, Lista, Fecha o Firma) y haz clic donde va, o arrastra un recuadro del tamaño que quieras."
 msgstr "Beste bat jartzeko, aukeratu barran zer den (Testua, Laukitxoa, Aukera, Zabalgarria, Zerrenda, Data edo Sinadura) eta egin klik doan lekuan, edo arrastatu nahi duzun tamainako lauki bat."
 
+#: app/ui/conversation_panel.py
+msgid "para que se sepa quién responde"
+msgstr "nork erantzuten duen jakiteko"
+
 #: app/ui/help_topics.py
 msgid "Para quitar el botón de abajo: Ajustes → General → «Apoyar el proyecto»."
 msgstr "Beheko botoia kentzeko: Ezarpenak → Orokorra → «Proiektua babestu»."
@@ -9574,8 +9606,8 @@ msgid "Poner aquí las páginas copiadas, aunque vengan de otro documento"
 msgstr "Jarri hemen kopiatutako orrialdeak, beste dokumentu batetik etorri arren"
 
 #: app/ui/everyday.py
-msgid "poner comentario; añadir comentario; añadir nota; poner nota; comentar; escribir nota; hacer una anotación"
-msgstr "iruzkina jarri; iruzkina gehitu; oharra gehitu; oharra jarri; iruzkindu; oharra idatzi; oharpena egin"
+msgid "poner comentario; añadir comentario; añadir nota; poner nota; comentar; escribir nota; hacer una anotación; responder una nota; contestar un comentario"
+msgstr "iruzkina jarri; iruzkina gehitu; oharra gehitu; oharra jarri; iruzkindu; oharra idatzi; oharpena egin; ohar bati erantzun; iruzkin bati erantzun"
 
 #: app/ui/everyday.py
 msgid "poner contraseña; quitar contraseña; que no se pueda imprimir; que no se pueda copiar; que no se pueda modificar; proteger pdf; proteger con contraseña; bloquear pdf; desbloquear pdf; desproteger pdf; quitar permisos; quitar restricciones; quitar protección; pdf protegido; no me deja imprimir; no me deja copiar"
@@ -10656,6 +10688,10 @@ msgstr "Atal bat kentzeak ez du orrialderik ezabatzen, eta Desegin aukerak itzul
 msgid "Quitar un sello"
 msgstr "Kendu zigilu bat"
 
+#: app/ui/conversation_panel.py
+msgid "Quitarla de la página, con sus respuestas"
+msgstr "Kendu orritik, bere erantzunekin"
+
 #: app/ui/color_menu.py
 msgid "Quitarle el nombre"
 msgstr "Kendu izena"
@@ -10998,6 +11034,18 @@ msgstr "Nabarmendu hautatutakoa"
 msgid "Resolución"
 msgstr "Bereizmena"
 
+#: app/ui/conversation_panel.py
+msgid "Responder"
+msgstr "Erantzun"
+
+#: app/ui/conversation_panel.py
+msgid "Responder (Ctrl+Intro)"
+msgstr "Erantzun (Ctrl+Sartu)"
+
+#: app/ui/pdf_view.py
+msgid "Responder…"
+msgstr "Erantzun…"
+
 #: app/ui/keys_tab.py
 msgid "Restablecer &todas"
 msgstr "Berrezarri &guztiak"
@@ -11287,6 +11335,10 @@ msgstr "Denak ziurtagiri berarekin sinatzen dira. Bakoitza «izena-sinatua.pdf»
 #: app/ui/help_topics.py
 msgid "Se guarda en el PDF como un índice normal: Adobe, Edge y los demás lo enseñan."
 msgstr "PDFan aurkibide normal gisa gordetzen da: Adobek, Edgek eta gainerakoek erakusten dute."
+
+#: app/ui/conversation_panel.py
+msgid "Se guarda en el PDF junto a tu respuesta. Puedes dejarlo vacío."
+msgstr "PDFan gordetzen da, zure erantzunarekin batera. Hutsik utz dezakezu."
 
 #: app/ui/help_topics.py
 msgid "Se guarda solo en este ordenador."
@@ -11601,6 +11653,10 @@ msgid "Si algo falla"
 msgstr "Zerbaitek huts egiten badu"
 
 #: app/ui/help_topics.py
+msgid "Si alguien comentó un subrayado, haz doble clic en él para leerlo y responder."
+msgstr "Norbaitek azpimarratu bati iruzkina egin badio, egin klik bikoitza bertan irakurtzeko eta erantzuteko."
+
+#: app/ui/help_topics.py
 msgid "Si dices «Ahora no», siguen en «Recuperar cambios descartados» unos días."
 msgstr "«Orain ez» esaten baduzu, «Berreskuratu baztertutako aldaketak» atalean jarraitzen dute egun batzuez."
 
@@ -11879,6 +11935,10 @@ msgstr "Ezer hautatu gabe, errotuladorea eskuan geratzen da: hautatzen duzun guz
 #: app/ui/help_topics.py
 msgid "Sin nada seleccionado, se queda en la mano hasta que pulses Esc."
 msgstr "Ezer hautatu gabe, eskuan geratzen da Esc sakatu arte."
+
+#: app/ui/conversation_panel.py
+msgid "Sin nombre"
+msgstr "Izenik gabe"
 
 #: app/ui/settings_dialog.py
 msgid "Sin nombres la barra ocupa menos y el documento se ve más grande. El nombre de cada botón sale al dejar el ratón encima."
@@ -12612,6 +12672,10 @@ msgstr "Triangelua"
 msgid "Truco: escribe -> o => y sale la flecha."
 msgstr "Trikimailua: idatzi -> edo => eta gezia aterako da."
 
+#: app/ui/conversation_panel.py
+msgid "Tu &nombre:"
+msgstr "Zure &izena:"
+
 #: app/ui/help_topics.py
 msgid "Tu documento no cambia: sigues teniendo todo lo tuyo. Manda la copia."
 msgstr "Zure dokumentua ez da aldatzen: zure guztia duzu oraindik. Bidali kopia."
@@ -12825,6 +12889,10 @@ msgstr "Lerro gorri bat gaizki idatzitako hitzen azpian zure testuetan, oharreta
 #: app/ui/main_window.py
 msgid "Una marca sobre el texto no se puede copiar: va con sus palabras."
 msgstr "Testuaren gaineko marka bat ezin da kopiatu: bere hitzekin doa."
+
+#: app/ui/help_topics.py
+msgid "Una nota de otra persona (hecha con Adobe, Edge…) se abre igual: lees lo que dice, le respondes y firmas con tu nombre. La respuesta se ve en su programa."
+msgstr "Beste norbaiten oharra (Adoberekin, Edgerekin… egina) berdin irekitzen da: dioena irakurri, erantzun eta zure izenarekin sinatzen duzu. Erantzuna haren programan ikusten da."
 
 #: app/ui/help_topics.py
 msgid "Una portada escaneada sola, que es más alta que ancha, se queda como está."

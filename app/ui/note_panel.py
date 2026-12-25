@@ -2,7 +2,8 @@
 
 It floats over the document, next to the place it belongs to. "Guardar" (or
 Ctrl+Intro, or a click outside) keeps what was written; Esc leaves everything
-as it was. A note made by another program can be read here, not changed.
+as it was. A note made by another program, or answered by somebody, has a panel of
+its own (``app.ui.conversation_panel``).
 """
 
 from PySide6.QtCore import QPoint, Qt, Signal
@@ -31,7 +32,7 @@ SANS_FAMILIES = ["Arial", "Helvetica", "Liberation Sans", "sans-serif"]
 
 
 class NotePanel(QFrame):
-    """Write, change, read or remove one note or text box.
+    """Write, change or remove one note or text box.
 
     ``saved`` carries the text to keep; ``removed`` asks to take it away;
     ``closed`` comes whenever the panel goes, whatever the reason.
@@ -46,9 +47,7 @@ class NotePanel(QFrame):
         kind: str,
         text: str = "",
         existing: bool = False,
-        editable: bool = True,
         parent: QWidget | None = None,
-        removable: bool | None = None,
     ) -> None:
         super().__init__(parent)
         self.setObjectName("notePanel")
@@ -57,22 +56,13 @@ class NotePanel(QFrame):
         self.setFixedWidth(PANEL_WIDTH)
         self.kind = kind
         self.existing = existing
-        self.editable = editable
-        # One of another program cannot be changed, but it can be taken away.
-        self.removable = editable if removable is None else removable
         self._original = text
         self._done = False
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(12, 10, 12, 10)
         layout.setSpacing(8)
-        if not editable:
-            title = (
-                self.tr("Nota de otro programa (se puede leer y borrar)")
-                if self.removable
-                else self.tr("Nota de otro programa (solo se puede leer)")
-            )
-        elif kind == NOTE:
+        if kind == NOTE:
             title = self.tr("Nota") if existing else self.tr("Nota nueva")
         else:
             title = self.tr("Texto") if existing else self.tr("Texto nuevo")
@@ -84,16 +74,14 @@ class NotePanel(QFrame):
         self.edit = QPlainTextEdit()
         self.edit.setAccessibleName(title)
         self.edit.setPlainText(text)
-        self.edit.setReadOnly(not editable)
-        self.spelling = spell_marks.attach(self.edit) if editable else None
+        self.spelling = spell_marks.attach(self.edit)
         self.edit.setTabChangesFocus(True)
         self.edit.setFixedHeight(EDIT_HEIGHT)
-        if editable:
-            self.edit.setPlaceholderText(
-                self.tr("Escribe la nota…")
-                if kind == NOTE
-                else self.tr("Escribe el texto que irá sobre la página…")
-            )
+        self.edit.setPlaceholderText(
+            self.tr("Escribe la nota…")
+            if kind == NOTE
+            else self.tr("Escribe el texto que irá sobre la página…")
+        )
         layout.addWidget(self.edit)
 
         row = QHBoxLayout()
@@ -104,17 +92,16 @@ class NotePanel(QFrame):
             if kind == NOTE
             else self.tr("Quitar el texto de la página")
         )
-        self.remove_button.setVisible(existing and self.removable)
+        self.remove_button.setVisible(existing)
         self.remove_button.clicked.connect(self.remove)
         row.addWidget(self.remove_button)
         row.addStretch(1)
-        self.cancel_button = QPushButton(self.tr("Cancelar") if editable else self.tr("Cerrar"))
+        self.cancel_button = QPushButton(self.tr("Cancelar"))
         self.cancel_button.clicked.connect(self.cancel)
         row.addWidget(self.cancel_button)
         self.save_button = QPushButton(self.tr("Guardar"))
         self.save_button.setDefault(True)
         self.save_button.setToolTip(self.tr("Guardar (Ctrl+Intro)"))
-        self.save_button.setVisible(editable)
         self.save_button.clicked.connect(self.save)
         row.addWidget(self.save_button)
         layout.addLayout(row)
@@ -164,7 +151,7 @@ class NotePanel(QFrame):
         """Keep what is written. Emptied, an existing one is taken away."""
         if self._done:
             return
-        if not self.editable or self.text == self._original.strip():
+        if self.text == self._original.strip():
             self._finish()
         elif self.text:
             self._finish(self.saved, self.text)
@@ -174,7 +161,7 @@ class NotePanel(QFrame):
             self._finish()
 
     def remove(self) -> None:
-        if not self._done and self.existing and self.removable:
+        if not self._done and self.existing:
             self._finish(self.removed)
 
     def cancel(self) -> None:

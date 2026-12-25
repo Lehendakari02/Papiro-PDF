@@ -43,6 +43,7 @@ from app.core.commands import (
     new_name,
     register_reader,
 )
+from app.core.conversations import Message, conversation_of, is_an_answer
 from app.core.foreign import Foreign, families_of, foreign_of, key_of
 from app.core.search import Rect
 
@@ -535,6 +536,11 @@ class Replace:
     def pages(self) -> list[int]:
         return sorted({*self.old.pages(), *self.new.pages()})
 
+    def prepared(self, doc) -> "Replace":
+        """See ``Remove.prepared``: the old one may be of another program."""
+        ready = getattr(self.old, "prepared", None)
+        return Replace(ready(doc), self.new) if ready is not None else self
+
     def apply(self, doc) -> list[int]:
         return self._swap(doc, self.old, self.new)
 
@@ -889,9 +895,14 @@ class PageNote:
     size: float = TEXT_SIZE  # text boxes only
     width: float = 0.0  # text boxes only: chosen by hand, or 0
     bold: bool = False  # text boxes only
-    foreign: Foreign | None = None  # made by another program: only taken away
+    # Kept as it is on the page: made by another program, or one of ours that
+    # somebody has answered (written anew, it would lose the answers).
+    foreign: Foreign | None = None
     marks: tuple[BoxMark, ...] = ()  # text boxes only
     italic: bool = False  # text boxes only
+    # What another program wrote, or has been answered: it and its answers.
+    thread: tuple[Message, ...] = ()
+    plain: bool = True  # a text box of another program without a callout nor turned
 
     @property
     def ours(self) -> bool:
@@ -902,6 +913,25 @@ class PageNote:
     def removable(self) -> bool:
         """It can be taken away: made here, or by another program."""
         return self.ours or self.foreign is not None
+
+    @property
+    def adoptable(self) -> bool:
+        """A text box of another program that can be written in: it becomes
+        one of ours, in the same place and with the same look."""
+        return (
+            self.kind == TEXT_BOX
+            and not self.ours
+            and self.foreign is not None
+            and self.plain
+            and len(self.thread) <= 1
+        )
+
+    def adopted(self) -> "AddTextBox":
+        """The text box of ours that takes the place of this one."""
+        x0, y0, x1, _y1 = self.rect
+        return new_text_box(
+            self.page, (x0, y0), self.text, self.font, self.size, self.color, x1 - x0, self.bold
+        )
 
     def order(self) -> Command:
         """The order that would put it as it is."""
@@ -933,11 +963,14 @@ def page_notes(doc, page_number: int) -> list[PageNote]:
     """The notes and text boxes of a page, of this program or of any other."""
     found: list[PageNote] = []
     page = doc[page_number]
-    families = None  # read when the first annotation of another program comes
+    families = None  # which answer which: read once, if there is any
     for annotation in page.annots() or ():
         kind = {"Text": NOTE, "FreeText": TEXT_BOX}.get(annotation.type[1])
         if kind is None:
             continue
+        families = families or families_of(doc, page_number)
+        if is_an_answer(doc, annotation.xref, families):
+            continue  # seen in the conversation of the one it answers
         rect = (annotation.rect * page.rotation_matrix).normalize()
         info = annotation.info
         colors = annotation.colors or {}
@@ -952,10 +985,18 @@ def page_notes(doc, page_number: int) -> list[PageNote]:
             marks = _marks_of(doc, annotation.xref)
         name = str(info.get("id") or "")
         box = (rect.x0, rect.y0, rect.x1, rect.y1)
-        foreign = None
-        if not name.startswith(NAME_PREFIX):
-            families = families or families_of(doc, page_number)
+        foreign, thread, plain = None, (), True
+        ours = name.startswith(NAME_PREFIX)
+        if not ours or annotation.xref in families.replies:
+            thread = conversation_of(doc, annotation.xref, families)
+            if ours and len(thread) == 1:
+                thread = ()  # nobody has written an answer
+        if not ours or thread:
             foreign = foreign_of(doc, page_number, annotation, box, families)
+            callout = doc.xref_get_key(annotation.xref, "IT")[1] == "/FreeTextCallout"
+            turned = doc.xref_get_key(annotation.xref, "Rotate")[1] not in ("null", "0")
+            plain = not callout and not turned
+        if not ours:
             name = key_of(annotation.xref)
         found.append(
             PageNote(
@@ -972,6 +1013,8 @@ def page_notes(doc, page_number: int) -> list[PageNote]:
                 foreign,
                 marks,
                 italic,
+                thread,
+                plain,
             )
         )
     return found
@@ -1082,7 +1125,7 @@ def box_marks_for_selection(
         boxes = {note.name: note for note in page_notes(doc, number) if note.kind == TEXT_BOX}
         for name, places in reach.items():
             note = boxes.get(name)
-            if note is None or not note.ours:
+            if note is None or not note.ours or note.foreign is not None:
                 continue
             old = note.order()
             marks = with_mark(note.marks, min(places), max(places) + 1, kind, tuple(color))
@@ -1166,7 +1209,12 @@ def adopt_page_marks(order: AddTextBox, page_width: float, items) -> tuple[AddTe
     places = box_letter_places(order, page_width)
     marks, taken = tuple(order.marks), []
     for item in items:
-        if item.kind not in MARKUP_KINDS or not item.ours or item.page != order.page:
+        if (
+            item.kind not in MARKUP_KINDS
+            or not item.ours
+            or item.foreign is not None
+            or item.page != order.page
+        ):
             continue
         rects = tuple(item.rects)
         if not rects or not all(_mostly_inside(rect, box) for rect in rects):

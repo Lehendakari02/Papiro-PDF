@@ -3210,7 +3210,7 @@ sus palabras en el buscador de funciones y sus textos en los cinco idiomas.
 | H.12 | Comprimir, convertir y reconocer texto de muchos archivos a la vez | Elijo una carpeta y salen todos hechos, con la lista de los que han fallado | 🔶 |
 | H.13 | Sacar las imágenes de un PDF, con su calidad original | Guardo en una carpeta las fotos de un documento | 🔶 |
 | H.14 | Proteger un PDF contra copiar, imprimir o cambiar, dejando que se abra sin contraseña (y decir que es una protección débil: hay programas que no la respetan) | En Adobe se abre y no deja imprimir | 🔶 |
-| H.15 | Responder y editar las notas hechas con otros programas. Cambia lo decidido en la 2.13e (16/11/2026: solo borrarlas) | Respondo a una nota de Adobe y Adobe enseña la respuesta | ⬜ |
+| H.15 | Responder y editar las notas hechas con otros programas. Cambia lo decidido en la 2.13e (16/11/2026: solo borrarlas) | Respondo a una nota de Adobe y Adobe enseña la respuesta | 🔶 |
 
 Notas de la revisión:
 - **Cómo se vio lo de los enlaces:** el programa solo lee los enlaces a otros PDF
@@ -3325,6 +3325,15 @@ Notas de la revisión:
   «Contraseña»): la copia se abre sin contraseña y la del autor sirve para quitarlo. La
   ventana y la ayuda dicen que es una protección débil. También se quita, con su
   contraseña de autor, la que puso otro programa. Falta verlo en Adobe.
+- **H.15 (responder y editar notas de otros programas)** (`core/conversations.py`,
+  `ui/conversation_panel.py`): una nota ajena, o un subrayado o dibujo ajeno con comentario,
+  se abre como una conversación: quién, cuándo y qué. Se responde (firmando con «Tu nombre»,
+  que se recuerda) y se cambia o borra cualquier mensaje. La respuesta se escribe como las
+  de Adobe (`/IRT`, oculta en la página). Los estados de Adobe («Aceptado») no se enseñan.
+  - Un cuadro de texto ajeno se edita en su sitio y pasa a ser de los nuestros.
+  - Una nota nuestra que alguien respondió conserva sus respuestas al cambiarla, pero ya no
+    se mueve ni cambia de color.
+  - Cambia la 2.13e (solo borrar). Falta ver una respuesta en Adobe y en Edge.
 - **Se dejan fuera** pasar a PowerPoint y una impresora virtual. Leer en voz alta, medir,
   lo que funciona en línea y la IA ya estaban descartados (`docs/producto.md`, sección 6).
 - No salieron huecos grandes en firma, formularios ni organizar páginas, comparando

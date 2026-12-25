@@ -653,10 +653,10 @@ def _put_marks(doc, marks: dict[str, str]) -> list[tuple]:
             if new == note.text:
                 continue
             try:
-                if note.ours:
+                if note.foreign is None:
                     notes.changed(note, text=new).apply(doc)
                 else:
-                    annotation = _annotation(doc[number], note.name)
+                    annotation = _annotation(doc[number], note.foreign.xrefs[0])
                     if annotation is not None:
                         annotation.set_info(content=new)
                         annotation.update()
@@ -689,11 +689,9 @@ def _put_marks(doc, marks: dict[str, str]) -> list[tuple]:
     return problems
 
 
-def _annotation(page, name: str):
-    from app.core.foreign import key_of
-
+def _annotation(page, xref: int):
     for annotation in page.annots() or ():
-        if key_of(annotation.xref) == name:
+        if annotation.xref == xref:
             return annotation
     return None
 

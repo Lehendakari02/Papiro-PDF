@@ -6,6 +6,7 @@ import pytest
 
 from app.core.combine import Source, merge
 from app.core.commands import command_from_dict
+from app.core.conversations import answer_order, edited, reply
 from app.core.drawing import page_drawings
 from app.core.notes import Remove, page_notes
 from app.core.page_orders import delete_pages, duplicate_pages, insert_pages
@@ -109,7 +110,11 @@ def test_joined_documents_have_them(doc, path, tmp_path):
 
 
 def items(doc, number):
-    return [*page_notes(doc, number), *page_drawings(doc, number)]
+    """The order of everything that can be taken away, the answers too."""
+    found = [*page_notes(doc, number), *page_drawings(doc, number)]
+    return [item.order() for item in found] + [
+        answer_order(number, answer, item.rect) for item in found for answer in item.thread[1:]
+    ]
 
 
 @pytest.mark.parametrize("which", range(5))
@@ -122,7 +127,7 @@ def test_taking_one_away_can_be_redone_on_a_page_put_back(doc, path, how, which,
         number, first = 1, insert_pages(1, [path])
     first.apply(doc)
     before = tied(doc, number)
-    second = Remove(items(doc, number)[which].order()).prepared(doc)
+    second = Remove(items(doc, number)[which]).prepared(doc)
     if written:
         second = command_from_dict(second.to_dict())
     second.apply(doc)
@@ -135,3 +140,24 @@ def test_taking_one_away_can_be_redone_on_a_page_put_back(doc, path, how, which,
         first.apply(doc)
         second.apply(doc)
         assert tied(doc, number) == without
+
+
+@pytest.mark.parametrize("which", range(3))
+@pytest.mark.parametrize("answer", [False, True])
+def test_answering_and_correcting_can_be_redone_on_a_page_put_back(doc, which, answer):
+    first = cover_areas([(0, FAR)]).prepared(doc)
+    first.apply(doc)
+    (note,) = page_notes(doc, 0)
+    before = tied(doc)
+    message = note.thread[which]
+    second = reply(0, note.thread, "Más") if answer else edited(0, message, "Otras palabras")
+    second.apply(doc)
+    after = tied(doc)
+    assert after != before
+    for _ in range(2):
+        second.undo(doc)
+        assert tied(doc) == before
+        first.undo(doc)
+        first.apply(doc)
+        second.apply(doc)
+        assert tied(doc) == after

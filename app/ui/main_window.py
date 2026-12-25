@@ -114,6 +114,7 @@ from app.core import (
 )
 from app.core.commands import HIGHLIGHT, MARKUP_KINDS, STRIKEOUT, UNDERLINE, CommandError
 from app.core.compare import Comparison
+from app.core.conversations import AUTHOR_SETTING
 from app.core.doc_links import DocLink, relative_file, resolve
 from app.core.document import PdfDocument, PdfOpenError, engine_version, read_document_info
 from app.core.drawing import (
@@ -6707,6 +6708,8 @@ class MainWindow(QMainWindow):
         view.edit_failed.connect(self._edit_failed)
         view.form_found.connect(lambda p=page: self._form_found(p))
         view.my_data_items = self._my_data_items
+        view.note_author = str(self.settings.get(AUTHOR_SETTING, "") or "")
+        view.author_chosen.connect(self._author_chosen)
         view.field_refused.connect(lambda why: self.statusBar().showMessage(why, STATUS_MESSAGE_MS))
         view.link_change_wanted.connect(
             lambda number, link, p=page: self._link_change_asked(p, number, link)
@@ -7511,6 +7514,12 @@ class MainWindow(QMainWindow):
         return Profiles.from_settings(
             self.settings.get(my_data.SETTING), self.settings.get(my_data.PROFILES_SETTING)
         )
+
+    def _author_chosen(self, author: str) -> None:
+        """The name the answers to notes are signed with: the same everywhere."""
+        self.settings.set(AUTHOR_SETTING, author)
+        for page in self.documents:
+            page.view.note_author = author
 
     def _my_data_items(self) -> list[tuple[str, list[tuple[str, str]]]]:
         """(profile, [(datum, value)…]) of the profiles with data."""

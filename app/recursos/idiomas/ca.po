@@ -1918,6 +1918,7 @@ msgstr "Blanc i negre"
 msgid "Borrador"
 msgstr "Esborrador"
 
+#: app/ui/conversation_panel.py
 #: app/ui/note_panel.py
 #: app/ui/picked_bar.py
 #: app/ui/signature_dialog.py
@@ -1963,9 +1964,14 @@ msgstr "Esborrar la imatge"
 msgid "Borrar la marca"
 msgstr "Esborrar la marca"
 
+#: app/ui/conversation_panel.py
 #: app/ui/pdf_view.py
 msgid "Borrar la nota"
 msgstr "Esborrar la nota"
+
+#: app/ui/conversation_panel.py
+msgid "Borrar la respuesta de {0}"
+msgstr "Esborrar la resposta de {0}"
 
 #: app/ui/everyday.py
 msgid "borrar página; quitar página; eliminar hoja; quitar hoja; borrar hoja"
@@ -2264,6 +2270,7 @@ msgstr "Canviat: «{0}» per «{1}»"
 msgid "Cambiando el texto…"
 msgstr "S'està canviant el text…"
 
+#: app/ui/conversation_panel.py
 #: app/ui/main_window.py
 #: app/ui/organize_dialogs.py
 msgid "Cambiar"
@@ -2317,9 +2324,17 @@ msgstr "Canviar la mida de les pàgines"
 msgid "Cambiar el índice"
 msgstr "Canviar l'índex"
 
+#: app/ui/conversation_panel.py
+msgid "Cambiar la nota"
+msgstr "Canviar la nota"
+
 #: app/ui/help_topics.py
 msgid "Cambiar las teclas"
 msgstr "Canviar les tecles"
+
+#: app/ui/conversation_panel.py
+msgid "Cambiar lo que dice {0}"
+msgstr "Canviar el que diu {0}"
 
 #: app/ui/main_window.py
 msgid "Cambiar mi firma…"
@@ -2405,6 +2420,7 @@ msgstr "Cancel·lat: no s'ha creat la còpia."
 
 #: app/ui/batch_sign_dialog.py
 #: app/ui/clean_dialog.py
+#: app/ui/conversation_panel.py
 #: app/ui/crop_dialog.py
 #: app/ui/keys_tab.py
 #: app/ui/link_dialog.py
@@ -2525,11 +2541,11 @@ msgstr "Centrat"
 #: app/ui/about_dialog.py
 #: app/ui/attachments_dialog.py
 #: app/ui/compare_window.py
+#: app/ui/conversation_panel.py
 #: app/ui/error_reporting.py
 #: app/ui/help_window.py
 #: app/ui/main_window.py
 #: app/ui/many_files_dialog.py
-#: app/ui/note_panel.py
 #: app/ui/properties_dialog.py
 #: app/ui/recovery_dialog.py
 #: app/ui/search_panel.py
@@ -2638,14 +2654,18 @@ msgstr "Columna per a {0}"
 msgid "Columna que da nombre a cada archivo"
 msgstr "Columna que dona nom a cada fitxer"
 
+#: app/ui/pdf_view.py
+msgid "Comentario"
+msgstr "Comentari"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "comentario apunte post-it"
 msgstr "comentari apunt post-it"
 
 #: app/ui/help_topics.py
-msgid "comentario post-it pósit adhesiva"
-msgstr "comentari post-it adhesiva"
+msgid "comentario post-it pósit adhesiva responder respuesta contestar nota de otro adobe"
+msgstr "comentari post-it adhesiva respondre resposta contestar nota d'un altre adobe"
 
 #: app/ui/settings_dialog.py
 msgid "Como el Mac ({0})"
@@ -5177,6 +5197,10 @@ msgstr "Escriu el que vols tapar a tot el document (per exemple, el teu DNI o el
 msgid "Escribe qué páginas quieres, por ejemplo: 1-5, 8, 12-"
 msgstr "Escriu quines pàgines vols, per exemple: 1-5, 8, 12-"
 
+#: app/ui/conversation_panel.py
+msgid "Escribe tu respuesta…"
+msgstr "Escriu la teva resposta…"
+
 #: app/ui/field_dialog.py
 msgid "Escribe un nombre para el campo."
 msgstr "Escriu un nom per al camp."
@@ -6189,6 +6213,7 @@ msgstr "S'està desant la còpia…"
 msgid "Guardando…"
 msgstr "S'està desant…"
 
+#: app/ui/conversation_panel.py
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/my_data_dialog.py
@@ -6202,6 +6227,7 @@ msgstr "Desar"
 msgid "Guardar &todos…"
 msgstr "Desar-los &tots…"
 
+#: app/ui/conversation_panel.py
 #: app/ui/note_panel.py
 msgid "Guardar (Ctrl+Intro)"
 msgstr "Desar (Ctrl+Retorn)"
@@ -7336,6 +7362,10 @@ msgstr "Llegeix, anota, emplena i signa els teus PDF. Tot queda al teu ordinador
 msgid "Leer"
 msgstr "Llegir"
 
+#: app/ui/pdf_view.py
+msgid "Leer el comentario y responder…"
+msgstr "Llegir el comentari i respondre…"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Leer el texto de las páginas escaneadas para poder buscar, subrayar y copiar"
@@ -7360,6 +7390,10 @@ msgstr "Llegir la nota…"
 #: app/ui/settings_dialog.py
 msgid "Leer la página con el &cursor de lectura (F7)"
 msgstr "Llegir la pàgina amb el &cursor de lectura (F7)"
+
+#: app/ui/pdf_view.py
+msgid "Leer y responder…"
+msgstr "Llegir i respondre…"
 
 #: app/ui/help_topics.py
 msgid "Leer, buscar, subrayar o imprimir un formulario XFA con campos funciona igual."
@@ -7494,8 +7528,8 @@ msgid "Lo escrito pasa a ser parte de la página: se ve igual en cualquier progr
 msgstr "El que s'ha escrit passa a ser part de la pàgina: es veu igual en qualsevol programa i ningú no ho canvia sense voler."
 
 #: app/ui/help_topics.py
-msgid "Lo hecho con otros programas solo se puede borrar."
-msgstr "El que s'ha fet amb altres programes només es pot esborrar."
+msgid "Lo hecho con otros programas no se mueve: se puede borrar, y sus notas y comentarios se pueden responder y corregir."
+msgstr "El que s'ha fet amb altres programes no es mou: es pot esborrar, i les seves notes i comentaris es poden respondre i corregir."
 
 #: app/ui/prepare_dialog.py
 msgid "Lo piden los juzgados (LexNET) y algunas sedes; si la sede no lo dice, no hace falta."
@@ -8808,20 +8842,14 @@ msgid "Normal: todo se ve exactamente igual"
 msgstr "Normal: tot es veu exactament igual"
 
 #: app/ui/annotation_panel.py
+#: app/ui/conversation_panel.py
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
 #: app/ui/note_panel.py
+#: app/ui/pdf_view.py
 msgid "Nota"
 msgstr "Nota"
-
-#: app/ui/note_panel.py
-msgid "Nota de otro programa (se puede leer y borrar)"
-msgstr "Nota d'un altre programa (es pot llegir i esborrar)"
-
-#: app/ui/note_panel.py
-msgid "Nota de otro programa (solo se puede leer)"
-msgstr "Nota d'un altre programa (només es pot llegir)"
 
 #: app/ui/note_panel.py
 msgid "Nota nueva"
@@ -9281,6 +9309,10 @@ msgstr "Per passar a algú el document sense les teves anotacions, fes servir «
 msgid "Para poner otro, elige en la barra qué es (Texto, Casilla, Opción, Desplegable, Lista, Fecha o Firma) y haz clic donde va, o arrastra un recuadro del tamaño que quieras."
 msgstr "Per posar-ne un altre, tria a la barra què és (Text, Casella, Opció, Desplegable, Llista, Data o Signatura) i fes clic on va, o arrossega un requadre de la mida que vulguis."
 
+#: app/ui/conversation_panel.py
+msgid "para que se sepa quién responde"
+msgstr "perquè se sàpiga qui respon"
+
 #: app/ui/help_topics.py
 msgid "Para quitar el botón de abajo: Ajustes → General → «Apoyar el proyecto»."
 msgstr "Per treure el botó de baix: Configuració → General → «Donar suport al projecte»."
@@ -9574,8 +9606,8 @@ msgid "Poner aquí las páginas copiadas, aunque vengan de otro documento"
 msgstr "Posar aquí les pàgines copiades, encara que vinguin d'un altre document"
 
 #: app/ui/everyday.py
-msgid "poner comentario; añadir comentario; añadir nota; poner nota; comentar; escribir nota; hacer una anotación"
-msgstr "posar comentari; afegir comentari; afegir nota; posar nota; comentar; escriure nota; fer una anotació"
+msgid "poner comentario; añadir comentario; añadir nota; poner nota; comentar; escribir nota; hacer una anotación; responder una nota; contestar un comentario"
+msgstr "posar comentari; afegir comentari; afegir nota; posar nota; comentar; escriure nota; fer una anotació; respondre una nota; contestar un comentari"
 
 #: app/ui/everyday.py
 msgid "poner contraseña; quitar contraseña; que no se pueda imprimir; que no se pueda copiar; que no se pueda modificar; proteger pdf; proteger con contraseña; bloquear pdf; desbloquear pdf; desproteger pdf; quitar permisos; quitar restricciones; quitar protección; pdf protegido; no me deja imprimir; no me deja copiar"
@@ -10656,6 +10688,10 @@ msgstr "Treure un apartat no esborra cap pàgina, i Desfer el torna."
 msgid "Quitar un sello"
 msgstr "Treure un segell"
 
+#: app/ui/conversation_panel.py
+msgid "Quitarla de la página, con sus respuestas"
+msgstr "Treure-la de la pàgina, amb les seves respostes"
+
 #: app/ui/color_menu.py
 msgid "Quitarle el nombre"
 msgstr "Treure-li el nom"
@@ -10998,6 +11034,18 @@ msgstr "Ressaltar el que s'ha seleccionat"
 msgid "Resolución"
 msgstr "Resolució"
 
+#: app/ui/conversation_panel.py
+msgid "Responder"
+msgstr "Respondre"
+
+#: app/ui/conversation_panel.py
+msgid "Responder (Ctrl+Intro)"
+msgstr "Respondre (Ctrl+Retorn)"
+
+#: app/ui/pdf_view.py
+msgid "Responder…"
+msgstr "Respondre…"
+
 #: app/ui/keys_tab.py
 msgid "Restablecer &todas"
 msgstr "Restablir-les &totes"
@@ -11287,6 +11335,10 @@ msgstr "Se signen tots amb el mateix certificat. Cadascun es desa com «nom-sign
 #: app/ui/help_topics.py
 msgid "Se guarda en el PDF como un índice normal: Adobe, Edge y los demás lo enseñan."
 msgstr "Es desa al PDF com un índex normal: Adobe, Edge i els altres el mostren."
+
+#: app/ui/conversation_panel.py
+msgid "Se guarda en el PDF junto a tu respuesta. Puedes dejarlo vacío."
+msgstr "Es desa al PDF al costat de la teva resposta. Pots deixar-ho buit."
 
 #: app/ui/help_topics.py
 msgid "Se guarda solo en este ordenador."
@@ -11601,6 +11653,10 @@ msgid "Si algo falla"
 msgstr "Si alguna cosa falla"
 
 #: app/ui/help_topics.py
+msgid "Si alguien comentó un subrayado, haz doble clic en él para leerlo y responder."
+msgstr "Si algú va comentar un subratllat, fes-hi doble clic per llegir-lo i respondre."
+
+#: app/ui/help_topics.py
 msgid "Si dices «Ahora no», siguen en «Recuperar cambios descartados» unos días."
 msgstr "Si dius «Ara no», continuen a «Recuperar canvis descartats» uns dies."
 
@@ -11879,6 +11935,10 @@ msgstr "Sense res seleccionat, el retolador es queda a la mà: tot el que selecc
 #: app/ui/help_topics.py
 msgid "Sin nada seleccionado, se queda en la mano hasta que pulses Esc."
 msgstr "Sense res seleccionat, es queda a la mà fins que premis Esc."
+
+#: app/ui/conversation_panel.py
+msgid "Sin nombre"
+msgstr "Sense nom"
 
 #: app/ui/settings_dialog.py
 msgid "Sin nombres la barra ocupa menos y el documento se ve más grande. El nombre de cada botón sale al dejar el ratón encima."
@@ -12612,6 +12672,10 @@ msgstr "Triangle"
 msgid "Truco: escribe -> o => y sale la flecha."
 msgstr "Truc: escriu -> o => i surt la fletxa."
 
+#: app/ui/conversation_panel.py
+msgid "Tu &nombre:"
+msgstr "El teu &nom:"
+
 #: app/ui/help_topics.py
 msgid "Tu documento no cambia: sigues teniendo todo lo tuyo. Manda la copia."
 msgstr "El teu document no canvia: continues tenint tot el teu. Envia la còpia."
@@ -12825,6 +12889,10 @@ msgstr "Una línia vermella sota les paraules mal escrites en els teus textos, n
 #: app/ui/main_window.py
 msgid "Una marca sobre el texto no se puede copiar: va con sus palabras."
 msgstr "Una marca sobre el text no es pot copiar: va amb les seves paraules."
+
+#: app/ui/help_topics.py
+msgid "Una nota de otra persona (hecha con Adobe, Edge…) se abre igual: lees lo que dice, le respondes y firmas con tu nombre. La respuesta se ve en su programa."
+msgstr "Una nota d'una altra persona (feta amb Adobe, Edge…) s'obre igual: llegeixes el que diu, li respons i signes amb el teu nom. La resposta es veu al seu programa."
 
 #: app/ui/help_topics.py
 msgid "Una portada escaneada sola, que es más alta que ancha, se queda como está."

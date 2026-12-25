@@ -100,7 +100,7 @@ REQUESTS = {
     "note": QT_TRANSLATE_NOOP(
         "Everyday",
         "poner comentario; añadir comentario; añadir nota; poner nota; comentar; escribir nota; "
-        "hacer una anotación",
+        "hacer una anotación; responder una nota; contestar un comentario",
     ),
     "text_box": QT_TRANSLATE_NOOP(
         "Everyday",

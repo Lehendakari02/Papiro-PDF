@@ -36,6 +36,7 @@ from app.core.commands import (
     new_name,
     register_reader,
 )
+from app.core.conversations import Message, conversation_of, is_an_answer
 from app.core.foreign import OTHER, OTHER_TYPES, Foreign, families_of, foreign_of, key_of
 from app.core.pictures import AddPicture, is_image, picture_of
 from app.core.search import Rect
@@ -627,11 +628,15 @@ class PageDrawing:
     pressures: tuple[tuple[float, ...], ...] = ()  # ink drawn with a pen that feels it
     fill: bool = False  # a shape filled with a light tone of its colour
     dashed: bool = False
-    foreign: Foreign | None = None  # made by another program: only taken away
+    # Kept as it is on the page: made by another program, or one of ours that
+    # somebody has answered.
+    foreign: Foreign | None = None
     picture: bytes = b""  # a picture: what it shows (PNG or JPEG)
     description: str = ""  # a picture: how other readers call it ("Firma")
     image: bool = False  # a picture that is not a signature nor a stamp
     slants: tuple[float, ...] = ()  # a text mark on a crooked scan (see commands.Mark)
+    # Of another program, or answered: its comment (perhaps empty) and the answers.
+    thread: tuple[Message, ...] = ()
 
     @property
     def ours(self) -> bool:
@@ -791,10 +796,13 @@ def page_drawings(doc, page_number: int) -> list[PageDrawing]:
 
     found: list[PageDrawing] = []
     page = doc[page_number]
-    families = None  # read when the first annotation of another program comes
+    families = None  # which answer which: read once, if there is any
     for annotation in page.annots() or ():
         before = len(found)
         kind = annotation.type[1]
+        families = families or families_of(doc, page_number)
+        if is_an_answer(doc, annotation.xref, families):
+            continue  # seen in the conversation of the one it answers
         name = str(annotation.info.get("id") or "")
         color, width, opacity = _common(annotation)
         whole = (annotation.rect * page.rotation_matrix).normalize()
@@ -917,13 +925,17 @@ def page_drawings(doc, page_number: int) -> list[PageDrawing]:
             )
         if len(found) == before and kind in OTHER_TYPES:
             found.append(PageDrawing(OTHER, page_number, name, rect, (), color, width, opacity))
-        if len(found) > before and not name.startswith(NAME_PREFIX):
-            # Made by another program: known by its place in the document.
-            families = families or families_of(doc, page_number)
+        ours = name.startswith(NAME_PREFIX)
+        if len(found) > before and (not ours or annotation.xref in families.replies):
+            thread = conversation_of(doc, annotation.xref, families)
+            if ours and len(thread) == 1:
+                continue  # nobody has written an answer
             found[-1] = replace(
                 found[-1],
-                name=key_of(annotation.xref),
+                # Made by another program: known by its place in the document.
+                name=name if ours else key_of(annotation.xref),
                 foreign=foreign_of(doc, page_number, annotation, rect, families),
+                thread=thread,
             )
     return found
 

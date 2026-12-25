@@ -59,6 +59,7 @@ from app.core import (
     arrange,
     attachments,
     bookmarks,
+    conversations,
     crop,
     doc_links,
     drawing,
@@ -127,6 +128,7 @@ from app.core.stamps import (
 )
 from app.core.text_layer import AddTextLayer, PageLayer
 from app.ui import picture_input, theme
+from app.ui.conversation_panel import ConversationPanel
 from app.ui.field_editor import FieldEditor
 from app.ui.form_designer import FormDesigner
 from app.ui.note_panel import NotePanel
@@ -364,6 +366,10 @@ def _eraser_cursor() -> QCursor:
     return _ERASER_CURSOR
 
 
+def _short_tip(text: str) -> str:
+    return text[:TIP_LETTERS] + ("…" if len(text) > TIP_LETTERS else "")
+
+
 class PdfView(QAbstractScrollArea):
     """Continuous view of one document."""
 
@@ -448,6 +454,7 @@ class PdfView(QAbstractScrollArea):
     # The original text was corrected: the font borrowed for letters the
     # document's own font lacks ("" if none was needed).
     text_corrected = Signal(object)
+    author_chosen = Signal(str)  # the name an answer to a note was signed with
     picked_changed = Signal()  # an annotation is picked, or not any more
     _images_ready = Signal(int, object)
     _paragraphs_ready = Signal(int, object)
@@ -736,6 +743,7 @@ class PdfView(QAbstractScrollArea):
         self.choice_menu: QMenu | None = None  # the choices of a list (the tests pick)
         # «Mis datos», for the menu of a field: (how it is called, value).
         self.my_data_items = lambda: []
+        self.note_author = ""  # the name the answers to notes are signed with
         self.text_to_put = ""  # put as it is where the text tool clicks next (a datum)
         self.stamp: Stamp | None = None  # what the stamp tool puts
         # What the signing tool puts: the picture, how it is called and how
@@ -3886,11 +3894,20 @@ class PdfView(QAbstractScrollArea):
         return x, y
 
     def change_note(self, note: PageNote, text: str, **look) -> bool:
-        """Change what a note or a text box says. Only the ones made here.
+        """Change what a note or a text box says.
 
         A text box can also change its look: font, size, color, bold, italic, width.
+        One of another program becomes one of ours, in its place.
         """
-        if not note.ours or not text.strip():
+        if not text.strip():
+            return False
+        if note.adoptable:
+            adopted = note.adopted()
+            new = replace(adopted, text=text.strip(), **look)
+            if new == adopted:
+                return False
+            return self._do(notes.Replace(note.order(), new))
+        if not note.ours or note.foreign is not None:
             return False
         old = self._order_of(note)
         if isinstance(old, notes.AddTextBox) and "marks" not in look:
@@ -4063,8 +4080,10 @@ class PdfView(QAbstractScrollArea):
     def open_note(self, note: PageNote, near: QPoint | None = None) -> NotePanel | TextEditor:
         """Open a note or a text box that is on the page: read, change or remove it."""
         self.close_note_panel(keep=True)
-        if note.kind == TEXT_BOX and note.ours and self._rotation == 0:
-            now = self._order_of(note)  # it may have just been moved or changed
+        ours = note.ours and note.foreign is None
+        if note.kind == TEXT_BOX and (ours or note.adoptable) and self._rotation == 0:
+            # (one of ours may have just been moved or changed)
+            now = self._order_of(note) if ours else note.adopted()
             editor = TextEditor(
                 now.text,
                 existing=True,
@@ -4096,15 +4115,15 @@ class PdfView(QAbstractScrollArea):
             editor.removed.connect(lambda: self.remove_note(note))
             self.pick(None)
             shown = self._show_editor(editor, now.page, *now.origin)
-            self._hide_while_editing(now.page, now.name)
+            self._hide_while_editing(note.page, note.name)
             return shown
+        if note.thread:
+            return self.open_conversation(note, near)
         panel = NotePanel(
             note.kind,
             note.text,
             existing=True,
-            editable=note.ours,
             parent=self,
-            removable=note.removable,
         )
         if note.kind == TEXT_BOX:
             panel.show_text_style(note.font, note.size, note.color)
@@ -4112,7 +4131,39 @@ class PdfView(QAbstractScrollArea):
         panel.removed.connect(lambda: self.remove_note(note))
         return self._show_panel(panel, near if near is not None else QPoint(40, 40))
 
-    def _show_panel(self, panel: NotePanel, near: QPoint) -> NotePanel:
+    def open_conversation(self, item, near: QPoint | None = None) -> ConversationPanel:
+        """What others have written in a note or on a mark, and their answers:
+        read it, answer, correct it or take it away."""
+        self.close_note_panel(keep=True)
+        thread = item.thread
+        is_note = item.kind == NOTE
+        panel = ConversationPanel(
+            thread,
+            self.note_author,
+            self.tr("Nota") if is_note else self.tr("Comentario"),
+            self,
+            self.tr("Borrar la nota") if is_note else self.tr("Borrar la anotación"),
+        )
+
+        def save(text: str) -> None:
+            if panel.editing is not None:
+                self._do(conversations.edited(item.page, panel.editing, text))
+                return
+            if self._drafting is None and panel.author != self.note_author:
+                self.note_author = panel.author
+                self.author_chosen.emit(panel.author)
+            self._do(conversations.reply(item.page, thread, text, panel.author))
+
+        panel.saved.connect(save)
+        panel.removed.connect(lambda: self._do(notes.Remove(item.order())))
+        panel.answer_removed.connect(
+            lambda message: self._do(
+                notes.Remove(conversations.answer_order(item.page, message, item.rect))
+            )
+        )
+        return self._show_panel(panel, near if near is not None else QPoint(40, 40))
+
+    def _show_panel(self, panel: NotePanel | ConversationPanel, near: QPoint) -> NotePanel:
         self.note_panel = panel
         self._draft_timer.start()
         panel.closed.connect(self._panel_closed)
@@ -5205,7 +5256,8 @@ class PdfView(QAbstractScrollArea):
         writing = self._markup_tool in (NOTE, TEXT_BOX)
         # With a marker in hand, one's own text is marked like the page's: its
         # words are selected (and marked inside the box), not the box moved.
-        if writing and note is not None and note.ours and note.kind == TEXT_BOX:
+        ours = note is not None and note.ours and note.foreign is None
+        if writing and ours and note.kind == TEXT_BOX:
             # One's own text, as in PowerPoint: a click picks it (then the
             # arrows, Supr or its bar work on it) and dragged it moves; a
             # second click on it, a double click or Intro opens it to write.
@@ -5583,9 +5635,15 @@ class PdfView(QAbstractScrollArea):
             return
         note = self.note_under(position)
         marking_text = self._markup_tool in MARKUP_KINDS and note is not None
-        if note is not None and note.ours and not (marking_text and note.kind == TEXT_BOX):
+        opens = note is not None and (note.ours or note.adoptable or bool(note.thread))
+        if opens and not (marking_text and note.kind == TEXT_BOX):
             self._grab = None
             self.open_note(note, position)  # a double click on a text opens it
+            return
+        item = self.item_under(position) if note is None and not self._markup_tool else None
+        if item is not None and self._comment_of(item):
+            self._grab = None
+            self.open_conversation(item, position)  # the comment of a mark
             return
         place = self._caret_at(position)
         if place is None:
@@ -5679,7 +5737,7 @@ class PdfView(QAbstractScrollArea):
             QToolTip.showText(self.viewport().mapToGlobal(position), tip, self.viewport())
         elif note is not None and (note.kind == NOTE or writing):
             shape = Qt.CursorShape.PointingHandCursor
-            tip = note.text[:TIP_LETTERS] + ("…" if len(note.text) > TIP_LETTERS else "")
+            tip = _short_tip(note.text + conversations.as_text(note.thread))
             if note.kind == NOTE and tip:
                 QToolTip.showText(self.viewport().mapToGlobal(position), tip, self.viewport())
         elif writing and self._point_on_page(position) is not None:
@@ -5690,9 +5748,26 @@ class PdfView(QAbstractScrollArea):
             if point is not None:
                 text = self._texts.get(point[0])
                 over_text = text is not None and is_on_text(text, point[1], point[2])
+            item = self.item_under(position) if self._comments_on(point) else None
+            comment = self._comment_of(item) if item is not None else ""
+            if comment:  # written on a mark by another person
+                where = self.viewport().mapToGlobal(position)
+                QToolTip.showText(where, _short_tip(comment), self.viewport())
             shape = Qt.CursorShape.IBeamCursor if over_text else Qt.CursorShape.ArrowCursor
         if self.viewport().cursor().shape() != shape:
             self.viewport().setCursor(shape)
+
+    def _comments_on(self, point) -> bool:
+        """Whether some mark of the page under the pointer has a comment."""
+        return point is not None and any(
+            self._comment_of(item) for item in self._drawings.get(point[0], ())
+        )
+
+    @staticmethod
+    def _comment_of(item) -> str:
+        """What is written on a mark or a drawing, with the answers ("" if nothing is)."""
+        thread = getattr(item, "thread", ())
+        return thread[0].text + conversations.as_text(thread) if thread else ""
 
     def _handle_cursor(self, handle: int) -> Qt.CursorShape:
         item = self.picked_item()
@@ -5767,13 +5842,19 @@ class PdfView(QAbstractScrollArea):
         note = self.note_under(where)
         if note is not None:
             is_note = note.kind == NOTE
-            if note.ours:
+            if note.thread and not note.adoptable:
+                name = self.tr("Leer y responder…")
+            elif note.ours or note.adoptable:
                 name = self.tr("Editar la nota…") if is_note else self.tr("Editar el texto…")
             else:
                 name = self.tr("Leer la nota…") if is_note else self.tr("Leer el texto…")
             menu.addAction(name).triggered.connect(
                 lambda _checked=False: self.open_note(note, where)
             )
+            if note.adoptable:
+                menu.addAction(self.tr("Responder…")).triggered.connect(
+                    lambda _checked=False: self.open_conversation(note, where)
+                )
             remove = menu.addAction(
                 self.tr("Borrar la nota") if is_note else self.tr("Borrar el texto")
             )
@@ -5785,6 +5866,15 @@ class PdfView(QAbstractScrollArea):
         item = self.item_under(where)
         if item is not None:
             self.pick(item)
+            if note is None and item.thread:
+                name = (
+                    self.tr("Leer el comentario y responder…")
+                    if self._comment_of(item)
+                    else self.tr("Responder…")
+                )
+                menu.addAction(name).triggered.connect(
+                    lambda _checked=False: self.open_conversation(item, where)
+                )
             if arrange.can_move(item.order()):
                 menu.addAction(self.tr("Copiar la anotación")).triggered.connect(
                     lambda _checked=False: self.copy_picked()

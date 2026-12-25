@@ -8,6 +8,7 @@ those of one colour and goes to each one.
 from dataclasses import dataclass
 
 from app.core.commands import HIGHLIGHT, MARKUP_KINDS, STRIKEOUT, UNDERLINE
+from app.core.conversations import as_text
 from app.core.drawing import DRAWING_KINDS, INK, page_drawings
 from app.core.notes import NOTE, TEXT_BOX, page_notes
 
@@ -107,6 +108,10 @@ def page_entries(doc, page_number: int, longest: int | None = LONGEST_TEXT) -> l
             if words is None:
                 words = page.get_text("words", sort=True)
             text = _marked_words(page, drawn.rects, words)
+        if drawn.thread and drawn.kind != "picture":  # the comment written on it, and the answers
+            said = drawn.thread[0].text
+            text = f"{text} ↳ {said}" if text and said else text or said
+            text += as_text(drawn.thread)
         entries.append(
             Entry(
                 page_number,
@@ -125,7 +130,7 @@ def page_entries(doc, page_number: int, longest: int | None = LONGEST_TEXT) -> l
                 note.name,
                 note.rect,
                 note.color,
-                _short(note.text, longest),
+                _short(note.text + as_text(note.thread), longest),
             )
         )
     entries.sort(key=lambda entry: (round(entry.rect[1]), entry.rect[0]))
