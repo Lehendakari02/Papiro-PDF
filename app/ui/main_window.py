@@ -8256,12 +8256,19 @@ class MainWindow(QMainWindow):
         if missing is not None:
             self._show_problem(
                 self.tr("No se puede reconocer el texto"),
-                (
-                    self.tr("Falta el archivo del idioma inglés. Vuelve a instalar el programa.")
-                    if missing == ocr.ENGLISH
-                    else self.tr(
+                {
+                    ocr.SPANISH: self.tr(
                         "Falta el archivo del idioma español. Vuelve a instalar el programa."
-                    )
+                    ),
+                    ocr.ENGLISH: self.tr(
+                        "Falta el archivo del idioma inglés. Vuelve a instalar el programa."
+                    ),
+                }.get(
+                    missing,
+                    self.tr(
+                        "Falta el archivo de ese idioma. Vuelve a instalar el programa o elige "
+                        "otro en Ajustes → General."
+                    ),
                 ),
             )
             return None

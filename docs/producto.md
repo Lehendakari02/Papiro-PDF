@@ -328,10 +328,11 @@ ver «Trabajo de oficina».)
   huella comprobados (ver «Notas de R.11» en `PLAN.md`).
 - **veraPDF** (validador de PDF/A, Java): solo en las pruebas de GitHub, para
   comprobar «Guardar como PDF/A». Nunca va dentro del programa.
-- **Tesseract** (Apache 2.0) con los idiomas español e inglés, incluido en el
+- **Tesseract** (Apache 2.0) con español, inglés, catalán, euskera y gallego, incluido en el
   instalador: OCR. Se usa el Tesseract que ya trae PyMuPDF dentro; solo se añaden los
   archivos de idioma (`app/recursos/tessdata/spa.traineddata`, 2 MB, y
-  `eng.traineddata`, 4 MB, tarea O.6). Cada página se lee en el idioma en que está.
+  `eng.traineddata`, 4 MB, tarea O.6; `cat` 1,1 MB y `glg` 2,4 MB, tarea H.9; el euskera se
+  lee con el del español, que lo hace mejor que el suyo). Cada página se lee en el idioma en que está.
 - La lógica PDF (`core/`) no depende de la interfaz (`ui/`), para poder probarla sola
   y, en el futuro, reutilizarla en otra versión.
 - Renderizado de páginas en segundo plano (sin bloquear la interfaz) y por partes,

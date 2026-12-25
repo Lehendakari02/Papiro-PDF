@@ -215,14 +215,17 @@ class SettingsDialog(QDialog):
         self.ocr_language_box.setAccessibleName(self.tr("Idioma del texto de los escaneados"))
         self.ocr_language_box.setToolTip(
             self.tr(
-                "Con «Español o inglés» cada página se lee en el idioma en que está "
-                "escrita: una carta en español, un contrato en inglés."
+                "Con «Lo averigua solo» cada página se lee en el idioma en que está "
+                "escrita: español, inglés, catalán, euskera o gallego."
             )
         )
         for choice, name in (
-            (ocr.AUTOMATIC, self.tr("Español o inglés (lo averigua solo)")),
+            (ocr.AUTOMATIC, self.tr("Lo averigua solo, página a página")),
             (ocr.SPANISH, self.tr("Solo español")),
             (ocr.ENGLISH, self.tr("Solo inglés")),
+            (ocr.CATALAN, self.tr("Solo catalán")),
+            (ocr.BASQUE, self.tr("Solo euskera")),
+            (ocr.GALICIAN, self.tr("Solo gallego")),
         ):
             self.ocr_language_box.addItem(name, choice)
         self.ocr_language_box.setCurrentIndex(

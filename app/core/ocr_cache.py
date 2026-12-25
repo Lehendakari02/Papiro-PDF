@@ -29,7 +29,7 @@ from app.core.ocr import SPANISH, OcrPage, OcrWord
 
 FOLDER_NAME = "reconocido"
 KEEP_DAYS = 7
-VERSION = 1
+VERSION = 2
 
 
 def picture_key(width: int, height: int, dpi: int, samples: bytes, choice: str = "auto") -> str:

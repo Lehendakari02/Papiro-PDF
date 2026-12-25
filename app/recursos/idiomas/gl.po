@@ -2787,12 +2787,12 @@ msgid "Con varios perfiles, «Mis datos» ofrece rellenar con cada uno: eliges c
 msgstr "Con varios perfís, «Os meus datos» ofrece encher con cada un: escolles con cales se enche o formulario."
 
 #: app/ui/settings_dialog.py
-msgid "Con «Español o inglés» cada página se lee en el idioma en que está escrita: una carta en español, un contrato en inglés."
-msgstr "Con «Español ou inglés» cada páxina lese no idioma en que está escrita: unha carta en español, un contrato en inglés."
-
-#: app/ui/settings_dialog.py
 msgid "Con «Guardar solo» activado, al cerrar también se guarda sin preguntar."
 msgstr "Con «Gardar só» activado, ao pechar tamén se garda sen preguntar."
+
+#: app/ui/settings_dialog.py
+msgid "Con «Lo averigua solo» cada página se lee en el idioma en que está escrita: español, inglés, catalán, euskera o gallego."
+msgstr "Con «Descóbreo só» cada páxina lese no idioma en que está escrita: español, inglés, catalán, éuscaro ou galego."
 
 #: app/ui/help_topics.py
 msgid "Con «Mis datos» rellenas tu DNI y tu dirección en un formulario de una vez."
@@ -5382,6 +5382,10 @@ msgid "fallo error problema informe"
 msgstr "fallo erro problema informe"
 
 #: app/ui/main_window.py
+msgid "Falta el archivo de ese idioma. Vuelve a instalar el programa o elige otro en Ajustes → General."
+msgstr "Falta o ficheiro dese idioma. Volve instalar o programa ou elixe outro en Axustes → Xeral."
+
+#: app/ui/main_window.py
 msgid "Falta el archivo del idioma español. Vuelve a instalar el programa."
 msgstr "Falta o ficheiro do idioma español. Volve instalar o programa."
 
@@ -6458,8 +6462,8 @@ msgid "Inglés"
 msgstr "Inglés"
 
 #: app/ui/help_topics.py
-msgid "inglés english idioma lengua conocimiento de embarque bill of lading manifiesto manifest naviera consignataria factura extranjera ocr escaneado"
-msgstr "inglés english idioma lingua coñecemento de embarque bill of lading manifesto manifest navieira consignataria factura estranxeira ocr escaneado"
+msgid "inglés english catalán català valenciano euskera euskara vasco gallego galego idioma lengua conocimiento de embarque bill of lading manifiesto manifest naviera consignataria factura extranjera ocr escaneado"
+msgstr "inglés english catalán valenciano éuscaro euskara vasco galego idioma lingua coñecemento de embarque bill of lading manifesto manifest naviera consignataria factura estranxeira ocr escaneado"
 
 #: app/ui/main_window.py
 msgid "Iniciales"
@@ -6970,8 +6974,8 @@ msgid "Lector de pantalla (VoiceOver)"
 msgstr "Lector de pantalla (VoiceOver)"
 
 #: app/ui/help_topics.py
-msgid "Lee español e inglés: cada página en el idioma en que está escrita."
-msgstr "Le español e inglés: cada páxina no idioma en que está escrita."
+msgid "Lee español, inglés, catalán, euskera y gallego: cada página en su idioma."
+msgstr "Le español, inglés, catalán, éuscaro e galego: cada páxina no seu idioma."
 
 #: app/ui/ocr_banner.py
 msgid "Lee las letras de las páginas escaneadas para poder buscar, subrayar y copiar. Se hace en tu ordenador; la página se sigue viendo igual."
@@ -7118,6 +7122,10 @@ msgstr "Listo para enviar: «{0}» ({1})."
 #: app/ui/main_window.py
 msgid "Llave { }"
 msgstr "Chave { }"
+
+#: app/ui/settings_dialog.py
+msgid "Lo averigua solo, página a página"
+msgstr "Descóbreo só, páxina a páxina"
 
 #: app/ui/help_topics.py
 msgid "Lo copiado sale como texto seguido: las líneas de un párrafo se unen y las palabras partidas con guion vuelven a estar enteras."
@@ -7272,8 +7280,8 @@ msgid "Los enlaces a webs y a páginas funcionan en cualquier lector. Los que va
 msgstr "As ligazóns a webs e a páxinas funcionan en calquera lector. As que van a outro documento, en Adobe; os navegadores (Edge, Chrome) adoitan bloquealas."
 
 #: app/ui/help_topics.py
-msgid "Los escaneados en inglés (cartas, contratos, facturas) se leen en inglés."
-msgstr "Os escaneados en inglés (cartas, contratos, facturas) lense en inglés."
+msgid "Los escaneados se leen en español, inglés, catalán, euskera o gallego."
+msgstr "Os escaneados lense en español, inglés, catalán, éuscaro ou galego."
 
 #: app/ui/help_topics.py
 msgid "Los idiomas descargados se pueden borrar en Ajustes → General → Traducir."
@@ -9660,8 +9668,8 @@ msgid "Pulsa «Quitar páginas en blanco»: el programa mira todas las páginas 
 msgstr "Preme «Quitar páxinas en branco»: o programa mira todas as páxinas e di cales están en branco."
 
 #: app/ui/help_topics.py
-msgid "Pulsa «Reconocer texto» como siempre: el programa mira en qué idioma está cada página y la lee en español o en inglés."
-msgstr "Preme «Recoñecer texto» coma sempre: o programa mira en que idioma está cada páxina e léa en español ou en inglés."
+msgid "Pulsa «Reconocer texto» como siempre: el programa mira en qué idioma está cada página y la lee con las letras y palabras de ese idioma."
+msgstr "Preme «Recoñecer texto» como sempre: o programa mira en que idioma está cada páxina e lea coas letras e palabras dese idioma."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Recortar páginas»."
@@ -10215,8 +10223,8 @@ msgid "Reconocer texto"
 msgstr "Recoñecer texto"
 
 #: app/ui/help_topics.py
-msgid "Reconocer texto en inglés"
-msgstr "Recoñecer texto en inglés"
+msgid "Reconocer texto en otros idiomas"
+msgstr "Recoñecer texto noutros idiomas"
 
 #: app/ui/features.py
 msgid "Reconocer texto, ver al lado, poner una imagen, enlazar, carpeta de documentos, márgenes y hojas"
@@ -11242,12 +11250,16 @@ msgid "Si un DNI, un CIF o un IBAN no cuadra (una cifra mal escrita), te avisa a
 msgstr "Se un DNI, un CIF ou un IBAN non cadra (unha cifra mal escrita), avísate ao escribilo. Gárdase igual."
 
 #: app/ui/help_topics.py
-msgid "Si un escaneado en inglés trae un texto malo de otro programa, usa «Volver a reconocer texto»."
-msgstr "Se un escaneado en inglés trae un texto malo doutro programa, usa «Volver recoñecer texto»."
+msgid "Si un escaneado trae un texto malo de otro programa, usa «Volver a reconocer texto»."
+msgstr "Se un escaneado trae un texto malo doutro programa, usa «Volver recoñecer texto»."
 
 #: app/ui/help_topics.py
 msgid "Si un formulario sale en blanco o solo dice «Please wait…», está hecho con Adobe LiveCycle (se llaman formularios XFA). Te lo avisa una franja arriba."
 msgstr "Se un formulario sae en branco ou só di «Please wait…», está feito con Adobe LiveCycle (chámanse formularios XFA). Avísacho unha franxa arriba."
+
+#: app/ui/help_topics.py
+msgid "Si una página corta sale en el idioma que no es, fija el idioma en los ajustes y usa «Volver a reconocer texto»."
+msgstr "Se unha páxina curta sae no idioma que non é, fixa o idioma nos axustes e usa «Volver recoñecer texto»."
 
 #: app/ui/help_topics.py
 msgid "Si ya llevas un registro en papel, escribe ahí el número por el que vas."
@@ -11362,6 +11374,10 @@ msgid "Solo cambia lo que ves: el PDF y lo que se imprime no cambian."
 msgstr "Só cambia o que ves: o PDF e o que se imprime non cambian."
 
 #: app/ui/settings_dialog.py
+msgid "Solo catalán"
+msgstr "Só catalán"
+
+#: app/ui/settings_dialog.py
 msgid "Solo con lápices que notan la presión. Sin esto, todo el trazo tiene el grosor elegido."
 msgstr "Só con lapis que notan a presión. Sen isto, todo o trazo ten o grosor escollido."
 
@@ -11385,6 +11401,14 @@ msgstr "Só español"
 #: app/ui/margin_dialog.py
 msgid "Solo esta página ({0})"
 msgstr "Só esta páxina ({0})"
+
+#: app/ui/settings_dialog.py
+msgid "Solo euskera"
+msgstr "Só éuscaro"
+
+#: app/ui/settings_dialog.py
+msgid "Solo gallego"
+msgstr "Só galego"
 
 #: app/ui/settings_dialog.py
 msgid "Solo iconos (más sitio para el documento)"
@@ -12083,8 +12107,8 @@ msgid "Un clic te lleva a su sitio."
 msgstr "Un clic lévate ao seu sitio."
 
 #: app/ui/help_topics.py
-msgid "Un documento con páginas en los dos idiomas sale bien: cada página va aparte."
-msgstr "Un documento con páxinas nos dous idiomas sae ben: cada páxina vai á parte."
+msgid "Un documento con páginas en varios idiomas sale bien: cada página va aparte."
+msgstr "Un documento con páxinas en varios idiomas sae ben: cada páxina vai á parte."
 
 #: app/ui/organize_dialogs.py
 msgid "Un documento de &Word (.docx) para editarlo"
