@@ -1255,7 +1255,7 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     "export": (
         (
             "Pulsa «Exportar» y elige: las páginas como imagen (PNG o JPG), el texto "
-            "en un archivo .txt o un documento de Word para editarlo.",
+            "en un archivo .txt, un documento de Word para editarlo o sus tablas en Excel.",
             "Elige qué páginas: la que lees, las elegidas, todas o las que escribas.",
         ),
         ("Las imágenes pueden salir con o sin tus anotaciones.",),
@@ -1281,6 +1281,25 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "El PDF no cambia, y nada sale del ordenador.",
         ),
         "word docx convertir editar editable office documento cambiar texto libreoffice",
+    ),
+    "to_excel": (
+        (
+            "Abre el PDF y elige «Pasar tablas a Excel» (en Organizar, en «Convertir»).",
+            "Elige qué páginas y pulsa «Exportar». El libro se abre en Excel (o en el programa "
+            "que abra los .xlsx).",
+        ),
+        (
+            "Cada tabla va en una hoja. Una que sigue en la página siguiente sale entera en la "
+            "misma, con sus títulos una sola vez.",
+            "Los importes, porcentajes y fechas salen como números y fechas de Excel, listos para "
+            "sumar y ordenar. Los códigos con ceros delante y los números de cuenta se quedan "
+            "como texto, para que no pierdan nada.",
+            "Encuentra las tablas con líneas y también las que solo tienen las columnas "
+            "alineadas, como muchos extractos del banco. Repasa el resultado: en estas últimas "
+            "alguna columna puede salir junta.",
+            "En un escaneado, usa antes «Reconocer texto».",
+        ),
+        "excel xlsx tabla hoja cálculo números extracto banco csv calc",
     ),
     "edit_images": (
         (
@@ -2003,6 +2022,10 @@ TIPS: list[tuple[str, str]] = [
     (
         "«Traducir» enseña al lado la página en tu idioma, sin enviar el texto a internet.",
         "translate",
+    ),
+    (
+        "«Pasar tablas a Excel» saca las tablas de un PDF con sus números listos para sumar.",
+        "to_excel",
     ),
     (
         "«Pasar a Word» convierte un PDF en un documento de Word para cambiarlo a tu gusto.",

@@ -74,6 +74,7 @@ from app.core import (
     clean_copy,
     combine,
     compress,
+    excel_export,
     export,
     file_work,
     i18n,
@@ -205,6 +206,7 @@ from app.ui.margin_dialog import remember as remember_margin
 from app.ui.margin_dialog import remembered as remembered_margin
 from app.ui.my_data_dialog import MyDataDialog, datum_names, profile_title
 from app.ui.organize_dialogs import (
+    EXCEL,
     IMAGES,
     INTERLEAVE,
     WORD,
@@ -818,6 +820,7 @@ class MainWindow(QMainWindow):
             "scan": lambda: self.scan_document(),
             "export": lambda: self.export_pages(),
             "to_word": lambda: self.export_pages(preset={"what": WORD}),
+            "to_excel": lambda: self.export_pages(preset={"what": EXCEL}),
             "edit_text": self.edit_text,
             "edit_images": self.take_image_tool,
             "redact": lambda: self.cover_data(),
@@ -2521,9 +2524,9 @@ class MainWindow(QMainWindow):
 
     def export_pages(self, choice: dict | None = None, preset: dict | None = None) -> bool:
         """«Exportar»: pages as pictures (PNG or JPG), the text as a text file
-        or a Word document to edit («Pasar a Word» comes with ``preset``
-        choosing Word). Uses the saved file: with changes, offers to save
-        them first."""
+        or a Word document to edit, or its tables as an Excel book («Pasar a
+        Word» and «Pasar tablas a Excel» come with ``preset`` choosing it).
+        Uses the saved file: with changes, offers to save them first."""
         page = self.current_document
         view = self.pdf_view
         if view.page_count == 0 or page.path is None:
@@ -2546,6 +2549,8 @@ class MainWindow(QMainWindow):
             )
             if choice is None and preset and preset.get("what") == WORD:
                 dialog.setWindowTitle(self.tr("Pasar a Word"))
+            elif preset and preset.get("what") == EXCEL:
+                dialog.setWindowTitle(self.tr("Pasar tablas a Excel"))
             if self.export_answer is not None:
                 go_on = self.export_answer(dialog)
                 if go_on and not dialog.pages:
@@ -2565,6 +2570,7 @@ class MainWindow(QMainWindow):
         stem = page.path.stem
         images = choice["what"] == IMAGES
         word = choice["what"] == WORD
+        excel = choice["what"] == EXCEL
         suffix = (
             "" if len(pages) in (1, view.page_count) else f" - {pages_text(pages, self.tr).lower()}"
         )
@@ -2579,6 +2585,17 @@ class MainWindow(QMainWindow):
                 return False
             if target.suffix.lower() != ".docx":
                 target = target.with_name(target.name + ".docx")
+        elif excel:
+            suggested = combine.free_name(page.path.with_name(f"{stem}{suffix}.xlsx"))
+            target = self._export_target(
+                suggested,
+                self.tr("Guardar las tablas como libro de Excel"),
+                self.tr("Libro de Excel (*.xlsx)"),
+            )
+            if target is None:
+                return False
+            if target.suffix.lower() != ".xlsx":
+                target = target.with_name(target.name + ".xlsx")
         elif images:
             names = export.image_names(stem, pages, view.page_count, choice["kind"])
             if len(pages) == 1:
@@ -2606,13 +2623,15 @@ class MainWindow(QMainWindow):
         progress = QProgressDialog(self)
         progress.setWindowTitle(self.tr("Exportar"))
         progress.setCancelButtonText(self.tr("Cancelar"))
-        progress.setRange(0, len(pages) + (1 if word else 0))
+        progress.setRange(0, len(pages) + (1 if word or excel else 0))
         progress.setMinimumDuration(400)
         progress.setWindowModality(Qt.WindowModality.WindowModal)
 
         def step(done: int, total: int) -> bool:
             if word and done >= len(pages):
                 progress.setLabelText(self.tr("Escribiendo el documento de Word…"))
+            elif excel and done >= len(pages):
+                progress.setLabelText(self.tr("Escribiendo el libro de Excel…"))
             else:
                 progress.setLabelText(
                     self.tr("Página {0} de {1}…").format(min(done + 1, len(pages)), len(pages))
@@ -2622,6 +2641,7 @@ class MainWindow(QMainWindow):
             return not progress.wasCanceled()
 
         source = self._source_of(page)
+        tables = 0
         try:
             if images:
                 written = export.export_images(
@@ -2644,9 +2664,18 @@ class MainWindow(QMainWindow):
                     step,
                 )
                 written = [word_file]
+            elif excel:
+                excel_file, tables, empty = excel_export.export_excel(
+                    source, pages, target, progress=step
+                )
+                written = [excel_file]
             else:
                 text_file, empty = export.export_text(source, pages, target, step)
                 written = [text_file]
+        except excel_export.NoTables as nothing:
+            progress.close()
+            self._no_tables(nothing.empty)
+            return False
         except combine.CombineError as error:
             progress.close()
             if not progress.wasCanceled():
@@ -2660,6 +2689,12 @@ class MainWindow(QMainWindow):
             )
         else:
             message = self.tr("Guardado «{0}».").format(written[0].name)
+        if excel:
+            message += " " + (
+                self.tr("Lleva 1 tabla.")
+                if tables == 1
+                else self.tr("Lleva {0} tablas, cada una en su hoja.").format(tables)
+            )
         if empty and word:
             message += " " + self.tr(
                 "{0} no tienen texto: van como imagen. Reconoce el texto antes para "
@@ -2673,9 +2708,21 @@ class MainWindow(QMainWindow):
         if empty and word and self.open_exported:
             # Word opens on top and hides the status bar: say it where it is seen.
             QMessageBox.information(self, self.tr("Pasar a Word"), message)
-        if word and self.open_exported:
+        if (word or excel) and self.open_exported:
             QDesktopServices.openUrl(QUrl.fromLocalFile(str(written[0])))
         return True
+
+    def _no_tables(self, empty: list[int]) -> None:
+        """Say that no table was found, and what to do about it."""
+        text = self.tr(
+            "En esas páginas no hay ninguna tabla que el programa sepa leer. No se ha creado "
+            "ningún archivo."
+        )
+        if empty:
+            text += " " + self.tr(
+                "{0} no tienen texto: son imágenes. Usa antes «Reconocer texto» y vuelve a probar."
+            ).format(pages_text(empty, self.tr))
+        self._show_problem(self.tr("No se han encontrado tablas"), text)
 
     def compress_document(self, level: str | None = None) -> bool:
         """«Comprimir»: a copy of the document that takes less space. Uses

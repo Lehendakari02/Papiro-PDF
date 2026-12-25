@@ -25,6 +25,8 @@ def found(query: str) -> list[str]:
         ("pdf a jpg", "export"),
         ("word a pdf", "open"),
         ("pdf a word", "to_word"),
+        ("pdf a excel", "to_excel"),
+        ("sacar una tabla", "to_excel"),
         ("quitar permisos", "password"),
         ("¿cómo quito la contraseña?", "password"),
         ("añadir texto", "text_box"),

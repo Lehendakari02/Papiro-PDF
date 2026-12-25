@@ -416,11 +416,12 @@ class InsertWhereDialog(QDialog):
 IMAGES = "imagenes"
 TEXT = "texto"
 WORD = "word"
+EXCEL = "excel"
 
 
 class ExportDialog(QDialog):
     """What to take out of the document and which pages. After ``exec()``
-    returns ``Accepted``: ``what`` (IMAGES, TEXT or WORD), ``pages`` (counting
+    returns ``Accepted``: ``what`` (IMAGES, TEXT, WORD or EXCEL), ``pages`` (counting
     from 0), ``kind``, ``resolution`` and ``annotations`` for pictures, and
     ``word_annotations`` and ``keep_pages`` for Word."""
 
@@ -441,7 +442,13 @@ class ExportDialog(QDialog):
         self.as_images = QRadioButton(self.tr("Las páginas como &imagen"))
         self.as_text = QRadioButton(self.tr("El &texto, en un archivo de texto"))
         self.as_word = QRadioButton(self.tr("Un documento de &Word (.docx) para editarlo"))
-        chosen = {TEXT: self.as_text, WORD: self.as_word}.get(remembered.get("what"))
+        self.as_excel = QRadioButton(self.tr("Las &tablas, en un libro de Excel (.xlsx)"))
+        self.as_excel.setToolTip(
+            self.tr("Cada tabla en una hoja, con sus números y fechas listos para sumar y ordenar.")
+        )
+        chosen = {TEXT: self.as_text, WORD: self.as_word, EXCEL: self.as_excel}.get(
+            remembered.get("what")
+        )
         (chosen or self.as_images).setChecked(True)
 
         self.word_annotations_box = QCheckBox(
@@ -532,6 +539,7 @@ class ExportDialog(QDialog):
         what_group.addButton(self.as_images)
         what_group.addButton(self.as_text)
         what_group.addButton(self.as_word)
+        what_group.addButton(self.as_excel)
         pages_group = QButtonGroup(self)
         for button in (self.current_page, self.picked_pages, self.all_pages, self.these_pages):
             pages_group.addButton(button)
@@ -549,6 +557,7 @@ class ExportDialog(QDialog):
         layout.addWidget(self.as_text)
         layout.addWidget(self.as_word)
         layout.addWidget(self.word_options)
+        layout.addWidget(self.as_excel)
         layout.addSpacing(8)
         layout.addWidget(QLabel(self.tr("¿De qué páginas?")))
         layout.addLayout(pages_grid)
@@ -559,6 +568,8 @@ class ExportDialog(QDialog):
     def what(self) -> str:
         if self.as_word.isChecked():
             return WORD
+        if self.as_excel.isChecked():
+            return EXCEL
         return TEXT if self.as_text.isChecked() else IMAGES
 
     @property

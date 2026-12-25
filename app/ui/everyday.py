@@ -277,6 +277,11 @@ REQUESTS = {
         "pdf a jpg; pasar pdf a jpg; convertir pdf a jpg; pdf a imagen; pdf a png; pdf a foto; "
         "convertir pdf a imagen; guardar como imagen; pdf a texto; pdf a txt; convertir pdf",
     ),
+    "to_excel": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "pdf a excel; pasar pdf a excel; convertir pdf a excel; copiar una tabla; sacar una tabla; "
+        "extraer tablas; pasar una tabla a excel; extracto del banco a excel",
+    ),
     "to_word": QT_TRANSLATE_NOOP(
         "Everyday",
         "pdf a word; pasar pdf a word; convertir pdf a word; convertir a word; convertir pdf; "

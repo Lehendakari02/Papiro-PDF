@@ -864,6 +864,10 @@ msgid "Abre el PDF y elige «Pasar a Word» (en Organizar, en «Convertir»)."
 msgstr "Open the PDF and choose “Convert to Word” (in Organize, under “Convert”)."
 
 #: app/ui/help_topics.py
+msgid "Abre el PDF y elige «Pasar tablas a Excel» (en Organizar, en «Convertir»)."
+msgstr "Open the PDF and choose “Tables to Excel” (in Organize, under “Convert”)."
+
+#: app/ui/help_topics.py
 msgid "Abre el programa otra vez: vuelven tus pestañas, cada una en su página."
 msgstr "Open the program again: your tabs come back, each on its page."
 
@@ -2144,6 +2148,14 @@ msgstr "Each page gets bigger or smaller, without being distorted, and is centre
 #: app/ui/series_dialog.py
 msgid "Cada sitio tiene ya su columna. Revísalo y pulsa «Crear»."
 msgstr "Each place already has its column. Check it and press “Create”."
+
+#: app/ui/organize_dialogs.py
+msgid "Cada tabla en una hoja, con sus números y fechas listos para sumar y ordenar."
+msgstr "Each table on its own sheet, with its numbers and dates ready to add up and sort."
+
+#: app/ui/help_topics.py
+msgid "Cada tabla va en una hoja. Una que sigue en la página siguiente sale entera en la misma, con sus títulos una sola vez."
+msgstr "Each table goes on a sheet. One that goes on in the next page comes out whole on the same sheet, with its headings only once."
 
 #: app/ui/main_window.py
 msgid "Cada uno está en su misma carpeta, como «…-firmado.pdf»."
@@ -4383,6 +4395,10 @@ msgid "Elige otro nombre"
 msgstr "Choose another name"
 
 #: app/ui/help_topics.py
+msgid "Elige qué páginas y pulsa «Exportar». El libro se abre en Excel (o en el programa que abra los .xlsx)."
+msgstr "Choose which pages and press “Export”. The workbook opens in Excel (or in the program that opens .xlsx files)."
+
+#: app/ui/help_topics.py
 msgid "Elige qué páginas: la que lees, las elegidas, todas o las que escribas."
 msgstr "Choose which pages: the one you are reading, the chosen ones, all of them or the ones you type."
 
@@ -4523,6 +4539,10 @@ msgid "En el menú Ver, pulsa «Girar vista»: las páginas se giran solo en la 
 msgstr "In the View menu, press “Rotate view”: the pages are turned on the screen only."
 
 #: app/ui/main_window.py
+msgid "En esas páginas no hay ninguna tabla que el programa sepa leer. No se ha creado ningún archivo."
+msgstr "There is no table on those pages that the program can read. No file has been created."
+
+#: app/ui/main_window.py
 msgid "En esta página no hay imágenes que se puedan cambiar (puede que formen parte de un dibujo)."
 msgstr "On this page there are no images that can be changed (they may be part of a drawing)."
 
@@ -4613,6 +4633,10 @@ msgstr "In a document signed with a certificate, putting them makes the signatur
 #: app/ui/help_topics.py
 msgid "En un escaneado, reconocer antes el texto («Reconocer texto») hace que cada campo tome el nombre que pone al lado."
 msgstr "In a scanned document, recognising the text first (“Recognize text”) makes each field take the name written beside it."
+
+#: app/ui/help_topics.py
+msgid "En un escaneado, usa antes «Reconocer texto»."
+msgstr "In a scan, use “Recognize text” first."
 
 #: app/ui/help_topics.py
 msgid "En un Mac, abre tu archivo .p12 o .pfx con doble clic para guardar el certificado en el Llavero."
@@ -4706,6 +4730,10 @@ msgstr "A small bar appears above it: bigger or smaller letters (A+, A−), bold
 #: app/ui/help_topics.py
 msgid "encontrar texto"
 msgstr "find text"
+
+#: app/ui/help_topics.py
+msgid "Encuentra las tablas con líneas y también las que solo tienen las columnas alineadas, como muchos extractos del banco. Repasa el resultado: en estas últimas alguna columna puede salir junta."
+msgstr "It finds tables with lines and also those with only their columns lined up, as many bank statements. Check the result: in the latter some columns may come out together."
 
 #: app/ui/help_topics.py
 msgid "Encuentra palabras partidas con guion al final de línea y frases que pasan a la línea o a la página siguiente."
@@ -5004,6 +5032,10 @@ msgstr "Write, draw or add pictures with the tools in Annotate."
 #: app/ui/main_window.py
 msgid "Escribiendo el documento de Word…"
 msgstr "Writing the Word document…"
+
+#: app/ui/main_window.py
+msgid "Escribiendo el libro de Excel…"
+msgstr "Writing the Excel workbook…"
 
 #: app/ui/keys_tab.py
 msgid "Escribiendo sobre la página: -> o --> da →, <- da ←, <-> da ↔, => da ⇒ y <=> da ⇔. Ctrl+Z justo después lo deja como se tecleó."
@@ -5380,6 +5412,15 @@ msgstr "Basque"
 #: app/ui/help_topics.py
 msgid "excel csv tabla lista clientes combinar correspondencia lote masivo varios plantilla carta circular recibos certificados diplomas serie"
 msgstr "excel csv table list customers mail merge batch bulk several template letter circular receipts certificates diplomas series"
+
+#: app/ui/help_topics.py
+msgid "excel xlsx tabla hoja cálculo números extracto banco csv calc"
+msgstr "excel xlsx table spreadsheet numbers bank statement csv calc"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "excel xlsx tabla tablas hoja de cálculo números sumar columnas filas extracto banco libreoffice calc csv"
+msgstr "excel xlsx table tables spreadsheet numbers add up sum columns rows bank statement libreoffice calc csv"
 
 #: app/ui/xfa_banner.py
 msgid "Explica qué formularios son estos y cómo rellenarlos"
@@ -6080,6 +6121,10 @@ msgstr "Save the page as an image"
 msgid "Guardar las páginas como"
 msgstr "Save the pages as"
 
+#: app/ui/main_window.py
+msgid "Guardar las tablas como libro de Excel"
+msgstr "Save the tables as an Excel workbook"
+
 #: app/ui/attachments_dialog.py
 msgid "Guardar los archivos elegidos en el ordenador"
 msgstr "Save the chosen files on the computer"
@@ -6095,8 +6140,8 @@ msgstr "save pdf; save changes"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "Guardar páginas como imagen, como texto o como documento de Word"
-msgstr "Save pages as images, as text or as a Word document"
+msgid "Guardar páginas como imagen, como texto, como Word o sus tablas en Excel"
+msgstr "Save pages as pictures, as text, as Word or their tables in Excel"
 
 #: app/ui/settings_dialog.py
 msgid "Guardar siempre, sin preguntar"
@@ -6859,6 +6904,10 @@ msgstr "The “Document folder” searches all the PDFs of a folder at once."
 msgid "La última primero: para impresoras que dejan las hojas boca arriba"
 msgstr "The last one first: for printers that leave the sheets face up"
 
+#: app/ui/organize_dialogs.py
+msgid "Las &tablas, en un libro de Excel (.xlsx)"
+msgstr "The &tables, in an Excel workbook (.xlsx)"
+
 #: app/ui/help_topics.py
 msgid "Las casillas se marcan con un clic; los desplegables enseñan sus opciones."
 msgstr "Checkboxes are ticked with a click; drop-down lists show their options."
@@ -7110,6 +7159,10 @@ msgstr "open book double widescreen"
 msgid "libro de Excel"
 msgstr "Excel workbook"
 
+#: app/ui/main_window.py
+msgid "Libro de Excel (*.xlsx)"
+msgstr "Excel workbook (*.xlsx)"
+
 #: app/core/other_formats.py
 msgid "libro electrónico"
 msgstr "e-book"
@@ -7156,6 +7209,14 @@ msgstr "Ready to send: “{0}” ({1})."
 #: app/ui/main_window.py
 msgid "Llave { }"
 msgstr "Brace { }"
+
+#: app/ui/main_window.py
+msgid "Lleva 1 tabla."
+msgstr "It has 1 table."
+
+#: app/ui/main_window.py
+msgid "Lleva {0} tablas, cada una en su hoja."
+msgstr "It has {0} tables, each on its own sheet."
 
 #: app/ui/settings_dialog.py
 msgid "Lo averigua solo, página a página"
@@ -7320,6 +7381,10 @@ msgstr "Scans are read in Spanish, English, Catalan, Basque or Galician."
 #: app/ui/help_topics.py
 msgid "Los idiomas descargados se pueden borrar en Ajustes → General → Traducir."
 msgstr "Downloaded languages can be deleted in Settings → General → Translate."
+
+#: app/ui/help_topics.py
+msgid "Los importes, porcentajes y fechas salen como números y fechas de Excel, listos para sumar y ordenar. Los códigos con ceros delante y los números de cuenta se quedan como texto, para que no pierdan nada."
+msgstr "Amounts, percentages and dates come out as Excel numbers and dates, ready to add up and sort. Codes with zeros in front and account numbers stay as text, so that they lose nothing."
 
 #: app/ui/crop_dialog.py
 msgid "Los márgenes &blancos (hasta lo impreso)"
@@ -8209,6 +8274,10 @@ msgid "No se han encontrado huecos. Pon los campos a mano: elige en la barra qu�
 msgstr "No blanks were found. Put the fields by hand: choose in the bar what it is and click where it goes."
 
 #: app/ui/main_window.py
+msgid "No se han encontrado tablas"
+msgstr "No tables found"
+
+#: app/ui/main_window.py
 msgid "No se han encontrado {0} de los documentos de la última vez."
 msgstr "{0} of the documents from last time have not been found."
 
@@ -8979,6 +9048,16 @@ msgstr "Convert to Word"
 msgid "pasar mover otro documento pestaña"
 msgstr "pass move another document tab"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+#: app/ui/main_window.py
+msgid "Pasar tablas a Excel"
+msgstr "Tables to Excel"
+
+#: app/ui/everyday.py
+msgid "pdf a excel; pasar pdf a excel; convertir pdf a excel; copiar una tabla; sacar una tabla; extraer tablas; pasar una tabla a excel; extracto del banco a excel"
+msgstr "pdf to excel; convert pdf to excel; copy a table; extract tables; get a table out; table to excel; bank statement to excel"
+
 #: app/ui/everyday.py
 msgid "pdf a jpg; pasar pdf a jpg; convertir pdf a jpg; pdf a imagen; pdf a png; pdf a foto; convertir pdf a imagen; guardar como imagen; pdf a texto; pdf a txt; convertir pdf"
 msgstr "pdf to jpg; convert pdf to jpg; pdf to image; pdf to png; pdf to photo; pdf to picture; convert pdf to image; save as image; pdf to text; pdf to txt; convert pdf"
@@ -9000,8 +9079,8 @@ msgid "PDF e imágenes (*.pdf {0});;PDF (*.pdf);;Imágenes ({0})"
 msgstr "PDFs and images (*.pdf {0});;PDF (*.pdf);;Images ({0})"
 
 #: app/ui/features.py
-msgid "PDF en blanco, de foto a PDF, escanear, exportar y pasar a Word"
-msgstr "Blank PDF, photo to PDF, scan, export and convert to Word"
+msgid "PDF en blanco, de foto a PDF, escanear, exportar y pasar a Word o a Excel"
+msgstr "Blank PDF, photo to PDF, scan, export and convert to Word or Excel"
 
 #: app/ui/main_window.py
 msgid "PDF escaneado con 1 página: «{0}»."
@@ -9632,8 +9711,8 @@ msgid "Pulsa «Exportar» y elige dónde guardarlo. El documento se abre en Word
 msgstr "Press “Export” and choose where to save it. The document opens in Word (or the program that opens .docx files) for editing."
 
 #: app/ui/help_topics.py
-msgid "Pulsa «Exportar» y elige: las páginas como imagen (PNG o JPG), el texto en un archivo .txt o un documento de Word para editarlo."
-msgstr "Press “Export” and choose: the pages as images (PNG or JPG), the text in a .txt file or a Word document to edit."
+msgid "Pulsa «Exportar» y elige: las páginas como imagen (PNG o JPG), el texto en un archivo .txt, un documento de Word para editarlo o sus tablas en Excel."
+msgstr "Press “Export” and choose: the pages as pictures (PNG or JPG), the text in a .txt file, a Word document to edit it or its tables in Excel."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Firmar con certificado» y haz clic donde quieres el recuadro de la firma (si el documento trae un hueco de firma, haz clic dentro)."
@@ -9850,6 +9929,7 @@ msgstr "Page or section"
 msgid "página rayas cuadrícula"
 msgstr "page lines grid"
 
+#: app/core/excel_export.py
 #: app/ui/compare_window.py
 #: app/ui/main_window.py
 #: app/ui/page_marks_dialog.py
@@ -9959,6 +10039,10 @@ msgstr "Pages and font"
 #: app/ui/main_window.py
 msgid "Páginas {0}"
 msgstr "Pages {0}"
+
+#: app/core/excel_export.py
+msgid "Páginas {0}-{1}"
+msgstr "Pages {0}-{1}"
 
 #: app/ui/properties_dialog.py
 #: app/ui/scan_dialog.py
@@ -10645,6 +10729,11 @@ msgstr "Get everything underlined and annotated as a PDF or a Word file, page by
 #: app/ui/help_topics.py
 msgid "Sacar las páginas elegidas a un documento nuevo"
 msgstr "Take the chosen pages out to a new document"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Sacar las tablas del PDF a un libro de Excel, con sus números listos para sumar"
+msgstr "Take the tables of the PDF to an Excel workbook, with their numbers ready to add up"
 
 #: app/ui/side_panel.py
 msgid "Sacar un nivel"
@@ -13049,6 +13138,10 @@ msgid "{0} no tienen texto: son imágenes. Reconoce el texto antes de exportarlo
 msgstr "{0} have no text: they are images. Recognize the text before exporting it."
 
 #: app/ui/main_window.py
+msgid "{0} no tienen texto: son imágenes. Usa antes «Reconocer texto» y vuelve a probar."
+msgstr "{0} have no text: they are pictures. Use “Recognize text” first and try again."
+
+#: app/ui/main_window.py
 msgid "{0} no tienen texto: van como imagen. Reconoce el texto antes para poder editarlas."
 msgstr "{0} have no text: they go in as pictures. Recognize the text first to be able to edit them."
 
@@ -13207,6 +13300,10 @@ msgstr "“Hide annotations” only changes what you see: what you save still ha
 #: app/ui/help_topics.py
 msgid "«Pasar a Word» convierte un PDF en un documento de Word para cambiarlo a tu gusto."
 msgstr "“Convert to Word” turns a PDF into a Word document you can change as you like."
+
+#: app/ui/help_topics.py
+msgid "«Pasar tablas a Excel» saca las tablas de un PDF con sus números listos para sumar."
+msgstr "“Tables to Excel” takes the tables out of a PDF with their numbers ready to add up."
 
 #: app/ui/help_topics.py
 msgid "«Probar» deja de crear y te deja rellenarlo para ver cómo queda; vuelve con «Crear formulario»."
