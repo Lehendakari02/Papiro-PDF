@@ -22,6 +22,10 @@ msgstr " (Adoberen XFA inprimakia)"
 msgid " (no se puede cambiar)"
 msgstr " (ezin da aldatu)"
 
+#: app/ui/link_dialog.py
+msgid " de {0}"
+msgstr " / {0}"
+
 #: app/ui/organize_dialogs.py
 msgid " páginas"
 msgstr " orrialde"
@@ -542,6 +546,10 @@ msgstr "(utzi dagoen bezala)"
 msgid "(detectado)"
 msgstr "(detektatua)"
 
+#: app/ui/link_dialog.py
+msgid "(elige un apartado del índice)"
+msgstr "(aukeratu aurkibideko atal bat)"
+
 #: app/ui/spelling.py
 msgid "(Sin sugerencias)"
 msgstr "(Iradokizunik ez)"
@@ -690,6 +698,18 @@ msgstr "Ezkerrean emaitzen zerrenda ateratzen da, bakoitzaren esaldiarekin: klik
 #: app/ui/margin_dialog.py
 msgid "A los dos lados"
 msgstr "Bi aldeetan"
+
+#: app/ui/link_dialog.py
+msgid "A otra página de este documento"
+msgstr "Dokumentu honetako beste orrialde batera"
+
+#: app/ui/link_dialog.py
+msgid "A otro documento"
+msgstr "Beste dokumentu batera"
+
+#: app/ui/link_dialog.py
+msgid "A una web o un correo"
+msgstr "Webgune edo posta batera"
 
 #: app/ui/main_window.py
 msgid "A&justes…"
@@ -899,6 +919,10 @@ msgstr "Ireki &azkenak"
 msgid "Abrir el archivo con su programa (Intro)"
 msgstr "Ireki fitxategia bere programarekin (Sartu)"
 
+#: app/ui/pdf_view.py
+msgid "Abrir el enlace"
+msgstr "Ireki esteka"
+
 #: app/ui/xfa_banner.py
 msgid "Abrir en Adobe Reader"
 msgstr "Ireki Adobe Readerren"
@@ -1081,10 +1105,6 @@ msgstr "Administratzaile bakarra, kudeatzailea…"
 #: app/ui/xfa_banner.py
 msgid "Adobe Acrobat Reader es gratuito."
 msgstr "Adobe Acrobat Reader doakoa da."
-
-#: app/ui/help_topics.py
-msgid "Adobe respeta estos enlaces; los navegadores (Edge, Chrome) suelen bloquearlos."
-msgstr "Adobek esteka hauek errespetatzen ditu; nabigatzaileek (Edge, Chrome) blokeatu egin ohi dituzte."
 
 #: app/ui/keys_tab.py
 msgid "Ahora es de «{0}»: si la pones aquí, se le quita."
@@ -1884,6 +1904,10 @@ msgstr "Eskuineko botoia gainean: aukeratu nola idazten den, «Gehitu hiztegira�
 msgid "Botón derecho sobre un color → «Ponerle nombre a este color…»."
 msgstr "Eskuineko botoia kolore baten gainean → «Jarri izena kolore honi…»."
 
+#: app/ui/help_topics.py
+msgid "Botón derecho sobre un enlace, también sobre los que ya traía el PDF: abrirlo, copiar la dirección, cambiarlo o quitarlo."
+msgstr "Eskuineko botoia esteka baten gainean, baita PDFak lehendik zekartzanetan ere: ireki, helbidea kopiatu, aldatu edo kendu."
+
 #: app/ui/help_window.py
 msgid "Bueno saber"
 msgstr "Jakitea ona da"
@@ -2140,6 +2164,14 @@ msgstr "Aldatu modua: irakurri, oharrak hartu, sinatu, antolatu"
 #: app/ui/properties_dialog.py
 msgid "Cambiar el documento:"
 msgstr "Aldatu dokumentua:"
+
+#: app/ui/link_dialog.py
+msgid "Cambiar el enlace"
+msgstr "Aldatu esteka"
+
+#: app/ui/pdf_view.py
+msgid "Cambiar el enlace…"
+msgstr "Aldatu esteka…"
 
 #: app/ui/command_palette.py
 msgid "Cambiar el idioma, el aspecto, las teclas, el guardado…"
@@ -2656,6 +2688,10 @@ msgstr "Nire &azpimarrekin eta orrialdean idatzitako testuekin"
 msgid "Con mucho zoom solo se dibuja lo que se ve, así que sigue yendo fluido."
 msgstr "Zoom handiarekin ikusten dena bakarrik marrazten da, beraz arin doa."
 
+#: app/ui/help_topics.py
+msgid "Con otro documento: elígelo (de los abiertos, de la Carpeta de documentos u otro) y, si lo sabes, el sitio («3.2», «capítulo II»). Se abre al lado: ajusta el sitio y pulsa «Enlazar aquí»."
+msgstr "Beste dokumentu batekin: aukeratu (irekitakoetatik, Dokumentuen karpetatik edo beste bat) eta, badakizu, lekua («3.2», «II. kapitulua»). Alboan irekitzen da: doitu lekua eta sakatu «Estekatu hemen»."
+
 #: app/ui/main_window.py
 msgid "Con remates (como Times)"
 msgstr "Serifekin (Times bezala)"
@@ -2845,6 +2881,10 @@ msgstr "Kopiatu errore-txostena"
 #: app/ui/pdf_view.py
 msgid "Copiar la anotación"
 msgstr "Kopiatu oharra"
+
+#: app/ui/pdf_view.py
+msgid "Copiar la dirección"
+msgstr "Kopiatu helbidea"
 
 #: app/ui/main_window.py
 msgid "Copiar la ruta del archivo"
@@ -3460,6 +3500,10 @@ msgstr "desberdintasunak aldaketak bertsioak lege aldatua"
 msgid "Dirección"
 msgstr "Helbidea"
 
+#: app/ui/link_dialog.py
+msgid "Dirección de la web o del correo"
+msgstr "Webgunearen edo postaren helbidea"
+
 #: app/ui/page_marks_dialog.py
 msgid "Dirección:"
 msgstr "Helbidea:"
@@ -3918,10 +3962,6 @@ msgid "El ordenador no tiene un programa para abrir «{0}». Guárdalo con «Gua
 msgstr "Ordenagailuak ez du «{0}» irekitzeko programarik. Gorde «Gorde…» aukerarekin eta ireki karpetatik."
 
 #: app/ui/help_topics.py
-msgid "El otro documento se abre al lado: ajusta el sitio y pulsa «Enlazar aquí»."
-msgstr "Beste dokumentua ondoan irekitzen da: doitu lekua eta sakatu «Estekatu hemen»."
-
-#: app/ui/help_topics.py
 msgid "El papel blanco se quita solo. Ponle un nombre y pulsa «Guardar»."
 msgstr "Paper zuria berez kentzen da. Jarri izen bat eta sakatu «Gorde»."
 
@@ -4118,6 +4158,10 @@ msgstr "Aukeratu, mugitu eta aldatu jarri duzuna"
 msgid "Elegir, mover y cambiar los campos (Esc)"
 msgstr "Aukeratu, mugitu eta aldatu eremuak (Esc)"
 
+#: app/ui/help_topics.py
+msgid "Elige a dónde llevan: a una web o un correo (escribe la dirección), a otra página de este documento, o a otro documento."
+msgstr "Aukeratu nora daramaten: webgune edo posta batera (idatzi helbidea), dokumentu honetako beste orrialde batera, edo beste dokumentu batera."
+
 #: app/ui/main_window.py
 msgid "Elige antes un campo haciendo clic en él."
 msgstr "Aukeratu lehenago eremu bat haren gainean klik eginez."
@@ -4153,10 +4197,6 @@ msgstr "Aukeratu zein ziurtagirirekin sinatu nahi duzun. Mac-ak baimena edo pasa
 #: app/ui/sign_dialog.py
 msgid "Elige el certificado con el que quieres firmar. Si está protegido, Windows te pedirá su contraseña o PIN; el programa nunca la ve."
 msgstr "Aukeratu sinatzeko erabili nahi duzun ziurtagiria. Babestuta badago, Windows-ek bere pasahitza edo PINa eskatuko dizu; programak ez du inoiz ikusten."
-
-#: app/ui/help_topics.py
-msgid "Elige el documento (de los abiertos, de la Carpeta de documentos u otro) y, si lo sabes, el sitio («3.2», «capítulo II»)."
-msgstr "Aukeratu dokumentua (irekitakoetatik, Dokumentuen karpetatik edo beste bat) eta, badakizu, lekua («3.2», «capítulo II»)."
 
 #: app/ui/help_topics.py
 msgid "Elige el escáner y de dónde salen las hojas: el cristal (una hoja cada vez) o el alimentador (todas seguidas, por una cara o por las dos)."
@@ -4572,24 +4612,24 @@ msgstr "esteka estekak link hiperesteka web orria internet sakatu atzera itzuli"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "enlace enlazar vincular otro documento artículo ley ir a remitir referencia"
-msgstr "esteka estekatu lotu beste dokumentu artikulu lege joan igorri erreferentzia"
+msgid "enlace enlazar vincular web internet correo página otro documento artículo ley ir a remitir referencia hipervínculo url link"
+msgstr "esteka estekatu lotu web internet posta orrialdea beste dokumentua artikulua legea joan erreferentzia hiperesteka url link"
 
 #: app/ui/main_window.py
 msgid "Enlace hecho: lleva a {0}, página {1}."
 msgstr "Esteka eginda: {0}(e)ra darama, {1}. orrialdera."
 
+#: app/ui/main_window.py
+msgid "Enlace hecho: lleva a {0}."
+msgstr "Esteka eginda: hona darama: {0}."
+
 #: app/ui/help_topics.py
-msgid "enlace vínculo otro documento"
-msgstr "esteka lotura beste dokumentu"
+msgid "enlace vínculo otro documento dirección quitar cambiar"
+msgstr "esteka lotura beste dokumentua helbidea kendu aldatu"
 
 #: app/ui/link_dialog.py
-msgid "Enlazar a otro documento"
-msgstr "Estekatu beste dokumentu batera"
-
-#: app/ui/pdf_view.py
-msgid "Enlazar a otro documento…"
-msgstr "Estekatu beste dokumentu batera…"
+msgid "Enlazar"
+msgstr "Estekatu"
 
 #: app/ui/side_by_side.py
 msgid "Enlazar aquí"
@@ -4775,6 +4815,10 @@ msgstr "Idatzi orrialdearen gainean joango den testua…"
 #: app/ui/help_topics.py
 msgid "Escribe en la casilla «Buscar» de arriba."
 msgstr "Idatzi goiko «Bilatu» laukian."
+
+#: app/ui/link_dialog.py
+msgid "Escribe la dirección de una web o de un correo."
+msgstr "Idatzi webgune baten edo posta baten helbidea."
 
 #: app/ui/note_panel.py
 msgid "Escribe la nota…"
@@ -5716,6 +5760,10 @@ msgstr "Lodiera"
 #: app/ui/main_window.py
 msgid "Grueso"
 msgstr "Lodia"
+
+#: app/ui/main_window.py
+msgid "Guarda antes este documento: el enlace cuenta desde su carpeta."
+msgstr "Gorde lehenago dokumentu hau: esteka bere karpetatik kontatzen da."
 
 #: app/ui/help_topics.py
 msgid "Guarda el documento."
@@ -7137,6 +7185,10 @@ msgid "Los documentos se abren ajustados al ancho, pero nunca a más del 125 %, 
 msgstr "Dokumentuak zabalerara doituta irekitzen dira, baina inoiz ez % 125 baino gehiagora, eroso irakur daitezen."
 
 #: app/ui/help_topics.py
+msgid "Los enlaces a webs y a páginas funcionan en cualquier lector. Los que van a otro documento, en Adobe; los navegadores (Edge, Chrome) suelen bloquearlos."
+msgstr "Webguneetarako eta orrialdeetarako estekek edozein irakurgailutan funtzionatzen dute. Beste dokumentu baterakoek, Adoben; nabigatzaileek (Edge, Chrome) blokeatu egin ohi dituzte."
+
+#: app/ui/help_topics.py
 msgid "Los escaneados en inglés (cartas, contratos, facturas) se leen en inglés."
 msgstr "Ingelesezko eskaneatuak (gutunak, kontratuak, fakturak) ingelesez irakurtzen dira."
 
@@ -8346,6 +8398,10 @@ msgstr "Zenbakiak eta ur-marka"
 msgid "o arrastra un PDF hasta esta ventana"
 msgstr "edo arrastatu PDF bat leiho honetara"
 
+#: app/ui/link_dialog.py
+msgid "O un apartado:"
+msgstr "Edo atal bat:"
+
 #: app/ui/field_dialog.py
 msgid "O&pciones:"
 msgstr "A&ukerak:"
@@ -8691,6 +8747,10 @@ msgstr "{0} → {1} itzultzeko, behin bakarrik deskargatu behar da ({2}). Gero i
 msgid "Para un escáner que solo lee una cara: escanea las de delante, da la vuelta al montón y escanea las de detrás en el mismo documento."
 msgstr "Alde bakarra irakurtzen duen eskaner baterako: eskaneatu aurrekoak, eman buelta pilari eta eskaneatu atzekoak dokumentu berean."
 
+#: app/ui/main_window.py
+msgid "Para un sitio de este mismo documento, elige «A otra página»."
+msgstr "Dokumentu honetako leku baterako, aukeratu «Beste orrialde batera»."
+
 #: app/ui/help_topics.py
 msgid "Para una carta sin campos, escribe en el texto el nombre de la columna entre llaves: {Nombre}, {Dirección}. Se puede hacer en Word antes de guardarlo como PDF, o aquí con «Escribir». Las marcas de «Combinar correspondencia» de Word («Nombre») también sirven."
 msgstr "Eremurik gabeko gutun baterako, idatzi testuan zutabearen izena giltzen artean: {Izena}, {Helbidea}. Word-en egin daiteke PDF gisa gorde aurretik, edo hemen «Idatzi» aukerarekin. Word-eko «Gutun-konbinazioa» markek («Izena») ere balio dute."
@@ -8897,6 +8957,10 @@ msgstr "iruzkina jarri; iruzkina gehitu; oharra gehitu; oharra jarri; iruzkindu;
 #: app/ui/everyday.py
 msgid "poner contraseña; quitar contraseña; proteger pdf; proteger con contraseña; bloquear pdf; desbloquear pdf; desproteger pdf; quitar permisos; quitar restricciones; quitar protección; pdf protegido; no me deja imprimir; no me deja copiar"
 msgstr "pasahitza jarri; pasahitza kendu; pdf-a babestu; pasahitzarekin babestu; pdf-a blokeatu; pdf-a desblokeatu; pdf-aren babesa kendu; baimenak kendu; murrizketak kendu; babesa kendu; pdf babestua; ez dit inprimatzen uzten; ez dit kopiatzen uzten"
+
+#: app/ui/everyday.py
+msgid "poner enlace; añadir enlace; insertar enlace; crear enlace; enlace a una web; enlace a una página; quitar enlace; cambiar enlace; poner un link; hipervínculo"
+msgstr "esteka jarri; esteka gehitu; esteka txertatu; esteka sortu; webgune baterako esteka; orrialde baterako esteka; esteka kendu; esteka aldatu; linka jarri; hiperesteka"
 
 #: app/ui/keys_tab.py
 msgid "Poner esta"
@@ -9622,6 +9686,10 @@ msgstr "{página}. orrialdea"
 msgid "Página {página} de {total}"
 msgstr "{página}/{total}. orrialdea"
 
+#: app/ui/link_dialog.py
+msgid "Página:"
+msgstr "Orrialdea:"
+
 #: app/ui/print_dialog.py
 msgid "Páginas"
 msgstr "Orrialdeak"
@@ -9800,6 +9868,10 @@ msgstr "Kendu aukeratutako eremua (Supr)"
 #: app/ui/main_window.py
 msgid "Quitar el documento de la derecha, sin cerrarlo"
 msgstr "Kendu eskuineko dokumentua, itxi gabe"
+
+#: app/ui/pdf_view.py
+msgid "Quitar el enlace"
+msgstr "Kendu esteka"
 
 #: app/ui/signature_dialog.py
 msgid "Quitar el fondo (el papel)"
@@ -10809,12 +10881,12 @@ msgid "Si dijiste «No guardar» con prisa, aún puedes recuperarlo."
 msgstr "«Ez gorde» presaka esan bazenuen, oraindik berreskura dezakezu."
 
 #: app/ui/help_topics.py
-msgid "Si el archivo está ocupado (otro programa, OneDrive…), avisa y no pierdes nada."
-msgstr "Fitxategia okupatuta badago (beste programa bat, OneDrive…), abisatzen du eta ez duzu ezer galtzen."
+msgid "Si el archivo de otro documento se ha movido, el programa lo busca o te pregunta dónde está y corrige todos los enlaces a él."
+msgstr "Beste dokumentu baten fitxategia lekuz aldatu bada, programak bilatu egiten du edo non dagoen galdetzen dizu, eta harako esteka guztiak zuzentzen ditu."
 
 #: app/ui/help_topics.py
-msgid "Si el archivo se ha movido, el programa lo busca o te pregunta dónde está y corrige todos los enlaces a él."
-msgstr "Fitxategia mugitu bada, programak bilatzen du edo non dagoen galdetzen dizu eta harako esteka guztiak zuzentzen ditu."
+msgid "Si el archivo está ocupado (otro programa, OneDrive…), avisa y no pierdes nada."
+msgstr "Fitxategia okupatuta badago (beste programa bat, OneDrive…), abisatzen du eta ez duzu ezer galtzen."
 
 #: app/ui/help_topics.py
 msgid "Si el documento está escaneado, arriba sale una franja con «Reconocer texto». Púlsala (o el botón del modo Anotar)."
@@ -11203,6 +11275,10 @@ msgstr "Azpimarrak eta nabarmentzeak"
 #: app/ui/pdf_view.py
 msgid "Subrayar"
 msgstr "Azpimarratu"
+
+#: app/ui/link_dialog.py
+msgid "Subrayar las palabras en azul, para que se vea que enlazan"
+msgstr "Azpimarratu hitzak urdinez, estekak direla ikus dadin"
 
 #: app/ui/text_editor.py
 msgid "Subrayar lo seleccionado"
@@ -11810,8 +11886,8 @@ msgid "Un botón pequeño para quien quiera ayudar al proyecto. Sigue en Menú �
 msgstr "Botoi txiki bat proiektuari lagundu nahi dionarentzat. Menua → Laguntza atalean jarraitzen du hemendik kentzen baduzu ere"
 
 #: app/ui/help_topics.py
-msgid "Un clic en el enlace abre el otro documento al lado, en ese sitio."
-msgstr "Estekan klik eginez gero, beste dokumentua ondoan irekitzen da, leku horretan."
+msgid "Un clic en el enlace abre la web en el navegador, va a la página, o abre el otro documento al lado, en ese sitio."
+msgstr "Estekan klik eginda, webgunea nabigatzailean irekitzen da, orrialdera joaten da, edo beste dokumentua alboan irekitzen da, leku horretan."
 
 #: app/ui/help_topics.py
 msgid "Un clic en un apartado te lleva allí."
@@ -11852,10 +11928,6 @@ msgstr "Eskaneatutako dokumentu batek lehenago «Ezagutu testua» behar du."
 #: app/ui/help_topics.py
 msgid "Un enlace a una web se abre en tu navegador, y uno a un correo, en tu programa de correo. Al pasar el ratón ves a dónde lleva de verdad."
 msgstr "Webgune baterako esteka zure nabigatzailean irekitzen da, eta helbide elektroniko baterakoa, zure posta-programan. Sagua gainetik pasatzean, benetan nora daraman ikusten duzu."
-
-#: app/ui/main_window.py
-msgid "Un enlace lleva a otro documento: elige uno distinto de este."
-msgstr "Esteka batek beste dokumentu batera eramaten du: aukeratu hau ez den bat."
 
 #: app/ui/help_topics.py
 msgid "Un enlace puede abrir otro PDF justo en la página o el apartado que citas."
@@ -11975,8 +12047,8 @@ msgstr "Orrialde eskaneatu batek ez du testurik: erabili lehenik «Ezagutu testu
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "Unas palabras que llevan al sitio exacto de otro documento"
-msgstr "Beste dokumentu baten leku zehatzera eramaten duten hitz batzuk"
+msgid "Unas palabras que llevan a una web, a un correo, a otra página o a otro documento"
+msgstr "Webgune batera, posta batera, beste orrialde batera edo beste dokumentu batera daramaten hitzak"
 
 #: app/ui/main_window.py
 msgid "Unido"
@@ -12426,6 +12498,10 @@ msgstr "word docx bihurtu editatu editagarria office dokumentua aldatu testua es
 #: app/ui/help_topics.py
 msgid "word docx convertir editar editable office documento cambiar texto libreoffice"
 msgstr "word docx bihurtu editatu editagarria office dokumentua aldatu testua libreoffice"
+
+#: app/ui/link_dialog.py
+msgid "www.ejemplo.es o nombre@ejemplo.es"
+msgstr "www.adibidea.eus edo izena@adibidea.eus"
 
 #: app/ui/help_topics.py
 msgid "xfa livecycle adobe please wait espere formulario vacío en blanco no se ve hacienda seguridad social sede electrónica no puedo rellenar"
@@ -13035,8 +13111,8 @@ msgid "· «{0}»: tiene contraseña (ábrelo antes en el programa)."
 msgstr "· «{0}»: pasahitza du (ireki lehenago programan)."
 
 #: app/ui/link_dialog.py
-msgid "¿A qué documento lleva «{0}»?"
-msgstr "Zein dokumentutara eramaten du «{0}»?"
+msgid "¿A dónde lleva «{0}»?"
+msgstr "Nora darama «{0}» estekak?"
 
 #: app/ui/mail_dialog.py
 msgid "¿Con qué correo escribes?"

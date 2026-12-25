@@ -33,6 +33,8 @@ class DocLink:
     file: str  # as written in the PDF (relative, with "/")
     page: int  # of the other document, from 0
     top: float | None  # height on that page, PDF points from the bottom, or None
+    # Its pieces, one for each line it covers: object of the PDF and rectangle.
+    parts: tuple[tuple[int, Rect], ...] = ()
 
 
 def relative_file(source: str | Path, target: str | Path) -> str:
@@ -154,6 +156,8 @@ def _shown_rect(doc, page, xref: int) -> Rect | None:
 
 def page_doc_links(doc, number: int) -> list[DocLink]:
     """The links of a page to other documents, in reading order."""
+    from app.core.link_orders import parts_of
+
     page = doc[number]
     found = []
     for xref in _annots(doc, page)[2]:
@@ -164,7 +168,9 @@ def page_doc_links(doc, number: int) -> list[DocLink]:
             continue
         if target is None or rect is None:
             continue
-        found.append(DocLink(_string(doc, xref, NAME_KEY), rect, *target))
+        found.append(
+            DocLink(_string(doc, xref, NAME_KEY), rect, *target, parts_of(doc, number, xref))
+        )
     found.sort(key=lambda link: (round(link.rect[1]), link.rect[0]))
     return found
 

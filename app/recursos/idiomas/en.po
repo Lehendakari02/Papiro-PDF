@@ -22,6 +22,10 @@ msgstr " (Adobe XFA form)"
 msgid " (no se puede cambiar)"
 msgstr " (cannot be changed)"
 
+#: app/ui/link_dialog.py
+msgid " de {0}"
+msgstr " of {0}"
+
 #: app/ui/organize_dialogs.py
 msgid " páginas"
 msgstr " pages"
@@ -542,6 +546,10 @@ msgstr "(leave it as it is)"
 msgid "(detectado)"
 msgstr "(detected)"
 
+#: app/ui/link_dialog.py
+msgid "(elige un apartado del índice)"
+msgstr "(choose a section of the outline)"
+
 #: app/ui/spelling.py
 msgid "(Sin sugerencias)"
 msgstr "(No suggestions)"
@@ -690,6 +698,18 @@ msgstr "On the left you get the list of results, each with its sentence: one cli
 #: app/ui/margin_dialog.py
 msgid "A los dos lados"
 msgstr "On both sides"
+
+#: app/ui/link_dialog.py
+msgid "A otra página de este documento"
+msgstr "To another page of this document"
+
+#: app/ui/link_dialog.py
+msgid "A otro documento"
+msgstr "To another document"
+
+#: app/ui/link_dialog.py
+msgid "A una web o un correo"
+msgstr "To a website or an e-mail"
 
 #: app/ui/main_window.py
 msgid "A&justes…"
@@ -899,6 +919,10 @@ msgstr "Open &recent"
 msgid "Abrir el archivo con su programa (Intro)"
 msgstr "Open the file with its program (Enter)"
 
+#: app/ui/pdf_view.py
+msgid "Abrir el enlace"
+msgstr "Open the link"
+
 #: app/ui/xfa_banner.py
 msgid "Abrir en Adobe Reader"
 msgstr "Open in Adobe Reader"
@@ -1081,10 +1105,6 @@ msgstr "Sole director, manager…"
 #: app/ui/xfa_banner.py
 msgid "Adobe Acrobat Reader es gratuito."
 msgstr "Adobe Acrobat Reader is free."
-
-#: app/ui/help_topics.py
-msgid "Adobe respeta estos enlaces; los navegadores (Edge, Chrome) suelen bloquearlos."
-msgstr "Adobe follows these links; browsers (Edge, Chrome) usually block them."
 
 #: app/ui/keys_tab.py
 msgid "Ahora es de «{0}»: si la pones aquí, se le quita."
@@ -1884,6 +1904,10 @@ msgstr "Right-click it: choose how it is written, “Add to dictionary” or “
 msgid "Botón derecho sobre un color → «Ponerle nombre a este color…»."
 msgstr "Right-click a colour → “Give this colour a name…”."
 
+#: app/ui/help_topics.py
+msgid "Botón derecho sobre un enlace, también sobre los que ya traía el PDF: abrirlo, copiar la dirección, cambiarlo o quitarlo."
+msgstr "Right button on a link, also on the ones the PDF already had: open it, copy the address, change it or remove it."
+
 #: app/ui/help_window.py
 msgid "Bueno saber"
 msgstr "Good to know"
@@ -2140,6 +2164,14 @@ msgstr "Change mode: read, annotate, sign, organize"
 #: app/ui/properties_dialog.py
 msgid "Cambiar el documento:"
 msgstr "Change the document:"
+
+#: app/ui/link_dialog.py
+msgid "Cambiar el enlace"
+msgstr "Change the link"
+
+#: app/ui/pdf_view.py
+msgid "Cambiar el enlace…"
+msgstr "Change the link…"
 
 #: app/ui/command_palette.py
 msgid "Cambiar el idioma, el aspecto, las teclas, el guardado…"
@@ -2656,6 +2688,10 @@ msgstr "With my &highlights and the texts I wrote on the page"
 msgid "Con mucho zoom solo se dibuja lo que se ve, así que sigue yendo fluido."
 msgstr "When zoomed in a lot only what is seen is drawn, so it stays smooth."
 
+#: app/ui/help_topics.py
+msgid "Con otro documento: elígelo (de los abiertos, de la Carpeta de documentos u otro) y, si lo sabes, el sitio («3.2», «capítulo II»). Se abre al lado: ajusta el sitio y pulsa «Enlazar aquí»."
+msgstr "With another document: choose it (one of the open ones, from the Document folder or another) and, if you know it, the place (“3.2”, “chapter II”). It opens side by side: adjust the place and press “Link here”."
+
 #: app/ui/main_window.py
 msgid "Con remates (como Times)"
 msgstr "With serifs (like Times)"
@@ -2845,6 +2881,10 @@ msgstr "Copy error report"
 #: app/ui/pdf_view.py
 msgid "Copiar la anotación"
 msgstr "Copy the annotation"
+
+#: app/ui/pdf_view.py
+msgid "Copiar la dirección"
+msgstr "Copy the address"
 
 #: app/ui/main_window.py
 msgid "Copiar la ruta del archivo"
@@ -3460,6 +3500,10 @@ msgstr "differences changes versions amended law"
 msgid "Dirección"
 msgstr "Address"
 
+#: app/ui/link_dialog.py
+msgid "Dirección de la web o del correo"
+msgstr "Web or e-mail address"
+
 #: app/ui/page_marks_dialog.py
 msgid "Dirección:"
 msgstr "Address:"
@@ -3918,10 +3962,6 @@ msgid "El ordenador no tiene un programa para abrir «{0}». Guárdalo con «Gua
 msgstr "The computer has no program to open “{0}”. Save it with “Save…” and open it from the folder."
 
 #: app/ui/help_topics.py
-msgid "El otro documento se abre al lado: ajusta el sitio y pulsa «Enlazar aquí»."
-msgstr "The other document opens beside: adjust the place and press “Link here”."
-
-#: app/ui/help_topics.py
 msgid "El papel blanco se quita solo. Ponle un nombre y pulsa «Guardar»."
 msgstr "The white paper is removed by itself. Give it a name and press “Save”."
 
@@ -4118,6 +4158,10 @@ msgstr "Choose, move and change what you have put"
 msgid "Elegir, mover y cambiar los campos (Esc)"
 msgstr "Choose, move and change the fields (Esc)"
 
+#: app/ui/help_topics.py
+msgid "Elige a dónde llevan: a una web o un correo (escribe la dirección), a otra página de este documento, o a otro documento."
+msgstr "Choose where they lead: to a website or an e-mail (type the address), to another page of this document, or to another document."
+
 #: app/ui/main_window.py
 msgid "Elige antes un campo haciendo clic en él."
 msgstr "First choose a field by clicking on it."
@@ -4153,10 +4197,6 @@ msgstr "Choose the certificate you want to sign with. The Mac will ask for permi
 #: app/ui/sign_dialog.py
 msgid "Elige el certificado con el que quieres firmar. Si está protegido, Windows te pedirá su contraseña o PIN; el programa nunca la ve."
 msgstr "Choose the certificate you want to sign with. If it is protected, Windows will ask you for its password or PIN; the program never sees it."
-
-#: app/ui/help_topics.py
-msgid "Elige el documento (de los abiertos, de la Carpeta de documentos u otro) y, si lo sabes, el sitio («3.2», «capítulo II»)."
-msgstr "Choose the document (one of the open ones, from the Document folder or another) and, if you know it, the place (“3.2”, “chapter II”)."
 
 #: app/ui/help_topics.py
 msgid "Elige el escáner y de dónde salen las hojas: el cristal (una hoja cada vez) o el alimentador (todas seguidas, por una cara o por las dos)."
@@ -4572,24 +4612,24 @@ msgstr "link links hyperlink web page internet click back return"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "enlace enlazar vincular otro documento artículo ley ir a remitir referencia"
-msgstr "link another document article law go to refer reference"
+msgid "enlace enlazar vincular web internet correo página otro documento artículo ley ir a remitir referencia hipervínculo url link"
+msgstr "link hyperlink url web internet website email mail page another document article law go to reference"
 
 #: app/ui/main_window.py
 msgid "Enlace hecho: lleva a {0}, página {1}."
 msgstr "Link made: it goes to {0}, page {1}."
 
+#: app/ui/main_window.py
+msgid "Enlace hecho: lleva a {0}."
+msgstr "Link made: it leads to {0}."
+
 #: app/ui/help_topics.py
-msgid "enlace vínculo otro documento"
-msgstr "link another document"
+msgid "enlace vínculo otro documento dirección quitar cambiar"
+msgstr "link hyperlink another document address remove change"
 
 #: app/ui/link_dialog.py
-msgid "Enlazar a otro documento"
-msgstr "Link to another document"
-
-#: app/ui/pdf_view.py
-msgid "Enlazar a otro documento…"
-msgstr "Link to another document…"
+msgid "Enlazar"
+msgstr "Link"
 
 #: app/ui/side_by_side.py
 msgid "Enlazar aquí"
@@ -4775,6 +4815,10 @@ msgstr "Type the text that will go on the page…"
 #: app/ui/help_topics.py
 msgid "Escribe en la casilla «Buscar» de arriba."
 msgstr "Type in the “Search” box at the top."
+
+#: app/ui/link_dialog.py
+msgid "Escribe la dirección de una web o de un correo."
+msgstr "Type the address of a website or an e-mail."
 
 #: app/ui/note_panel.py
 msgid "Escribe la nota…"
@@ -5716,6 +5760,10 @@ msgstr "Thickness"
 #: app/ui/main_window.py
 msgid "Grueso"
 msgstr "Thick"
+
+#: app/ui/main_window.py
+msgid "Guarda antes este documento: el enlace cuenta desde su carpeta."
+msgstr "Save this document first: the link counts from its folder."
 
 #: app/ui/help_topics.py
 msgid "Guarda el documento."
@@ -7137,6 +7185,10 @@ msgid "Los documentos se abren ajustados al ancho, pero nunca a más del 125 %, 
 msgstr "Documents open fitted to the width, but never at more than 125 %, so they are comfortable to read."
 
 #: app/ui/help_topics.py
+msgid "Los enlaces a webs y a páginas funcionan en cualquier lector. Los que van a otro documento, en Adobe; los navegadores (Edge, Chrome) suelen bloquearlos."
+msgstr "Links to websites and to pages work in any reader. Links to another document work in Adobe; browsers (Edge, Chrome) usually block them."
+
+#: app/ui/help_topics.py
 msgid "Los escaneados en inglés (cartas, contratos, facturas) se leen en inglés."
 msgstr "Scans in English (letters, contracts, invoices) are read in English."
 
@@ -8346,6 +8398,10 @@ msgstr "Numbers and watermark"
 msgid "o arrastra un PDF hasta esta ventana"
 msgstr "or drag a PDF to this window"
 
+#: app/ui/link_dialog.py
+msgid "O un apartado:"
+msgstr "Or a section:"
+
 #: app/ui/field_dialog.py
 msgid "O&pciones:"
 msgstr "O&ptions:"
@@ -8691,6 +8747,10 @@ msgstr "To translate {0} → {1} it has to be downloaded once ({2}). After that,
 msgid "Para un escáner que solo lee una cara: escanea las de delante, da la vuelta al montón y escanea las de detrás en el mismo documento."
 msgstr "For a scanner that reads only one side: scan the fronts, turn the pile over and scan the backs in the same document."
 
+#: app/ui/main_window.py
+msgid "Para un sitio de este mismo documento, elige «A otra página»."
+msgstr "For a place in this same document, choose “To another page”."
+
 #: app/ui/help_topics.py
 msgid "Para una carta sin campos, escribe en el texto el nombre de la columna entre llaves: {Nombre}, {Dirección}. Se puede hacer en Word antes de guardarlo como PDF, o aquí con «Escribir». Las marcas de «Combinar correspondencia» de Word («Nombre») también sirven."
 msgstr "For a letter without fields, write in the text the name of the column in braces: {Name}, {Address}. It can be done in Word before saving it as a PDF, or here with “Write”. Word's “Mail merge” marks («Name») also work."
@@ -8897,6 +8957,10 @@ msgstr "add comment; put a comment; add note; put a note; comment; write a note;
 #: app/ui/everyday.py
 msgid "poner contraseña; quitar contraseña; proteger pdf; proteger con contraseña; bloquear pdf; desbloquear pdf; desproteger pdf; quitar permisos; quitar restricciones; quitar protección; pdf protegido; no me deja imprimir; no me deja copiar"
 msgstr "add password; remove password; protect pdf; protect with password; lock pdf; unlock pdf; unprotect pdf; remove permissions; remove restrictions; remove protection; protected pdf; cannot print; not allowed to copy; encrypt pdf"
+
+#: app/ui/everyday.py
+msgid "poner enlace; añadir enlace; insertar enlace; crear enlace; enlace a una web; enlace a una página; quitar enlace; cambiar enlace; poner un link; hipervínculo"
+msgstr "add link; insert link; create link; make link; link to a website; link to a page; remove link; change link; edit link; hyperlink"
 
 #: app/ui/keys_tab.py
 msgid "Poner esta"
@@ -9622,6 +9686,10 @@ msgstr "Page {página}"
 msgid "Página {página} de {total}"
 msgstr "Page {página} of {total}"
 
+#: app/ui/link_dialog.py
+msgid "Página:"
+msgstr "Page:"
+
 #: app/ui/print_dialog.py
 msgid "Páginas"
 msgstr "Pages"
@@ -9800,6 +9868,10 @@ msgstr "Remove the chosen field (Delete)"
 #: app/ui/main_window.py
 msgid "Quitar el documento de la derecha, sin cerrarlo"
 msgstr "Take away the document on the right, without closing it"
+
+#: app/ui/pdf_view.py
+msgid "Quitar el enlace"
+msgstr "Remove the link"
 
 #: app/ui/signature_dialog.py
 msgid "Quitar el fondo (el papel)"
@@ -10809,12 +10881,12 @@ msgid "Si dijiste «No guardar» con prisa, aún puedes recuperarlo."
 msgstr "If you said “Don't save” in a hurry, you can still recover it."
 
 #: app/ui/help_topics.py
-msgid "Si el archivo está ocupado (otro programa, OneDrive…), avisa y no pierdes nada."
-msgstr "If the file is busy (another program, OneDrive…), it tells you and you lose nothing."
+msgid "Si el archivo de otro documento se ha movido, el programa lo busca o te pregunta dónde está y corrige todos los enlaces a él."
+msgstr "If the file of another document has been moved, the program looks for it or asks you where it is, and corrects every link to it."
 
 #: app/ui/help_topics.py
-msgid "Si el archivo se ha movido, el programa lo busca o te pregunta dónde está y corrige todos los enlaces a él."
-msgstr "If the file has been moved, the program looks for it or asks you where it is and corrects all the links to it."
+msgid "Si el archivo está ocupado (otro programa, OneDrive…), avisa y no pierdes nada."
+msgstr "If the file is busy (another program, OneDrive…), it tells you and you lose nothing."
 
 #: app/ui/help_topics.py
 msgid "Si el documento está escaneado, arriba sale una franja con «Reconocer texto». Púlsala (o el botón del modo Anotar)."
@@ -11203,6 +11275,10 @@ msgstr "Underlines and highlights"
 #: app/ui/pdf_view.py
 msgid "Subrayar"
 msgstr "Underline"
+
+#: app/ui/link_dialog.py
+msgid "Subrayar las palabras en azul, para que se vea que enlazan"
+msgstr "Underline the words in blue, to show they are a link"
 
 #: app/ui/text_editor.py
 msgid "Subrayar lo seleccionado"
@@ -11810,8 +11886,8 @@ msgid "Un botón pequeño para quien quiera ayudar al proyecto. Sigue en Menú �
 msgstr "A small button for anyone who wants to help the project. It stays in Menu → Help even if you remove it here"
 
 #: app/ui/help_topics.py
-msgid "Un clic en el enlace abre el otro documento al lado, en ese sitio."
-msgstr "A click on the link opens the other document beside, at that place."
+msgid "Un clic en el enlace abre la web en el navegador, va a la página, o abre el otro documento al lado, en ese sitio."
+msgstr "A click on the link opens the website in the browser, goes to the page, or opens the other document side by side, at that place."
 
 #: app/ui/help_topics.py
 msgid "Un clic en un apartado te lleva allí."
@@ -11852,10 +11928,6 @@ msgstr "A scanned document needs “Recognize text” first."
 #: app/ui/help_topics.py
 msgid "Un enlace a una web se abre en tu navegador, y uno a un correo, en tu programa de correo. Al pasar el ratón ves a dónde lleva de verdad."
 msgstr "A link to a website opens in your browser, and one to an email address, in your mail program. Rest the mouse on it to see where it really leads."
-
-#: app/ui/main_window.py
-msgid "Un enlace lleva a otro documento: elige uno distinto de este."
-msgstr "A link goes to another document: choose one different from this one."
 
 #: app/ui/help_topics.py
 msgid "Un enlace puede abrir otro PDF justo en la página o el apartado que citas."
@@ -11975,8 +12047,8 @@ msgstr "A scanned page has no text: use “Recognize text” first."
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "Unas palabras que llevan al sitio exacto de otro documento"
-msgstr "A few words that take you to the exact place in another document"
+msgid "Unas palabras que llevan a una web, a un correo, a otra página o a otro documento"
+msgstr "Some words that lead to a website, an e-mail, another page or another document"
 
 #: app/ui/main_window.py
 msgid "Unido"
@@ -12426,6 +12498,10 @@ msgstr "word docx convert edit editable office document change text export libre
 #: app/ui/help_topics.py
 msgid "word docx convertir editar editable office documento cambiar texto libreoffice"
 msgstr "word docx convert edit editable office document change text libreoffice"
+
+#: app/ui/link_dialog.py
+msgid "www.ejemplo.es o nombre@ejemplo.es"
+msgstr "www.example.com or name@example.com"
 
 #: app/ui/help_topics.py
 msgid "xfa livecycle adobe please wait espere formulario vacío en blanco no se ve hacienda seguridad social sede electrónica no puedo rellenar"
@@ -13035,8 +13111,8 @@ msgid "· «{0}»: tiene contraseña (ábrelo antes en el programa)."
 msgstr "· “{0}”: it has a password (open it in the program first)."
 
 #: app/ui/link_dialog.py
-msgid "¿A qué documento lleva «{0}»?"
-msgstr "Which document does “{0}” lead to?"
+msgid "¿A dónde lleva «{0}»?"
+msgstr "Where does “{0}” lead?"
 
 #: app/ui/mail_dialog.py
 msgid "¿Con qué correo escribes?"

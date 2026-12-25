@@ -196,7 +196,7 @@ from app.ui.features import (
 from app.ui.help_window import HelpWindow, TipBanner
 from app.ui.key_names import KeyCommand, key_hint
 from app.ui.library_window import LibraryWindow
-from app.ui.link_dialog import LinkDialog
+from app.ui.link_dialog import LinkDialog, LinkTarget
 from app.ui.mail_dialog import MailChoiceDialog
 from app.ui.margin_dialog import MarginChoice, MarginDialog
 from app.ui.margin_dialog import remember as remember_margin
@@ -510,7 +510,7 @@ class MainWindow(QMainWindow):
         self.beside.close_asked.connect(self.stop_beside)
         self.beside.link_here.connect(self.finish_link)
         self.beside.link_cancelled.connect(self.cancel_link)
-        self._pending_link: tuple | None = None  # (source, words area, target)
+        self._pending_link: tuple | None = None  # (source, words area, target, old link)
         self.halves = QSplitter(Qt.Orientation.Horizontal)
         self.halves.setObjectName("documentHalves")
         self.halves.setChildrenCollapsible(False)
@@ -595,7 +595,7 @@ class MainWindow(QMainWindow):
         self.open_exported = True  # a summary made is opened (not in the tests)
         # For the tests: the other document of a link and where, without the dialog;
         # and where a document that is not found is now ("" = not known).
-        self.link_answer: tuple[Path, str] | None = None
+        self.link_answer: LinkTarget | tuple[Path, str] | None = None
         self.where_is_answer: Path | str | None = None
         # For the tests: «Mis datos» as written in the dialog, without showing it.
         self.my_data_answer: MyData | Profiles | None = None
@@ -6417,6 +6417,9 @@ class MainWindow(QMainWindow):
         view.form_found.connect(lambda p=page: self._form_found(p))
         view.my_data_items = self._my_data_items
         view.field_refused.connect(lambda why: self.statusBar().showMessage(why, STATUS_MESSAGE_MS))
+        view.link_change_wanted.connect(
+            lambda number, link, p=page: self._link_change_asked(p, number, link)
+        )
         view.link_wanted.connect(lambda area, words, p=page: self._link_asked(p, area, words))
         view.correction_wanted.connect(lambda: self.edit_text(leave=False))
         view.paragraph_tool.nothing_here.connect(self._no_paragraph_here)
@@ -7772,11 +7775,20 @@ class MainWindow(QMainWindow):
             return False
         return True
 
-    def _link_asked(self, source: DocumentPage, area: tuple, words: str) -> bool:
-        """Which document and where: then the other one is shown beside, at
-        that place, until "Enlazar aquí"."""
-        if source.path is None:
-            return False
+    def _link_change_asked(self, source: DocumentPage, number: int, link) -> bool:
+        """«Cambiar el enlace…»: the same words lead to another place."""
+        rects = tuple(rect for _xref, rect in link.parts)
+        words = getattr(link, "address", "").removeprefix("mailto:")
+        if isinstance(link, DocLink):
+            words = Path(link.file).name
+        elif not words:
+            words = self.tr("Página {0}").format(link.page + 1)
+        return self._link_asked(source, (number, rects), words, link)
+
+    def _link_asked(self, source: DocumentPage, area: tuple, words: str, old=None) -> bool:
+        """Where it leads: a web or a page of this document is linked at once;
+        another document is shown beside, at the place written, until
+        "Enlazar aquí". ``old``: the link that is changed."""
         answer = self.link_answer
         if answer is None:
             folder = str(self.settings.get(LIBRARY_FOLDER_SETTING) or "")
@@ -7785,7 +7797,7 @@ class MainWindow(QMainWindow):
                 for page in self.documents
                 if page is not source and page.path is not None
             ]
-            mine = file_key(source.path)
+            mine = file_key(source.path) if source.path is not None else None
             topics = []
             for path in topics_in(folder):
                 if file_key(path) == mine:
@@ -7795,14 +7807,38 @@ class MainWindow(QMainWindow):
                 except ValueError:
                     name = path.name
                 topics.append((name, path))
-            dialog = LinkDialog(words, opened, topics, folder or str(source.path.parent), self)
+            here = str(source.path.parent) if source.path is not None else ""
+            dialog = LinkDialog(
+                words,
+                opened,
+                topics,
+                folder or here,
+                self,
+                source.view.page_count,
+                source.view.outline,
+                old,
+            )
             if not dialog.exec() or dialog.answer is None:
                 return False
             answer = dialog.answer
+        if isinstance(answer, LinkTarget):
+            if not source.view.add_page_link(answer, area, old):
+                return False
+            leads = answer.address or self.tr("Página {0}").format(answer.page + 1)
+            self.statusBar().showMessage(
+                self.tr("Enlace hecho: lleva a {0}.").format(leads), STATUS_MESSAGE_MS
+            )
+            return True
+        if source.path is None:
+            self.statusBar().showMessage(
+                self.tr("Guarda antes este documento: el enlace cuenta desde su carpeta."),
+                STATUS_MESSAGE_MS,
+            )
+            return False
         target_path, where = Path(answer[0]), answer[1].strip()
         if file_key(target_path) == file_key(source.path):
             self.statusBar().showMessage(
-                self.tr("Un enlace lleva a otro documento: elige uno distinto de este."),
+                self.tr("Para un sitio de este mismo documento, elige «A otra página»."),
                 STATUS_MESSAGE_MS,
             )
             return False
@@ -7820,7 +7856,7 @@ class MainWindow(QMainWindow):
                 )
             else:
                 self.statusBar().showMessage(lost, STATUS_MESSAGE_MS)
-        self._pending_link = (source, area, target)
+        self._pending_link = (source, area, target, old)
         self.beside.ask_link_place(words)
         return True
 
@@ -7843,7 +7879,7 @@ class MainWindow(QMainWindow):
         self.beside.end_link()
         if pending is None:
             return False
-        source, area, target = pending
+        source, area, target, old = pending
         if (
             source not in self.documents
             or target not in self.documents
@@ -7853,7 +7889,7 @@ class MainWindow(QMainWindow):
             return False
         page, top = target.view.place_for_link()
         file = relative_file(source.path, target.path)
-        if not source.view.add_doc_link(file, page, top, area):
+        if not source.view.add_doc_link(file, page, top, area, old):
             return False
         self.document_tabs.setCurrentIndex(self.documents.index(source))
         self.statusBar().showMessage(
