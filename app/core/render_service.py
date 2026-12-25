@@ -49,6 +49,7 @@ from app.core.notes import PageNote, box_marks_for_selection, page_notes
 from app.core.ocr import looks_recognised, looks_scanned, page_picture
 from app.core.outline import OutlineEntry, read_outline
 from app.core.page_images import page_images
+from app.core.page_links import page_links
 from app.core.page_orders import kept_pages
 from app.core.places import Place, PlaceSearch, Wanted
 from app.core.properties import read_properties
@@ -624,6 +625,8 @@ def _serve(connection: Connection) -> None:
                         linked = page_doc_links(doc, page_index)
                     except Exception:
                         linked = []
+                    with contextlib.suppress(Exception):  # damaged ones are as none
+                        linked = [*linked, *page_links(doc, page_index)]
                     try:
                         fields = page_fields(doc, page_index)
                     except Exception:

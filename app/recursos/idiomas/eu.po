@@ -526,6 +526,10 @@ msgstr "&Ikusi"
 msgid "&Volver a como estaba al abrirlo"
 msgstr "&Itzuli ireki zenean zegoen bezala"
 
+#: app/ui/main_window.py
+msgid "&Volver a donde estabas"
+msgstr "&Itzuli zeunden lekura"
+
 #: app/ui/settings_dialog.py
 msgid "&Volver a las pestañas de la última vez"
 msgstr "&Itzuli azken aldiko fitxetara"
@@ -1010,10 +1014,19 @@ msgstr "Eguneratu orain"
 msgid "actualizar versión nueva"
 msgstr "eguneratu bertsio berria"
 
+#: app/ui/help_topics.py
+msgid "adelante enlace"
+msgstr "aurrera esteka"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "adelante repetir"
 msgstr "aurrera errepikatu"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "adelante siguiente enlace salto vista historial"
+msgstr "aurrera hurrengoa esteka jauzia ikuspegia historia"
 
 #: app/ui/series_dialog.py
 msgid "Además, &un PDF con todos juntos (para imprimir)"
@@ -1539,6 +1552,11 @@ msgstr "Horrela zati bakarra ateratzen da, jatorrizkoaren berdina."
 #: app/ui/help_topics.py
 msgid "atajos teclado tecla combinación"
 msgstr "lasterbideak teklatu tekla konbinazio"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "atrás anterior regresar volver enlace salto vista página anterior historial"
+msgstr "atzera aurrekoa itzuli esteka jauzia ikuspegia aurreko orrialdea historia"
 
 #: app/ui/help_topics.py
 msgid "atrás error equivocado"
@@ -3238,6 +3256,15 @@ msgstr "Irakurtzen ari zaren orrialdearen ondoren ({0})"
 msgid "Después de la página:"
 msgstr "Orrialde honen ondoren:"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Después de «Volver a donde estabas», ir de nuevo al sitio del que volviste"
+msgstr "«Itzuli zeunden lekura» erabili ondoren, joan berriro itzuli zinen lekura"
+
+#: app/ui/help_topics.py
+msgid "Después de «Volver», te lleva de nuevo al sitio del que volviste."
+msgstr "«Itzuli» sakatu ondoren, berriro eramaten zaitu itzuli zinen lekura."
+
 #: app/ui/help_topics.py
 msgid "Después puedes «Reconocer texto» para buscar y subrayar en él."
 msgstr "Gero «Ezagutu testua» egin dezakezu bertan bilatu eta azpimarratzeko."
@@ -4409,6 +4436,10 @@ msgstr "Lerro amaieran marratxoz zatitutako hitzak eta hurrengo lerrora edo orri
 msgid "Encuentra también palabras mal reconocidas en un escaneado: «1» por «l», «0» por «o», «rn» por «m», «n» por «ñ» o una palabra partida por un espacio"
 msgstr "Eskaneatu batean gaizki ezagututako hitzak ere aurkitzen ditu: «1» «l»-ren ordez, «0» «o»-ren ordez, «rn» «m»-ren ordez, «n» «ñ»-ren ordez edo zuriune batek zatitutako hitz bat"
 
+#: app/ui/help_topics.py
+msgid "enlace enlaces link hipervínculo web página internet pulsar atrás regresar"
+msgstr "esteka estekak link hiperesteka web orria internet sakatu atzera itzuli"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "enlace enlazar vincular otro documento artículo ley ir a remitir referencia"
@@ -4741,6 +4772,10 @@ msgstr "eskaner scanner inprimagailu funtzio anitzeko elikagailu bi alde digital
 #: app/ui/main_window.py
 msgid "Ese archivo está abierto"
 msgstr "Fitxategi hori irekita dago"
+
+#: app/ui/main_window.py
+msgid "Ese enlace no lleva a una web ni a un correo: por seguridad, no se abre ({0})."
+msgstr "Esteka horrek ez darama webgune batera ezta helbide elektroniko batera ere: segurtasunagatik, ez da irekitzen ({0})."
 
 #: app/ui/help_topics.py
 msgid "Ese PDF es una copia: para conservarlo con tus cambios, «Guardar» o «Guardar como» lo guarda junto al original, con el mismo nombre y «.pdf»."
@@ -5851,6 +5886,10 @@ msgid "Haz clic en un campo para elegirlo: arrástralo, tira de una esquina o pu
 msgstr "Egin klik eremu batean aukeratzeko: arrastatu, tiratu izkina batetik edo sakatu Sartu aldatzeko."
 
 #: app/ui/help_topics.py
+msgid "Haz clic en un enlace del documento, por ejemplo en una línea de su índice: te lleva a su página."
+msgstr "Egin klik dokumentuko esteka batean, adibidez aurkibideko lerro batean: bere orrialdera eramaten zaitu."
+
+#: app/ui/help_topics.py
 msgid "Haz clic en un subrayado para cambiarle el color sin hacerlo otra vez."
 msgstr "Egin klik azpimarra batean kolorea aldatzeko berriro egin gabe."
 
@@ -6174,6 +6213,15 @@ msgstr "Joan sinadurara ({0}. orrialdea)"
 #: app/ui/help_topics.py
 msgid "Ir a página"
 msgstr "Joan orrialdera"
+
+#: app/ui/main_window.py
+msgid "Ir adelante &otra vez"
+msgstr "Joan aurrera &berriro"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Ir adelante otra vez"
+msgstr "Joan aurrera berriro"
 
 #: app/ui/side_panel.py
 msgid "Ir allí"
@@ -6792,6 +6840,10 @@ msgstr "Herria"
 #: app/ui/help_topics.py
 msgid "Los adjuntos se ven igual en Adobe Reader (el clip de la barra de la izquierda). «Preparar para enviar» puede quitarlos, si la sede no los quiere."
 msgstr "Eranskinak berdin ikusten dira Adobe Readerren (ezkerreko barrako klipa). «Prestatu bidaltzeko» aukerak ken ditzake, egoitzak nahi ez baditu."
+
+#: app/ui/help_topics.py
+msgid "Los botones laterales del ratón van atrás y adelante, como en un navegador."
+msgstr "Saguaren alboko botoiek atzera eta aurrera egiten dute, nabigatzaile batean bezala."
 
 #: app/ui/recovery_dialog.py
 msgid "Los cambios descartados se conservan {0}."
@@ -7476,6 +7528,10 @@ msgstr "Ez dago gakoa duen ziurtagiririk Windows-en instalatuta. NANe edo beste 
 msgid "No hay ningún PDF en esta carpeta."
 msgstr "Ez dago PDFrik karpeta honetan."
 
+#: app/ui/main_window.py
+msgid "No hay ningún salto al que volver en este documento."
+msgstr "Dokumentu honetan ez dago itzultzeko jauzirik."
+
 #: app/ui/help_topics.py
 msgid "No importan las mayúsculas ni las tildes: {direccion} es la columna «Dirección»."
 msgstr "Ez dute axola maiuskulek ez azentuek: {direccion} «Dirección» zutabea da."
@@ -7555,6 +7611,10 @@ msgstr "Ezin izan da Adobe Reader ireki."
 #: app/ui/sign_dialog.py
 msgid "No se ha podido abrir ese archivo de certificado. Comprueba la contraseña e inténtalo otra vez."
 msgstr "Ezin izan da ziurtagiri-fitxategi hori ireki. Egiaztatu pasahitza eta saiatu berriro."
+
+#: app/ui/main_window.py
+msgid "No se ha podido abrir {0}."
+msgstr "Ezin izan da ireki: {0}."
 
 #: app/ui/attachments_dialog.py
 msgid "No se ha podido abrir «{0}»."
@@ -8663,6 +8723,10 @@ msgid "Por páginas:"
 msgstr "Orrialdeka:"
 
 #: app/ui/help_topics.py
+msgid "Por seguridad, los enlaces a programas o archivos del ordenador no se abren."
+msgstr "Segurtasunagatik, ordenagailuko programetarako edo fitxategietarako estekak ez dira irekitzen."
+
+#: app/ui/help_topics.py
 msgid "Por seguridad, los programas (.exe, .js, .bat…) no se abren desde un PDF, igual que en Adobe Reader. Se pueden guardar: pásales el antivirus antes de abrirlos."
 msgstr "Segurtasunagatik, programak (.exe, .js, .bat…) ez dira PDF batetik irekitzen, Adobe Readerren bezala. Gorde daitezke: pasatu antibirusa ireki aurretik."
 
@@ -9116,6 +9180,10 @@ msgstr "Sakatu «Ikusi ondoan»: bi dokumentu irekita, bestea eskuinean jartzen 
 #: app/ui/help_topics.py
 msgid "Pulsa «Ver página entera»: cabe la hoja completa en la pantalla."
 msgstr "Sakatu «Ikusi orrialde osoa»: orri osoa pantailan sartzen da."
+
+#: app/ui/help_topics.py
+msgid "Pulsa «Volver», abajo junto al número de página, y estás otra vez donde leías."
+msgstr "Sakatu «Itzuli», behean orrialde-zenbakiaren ondoan, eta berriro irakurtzen ari zinen lekuan zaude."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Índice»: se abre el panel de la izquierda con los apartados del documento."
@@ -9638,6 +9706,11 @@ msgstr "ordezkatu aldatu aldaketa ordeztu orrialde sinatua eskaneatua eranskin b
 #: app/ui/help_topics.py
 msgid "registro entrada acuse cuño"
 msgstr "erregistro sarrera agiri tinbre"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Regresar al sitio que leías antes de seguir un enlace, el índice o una búsqueda"
+msgstr "Itzuli esteka bati, aurkibideari edo bilaketa bati jarraitu aurretik irakurtzen ari zinen lekura"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -10475,6 +10548,10 @@ msgid "Si quieres, escribe un texto arriba (encabezado) o abajo (pie), como el n
 msgstr "Nahi baduzu, idatzi testu bat goian (goiburua) edo behean (orri-oina), kontratuaren izena bezala. «Gehitu» aukerarekin orrialde-zenbakia, gaurko data edo dokumentuaren izena jartzen duzu."
 
 #: app/ui/help_topics.py
+msgid "Si sigues otro enlace, se empieza desde ahí."
+msgstr "Beste esteka bati jarraitzen badiozu, hortik hasten da."
+
+#: app/ui/help_topics.py
 msgid "Si tienes cambios sin guardar, primero se guardan, para que vayan en el correo."
 msgstr "Gorde gabeko aldaketak badituzu, lehenik gordetzen dira, mezuan joan daitezen."
 
@@ -10901,6 +10978,10 @@ msgstr "Zuk orrialdean idatzitakoa ere nabarmentzen du, dokumentuarena balitz be
 #: app/ui/help_topics.py
 msgid "También se salva lo que estabas escribiendo en una nota o un texto."
 msgstr "Ohar batean edo testu batean idazten ari zinena ere salbatzen da."
+
+#: app/ui/help_topics.py
+msgid "También vuelve después de ir a un apartado, a una página, a un marcador o al resultado de una búsqueda."
+msgstr "Atal batera, orrialde batera, laster-marka batera edo bilaketa baten emaitzara joan ondoren ere itzultzen da."
 
 #: app/ui/help_topics.py
 msgid "tampón cuño logo membrete"
@@ -11334,6 +11415,10 @@ msgstr "Orrialde bakarreko dokumentu bat ezin da zatitu."
 msgid "Un documento escaneado necesita antes «Reconocer texto»."
 msgstr "Eskaneatutako dokumentu batek lehenago «Ezagutu testua» behar du."
 
+#: app/ui/help_topics.py
+msgid "Un enlace a una web se abre en tu navegador, y uno a un correo, en tu programa de correo. Al pasar el ratón ves a dónde lleva de verdad."
+msgstr "Webgune baterako esteka zure nabigatzailean irekitzen da, eta helbide elektroniko baterakoa, zure posta-programan. Sagua gainetik pasatzean, benetan nora daraman ikusten duzu."
+
 #: app/ui/main_window.py
 msgid "Un enlace lleva a otro documento: elige uno distinto de este."
 msgstr "Esteka batek beste dokumentu batera eramaten du: aukeratu hau ez den bat."
@@ -11512,6 +11597,10 @@ msgstr "Erabili .p12 edo .pfx fitxategi bat…"
 #: app/ui/sign_dialog.py
 msgid "Usar «{0}»"
 msgstr "Erabili «{0}»"
+
+#: app/ui/pdf_view.py
+msgid "Va a la página {0}"
+msgstr "{0}. orrialdera doa"
 
 #: app/ui/main_window.py
 msgid "Vaciar esta lista"
@@ -11750,6 +11839,10 @@ msgid "Visible: un recuadro con el nombre y la fecha, donde hagas clic"
 msgstr "Ikusgai: izena eta data dituen lauki bat, klik egiten duzun lekuan"
 
 #: app/ui/main_window.py
+msgid "Volver"
+msgstr "Itzuli"
+
+#: app/ui/main_window.py
 msgid "Volver a abrir la pestaña &cerrada"
 msgstr "Ireki berriro &itxitako fitxa"
 
@@ -11773,6 +11866,16 @@ msgstr "Itzuli irekitzean zegoen bezala"
 #: app/ui/command_palette.py
 msgid "Volver a como estaba el PDF antes de guardarlo"
 msgstr "Itzuli PDFa gorde aurretik zegoen bezala"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+#: app/ui/main_window.py
+msgid "Volver a donde estabas"
+msgstr "Itzuli zeunden lekura"
+
+#: app/ui/main_window.py
+msgid "Volver a donde estabas antes de saltar aquí"
+msgstr "Itzuli hona jauzi egin aurretik zeunden lekura"
 
 #: app/ui/keys_tab.py
 msgid "Volver a la tecla de siempre de esta función"

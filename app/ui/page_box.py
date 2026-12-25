@@ -77,9 +77,11 @@ class PageBox(QWidget):
         text = self.edit.text().strip()
         labelled = self.view.page_of_label(text)
         if labelled is not None:  # the book's own number, as Acrobat does
+            self.view.remember_place()
             self.view.scroll_to_page(labelled)
         elif text.isdigit():
             page = max(1, min(int(text), self.view.page_count))
+            self.view.remember_place()
             self.view.scroll_to_page(page - 1)
         elif text and self.view.go_to_place(text):
             self._asked = text

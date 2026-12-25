@@ -82,6 +82,8 @@ ICONS: dict[str, str] = {
     "properties": (
         '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".6"/>'
     ),
+    "go_back": '<path d="M19.5 12H5M11 6l-6 6 6 6"/>',
+    "go_forward": '<path d="M4.5 12H19M13 6l6 6-6 6"/>',
     "reopen_tab": (
         '<path d="M4 18V9.5A1.5 1.5 0 0 1 5.5 8H10l1.5-2H18.5A1.5 1.5 0 0 1 20 7.5V18"/>'
         '<path d="M9 14.5a3 3 0 1 0 1-2.2"/><path d="M9 10.5v2.3h2.3"/>'

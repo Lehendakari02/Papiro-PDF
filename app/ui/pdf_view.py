@@ -9,6 +9,7 @@ copies finished images to the screen, which is what keeps scrolling smooth.
 """
 
 import bisect
+import html
 import math
 import time
 from collections import OrderedDict
@@ -94,6 +95,7 @@ from app.core.forms import CHECK, COMBO, RADIO, TEXT, FillField, FillFields, For
 from app.core.my_data import choice_for
 from app.core.notes import NOTE, TEXT_BOX, PageNote
 from app.core.outline import OutlineEntry
+from app.core.page_links import PageLink
 from app.core.render_service import (
     MAX_PIXELS_PER_PAGE,
     RenderedPage,
@@ -133,6 +135,7 @@ REVIEW_KINDS = (HIGHLIGHT, UNDERLINE)  # what the review mode covers
 COVER_MARGIN = 1.5  # points around a cover that a click still takes
 PLACE_MARGIN = 24  # space left above a heading gone to, in Qt units
 WRITING_WAIT_S = 3.0  # longest wait for the text being written to become a change
+MAX_PLACES = 50  # jumps "Volver" remembers
 DOC_LINK_COLOR = QColor(30, 90, 220)  # the line under a link to another document
 FIELD_COLOR = QColor(40, 110, 230, 38)  # over the boxes of a form, to see where to fill
 FIELD_FOCUS_COLOR = QColor(40, 110, 230)  # around the field the keyboard is on
@@ -418,6 +421,8 @@ class PdfView(QAbstractScrollArea):
     form_found = Signal()  # the document has fields to fill (said once)
     field_refused = Signal(str)  # a field that cannot be changed: why
     doc_link_clicked = Signal(object)  # a link to another document (doc_links.DocLink)
+    address_clicked = Signal(object)  # a link to a web or an e-mail (page_links.PageLink)
+    places_changed = Signal()  # there is, or there is no longer, somewhere to go back to
     link_wanted = Signal(object, str)  # "Enlazar a…": (page, rects) and their words
     correction_wanted = Signal()  # "Corregir texto…" in the menu of the right button
     # The original text was corrected: the font borrowed for letters the
@@ -684,7 +689,13 @@ class PdfView(QAbstractScrollArea):
         self.shape_dashed = False
         self._notes: dict[int, list[PageNote]] = {}  # notes and text boxes by page
         self._doc_links: dict[int, list[DocLink]] = {}  # links to other documents
-        self._link_pressed: DocLink | None = None
+        self._page_links: dict[int, list[PageLink]] = {}  # to webs and to its own pages
+        self._link_pressed: DocLink | PageLink | None = None
+        # Where the reader was before each jump, to go back ("Volver"), and
+        # what was left by going back: (page, points down it).
+        self._places_back: list[tuple[int, float]] = []
+        self._places_forward: list[tuple[int, float]] = []
+        self._search_landed: tuple[int, float] | None = None
         self._fields: dict[int, list[FormField]] = {}  # fields of a form, by page
         self._form_told = False
         self.highlight_fields = True  # the boxes of a form are tinted
@@ -1027,6 +1038,7 @@ class PdfView(QAbstractScrollArea):
         self._asked_texts.clear()
         self._notes.clear()
         self._doc_links.clear()
+        self._page_links.clear()
         self._fields.clear()
         self._form_told = False
         self._end_field_editing()
@@ -1224,6 +1236,8 @@ class PdfView(QAbstractScrollArea):
         self._asked_texts.clear()
         self._notes.clear()
         self._doc_links.clear()
+        self._page_links.clear()
+        self._forget_places()
         self._fields.clear()
         self._form_told = False
         self._end_field_editing()
@@ -1335,12 +1349,17 @@ class PdfView(QAbstractScrollArea):
 
     def go_to_outline(self, entry: OutlineEntry) -> None:
         """Go where an entry of the outline leads: its page, or the very place."""
-        if not 0 <= entry.page < self.page_count:
+        if 0 <= entry.page < self.page_count:
+            self.remember_place()
+            self._show_page_place(entry.page, entry.top)
+
+    def _show_page_place(self, page: int, down: float | None) -> None:
+        """Show a page from ``down`` points below its top (as it is shown)."""
+        if not down or self._rotation != 0:
+            self.scroll_to_page(page)
             return
-        if entry.top is None or self._rotation != 0:
-            self.scroll_to_page(entry.page)
-            return
-        top = self._tops[entry.page] + entry.top * self._render_zoom()
+        down = max(0.0, min(down, self._sizes[page].height))
+        top = self._tops[page] + down * self._render_zoom()
         self.verticalScrollBar().setValue(self._to_units(top - self._to_pixels(PLACE_MARGIN)))
 
     def _store_outline(self, entries: list[OutlineEntry]) -> None:
@@ -1432,7 +1451,13 @@ class PdfView(QAbstractScrollArea):
         if 0 <= hit.page < self.page_count and hit.rects:
             first = self._shown_rect(hit.page, hit.rects[0])
             last = self._shown_rect(hit.page, hit.rects[-1])
+            # From one result to the next is still the same search: "Volver"
+            # goes to where the reader was before it.
+            landed = self._search_landed
+            if landed is None or not _same_view(landed, self._place_now()):
+                self.remember_place()
             self._bring_into_view(hit.page, first, last)
+            self._search_landed = self._place_now()
         self.viewport().update()
 
     def want_annotations(self) -> None:
@@ -1563,6 +1588,7 @@ class PdfView(QAbstractScrollArea):
             self.place_answered.emit(False)
             return
         self._place_shown = (asked[1], place.page, place.letter)
+        self.remember_place()
         rect = self._shown_rect(place.page, place.rect)
         zoom = self._render_zoom()
         top = self._tops[place.page] + rect[1] * zoom
@@ -1576,6 +1602,7 @@ class PdfView(QAbstractScrollArea):
         pick it, so it can be moved or removed at once."""
         if not 0 <= page < self.page_count:
             return
+        self.remember_place()
         shown = self._shown_rect(page, tuple(rect))  # the view may be turned
         self._bring_into_view(page, shown, shown)
         if name and self._annotations_shown:
@@ -2842,7 +2869,8 @@ class PdfView(QAbstractScrollArea):
     def _store_links(self, page: int, found: object) -> None:
         if self._document is None:
             return
-        links = list(found)
+        self._page_links[page] = [link for link in found if isinstance(link, PageLink)]
+        links = [link for link in found if isinstance(link, DocLink)]
         if links or page in self._doc_links:
             self._doc_links[page] = links
             self.viewport().update()
@@ -2861,6 +2889,90 @@ class PdfView(QAbstractScrollArea):
             if x0 <= x <= x1 and y0 <= y <= y1:
                 return link
         return None
+
+    def page_links_of(self, page: int) -> list[PageLink]:
+        """The links of a page to webs, e-mails and pages of this document."""
+        return list(self._page_links.get(page, ()))
+
+    def link_under(self, position: QPoint) -> DocLink | PageLink | None:
+        """The link of any kind under a place of the window."""
+        found = self.doc_link_under(position)
+        point = self._point_on_page(position) if found is None else None
+        if point is None:
+            return found
+        page, x, y = point
+        for link in self._page_links.get(page, ()):
+            x0, y0, x1, y1 = link.rect
+            if x0 <= x <= x1 and y0 <= y <= y1:
+                return link
+        return None
+
+    def follow_link(self, link: DocLink | PageLink) -> None:
+        """A click on a link: a place of this document is shown here; the
+        window opens the webs and the other documents."""
+        if isinstance(link, DocLink):
+            self.doc_link_clicked.emit(link)
+        elif link.address:
+            self.address_clicked.emit(link)
+        else:
+            self.remember_place()
+            self._show_page_place(link.page, link.top)
+
+    # ---- going back after a jump (task H.1) --------------------------------
+
+    def _place_now(self) -> tuple[int, float]:
+        """The page at the top of the window and how far down it (points)."""
+        y = self._scroll_y() + 1  # a rounding never leaves it on the page before
+        page = max(0, min(bisect.bisect_right(self._tops, y) - 1, self.page_count - 1))
+        return page, (y - 1 - self._tops[page]) / self._render_zoom()
+
+    def remember_place(self) -> None:
+        """Called just before a jump, so that "Volver" comes back here."""
+        if self._document is None or not self.page_count:
+            return
+        here = self._place_now()
+        if not self._places_back or not _same_view(self._places_back[-1], here):
+            self._places_back = [*self._places_back, here][-MAX_PLACES:]
+        self._places_forward = []
+        self.places_changed.emit()
+
+    @property
+    def can_go_back(self) -> bool:
+        return bool(self._places_back)
+
+    @property
+    def can_go_forward(self) -> bool:
+        return bool(self._places_forward)
+
+    def go_back(self) -> bool:
+        """Back to where the reader was before the last jump."""
+        return self._travel(self._places_back, self._places_forward)
+
+    def go_forward(self) -> bool:
+        """Again to the place left by going back."""
+        return self._travel(self._places_forward, self._places_back)
+
+    def _travel(self, places: list, others: list) -> bool:
+        if self._document is None or not self.page_count:
+            return False
+        here = self._place_now()
+        while places:
+            page, down = places.pop()
+            page = min(page, self.page_count - 1)  # pages may have been taken away
+            if _same_view((page, down), here):
+                continue  # already there: the one before
+            others.append(here)
+            y = self._tops[page] + down * self._render_zoom()
+            self.verticalScrollBar().setValue(self._to_units(y))
+            self.places_changed.emit()
+            return True
+        self.places_changed.emit()
+        return False
+
+    def _forget_places(self) -> None:
+        self._places_back, self._places_forward = [], []
+        self._search_landed = None
+        self.places_changed.emit()
 
     def selected_link_area(self) -> tuple[int, tuple] | None:
         """The words selected to be a link: their page and rectangles (on the
@@ -4695,6 +4807,12 @@ class PdfView(QAbstractScrollArea):
         return text is not None and not text.page_end  # its own letters (not a text box)
 
     def mousePressEvent(self, event) -> None:  # noqa: N802
+        if event.button() == Qt.MouseButton.BackButton:  # the side buttons of the mouse
+            self.go_back()
+            return
+        if event.button() == Qt.MouseButton.ForwardButton:
+            self.go_forward()
+            return
         if event.button() != Qt.MouseButton.LeftButton:
             super().mousePressEvent(event)
             return
@@ -4810,7 +4928,7 @@ class PdfView(QAbstractScrollArea):
         if self._markup_tool in MARKUP_KINDS:
             self.pick(None)  # a click on a mark picks it again when the button is let go
         # A link opens when the button is let go on it (a drag selects its words).
-        self._link_pressed = None if self._markup_tool else self.doc_link_under(position)
+        self._link_pressed = None if self._markup_tool else self.link_under(position)
         place = self._caret_at(position)
         if place is None:
             self.clear_selection()
@@ -4885,9 +5003,9 @@ class PdfView(QAbstractScrollArea):
         elif (
             pressed_link is not None
             and not self.has_selection
-            and self.doc_link_under(position) == pressed_link
+            and self.link_under(position) == pressed_link
         ):
-            self.doc_link_clicked.emit(pressed_link)  # a click on a link opens the other one
+            self.follow_link(pressed_link)
         elif (
             was_selecting
             and not self.has_selection
@@ -5224,7 +5342,7 @@ class PdfView(QAbstractScrollArea):
                 return
         note = self.note_under(position)
         writing = self._markup_tool in (NOTE, TEXT_BOX)
-        link = self.doc_link_under(position) if not self._markup_tool else None
+        link = self.link_under(position) if not self._markup_tool else None
         field = self.field_under(position) if not self._markup_tool and note is None else None
         if field is not None:
             writes = field.kind == TEXT or (field.kind == COMBO and field.editable)
@@ -5235,7 +5353,14 @@ class PdfView(QAbstractScrollArea):
             QToolTip.showText(self.viewport().mapToGlobal(position), tip, self.viewport())
         elif link is not None and note is None:
             shape = Qt.CursorShape.PointingHandCursor
-            tip = self.tr("Abre {0}, página {1}").format(Path(link.file).name, link.page + 1)
+            if isinstance(link, DocLink):
+                tip = self.tr("Abre {0}, página {1}").format(Path(link.file).name, link.page + 1)
+            elif link.address:  # where it really leads, whatever its words say
+                tip = f"<qt>{html.escape(link.address[:TIP_LETTERS])}</qt>"
+            else:
+                tip = self.tr("Va a la página {0}").format(
+                    self.page_label(link.page) or link.page + 1
+                )
             QToolTip.showText(self.viewport().mapToGlobal(position), tip, self.viewport())
         elif note is not None and (note.kind == NOTE or writing):
             shape = Qt.CursorShape.PointingHandCursor
@@ -5500,6 +5625,10 @@ class PdfView(QAbstractScrollArea):
         if 0 <= page < self.page_count:
             gap = self._to_pixels(PAGE_GAP) // 2
             self.verticalScrollBar().setValue(self._to_units(self._tops[page] - gap))
+
+
+def _same_view(one: tuple[int, float], other: tuple[int, float]) -> bool:
+    return one[0] == other[0] and abs(one[1] - other[1]) < 2  # points
 
 
 def _breaks_signatures(order) -> bool:
