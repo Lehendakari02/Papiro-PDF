@@ -92,7 +92,7 @@ REQUESTS = {
     "text_box": QT_TRANSLATE_NOOP(
         "Everyday",
         "añadir texto; poner texto; insertar texto; meter texto; escribir en el pdf; "
-        "escribir encima; editar pdf; cambiar letra; cambiar fuente; negrita; color de letra; "
+        "escribir encima; cambiar letra; cambiar fuente; negrita; color de letra; "
         "tamaño de letra; poner fecha",
     ),
     "draw": QT_TRANSLATE_NOOP("Everyday", "escribir a mano; pintar; hacer un dibujo; garabatear"),

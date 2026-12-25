@@ -1747,8 +1747,8 @@ msgid "Añadir páginas de otro PDF o imágenes"
 msgstr "Engadir páxinas doutro PDF ou imaxes"
 
 #: app/ui/everyday.py
-msgid "añadir texto; poner texto; insertar texto; meter texto; escribir en el pdf; escribir encima; editar pdf; cambiar letra; cambiar fuente; negrita; color de letra; tamaño de letra; poner fecha"
-msgstr "engadir texto; poñer texto; inserir texto; meter texto; escribir no pdf; escribir enriba; editar pdf; cambiar letra; cambiar fonte; negra; color de letra; cor de letra; tamaño de letra; poñer data"
+msgid "añadir texto; poner texto; insertar texto; meter texto; escribir en el pdf; escribir encima; cambiar letra; cambiar fuente; negrita; color de letra; tamaño de letra; poner fecha"
+msgstr "engadir texto; poñer texto; inserir texto; meter texto; escribir no pdf; escribir enriba; cambiar letra; cambiar fonte; negra; color de letra; cor de letra; tamaño de letra; poñer data"
 
 #: app/ui/settings_dialog.py
 msgid "Añadir un &sello de tiempo (necesita internet)"

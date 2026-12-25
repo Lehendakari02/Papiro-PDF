@@ -1747,8 +1747,8 @@ msgid "Añadir páginas de otro PDF o imágenes"
 msgstr "Gehitu beste PDF bateko orrialdeak edo irudiak"
 
 #: app/ui/everyday.py
-msgid "añadir texto; poner texto; insertar texto; meter texto; escribir en el pdf; escribir encima; editar pdf; cambiar letra; cambiar fuente; negrita; color de letra; tamaño de letra; poner fecha"
-msgstr "testua gehitu; testua jarri; testua txertatu; testua sartu; pdf-an idatzi; gainean idatzi; pdf-a editatu; letra aldatu; letra-tipoa aldatu; lodia; letraren kolorea; letraren tamaina; data jarri"
+msgid "añadir texto; poner texto; insertar texto; meter texto; escribir en el pdf; escribir encima; cambiar letra; cambiar fuente; negrita; color de letra; tamaño de letra; poner fecha"
+msgstr "testua gehitu; testua jarri; testua txertatu; testua sartu; pdf-an idatzi; gainean idatzi; letra aldatu; letra-tipoa aldatu; lodia; letraren kolorea; letraren tamaina; data jarri"
 
 #: app/ui/settings_dialog.py
 msgid "Añadir un &sello de tiempo (necesita internet)"
