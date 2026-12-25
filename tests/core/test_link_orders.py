@@ -105,9 +105,10 @@ def test_a_link_of_another_program_goes_and_comes_back_after_saving(doc, tmp_pat
         change.apply(opened)
         now = ["https://nuevo.es"] if instead else []
         assert [link.address for link in page_links(opened, 0)] == now
-        save_to(opened, path)
-    with pymupdf.open(path) as opened:
-        assert b"viejo.es" not in path.read_bytes(), "really gone from the file"
+        saved = tmp_path / "b.pdf"  # Windows does not let a file held open be replaced
+        save_to(opened, saved)
+    with pymupdf.open(saved) as opened:
+        assert b"viejo.es" not in saved.read_bytes(), "really gone from the file"
         change.undo(opened)
         assert [link.address for link in page_links(opened, 0)] == ["https://viejo.es"]
 
