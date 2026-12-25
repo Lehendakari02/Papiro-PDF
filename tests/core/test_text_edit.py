@@ -291,3 +291,14 @@ def test_a_link_on_the_corrected_words_stays():
     links = doc[0].get_links()
     assert [link["uri"] for link in links] == ["https://x.es"]
     assert lines_of(doc)[0] == "El plazo es de quince días."
+
+
+def test_a_word_over_a_coloured_background_is_not_hidden_by_it():
+    doc = pymupdf.open()
+    page = doc.new_page(width=400, height=200)
+    page.insert_text((50, 60), "Arriba.", fontsize=12)
+    page.draw_rect((40, 80, 360, 120), fill=(0.8, 0.9, 1), color=None)
+    page.insert_text((50, 105), "Un aviso importante", fontsize=12)
+    correct(doc, "aviso", "recado")
+    word = doc[0].search_for("recado")[0]
+    assert min(doc[0].get_pixmap(clip=word).samples) < 90

@@ -142,6 +142,11 @@ def _dict_end(data: bytes, at: int) -> int:
                 return at
         elif data[at] == ord("("):
             at = _string_end(data, at)
+        elif data[at] == ord("<"):  # a hex string: its ">" may touch the ">>"
+            end = data.find(b">", at)
+            if end < 0:
+                break
+            at = end + 1
         else:
             at += 1
     raise ContentError("a dictionary without end")
@@ -305,15 +310,19 @@ def read(data: bytes) -> tuple[list[Shown], list]:
     return shown, ops
 
 
-def insertion_point(data: bytes, after: tuple[float, float] | None) -> Place:
+def insertion_point(data: bytes, after: tuple[float, float] | None, beyond: int = 0) -> Place:
     """Where to put new text so that it is read right after the letter that
     starts at ``after`` (PDF space; None: at the very start).
 
     It goes after that operator, at the first place where nothing else
     depends on where the letters left the pen: before the next positioning
-    of a line, or after the end of the text object."""
+    of a line, or after the end of the text object. Never before ``beyond``
+    (a position in the content): what is drawn until there, such as a coloured
+    background, would hide it."""
     shown, ops = read(data)
     if after is None:
+        if beyond:
+            return _place_from(ops, beyond, len(data))
         return Place(0, IDENTITY, False, IDENTITY)
     # The operator that shows that letter: on its line, the nearest one that
     # starts before it (or at it).
@@ -329,8 +338,13 @@ def insertion_point(data: bytes, after: tuple[float, float] | None) -> Place:
             best = item
     if best is None:
         raise ContentError("the text before is not in the page's own content")
+    return _place_from(ops, max(best.end, beyond), len(data))
+
+
+def _place_from(ops: list, first: int, size: int) -> Place:
+    """The first place from ``first`` on where new text can go."""
     for op_start, end, name, ctm, in_text, line_matrix, marked, render in ops:
-        if op_start < best.end:
+        if op_start < first:
             continue
         if name == b"ET":
             return Place(end, ctm, False, IDENTITY)
@@ -340,7 +354,7 @@ def insertion_point(data: bytes, after: tuple[float, float] | None) -> Place:
             return Place(op_start, ctm, True, line_matrix)
         if not in_text:
             return Place(op_start, ctm, False, IDENTITY)
-    return Place(len(data), IDENTITY, False, IDENTITY)
+    return Place(size, IDENTITY, False, IDENTITY)
 
 
 def number(value: float) -> str:

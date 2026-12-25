@@ -29,6 +29,7 @@ import math
 from dataclasses import dataclass
 
 from app.core.commands import CommandError, register_reader
+from app.core.font_heights import real_heights
 
 LAYER_KEY = "LectorPDFOCR"  # on the page: the content streams that are ours
 BEFORE_KEY = "LectorPDFOCRBefore"  # on the page: how it was before recognising it again
@@ -192,11 +193,12 @@ def clear_invisible_text(doc, page_number: int) -> None:
     if spans:
         for box in spans:
             page.add_redact_annot(pymupdf.Rect(box))
-        page.apply_redactions(
-            images=pymupdf.PDF_REDACT_IMAGE_NONE,
-            graphics=pymupdf.PDF_REDACT_LINE_ART_NONE,
-            text=pymupdf.PDF_REDACT_TEXT_REMOVE,
-        )
+        with real_heights(page):
+            page.apply_redactions(
+                images=pymupdf.PDF_REDACT_IMAGE_NONE,
+                graphics=pymupdf.PDF_REDACT_LINE_ART_NONE,
+                text=pymupdf.PDF_REDACT_TEXT_REMOVE,
+            )
     doc.xref_set_key(page_xref, LAYER_KEY, "null")  # ours went with the rest
     doc.xref_set_key(page_xref, ID_KEY, "null")
     doc.xref_set_key(page_xref, BEFORE_KEY, f"{note} 0 R")

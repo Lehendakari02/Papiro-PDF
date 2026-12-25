@@ -19,6 +19,7 @@ own coordinates.
 from dataclasses import dataclass, replace
 
 from app.core.commands import CommandError, register_reader
+from app.core.font_heights import real_heights
 from app.core.page_orders import (
     MAX_JOURNAL_COPY,
     DeletePages,
@@ -84,11 +85,12 @@ class CoverData:
                 _take_away_what_touches(doc, page, rects)
                 for rect in rects:
                     page.add_redact_annot(rect, fill=COVER, cross_out=False)
-                page.apply_redactions(
-                    images=pymupdf.PDF_REDACT_IMAGE_PIXELS,
-                    graphics=pymupdf.PDF_REDACT_LINE_ART_REMOVE_IF_COVERED,
-                    text=pymupdf.PDF_REDACT_TEXT_REMOVE,
-                )
+                with real_heights(page):
+                    page.apply_redactions(
+                        images=pymupdf.PDF_REDACT_IMAGE_PIXELS,
+                        graphics=pymupdf.PDF_REDACT_LINE_ART_REMOVE_IF_COVERED,
+                        text=pymupdf.PDF_REDACT_TEXT_REMOVE,
+                    )
                 _forget_how_it_was(doc, page.xref)
         except CommandError:
             raise

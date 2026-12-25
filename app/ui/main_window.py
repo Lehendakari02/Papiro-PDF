@@ -146,6 +146,7 @@ from app.core.ocr import OcrError
 from app.core.ocr_cache import FOLDER_NAME as OCR_CACHE_FOLDER
 from app.core.ocr_cache import OcrCache
 from app.core.page_links import PageLink
+from app.core.paragraphs import NO_ROOM, EditParagraph
 from app.core.paths import data_dir, is_portable
 from app.core.printing import BOOKLET
 from app.core.search import SearchHit
@@ -168,7 +169,7 @@ from app.core.versions import FOLDER_NAME as VERSIONS_FOLDER
 from app.core.versions import Version, VersionError, Versions
 from app.core.windows_store import CardBlocked, NoCard, SigningCancelled, StoreError, WrongPin
 from app.core.xfa import XfaKind
-from app.ui import color_naming, help_topics, icons
+from app.ui import color_naming, help_topics, icons, paragraph_tool
 from app.ui import spelling as spell_marks
 from app.ui import theme as theme_module
 from app.ui.about_dialog import AboutDialog
@@ -219,7 +220,15 @@ from app.ui.page_box import PageBox
 from app.ui.page_marks_dialog import SETTING as PAGE_MARKS_SETTING
 from app.ui.page_marks_dialog import PageMarksDialog
 from app.ui.password_dialog import PasswordDialog
-from app.ui.pdf_view import FORM_TOOL, IMAGE_TOOL, REDACT_TOOL, SIGN_TOOL, SNAPSHOT_TOOL, PdfView
+from app.ui.pdf_view import (
+    FORM_TOOL,
+    IMAGE_TOOL,
+    PARAGRAPH_TOOL,
+    REDACT_TOOL,
+    SIGN_TOOL,
+    SNAPSHOT_TOOL,
+    PdfView,
+)
 from app.ui.photo_scan_dialog import LOOK_SETTING, PhotoScanDialog, photo_types
 from app.ui.prepare_dialog import PrepareDialog
 from app.ui.print_dialog import PrintChoices, PrintDialog
@@ -798,7 +807,7 @@ class MainWindow(QMainWindow):
             "scan": lambda: self.scan_document(),
             "export": lambda: self.export_pages(),
             "to_word": lambda: self.export_pages(preset={"what": WORD}),
-            "edit_text": lambda: self.correct_text(),
+            "edit_text": self.edit_text,
             "edit_images": self.take_image_tool,
             "redact": lambda: self.cover_data(),
             "snapshot": self.take_snapshot_tool,
@@ -831,7 +840,7 @@ class MainWindow(QMainWindow):
             action.setToolTip(translate(feature.description))
             action.setStatusTip(translate(feature.description))
             if icons.has_icon(feature.id):
-                action.setIcon(icons.icon(feature.id))
+                action.setIcon(icons.icon(feature.id, chosen="accent"))
             if feature.short:
                 action.setIconText(translate(feature.short))  # on its button
             action.triggered.connect(lambda _checked=False, f=feature: self.run_feature(f))
@@ -1461,9 +1470,62 @@ class MainWindow(QMainWindow):
         )
         return True
 
+    def edit_text(self, leave: bool = True) -> bool:
+        """«Editar texto»: the paragraphs of the document get a frame; a click
+        writes in one and a drag moves it. With words selected, their
+        paragraph is opened at once. The button again leaves it (``leave``)."""
+        view = self.pdf_view
+        if view.page_count == 0:
+            self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
+            return False
+        place = view.selected_place()
+        if view.markup_tool == PARAGRAPH_TOOL and leave and place is None:
+            view.set_markup_tool("")
+            self._refresh_edit_actions()
+            return False
+        view.set_annotations_shown(True)
+        view.set_markup_tool(PARAGRAPH_TOOL)
+        self.statusBar().showMessage(
+            self.tr(
+                "Haz clic en un párrafo para escribir en él, o arrástralo para moverlo "
+                "(Esc: dejarlo)."
+            ),
+            STATUS_MESSAGE_MS * 2,
+        )
+        self._refresh_edit_actions()
+        if place is not None:
+            view.paragraph_tool.open_words(*place, missing=self._correct_words)
+        return True
+
+    def _correct_words(self) -> None:
+        """Turned or slanted text: the words selected are changed in a window."""
+        self.pdf_view.set_markup_tool("")
+        self._refresh_edit_actions()
+        self.correct_text()
+
+    def _no_paragraph_here(self, why: str) -> None:
+        """A click with «Editar texto» on a page without text to write in."""
+        if why == text_edit.SCANNED:
+            message = self.tr(
+                "Esta página es una foto (escaneada): su texto no se puede editar aquí. "
+                "Reconoce el texto y usa «Pasar a Word», o tapa lo que sobra y escribe encima."
+            )
+        elif why == text_edit.NOT_LEVEL:
+            message = self.tr(
+                "El texto de esta página está girado: selecciona las palabras que quieras "
+                "cambiar y pulsa «Editar texto»."
+            )
+        else:
+            message = self.tr(
+                "En esta página no hay texto que editar. Para escribir algo nuevo, usa "
+                "«Cuadro de texto»."
+            )
+        self.statusBar().showMessage(message, STATUS_MESSAGE_MS * 2)
+
     def correct_text(self, new: str | None = None) -> bool:
-        """«Corregir texto»: write something else in place of the words
-        selected (in one line), with the document's own font."""
+        """Write something else in place of the words selected (in one line),
+        with the document's own font: the way of «Editar texto» for text that
+        is turned or slanted."""
         view = self.pdf_view
         if view.page_count == 0:
             self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
@@ -1511,7 +1573,7 @@ class MainWindow(QMainWindow):
                 "firma dejará de valer."
             )
         dialog = QInputDialog(self)
-        dialog.setWindowTitle(self.tr("Corregir texto"))
+        dialog.setWindowTitle(self.tr("Editar texto"))
         dialog.setLabelText(label)
         dialog.setTextValue(old)
         typed = dialog.findChild(QLineEdit)
@@ -1523,8 +1585,13 @@ class MainWindow(QMainWindow):
         ok = bool(dialog.exec())
         return dialog.textValue(), ok
 
-    def _text_corrected(self, look: str) -> None:
-        if look:
+    def _text_corrected(self, order) -> None:
+        look = order.look
+        if isinstance(order, EditParagraph) and not order.text:
+            message = self.tr("Párrafo quitado. Deshacer (Ctrl+Z) lo devuelve.")
+        elif isinstance(order, EditParagraph) and order.only_moves:
+            message = self.tr("Párrafo movido. Deshacer (Ctrl+Z) lo devuelve a su sitio.")
+        elif look:
             message = self.tr(
                 "Texto cambiado. Alguna letra no está en la fuente del documento y se ha "
                 "escrito con {0}. Deshacer (Ctrl+Z) lo devuelve."
@@ -4638,6 +4705,9 @@ class MainWindow(QMainWindow):
         imaging = self.feature_actions["edit_images"]
         imaging.setCheckable(True)
         imaging.setChecked(view.markup_tool == IMAGE_TOOL)
+        writing = self.feature_actions["edit_text"]
+        writing.setCheckable(True)
+        writing.setChecked(view.markup_tool == PARAGRAPH_TOOL)
         forming = self.feature_actions["create_form"]
         forming.setCheckable(True)
         forming.setChecked(view.markup_tool == FORM_TOOL)
@@ -5199,7 +5269,11 @@ class MainWindow(QMainWindow):
                 "taparlo o escribir encima."
             ),
             text_edit.NOT_LEVEL: self.tr(
-                "Ese texto está inclinado o en vertical: no se puede corregir."
+                "Ese texto está inclinado o en vertical: no se puede editar."
+            ),
+            NO_ROOM: self.tr(
+                "No cabe en esta página, así que no se ha cambiado nada. Acórtalo, haz sitio "
+                "quitando algo de debajo o usa «Pasar a Word»."
             ),
             text_edit.TOO_LONG: self.tr(
                 "El texto nuevo no cabe en esa línea. Prueba con uno más corto; no se ha "
@@ -5547,6 +5621,10 @@ class MainWindow(QMainWindow):
         view.finger_mode = pen.finger_mode(self.settings)
         view.pen_seen = pen.pen_seen(self.settings)
         view.typed_arrows = symbols.typed_wanted(self.settings)  # the keyboard, while at it
+        view.paragraph_tool.flow = bool(self.settings.get(paragraph_tool.SETTING, True))
+        view.paragraph_tool.flow_changed = lambda flow: self.settings.set(
+            paragraph_tool.SETTING, flow
+        )
         on = reading.cursor_wanted(self.settings, QAccessible.isActive())
         view.set_reading_cursor(on)
         if hasattr(self, "reading_cursor_action"):
@@ -6287,7 +6365,8 @@ class MainWindow(QMainWindow):
         view.my_data_items = self._my_data_items
         view.field_refused.connect(lambda why: self.statusBar().showMessage(why, STATUS_MESSAGE_MS))
         view.link_wanted.connect(lambda area, words, p=page: self._link_asked(p, area, words))
-        view.correction_wanted.connect(lambda: self.correct_text())
+        view.correction_wanted.connect(lambda: self.edit_text(leave=False))
+        view.paragraph_tool.nothing_here.connect(self._no_paragraph_here)
         view.translation_wanted.connect(lambda: self.translate_selection())
         view.text_corrected.connect(self._text_corrected)
         view.doc_link_clicked.connect(lambda link, p=page: self.follow_doc_link(p, link))

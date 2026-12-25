@@ -2,7 +2,7 @@
 
 ``attach(box)`` gives spell checking to a box where the person writes: the
 texts written on the page, the sticky notes, the boxes of a form and the
-window of «Corregir texto». It works with QTextEdit, QPlainTextEdit and
+window of «Editar texto». It works with QTextEdit, QPlainTextEdit and
 QLineEdit (one-line boxes get their lines drawn on top, since they have no
 QTextDocument).
 

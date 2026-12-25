@@ -528,21 +528,21 @@ class SettingsDialog(QDialog):
         if sys.platform == "darwin":
             explained = self.tr(
                 "Vale para los textos que escribes en la página, las notas, los campos de "
-                "los formularios y «Corregir texto». Usa el corrector del Mac, el mismo "
+                "los formularios y «Editar texto». Usa el corrector del Mac, el mismo "
                 "de Pages y Mail: funciona sin internet y ya conoce las palabras que le "
                 "enseñaste allí. Las que añadas aquí se guardan solo en este programa."
             )
         elif sys.platform.startswith("linux"):
             explained = self.tr(
                 "Vale para los textos que escribes en la página, las notas, los campos de "
-                "los formularios y «Corregir texto». Usa los diccionarios del sistema, los "
+                "los formularios y «Editar texto». Usa los diccionarios del sistema, los "
                 "mismos de LibreOffice: funcionan sin internet. Las palabras que añadas "
                 "aquí se guardan solo en este programa."
             )
         else:
             explained = self.tr(
                 "Vale para los textos que escribes en la página, las notas, los campos de "
-                "los formularios y «Corregir texto». Usa el corrector de Windows, el mismo "
+                "los formularios y «Editar texto». Usa el corrector de Windows, el mismo "
                 "de Word: funciona sin internet y ya conoce las palabras que le añadiste "
                 "allí. Las que añadas aquí se guardan solo en este programa."
             )
