@@ -168,6 +168,8 @@ Con una copia de un PDF hecho con Word (un contrato, un tema) y con el BOE:
    y el resto de la tabla baja.
 5. **Formato:** clic en un título → A+ dos veces y «N» → sale más grande y en negrita, y
    lo de debajo baja. Selecciona unas palabras y ponlas en rojo → solo cambian esas.
+   Con la segunda fila de la barra: céntralo, justifícalo y separa sus líneas; con la
+   primera, elige otro tipo de letra de la lista y subráyalo → al guardar queda igual.
 6. **Una letra que el documento no usa** (por ejemplo una «Ñ» o una «Q» mayúscula) →
    abajo dice qué letra de Windows ha usado; ¿se nota?
 7. **No cabe:** pega un texto larguísimo → dice que no cabe, no cambia nada y el texto

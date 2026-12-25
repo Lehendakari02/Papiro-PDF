@@ -9,11 +9,11 @@ from PySide6.QtCore import QPoint, Qt
 from PySide6.QtTest import QTest
 
 from app.core import text_edit
-from app.core.paragraphs import EditParagraph
+from app.core.paragraphs import CENTRED, LEFT, RIGHT, EditParagraph
 from app.ui.features import search_features
 from app.ui.main_window import Mode
 from app.ui.paragraph_editor import ParagraphEditor
-from app.ui.paragraph_tool import SETTING
+from app.ui.paragraph_tool import SETTING, ParagraphTool
 from app.ui.pdf_view import PARAGRAPH_TOOL
 
 FIRST = "El primer párrafo habla de la reunión y ocupa dos líneas en esta página de prueba."
@@ -207,6 +207,70 @@ def test_the_bar_changes_the_look(window, opened, wait_until):
     assert not view._changing, "opened and closed, nothing changes"
 
 
+def test_the_second_row_is_for_the_paragraph(window, opened, wait_until):
+    view, _path = opened
+    take(window, view, wait_until)
+    click(view, middle(view, 0))
+    editor = view.note_panel
+    assert editor.side_buttons[LEFT].isChecked()
+    editor.side_buttons[CENTRED].click()
+    editor.spacing_actions[1.5].trigger()
+    editor.select_words("la reunión")
+    editor.underline_button.click()
+    editor.ask_color = lambda _now: (0.5, 0.0, 0.5)
+    editor.more_colors_button.click()
+    editor.size_box.setEditText("16")
+    editor.size_box.lineEdit().editingFinished.emit()
+    assert view.draft_order().align == CENTRED, "a power cut does not lose it"
+    editor.save()
+    settle(view, wait_until)
+    one = next(one for one in view.paragraph_tool.of(0) if one.text == FIRST)
+    assert one.align == CENTRED
+    assert one.step > 1.5 * 12
+    ((start, end),) = one.underlined
+    assert one.text[start:end] == "la reunión"
+    click(view, middle(view, 0))
+    editor = view.note_panel
+    editor.select_words("la reunión")
+    assert editor.underline_button.isChecked() and editor.size_label.text() == "12"
+    editor.underline_button.click()
+    editor.save()
+    settle(view, wait_until)
+    assert not view.paragraph_tool.of(0)[0].underlined
+
+
+def test_only_putting_it_against_another_side_is_a_change(window, opened, wait_until):
+    view, _path = opened
+    take(window, view, wait_until)
+    click(view, middle(view, 1))
+    view.note_panel.side_buttons[RIGHT].click()
+    view.note_panel.save()
+    settle(view, wait_until)
+    assert view.paragraph_tool.of(0)[1].align == RIGHT
+
+
+def test_a_font_of_the_computer(window, opened, wait_until, monkeypatch):
+    monkeypatch.setattr(ParagraphTool, "fonts", ["Courier New"])
+    view, _path = opened
+    take(window, view, wait_until)
+    click(view, middle(view, 1))
+    editor = view.note_panel
+    assert editor.font_box.count() == 2 and editor.font_box.currentIndex() == 0
+    editor.font_box.setCurrentIndex(1)
+    editor.font_box.activated.emit(1)
+    editor.save()
+    settle(view, wait_until)
+    one = view.paragraph_tool.of(0)[1]
+    assert (one.text, one.family) == (SECOND, "mono")
+
+
+def test_the_fonts_arrive_by_themselves(window, opened, wait_until, monkeypatch):
+    monkeypatch.setattr(ParagraphTool, "fonts", None)
+    view, _path = opened
+    take(window, view, wait_until)
+    wait_until(lambda: ParagraphTool.fonts is not None)
+
+
 def test_a_page_without_text_says_so(window, opened, wait_until):
     view, _path = opened
     take(window, view, wait_until)
@@ -214,6 +278,13 @@ def test_a_page_without_text_says_so(window, opened, wait_until):
     wait_until(lambda: view.paragraph_tool.of(1) == [])
     click(view, place(view, 200, 60, page=1))
     assert "no hay texto" in window.statusBar().currentMessage()
+
+
+def test_a_click_where_there_is_no_text_says_what_to_use(window, opened, wait_until):
+    view, _path = opened
+    take(window, view, wait_until)
+    click(view, place(view, 200, 250))
+    assert "Cuadro de texto" in window.statusBar().currentMessage()
 
 
 def test_a_scanned_page_recommends_word(window, sample, tmp_path, wait_until):
@@ -253,7 +324,8 @@ def test_the_button_again_leaves_it(window, opened, wait_until):
 @pytest.mark.parametrize(
     "words",
     ["editar texto", "editar pdf", "borrar texto", "quitar texto", "mover texto",
-     "cambiar texto", "corregir texto", "modificar pdf", "borrar párrafo"],
+     "cambiar texto", "corregir texto", "modificar pdf", "borrar párrafo",
+     "tipo de letra", "centrar texto", "justificar", "interlineado"],
 )  # fmt: skip
 def test_it_is_found_with_everyday_words(words):
     assert search_features(words)[0].id == "edit_text"

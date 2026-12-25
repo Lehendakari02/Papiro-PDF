@@ -1173,6 +1173,10 @@ msgstr "It is {0} now. A smaller copy is made; the document does not change."
 msgid "Ahí hay letras de otras líneas encima: no se ha cambiado nada para no estropearlas."
 msgstr "There are letters of other lines over it there: nothing has been changed so as not to spoil them."
 
+#: app/ui/main_window.py
+msgid "Ahí no hay texto. Para escribir algo nuevo, usa «Cuadro de texto»."
+msgstr "There is no text there. To write something new, use “Text box”."
+
 #: app/ui/help_topics.py
 msgid "Ajusta el programa a tu vista y a tu pantalla."
 msgstr "Fit the program to your eyes and your screen."
@@ -1340,6 +1344,14 @@ msgstr "Feeder, both sides"
 #: app/ui/field_dialog.py
 msgid "Alineación"
 msgstr "Alignment"
+
+#: app/ui/paragraph_editor.py
+msgid "Alinear a la derecha"
+msgstr "Align right"
+
+#: app/ui/paragraph_editor.py
+msgid "Alinear a la izquierda"
+msgstr "Align left"
 
 #: app/ui/help_topics.py
 msgid "Alt + las flechas mueven las páginas elegidas desde el teclado."
@@ -1805,8 +1817,8 @@ msgid "Añadir flechas, líneas, recuadros y óvalos"
 msgstr "Add arrows, lines, boxes and ovals"
 
 #: app/ui/everyday.py
-msgid "añadir imagen; insertar imagen; poner imagen; pegar imagen; meter imagen; poner foto; insertar foto; añadir foto; pegar captura; poner logo; añadir logo; insertar logo; insertar foto en la página"
-msgstr "add image; insert image; put image; paste image; add picture; insert picture; add photo; insert photo; paste screenshot; add logo; insert logo; put logo"
+msgid "añadir imagen; insertar imagen; poner imagen; pegar imagen; meter imagen; poner foto; meter foto; insertar foto; añadir foto; pegar captura; poner logo; añadir logo; insertar logo; insertar foto en la página"
+msgstr "add image; insert image; put image; paste image; add picture; insert picture; add photo; put photo; insert photo; paste screenshot; add logo; insert logo; put logo"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -2581,6 +2593,10 @@ msgstr "Catalan"
 msgid "Centrado"
 msgstr "Centred"
 
+#: app/ui/paragraph_editor.py
+msgid "Centrar"
+msgstr "Centre"
+
 #: app/ui/about_dialog.py
 #: app/ui/attachments_dialog.py
 #: app/ui/compare_window.py
@@ -3329,7 +3345,6 @@ msgstr "Careful: this is the last try. If the PIN is wrong, the card locks itsel
 msgid "Cuidado: hay un programa. Ábrelo solo si confías en quien te envió el PDF."
 msgstr "Careful: there is a program. Open it only if you trust whoever sent you the PDF."
 
-#: app/ui/paragraph_editor.py
 #: app/ui/text_editor.py
 msgid "Cursiva (Ctrl+I)"
 msgstr "Italics (Ctrl+I)"
@@ -4082,12 +4097,12 @@ msgstr "Edit my details…"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "editar pdf cambiar modificar corregir texto original párrafo palabra frase errata error sustituir reemplazar borrar quitar eliminar mover escribir word negrita cursiva tamaño color letra"
-msgstr "edit pdf change modify correct original text paragraph word sentence phrase typo mistake replace substitute delete remove erase move write bold italic size color colour font"
+msgid "editar pdf cambiar modificar corregir texto original párrafo palabra frase errata error sustituir reemplazar borrar quitar eliminar mover escribir word negrita cursiva tamaño color letra tipo de letra fuente alinear centrar justificar interlineado"
+msgstr "edit pdf change modify correct original text paragraph word sentence phrase typo mistake replace substitute delete remove erase move write bold italic size color colour font typeface align centre center justify line spacing"
 
 #: app/ui/help_topics.py
-msgid "editar pdf cambiar palabra párrafo errata error fecha nombre modificar sustituir reemplazar borrar quitar eliminar mover word negrita cursiva tamaño color letra"
-msgstr "edit pdf change word paragraph typo mistake date name modify replace substitute delete remove move bold italic size color colour font"
+msgid "editar pdf cambiar palabra párrafo errata error fecha nombre modificar sustituir reemplazar borrar quitar eliminar mover word negrita cursiva tamaño color letra fuente tipografía alinear centrar justificar interlineado subrayado"
+msgstr "edit pdf change word paragraph typo mistake date name modify replace substitute delete remove move bold italic size color colour font typeface align centre center justify line spacing underline"
 
 #: app/ui/everyday.py
 msgid "editar pdf; editar texto; cambiar texto; modificar texto; modificar pdf; borrar texto; quitar texto; eliminar texto; borrar palabra; cambiar palabra; sustituir palabra; corregir error; corregir errata"
@@ -4465,6 +4480,7 @@ msgstr "Choose the documents to be joined"
 msgid "Elegir los PDF o las imágenes que se insertan"
 msgstr "Choose the PDFs or images to insert"
 
+#: app/ui/paragraph_editor.py
 #: app/ui/picked_bar.py
 msgid "Elegir un color"
 msgstr "Choose a colour"
@@ -5422,6 +5438,10 @@ msgstr "That text is not in the document: nothing has been covered."
 #: app/ui/help_topics.py
 msgid "espacio apuntes blanco"
 msgstr "space notes blank"
+
+#: app/ui/paragraph_editor.py
+msgid "Espacio entre líneas"
+msgstr "Line spacing"
 
 #: app/ui/settings_dialog.py
 msgid "Espacio para las versiones"
@@ -7038,6 +7058,10 @@ msgstr "merge pdf; join pdf; combine pdf; put pdfs together; several pdfs into o
 msgid "Junto a cada original"
 msgstr "Beside each original"
 
+#: app/ui/paragraph_editor.py
+msgid "Justificar"
+msgstr "Justify"
+
 #: app/ui/help_topics.py
 msgid "La abren Adobe, Edge, Chrome y cualquier lector, y después se puede firmar con certificado."
 msgstr "Adobe, Edge, Chrome and any reader open it, and it can be signed with a certificate afterwards."
@@ -7045,10 +7069,6 @@ msgstr "Adobe, Edge, Chrome and any reader open it, and it can be signed with a 
 #: app/ui/command_palette.py
 msgid "La ayuda explica también lo que no tiene botón"
 msgstr "The help also explains what has no button"
-
-#: app/ui/help_topics.py
-msgid "La barra cambia el tamaño, la negrita, la cursiva y el color: de lo que tengas seleccionado o, si no hay nada, de todo el párrafo."
-msgstr "The bar changes the size, the bold, the italics and the colour: of what you have selected or, if nothing is, of the whole paragraph."
 
 #: app/ui/main_window.py
 msgid "La barra de favoritas está llena ({0}). Quita alguna con el botón derecho."
@@ -7158,6 +7178,10 @@ msgstr "The printer “{0}” does not answer. Check that it is on."
 msgid "La pestaña lleva el nombre del original («Informe.doc», «Informe.docx»), para distinguirlos aunque se llamen igual."
 msgstr "The tab has the name of the original (“Report.doc”, “Report.docx”), to tell them apart even if they have the same name."
 
+#: app/ui/help_topics.py
+msgid "La primera fila de la barra cambia el tipo de letra, el tamaño, la negrita, la cursiva, el subrayado y el color: de lo que tengas seleccionado o, si no hay nada, de todo el párrafo."
+msgstr "The first row of the bar changes the font, the size, bold, italics, underline and the colour: of what you have selected or, if nothing is selected, of the whole paragraph."
+
 #: app/ui/page_marks_dialog.py
 msgid "La primera lleva el &número:"
 msgstr "The first one has the &number:"
@@ -7219,6 +7243,10 @@ msgstr "Page {0} has no text: it is an image (scanned). “Recognize text”, in
 #: app/ui/help_topics.py
 msgid "La raya del medio se puede mover."
 msgstr "The line in the middle can be moved."
+
+#: app/ui/help_topics.py
+msgid "La segunda fila es para el párrafo entero: alinearlo a la izquierda, al centro o a la derecha, justificarlo y separar o juntar sus líneas."
+msgstr "The second row is for the whole paragraph: align it left, centre or right, justify it, and move its lines further apart or closer together."
 
 #: app/ui/main_window.py
 msgid "La tabla es demasiado grande (más de {0} filas). Divídela en varias."
@@ -9208,6 +9236,7 @@ msgid "Otro archivo…"
 msgstr "Another file…"
 
 #: app/ui/annotation_panel.py
+#: app/ui/paragraph_editor.py
 msgid "Otro color"
 msgstr "Another colour"
 
@@ -12193,6 +12222,10 @@ msgstr "Move up"
 msgid "Subrayado"
 msgstr "Underline"
 
+#: app/ui/paragraph_editor.py
+msgid "Subrayado (Ctrl+U)"
+msgstr "Underline (Ctrl+U)"
+
 #: app/ui/library_window.py
 msgid "Subrayados"
 msgstr "Underlines"
@@ -12320,6 +12353,7 @@ msgid "Tamaño de la l&etra:"
 msgstr "&Font size:"
 
 #: app/ui/field_dialog.py
+#: app/ui/paragraph_editor.py
 msgid "Tamaño de la letra"
 msgstr "Font size"
 
@@ -12630,6 +12664,7 @@ msgid "Tipo de imagen"
 msgstr "Type of picture"
 
 #: app/ui/main_window.py
+#: app/ui/paragraph_editor.py
 msgid "Tipo de letra"
 msgstr "Font"
 
@@ -13007,8 +13042,8 @@ msgid "Una marca sobre el texto no se puede copiar: va con sus palabras."
 msgstr "A mark over the text cannot be copied: it goes with its words."
 
 #: app/ui/help_topics.py
-msgid "Una nota de otra persona (hecha con Adobe, Edge…) se abre igual: lees lo que dice, le respondes y firmas con tu nombre. La respuesta se ve en su programa."
-msgstr "A note from someone else (made with Adobe, Edge…) opens the same way: you read what it says, reply and sign with your name. Your reply can be seen in their program."
+msgid "Una nota de otra persona (hecha con Adobe, Edge…) se abre igual: lees lo que dice, le respondes y firmas con tu nombre. La respuesta queda en el PDF para los programas que enseñan conversaciones; Edge solo enseña la nota."
+msgstr "A note from someone else (made with Adobe, Edge…) opens the same way: you read what it says, reply and sign with your name. Your reply stays in the PDF for programs that show conversations; Edge only shows the note."
 
 #: app/ui/help_topics.py
 msgid "Una portada escaneada sola, que es más alta que ancha, se queda como está."

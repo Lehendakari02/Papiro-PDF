@@ -676,6 +676,14 @@ def _serve(connection: Connection) -> None:
                     except Exception:
                         found, why = [], ""
                     connection.send(("page_paragraphs", token, ask_id, (number, found, why)))
+            elif kind == "font_families":
+                try:
+                    from app.core.text_edit import font_families
+
+                    families = font_families()
+                except Exception:
+                    families = []
+                connection.send(("font_families", token, families))
             elif kind == "picture":
                 _, ask_token, ask_id, number, xref, box = message
                 if ask_token == token and doc is not None:
@@ -948,6 +956,7 @@ class RenderService:
         on_page_images: Callable[[int, object], None] | None = None,
         on_form_design: Callable[[int, object], None] | None = None,
         on_page_paragraphs: Callable[[int, object], None] | None = None,
+        on_font_families: Callable[[object], None] | None = None,
         on_picture: Callable[[int, object], None] | None = None,
     ) -> None:
         _LIVE_SERVICES.add(self)
@@ -958,6 +967,7 @@ class RenderService:
         self._on_page_images = on_page_images or (lambda ask_id, found: None)
         self._images_id = 0
         self._on_page_paragraphs = on_page_paragraphs or (lambda ask_id, found: None)
+        self._on_font_families = on_font_families or (lambda families: None)
         self._paragraphs_id = 0
         self._on_page_copy = on_page_copy or (lambda ask_id, found: None)
         self._copy_id = 0
@@ -1262,6 +1272,14 @@ class RenderService:
                 self._reopen()
             self._send(("page_paragraphs", self._token, self._paragraphs_id, int(page)))
             return self._paragraphs_id
+
+    def ask_font_families(self) -> None:
+        """Ask for the fonts of the computer that can be written with
+        (``text_edit.font_families``): they arrive in ``on_font_families``."""
+        with self._lock:
+            if self._ensure_started() and self._path is not None:
+                self._reopen()
+            self._send(("font_families",))
 
     def ask_picture(self, page: int, xref: int, box) -> int:
         """Ask for a picture of a page as a file (``extract_images.Picture``,
@@ -1687,6 +1705,8 @@ class RenderService:
                 self._tell(self._on_page_images, message[2], message[3])
             elif kind == "page_paragraphs":
                 self._tell(self._on_page_paragraphs, message[2], message[3])
+            elif kind == "font_families":
+                self._tell(self._on_font_families, message[2])
             elif kind == "picture":
                 self._tell(self._on_picture, message[2], message[3])
             elif kind == "form_design":

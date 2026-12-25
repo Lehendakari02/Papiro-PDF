@@ -1977,8 +1977,9 @@ Notas de la Fase 5:
 |---|-------|-------------------|--------|
 | 6.1 | Corregir texto puntual | Cambio una palabra del documento y se ve natural | 🔶 hecho; falta tu prueba (`docs/pruebas-pendientes.md`, «Corregir texto») |
 | 6.1b | Arreglos de la revisión del código de las Fases 5 y 6 | «Buscar y tapar» tapa todas las apariciones; una foto del móvil se inserta derecha | 🔶 hecho; falta tu prueba (`docs/pruebas-pendientes.md`, «Revisión de las Fases 5 y 6») |
-| 6.2 | Editar texto por párrafos, como en Word (pedido por Julen el 24/12/2026: a un familiar suyo le faltaba editar, borrar y mover el texto) | Hago clic en un párrafo, escribo en la página, y lo de debajo se recoloca; lo arrastro y se mueve; lo borro y se cierra el hueco | 🔶 hecho; falta tu prueba (`docs/pruebas-pendientes.md`, «Editar texto») |
-| 6.3 | Formato en «Editar texto»: negrita, cursiva, tamaño y color | Selecciono un título, lo pongo más grande y en negrita, y lo de debajo se recoloca | 🔶 hecho; falta tu prueba (`docs/pruebas-pendientes.md`, «Editar texto») |
+| 6.2 | Editar texto por párrafos, como en Word (pedido por Julen el 24/12/2026: a un familiar suyo le faltaba editar, borrar y mover el texto) | Hago clic en un párrafo, escribo en la página, y lo de debajo se recoloca; lo arrastro y se mueve; lo borro y se cierra el hueco | ✅ probado en Windows con un contrato con tabla, y visto en Edge, 25/12/2026 |
+| 6.3 | Formato en «Editar texto»: negrita, cursiva, tamaño y color | Selecciono un título, lo pongo más grande y en negrita, y lo de debajo se recoloca | ✅ probado en Windows con un contrato con tabla, y visto en Edge, 25/12/2026 |
+| 6.4 | «Editar texto» completo para la versión final (pedido por Julen el 25/12/2026): tipo de letra, tamaño exacto, subrayado, cualquier color, alineación y espacio entre líneas | Pongo un párrafo en Arial 14, centrado y con más espacio, y se ve igual en Edge | 🔶 en el pull request |
 
 Notas de la Fase 6:
 - **6.2 Editar texto (24/12/2026)** (`core/paragraphs.py`, `core/page_flow.py`,
@@ -2005,6 +2006,22 @@ Notas de la Fase 6:
     seleccionado, o de todo el párrafo si no hay nada seleccionado. La negrita y la cursiva
     usan la letra del documento si la página ya la tiene; si no, la misma del ordenador o
     la estándar más parecida (`paragraphs.Format`).
+  - **Completo (6.4):** la barra tiene dos filas: lo de las letras (tipo, tamaño exacto,
+    N, K, S y colores) y lo del párrafo entero (izquierda, centro, derecha, justificado y
+    espacio entre líneas). Lo que no se toca sigue como estaba (`EditParagraph.align` y
+    `.leading` vacíos). Un tipo de letra elegido va dentro del PDF solo con sus letras
+    latinas (unos 50 KB en vez de casi 1 MB); si hace falta otra letra, va entero
+    (`text_edit._lighten`). El subrayado es una línea dibujada, como la de Word, y se
+    reconoce al volver a abrir el párrafo. Un clic donde no hay texto recomienda
+    «Cuadro de texto».
+  - **Fallo encontrado y arreglado de paso (6.4):** un párrafo largo alineado a la derecha
+    se leía como dos al volver a abrirlo → sus líneas empiezan cada una en un sitio y
+    parecían párrafos distintos → se reconoce por el borde derecho (`_Page._flush_right`).
+  - **Otro fallo, visto por las pruebas de Windows y Mac antes de unirlo (6.4):** con
+    Courier New el texto se leía «E l s e g u n d o» → esas fuentes dicen el ancho una sola
+    vez para todas las letras, y al aligerarlas MuPDF lo dejaba a cero → se vuelve a poner
+    (`text_edit._with_last_width`). De paso, los espacios son los de la letra elegida y la
+    lista no ofrece fuentes sin letras normales (Wingdings).
   - **Seguro:** se hace en el proceso ayudante, se comprueba que ninguna otra letra ha
     cambiado y, si algo falla, la página se queda como estaba y lo escrito vuelve al
     editor para no teclearlo otra vez.
@@ -3201,10 +3218,10 @@ sus palabras en el buscador de funciones y sus textos en los cinco idiomas.
 | # | Tarea | Terminado cuando… | Estado |
 |---|-------|-------------------|--------|
 | **Bloque 1** | **Lo básico** | | |
-| H.1 | Abrir los enlaces del PDF: a una web o un correo (en el navegador o el programa de correo) y a otra página del mismo documento; y «Volver» al sitio de antes del salto | Pulso una línea del índice de un PDF y voy a su página; «Volver» me devuelve al índice; pulso una web y se abre en el navegador | 🔶 fusionado (PR 206, 25/12/2026); falta la prueba en el ordenador de Julen |
+| H.1 | Abrir los enlaces del PDF: a una web o un correo (en el navegador o el programa de correo) y a otra página del mismo documento; y «Volver» al sitio de antes del salto | Pulso una línea del índice de un PDF y voy a su página; «Volver» me devuelve al índice; pulso una web y se abre en el navegador | ✅ fusionado (PR 206) y probado en Windows, 25/12/2026 |
 | H.2 | El buscador de funciones (Ctrl+K) y la ayuda entienden las palabras de la calle | «firmar pdf» enseña «Firmar» la primera; «modo oscuro», «pdf a jpg» y «quitar permisos» encuentran algo útil | ✅ fusionado (PR 207, 25/12/2026) |
-| H.3 | Poner una imagen en la página (elegirla, pegarla o arrastrarla), moverla y cambiarla de tamaño, sin guardarla antes como sello | Pego una captura en una página y Edge y Adobe la enseñan igual | 🔶 fusionado (PR 208, 25/12/2026); falta verlo en Adobe y en Edge |
-| H.4 | Crear enlaces a una web y a otra página del mismo documento (hoy, solo a otro PDF), y cambiarlos o quitarlos | Selecciono unas palabras, pongo una dirección y en Adobe se abre al pulsarlas | 🔶 fusionado (PR 209, 25/12/2026); falta verlo en Adobe |
+| H.3 | Poner una imagen en la página (elegirla, pegarla o arrastrarla), moverla y cambiarla de tamaño, sin guardarla antes como sello | Pego una captura en una página y Edge y Adobe la enseñan igual | ✅ fusionado (PR 208) y probado en Windows y en Edge, 25/12/2026 (Julen no tiene Adobe) |
+| H.4 | Crear enlaces a una web y a otra página del mismo documento (hoy, solo a otro PDF), y cambiarlos o quitarlos | Selecciono unas palabras, pongo una dirección y en Adobe se abre al pulsarlas | ✅ fusionado (PR 209) y probado en Windows y en Edge, 25/12/2026 (Julen no tiene Adobe) |
 | **Bloque 2** | **Editor y estudio completos** | | |
 | H.5 | Buscar y reemplazar en todo el documento (después de «Editar texto») | Cambio un nombre en todo un contrato y cada sitio queda natural | ✅ fusionado (PR 220, 25/12/2026) |
 | H.6 | Cambiar el índice del documento: añadir, renombrar, mover, anidar y quitar apartados, también los que ya traía | Un PDF sin índice sale con el suyo, y Adobe lo enseña | 🔶 fusionado (PR 210, 25/12/2026); falta verlo en Adobe |
@@ -3216,8 +3233,8 @@ sus palabras en el buscador de funciones y sus textos en los cinco idiomas.
 | H.11 | Pasar tablas a Excel (`openpyxl` ya está en el programa) | La tabla de un PDF sale en Excel con sus filas, columnas y números | ✅ fusionado (PR 215, 25/12/2026) |
 | H.12 | Comprimir, convertir y reconocer texto de muchos archivos a la vez | Elijo una carpeta y salen todos hechos, con la lista de los que han fallado | ✅ fusionado (PR 216, 25/12/2026) |
 | H.13 | Sacar las imágenes de un PDF, con su calidad original | Guardo en una carpeta las fotos de un documento | ✅ fusionado (PR 217, 25/12/2026) |
-| H.14 | Proteger un PDF contra copiar, imprimir o cambiar, dejando que se abra sin contraseña (y decir que es una protección débil: hay programas que no la respetan) | En Adobe se abre y no deja imprimir | 🔶 fusionado (PR 218, 25/12/2026); falta verlo en Adobe |
-| H.15 | Responder y editar las notas hechas con otros programas. Cambia lo decidido en la 2.13e (16/11/2026: solo borrarlas) | Respondo a una nota de Adobe y Adobe enseña la respuesta | 🔶 fusionado (PR 219, 25/12/2026); falta verlo en Adobe y en Edge |
+| H.14 | Proteger un PDF contra copiar, imprimir o cambiar, dejando que se abra sin contraseña (y decir que es una protección débil: hay programas que no la respetan) | En Adobe se abre y no deja imprimir | ✅ fusionado (PR 218), 25/12/2026; Edge lo abre y apaga su botón de imprimir (Julen no tiene Adobe) |
+| H.15 | Responder y editar las notas hechas con otros programas. Cambia lo decidido en la 2.13e (16/11/2026: solo borrarlas) | Respondo a una nota de Adobe y Adobe enseña la respuesta | 🔶 fusionado (PR 219) y probado en Windows, 25/12/2026; Edge enseña la nota, pero no las respuestas (están guardadas como las de Adobe). Falta verlo en un Adobe: Julen no lo tiene |
 
 Notas de la revisión:
 - **Cómo se vio lo de los enlaces:** el programa solo lee los enlaces a otros PDF
@@ -3350,7 +3367,7 @@ Notas de la revisión:
   - Un cuadro de texto ajeno se edita en su sitio y pasa a ser de los nuestros.
   - Una nota nuestra que alguien respondió conserva sus respuestas al cambiarla, pero ya no
     se mueve ni cambia de color.
-  - Cambia la 2.13e (solo borrar). Falta ver una respuesta en Adobe y en Edge.
+  - Cambia la 2.13e (solo borrar). En Edge solo se ve la nota, sin sus respuestas; falta ver una en Adobe.
 - **Fallos resueltos al unir H.1 a H.15** (síntoma → causa → arreglo):
   - «Pegar aquí» salía en el menú de una prueba que no lo esperaba → el portapapeles guardaba
     lo de la prueba anterior → cada ventana de prueba empieza con el portapapeles vacío.
@@ -3360,6 +3377,18 @@ Notas de la revisión:
     misma tenía abierto, y Windows no lo deja → guarda en otro archivo.
   - «editar pdf» llevaba primero a «Cuadro de texto» → esas palabras estaban en las dos
     funciones → quedan solo en «Editar texto».
+- **Fallos vistos al probar en el Windows de Julen** (25/12/2026, síntoma → causa → arreglo):
+  - «meter una foto» solo encontraba «Insertar páginas» → faltaba esa forma de pedirlo →
+    ya encuentra «Poner imagen».
+  - «Editar texto» enseñaba «menti ra» → en «ti» dibujado como una sola letra, la caja de la
+    «i» viene vacía y al principio de la «t», y parecía haber un hueco detrás → la letra
+    acaba donde acaba la más ancha de las dos.
+  - Un título sin remates salía en Times al ponerlo en negrita → el PDF no dice cómo es su
+    letra, y MuPDF las da todas por letras con remates → se conocen por su nombre muchas más
+    letras sin remates, en un solo sitio (`text_edit.has_serifs`).
+  - Edge dibujaba un globito rojo sobre las imágenes, firmas y sellos → su descripción iba en
+    `/Contents`, que es el texto de un comentario (y PyMuPDF pone uno si falta) → va en
+    `/Subj`. Los PDF guardados antes siguen con el suyo.
 - **Se dejan fuera** pasar a PowerPoint y una impresora virtual. Leer en voz alta, medir,
   lo que funciona en línea y la IA ya estaban descartados (`docs/producto.md`, sección 6).
 - No salieron huecos grandes en firma, formularios ni organizar páginas, comparando
