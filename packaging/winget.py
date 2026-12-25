@@ -37,8 +37,8 @@ LOCALES = {
             "Papiro PDF es un editor de PDF gratuito, sin anuncios y de código abierto. "
             "Sirve para leer, subrayar y anotar, cambiar el texto como en Word, rellenar "
             "formularios, firmar a mano o con certificado digital (FNMT, DNIe), reconocer el "
-            "texto de documentos escaneados y unir, dividir u ordenar páginas. Todo funciona en el ordenador: sin cuentas "
-            "y sin enviar los documentos a internet."
+            "texto de documentos escaneados y unir, dividir u ordenar páginas. "
+            "Todo funciona en el ordenador: sin cuentas y sin enviar los documentos a internet."
         ),
     },
     "en-US": {
@@ -48,7 +48,8 @@ LOCALES = {
         "Description": (
             "Papiro PDF is a free, ad-free and open-source PDF editor. Read, highlight and "
             "annotate, edit the text as in Word, fill in forms, sign by hand or with a digital "
-            "certificate, recognise the text of scanned documents (OCR) and merge, split or reorder pages. "
+            "certificate, recognise the text of scanned documents (OCR) "
+            "and merge, split or reorder pages. "
             "Everything works on your computer: no accounts, and your documents are never "
             "sent anywhere."
         ),
