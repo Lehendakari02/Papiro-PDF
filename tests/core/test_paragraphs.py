@@ -589,6 +589,8 @@ def test_a_light_font_keeps_the_width_all_its_letters_share(monkeypatch):
 def test_a_typewriter_font_has_its_own_spaces(monkeypatch, family):
     monkeypatch.undo()
     monkeypatch.setattr(text_edit, "_installed", None)
+    if family == "DejaVu Sans Mono" and "dejavusansmono" not in text_edit.font_families():
+        pytest.skip("that font is not in this computer")  # (nor is it offered then)
     doc = new_doc((LONG, 50, LEFT))
     change(doc, "La", LONG, formats=(Format(0, len(LONG), font=family),))
     one = found(doc, "La")
