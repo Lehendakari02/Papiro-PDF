@@ -3209,7 +3209,7 @@ sus palabras en el buscador de funciones y sus textos en los cinco idiomas.
 | H.11 | Pasar tablas a Excel (`openpyxl` ya está en el programa) | La tabla de un PDF sale en Excel con sus filas, columnas y números | 🔶 hecho (ver notas de H.11) |
 | H.12 | Comprimir, convertir y reconocer texto de muchos archivos a la vez | Elijo una carpeta y salen todos hechos, con la lista de los que han fallado | 🔶 |
 | H.13 | Sacar las imágenes de un PDF, con su calidad original | Guardo en una carpeta las fotos de un documento | 🔶 |
-| H.14 | Proteger un PDF contra copiar, imprimir o cambiar, dejando que se abra sin contraseña (y decir que es una protección débil: hay programas que no la respetan) | En Adobe se abre y no deja imprimir | ⬜ |
+| H.14 | Proteger un PDF contra copiar, imprimir o cambiar, dejando que se abra sin contraseña (y decir que es una protección débil: hay programas que no la respetan) | En Adobe se abre y no deja imprimir | 🔶 |
 | H.15 | Responder y editar las notas hechas con otros programas. Cambia lo decidido en la 2.13e (16/11/2026: solo borrarlas) | Respondo a una nota de Adobe y Adobe enseña la respuesta | ⬜ |
 
 Notas de la revisión:
@@ -3321,6 +3321,10 @@ Notas de la revisión:
   las imágenes», una sola con el botón derecho (guardar o copiar) y también en «Varios
   archivos a la vez». Un JPG sale idéntico; lo demás, en PNG. Salen derechas, sin repetir, y
   un escaneo cortado en tiras se junta. Los dibujos hechos con líneas no son imágenes.
+- **H.14 (no dejar imprimir, copiar, cambiar o rellenar)** (`protection.restrict`, en
+  «Contraseña»): la copia se abre sin contraseña y la del autor sirve para quitarlo. La
+  ventana y la ayuda dicen que es una protección débil. También se quita, con su
+  contraseña de autor, la que puso otro programa. Falta verlo en Adobe.
 - **Se dejan fuera** pasar a PowerPoint y una impresora virtual. Leer en voz alta, medir,
   lo que funciona en línea y la IA ya estaban descartados (`docs/producto.md`, sección 6).
 - No salieron huecos grandes en firma, formularios ni organizar páginas, comparando

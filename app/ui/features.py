@@ -719,8 +719,8 @@ FEATURES: list[Feature] = [
         "password",
         ORGANIZE,
         "Contraseña",
-        "Una copia con contraseña, o sin la que tiene",
-        "proteger clave cifrar quitar cambiar",
+        "Una copia con contraseña, sin la que tiene, o que no deje imprimir ni copiar",
+        "proteger clave cifrar quitar cambiar impedir imprimir copiar permisos restringir",
     ),
     _f("compare", ORGANIZE, "Comparar", "Ver qué ha cambiado entre dos versiones", "diferencias"),
 ]

@@ -14,6 +14,9 @@ from pathlib import Path
 COMPRESS = "compress"
 PROTECT = "protect"
 UNPROTECT = "unprotect"
+# A copy that opens but is not to be printed, copied…: `extra` is the password
+# of the author and the actions («clave\nprint copy»).
+RESTRICT = "restrict"
 # «Preparar para enviar»: `extra` is ``prepare_send.Options.as_text()``.
 PREPARE = "prepare"
 # «Guardar una copia sin anotaciones»: `extra` is ``clean_copy.Options.as_text()``.
@@ -34,7 +37,7 @@ def run(what: str, path: str, password: str | None, target: str, extra: str | No
     from app.core.combine import CombineError, NeedsPassword, Source
     from app.core.compress import NotSmaller, compress
     from app.core.prepare_send import DynamicXfa, Options, prepare
-    from app.core.protection import protect, unprotect
+    from app.core.protection import protect, restrict, unprotect
 
     source = Source(Path(path), password)
     if what == COMPARE:
@@ -63,6 +66,9 @@ def run(what: str, path: str, password: str | None, target: str, extra: str | No
             return ("done", str(result.target), result.before, result.after)
         if what == PROTECT:
             written = protect(source, Path(target), extra or "")
+        elif what == RESTRICT:
+            author, _, forbidden = (extra or "").rpartition("\n")
+            written = restrict(source, Path(target), author, forbidden.split())
         elif what == UNPROTECT:
             written = unprotect(source, Path(target))
         else:

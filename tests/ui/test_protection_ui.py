@@ -2,6 +2,7 @@
 
 import shutil
 
+import pymupdf
 import pytest
 
 from app.core.compress import STRONG
@@ -90,8 +91,53 @@ def test_taking_the_password_off(window, opened, tmp_path):
 
 def test_a_restricted_document_is_explained(window, opened):
     opened("restringido.pdf")
-    window.protect_answer = lambda dialog: pytest.fail("no window to choose")
+
+    def answer(dialog):
+        dialog.edit.setText("no es esa")
+        return True
+
+    window.protect_answer = answer
     assert not window.change_password()
+
+
+def test_a_copy_that_opens_but_is_not_to_be_copied(window, opened, tmp_path):
+    opened()
+
+    def answer(dialog):
+        dialog.to_restrict.setChecked(True)
+        assert dialog.warning.isHidden(), "nobody is locked out"
+        for action, box in dialog.forbid_boxes.items():
+            assert box.isEnabled()
+            box.setChecked(action == "copy")
+        dialog.first.setText("clave1")
+        dialog.second.setText("clave1")
+        return True
+
+    window.protect_answer = answer
+    assert window.change_password()
+    copy = tmp_path / "boe (protegido).pdf"
+    assert state_of(copy) == "restricted"
+    with pymupdf.open(copy) as doc:
+        assert not doc.permissions & pymupdf.PDF_PERM_COPY
+        assert doc.permissions & pymupdf.PDF_PERM_PRINT
+    # And its author takes it off.
+    opened(copy.name)
+    window.protect_answer = lambda dialog: dialog.edit.setText("clave1") or True
+    assert window.change_password()
+    assert state_of(tmp_path / "boe (protegido) (sin contraseña).pdf") == "none"
+
+
+def test_something_has_to_be_forbidden(qt_app):
+    dialog = ProtectDialog(None, False, False)
+    dialog.to_restrict.setChecked(True)
+    for box in dialog.forbid_boxes.values():
+        box.setChecked(False)
+    dialog.first.setText("clave1")
+    dialog.second.setText("clave1")
+    dialog.accept()
+    assert dialog.result() != ProtectDialog.DialogCode.Accepted
+    assert "al menos una" in dialog.problem.text()
+    dialog.deleteLater()
 
 
 def test_the_password_has_to_be_written_twice(qt_app):

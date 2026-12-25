@@ -217,6 +217,7 @@ from app.ui.organize_dialogs import (
     INTERLEAVE,
     PICTURES,
     WORD,
+    AuthorPasswordDialog,
     CompressDialog,
     ExportDialog,
     InsertWhereDialog,
@@ -3410,32 +3411,34 @@ class MainWindow(QMainWindow):
         except protection.ProtectionError as error:
             self._combine_failed(error, "contraseña")
             return False
+        forbidden: tuple[str, ...] = ()
         if state == "restricted":
-            self._show_problem(
-                self.tr("Contraseña"),
-                self.tr(
-                    "Quien hizo este documento lo protegió para que no se pueda imprimir, "
-                    "copiar o cambiar del todo. Esa protección solo la puede quitar quien "
-                    "la puso, con su contraseña de autor."
-                ),
+            # Only its author's password takes that protection off.
+            dialog = AuthorPasswordDialog(
+                self,
+                lambda typed: protection.is_author(source.path, typed),
+                save_checks.is_signed(source.path, source.password),
             )
-            return False
+            go_on = self._protect_answered(dialog)
+            source = replace(source, password=dialog.password)
+            password = ""
+            dialog.deleteLater()
+            if not go_on:
+                return False
         if password is None:
             dialog = ProtectDialog(
                 self, state == "password", save_checks.is_signed(source.path, source.password)
             )
-            if self.protect_answer is not None:
-                go_on = self.protect_answer(dialog)
-                if go_on:
-                    dialog.accept()
-                    go_on = dialog.result() == ProtectDialog.DialogCode.Accepted
-            else:
-                go_on = dialog.exec() == ProtectDialog.DialogCode.Accepted
+            go_on = self._protect_answered(dialog)
+            forbidden = dialog.forbidden
             password = dialog.password
             dialog.deleteLater()
             if not go_on:
                 return False
-        if password:
+        if forbidden:
+            stem = self.tr("{0} (protegido)").format(page.path.stem)
+            title = self.tr("Guardar la copia protegida como")
+        elif password:
             stem = self.tr("{0} (con contraseña)").format(page.path.stem)
             title = self.tr("Guardar la copia con contraseña como")
         else:
@@ -3445,7 +3448,18 @@ class MainWindow(QMainWindow):
         if target is None:
             return False
         what = file_work.PROTECT if password else file_work.UNPROTECT
+        if forbidden:
+            what, password = file_work.RESTRICT, password + "\n" + " ".join(forbidden)
         return self._write_copy_apart(what, source, target, password, self.tr("Creando la copia…"))
+
+    def _protect_answered(self, dialog) -> bool:
+        """Whether the user goes on with one of the windows of «Contraseña»."""
+        if self.protect_answer is None:
+            return dialog.exec() == QDialog.DialogCode.Accepted
+        if not self.protect_answer(dialog):
+            return False
+        dialog.accept()
+        return dialog.result() == QDialog.DialogCode.Accepted
 
     # ---- «Comparar» ---------------------------------------------------------
 
@@ -3656,6 +3670,8 @@ class MainWindow(QMainWindow):
                 message = self.tr("Copia comprimida «{0}»: de {1} a {2}.").format(
                     Path(written).name, compress.size_text(before), compress.size_text(after)
                 )
+            elif what == file_work.RESTRICT:
+                message = self.tr("Copia protegida guardada: «{0}».").format(Path(written).name)
             elif what == file_work.PROTECT:
                 message = self.tr("Copia con contraseña guardada: «{0}».").format(
                     Path(written).name

@@ -327,7 +327,8 @@ REQUESTS = {
     ),
     "password": QT_TRANSLATE_NOOP(
         "Everyday",
-        "poner contraseña; quitar contraseña; proteger pdf; proteger con contraseña; "
+        "poner contraseña; quitar contraseña; que no se pueda imprimir; que no se pueda copiar; "
+        "que no se pueda modificar; proteger pdf; proteger con contraseña; "
         "bloquear pdf; desbloquear pdf; desproteger pdf; quitar permisos; quitar restricciones; "
         "quitar protección; pdf protegido; no me deja imprimir; no me deja copiar",
     ),

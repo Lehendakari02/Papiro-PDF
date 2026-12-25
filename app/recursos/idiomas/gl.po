@@ -304,6 +304,10 @@ msgstr "&Idioma:"
 msgid "&Impresora:"
 msgstr "&Impresora:"
 
+#: app/ui/organize_dialogs.py
+msgid "&Imprimirla"
+msgstr "&Imprimila"
+
 #: app/ui/main_window.py
 msgid "&Imprimir…"
 msgstr "&Imprimir…"
@@ -464,6 +468,10 @@ msgstr "&Recuperar"
 #: app/ui/main_window.py
 msgid "&Rehacer"
 msgstr "&Refacer"
+
+#: app/ui/organize_dialogs.py
+msgid "&Rellenar su formulario"
+msgstr "E&ncher o seu formulario"
 
 #: app/ui/organize_dialogs.py
 msgid "&Repítela:"
@@ -2128,6 +2136,10 @@ msgstr "Buscar e tapar en todo o documento…"
 msgid "Buscarlo en la ayuda"
 msgstr "Buscalo na axuda"
 
+#: app/ui/organize_dialogs.py
+msgid "C&opiar su texto y sus imágenes"
+msgstr "C&opiar o seu texto e as súas imaxes"
+
 #: app/ui/print_dialog.py
 msgid "C&uáles:"
 msgstr "C&ales:"
@@ -2231,6 +2243,10 @@ msgstr "Calidade das imaxes"
 #: app/ui/many_files_dialog.py
 msgid "Calidad:"
 msgstr "Calidade:"
+
+#: app/ui/organize_dialogs.py
+msgid "Cam&biarla o anotarla"
+msgstr "Cam&biala ou anotala"
 
 #: app/ui/properties_dialog.py
 msgid "Cambia la descripción. El archivo cambia al guardar."
@@ -2927,6 +2943,14 @@ msgstr "Contrasinal"
 msgid "Contraseña &nueva:"
 msgstr "Contrasinal &novo:"
 
+#: app/ui/organize_dialogs.py
+msgid "Contraseña de &autor:"
+msgstr "Contrasinal de &autor:"
+
+#: app/ui/organize_dialogs.py
+msgid "Contraseña de autor"
+msgstr "Contrasinal de autor"
+
 #: app/ui/sign_dialog.py
 msgid "Contraseña de «{0}» (no se guarda):"
 msgstr "Contrasinal de «{0}» (non se garda):"
@@ -2993,6 +3017,10 @@ msgstr "Copia o informe de erro para pegalo onde queiras."
 #: app/ui/main_window.py
 msgid "Copia los últimos errores para que puedas pegarlos donde quieras"
 msgstr "Copia os últimos erros para que poidas pegalos onde queiras"
+
+#: app/ui/main_window.py
+msgid "Copia protegida guardada: «{0}»."
+msgstr "Copia protexida gardada: «{0}»."
 
 #: app/ui/help_topics.py
 msgid "copia repetir"
@@ -4997,6 +5025,10 @@ msgstr "É un formulario de Adobe (XFA): na copia, tamén Adobe amosará o que v
 msgid "Es un formulario de Adobe (XFA): en las copias, también Adobe mostrará lo que se ve aquí."
 msgstr "É un formulario de Adobe (XFA): nas copias, tamén Adobe amosará o que se ve aquí."
 
+#: app/ui/organize_dialogs.py
+msgid "Es una protección débil: Adobe Reader y los navegadores la respetan, pero hay programas que no, y siempre se puede hacer una foto. Para algo privado, usa la de arriba. La contraseña sirve para quitarla después."
+msgstr "É unha protección feble: Adobe Reader e os navegadores respéctana, pero hai programas que non, e sempre se pode facer unha foto. Para algo privado, usa a de arriba. O contrasinal serve para quitala despois."
+
 #: app/ui/help_topics.py
 msgid "Es una página normal: en ella puedes escribir, dibujar y hacer esquemas."
 msgstr "É unha páxina normal: nela podes escribir, debuxar e facer esquemas."
@@ -5012,6 +5044,10 @@ msgstr "ES00 0000 0000 0000 0000 0000"
 #: app/ui/password_dialog.py
 msgid "Esa contraseña no es correcta. Prueba otra vez."
 msgstr "Ese contrasinal non é correcto. Proba outra vez."
+
+#: app/ui/organize_dialogs.py
+msgid "Esa no es la contraseña de autor de este documento."
+msgstr "Ese non é o contrasinal de autor deste documento."
 
 #: app/ui/main_window.py
 msgid "Esa página es una foto (escaneada): su texto no se puede cambiar. Puedes taparlo o escribir encima."
@@ -6276,6 +6312,10 @@ msgid "Guardar la copia para enviar como"
 msgstr "Gardar a copia para enviar como"
 
 #: app/ui/main_window.py
+msgid "Guardar la copia protegida como"
+msgstr "Gardar a copia protexida como"
+
+#: app/ui/main_window.py
 msgid "Guardar la copia sin anotaciones como"
 msgstr "Gardar a copia sen anotacións como"
 
@@ -7037,6 +7077,10 @@ msgstr "Se non hai programa de correo, a primeira vez pregunta con que correo es
 msgid "La primera vez te pide crear tu firma."
 msgstr "A primeira vez pídeche crear a túa sinatura."
 
+#: app/ui/organize_dialogs.py
+msgid "La protección de verdad: sin la contraseña no se puede leer. Quien la sepa puede hacer de todo con la copia."
+msgstr "A protección de verdade: sen o contrasinal non se pode ler. Quen o saiba pode facer de todo coa copia."
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "La página entera cabe en la ventana"
@@ -7689,6 +7733,10 @@ msgstr "liña marcar"
 msgid "mano alzada lápiz boli bolígrafo pintar"
 msgstr "man alzada lapis boli bolígrafo pintar"
 
+#: app/ui/organize_dialogs.py
+msgid "Marca al menos una cosa que no deje hacer."
+msgstr "Marca polo menos unha cousa que non deixe facer."
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "marca casilla sello empresa recibido"
@@ -8156,6 +8204,10 @@ msgstr "Non cambia nada do documento."
 #: app/ui/help_topics.py
 msgid "No cuenta como cambio dónde se parten las líneas o las páginas, ni el tipo de comillas. Sí cuentan una letra, una tilde o una coma."
 msgstr "Non conta como cambio onde se parten as liñas ou as páxinas, nin o tipo de comiñas. Si contan unha letra, un til ou unha coma."
+
+#: app/ui/help_topics.py
+msgid "No dejar imprimir o copiar es una protección débil: Adobe Reader y los navegadores la respetan, pero otros programas no, tampoco este. Para algo privado, haz que pida la contraseña para abrirla."
+msgstr "Non deixar imprimir ou copiar é unha protección feble: Adobe Reader e os navegadores respéctana, pero outros programas non, este tampouco. Para algo privado, fai que pida o contrasinal para abrila."
 
 #: app/ui/help_topics.py
 msgid "No distingue tildes ni mayúsculas: «camion» encuentra «CAMIÓN». La ñ no es una n: «año» no encuentra «ano»."
@@ -9234,6 +9286,10 @@ msgid "Para quitar el botón de abajo: Ajustes → General → «Apoyar el proye
 msgstr "Para quitar o botón de abaixo: Axustes → Xeral → «Apoiar o proxecto»."
 
 #: app/ui/help_topics.py
+msgid "Para quitar esa protección, pulsa «Contraseña» y escribe la del autor."
+msgstr "Para quitar esa protección, preme «Contrasinal» e escribe o do autor."
+
+#: app/ui/help_topics.py
 msgid "Para quitarla, pulsa Supr. Para poner otra en su lugar, clic derecho y «Sustituir la imagen…»: la nueva se pone derecha y del mismo tamaño, sin deformarse."
 msgstr "Para quitala, preme Supr. Para poñer outra no seu lugar, clic dereito e «Substituír a imaxe…»: a nova ponse dereita e do mesmo tamaño, sen deformarse."
 
@@ -9522,8 +9578,8 @@ msgid "poner comentario; añadir comentario; añadir nota; poner nota; comentar;
 msgstr "poñer comentario; engadir comentario; engadir nota; poñer nota; comentar; escribir nota; facer unha anotación"
 
 #: app/ui/everyday.py
-msgid "poner contraseña; quitar contraseña; proteger pdf; proteger con contraseña; bloquear pdf; desbloquear pdf; desproteger pdf; quitar permisos; quitar restricciones; quitar protección; pdf protegido; no me deja imprimir; no me deja copiar"
-msgstr "poñer contrasinal; quitar contrasinal; protexer pdf; protexer con contrasinal; bloquear pdf; desbloquear pdf; desprotexer pdf; quitar permisos; quitar restricións; quitar protección; pdf protexido; non me deixa imprimir; non me deixa copiar"
+msgid "poner contraseña; quitar contraseña; que no se pueda imprimir; que no se pueda copiar; que no se pueda modificar; proteger pdf; proteger con contraseña; bloquear pdf; desbloquear pdf; desproteger pdf; quitar permisos; quitar restricciones; quitar protección; pdf protegido; no me deja imprimir; no me deja copiar"
+msgstr "poñer contrasinal; quitar contrasinal; que non se poida imprimir; que non se poida copiar; que non se poida modificar; protexer pdf; protexer con contrasinal; bloquear pdf; desbloquear pdf; desprotexer pdf; quitar permisos; quitar restricións; quitar protección; pdf protexido; non me deixa imprimir; non me deixa copiar"
 
 #: app/ui/everyday.py
 msgid "poner enlace; añadir enlace; insertar enlace; crear enlace; enlace a una web; enlace a una página; quitar enlace; cambiar enlace; poner un link; hipervínculo"
@@ -9814,12 +9870,12 @@ msgstr "Propiedades do documento"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "proteger clave cifrar quitar cambiar"
-msgstr "protexer clave cifrar quitar cambiar"
+msgid "proteger clave cifrar quitar cambiar impedir imprimir copiar permisos restringir"
+msgstr "protexer clave cifrar quitar cambiar impedir imprimir copiar permisos restrinxir"
 
 #: app/ui/help_topics.py
-msgid "proteger clave cifrar quitar contraseña bloquear"
-msgstr "protexer clave cifrar quitar contrasinal bloquear"
+msgid "proteger clave cifrar quitar contraseña bloquear impedir imprimir copiar permisos restringir autor"
+msgstr "protexer clave cifrar quitar contrasinal bloquear impedir imprimir copiar permisos restrinxir autor"
 
 #: app/ui/properties_dialog.py
 msgid "Protegido por su autor."
@@ -9962,8 +10018,8 @@ msgid "Pulsa «Comprobar firmas»: sale cada firma del documento, quién firmó,
 msgstr "Preme «Comprobar sinaturas»: sae cada sinatura do documento, quen asinou, cando e se é válida."
 
 #: app/ui/help_topics.py
-msgid "Pulsa «Contraseña». Si el PDF no tiene, escribe la nueva dos veces."
-msgstr "Preme «Contrasinal». Se o PDF non ten, escribe o novo dúas veces."
+msgid "Pulsa «Contraseña». Si el PDF no tiene, elige si la copia la pide para abrirla o si se abre sin ella pero no deja imprimir, copiar, cambiar o rellenar. Después escribe la contraseña dos veces."
+msgstr "Preme «Contrasinal». Se o PDF non ten, elixe se a copia o pide para abrila ou se se abre sen el pero non deixa imprimir, copiar, cambiar ou encher. Despois escribe o contrasinal dúas veces."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Copiar», o el botón derecho → Copiar, y pégalo donde quieras."
@@ -10385,13 +10441,21 @@ msgstr "Que leve a onde estou agora"
 msgid "Que no ocupe más de"
 msgstr "Que non ocupe máis de"
 
+#: app/ui/organize_dialogs.py
+msgid "Que pida la contraseña para &abrirla"
+msgstr "Que pida o contrasinal para &abrila"
+
+#: app/ui/organize_dialogs.py
+msgid "Que se abra sin contraseña, pero no &deje:"
+msgstr "Que se abra sen contrasinal, pero non &deixe:"
+
 #: app/ui/help_topics.py
 msgid "Queda recto y sin sombras, como un escaneado."
 msgstr "Queda recto e sen sombras, como un escaneado."
 
-#: app/ui/main_window.py
-msgid "Quien hizo este documento lo protegió para que no se pueda imprimir, copiar o cambiar del todo. Esa protección solo la puede quitar quien la puso, con su contraseña de autor."
-msgstr "Quen fixo este documento protexeuno para que non se poida imprimir, copiar ou cambiar de todo. Esa protección só a pode quitar quen a puxo, co seu contrasinal de autor."
+#: app/ui/organize_dialogs.py
+msgid "Quien hizo este documento lo protegió para que no se pueda imprimir, copiar o cambiar del todo. Si tienes su contraseña de autor, se crea una copia sin esa protección; el documento no cambia."
+msgstr "Quen fixo este documento protexeuno para que non se poida imprimir, copiar ou cambiar do todo. Se tes o seu contrasinal de autor, créase unha copia sen esa protección; o documento non cambia."
 
 #: app/ui/main_window.py
 msgid "Quien hizo este PDF lo protegió para que no se pueda rellenar ni firmar."
@@ -11189,8 +11253,8 @@ msgid "Se crea una copia junto al documento («con contraseña» o «sin contras
 msgstr "Créase unha copia xunto ao documento («con contrasinal» ou «sen contrasinal»); o orixinal non cambia."
 
 #: app/ui/organize_dialogs.py
-msgid "Se crea una copia que pide esta contraseña al abrirla (en cualquier programa); el documento no cambia. Quien la sepa puede hacer de todo con la copia: leerla, imprimirla, rellenarla y firmarla."
-msgstr "Créase unha copia que pide este contrasinal ao abrila (en calquera programa); o documento non cambia. Quen o saiba pode facer de todo coa copia: lela, imprimila, enchela e asinala."
+msgid "Se crea una copia protegida; el documento no cambia. ¿Cómo quieres protegerla?"
+msgstr "Créase unha copia protexida; o documento non cambia. Como queres protexela?"
 
 #: app/ui/help_topics.py
 msgid "Se crea una copia «nombre (comprimido).pdf» junto al documento; el original no cambia."
@@ -12697,8 +12761,8 @@ msgstr "Unha caixa para marcar"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "Una copia con contraseña, o sin la que tiene"
-msgstr "Unha copia con contrasinal, ou sen o que ten"
+msgid "Una copia con contraseña, sin la que tiene, o que no deje imprimir ni copiar"
+msgstr "Unha copia con contrasinal, sen o que ten, ou que non deixe imprimir nin copiar"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -13381,6 +13445,10 @@ msgstr "{0} (con texto)"
 #: app/ui/properties_dialog.py
 msgid "{0} (no todas iguales)"
 msgstr "{0} (non todas iguais)"
+
+#: app/ui/main_window.py
+msgid "{0} (protegido)"
+msgstr "{0} (protexido)"
 
 #: app/ui/side_panel.py
 msgid "{0} (página {1})"

@@ -30,7 +30,7 @@ from app.core import other_formats
 from app.core.combine import EVERY, OUTLINE, RANGES, every, parse_ranges
 from app.core.compress import NORMAL, STRONG
 from app.core.export import IMAGE_KINDS, JPEG, PNG, RESOLUTIONS
-from app.core.protection import MIN_LENGTH
+from app.core.protection import CHANGE, COPY, FILL, MIN_LENGTH, PRINT
 
 PATH_ROLE = Qt.ItemDataRole.UserRole
 
@@ -697,10 +697,71 @@ class CompressDialog(QDialog):
         return STRONG if self.strong.isChecked() else NORMAL
 
 
+class AuthorPasswordDialog(QDialog):
+    """Taking off a protection that opens but does not let everything be done:
+    it needs the author's password. After ``Accepted``: ``password``."""
+
+    def __init__(self, parent: QWidget | None, is_right, signed: bool) -> None:
+        super().__init__(parent)
+        self.setWindowTitle(self.tr("Contraseña"))
+        self._is_right = is_right
+        explanation = QLabel(
+            self.tr(
+                "Quien hizo este documento lo protegió para que no se pueda imprimir, "
+                "copiar o cambiar del todo. Si tienes su contraseña de autor, se crea una copia "
+                "sin esa protección; el documento no cambia."
+            )
+        )
+        explanation.setWordWrap(True)
+        self.edit = QLineEdit()
+        self.edit.setEchoMode(QLineEdit.EchoMode.Password)
+        self.edit.setAccessibleName(self.tr("Contraseña de autor"))
+        label = QLabel(self.tr("Contraseña de &autor:"))
+        label.setBuddy(self.edit)
+        show = QCheckBox(self.tr("&Mostrar lo que escribo"))
+        show.toggled.connect(
+            lambda on: self.edit.setEchoMode(
+                QLineEdit.EchoMode.Normal if on else QLineEdit.EchoMode.Password
+            )
+        )
+        signed_note = QLabel(
+            self.tr(
+                "Este documento está firmado con certificado: en la copia las firmas ya "
+                "no serán válidas. Puedes firmar la copia después."
+            )
+        )
+        signed_note.setWordWrap(True)
+        signed_note.setVisible(signed)
+        self.problem = QLabel()
+        self.problem.setWordWrap(True)
+        self.problem.setStyleSheet("color: palette(link);")
+        buttons = QDialogButtonBox()
+        buttons.addButton(self.tr("Crear la copia"), QDialogButtonBox.ButtonRole.AcceptRole)
+        buttons.addButton(self.tr("Cancelar"), QDialogButtonBox.ButtonRole.RejectRole)
+        buttons.accepted.connect(self.accept)
+        buttons.rejected.connect(self.reject)
+        layout = QVBoxLayout(self)
+        for widget in (explanation, label, self.edit, show, signed_note, self.problem, buttons):
+            layout.addWidget(widget)
+
+    @property
+    def password(self) -> str:
+        return self.edit.text()
+
+    def accept(self) -> None:
+        if not self._is_right(self.password):
+            self.problem.setText(self.tr("Esa no es la contraseña de autor de este documento."))
+            self.edit.selectAll()
+            self.edit.setFocus()
+            return
+        super().accept()
+
+
 class ProtectDialog(QDialog):
     """Put a password on the document, or take it off or change it if it has
     one. After ``exec()`` returns ``Accepted``: ``password`` (the new one, or
-    "" to take it off)."""
+    "" to take it off) and ``forbidden``: what the copy asks not to be done,
+    if it opens without the password (empty if it asks for it)."""
 
     def __init__(self, parent: QWidget | None, has_password: bool, signed: bool) -> None:
         super().__init__(parent)
@@ -721,12 +782,58 @@ class ProtectDialog(QDialog):
             )
         else:
             intro = self.tr(
-                "Se crea una copia que pide esta contraseña al abrirla (en cualquier "
-                "programa); el documento no cambia. Quien la sepa puede hacer de todo con "
-                "la copia: leerla, imprimirla, rellenarla y firmarla."
+                "Se crea una copia protegida; el documento no cambia. ¿Cómo quieres protegerla?"
             )
         explanation = QLabel(intro)
         explanation.setWordWrap(True)
+        self.to_open = QRadioButton(self.tr("Que pida la contraseña para &abrirla"))
+        open_note = QLabel(
+            self.tr(
+                "La protección de verdad: sin la contraseña no se puede leer. Quien la sepa "
+                "puede hacer de todo con la copia."
+            )
+        )
+        self.to_restrict = QRadioButton(self.tr("Que se abra sin contraseña, pero no &deje:"))
+        self.forbid_boxes = {
+            PRINT: QCheckBox(self.tr("&Imprimirla")),
+            COPY: QCheckBox(self.tr("C&opiar su texto y sus imágenes")),
+            CHANGE: QCheckBox(self.tr("Cam&biarla o anotarla")),
+            FILL: QCheckBox(self.tr("&Rellenar su formulario")),
+        }
+        restrict_note = QLabel(
+            self.tr(
+                "Es una protección débil: Adobe Reader y los navegadores la respetan, pero hay "
+                "programas que no, y siempre se puede hacer una foto. Para algo privado, usa la "
+                "de arriba. La contraseña sirve para quitarla después."
+            )
+        )
+        how = QVBoxLayout()
+        how.setContentsMargins(0, 0, 0, 0)
+        how.addWidget(self.to_open)
+        how.addWidget(open_note)
+        how.addWidget(self.to_restrict)
+        for action, box in self.forbid_boxes.items():
+            box.setChecked(action != FILL)
+            box.setEnabled(False)
+            self.to_restrict.toggled.connect(box.setEnabled)
+            row = QHBoxLayout()
+            row.setContentsMargins(24, 0, 0, 0)
+            row.addWidget(box)
+            how.addLayout(row)
+        how.addWidget(restrict_note)
+        for note in (open_note, restrict_note):
+            note.setWordWrap(True)
+            note.setContentsMargins(24, 0, 0, 0)
+        for widget in (
+            self.to_open,
+            open_note,
+            self.to_restrict,
+            *self.forbid_boxes.values(),
+            restrict_note,
+        ):
+            widget.setVisible(not has_password)
+        self.setMinimumWidth(460)
+        self.to_open.setChecked(True)
         self.first = QLineEdit()
         self.first.setEchoMode(QLineEdit.EchoMode.Password)
         self.first.setAccessibleName(self.tr("Contraseña nueva"))
@@ -754,13 +861,14 @@ class ProtectDialog(QDialog):
         self.change.toggled.connect(lambda on: on and self.first.setFocus())
         for edit in (self.first, self.second):
             edit.textEdited.connect(lambda _text: self.change.setChecked(True))
-        warning = QLabel(
+        self.warning = warning = QLabel(
             self.tr(
                 "Apúntala en un sitio seguro: si se olvida, nadie puede abrir la copia, "
                 "tampoco este programa."
             )
         )
         warning.setWordWrap(True)
+        self.to_restrict.toggled.connect(warning.setHidden)
         self.signed_note = QLabel(
             self.tr(
                 "Este documento está firmado con certificado: en la copia las firmas ya "
@@ -780,6 +888,7 @@ class ProtectDialog(QDialog):
         buttons.rejected.connect(self.reject)
         layout = QVBoxLayout(self)
         layout.addWidget(explanation)
+        layout.addLayout(how)  # not in a widget: the wrapped notes would be cut
         layout.addWidget(self.take_off)
         layout.addWidget(self.change)
         layout.addWidget(self.fields)
@@ -803,7 +912,16 @@ class ProtectDialog(QDialog):
     def password(self) -> str:
         return "" if self.removing else self.first.text()
 
+    @property
+    def forbidden(self) -> tuple[str, ...]:
+        if self.has_password or not self.to_restrict.isChecked():
+            return ()
+        return tuple(action for action, box in self.forbid_boxes.items() if box.isChecked())
+
     def accept(self) -> None:
+        if self.to_restrict.isChecked() and not self.has_password and not self.forbidden:
+            self.problem.setText(self.tr("Marca al menos una cosa que no deje hacer."))
+            return
         if not self.removing:
             if len(self.first.text()) < MIN_LENGTH:
                 self.problem.setText(

@@ -1587,17 +1587,24 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     ),
     "password": (
         (
-            "Pulsa «Contraseña». Si el PDF no tiene, escribe la nueva dos veces.",
+            "Pulsa «Contraseña». Si el PDF no tiene, elige si la copia la pide para abrirla o si "
+            "se abre sin ella pero no deja imprimir, copiar, cambiar o rellenar. Después "
+            "escribe la contraseña dos veces.",
             "Si ya tiene, elige «Quitar la contraseña» o «Cambiarla por otra».",
             "Se crea una copia junto al documento («con contraseña» o «sin "
             "contraseña»); el original no cambia.",
         ),
         (
+            "No dejar imprimir o copiar es una protección débil: Adobe Reader y los navegadores "
+            "la respetan, pero otros programas no, tampoco este. Para algo privado, haz que "
+            "pida la contraseña para abrirla.",
+            "Para quitar esa protección, pulsa «Contraseña» y escribe la del autor.",
             "Si olvidas la contraseña, nadie podrá abrir la copia: apúntala.",
             "La abren Adobe, Edge, Chrome y cualquier lector, y después se puede firmar "
             "con certificado.",
         ),
-        "proteger clave cifrar quitar contraseña bloquear",
+        "proteger clave cifrar quitar contraseña bloquear impedir imprimir copiar permisos "
+        "restringir autor",
     ),
     "compare": (
         (
