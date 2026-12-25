@@ -1238,16 +1238,23 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     ),
     "edit_text": (
         (
-            "Selecciona la palabra o la frase que quieres cambiar (doble clic elige una "
-            "palabra). Tiene que estar en una sola línea.",
-            "Pulsa «Corregir texto» (en Organizar, o con el botón derecho) y escribe cómo "
-            "debe decir.",
-            "Guarda para que el cambio quede en el archivo.",
+            "Pulsa «Editar texto» (en Organizar, o con el botón derecho): cada párrafo del "
+            "documento sale con un marco.",
+            "Haz clic en uno y escribe directamente en la página: cambia, añade o borra lo "
+            "que quieras.",
+            "Pulsa «Hecho» o haz clic fuera. Guarda para que el cambio quede en el archivo.",
         ),
         (
-            "Se escribe con la misma letra, tamaño y color del documento, y el resto de la "
-            "línea se ajusta solo: una línea justificada sigue llegando al margen y un "
-            "título centrado sigue centrado.",
+            "Las líneas se rehacen solas, con la misma letra, tamaño y color, y lo que hay "
+            "debajo baja o sube para dejar el hueco justo. Si prefieres que no se mueva, "
+            "quita la marca de «Mover lo de debajo».",
+            "La barra cambia el tamaño, la negrita, la cursiva y el color: de lo que tengas "
+            "seleccionado o, si no hay nada, de todo el párrafo.",
+            "Para mover un párrafo, arrástralo. Para quitarlo, haz clic en él y pulsa "
+            "«Borrar». Con el punto de la derecha lo haces más ancho o más estrecho.",
+            "También funciona en las tablas (la fila crece si hace falta), en las listas y "
+            "en los textos con fondo de color.",
+            "Si tienes unas palabras seleccionadas, se abre su párrafo con ellas elegidas.",
             QT_TRANSLATE_NOOP(
                 "Help",
                 "Si la letra del documento no tiene alguno de los caracteres, se usa la misma "
@@ -1265,12 +1272,15 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
                 "Si la letra del documento no tiene alguno de los caracteres, se usa la misma "
                 "letra de Windows o la más parecida, y te lo dice.",
             ),
-            "Si el texto nuevo no cabe en la línea, te lo dice y no cambia nada.",
-            "Las páginas escaneadas son una foto: su texto no se puede cambiar.",
+            "Cada página se edita por separado: si el texto ya no cabe en ella, te lo dice y "
+            "no cambia nada. Para rehacer un documento entero, mejor «Pasar a Word».",
+            "Las páginas escaneadas son una foto: su texto no se puede editar aquí. Reconócelo "
+            "y usa «Pasar a Word».",
             "Deshacer lo devuelve como estaba. Si el documento está firmado con "
             "certificado, al guardar la firma deja de valer.",
         ),
-        "editar cambiar palabra errata error fecha nombre modificar sustituir reemplazar",
+        "editar pdf cambiar palabra párrafo errata error fecha nombre modificar sustituir "
+        "reemplazar borrar quitar eliminar mover word negrita cursiva tamaño color letra",
     ),
     "redact": (
         (
@@ -1963,7 +1973,11 @@ TIPS: list[tuple[str, str]] = [
         "limpio y del tamaño que piden.",
         "prepare_send",
     ),
-    ("¿Una errata en el documento? Selecciónala y pulsa «Corregir texto».", "edit_text"),
+    (
+        "¿Quieres cambiar el texto de un PDF como si fuese un Word? «Editar texto», haz clic "
+        "en un párrafo y escribe.",
+        "edit_text",
+    ),
     ("Puedes firmar con tu certificado FNMT o tu DNIe, con validez legal.", "sign_certificate"),
     ("Puedes cambiar la tecla de cualquier función en Ajustes → Teclado.", "keys"),
     ("Con el modo lectura el papel se vuelve sepia, más cómodo para leer horas.", "reading_mode"),

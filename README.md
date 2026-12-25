@@ -49,7 +49,10 @@ Versión 1.3: **todo lo previsto para leer, estudiar, rellenar, firmar, organiza
   extraer; de foto a PDF; exportar como imagen o texto; tapar datos de verdad;
   comprimir; poner o quitar la contraseña; comparar dos versiones de un documento;
   recortar, cambiar el tamaño, duplicar y sustituir páginas; quitar las páginas
-  en blanco; corregir el texto y las imágenes del propio documento.
+  en blanco.
+- **Editar el texto del PDF como en Word**: haces clic en un párrafo y escribes,
+  lo borras o lo arrastras, y lo de debajo se recoloca; también en tablas. Y
+  mover, cambiar o quitar sus imágenes.
 - **Nunca perder trabajo**: diario de recuperación tras un apagón, versiones
   anteriores y recuperar lo que se descartó con «No guardar».
 - **Ayuda** dentro del programa (F1) y buscador de funciones (Ctrl+K).

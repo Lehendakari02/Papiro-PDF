@@ -1,5 +1,6 @@
-"""Tests for «Corregir texto» in the window: select a word, write another,
-undo it, save it."""
+"""Tests for changing the selected words of one line in a window (what
+«Editar texto» does with turned text): select a word, write another, undo it,
+save it."""
 
 import shutil
 
@@ -41,8 +42,7 @@ def test_a_word_is_corrected_undone_and_saved(window, opened, wait_until):
     view, path = opened()
     window.set_mode(Mode.ORGANIZE)
     select_word(view, WORD)
-    window.correct_text_answer = "Españolas"
-    window.feature_actions["edit_text"].trigger()
+    window.correct_text("Españolas")
     settle(view, wait_until)
     assert "Texto cambiado" in window.statusBar().currentMessage()
     assert view.modified and view.can_undo
@@ -88,11 +88,21 @@ def test_a_text_too_long_says_so_and_changes_nothing(window, opened, wait_until)
     assert not view.modified
 
 
-def test_the_menu_of_the_right_button_offers_it(window, opened):
-    view, _path = opened()
-    select_word(view, WORD)
-    menu = view.context_menu(view.viewport().rect().center())
-    names = [action.text() for action in menu.actions()]
-    assert "Corregir texto…" in names
-    action = next(action for action in menu.actions() if action.text() == "Corregir texto…")
-    assert action.isEnabled()
+def test_turned_text_is_changed_in_the_window(window, tmp_path, wait_until):
+    path = tmp_path / "girado.pdf"
+    with pymupdf.open() as doc:
+        page = doc.new_page(width=400, height=300)
+        page.insert_text((60, 200), "Un texto girado", fontsize=12)
+        page.set_rotation(90)
+        doc.save(path)
+    assert window.open_document(path)
+    view = window.pdf_view
+    wait_until(lambda: 0 in view._texts)
+    select_word(view, "girado")
+    window.correct_text_answer = "vertical"
+    window.feature_actions["edit_text"].trigger()
+    wait_until(lambda: view.modified)
+    settle(view, wait_until)
+    assert "Texto cambiado" in window.statusBar().currentMessage()
+    wait_until(lambda: 0 in view._texts)
+    assert "Un texto vertical" in "".join(view._texts[0].chars)

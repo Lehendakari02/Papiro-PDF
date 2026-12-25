@@ -70,3 +70,8 @@ def test_matrices():
     assert pdf_content.multiply(matrix, pdf_content.inverse(matrix)) == pytest.approx(
         pdf_content.IDENTITY
     )
+
+
+def test_a_dictionary_with_a_text_in_hexadecimal_is_read_whole():
+    # (Word: what a letter drawn in pieces says)
+    assert ops(b"/Span <</ActualText<FEFF00C1>>>BDC (A) Tj EMC") == [b"BDC", b"Tj", b"EMC"]

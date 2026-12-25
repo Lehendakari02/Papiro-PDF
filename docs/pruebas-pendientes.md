@@ -155,24 +155,26 @@ tiempo, varias a la vez, PDF protegido, anotar un PDF firmado).
 27. **Copiar informe de error** (Ayuda): se pega en el Bloc de notas sin tu
     nombre de usuario.
 
-## Corregir texto (Fase 6, tarea 6.1)
+## Editar texto (Fase 6, tareas 6.1 y 6.2)
 
-Con un PDF hecho con Word (un contrato, un tema tuyo) y con el BOE:
+Con una copia de un PDF hecho con Word (un contrato, un tema) y con el BOE:
 
-1. **Una palabra:** doble clic en una palabra → Organizar → «Corregir texto» →
-   escribe otra → se ve como si siempre hubiera estado ahí (misma letra, tamaño
-   y color) y el resto de la línea se corre sin montarse.
-2. **Línea justificada:** cambia una palabra en medio de un párrafo del BOE →
-   la línea sigue llegando al margen derecho.
-3. **Título centrado:** cambia una palabra de un título → sigue centrado.
-4. **Una letra que el documento no usa** (por ejemplo una «Ñ» o una «Q»
-   mayúscula) → abajo dice qué letra de Windows ha usado; ¿se nota?
-5. **Buscar y copiar:** busca la palabra nueva → la encuentra; selecciona la
-   frase entera y cópiala al Bloc de notas → sale en su orden.
-6. **No cabe:** escribe algo muy largo → dice «no cabe» y no cambia nada.
-7. **Deshacer, guardar y Edge:** Ctrl+Z la devuelve; vuelve a cambiarla,
-   guarda y abre el PDF en Edge → se ve igual y se puede buscar.
-8. **Escaneado:** en una página escaneada dice que es una foto y no la toca.
+1. **Escribir:** Organizar → «Editar texto» → cada párrafo sale con un marco. Haz clic
+   en uno, añade una frase larga y pulsa «Hecho» → se ve como si siempre hubiera
+   estado ahí (misma letra, tamaño y color) y lo de debajo baja.
+2. **Borrar:** clic en un párrafo → «Borrar» → desaparece y lo de debajo sube.
+3. **Mover:** arrastra un párrafo a otro sitio de la página → se queda ahí.
+4. **Una tabla:** escribe en una casilla algo que no quepa en una línea → la fila crece
+   y el resto de la tabla baja.
+5. **Formato:** clic en un título → A+ dos veces y «N» → sale más grande y en negrita, y
+   lo de debajo baja. Selecciona unas palabras y ponlas en rojo → solo cambian esas.
+6. **Una letra que el documento no usa** (por ejemplo una «Ñ» o una «Q» mayúscula) →
+   abajo dice qué letra de Windows ha usado; ¿se nota?
+7. **No cabe:** pega un texto larguísimo → dice que no cabe, no cambia nada y el texto
+   sigue ahí para acortarlo.
+8. **Deshacer, guardar y Edge:** Ctrl+Z lo devuelve; vuelve a cambiarlo, guarda y abre
+   el PDF en Edge y en Adobe → se ve igual, se puede buscar y copiar en su orden.
+9. **Escaneado:** en una página escaneada dice que es una foto y recomienda «Pasar a Word».
 
 ## Revisión de las Fases 5 y 6 (tarea 6.1b)
 
@@ -184,7 +186,7 @@ Con un PDF hecho con Word (un contrato, un tema tuyo) y con el BOE:
 2. **Foto del móvil:** pasa al ordenador una foto vertical hecha con el móvil →
    Organizar → «Insertar páginas» → elige la foto → la página sale derecha y
    ocupando la hoja.
-3. **Corregir una palabra con enlace:** en un tema con un enlace a la ley sobre
+3. **Editar una palabra con enlace:** en un tema con un enlace a la ley sobre
    una palabra, corrige esa palabra → el enlace sigue funcionando.
 4. **Extraer páginas con enlaces:** extrae unas páginas del BOE cuyo índice
    tenga enlaces a artículos de esas mismas páginas → en el documento nuevo los
@@ -284,7 +286,7 @@ pasar.
 4. Un texto en inglés («The bill of lading says») → sin rojo con «Español o
    inglés»; con «Solo español», todo en rojo.
 5. Lo mismo en una nota adhesiva, en un campo de un formulario (de una línea y
-   de varias) y en «Corregir texto» → la línea roja sale en todos.
+   de varias) y en «Editar texto» → la línea roja sale en todos.
 6. Ajustes → quitar «Marcar las faltas mientras escribo» → desaparecen las
    líneas al momento.
 7. Siglas («BOE», «DNI»), «art. 14» y un correo electrónico → no se marcan.

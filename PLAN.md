@@ -1977,8 +1977,46 @@ Notas de la Fase 5:
 |---|-------|-------------------|--------|
 | 6.1 | Corregir texto puntual | Cambio una palabra del documento y se ve natural | 🔶 hecho; falta tu prueba (`docs/pruebas-pendientes.md`, «Corregir texto») |
 | 6.1b | Arreglos de la revisión del código de las Fases 5 y 6 | «Buscar y tapar» tapa todas las apariciones; una foto del móvil se inserta derecha | 🔶 hecho; falta tu prueba (`docs/pruebas-pendientes.md`, «Revisión de las Fases 5 y 6») |
+| 6.2 | Editar texto por párrafos, como en Word (pedido por Julen el 24/12/2026: a un familiar suyo le faltaba editar, borrar y mover el texto) | Hago clic en un párrafo, escribo en la página, y lo de debajo se recoloca; lo arrastro y se mueve; lo borro y se cierra el hueco | 🔶 hecho; falta tu prueba (`docs/pruebas-pendientes.md`, «Editar texto») |
+| 6.3 | Formato en «Editar texto»: negrita, cursiva, tamaño y color | Selecciono un título, lo pongo más grande y en negrita, y lo de debajo se recoloca | 🔶 hecho; falta tu prueba (`docs/pruebas-pendientes.md`, «Editar texto») |
 
 Notas de la Fase 6:
+- **6.2 Editar texto (24/12/2026)** (`core/paragraphs.py`, `core/page_flow.py`,
+  `ui/paragraph_tool.py`, `ui/paragraph_editor.py`). Sustituye al botón «Corregir texto».
+  - **Cómo se usa:** «Editar texto» (Organizar, clic derecho o Ctrl+K) pone un marco
+    a cada párrafo. Clic: se escribe en él sobre la propia página. Arrastrar: se
+    mueve. «Borrar» o dejarlo vacío: se quita. El punto de la derecha cambia el ancho.
+    Con palabras seleccionadas se abre su párrafo con ellas elegidas.
+  - **Qué hace:** las líneas se rehacen desde la primera que cambia (las de antes no
+    se tocan) con la letra del documento; lo que no cambia conserva negrita, cursiva,
+    color, subrayado y enlaces, y los subrayados de colores siguen a sus palabras. Un
+    párrafo justificado, centrado o a la derecha lo sigue siendo. Lo de debajo de la
+    misma columna baja o sube; las filas de las tablas y los recuadros crecen; el pie
+    de página no se mueve nunca. «Mover lo de debajo» se puede quitar (se recuerda).
+  - **PDF hechos con Word** (probado con uno real de 16 páginas; pruebas en
+    `tests/core/test_word_files.py`): Cambria dice medir el triple de lo que
+    miden sus letras, y al quitar una palabra el motor se llevaba letras de los
+    renglones vecinos. Pasaba también en «Corregir texto» y en **«Tapar datos»**
+    (borraba de más, nunca de menos). Todo lo que quite letras va dentro de
+    `font_heights.real_heights`. Además: la lista de medidas de una fuente puede
+    estar en otro objeto, los acentos pueden ir dibujados aparte, y los
+    subrayados y las notas no cuentan como dibujos de la página.
+  - **Formato (6.3):** la barra cambia tamaño, negrita, cursiva y color de lo
+    seleccionado, o de todo el párrafo si no hay nada seleccionado. La negrita y la cursiva
+    usan la letra del documento si la página ya la tiene; si no, la misma del ordenador o
+    la estándar más parecida (`paragraphs.Format`).
+  - **Seguro:** se hace en el proceso ayudante, se comprueba que ninguna otra letra ha
+    cambiado y, si algo falla, la página se queda como estaba y lo escrito vuelve al
+    editor para no teclearlo otra vez.
+  - **Lo que no puede, y qué dice:** cada página va por separado (si no cabe,
+    recomienda acortar o «Pasar a Word»); páginas escaneadas (reconocer y «Pasar a
+    Word»); texto girado (se cambian las palabras seleccionadas, como antes hacía
+    «Corregir texto», `core/text_edit.py`).
+  - **Fallo encontrado y arreglado de paso:** una palabra corregida sobre un fondo de
+    color desaparecía → se escribía antes que el fondo, que la tapaba → ahora se
+    escribe después de lo que tenga debajo (`text_edit._drawn_under`).
+  - **Mac y Linux:** el mismo código; las pruebas pasan en los tres. **Móvil:** apuntado
+    en «Ideas para más adelante».
 - **6.1 Corregir texto puntual (24/11/2026)** (`core/text_edit.py`,
   `core/pdf_content.py`). Se fija en «Editar texto» de Acrobat, en una línea.
   - **Cómo se usa:** seleccionar la palabra o la frase (una sola línea) y
@@ -3249,6 +3287,10 @@ Notas de P.2 (síntoma → causa → arreglo):
   siempre en lugar de `insert_pdf`.
 
 ## Ideas para más adelante
+- **«Editar texto» en el móvil** (pedido por Julen el 24/12/2026): la versión de móvil
+  tiene que llevar también esta función. El motor (`core/paragraphs.py`) sirve tal cual;
+  la interfaz hay que pensarla para el dedo (elegir el párrafo con un toque, escribir con
+  el teclado en pantalla sin taparlo).
 - **Móvil (Android e iPhone) y tableta: proyecto propio, después de Mac y
   Linux** (decidido con Julen el 29/11/2026). No es «la misma aplicación en
   pequeño»: la pantalla, el dedo, cómo se guardan los archivos y las tiendas
