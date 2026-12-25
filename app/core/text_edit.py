@@ -1525,7 +1525,7 @@ def _spare_font(name: str, flags: int) -> _Spare:
             except Exception:
                 continue
             return _Spare(str(path), shape.name, data, shape)
-    if flags & MONO or family in ("couriernew", "courier", "cousine"):
+    if flags & MONO or "mono" in family or family in ("couriernew", "courier", "cousine"):
         base, label = "cour", "Courier"
     elif has_serifs(family, flags):
         base, label = "tiro", "Times"
