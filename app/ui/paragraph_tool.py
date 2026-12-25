@@ -15,6 +15,7 @@ written, so that nothing has to be typed twice.
 from __future__ import annotations
 
 import math
+import time
 from collections import Counter
 
 from PySide6.QtCore import QObject, QPoint, QRect, QRectF, Qt, Signal
@@ -26,11 +27,13 @@ from app.core.paragraphs import PageParagraph
 from app.core.text_edit import SCANNED
 from app.ui import theme
 from app.ui.note_panel import NotePanel
-from app.ui.paragraph_editor import ParagraphEditor
+from app.ui.paragraph_editor import ParagraphEditor, known_fonts
 from app.ui.text_editor import FIRST_BASELINE
 
+JUST_NOW = 0.4  # seconds
 DRAG_START = 4.0  # screen units the pointer travels before a click is a drag
 REACH = 3.0  # points around a paragraph that still count as on it
+ELSEWHERE = "elsewhere"  # there is text on the page, but not where the click was
 SETTING = "editar_texto_recolocar"  # what lies under it makes room
 
 
@@ -43,6 +46,7 @@ class ParagraphTool(QObject):
     """The state of «Editar texto» for one view."""
 
     nothing_here = Signal(str)  # why a page has no paragraphs to write in
+    fonts: list[str] | None = None  # the ones of the computer (the same for every view)
 
     def __init__(self, view) -> None:
         super().__init__(view)
@@ -55,6 +59,7 @@ class ParagraphTool(QObject):
         self._grab: dict | None = None
         self._wanted: dict | None = None  # a paragraph to open once it is known
         self._cover: tuple[int, tuple, QColor] | None = None  # the text being rewritten
+        self._left = 0.0  # when the writer was closed
         self._tried: dict | None = None  # the last change sent, in case it fails
         # What was written, painted until the page is drawn with it.
         self._ghost: tuple[int, tuple, tuple, QColor, object] | None = None
@@ -63,6 +68,13 @@ class ParagraphTool(QObject):
 
     def start(self) -> None:
         self.forget()
+        if ParagraphTool.fonts is None:
+            self.view.service.ask_font_families()
+
+    def fonts_came(self, families: object) -> None:
+        ParagraphTool.fonts = known_fonts(families)
+        if isinstance(self.view.note_panel, ParagraphEditor):
+            self.view.note_panel.offer_fonts(ParagraphTool.fonts)
 
     def stop(self) -> None:
         self.cancel_drag()
@@ -159,6 +171,8 @@ class ParagraphTool(QObject):
         if index is None:
             if not self.of(page):
                 self.nothing_here.emit(self.why_none(page))
+            elif time.monotonic() - self._left > JUST_NOW:  # not a click to leave the writer
+                self.nothing_here.emit(ELSEWHERE)
             return
         self._grab = {
             "page": page,
@@ -282,6 +296,7 @@ class ParagraphTool(QObject):
             return view._show_panel(panel, click if click is not None else QPoint(40, 40))
         paper = self._paper_under(one)
         editor = ParagraphEditor(one, paper, self.flow, view.viewport())
+        editor.offer_fonts(ParagraphTool.fonts or [])
         editor.flow_changed.connect(self._flow_chosen)
         origin = (one.left, one.baseline - FIRST_BASELINE * one.size)
 
@@ -290,7 +305,8 @@ class ParagraphTool(QObject):
             return x - origin[0], y - origin[1]
 
         def keep(text: str) -> None:
-            if self._send(one, text, *by(), editor.width_chosen, editor.flow, editor.formats):
+            look = (editor.formats, editor.align, editor.leading)
+            if self._send(one, text, *by(), editor.width_chosen, editor.flow, *look):
                 self._leave_ghost(one, editor)
 
         editor.saved.connect(keep)
@@ -305,6 +321,7 @@ class ParagraphTool(QObject):
             editor.edit.selectAll()
             editor.edit.insertPlainText(kept["text"])
             editor.show_formats(kept["formats"])
+            editor.show_lines(kept["align"], kept["leading"])
             if kept["dx"] or kept["dy"]:
                 view._editor_moved(kept["dx"], kept["dy"])
                 editor._shift = (kept["dx"], kept["dy"])
@@ -335,6 +352,7 @@ class ParagraphTool(QObject):
 
     def _closed(self) -> None:
         self._cover = None
+        self._left = time.monotonic()
         self.view.viewport().update()
 
     def _flow_chosen(self, flow: bool) -> None:
@@ -378,8 +396,10 @@ class ParagraphTool(QObject):
         width: float,
         flow: bool,
         formats: tuple = (),
+        align: str = "",
+        leading: float = 0.0,
     ) -> bool:
-        order = paragraphs.edit_paragraph(one, text, dx, dy, width, flow, formats)
+        order = paragraphs.edit_paragraph(one, text, dx, dy, width, flow, formats, align, leading)
         if order is None or not self.view._do(order):
             return False
         if self.view._drafting is None:
@@ -391,6 +411,8 @@ class ParagraphTool(QObject):
                 "dy": dy,
                 "width": width,
                 "formats": formats,
+                "align": align,
+                "leading": leading,
             }
         return True
 
@@ -405,7 +427,8 @@ class ParagraphTool(QObject):
         self._tried = self._ghost = None
         one = tried["paragraph"]
         written = tried["text"] and (
-            tried["text"] != one.text or tried["width"] or tried["formats"]
+            tried["text"] != one.text
+            or any(tried[what] for what in ("width", "formats", "align", "leading"))
         )
         if written and self.view.note_panel is None and not self.view.rotation:
             self.open(one, kept=tried)

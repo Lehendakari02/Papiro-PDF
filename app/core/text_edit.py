@@ -1226,7 +1226,8 @@ def _new_letters(new: str, model: _Glyph | None, span: _Span, fonts: _PageFonts,
             written.append((glyph, model.style))
             continue
         if spare is None:
-            spare = _spare_font(font.name if font else span.font_name, span.flags)
+            chosen = _spare_font(font.name if font else span.font_name, span.flags)
+        spare = chosen if letter in USUAL_LETTERS else chosen.with_all()
         code, width = spare.code(letter)
         if code is None:
             raise CommandError(f"{NO_LETTER}: no font at hand has the letter {letter!r}")
@@ -1250,6 +1251,13 @@ class _Spare:
     label: str  # what the user is told
     buffer: bytes | None  # the font file, or None for a standard font
     shape: object  # a pymupdf.Font
+    whole: bool = False  # put in the document with every letter it has
+
+    def with_all(self) -> "_Spare":
+        """The same one for letters out of the usual ones (Greek, symbols)."""
+        if self.buffer is None or self.whole:
+            return self
+        return replace(self, key=self.key + "#", whole=True)
 
     def code(self, letter: str) -> tuple[bytes | None, float]:
         if self.buffer is None:  # one-byte codes (WinAnsi)
@@ -1389,6 +1397,69 @@ def has_serifs(plain: str, flags: int) -> bool:
     if plain.startswith("inter") or any(word in plain for word in _SANS_NAMES):
         return False
     return bool(flags & SERIF) or "times" in plain or "serif" in plain
+
+
+def nearest_font(family: str, bold: bool, italic: bool) -> tuple[str, bool, bool]:
+    """That family of the computer with that look or, if it does not come so,
+    with the look most like it that it has."""
+    plain = _family(family)[0]
+    installed = _installed_fonts()
+    for look in ((bold, italic), (bold, False), (False, italic), (False, False), (True, False)):
+        if (plain, *look) in installed:
+            return (plain, *look)
+    return (plain, bold, italic)
+
+
+def font_families() -> list[str]:
+    """The families of the computer that can be chosen, as ``_family`` calls them."""
+    return sorted({family for family, _bold, _italic in _installed_fonts()})
+
+
+# The letters of the languages written with ours, and their signs: a font of the
+# computer goes into the document with these ones only (a whole one adds 1 MB).
+USUAL_LETTERS = frozenset(
+    chr(code)
+    for first, last in ((0x20, 0x7E), (0xA0, 0x24F), (0x2010, 0x2027), (0x2030, 0x203A))
+    for code in range(first, last + 1)
+) | set("€™−≤≥≠\u2009\u202f")
+
+
+def _light_file(data: bytes) -> bytes | None:
+    """The file of a font with the usual letters only, each with its own number
+    still. None if it cannot be made, or is hardly smaller."""
+    import pymupdf
+
+    try:
+        shape = pymupdf.Font(fontbuffer=data)
+        letters = "".join(one for one in sorted(USUAL_LETTERS) if shape.has_glyph(ord(one)))
+        with pymupdf.open() as doc:
+            page = doc.new_page()
+            xref = page.insert_font(fontname="F0", fontbuffer=data)
+            page.insert_text((20, 50), letters, fontname="F0", fontsize=4)
+            doc.subset_fonts()
+            _name, kind, _type, light = doc.extract_font(xref)
+    except Exception:
+        return None
+    return light if kind == "ttf" and 0 < len(light) < 0.7 * len(data) else None
+
+
+def _lighten(doc, xref: int, data: bytes) -> None:
+    """Leave a font just put in the document with the usual letters only."""
+    descendants = _ref(doc.xref_get_key(xref, "DescendantFonts")[1].strip("[] "))
+    descriptor = descendants and _ref(doc.xref_get_key(descendants, "FontDescriptor")[1])
+    file = descriptor and _ref(doc.xref_get_key(descriptor, "FontFile2")[1])
+    light = _light_file(data) if file else None
+    if light is None:
+        return
+    doc.update_stream(file, light, compress=True)
+    doc.xref_set_key(file, "Length1", str(len(light)))
+    # The name of a font that is not whole starts with six letters: then nobody
+    # (nor we, later) takes from it a letter that it does not have.
+    name = doc.xref_get_key(xref, "BaseFont")[1].lstrip("/").replace("#20", "")
+    name = "/PAPIRO+" + re.sub(r"^[A-Z]{6}\+|[^A-Za-z0-9,\-]", "", name)
+    doc.xref_set_key(xref, "BaseFont", name)
+    doc.xref_set_key(descendants, "BaseFont", name)
+    doc.xref_set_key(descriptor, "FontName", name)
 
 
 def _spare_font(name: str, flags: int) -> _Spare:
@@ -1555,6 +1626,8 @@ def _put_spare(doc, page, spare: _Spare, resources: dict[int, str]) -> str:
             name = spare.key
         else:
             xref = page.insert_font(fontname=name, fontbuffer=spare.buffer)
+            if not spare.whole:
+                _lighten(doc, xref, spare.buffer)
         known[spare.key] = xref
         setattr(doc, SPARE_FONTS, known)
         resources[xref] = name

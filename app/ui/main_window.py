@@ -234,6 +234,7 @@ from app.ui.organize_dialogs import (
 from app.ui.page_box import PageBox
 from app.ui.page_marks_dialog import SETTING as PAGE_MARKS_SETTING
 from app.ui.page_marks_dialog import PageMarksDialog
+from app.ui.paragraph_tool import ELSEWHERE
 from app.ui.password_dialog import PasswordDialog
 from app.ui.pdf_view import (
     FORM_TOOL,
@@ -1545,6 +1546,8 @@ class MainWindow(QMainWindow):
                 "El texto de esta página está girado: selecciona las palabras que quieras "
                 "cambiar y pulsa «Editar texto»."
             )
+        elif why == ELSEWHERE:
+            message = self.tr("Ahí no hay texto. Para escribir algo nuevo, usa «Cuadro de texto».")
         else:
             message = self.tr(
                 "En esta página no hay texto que editar. Para escribir algo nuevo, usa "
