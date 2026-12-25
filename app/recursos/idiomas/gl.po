@@ -388,10 +388,6 @@ msgstr "&Parar"
 msgid "&Pegar"
 msgstr "&Pegar"
 
-#: app/ui/main_window.py
-msgid "&Pegar anotación"
-msgstr "&Pegar anotación"
-
 #: app/ui/page_marks_dialog.py
 msgid "&Poner"
 msgstr "&Poñer"
@@ -1704,10 +1700,6 @@ msgstr "Engadir frechas, liñas, recadros e óvalos"
 #: app/ui/everyday.py
 msgid "añadir imagen; insertar imagen; poner imagen; pegar imagen; meter imagen; poner foto; insertar foto; añadir foto; pegar captura; poner logo; añadir logo; insertar logo; insertar foto en la página"
 msgstr "engadir imaxe; inserir imaxe; poñer imaxe; pegar imaxe; meter imaxe; poñer foto; inserir foto; engadir foto; pegar captura; poñer logo; engadir logo; inserir logo; inserir foto na páxina"
-
-#: app/ui/everyday.py
-msgid "añadir imagen; insertar imagen; poner imagen; poner foto; insertar foto; poner logo; añadir logo; insertar logo; insertar foto en la página"
-msgstr "engadir imaxe; inserir imaxe; poñer imaxe; poñer foto; inserir foto; poñer logo; engadir logo; inserir logo; inserir foto na páxina"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -5762,11 +5754,6 @@ msgstr "Gardada en favoritas: {0}."
 msgid "Guardado"
 msgstr "Gardado"
 
-# The tab of Ajustes, not the state of a document.
-msgctxt "SettingsDialog"
-msgid "Guardado"
-msgstr "Gardado"
-
 #: app/ui/main_window.py
 msgid "Guardado en «{0}»."
 msgstr "Gardado en «{0}»."
@@ -7783,10 +7770,6 @@ msgstr "Non hai nada que recortar: as páxinas xa están así, ou quedarían dem
 #: app/ui/main_window.py
 msgid "No hay nada que rehacer."
 msgstr "Non hai nada que refacer."
-
-#: app/ui/main_window.py
-msgid "No hay ninguna anotación copiada."
-msgstr "Non hai ningunha anotación copiada."
 
 #: app/ui/compare_window.py
 msgid "No hay ninguna diferencia en el texto."
@@ -10017,10 +10000,6 @@ msgstr "Recoñecer texto"
 #: app/ui/help_topics.py
 msgid "Reconocer texto en inglés"
 msgstr "Recoñecer texto en inglés"
-
-#: app/ui/features.py
-msgid "Reconocer texto, ver al lado, enlazar, carpeta de documentos, márgenes y hojas"
-msgstr "Recoñecer texto, ver ao lado, ligar, cartafol de documentos, marxes e follas"
 
 #: app/ui/features.py
 msgid "Reconocer texto, ver al lado, poner una imagen, enlazar, carpeta de documentos, márgenes y hojas"
@@ -13204,3 +13183,8 @@ msgstr "✓  Marca"
 #: app/ui/main_window.py
 msgid "✗  Cruz"
 msgstr "✗  Cruz"
+
+# The tab of Ajustes, not the state of a document.
+msgctxt "SettingsDialog"
+msgid "Guardado"
+msgstr "Gardado"

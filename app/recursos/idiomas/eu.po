@@ -388,10 +388,6 @@ msgstr "&Gelditu"
 msgid "&Pegar"
 msgstr "&Itsatsi"
 
-#: app/ui/main_window.py
-msgid "&Pegar anotación"
-msgstr "&Itsatsi oharra"
-
 #: app/ui/page_marks_dialog.py
 msgid "&Poner"
 msgstr "&Jarri"
@@ -1704,10 +1700,6 @@ msgstr "Gehitu geziak, lerroak, laukiak eta obaloak"
 #: app/ui/everyday.py
 msgid "añadir imagen; insertar imagen; poner imagen; pegar imagen; meter imagen; poner foto; insertar foto; añadir foto; pegar captura; poner logo; añadir logo; insertar logo; insertar foto en la página"
 msgstr "irudia gehitu; irudia txertatu; irudia jarri; irudia itsatsi; irudia sartu; argazkia jarri; argazkia txertatu; argazkia gehitu; pantaila-argazkia itsatsi; logoa jarri; logoa gehitu; logoa txertatu; argazkia orrialdean txertatu"
-
-#: app/ui/everyday.py
-msgid "añadir imagen; insertar imagen; poner imagen; poner foto; insertar foto; poner logo; añadir logo; insertar logo; insertar foto en la página"
-msgstr "irudia gehitu; irudia txertatu; irudia jarri; argazkia jarri; argazkia txertatu; logoa jarri; logoa gehitu; logoa txertatu; argazkia orrialdean txertatu"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -5762,11 +5754,6 @@ msgstr "Gogokoetan gordeta: {0}."
 msgid "Guardado"
 msgstr "Gordeta"
 
-# The tab of Ajustes, not the state of a document.
-msgctxt "SettingsDialog"
-msgid "Guardado"
-msgstr "Gordeta"
-
 #: app/ui/main_window.py
 msgid "Guardado en «{0}»."
 msgstr "«{0}» karpetan gordeta."
@@ -7783,10 +7770,6 @@ msgstr "Ez dago mozteko ezer: orrialdeak horrela daude jada, edo txikiegiak gera
 #: app/ui/main_window.py
 msgid "No hay nada que rehacer."
 msgstr "Ez dago berregiteko ezer."
-
-#: app/ui/main_window.py
-msgid "No hay ninguna anotación copiada."
-msgstr "Ez dago kopiatutako oharrik."
 
 #: app/ui/compare_window.py
 msgid "No hay ninguna diferencia en el texto."
@@ -10017,10 +10000,6 @@ msgstr "Ezagutu testua"
 #: app/ui/help_topics.py
 msgid "Reconocer texto en inglés"
 msgstr "Ezagutu testua ingelesez"
-
-#: app/ui/features.py
-msgid "Reconocer texto, ver al lado, enlazar, carpeta de documentos, márgenes y hojas"
-msgstr "Ezagutu testua, ikusi ondoan, estekatu, dokumentuen karpeta, marjinak eta orriak"
 
 #: app/ui/features.py
 msgid "Reconocer texto, ver al lado, poner una imagen, enlazar, carpeta de documentos, márgenes y hojas"
@@ -13204,3 +13183,8 @@ msgstr "✓  Marka"
 #: app/ui/main_window.py
 msgid "✗  Cruz"
 msgstr "✗  Gurutzea"
+
+# The tab of Ajustes, not the state of a document.
+msgctxt "SettingsDialog"
+msgid "Guardado"
+msgstr "Gordeta"

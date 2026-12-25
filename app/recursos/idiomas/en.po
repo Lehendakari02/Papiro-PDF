@@ -388,10 +388,6 @@ msgstr "&Stop"
 msgid "&Pegar"
 msgstr "&Paste"
 
-#: app/ui/main_window.py
-msgid "&Pegar anotación"
-msgstr "&Paste annotation"
-
 #: app/ui/page_marks_dialog.py
 msgid "&Poner"
 msgstr "&Put"
@@ -1704,10 +1700,6 @@ msgstr "Add arrows, lines, boxes and ovals"
 #: app/ui/everyday.py
 msgid "añadir imagen; insertar imagen; poner imagen; pegar imagen; meter imagen; poner foto; insertar foto; añadir foto; pegar captura; poner logo; añadir logo; insertar logo; insertar foto en la página"
 msgstr "add image; insert image; put image; paste image; add picture; insert picture; add photo; insert photo; paste screenshot; add logo; insert logo; put logo"
-
-#: app/ui/everyday.py
-msgid "añadir imagen; insertar imagen; poner imagen; poner foto; insertar foto; poner logo; añadir logo; insertar logo; insertar foto en la página"
-msgstr "add image; insert image; put image; add photo; insert photo; add picture; insert picture; add logo; insert logo; put logo"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -5762,11 +5754,6 @@ msgstr "Saved to favourites: {0}."
 msgid "Guardado"
 msgstr "Saved"
 
-# The tab of Ajustes, not the state of a document.
-msgctxt "SettingsDialog"
-msgid "Guardado"
-msgstr "Saved"
-
 #: app/ui/main_window.py
 msgid "Guardado en «{0}»."
 msgstr "Saved in “{0}”."
@@ -7783,10 +7770,6 @@ msgstr "There is nothing to crop: the pages are already like that, or they would
 #: app/ui/main_window.py
 msgid "No hay nada que rehacer."
 msgstr "There is nothing to redo."
-
-#: app/ui/main_window.py
-msgid "No hay ninguna anotación copiada."
-msgstr "No annotation has been copied."
 
 #: app/ui/compare_window.py
 msgid "No hay ninguna diferencia en el texto."
@@ -10017,10 +10000,6 @@ msgstr "Recognize text"
 #: app/ui/help_topics.py
 msgid "Reconocer texto en inglés"
 msgstr "Recognize text in English"
-
-#: app/ui/features.py
-msgid "Reconocer texto, ver al lado, enlazar, carpeta de documentos, márgenes y hojas"
-msgstr "Recognize text, see beside, link, document folder, margins and sheets"
 
 #: app/ui/features.py
 msgid "Reconocer texto, ver al lado, poner una imagen, enlazar, carpeta de documentos, márgenes y hojas"
@@ -13204,3 +13183,8 @@ msgstr "✓  Tick"
 #: app/ui/main_window.py
 msgid "✗  Cruz"
 msgstr "✗  Cross"
+
+# The tab of Ajustes, not the state of a document.
+msgctxt "SettingsDialog"
+msgid "Guardado"
+msgstr "Saved"
