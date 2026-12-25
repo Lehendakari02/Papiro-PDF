@@ -2196,6 +2196,10 @@ msgstr "Each table on its own sheet, with its numbers and dates ready to add up 
 msgid "Cada tabla va en una hoja. Una que sigue en la página siguiente sale entera en la misma, con sus títulos una sola vez."
 msgstr "Each table goes on a sheet. One that goes on in the next page comes out whole on the same sheet, with its headings only once."
 
+#: app/ui/organize_dialogs.py
+msgid "Cada una en su archivo. Las que se repiten, como un logotipo, salen una vez."
+msgstr "Each one in its own file. Repeated ones, such as a logo, come out once."
+
 #: app/ui/main_window.py
 msgid "Cada uno está en su misma carpeta, como «…-firmado.pdf»."
 msgstr "Each one is in its same folder, as “…-signed.pdf”."
@@ -3042,6 +3046,10 @@ msgstr "Copy the annotation"
 msgid "Copiar la dirección"
 msgstr "Copy the address"
 
+#: app/ui/pdf_view.py
+msgid "Copiar la imagen"
+msgstr "Copy the picture"
+
 #: app/ui/main_window.py
 msgid "Copiar la ruta del archivo"
 msgstr "Copy the path of the file"
@@ -3748,6 +3756,7 @@ msgid "Documento"
 msgstr "Document"
 
 #: app/core/export.py
+#: app/core/extract_images.py
 #: app/core/many_files.py
 msgid "documento"
 msgstr "document"
@@ -5028,6 +5037,10 @@ msgstr "Those corners do not make a sheet."
 msgid "Esas páginas no están escaneadas: su texto es el del propio documento."
 msgstr "Those pages are not scanned: their text is the document's own."
 
+#: app/ui/main_window.py
+msgid "Esas páginas no llevan ninguna imagen dentro. Lo que se ve puede ser un dibujo hecho con líneas: usa «Exportar» para guardar la página como imagen, o «Capturar zona» para copiar un trozo."
+msgstr "Those pages have no pictures inside. What you see may be a drawing made of lines: use “Export” to save the page as a picture, or “Capture area” to copy a piece."
+
 #: app/ui/help_topics.py
 msgid "Esc o el mismo botón terminan el repaso."
 msgstr "Esc or the same button ends the review."
@@ -5584,6 +5597,15 @@ msgstr "Export summary"
 #: app/ui/side_panel.py
 msgid "Extraer a un documento nuevo…"
 msgstr "Extract to a new document…"
+
+#: app/ui/help_topics.py
+msgid "extraer foto fotos jpg png logotipo guardar copiar"
+msgstr "extract photo photos image jpg png logo save copy"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "extraer imagen imágenes foto fotos fotografía logotipo logo sacar guardar bajar descargar jpg png original calidad"
+msgstr "extract image images picture pictures photo photos photograph logo take out save download jpg png original quality"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -6232,6 +6254,11 @@ msgstr "Save in the same one"
 msgid "Guardar en favoritas"
 msgstr "Save to favourites"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Guardar en una carpeta las fotos e imágenes que lleva el documento, con su calidad"
+msgstr "Save in a folder the photos and pictures the document has, with their quality"
+
 #: app/ui/clean_dialog.py
 msgid "Guardar la copia"
 msgstr "Save the copy"
@@ -6255,6 +6282,14 @@ msgstr "Save the copy without annotations as"
 #: app/ui/main_window.py
 msgid "Guardar la copia sin contraseña como"
 msgstr "Save the copy without password as"
+
+#: app/ui/main_window.py
+msgid "Guardar la imagen"
+msgstr "Save the picture"
+
+#: app/ui/pdf_view.py
+msgid "Guardar la imagen…"
+msgstr "Save the picture…"
 
 #: app/ui/main_window.py
 msgid "Guardar la página como imagen"
@@ -6591,8 +6626,13 @@ msgid "Imagen"
 msgstr "Picture"
 
 #: app/core/other_formats.py
+#: app/ui/main_window.py
 msgid "imagen"
 msgstr "image"
+
+#: app/ui/main_window.py
+msgid "Imagen copiada. Pégala donde quieras con Ctrl+V."
+msgstr "Picture copied. Paste it wherever you like with Ctrl+V."
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -7076,6 +7116,10 @@ msgid "La última primero: para impresoras que dejan las hojas boca arriba"
 msgstr "The last one first: for printers that leave the sheets face up"
 
 #: app/ui/organize_dialogs.py
+msgid "Las &fotos e imágenes que lleva dentro, con su calidad original"
+msgstr "The &photos and pictures inside it, with their original quality"
+
+#: app/ui/organize_dialogs.py
 msgid "Las &tablas, en un libro de Excel (.xlsx)"
 msgstr "The &tables, in an Excel workbook (.xlsx)"
 
@@ -7532,6 +7576,10 @@ msgstr "The details of another person: a relative, a client…"
 #: app/ui/main_window.py
 msgid "Los datos se han puesto en {0} campos. Ctrl+Z lo deshace."
 msgstr "The details have been put in {0} fields. Ctrl+Z undoes it."
+
+#: app/ui/help_topics.py
+msgid "Los dibujos hechos con líneas no son imágenes: para esos, «Exportar» (la página entera) o «Capturar zona» (un trozo)."
+msgstr "Drawings made of lines are not pictures: for those, “Export” (the whole page) or “Capture area” (a piece)."
 
 #: app/ui/help_topics.py
 msgid "Los documentos de Word, Excel o PowerPoint se abren aquí como un PDF: subráyalos como el resto."
@@ -8261,6 +8309,10 @@ msgstr "Capitals and accents do not matter: {direccion} is the column “Direcci
 msgid "no incluida"
 msgstr "not embedded"
 
+#: app/ui/many_files_dialog.py
+msgid "no lleva ninguna imagen."
+msgstr "it has no pictures."
+
 #: app/ui/spelling.py
 msgid "No marcar esta palabra hasta cerrar el programa"
 msgstr "Do not mark this word until the program closes"
@@ -8472,6 +8524,10 @@ msgstr "None has been seen, but it is checked all the same when preparing."
 #: app/ui/main_window.py
 msgid "No se han encontrado huecos. Pon los campos a mano: elige en la barra qué es y haz clic donde va."
 msgstr "No blanks were found. Put the fields by hand: choose in the bar what it is and click where it goes."
+
+#: app/ui/main_window.py
+msgid "No se han encontrado imágenes"
+msgstr "No pictures were found"
 
 #: app/ui/many_files_dialog.py
 msgid "no se han encontrado letras."
@@ -9186,6 +9242,10 @@ msgid "Para textos largos es más cómodo un programa de escribir: guárdalo des
 msgstr "For long texts a word processor is more comfortable: save it as PDF from there, or open the Word document here."
 
 #: app/ui/help_topics.py
+msgid "Para todas: elige «Sacar las imágenes» (en Organizar, en «Convertir»), las páginas y la carpeta."
+msgstr "For all of them: choose “Take out the pictures” (in Organize, under “Convert”), the pages and the folder."
+
+#: app/ui/help_topics.py
 msgid "Para traducir solo un trozo, selecciónalo con el ratón, pulsa con el botón derecho y elige «Traducir»."
 msgstr "To translate just a piece, select it with the mouse, right-click and choose “Translate”."
 
@@ -9220,6 +9280,10 @@ msgstr "For a watermark, tick “Put a watermark” and choose the text (“COPY
 #: app/ui/help_topics.py
 msgid "Para una sede electrónica o para quitar datos ocultos antes de enviarlo, usa «Preparar para enviar» (en Organizar)."
 msgstr "For an e-government portal, or to remove hidden data before sending it, use “Prepare to send” (in Organize)."
+
+#: app/ui/help_topics.py
+msgid "Para una sola: clic derecho encima de la imagen y «Guardar la imagen…» o «Copiar la imagen»."
+msgstr "For just one: right click on the picture and “Save the picture…” or “Copy the picture”."
 
 #: app/ui/help_topics.py
 msgid "Para ver uno, elígelo y pulsa «Abrir» (o haz doble clic): se abre con su programa, por ejemplo el XML de una factura con el Bloc de notas o el navegador. Un PDF adjunto se abre aquí mismo, en otra pestaña."
@@ -10981,6 +11045,20 @@ msgstr "Take the chosen files out of the PDF (Delete). Undo brings them back."
 msgid "Sacar en PDF o en Word todo lo subrayado y anotado, página a página"
 msgstr "Get everything underlined and annotated as a PDF or a Word file, page by page"
 
+#: app/ui/everyday.py
+msgid "sacar fotos de un pdf; sacar las fotos; extraer imágenes; guardar una foto del pdf; guardar las imágenes; copiar una foto del pdf; recuperar fotos"
+msgstr "get photos out of a pdf; take out the photos; extract images; extract pictures; save a photo from the pdf; save the images; copy a photo from the pdf; recover photos"
+
+#: app/ui/many_files_dialog.py
+msgid "Sacar las fotos e imágenes que llevan dentro"
+msgstr "Take out the photos and pictures inside them"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+#: app/ui/main_window.py
+msgid "Sacar las imágenes"
+msgstr "Take out the pictures"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Sacar las páginas elegidas a un documento nuevo"
@@ -11018,6 +11096,10 @@ msgstr "A strip appears above the document, without interrupting. Attachments ar
 #: app/ui/settings_dialog.py
 msgid "Sale una franja encima del documento, sin interrumpir. «Reconocer texto» sigue siempre en el modo Anotar."
 msgstr "A strip appears above the document, without interrupting. “Recognize text” is always in Annotate mode."
+
+#: app/ui/help_topics.py
+msgid "Salen con la misma calidad que tienen dentro del PDF: las fotos JPG, idénticas; las demás, en PNG, que no pierde nada."
+msgstr "They come out with the same quality they have inside the PDF: JPG photos, identical; the others, as PNG, which loses nothing."
 
 #: app/ui/help_topics.py
 msgid "Salen en el «Índice», dentro de «Mis marcadores»: un clic te devuelve allí."
@@ -12692,6 +12774,10 @@ msgstr "A page of this document is scanned (it is an image, without text)."
 msgid "Una página escaneada no tiene texto: usa antes «Reconocer texto»."
 msgstr "A scanned page has no text: use “Recognize text” first."
 
+#: app/ui/help_topics.py
+msgid "Una que se repite, como un logotipo, sale una sola vez. Los puntos y rayitas no salen."
+msgstr "One that is repeated, such as a logo, comes out only once. Dots and little lines do not come out."
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Unas palabras que llevan a una web, a un correo, a otra página o a otro documento"
@@ -13321,9 +13407,17 @@ msgstr "{0} ({1})"
 msgid "{0} - copia.pdf"
 msgstr "{0} - copy.pdf"
 
+#: app/ui/main_window.py
+msgid "{0} - imagen"
+msgstr "{0} - picture"
+
 #: app/core/combine.py
 msgid "{0} - parte {1}.pdf"
 msgstr "{0} - part {1}.pdf"
+
+#: app/core/extract_images.py
+msgid "{0} - página {1} - imagen {2}"
+msgstr "{0} - page {1} - picture {2}"
 
 #: app/ui/main_window.py
 msgid "{0} - rellenos"

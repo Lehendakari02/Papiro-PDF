@@ -62,6 +62,7 @@ from app.core import (
     crop,
     doc_links,
     drawing,
+    extract_images,
     form_calc,
     form_design,
     link_orders,
@@ -233,6 +234,7 @@ DATE_SIZE = 10.0  # points: the date put under a signature
 ERASER_REACH = 5.0  # screen units around the pointer that the eraser takes
 PICK_REACH = 4.0  # screen units around the pointer that count as on a drawing
 HANDLE_SIZE = 9.0  # side of the little squares that resize, in screen units
+IMAGES_WAIT = 0.3  # seconds the right button waits to know the pictures of a page
 HANDLE_REACH = 8.0  # how near a handle the pointer grabs it
 DRAG_START = 3.0  # screen units the pointer travels before a click becomes a drag
 NUDGE, BIG_NUDGE = 1.0, 10.0  # points an arrow key moves what is picked (with Shift)
@@ -449,6 +451,10 @@ class PdfView(QAbstractScrollArea):
     picked_changed = Signal()  # an annotation is picked, or not any more
     _images_ready = Signal(int, object)
     _paragraphs_ready = Signal(int, object)
+    _picture_ready = Signal(int, object)
+    # A picture of the document asked for with the right button: whether to
+    # copy it (or save it), and the ``extract_images.Picture`` (or None).
+    picture_came = Signal(bool, object)
     _design_ready = Signal(int, object)
     image_picked_changed = Signal()  # «Editar imágenes»: a picture is picked, or not
     image_swap_wanted = Signal()  # the picked picture: choose another to put in its place
@@ -590,6 +596,7 @@ class PdfView(QAbstractScrollArea):
             on_page_images=self._images_ready.emit,
             on_form_design=self._design_ready.emit,
             on_page_paragraphs=self._paragraphs_ready.emit,
+            on_picture=self._picture_ready.emit,
             on_attachments_exported=self.attachments_exported.emit,
         )
         self._attachments_id = 0
@@ -600,6 +607,8 @@ class PdfView(QAbstractScrollArea):
         self._blank_id = 0
         self._copy_ready.connect(self._copy_came)
         self._images_ready.connect(self._images_came)
+        self._picture_ready.connect(self._picture_arrived)
+        self._picture_asked: tuple[int, bool] | None = None  # (its id, to copy it)
         # «Crear formulario»: what is on the pages and what is done with it.
         self.form_designer = FormDesigner(self)
         self._design_ready.connect(self.form_designer.came)
@@ -4548,6 +4557,31 @@ class PdfView(QAbstractScrollArea):
             self._want_images(page)
         return images
 
+    def image_to_take(self, position: QPoint):
+        """The picture under the right button, as (page, PageImage), or None.
+        Which ones the page has may have to be asked: it waits a moment."""
+        point = self._point_on_page(position)
+        if point is None:
+            return None
+        limit = time.monotonic() + IMAGES_WAIT
+        while self.page_images_of(point[0]) is None and time.monotonic() < limit:
+            QApplication.processEvents(QEventLoop.ProcessEventsFlag.ExcludeUserInputEvents, 20)
+            time.sleep(0.005)
+        found = self._image_under(position)
+        return (
+            found if found is not None and min(found[1].pixels) >= extract_images.SMALLEST else None
+        )
+
+    def take_image(self, found, copy: bool) -> None:
+        """Ask for a picture as a file, to copy it or to save it."""
+        page, image = found
+        self._picture_asked = (self.service.ask_picture(page, image.xref, image.box), copy)
+
+    def _picture_arrived(self, ask_id: int, picture: object) -> None:
+        if self._picture_asked is not None and self._picture_asked[0] == ask_id:
+            copy, self._picture_asked = self._picture_asked[1], None
+            self.picture_came.emit(copy, picture)
+
     def picked_image(self):
         """The picture picked with «Editar imágenes»: (page, PageImage), or None."""
         if self._image_picked is None:
@@ -5683,6 +5717,15 @@ class PdfView(QAbstractScrollArea):
         """What the right button offers while making a form."""
         self.form_designer.fill_menu(menu, where)
 
+    def _take_image_menu(self, menu: QMenu, found) -> None:
+        for name, copy in (
+            (self.tr("Copiar la imagen"), True),
+            (self.tr("Guardar la imagen…"), False),
+        ):
+            menu.addAction(name).triggered.connect(
+                lambda _checked=False, c=copy: self.take_image(found, c)
+            )
+
     def context_menu(self, where: QPoint) -> QMenu:
         """What the right button offers at a place of the window."""
         menu = QMenu(self)
@@ -5699,6 +5742,7 @@ class PdfView(QAbstractScrollArea):
                 menu.addAction(self.tr("Quitar la imagen")).triggered.connect(
                     lambda _checked=False: self.remove_picked_image()
                 )
+                self._take_image_menu(menu, found)
                 menu.addSeparator()
         if self._markup_tool == PARAGRAPH_TOOL:
             self.paragraph_tool.fill_menu(menu, where)
@@ -5773,6 +5817,9 @@ class PdfView(QAbstractScrollArea):
         copy.setEnabled(self.has_selection)
         copy.triggered.connect(self.copy_selection)
         menu.addAction(self.tr("Seleccionar todo")).triggered.connect(self.select_all)
+        found = self.image_to_take(where) if not self._markup_tool else None
+        if found is not None:
+            self._take_image_menu(menu, found)
         menu.addSeparator()
         for kind, name in (
             (HIGHLIGHT, self.tr("Resaltar")),

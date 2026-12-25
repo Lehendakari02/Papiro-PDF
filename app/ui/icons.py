@@ -339,6 +339,10 @@ ICONS: dict[str, str] = {
         '<rect x="4" y="4.5" width="16" height="15" rx="2"/>'
         '<path d="M4 9.5h16M4 14.5h16M10 4.5v15"/>'
     ),
+    "extract_images": (
+        '<rect x="3.5" y="4" width="14" height="11" rx="1.5"/><circle cx="7.5" cy="8" r="1.3"/>'
+        '<path d="M4 13.5l4-3 3 2.5 2.5-2 3.5 3M19 12v8M16.2 17.3L19 20l2.8-2.7"/>'
+    ),
     "many_files": (
         '<rect x="9" y="3" width="11" height="14" rx="1.5"/>'
         '<path d="M6.5 6v11.5A2 2 0 0 0 8.5 19.5H17M4 9v11a2 2 0 0 0 2 2h8"/>'

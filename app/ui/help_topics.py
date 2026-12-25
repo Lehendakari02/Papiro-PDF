@@ -1301,6 +1301,23 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         ),
         "excel xlsx tabla hoja cálculo números extracto banco csv calc",
     ),
+    "extract_images": (
+        (
+            "Para una sola: clic derecho encima de la imagen y «Guardar la imagen…» o «Copiar "
+            "la imagen».",
+            "Para todas: elige «Sacar las imágenes» (en Organizar, en «Convertir»), las páginas "
+            "y la carpeta.",
+        ),
+        (
+            "Salen con la misma calidad que tienen dentro del PDF: las fotos JPG, idénticas; "
+            "las demás, en PNG, que no pierde nada.",
+            "Una que se repite, como un logotipo, sale una sola vez. Los puntos y rayitas no "
+            "salen.",
+            "Los dibujos hechos con líneas no son imágenes: para esos, «Exportar» (la página "
+            "entera) o «Capturar zona» (un trozo).",
+        ),
+        "extraer foto fotos jpg png logotipo guardar copiar",
+    ),
     "many_files": (
         (
             "Elige «Varios archivos a la vez» (en Archivo, o en Organizar, en «Convertir»).",

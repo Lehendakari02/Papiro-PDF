@@ -2196,6 +2196,10 @@ msgstr "Taula bakoitza orri batean, zenbakiak eta datak batzeko eta ordenatzeko 
 msgid "Cada tabla va en una hoja. Una que sigue en la página siguiente sale entera en la misma, con sus títulos una sola vez."
 msgstr "Taula bakoitza orri batean doa. Hurrengo orrialdean jarraitzen duena osorik ateratzen da orri berean, izenburuak behin bakarrik."
 
+#: app/ui/organize_dialogs.py
+msgid "Cada una en su archivo. Las que se repiten, como un logotipo, salen una vez."
+msgstr "Bakoitza bere fitxategian. Errepikatzen direnak, logotipo bat adibidez, behin ateratzen dira."
+
 #: app/ui/main_window.py
 msgid "Cada uno está en su misma carpeta, como «…-firmado.pdf»."
 msgstr "Bakoitza bere karpeta berean dago, «…-sinatua.pdf» bezala."
@@ -3042,6 +3046,10 @@ msgstr "Kopiatu oharra"
 msgid "Copiar la dirección"
 msgstr "Kopiatu helbidea"
 
+#: app/ui/pdf_view.py
+msgid "Copiar la imagen"
+msgstr "Irudia kopiatu"
+
 #: app/ui/main_window.py
 msgid "Copiar la ruta del archivo"
 msgstr "Kopiatu fitxategiaren bidea"
@@ -3748,6 +3756,7 @@ msgid "Documento"
 msgstr "Dokumentua"
 
 #: app/core/export.py
+#: app/core/extract_images.py
 #: app/core/many_files.py
 msgid "documento"
 msgstr "dokumentua"
@@ -5028,6 +5037,10 @@ msgstr "Izkina horiek ez dute orri bat osatzen."
 msgid "Esas páginas no están escaneadas: su texto es el del propio documento."
 msgstr "Orrialde horiek ez daude eskaneatuta: beren testua dokumentuarena berarena da."
 
+#: app/ui/main_window.py
+msgid "Esas páginas no llevan ninguna imagen dentro. Lo que se ve puede ser un dibujo hecho con líneas: usa «Exportar» para guardar la página como imagen, o «Capturar zona» para copiar un trozo."
+msgstr "Orri horiek ez dute irudirik barruan. Ikusten dena lerroz egindako marrazkia izan daiteke: erabili «Esportatu» orria irudi gisa gordetzeko, edo «Kapturatu eremua» zati bat kopiatzeko."
+
 #: app/ui/help_topics.py
 msgid "Esc o el mismo botón terminan el repaso."
 msgstr "Esc-ek edo botoi berak errepasoa amaitzen dute."
@@ -5584,6 +5597,15 @@ msgstr "Esportatu laburpena"
 #: app/ui/side_panel.py
 msgid "Extraer a un documento nuevo…"
 msgstr "Atera dokumentu berri batera…"
+
+#: app/ui/help_topics.py
+msgid "extraer foto fotos jpg png logotipo guardar copiar"
+msgstr "erauzi argazki argazkiak jpg png logotipo gorde kopiatu"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "extraer imagen imágenes foto fotos fotografía logotipo logo sacar guardar bajar descargar jpg png original calidad"
+msgstr "erauzi irudi irudiak argazki argazkiak logotipo logo atera gorde jaitsi deskargatu jpg png jatorrizko kalitate"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -6232,6 +6254,11 @@ msgstr "Gorde berean"
 msgid "Guardar en favoritas"
 msgstr "Gorde gogokoetan"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Guardar en una carpeta las fotos e imágenes que lleva el documento, con su calidad"
+msgstr "Dokumentuak dituen argazkiak eta irudiak karpeta batean gorde, beren kalitatearekin"
+
 #: app/ui/clean_dialog.py
 msgid "Guardar la copia"
 msgstr "Gorde kopia"
@@ -6255,6 +6282,14 @@ msgstr "Gorde oharrik gabeko kopia honela"
 #: app/ui/main_window.py
 msgid "Guardar la copia sin contraseña como"
 msgstr "Gorde pasahitzik gabeko kopia honela"
+
+#: app/ui/main_window.py
+msgid "Guardar la imagen"
+msgstr "Irudia gorde"
+
+#: app/ui/pdf_view.py
+msgid "Guardar la imagen…"
+msgstr "Irudia gorde…"
 
 #: app/ui/main_window.py
 msgid "Guardar la página como imagen"
@@ -6591,8 +6626,13 @@ msgid "Imagen"
 msgstr "Irudia"
 
 #: app/core/other_formats.py
+#: app/ui/main_window.py
 msgid "imagen"
 msgstr "irudia"
+
+#: app/ui/main_window.py
+msgid "Imagen copiada. Pégala donde quieras con Ctrl+V."
+msgstr "Irudia kopiatuta. Itsatsi nahi duzun lekuan Ctrl+V sakatuta."
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -7076,6 +7116,10 @@ msgid "La última primero: para impresoras que dejan las hojas boca arriba"
 msgstr "Azkena lehenik: orriak ahoz gora uzten dituzten inprimagailuetarako"
 
 #: app/ui/organize_dialogs.py
+msgid "Las &fotos e imágenes que lleva dentro, con su calidad original"
+msgstr "Barruan dituen argazkiak eta &irudiak, jatorrizko kalitatearekin"
+
+#: app/ui/organize_dialogs.py
 msgid "Las &tablas, en un libro de Excel (.xlsx)"
 msgstr "&Taulak, Excel liburu batean (.xlsx)"
 
@@ -7532,6 +7576,10 @@ msgstr "Beste pertsona baten datuak: senide bat, bezero bat…"
 #: app/ui/main_window.py
 msgid "Los datos se han puesto en {0} campos. Ctrl+Z lo deshace."
 msgstr "Datuak {0} eremutan jarri dira. Ctrl+Z-k desegiten du."
+
+#: app/ui/help_topics.py
+msgid "Los dibujos hechos con líneas no son imágenes: para esos, «Exportar» (la página entera) o «Capturar zona» (un trozo)."
+msgstr "Lerroz egindako marrazkiak ez dira irudiak: horietarako, «Esportatu» (orri osoa) edo «Kapturatu eremua» (zati bat)."
 
 #: app/ui/help_topics.py
 msgid "Los documentos de Word, Excel o PowerPoint se abren aquí como un PDF: subráyalos como el resto."
@@ -8261,6 +8309,10 @@ msgstr "Ez dute axola maiuskulek ez azentuek: {direccion} «Dirección» zutabea
 msgid "no incluida"
 msgstr "sartu gabe"
 
+#: app/ui/many_files_dialog.py
+msgid "no lleva ninguna imagen."
+msgstr "ez du irudirik."
+
 #: app/ui/spelling.py
 msgid "No marcar esta palabra hasta cerrar el programa"
 msgstr "Ez markatu hitz hau programa itxi arte"
@@ -8472,6 +8524,10 @@ msgstr "Ez da bat ere ikusi, baina prestatzean berdin berrikusten da."
 #: app/ui/main_window.py
 msgid "No se han encontrado huecos. Pon los campos a mano: elige en la barra qué es y haz clic donde va."
 msgstr "Ez da hutsunerik aurkitu. Jarri eremuak eskuz: aukeratu barran zer den eta egin klik doan lekuan."
+
+#: app/ui/main_window.py
+msgid "No se han encontrado imágenes"
+msgstr "Ez da irudirik aurkitu"
 
 #: app/ui/many_files_dialog.py
 msgid "no se han encontrado letras."
@@ -9186,6 +9242,10 @@ msgid "Para textos largos es más cómodo un programa de escribir: guárdalo des
 msgstr "Testu luzeetarako erosoagoa da idazteko programa bat: gorde handik PDF gisa edo ireki hemen Word-a."
 
 #: app/ui/help_topics.py
+msgid "Para todas: elige «Sacar las imágenes» (en Organizar, en «Convertir»), las páginas y la carpeta."
+msgstr "Guztiak ateratzeko: aukeratu «Irudiak atera» (Antolatu moduan, «Bihurtu» barruan), orriak eta karpeta."
+
+#: app/ui/help_topics.py
 msgid "Para traducir solo un trozo, selecciónalo con el ratón, pulsa con el botón derecho y elige «Traducir»."
 msgstr "Zati bat bakarrik itzultzeko, hautatu saguarekin, sakatu eskuineko botoia eta aukeratu «Itzuli»."
 
@@ -9220,6 +9280,10 @@ msgstr "Ur-marka baterako, markatu «Jarri ur-marka» eta aukeratu testua («KOP
 #: app/ui/help_topics.py
 msgid "Para una sede electrónica o para quitar datos ocultos antes de enviarlo, usa «Preparar para enviar» (en Organizar)."
 msgstr "Egoitza elektroniko baterako edo bidali aurretik ezkutuko datuak kentzeko, erabili «Prestatu bidaltzeko» (Antolatu atalean)."
+
+#: app/ui/help_topics.py
+msgid "Para una sola: clic derecho encima de la imagen y «Guardar la imagen…» o «Copiar la imagen»."
+msgstr "Bakarra ateratzeko: egin eskuineko klik irudiaren gainean eta «Irudia gorde…» edo «Irudia kopiatu»."
 
 #: app/ui/help_topics.py
 msgid "Para ver uno, elígelo y pulsa «Abrir» (o haz doble clic): se abre con su programa, por ejemplo el XML de una factura con el Bloc de notas o el navegador. Un PDF adjunto se abre aquí mismo, en otra pestaña."
@@ -10981,6 +11045,20 @@ msgstr "Atera aukeratutako fitxategiak PDFtik (Supr). Desegin aukerak itzultzen 
 msgid "Sacar en PDF o en Word todo lo subrayado y anotado, página a página"
 msgstr "Atera PDFan edo Word-en azpimarratutako eta oharrekin dagoen guztia, orrialdez orrialde"
 
+#: app/ui/everyday.py
+msgid "sacar fotos de un pdf; sacar las fotos; extraer imágenes; guardar una foto del pdf; guardar las imágenes; copiar una foto del pdf; recuperar fotos"
+msgstr "pdf bateko argazkiak atera; argazkiak atera; irudiak erauzi; pdfko argazki bat gorde; irudiak gorde; pdfko argazki bat kopiatu; argazkiak berreskuratu"
+
+#: app/ui/many_files_dialog.py
+msgid "Sacar las fotos e imágenes que llevan dentro"
+msgstr "Barruan dituzten argazkiak eta irudiak atera"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+#: app/ui/main_window.py
+msgid "Sacar las imágenes"
+msgstr "Irudiak atera"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Sacar las páginas elegidas a un documento nuevo"
@@ -11018,6 +11096,10 @@ msgstr "Dokumentuaren gainean marra bat ateratzen da, eten gabe. Eranskinak beti
 #: app/ui/settings_dialog.py
 msgid "Sale una franja encima del documento, sin interrumpir. «Reconocer texto» sigue siempre en el modo Anotar."
 msgstr "Dokumentuaren gainean marra bat ateratzen da, eten gabe. «Ezagutu testua» beti dago Oharrak hartu moduan."
+
+#: app/ui/help_topics.py
+msgid "Salen con la misma calidad que tienen dentro del PDF: las fotos JPG, idénticas; las demás, en PNG, que no pierde nada."
+msgstr "PDFaren barruan duten kalitate berarekin ateratzen dira: JPG argazkiak, berdin-berdinak; gainerakoak, PNG formatuan, ezer galdu gabe."
 
 #: app/ui/help_topics.py
 msgid "Salen en el «Índice», dentro de «Mis marcadores»: un clic te devuelve allí."
@@ -12692,6 +12774,10 @@ msgstr "Dokumentu honetako orrialde bat eskaneatuta dago (irudi bat da, testurik
 msgid "Una página escaneada no tiene texto: usa antes «Reconocer texto»."
 msgstr "Orrialde eskaneatu batek ez du testurik: erabili lehenik «Ezagutu testua»."
 
+#: app/ui/help_topics.py
+msgid "Una que se repite, como un logotipo, sale una sola vez. Los puntos y rayitas no salen."
+msgstr "Errepikatzen den bat, logotipo bat adibidez, behin bakarrik ateratzen da. Puntuak eta marratxoak ez dira ateratzen."
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Unas palabras que llevan a una web, a un correo, a otra página o a otro documento"
@@ -13321,9 +13407,17 @@ msgstr "{0} ({1})"
 msgid "{0} - copia.pdf"
 msgstr "{0} - kopia.pdf"
 
+#: app/ui/main_window.py
+msgid "{0} - imagen"
+msgstr "{0} - irudia"
+
 #: app/core/combine.py
 msgid "{0} - parte {1}.pdf"
 msgstr "{0} - {1}. zatia.pdf"
+
+#: app/core/extract_images.py
+msgid "{0} - página {1} - imagen {2}"
+msgstr "{0} - {1}. orria - {2}. irudia"
 
 #: app/ui/main_window.py
 msgid "{0} - rellenos"

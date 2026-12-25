@@ -676,6 +676,16 @@ def _serve(connection: Connection) -> None:
                     except Exception:
                         found, why = [], ""
                     connection.send(("page_paragraphs", token, ask_id, (number, found, why)))
+            elif kind == "picture":
+                _, ask_token, ask_id, number, xref, box = message
+                if ask_token == token and doc is not None:
+                    try:
+                        from app.core.extract_images import picture_at
+
+                        found = picture_at(doc, number, xref, box)
+                    except Exception:
+                        found = None
+                    connection.send(("picture", token, ask_id, found))
             elif kind == "form_design":
                 _, ask_token, ask_id, what, number = message
                 if ask_token == token and doc is not None:
@@ -933,10 +943,13 @@ class RenderService:
         on_page_images: Callable[[int, object], None] | None = None,
         on_form_design: Callable[[int, object], None] | None = None,
         on_page_paragraphs: Callable[[int, object], None] | None = None,
+        on_picture: Callable[[int, object], None] | None = None,
     ) -> None:
         _LIVE_SERVICES.add(self)
         self._on_form_design = on_form_design or (lambda ask_id, found: None)
         self._design_id = 0
+        self._on_picture = on_picture or (lambda ask_id, found: None)
+        self._picture_id = 0
         self._on_page_images = on_page_images or (lambda ask_id, found: None)
         self._images_id = 0
         self._on_page_paragraphs = on_page_paragraphs or (lambda ask_id, found: None)
@@ -1244,6 +1257,19 @@ class RenderService:
                 self._reopen()
             self._send(("page_paragraphs", self._token, self._paragraphs_id, int(page)))
             return self._paragraphs_id
+
+    def ask_picture(self, page: int, xref: int, box) -> int:
+        """Ask for a picture of a page as a file (``extract_images.Picture``,
+        or None if it cannot be read): it arrives in ``on_picture``."""
+        with self._lock:
+            self._picture_id += 1
+            if self._path is None:
+                self._tell(self._on_picture, self._picture_id, None)
+                return self._picture_id
+            if self._ensure_started():
+                self._reopen()
+            self._send(("picture", self._token, self._picture_id, page, xref, tuple(box)))
+            return self._picture_id
 
     def ask_form_design(self, what: str, page: int) -> int:
         """Ask, for «Crear formulario», for the fields of a page ("fields":
@@ -1656,6 +1682,8 @@ class RenderService:
                 self._tell(self._on_page_images, message[2], message[3])
             elif kind == "page_paragraphs":
                 self._tell(self._on_page_paragraphs, message[2], message[3])
+            elif kind == "picture":
+                self._tell(self._on_picture, message[2], message[3])
             elif kind == "form_design":
                 self._tell(self._on_form_design, message[2], message[3])
             elif kind == "attachments_exported":

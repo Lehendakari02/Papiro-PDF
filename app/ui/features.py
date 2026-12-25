@@ -669,6 +669,14 @@ FEATURES: list[Feature] = [
         "libreoffice calc csv",
     ),
     _f(
+        "extract_images",
+        ORGANIZE,
+        "Sacar las imágenes",
+        "Guardar en una carpeta las fotos e imágenes que lleva el documento, con su calidad",
+        "extraer imagen imágenes foto fotos fotografía logotipo logo sacar guardar bajar "
+        "descargar jpg png original calidad",
+    ),
+    _f(
         "many_files",
         ORGANIZE,
         "Varios archivos a la vez",
@@ -830,6 +838,7 @@ IN_MENU = {
     "export": "convert",
     "to_word": "convert",
     "to_excel": "convert",
+    "extract_images": "convert",
     "many_files": "convert",
     "edit_outline": "more_organize",
     "attachments": "more_organize",
