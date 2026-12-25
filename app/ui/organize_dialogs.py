@@ -417,6 +417,7 @@ IMAGES = "imagenes"
 TEXT = "texto"
 WORD = "word"
 EXCEL = "excel"
+PICTURES = "fotos"  # the pictures inside the document
 
 
 class ExportDialog(QDialog):
@@ -446,9 +447,18 @@ class ExportDialog(QDialog):
         self.as_excel.setToolTip(
             self.tr("Cada tabla en una hoja, con sus números y fechas listos para sumar y ordenar.")
         )
-        chosen = {TEXT: self.as_text, WORD: self.as_word, EXCEL: self.as_excel}.get(
-            remembered.get("what")
+        self.as_pictures = QRadioButton(
+            self.tr("Las &fotos e imágenes que lleva dentro, con su calidad original")
         )
+        self.as_pictures.setToolTip(
+            self.tr("Cada una en su archivo. Las que se repiten, como un logotipo, salen una vez.")
+        )
+        chosen = {
+            TEXT: self.as_text,
+            WORD: self.as_word,
+            EXCEL: self.as_excel,
+            PICTURES: self.as_pictures,
+        }.get(remembered.get("what"))
         (chosen or self.as_images).setChecked(True)
 
         self.word_annotations_box = QCheckBox(
@@ -540,6 +550,7 @@ class ExportDialog(QDialog):
         what_group.addButton(self.as_text)
         what_group.addButton(self.as_word)
         what_group.addButton(self.as_excel)
+        what_group.addButton(self.as_pictures)
         pages_group = QButtonGroup(self)
         for button in (self.current_page, self.picked_pages, self.all_pages, self.these_pages):
             pages_group.addButton(button)
@@ -558,11 +569,17 @@ class ExportDialog(QDialog):
         layout.addWidget(self.as_word)
         layout.addWidget(self.word_options)
         layout.addWidget(self.as_excel)
+        layout.addWidget(self.as_pictures)
         layout.addSpacing(8)
         layout.addWidget(QLabel(self.tr("¿De qué páginas?")))
         layout.addLayout(pages_grid)
         layout.addWidget(self.problem)
         layout.addWidget(buttons)
+
+    def choose_all_pages(self) -> None:
+        """Start with the whole document, unless some pages were picked."""
+        if not self.picked_pages.isChecked():
+            self.all_pages.setChecked(True)
 
     @property
     def what(self) -> str:
@@ -570,6 +587,8 @@ class ExportDialog(QDialog):
             return WORD
         if self.as_excel.isChecked():
             return EXCEL
+        if self.as_pictures.isChecked():
+            return PICTURES
         return TEXT if self.as_text.isChecked() else IMAGES
 
     @property

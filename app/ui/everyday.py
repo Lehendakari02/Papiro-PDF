@@ -282,6 +282,11 @@ REQUESTS = {
         "pdf a excel; pasar pdf a excel; convertir pdf a excel; copiar una tabla; sacar una tabla; "
         "extraer tablas; pasar una tabla a excel; extracto del banco a excel",
     ),
+    "extract_images": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "sacar fotos de un pdf; sacar las fotos; extraer imágenes; guardar una foto del pdf; "
+        "guardar las imágenes; copiar una foto del pdf; recuperar fotos",
+    ),
     "many_files": QT_TRANSLATE_NOOP(
         "Everyday",
         "comprimir varios pdf; comprimir muchos pdf; convertir varios archivos; "

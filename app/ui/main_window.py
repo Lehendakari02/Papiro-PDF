@@ -12,6 +12,7 @@ from datetime import datetime
 from pathlib import Path, PurePosixPath
 
 from PySide6.QtCore import (
+    QBuffer,
     QByteArray,
     QEvent,
     QEventLoop,
@@ -34,6 +35,8 @@ from PySide6.QtGui import (
     QDesktopServices,
     QGuiApplication,
     QIcon,
+    QImage,
+    QImageReader,
     QKeyEvent,
     QKeySequence,
     QPixmap,
@@ -76,6 +79,7 @@ from app.core import (
     compress,
     excel_export,
     export,
+    extract_images,
     file_work,
     i18n,
     mail,
@@ -211,6 +215,7 @@ from app.ui.organize_dialogs import (
     EXCEL,
     IMAGES,
     INTERLEAVE,
+    PICTURES,
     WORD,
     CompressDialog,
     ExportDialog,
@@ -826,6 +831,7 @@ class MainWindow(QMainWindow):
             "export": lambda: self.export_pages(),
             "to_word": lambda: self.export_pages(preset={"what": WORD}),
             "to_excel": lambda: self.export_pages(preset={"what": EXCEL}),
+            "extract_images": lambda: self.export_pages(preset={"what": PICTURES}),
             "edit_text": self.edit_text,
             "edit_images": self.take_image_tool,
             "redact": lambda: self.cover_data(),
@@ -2557,6 +2563,9 @@ class MainWindow(QMainWindow):
                 dialog.setWindowTitle(self.tr("Pasar a Word"))
             elif preset and preset.get("what") == EXCEL:
                 dialog.setWindowTitle(self.tr("Pasar tablas a Excel"))
+            elif preset and preset.get("what") == PICTURES:
+                dialog.setWindowTitle(self.tr("Sacar las imágenes"))
+                dialog.choose_all_pages()
             if self.export_answer is not None:
                 go_on = self.export_answer(dialog)
                 if go_on and not dialog.pages:
@@ -2575,6 +2584,7 @@ class MainWindow(QMainWindow):
         pages = list(choice["pages"])
         stem = page.path.stem
         images = choice["what"] == IMAGES
+        pictures_inside = choice["what"] == PICTURES
         word = choice["what"] == WORD
         excel = choice["what"] == EXCEL
         suffix = (
@@ -2602,6 +2612,10 @@ class MainWindow(QMainWindow):
                 return False
             if target.suffix.lower() != ".xlsx":
                 target = target.with_name(target.name + ".xlsx")
+        elif pictures_inside:
+            target = self._export_target(page.path.parent, self.tr("Carpeta para las imágenes"))
+            if target is None:
+                return False
         elif images:
             names = export.image_names(stem, pages, view.page_count, choice["kind"])
             if len(pages) == 1:
@@ -2670,6 +2684,9 @@ class MainWindow(QMainWindow):
                     step,
                 )
                 written = [word_file]
+            elif pictures_inside:
+                written = extract_images.extract_images(source, pages, target, step)
+                empty = []
             elif excel:
                 excel_file, tables, empty = excel_export.export_excel(
                     source, pages, target, progress=step
@@ -2682,6 +2699,17 @@ class MainWindow(QMainWindow):
             progress.close()
             self._no_tables(nothing.empty)
             return False
+        except extract_images.NoPictures:
+            progress.close()
+            self._show_problem(
+                self.tr("No se han encontrado imágenes"),
+                self.tr(
+                    "Esas páginas no llevan ninguna imagen dentro. Lo que se ve puede ser un "
+                    "dibujo hecho con líneas: usa «Exportar» para guardar la página como imagen, "
+                    "o «Capturar zona» para copiar un trozo."
+                ),
+            )
+            return False
         except combine.CombineError as error:
             progress.close()
             if not progress.wasCanceled():
@@ -2689,7 +2717,7 @@ class MainWindow(QMainWindow):
             return False
         progress.close()
         self.last_export = written
-        if images and len(written) > 1:
+        if (images or pictures_inside) and len(written) > 1:
             message = self.tr("{0} imágenes guardadas en «{1}».").format(
                 len(written), written[0].parent.name
             )
@@ -5184,6 +5212,47 @@ class MainWindow(QMainWindow):
         )
         return True
 
+    def _picture_taken(self, copy: bool, picture) -> None:
+        """«Copiar la imagen» and «Guardar la imagen…», with the right button."""
+        shown = QImage()
+        if picture is None or (copy and not shown.loadFromData(picture.data)):
+            self.statusBar().showMessage(
+                self.tr("No se ha podido leer esa imagen."), STATUS_MESSAGE_MS
+            )
+            return
+        if copy:
+            buffer = QBuffer()
+            buffer.setData(QByteArray(picture.data))
+            buffer.open(QBuffer.OpenModeFlag.ReadOnly)
+            reader = QImageReader(buffer)
+            reader.setAutoTransform(True)  # a photo lying down with a note (EXIF)
+            QApplication.clipboard().setImage(reader.read())
+            self.statusBar().showMessage(
+                self.tr("Imagen copiada. Pégala donde quieras con Ctrl+V."), STATUS_MESSAGE_MS
+            )
+            return
+        page = self.current_document
+        folder = page.path.parent if page is not None and page.path is not None else Path.home()
+        stem = page.path.stem if page is not None and page.path is not None else ""
+        name = self.tr("{0} - imagen").format(stem) if stem else self.tr("imagen")
+        target = self._export_target(
+            combine.free_name(folder / f"{name}.{picture.kind}"),
+            self.tr("Guardar la imagen"),
+            self.tr("Imágenes (*.{0})").format(picture.kind),
+        )
+        if target is None:
+            return
+        if target.suffix.lower() not in (f".{picture.kind}", ".jpeg"):
+            target = target.with_name(f"{target.name}.{picture.kind}")
+        try:
+            target.write_bytes(picture.data)
+        except OSError as error:
+            self._combine_failed(combine.CombineError(str(error)), "guardar imagen")
+            return
+        self.statusBar().showMessage(
+            self.tr("Guardado «{0}».").format(target.name), STATUS_MESSAGE_MS
+        )
+
     def _no_image_here(self) -> None:
         self.statusBar().showMessage(
             self.tr(
@@ -6592,6 +6661,7 @@ class MainWindow(QMainWindow):
         view.blank_pages_found.connect(lambda found, v=view: self._blank_pages_found(v, found))
         view.pages_copied.connect(lambda found, v=view: self._pages_copied(v, found))
         view.image_swap_wanted.connect(lambda: self.swap_picked_image())
+        view.picture_came.connect(self._picture_taken)
         view.no_image_here.connect(self._no_image_here)
         designer = view.form_designer
         designer.told.connect(

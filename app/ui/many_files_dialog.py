@@ -63,6 +63,7 @@ class ManyFilesDialog(QDialog):
             (many_files.TO_EXCEL, self.tr("Pasar las tablas a Excel")),
             (many_files.TO_TEXT, self.tr("Pasar a texto")),
             (many_files.TO_IMAGES, self.tr("Pasar las páginas a imágenes")),
+            (many_files.PICTURES, self.tr("Sacar las fotos e imágenes que llevan dentro")),
         ):
             self.work_box.addItem(name, work)
         self.work_box.setCurrentIndex(max(0, self.work_box.findData(remembered.get("work"))))
@@ -362,6 +363,7 @@ class ManyFilesResult(QDialog):
                 "no se puede escribir en la carpeta (no deja, o el disco está lleno)."
             ),
             many_files.NO_TABLES: self.tr("no se ha encontrado ninguna tabla."),
+            many_files.NO_PICTURES: self.tr("no lleva ninguna imagen."),
             many_files.NO_TEXT: self.tr("es un escaneado sin texto: reconócelo antes.")
             if options.work != many_files.READ
             else self.tr("no se han encontrado letras."),

@@ -34,12 +34,14 @@ TO_WORD = "a-word"
 TO_EXCEL = "a-excel"
 TO_TEXT = "a-texto"
 TO_IMAGES = "a-imagenes"
-WORKS = (COMPRESS, READ, TO_PDF, TO_WORD, TO_EXCEL, TO_TEXT, TO_IMAGES)
+PICTURES = "sacar-imagenes"
+WORKS = (COMPRESS, READ, TO_PDF, TO_WORD, TO_EXCEL, TO_TEXT, TO_IMAGES, PICTURES)
 
 # How it went with one document.
 DONE = "hecho"
 NOTHING = "nada que hacer"  # already a PDF, nothing scanned, already small
 NO_TABLES = "sin tablas"
+NO_PICTURES = "sin imágenes"
 NO_TEXT = "sin texto"  # scanned and not recognised
 PASSWORD = "contraseña"
 FAILED = "fallo"  # damaged, or not a document
@@ -259,6 +261,16 @@ def _do(
                     left.unlink()
                 place.rmdir()
         return Outcome(original, DONE, tuple(written))
+
+    if options.work == PICTURES:
+        from app.core.extract_images import NoPictures, extract_images
+
+        # The ones of each document together, in a folder of its own.
+        place = free_name(folder / (safe_name(stem) or tr("documento")))
+        try:
+            return Outcome(original, DONE, tuple(extract_images(source, pages, place, step, stem)))
+        except NoPictures:
+            return Outcome(original, NO_PICTURES)
 
     if not any(letters):
         return Outcome(original, NO_TEXT)

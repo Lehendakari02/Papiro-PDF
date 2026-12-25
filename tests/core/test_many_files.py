@@ -129,6 +129,8 @@ def test_to_other_formats(folder):
     with pymupdf.open(folder / "boe.pdf") as doc:
         assert len(pictures.targets) == doc.page_count
     assert {path.parent for path in pictures.targets} == {folder / "boe"}
+    inside = do_one(Task(folder / "escaneado.pdf"), Options(many_files.PICTURES))
+    assert {path.parent for path in inside.targets} == {folder / "escaneado"}
     made = do_one(Task(folder / "notas.txt"), Options(TO_PDF))
     assert made.targets == (folder / "notas.pdf",)
     assert do_one(boe, Options(TO_PDF)).result == NOTHING
@@ -143,6 +145,7 @@ def test_what_cannot_be_done_is_said(folder, tmp_path):
     assert result("programa.exe", TO_PDF) == FAILED
     assert result("no está.pdf", COMPRESS) == FAILED
     assert result("escaneado.pdf", TO_WORD) == NO_TEXT
+    assert result("notas.txt", many_files.PICTURES) == many_files.NO_PICTURES
     assert result("notas.txt", TO_EXCEL) == NO_TABLES
     taken = tmp_path / "un archivo"
     taken.write_text("x")
