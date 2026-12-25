@@ -67,6 +67,7 @@ from app.core import (
     link_orders,
     margins,
     notes,
+    outline_orders,
     page_images,
     page_marks,
     page_orders,
@@ -1372,6 +1373,55 @@ class PdfView(QAbstractScrollArea):
             return False
         old = self._bookmark_order(entry)
         return self._do(notes.Replace(old, replace(old, title=title)))
+
+    def section_here(self) -> tuple[str, int, float]:
+        """What a new section of the index would be: the words selected or, if
+        there are none, the first heading in sight. Its title ("" if there is
+        nothing to name it after), page and height."""
+        area = self.selected_link_area()
+        words = self.selected_words()
+        if area is not None and words and self._rotation == 0:
+            page, rects = area
+            return words, page, round(min(rect[1] for rect in rects), 1)
+        page, top = self._top_shown()
+        text = self._texts.get(page)
+        seen = self._to_pixels(self.viewport().height()) / self._render_zoom()
+        title = places.heading_near(text, top, top + seen) if text is not None else ""
+        return words or title, page, round(top, 1)
+
+    def add_section(self, title: str, page: int, top: float, place=None) -> tuple[int, ...]:
+        """A new section in the document's own index, at ``place`` or, without
+        it, where its page belongs. Returns its place, or ()."""
+        title = " ".join(title.split())
+        if self._document is None or not title or not 0 <= page < self.page_count:
+            return ()
+        place = place or outline_orders.place_for(self._outline, page, top)
+        order = outline_orders.AddSection(tuple(place), title, page, top)
+        return tuple(place) if self._do(order) else ()
+
+    def rename_section(self, entry: OutlineEntry, title: str) -> bool:
+        title = " ".join(title.split())
+        if self._document is None or not entry.place or not title or title == entry.title:
+            return False
+        return self._do(outline_orders.ChangeSection(entry.place, entry.title, title))
+
+    def point_section(self, entry: OutlineEntry, page: int, top: float) -> bool:
+        """Make a section lead to another place."""
+        if self._document is None or not entry.place or not 0 <= page < self.page_count:
+            return False
+        return self._do(outline_orders.ChangeSection(entry.place, entry.title, page=page, top=top))
+
+    def move_section(self, entry: OutlineEntry, target: tuple[int, ...]) -> bool:
+        """Take a section, with those inside it, to ``target`` (its place once there)."""
+        if self._document is None or not entry.place or tuple(target) == entry.place:
+            return False
+        return self._do(outline_orders.MoveSection(entry.place, tuple(target), entry.title))
+
+    def remove_section(self, entry: OutlineEntry) -> bool:
+        """Take a section, and those inside it, out of the index. The pages stay."""
+        if self._document is None or not entry.place:
+            return False
+        return self._do(outline_orders.RemoveSection(entry.place, entry.title))
 
     def go_to_outline(self, entry: OutlineEntry) -> None:
         """Go where an entry of the outline leads: its page, or the very place."""

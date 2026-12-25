@@ -2,9 +2,9 @@
 
 They hang from one item at the top of the outline, "Mis marcadores", so any
 reader (Adobe, Edge…) shows them in its bookmarks, apart from the document's
-own index, which is never touched. Each one leads to a place of a page and
-carries its name in a key of its own, so this program can rename or remove
-it; other readers ignore that key.
+own index, which they never touch (``outline_orders`` changes that one). Each
+one leads to a place of a page and carries its name in a key of its own, so
+this program can rename or remove it; other readers ignore that key.
 
 Each change is an order (``AddBookmark``), so Deshacer, the journal and the
 recovery work as with everything else; ``notes.Remove`` takes one away and
@@ -35,12 +35,16 @@ def _ref(value: tuple[str, str]) -> int:
 
 def _outlines(doc, create: bool) -> int:
     catalog = doc.pdf_catalog()
-    root = _ref(doc.xref_get_key(catalog, "Outlines"))
+    kind, written = doc.xref_get_key(catalog, "Outlines")
+    root = _ref((kind, written))
     if root or not create:
         return root
     root = doc.get_new_xref()
-    doc.update_object(root, "<< /Type /Outlines /Count 0 >>")
+    # Some programs write it inside the catalogue: it gets an object of its own.
+    doc.update_object(root, written if kind == "dict" else "<< /Type /Outlines /Count 0 >>")
     doc.xref_set_key(catalog, "Outlines", f"{root} 0 R")
+    for child in _children(doc, root):
+        doc.xref_set_key(child, "Parent", f"{root} 0 R")
     return root
 
 
@@ -90,25 +94,39 @@ def _link(doc, parent: int, items: list[int]) -> None:
     else:
         doc.xref_set_key(parent, "First", "null")
         doc.xref_set_key(parent, "Last", "null")
-    _count(doc, parent, len(items))
+    _count(doc, parent)
 
 
-def _count(doc, parent: int, children: int) -> None:
-    """Keep /Count right enough for other readers: open items count theirs."""
-    kind, text = doc.xref_get_key(parent, "Count")
-    if parent == _outlines(doc, False):
-        total = 0
-        for item in _children(doc, parent):
-            total += 1
+def _count(doc, parent: int) -> None:
+    """Keep /Count right for other readers, from ``parent`` up to the root: how
+    many items show below it, or would (negative) if it were not closed."""
+    root, seen = _outlines(doc, False), set()
+    while parent and parent not in seen:
+        seen.add(parent)
+        children = _children(doc, parent)
+        total = len(children)
+        for item in children:
             kind, value = doc.xref_get_key(item, "Count")
             if kind == "int" and int(value) > 0:
                 total += int(value)
-        doc.xref_set_key(parent, "Count", str(total))
-        return
-    doc.xref_set_key(parent, "Count", str(children) if children else "null")
-    root = _outlines(doc, False)
-    if root:
-        _count(doc, root, len(_children(doc, root)))
+        if parent == root:
+            doc.xref_set_key(parent, "Count", str(total))
+            return
+        kind, value = doc.xref_get_key(parent, "Count")
+        closed = kind == "int" and int(value) < 0
+        doc.xref_set_key(parent, "Count", str(-total if closed else total) if total else "null")
+        parent = _ref(doc.xref_get_key(parent, "Parent"))
+
+
+def _destination(doc, number: int, top: float) -> str:
+    """How the PDF writes a height of a page (points from its top, as shown)."""
+    import pymupdf
+
+    page = doc[number]
+    target = pymupdf.Point(0, max(0.0, top)) * (
+        page.derotation_matrix * ~page.transformation_matrix
+    )
+    return f"[{page.xref} 0 R /XYZ {target.x:.2f} {target.y:.2f} null]"
 
 
 def _find(doc, group: int, name: str) -> int:
@@ -153,14 +171,11 @@ class AddBookmark:
         if _find(doc, _group(doc, False), self.name):
             return []  # already there (recovered twice)
         group = _group(doc, True, self.group_title)
-        page = doc[self.page]
-        to_pdf = page.derotation_matrix * ~page.transformation_matrix
-        target = pymupdf.Point(0, max(0.0, self.top)) * to_pdf
         item = doc.get_new_xref()
         doc.update_object(
             item,
             f"<< /Title {pymupdf.get_pdf_str(self.title)} /Parent {group} 0 R"
-            f" /Dest [{page.xref} 0 R /XYZ {target.x:.2f} {target.y:.2f} null]"
+            f" /Dest {_destination(doc, self.page, self.top)}"
             f" /{NAME_KEY} {pymupdf.get_pdf_str(self.name)} >>",
         )
         children = _children(doc, group)

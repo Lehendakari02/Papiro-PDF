@@ -1094,10 +1094,6 @@ msgstr "adjunt adjunts fitxer arxiu dins annex clip factura electrònica xml fac
 msgid "Adjuntos"
 msgstr "Adjunts"
 
-#: app/ui/features.py
-msgid "Adjuntos, comprimir y contraseña"
-msgstr "Adjunts, comprimir i contrasenya"
-
 #: app/ui/my_data_dialog.py
 msgid "Administrador único, gerente…"
 msgstr "Administrador únic, gerent…"
@@ -1357,6 +1353,10 @@ msgstr "anvers revers escàner"
 #: app/ui/help_topics.py
 msgid "apagón luz cuelgue bloqueo perder trabajo recuperar"
 msgstr "apagada llum penjada bloqueig perdre feina recuperar"
+
+#: app/ui/side_panel.py
+msgid "Apartado añadido al índice. Arrástralo para cambiarlo de sitio."
+msgstr "Apartat afegit a l'índex. Arrossega'l per canviar-lo de lloc."
 
 #: app/ui/help_topics.py
 msgid "apartados capítulos panel lateral"
@@ -1699,6 +1699,22 @@ msgstr "S'han afegit {0} fitxers. Es desen dins del PDF en desar; Desfer els tre
 msgid "Añadir"
 msgstr "Afegir"
 
+#: app/ui/side_panel.py
+msgid "Añadir apartado al índice"
+msgstr "Afegir apartat a l'índex"
+
+#: app/ui/side_panel.py
+msgid "Añadir apartado debajo…"
+msgstr "Afegir apartat a sota…"
+
+#: app/ui/side_panel.py
+msgid "Añadir apartado dentro…"
+msgstr "Afegir apartat a dins…"
+
+#: app/ui/side_panel.py
+msgid "Añadir apartado…"
+msgstr "Afegir apartat…"
+
 #: app/ui/page_marks_dialog.py
 msgid "Añadir el número de página, la fecha o el nombre"
 msgstr "Afegir el número de pàgina, la data o el nom"
@@ -1788,6 +1804,11 @@ msgstr "Afegir un full en blanc, de ratlles o quadriculat"
 msgid "Añadir «{0}» al diccionario"
 msgstr "Afegir «{0}» al diccionari"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Añadir, renombrar, ordenar y quitar apartados del índice del PDF, o hacerle uno si no tiene"
+msgstr "Afegir, canviar de nom, ordenar i treure apartats de l'índex del PDF, o fer-n'hi un si no en té"
+
 #: app/ui/main_window.py
 msgid "Aún no has copiado páginas: elige «Copiar páginas» en el documento del que las quieres coger."
 msgstr "Encara no has copiat pàgines: tria «Copiar pàgines» al document d'on les vols agafar."
@@ -1795,6 +1816,10 @@ msgstr "Encara no has copiat pàgines: tria «Copiar pàgines» al document d'on
 #: app/ui/annotation_panel.py
 msgid "Aún no hay nada subrayado ni anotado en este documento.\n\nLo que subrayes, escribas o dibujes aparecerá aquí, en orden."
 msgstr "Encara no hi ha res subratllat ni anotat en aquest document.\n\nEl que subratllis, escriguis o dibuixis apareixerà aquí, en ordre."
+
+#: app/ui/side_panel.py
+msgid "Bajar"
+msgstr "Baixar"
 
 #: app/ui/settings_dialog.py
 msgid "Barra de herramientas"
@@ -2192,6 +2217,11 @@ msgstr "Canviar l'ordre arrossegant les pàgines"
 msgid "Cambiar el tamaño de las páginas"
 msgstr "Canviar la mida de les pàgines"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Cambiar el índice"
+msgstr "Canviar l'índex"
+
 #: app/ui/help_topics.py
 msgid "Cambiar las teclas"
 msgstr "Canviar les tecles"
@@ -2203,6 +2233,10 @@ msgstr "Canviar la meva signatura…"
 #: app/ui/main_window.py
 msgid "Cambiar mis iniciales…"
 msgstr "Canviar les meves inicials…"
+
+#: app/ui/side_panel.py
+msgid "Cambiar nombre del apartado"
+msgstr "Canviar el nom de l'apartat"
 
 #: app/ui/side_panel.py
 msgid "Cambiar nombre del marcador"
@@ -2322,6 +2356,10 @@ msgstr "Capturar"
 #: app/ui/help_topics.py
 msgid "Capturar zona"
 msgstr "Capturar zona"
+
+#: app/ui/help_topics.py
+msgid "capítulos tabla de contenidos sumario crear apartado título"
+msgstr "capítols taula de continguts sumari crear apartat títol"
 
 #: app/ui/my_data_dialog.py
 msgid "Cargo"
@@ -2621,6 +2659,10 @@ msgid "Con el botón derecho las renombras, mueves o quitas."
 msgstr "Amb el botó dret les reanomenes, les mous o les treus."
 
 #: app/ui/help_topics.py
+msgid "Con el botón derecho les cambias el nombre, haces que lleven a otro sitio o los quitas."
+msgstr "Amb el botó dret els canvies el nom, fas que portin a un altre lloc o els treus."
+
+#: app/ui/help_topics.py
 msgid "Con el botón derecho sobre un marcador le cambias el nombre o lo quitas."
 msgstr "Amb el botó dret sobre un marcador li canvies el nom o el treus."
 
@@ -2655,6 +2697,10 @@ msgstr "Amb el retolador a la mà, doble clic ressalta una paraula."
 #: app/ui/help_topics.py
 msgid "Con el rotulador, el subrayado o el tachado en la mano marcas palabras de tu texto; el buscador también lo encuentra."
 msgstr "Amb el retolador, el subratllat o el ratllat a la mà marques paraules del teu text; el cercador també ho troba."
+
+#: app/ui/help_topics.py
+msgid "Con el teclado: F2 cambia el nombre, Supr quita el apartado y Alt+flechas lo mueven."
+msgstr "Amb el teclat: F2 canvia el nom, Supr treu l'apartat i Alt+fletxes el mouen."
 
 #: app/ui/help_topics.py
 msgid "Con F1 sobre una función de la lista, ves cómo se usa."
@@ -3016,6 +3062,10 @@ msgstr "Crear o canviar la teva signatura desada: dibuixant-la, escrivint el teu
 #: app/ui/series_dialog.py
 msgid "Crear {0} PDF"
 msgstr "Crear {0} PDF"
+
+#: app/ui/everyday.py
+msgid "crear índice; hacer un índice; poner índice; añadir índice; añadir capítulo; editar índice; cambiar nombre de un capítulo; quitar índice; borrar índice; crear tabla de contenidos; crear sumario"
+msgstr "crear índex; fer un índex; posar índex; afegir índex; afegir capítol; editar índex; canviar el nom d'un capítol; treure índex; esborrar índex; crear taula de continguts; crear sumari"
 
 #: app/ui/scan_dialog.py
 msgid "Cristal (una hoja cada vez)"
@@ -5145,8 +5195,8 @@ msgid "Este documento no tiene páginas escaneadas: su texto es el suyo propio."
 msgstr "Aquest document no té pàgines escanejades: el seu text és el seu propi."
 
 #: app/ui/side_panel.py
-msgid "Este documento no trae índice.\n\nPuedes moverte con las miniaturas o escribiendo el número de página. Con Marcador (Ctrl+M) guardas aquí los sitios a los que quieras volver."
-msgstr "Aquest document no porta índex.\n\nPots moure't amb les miniatures o escrivint el número de pàgina. Amb Marcador (Ctrl+M) deses aquí els llocs on vulguis tornar."
+msgid "Este documento no trae índice.\n\nPuedes moverte con las miniaturas o escribiendo el número de página. Con Marcador (Ctrl+M) guardas aquí los sitios a los que quieras volver, y con «Añadir apartado» le haces un índice."
+msgstr "Aquest document no porta índex.\n\nPots moure't amb les miniatures o escrivint el número de pàgina. Amb Marcador (Ctrl+M) deses aquí els llocs on vulguis tornar, i amb «Afegir apartat» li fas un índex."
 
 #: app/ui/organize_dialogs.py
 msgid "Este documento pide contraseña al abrirlo. Se crea una copia con lo que elijas; el documento no cambia."
@@ -7387,6 +7437,10 @@ msgstr "Posa un full de ratlles o quadriculat entre pàgines per fer esquemes."
 msgid "meter colocar pantallazo fotografía escudo plano mapa portapapeles"
 msgstr "ficar col·locar captura fotografia escut plànol mapa porta-retalls"
 
+#: app/ui/side_panel.py
+msgid "Meter dentro del anterior"
+msgstr "Posar dins de l'anterior"
+
 #: app/ui/attachments_dialog.py
 msgid "Meter dentro del PDF archivos del ordenador"
 msgstr "Posar dins del PDF fitxers de l'ordinador"
@@ -8715,6 +8769,10 @@ msgstr "Per moure un paràgraf, arrossega'l. Per treure'l, fes-hi clic i prem «
 msgid "Para no numerar la portada, elige «Desde la 2» y que la primera lleve el número 1."
 msgstr "Per no numerar la portada, tria «Des de la 2» i que la primera porti el número 1."
 
+#: app/ui/help_topics.py
+msgid "Para ordenarlos, arrástralos. Si sueltas uno encima de otro, queda dentro de él."
+msgstr "Per ordenar-los, arrossega'ls. Si en deixes anar un a sobre d'un altre, queda a dins."
+
 #: app/ui/settings_dialog.py
 msgid "Para pantallas táctiles y lápices. No hace falta tocar nada: con dos dedos se mueve y se amplía la página, y el lápiz dibuja con la herramienta elegida."
 msgstr "Per a pantalles tàctils i llapis. No cal tocar res: amb dos dits es mou i s'amplia la pàgina, i el llapis dibuixa amb l'eina triada."
@@ -9367,6 +9425,10 @@ msgid "Pulsa «Borrador» y toca lo que quieras quitar, o pasa por encima de var
 msgstr "Prem «Esborrador» i toca el que vulguis treure, o passa per sobre de diverses coses."
 
 #: app/ui/help_topics.py
+msgid "Pulsa «Cambiar el índice» (en Organizar, dentro de «Más»): se abre el panel con el índice del documento."
+msgstr "Prem «Canviar l'índex» (a Organitzar, dins de «Més»): s'obre el tauler amb l'índex del document."
+
+#: app/ui/help_topics.py
 msgid "Pulsa «Capturar zona» (modo Leer) y arrastra un recuadro sobre lo que quieras."
 msgstr "Prem «Capturar zona» (mode Llegir) i arrossega un requadre sobre el que vulguis."
 
@@ -9776,6 +9838,10 @@ msgstr "Paràgraf mogut. Desfer (Ctrl+Z) el torna al seu lloc."
 msgid "Párrafo quitado. Deshacer (Ctrl+Z) lo devuelve."
 msgstr "Paràgraf tret. Desfer (Ctrl+Z) el recupera."
 
+#: app/ui/side_panel.py
+msgid "Que lleve a donde estoy ahora"
+msgstr "Que porti a on soc ara"
+
 #: app/ui/prepare_dialog.py
 msgid "Que no ocupe más de"
 msgstr "Que no ocupi més de"
@@ -9832,6 +9898,14 @@ msgstr "S'han tret {0} fitxers. Desfer (Ctrl+Z) els retorna."
 #: app/ui/form_bar.py
 msgid "Quitar"
 msgstr "Treure"
+
+#: app/ui/side_panel.py
+msgid "Quitar apartado"
+msgstr "Treure l'apartat"
+
+#: app/ui/side_panel.py
+msgid "Quitar apartado, con los de dentro"
+msgstr "Treure l'apartat, amb els de dins"
 
 #: app/ui/organize_dialogs.py
 msgid "Quitar de este documento las páginas"
@@ -9970,6 +10044,10 @@ msgstr "Treure també les teves &signatures a mà i segells ({0})"
 #: app/ui/everyday.py
 msgid "quitar todos los subrayados; borrar todas las anotaciones; quitar todas las notas; quitar todos los comentarios; pdf sin subrayar; dejar el pdf limpio"
 msgstr "treure tots els subratllats; esborrar totes les anotacions; treure totes les notes; treure tots els comentaris; pdf sense subratllar; deixar el pdf net"
+
+#: app/ui/help_topics.py
+msgid "Quitar un apartado no borra ninguna página, y Deshacer lo devuelve."
+msgstr "Treure un apartat no esborra cap pàgina, i Desfer el torna."
 
 #: app/ui/main_window.py
 msgid "Quitar un sello"
@@ -10425,6 +10503,10 @@ msgstr "Treure en PDF o en Word tot el que està subratllat i anotat, pàgina a 
 msgid "Sacar las páginas elegidas a un documento nuevo"
 msgstr "Treure les pàgines triades a un document nou"
 
+#: app/ui/side_panel.py
+msgid "Sacar un nivel"
+msgstr "Treure un nivell"
+
 #: app/ui/everyday.py
 msgid "sacar una página; guardar solo una página; guardar una página suelta; separar páginas; quedarme con unas páginas"
 msgstr "treure una pàgina; desar només una pàgina; desar una pàgina solta; separar pàgines; quedar-me amb unes pàgines"
@@ -10563,6 +10645,10 @@ msgstr "S'escriuen a les pàgines i es veuen igual en qualsevol programa, també
 #: app/ui/batch_sign_dialog.py
 msgid "Se firman todos con el mismo certificado. Cada uno se guarda como «nombre-firmado.pdf» en su misma carpeta; los originales no se tocan."
 msgstr "Se signen tots amb el mateix certificat. Cadascun es desa com «nom-signat.pdf» a la mateixa carpeta; els originals no es toquen."
+
+#: app/ui/help_topics.py
+msgid "Se guarda en el PDF como un índice normal: Adobe, Edge y los demás lo enseñan."
+msgstr "Es desa al PDF com un índex normal: Adobe, Edge i els altres el mostren."
 
 #: app/ui/help_topics.py
 msgid "Se guarda solo en este ordenador."
@@ -10917,8 +11003,8 @@ msgid "Si el PDF lleva archivos dentro, al abrirlo sale una franja arriba que lo
 msgstr "Si el PDF porta fitxers a dins, en obrir-lo surt una franja a dalt que ho diu: prem «Veure els adjunts». Si no, a «Organitzar», prem «Adjunts»."
 
 #: app/ui/help_topics.py
-msgid "Si el PDF no trae índice, lo dice. Para ir a un apartado por su número, usa «Ir a apartado»."
-msgstr "Si el PDF no porta índex, ho diu. Per anar a un apartat pel seu número, fes servir «Anar a l'apartat»."
+msgid "Si el PDF no trae índice, lo dice, y con «Añadir apartado» le haces uno. Para ir a un apartado por su número, usa «Ir a apartado»."
+msgstr "Si el PDF no porta índex, ho diu, i amb «Afegir apartat» li'n fas un. Per anar a un apartat pel seu número, fes servir «Anar a l'apartat»."
 
 #: app/ui/help_topics.py
 msgid "Si el PDF ocupa más de 20 MB, ofrece enviar una copia más ligera, porque muchos correos no admiten adjuntos tan grandes. Tu documento no cambia."
@@ -11256,6 +11342,10 @@ msgstr "Només les parells (2, 4, 6…)"
 #: app/ui/settings_dialog.py
 msgid "Solo mueve la página"
 msgstr "Només mou la pàgina"
+
+#: app/ui/side_panel.py
+msgid "Subir"
+msgstr "Pujar"
 
 #: app/ui/annotation_panel.py
 #: app/ui/main_window.py
@@ -11872,6 +11962,10 @@ msgstr "Les teves notes, enllaços i camps es queden sobre el mateix text, i el 
 msgid "Tus subrayados y los textos que escribiste en la página pueden ir o no."
 msgstr "Els teus subratllats i els textos que vas escriure a la pàgina poden anar-hi o no."
 
+#: app/ui/side_panel.py
+msgid "Título (llevará a la página {0}, donde estás ahora):"
+msgstr "Títol (portarà a la pàgina {0}, on ets ara):"
+
 #: app/ui/main_window.py
 msgid "Título, autor, versión, tamaño de página, letras y protección"
 msgstr "Títol, autor, versió, mida de pàgina, lletres i protecció"
@@ -11880,6 +11974,14 @@ msgstr "Títol, autor, versió, mida de pàgina, lletres i protecció"
 #: app/ui/help_topics.py
 msgid "Título, autor, versión, tamaño de página, letras y protección del PDF; cambiar el título y el autor"
 msgstr "Títol, autor, versió, mida de pàgina, lletres i protecció del PDF; canviar el títol i l'autor"
+
+#: app/ui/side_panel.py
+msgid "Título:"
+msgstr "Títol:"
+
+#: app/ui/side_panel.py
+msgid "Un apartado nuevo que lleva a donde estás leyendo; si seleccionas antes un título, lo usa"
+msgstr "Un apartat nou que porta a on estàs llegint; si selecciones abans un títol, el fa servir"
 
 #: app/ui/settings_dialog.py
 msgid "Un botón pequeño para quien quiera ayudar al proyecto. Sigue en Menú → Ayuda aunque lo quites de aquí"
@@ -12129,6 +12231,10 @@ msgid "Vale para los textos que escribes en la página, las notas, los campos de
 msgstr "Serveix per als textos que escrius a la pàgina, les notes, els camps dels formularis i «Editar el text». Fa servir els diccionaris del sistema, els mateixos de LibreOffice: funcionen sense internet. Les paraules que afegeixis aquí es desen només en aquest programa."
 
 #: app/ui/help_topics.py
+msgid "Vale también para el índice que ya traía el PDF."
+msgstr "Serveix també per a l'índex que ja portava el PDF."
+
+#: app/ui/help_topics.py
 msgid "validar verificar firma válida"
 msgstr "validar verificar signatura vàlida"
 
@@ -12151,6 +12257,10 @@ msgstr "Ves a la pestanya de l'altre document, tria on i prem «Enganxar pàgine
 #: app/ui/side_by_side.py
 msgid "Ve al sitio al que quieres enlazar «{0}» y pulsa «Enlazar aquí»."
 msgstr "Ves al lloc on vols enllaçar «{0}» i prem «Enllaçar aquí»."
+
+#: app/ui/help_topics.py
+msgid "Ve al sitio donde empieza un apartado, o selecciona su título, y pulsa «Añadir apartado…». Se coloca solo en el orden de las páginas."
+msgstr "Ves al lloc on comença un apartat, o selecciona'n el títol, i prem «Afegir apartat…». Es col·loca sol en l'ordre de les pàgines."
 
 #: app/ui/main_window.py
 msgid "Ver"
@@ -12850,6 +12960,10 @@ msgstr "«Fitxer i PDF» diu la mida de pàgina (A4, Carta…), la versió i si 
 msgid "«artículo 14» no encuentra «artículo 140»"
 msgstr "«article 14» no troba «article 140»"
 
+#: app/ui/main_window.py
+msgid "«Añadir apartado» pone uno nuevo. Arrástralos para ordenarlos; con el botón derecho les cambias el nombre o los quitas."
+msgstr "«Afegir apartat» en posa un de nou. Arrossega'ls per ordenar-los; amb el botó dret els canvies el nom o els treus."
+
 #: app/ui/help_topics.py
 msgid "«Buscar en todos los documentos» busca a la vez en todos, con las reglas del buscador."
 msgstr "«Cercar a tots els documents» cerca alhora a tots, amb les regles del cercador."
@@ -13018,6 +13132,10 @@ msgstr "«{0}» ha canviat al disc des que el vas obrir. Si deses aquí, es perd
 msgid "«{0}» ha vuelto a como estaba {1}."
 msgstr "«{0}» ha tornat a com estava {1}."
 
+#: app/ui/side_panel.py
+msgid "«{0}» lleva ahora a la página {1}."
+msgstr "«{0}» porta ara a la pàgina {1}."
+
 #: app/ui/main_window.py
 msgid "«{0}» no es un número o una fecha válida para «{1}»: se ha escrito tal cual."
 msgstr "«{0}» no és un número o una data vàlida per a «{1}»: s'ha escrit tal qual."
@@ -13089,6 +13207,10 @@ msgstr "«{0}» encara no està disponible. {1}."
 #: app/ui/keys_tab.py
 msgid "«{0}» vuelve a tener su tecla de siempre."
 msgstr "«{0}» torna a tenir la seva tecla de sempre."
+
+#: app/ui/side_panel.py
+msgid "«{0}» ya no está en el índice; sus páginas siguen. Deshacer lo devuelve."
+msgstr "«{0}» ja no és a l'índex; les seves pàgines hi segueixen. Desfer el torna."
 
 #: app/ui/keys_tab.py
 msgid "«{0}» ya no tiene tecla."
@@ -13187,6 +13309,10 @@ msgid "¿Un impreso en papel o en PDF sin campos? «Crear formulario» le pone c
 msgstr "Un imprès en paper o un PDF sense camps? «Crear formulari» hi posa caixes, caselles i llistes perquè altres l'emplenin en qualsevol lector."
 
 #: app/ui/help_topics.py
+msgid "¿Un PDF largo sin índice? Selecciona cada título, pulsa «Añadir apartado» y le haces uno."
+msgstr "Un PDF llarg sense índex? Selecciona cada títol, prem «Afegir apartat» i li'n fas un."
+
+#: app/ui/help_topics.py
 msgid "¿Una copia para entregar? «Números y marca de agua» numera las páginas y le pone «COPIA» en diagonal."
 msgstr "Una còpia per lliurar? «Números i marca d'aigua» numera les pàgines i hi posa «CÒPIA» en diagonal."
 
@@ -13208,9 +13334,18 @@ msgstr "Obre'l al programa amb la seva contrasenya i torna a signar."
 msgid "Índice"
 msgstr "Índex"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "índice apartados capítulos tabla de contenidos sumario crear hacer poner esquema marcadores bookmarks títulos"
+msgstr "índex apartats capítols taula de continguts sumari crear fer posar esquema marcadors bookmarks títols"
+
 #: app/ui/side_panel.py
 msgid "Índice del documento"
 msgstr "Índex del document"
+
+#: app/ui/features.py
+msgid "Índice, adjuntos, comprimir y contraseña"
+msgstr "Índex, adjunts, comprimir i contrasenya"
 
 #: app/ui/main_window.py
 msgid "Óvalo"

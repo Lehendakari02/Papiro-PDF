@@ -540,6 +540,15 @@ FEATURES: list[Feature] = [
         "pegar páginas traer otro documento pestaña",
     ),
     _f(
+        "edit_outline",
+        ORGANIZE,
+        "Cambiar el índice",
+        "Añadir, renombrar, ordenar y quitar apartados del índice del PDF, o hacerle uno si no "
+        "tiene",
+        "índice apartados capítulos tabla de contenidos sumario crear hacer poner esquema "
+        "marcadores bookmarks títulos",
+    ),
+    _f(
         "replace_pages",
         ORGANIZE,
         "Sustituir páginas",
@@ -750,7 +759,7 @@ GROUPS = {
             "more_organize",
             ORGANIZE,
             QT_TRANSLATE_NOOP("Features", "Más"),
-            QT_TRANSLATE_NOOP("Features", "Adjuntos, comprimir y contraseña"),
+            QT_TRANSLATE_NOOP("Features", "Índice, adjuntos, comprimir y contraseña"),
         ),
     )
 }
@@ -778,6 +787,7 @@ IN_MENU = {
     "scan": "convert",
     "export": "convert",
     "to_word": "convert",
+    "edit_outline": "more_organize",
     "attachments": "more_organize",
     "compress": "more_organize",
     "password": "more_organize",

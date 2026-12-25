@@ -747,6 +747,7 @@ class MainWindow(QMainWindow):
             "copy": self.copy,
             "thumbnails": lambda: self.toggle_side_panel(Tab.THUMBNAILS),
             "outline": lambda: self.toggle_side_panel(Tab.OUTLINE),
+            "edit_outline": self.edit_outline,
             "annotations": lambda: self.toggle_side_panel(Tab.ANNOTATIONS),
             "reading_mode": self.toggle_reading_mode,
             "print": self.print_document,
@@ -6351,6 +6352,9 @@ class MainWindow(QMainWindow):
         page.search_panel.box.textChanged.connect(self._panel_search_typed)
         page.side_panel.closed.connect(self.close_side_panel)
         page.side_panel.tab_changed.connect(self._side_tab_changed)
+        page.side_panel.outline.said.connect(
+            lambda text: self.statusBar().showMessage(text, STATUS_MESSAGE_MS)
+        )
         page.side_panel.thumbnails.delete_wanted.connect(lambda pages: self.delete_pages(pages))
         page.side_panel.thumbnails.extract_wanted.connect(lambda pages: self.extract_pages(pages))
         page.side_panel.thumbnails.insert_wanted.connect(lambda at: self.insert_pages(at=at))
@@ -8061,6 +8065,21 @@ class MainWindow(QMainWindow):
                 self.tr("Marcador «{0}» puesto. Lo tienes en el Índice (F4).").format(title),
                 STATUS_MESSAGE_MS,
             )
+
+    def edit_outline(self) -> None:
+        """Open the index of the document, ready to be changed."""
+        if self.pdf_view.page_count == 0:
+            self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
+            return
+        self.show_side_panel(Tab.OUTLINE)
+        self.side_panel.outline.setFocus()
+        self.statusBar().showMessage(
+            self.tr(
+                "«Añadir apartado» pone uno nuevo. Arrástralos para ordenarlos; con el botón "
+                "derecho les cambias el nombre o los quitas."
+            ),
+            STATUS_MESSAGE_MS,
+        )
 
     def toggle_side_panel(self, tab: Tab | None = None) -> None:
         """Open the panel, or close it if it already shows what is asked."""

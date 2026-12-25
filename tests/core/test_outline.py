@@ -8,8 +8,9 @@ from app.core.outline import OutlineEntry, read_outline
 def test_outline_of_a_law(sample):
     with pymupdf.open(sample("boe.pdf")) as doc:
         outline = read_outline(doc)
-    assert outline[0] == OutlineEntry(1, "Constitución Española.", 0)
-    assert OutlineEntry(2, "TÍTULO PRELIMINAR", 2) in outline
+    seen = [(entry.level, entry.title, entry.page) for entry in outline]
+    assert seen[0] == (1, "Constitución Española.", 0)
+    assert (2, "TÍTULO PRELIMINAR", 2) in seen
     assert all(0 <= entry.page < 39 for entry in outline)
 
 

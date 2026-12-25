@@ -6,6 +6,7 @@ from enum import Enum
 from PySide6.QtCore import QEvent, QSize, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QIcon, QImage, QKeySequence, QPainter, QPen, QPixmap
 from PySide6.QtWidgets import (
+    QAbstractItemView,
     QButtonGroup,
     QHBoxLayout,
     QInputDialog,
@@ -18,11 +19,12 @@ from PySide6.QtWidgets import (
     QToolButton,
     QTreeWidget,
     QTreeWidgetItem,
+    QTreeWidgetItemIterator,
     QVBoxLayout,
     QWidget,
 )
 
-from app.core import page_orders
+from app.core import outline_orders, page_orders
 from app.core.outline import OutlineEntry
 from app.core.render_service import RenderedPage
 from app.ui import icons
@@ -375,12 +377,32 @@ def _plain_icon(pixmap: QPixmap) -> QIcon:
 ENTRY_ROLE = Qt.ItemDataRole.UserRole + 1  # the OutlineEntry of a row
 
 
+_STEPS = {
+    Qt.Key.Key_Up: "up",
+    Qt.Key.Key_Down: "down",
+    Qt.Key.Key_Right: "in",
+    Qt.Key.Key_Left: "out",
+}
+
+
+def _names_of(entry: OutlineEntry) -> set[tuple]:
+    """What tells a section from the others after changing the index: its name
+    or, if that is what changed, where it leads."""
+    return {(entry.title, entry.page), (entry.page, entry.top, entry.bookmark, entry.group)}
+
+
 class OutlineTree(QTreeWidget):
     """The sections of the document. Click one to go there.
 
     The user's own bookmarks come first, under "Mis marcadores": a right click
     (or Supr / F2) removes or renames one.
+
+    The index itself can be changed too, also the one the PDF came with: drag a
+    section to another place or onto another one, or use the right click. From
+    the keyboard: F2, Supr and Alt+arrows (up, down, inside the one before, out).
     """
+
+    said = Signal(str)  # what was done, for the status bar
 
     def __init__(self, view: PdfView, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -393,6 +415,7 @@ class OutlineTree(QTreeWidget):
         self.setIndentation(16)
         self.setTextElideMode(Qt.TextElideMode.ElideRight)
         self.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.setDragDropMode(QAbstractItemView.DragDropMode.InternalMove)
         self._items: list[tuple[int, QTreeWidgetItem]] = []  # (page, item), in order
         self.itemClicked.connect(self._go)
         self.itemActivated.connect(self._go)
@@ -400,9 +423,19 @@ class OutlineTree(QTreeWidget):
         self.customContextMenuRequested.connect(self._menu)
         # For the tests: what "Cambiar nombre…" answers, without showing the dialog.
         self.ask_title = self._ask_with_dialog
+        # The same for a section: what the window says, and the title it has.
+        self.ask_section = self._ask_section_with_dialog
+        self._wanted: tuple[int, ...] = ()  # the section just put or moved
         view.page_changed.connect(lambda page, _count: self.follow(page - 1))
 
-    def rebuild(self, entries: list[OutlineEntry]) -> None:
+    def rebuild(self, entries: list[OutlineEntry], fresh: bool = False) -> None:
+        """Show ``entries``. Unless they are of another document (``fresh``),
+        what was open stays open."""
+        before = [] if fresh else self._every_item()
+        opened = {
+            key for item in before if item.isExpanded() for key in _names_of(self._entry(item))
+        }
+        known_group = any(self._entry(item).group for item in before)
         self.clear()
         self._items = []
         parents: list[QTreeWidgetItem] = []  # the open section of every level
@@ -411,6 +444,11 @@ class OutlineTree(QTreeWidget):
             item = QTreeWidgetItem([entry.title])
             item.setData(0, Qt.ItemDataRole.UserRole, entry.page)
             item.setData(0, ENTRY_ROLE, entry)
+            can_be_dragged = Qt.ItemFlag.ItemIsDragEnabled
+            if entry.bookmark or entry.group or not entry.place:
+                item.setFlags(item.flags() & ~can_be_dragged)
+            else:
+                item.setFlags(item.flags() | can_be_dragged)
             if entry.bookmark or entry.group:
                 item.setIcon(0, icons.icon("bookmark", icons.MUTED))
             if entry.page >= 0:
@@ -428,14 +466,41 @@ class OutlineTree(QTreeWidget):
             parents.append(item)
         # Show the main sections. A single root (the title of the law) is opened
         # too, and so are the user's bookmarks.
+        if before:
+            for item in self._every_item():
+                if not opened.isdisjoint(_names_of(self._entry(item))):
+                    item.setExpanded(True)
         roots = [self.topLevelItem(index) for index in range(self.topLevelItemCount())]
         plain = [item for item in roots if not self._entry(item).group]
-        if len(plain) == 1:
+        if len(plain) == 1 and not before:
             plain[0].setExpanded(True)
         for item in roots:
-            if self._entry(item).group:
+            if self._entry(item).group and not (before and known_group):
                 item.setExpanded(True)
         self.follow(self.view.current_page)
+        self._show_wanted()
+
+    def _every_item(self) -> list[QTreeWidgetItem]:
+        found, places = [], QTreeWidgetItemIterator(self)
+        while places.value() is not None:
+            found.append(places.value())
+            places += 1
+        return found
+
+    def _show_wanted(self) -> None:
+        """Leave the section just put or moved in sight and picked."""
+        wanted, self._wanted = self._wanted, ()
+        if not wanted:
+            return
+        for item in self._every_item():
+            if self._entry(item).place == wanted:
+                parent = item.parent()
+                while parent is not None:
+                    parent.setExpanded(True)
+                    parent = parent.parent()
+                self.setCurrentItem(item)
+                self.scrollToItem(item)
+                return
 
     def follow(self, page: int) -> None:
         """Mark the section the page being read belongs to."""
@@ -466,31 +531,181 @@ class OutlineTree(QTreeWidget):
         if entry is not None:
             self.view.go_to_outline(entry)
 
+    def _can_change(self, entry: OutlineEntry | None) -> bool:
+        """Whether it is a section of the document's own index."""
+        return entry is not None and bool(entry.place) and not (entry.bookmark or entry.group)
+
+    def event(self, event) -> bool:  # noqa: D102
+        # Alt+arrows move the section here ("Volver" has Alt+Left everywhere else).
+        if (
+            event.type() == QEvent.Type.ShortcutOverride
+            and event.modifiers() & Qt.KeyboardModifier.AltModifier
+            and event.key() in _STEPS
+            and self._can_change(self._entry(self.currentItem()))
+        ):
+            event.accept()
+            return True
+        return super().event(event)
+
     def keyPressEvent(self, event) -> None:  # noqa: N802
         entry = self._entry(self.currentItem())
-        if entry is not None and entry.bookmark:
+        own = self._can_change(entry)
+        if entry is not None and (entry.bookmark or own):
             if event.key() in (Qt.Key.Key_Delete, Qt.Key.Key_Backspace):
-                self.view.remove_bookmark(entry)
+                self.remove(entry)
                 return
             if event.key() == Qt.Key.Key_F2:
                 self.rename(entry)
                 return
+        if own and event.modifiers() & Qt.KeyboardModifier.AltModifier and event.key() in _STEPS:
+            self.step(entry, _STEPS[event.key()])
+            return
         super().keyPressEvent(event)
 
     def _menu(self, position) -> None:
-        entry = self._entry(self.itemAt(position))
-        if entry is None or not entry.bookmark:
-            return
-        menu = QMenu(self)
-        menu.addAction(self.tr("Ir allí"), lambda: self.view.go_to_outline(entry))
-        menu.addAction(self.tr("Cambiar nombre…"), lambda: self.rename(entry))
-        menu.addAction(self.tr("Quitar marcador"), lambda: self.view.remove_bookmark(entry))
+        menu = self.menu_for(self._entry(self.itemAt(position)))
         menu.exec(self.viewport().mapToGlobal(position))
 
+    def menu_for(self, entry: OutlineEntry | None) -> QMenu:
+        """What the right button offers on ``entry`` (None: below the last one)."""
+        menu = QMenu(self)
+        if entry is not None and entry.page >= 0:
+            menu.addAction(self.tr("Ir allí"), lambda: self.view.go_to_outline(entry))
+        if entry is not None and entry.bookmark:
+            menu.addAction(self.tr("Cambiar nombre…"), lambda: self.rename(entry))
+            menu.addAction(self.tr("Quitar marcador"), lambda: self.remove(entry))
+            return menu
+        if not self._can_change(entry):
+            menu.addAction(self.tr("Añadir apartado…"), self.add)
+            return menu
+        *above, index = entry.place
+        menu.addAction(
+            self.tr("Añadir apartado debajo…"), lambda: self.add((*above, index + 1), entry)
+        )
+        inside = sum(1 for other in self.view.outline if other.place[:-1] == entry.place)
+        menu.addAction(
+            self.tr("Añadir apartado dentro…"), lambda: self.add((*entry.place, inside), entry)
+        )
+        menu.addSeparator()
+        menu.addAction(self.tr("Cambiar nombre…"), lambda: self.rename(entry))
+        menu.addAction(self.tr("Que lleve a donde estoy ahora"), lambda: self.point_here(entry))
+        menu.addSeparator()
+        near = outline_orders.places_near(self.view.outline, entry.place)
+        for step, text, keys in (
+            ("up", self.tr("Subir"), "Alt+Up"),
+            ("down", self.tr("Bajar"), "Alt+Down"),
+            ("in", self.tr("Meter dentro del anterior"), "Alt+Right"),
+            ("out", self.tr("Sacar un nivel"), "Alt+Left"),
+        ):
+            action = menu.addAction(text, lambda step=step: self.step(entry, step))
+            action.setShortcut(QKeySequence(keys))
+            action.setEnabled(step in near)
+        menu.addSeparator()
+        menu.addAction(
+            self.tr("Quitar apartado, con los de dentro") if inside else self.tr("Quitar apartado"),
+            lambda: self.remove(entry),
+        )
+        return menu
+
+    # ---- changing the index ---------------------------------------------------
+
+    def add(self, place: tuple[int, ...] | None = None, near: OutlineEntry | None = None) -> None:
+        """A new section that leads to where the reader is (or to the words
+        selected), at ``place`` or where its page belongs."""
+        title, page, top = self.view.section_here()
+        if near is not None and title == near.title:
+            title = ""  # already there: do not offer the same one again
+        title = self.ask_section(
+            self.tr("Añadir apartado al índice"),
+            self.tr("Título (llevará a la página {0}, donde estás ahora):").format(page + 1),
+            title,
+        )
+        self._wanted = self.view.add_section(title, page, top, place)
+        if self._wanted:
+            self.said.emit(
+                self.tr("Apartado añadido al índice. Arrástralo para cambiarlo de sitio.")
+            )
+
+    def point_here(self, entry: OutlineEntry) -> None:
+        _title, page, top = self.view.section_here()
+        if self.view.point_section(entry, page, top):
+            self._wanted = entry.place
+            self.said.emit(
+                self.tr("«{0}» lleva ahora a la página {1}.").format(entry.title, page + 1)
+            )
+
+    def step(self, entry: OutlineEntry, step: str) -> None:
+        """Move a section one step: "up", "down", "in" or "out"."""
+        target = outline_orders.places_near(self.view.outline, entry.place).get(step)
+        if target is not None and self.view.move_section(entry, target):
+            self._wanted = target
+
+    def remove(self, entry: OutlineEntry) -> None:
+        if entry.bookmark:
+            self.view.remove_bookmark(entry)
+        elif self.view.remove_section(entry):
+            self.said.emit(
+                self.tr(
+                    "«{0}» ya no está en el índice; sus páginas siguen. Deshacer lo devuelve."
+                ).format(entry.title)
+            )
+
+    def dropEvent(self, event) -> None:  # noqa: N802
+        moved = self._entry(self.currentItem())
+        onto = self.itemAt(event.position().toPoint())
+        where = self.dropIndicatorPosition()
+        event.setDropAction(Qt.DropAction.IgnoreAction)  # the tree is read again after it
+        event.accept()
+        self.setState(QAbstractItemView.State.NoState)
+        self.drop(moved, self._entry(onto), where, onto is not None and onto.isExpanded())
+
+    def drop(
+        self,
+        moved: OutlineEntry | None,
+        onto: OutlineEntry | None,
+        where: QAbstractItemView.DropIndicatorPosition,
+        opened: bool = False,
+    ) -> bool:
+        """Leave a section above, below or inside another one (below them all
+        without ``onto``). Below one that is ``opened``: the first inside it."""
+        position = QAbstractItemView.DropIndicatorPosition
+        if not self._can_change(moved):
+            return False
+        if onto is None or where == position.OnViewport:
+            roots = [entry.place for entry in self.view.outline if len(entry.place) == 1]
+            target = (roots[-1][0] + 1,)
+        elif not onto.place or onto.bookmark or (onto.group and where == position.OnItem):
+            return False  # only bookmarks go inside «Mis marcadores»
+        elif where == position.OnItem:
+            inside = sum(1 for other in self.view.outline if other.place[:-1] == onto.place)
+            target = (*onto.place, inside)
+        elif where == position.BelowItem and opened and not onto.group:
+            target = (*onto.place, 0)
+        else:
+            target = (*onto.place[:-1], onto.place[-1] + (where == position.BelowItem))
+        if target[: len(moved.place)] == moved.place and len(target) > len(moved.place):
+            return False  # not inside itself
+        target = outline_orders.without(target, moved.place)
+        if not self.view.move_section(moved, target):
+            return False
+        self._wanted = target
+        return True
+
     def rename(self, entry: OutlineEntry) -> None:
-        title = self.ask_title(entry.title)
-        if title:
-            self.view.rename_bookmark(entry, title)
+        if entry.bookmark:
+            title = self.ask_title(entry.title)
+            if title:
+                self.view.rename_bookmark(entry, title)
+            return
+        title = self.ask_section(
+            self.tr("Cambiar nombre del apartado"), self.tr("Título:"), entry.title
+        )
+        if title and self.view.rename_section(entry, title):
+            self._wanted = entry.place
+
+    def _ask_section_with_dialog(self, window: str, label: str, current: str) -> str:
+        title, accepted = QInputDialog.getText(self, window, label, text=current)
+        return title if accepted else ""
 
     def _ask_with_dialog(self, current: str) -> str:
         title, accepted = QInputDialog.getText(
@@ -518,7 +733,8 @@ class SidePanel(QWidget):
             self.tr(
                 "Este documento no trae índice.\n\n"
                 "Puedes moverte con las miniaturas o escribiendo el número de página. "
-                "Con Marcador (Ctrl+M) guardas aquí los sitios a los que quieras volver."
+                "Con Marcador (Ctrl+M) guardas aquí los sitios a los que quieras volver, y con "
+                "«Añadir apartado» le haces un índice."
             )
         )
         self.no_outline.setObjectName("panelEmpty")
@@ -566,9 +782,23 @@ class SidePanel(QWidget):
         layout.setSpacing(8)
         layout.addLayout(header)
         layout.addWidget(self.stack, 1)
+        self.add_section_button = QToolButton()
+        self.add_section_button.setObjectName("panelTab")
+        self.add_section_button.setText(self.tr("Añadir apartado…"))
+        self.add_section_button.setIcon(icons.icon("plus", icons.MUTED))
+        self.add_section_button.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
+        self.add_section_button.setMinimumHeight(36)
+        self.add_section_button.setToolTip(
+            self.tr(
+                "Un apartado nuevo que lleva a donde estás leyendo; si seleccionas antes un "
+                "título, lo usa"
+            )
+        )
+        self.add_section_button.clicked.connect(lambda _checked=False: self.outline.add())
+        layout.addWidget(self.add_section_button)
 
         self._tab = Tab.THUMBNAILS
-        view.outline_changed.connect(self._outline_changed)
+        view.outline_changed.connect(lambda: self._outline_changed())
         self.set_tab(Tab.THUMBNAILS)
 
     @property
@@ -586,15 +816,16 @@ class SidePanel(QWidget):
         else:
             has_outline = self.outline.topLevelItemCount() > 0
             self.stack.setCurrentWidget(self.outline if has_outline else self.no_outline)
+        self.add_section_button.setVisible(tab is Tab.OUTLINE and self.view.page_count > 0)
         if changed:
             self.tab_changed.emit(tab)
 
     def document_changed(self) -> None:
         """The view shows another document: start again."""
         self.thumbnails.rebuild()
-        self._outline_changed()
+        self._outline_changed(fresh=True)
         self.annotations.document_changed()
 
-    def _outline_changed(self) -> None:
-        self.outline.rebuild(self.view.outline)
+    def _outline_changed(self, fresh: bool = False) -> None:
+        self.outline.rebuild(self.view.outline, fresh)
         self.set_tab(self._tab)
