@@ -204,6 +204,22 @@ FEATURES: list[Feature] = [
         "reabrir recuperar pestaña cerrada sin querer deshacer cerrar",
         toolbar=False,
     ),
+    _f(
+        "go_back",
+        READ,
+        "Volver a donde estabas",
+        "Regresar al sitio que leías antes de seguir un enlace, el índice o una búsqueda",
+        "atrás anterior regresar volver enlace salto vista página anterior historial",
+        toolbar=False,
+    ),
+    _f(
+        "go_forward",
+        READ,
+        "Ir adelante otra vez",
+        "Después de «Volver a donde estabas», ir de nuevo al sitio del que volviste",
+        "adelante siguiente enlace salto vista historial",
+        toolbar=False,
+    ),
     _f("outline", READ, "Índice", "Ver los apartados del documento y saltar a ellos", "esquema"),
     _f("thumbnails", READ, "Miniaturas", "Ver todas las páginas en pequeño", "páginas vista"),
     _f(

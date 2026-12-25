@@ -342,6 +342,27 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         ),
         "reabrir recuperar cerrar sin querer pestañas carpeta ruta",
     ),
+    "go_back": (
+        (
+            "Haz clic en un enlace del documento, por ejemplo en una línea de su índice: "
+            "te lleva a su página.",
+            "Pulsa «Volver», abajo junto al número de página, y estás otra vez donde leías.",
+        ),
+        (
+            "También vuelve después de ir a un apartado, a una página, a un marcador o al "
+            "resultado de una búsqueda.",
+            "Los botones laterales del ratón van atrás y adelante, como en un navegador.",
+            "Un enlace a una web se abre en tu navegador, y uno a un correo, en tu programa "
+            "de correo. Al pasar el ratón ves a dónde lleva de verdad.",
+            "Por seguridad, los enlaces a programas o archivos del ordenador no se abren.",
+        ),
+        "enlace enlaces link hipervínculo web página internet pulsar atrás regresar",
+    ),
+    "go_forward": (
+        ("Después de «Volver», te lleva de nuevo al sitio del que volviste.",),
+        ("Si sigues otro enlace, se empieza desde ahí.",),
+        "adelante enlace",
+    ),
     "outline": (
         (
             "Pulsa «Índice»: se abre el panel de la izquierda con los apartados del documento.",

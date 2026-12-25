@@ -526,6 +526,10 @@ msgstr "&Ver"
 msgid "&Volver a como estaba al abrirlo"
 msgstr "&Volver a como estaba ao abrilo"
 
+#: app/ui/main_window.py
+msgid "&Volver a donde estabas"
+msgstr "&Volver a onde estabas"
+
 #: app/ui/settings_dialog.py
 msgid "&Volver a las pestañas de la última vez"
 msgstr "&Volver ás lapelas da última vez"
@@ -1010,10 +1014,19 @@ msgstr "Actualizar agora"
 msgid "actualizar versión nueva"
 msgstr "actualizar versión nova"
 
+#: app/ui/help_topics.py
+msgid "adelante enlace"
+msgstr "adiante ligazón"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "adelante repetir"
 msgstr "adiante repetir"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "adelante siguiente enlace salto vista historial"
+msgstr "adiante seguinte ligazón salto vista historial"
 
 #: app/ui/series_dialog.py
 msgid "Además, &un PDF con todos juntos (para imprimir)"
@@ -1539,6 +1552,11 @@ msgstr "Así sae unha soa parte igual que o orixinal."
 #: app/ui/help_topics.py
 msgid "atajos teclado tecla combinación"
 msgstr "atallos teclado tecla combinación"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "atrás anterior regresar volver enlace salto vista página anterior historial"
+msgstr "atrás anterior regresar volver ligazón salto vista páxina anterior historial"
 
 #: app/ui/help_topics.py
 msgid "atrás error equivocado"
@@ -3236,6 +3254,15 @@ msgstr "Despois da páxina que estás lendo ({0})"
 msgid "Después de la página:"
 msgstr "Despois da páxina:"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Después de «Volver a donde estabas», ir de nuevo al sitio del que volviste"
+msgstr "Despois de «Volver a onde estabas», ir de novo ao sitio do que volviches"
+
+#: app/ui/help_topics.py
+msgid "Después de «Volver», te lleva de nuevo al sitio del que volviste."
+msgstr "Despois de «Volver», lévate de novo ao sitio do que volviches."
+
 #: app/ui/help_topics.py
 msgid "Después puedes «Reconocer texto» para buscar y subrayar en él."
 msgstr "Despois podes «Recoñecer texto» para buscar e subliñar nel."
@@ -4422,6 +4449,10 @@ msgstr "Atopa palabras partidas con guión ao final de liña e frases que pasan 
 msgid "Encuentra también palabras mal reconocidas en un escaneado: «1» por «l», «0» por «o», «rn» por «m», «n» por «ñ» o una palabra partida por un espacio"
 msgstr "Atopa tamén palabras mal recoñecidas nun escaneado: «1» por «l», «0» por «o», «rn» por «m», «n» por «ñ» ou unha palabra partida por un espazo"
 
+#: app/ui/help_topics.py
+msgid "enlace enlaces link hipervínculo web página internet pulsar atrás regresar"
+msgstr "ligazón ligazóns link hiperligazón web páxina internet premer atrás regresar"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "enlace enlazar vincular otro documento artículo ley ir a remitir referencia"
@@ -4758,6 +4789,10 @@ msgstr "escáner scanner impresora multifunción alimentador dobre cara dixitali
 #: app/ui/main_window.py
 msgid "Ese archivo está abierto"
 msgstr "Ese ficheiro está aberto"
+
+#: app/ui/main_window.py
+msgid "Ese enlace no lleva a una web ni a un correo: por seguridad, no se abre ({0})."
+msgstr "Esa ligazón non leva a unha web nin a un correo: por seguridade, non se abre ({0})."
 
 #: app/ui/help_topics.py
 msgid "Ese PDF es una copia: para conservarlo con tus cambios, «Guardar» o «Guardar como» lo guarda junto al original, con el mismo nombre y «.pdf»."
@@ -5872,6 +5907,10 @@ msgid "Haz clic en un párrafo para escribir en él, o arrástralo para moverlo 
 msgstr "Fai clic nun parágrafo para escribir nel, ou arrástrao para movelo (Esc: deixalo)."
 
 #: app/ui/help_topics.py
+msgid "Haz clic en un enlace del documento, por ejemplo en una línea de su índice: te lleva a su página."
+msgstr "Fai clic nunha ligazón do documento, por exemplo nunha liña do seu índice: lévate á súa páxina."
+
+#: app/ui/help_topics.py
 msgid "Haz clic en un subrayado para cambiarle el color sin hacerlo otra vez."
 msgstr "Fai clic nun subliñado para cambiarlle a cor sen facelo outra vez."
 
@@ -6199,6 +6238,15 @@ msgstr "Ir á sinatura (páxina {0})"
 #: app/ui/help_topics.py
 msgid "Ir a página"
 msgstr "Ir á páxina"
+
+#: app/ui/main_window.py
+msgid "Ir adelante &otra vez"
+msgstr "Ir adiante &outra vez"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Ir adelante otra vez"
+msgstr "Ir adiante outra vez"
 
 #: app/ui/side_panel.py
 msgid "Ir allí"
@@ -6829,6 +6877,10 @@ msgstr "Localidade"
 #: app/ui/help_topics.py
 msgid "Los adjuntos se ven igual en Adobe Reader (el clip de la barra de la izquierda). «Preparar para enviar» puede quitarlos, si la sede no los quiere."
 msgstr "Os anexos vense igual en Adobe Reader (o clip da barra da esquerda). «Preparar para enviar» pode quitalos, se a sede non os quere."
+
+#: app/ui/help_topics.py
+msgid "Los botones laterales del ratón van atrás y adelante, como en un navegador."
+msgstr "Os botóns laterais do rato van atrás e adiante, como nun navegador."
 
 #: app/ui/recovery_dialog.py
 msgid "Los cambios descartados se conservan {0}."
@@ -7521,6 +7573,10 @@ msgstr "Non hai ningún certificado con clave instalado en Windows. Se usas o DN
 msgid "No hay ningún PDF en esta carpeta."
 msgstr "Non hai ningún PDF neste cartafol."
 
+#: app/ui/main_window.py
+msgid "No hay ningún salto al que volver en este documento."
+msgstr "Non hai ningún salto do que volver neste documento."
+
 #: app/ui/help_topics.py
 msgid "No importan las mayúsculas ni las tildes: {direccion} es la columna «Dirección»."
 msgstr "Non importan as maiúsculas nin os tiles: {direccion} é a columna «Dirección»."
@@ -7600,6 +7656,10 @@ msgstr "Non se puido abrir Adobe Reader."
 #: app/ui/sign_dialog.py
 msgid "No se ha podido abrir ese archivo de certificado. Comprueba la contraseña e inténtalo otra vez."
 msgstr "Non se puido abrir ese ficheiro de certificado. Comproba o contrasinal e inténtao outra vez."
+
+#: app/ui/main_window.py
+msgid "No se ha podido abrir {0}."
+msgstr "Non se puido abrir {0}."
 
 #: app/ui/attachments_dialog.py
 msgid "No se ha podido abrir «{0}»."
@@ -8712,6 +8772,10 @@ msgid "Por páginas:"
 msgstr "Por páxinas:"
 
 #: app/ui/help_topics.py
+msgid "Por seguridad, los enlaces a programas o archivos del ordenador no se abren."
+msgstr "Por seguridade, as ligazóns a programas ou ficheiros do ordenador non se abren."
+
+#: app/ui/help_topics.py
 msgid "Por seguridad, los programas (.exe, .js, .bat…) no se abren desde un PDF, igual que en Adobe Reader. Se pueden guardar: pásales el antivirus antes de abrirlos."
 msgstr "Por seguridade, os programas (.exe, .js, .bat…) non se abren desde un PDF, igual que en Adobe Reader. Pódense gardar: pásalles o antivirus antes de abrilos."
 
@@ -9169,6 +9233,10 @@ msgstr "Preme «Ver ao lado»: con dous documentos abertos, o outro ponse á der
 #: app/ui/help_topics.py
 msgid "Pulsa «Ver página entera»: cabe la hoja completa en la pantalla."
 msgstr "Preme «Ver páxina enteira»: cabe a folla completa na pantalla."
+
+#: app/ui/help_topics.py
+msgid "Pulsa «Volver», abajo junto al número de página, y estás otra vez donde leías."
+msgstr "Preme «Volver», abaixo xunto ao número de páxina, e estás outra vez onde lías."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Índice»: se abre el panel de la izquierda con los apartados del documento."
@@ -9711,6 +9779,11 @@ msgstr "reemprazar cambiar cambio substituír páxina asinada escaneada anexo no
 #: app/ui/help_topics.py
 msgid "registro entrada acuse cuño"
 msgstr "rexistro entrada acuse cuño"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Regresar al sitio que leías antes de seguir un enlace, el índice o una búsqueda"
+msgstr "Regresar ao sitio que lías antes de seguir unha ligazón, o índice ou unha busca"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -10536,6 +10609,10 @@ msgid "Si quieres, escribe un texto arriba (encabezado) o abajo (pie), como el n
 msgstr "Se queres, escribe un texto arriba (cabeceira) ou abaixo (pé), como o nome do contrato. Con «Engadir» pos o número de páxina, a data de hoxe ou o nome do documento."
 
 #: app/ui/help_topics.py
+msgid "Si sigues otro enlace, se empieza desde ahí."
+msgstr "Se segues outra ligazón, empézase desde aí."
+
+#: app/ui/help_topics.py
 msgid "Si tienes cambios sin guardar, primero se guardan, para que vayan en el correo."
 msgstr "Se tes cambios sen gardar, primeiro gárdanse, para que vaian no correo."
 
@@ -10973,6 +11050,10 @@ msgid "También se salva lo que estabas escribiendo en una nota o un texto."
 msgstr "Tamén se salva o que estabas escribindo nunha nota ou un texto."
 
 #: app/ui/help_topics.py
+msgid "También vuelve después de ir a un apartado, a una página, a un marcador o al resultado de una búsqueda."
+msgstr "Tamén volve despois de ir a un apartado, a unha páxina, a un marcador ou ao resultado dunha busca."
+
+#: app/ui/help_topics.py
 msgid "tampón cuño logo membrete"
 msgstr "tampón cuño logo membrete selo"
 
@@ -11404,6 +11485,10 @@ msgstr "Un documento dunha soa páxina non se pode dividir."
 msgid "Un documento escaneado necesita antes «Reconocer texto»."
 msgstr "Un documento escaneado necesita antes «Recoñecer texto»."
 
+#: app/ui/help_topics.py
+msgid "Un enlace a una web se abre en tu navegador, y uno a un correo, en tu programa de correo. Al pasar el ratón ves a dónde lleva de verdad."
+msgstr "Unha ligazón a unha web ábrese no teu navegador, e unha a un correo, no teu programa de correo. Ao pasar o rato ves a onde leva de verdade."
+
 #: app/ui/main_window.py
 msgid "Un enlace lleva a otro documento: elige uno distinto de este."
 msgstr "Unha ligazón leva a outro documento: escolle un distinto deste."
@@ -11582,6 +11667,10 @@ msgstr "Usar un ficheiro .p12 ou .pfx…"
 #: app/ui/sign_dialog.py
 msgid "Usar «{0}»"
 msgstr "Usar «{0}»"
+
+#: app/ui/pdf_view.py
+msgid "Va a la página {0}"
+msgstr "Vai á páxina {0}"
 
 #: app/ui/main_window.py
 msgid "Vaciar esta lista"
@@ -11820,6 +11909,10 @@ msgid "Visible: un recuadro con el nombre y la fecha, donde hagas clic"
 msgstr "Visible: un recadro co nome e a data, onde fagas clic"
 
 #: app/ui/main_window.py
+msgid "Volver"
+msgstr "Volver"
+
+#: app/ui/main_window.py
 msgid "Volver a abrir la pestaña &cerrada"
 msgstr "Volver abrir a lapela &pechada"
 
@@ -11843,6 +11936,16 @@ msgstr "Volver a como estaba ao abrilo"
 #: app/ui/command_palette.py
 msgid "Volver a como estaba el PDF antes de guardarlo"
 msgstr "Volver a como estaba o PDF antes de gardalo"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+#: app/ui/main_window.py
+msgid "Volver a donde estabas"
+msgstr "Volver a onde estabas"
+
+#: app/ui/main_window.py
+msgid "Volver a donde estabas antes de saltar aquí"
+msgstr "Volver a onde estabas antes de saltar aquí"
 
 #: app/ui/keys_tab.py
 msgid "Volver a la tecla de siempre de esta función"

@@ -145,6 +145,7 @@ from app.core.notes import MONO, NOTE, SANS, SERIF, TEXT_BOX
 from app.core.ocr import OcrError
 from app.core.ocr_cache import FOLDER_NAME as OCR_CACHE_FOLDER
 from app.core.ocr_cache import OcrCache
+from app.core.page_links import PageLink
 from app.core.paragraphs import NO_ROOM, EditParagraph
 from app.core.paths import data_dir, is_portable
 from app.core.printing import BOOKLET
@@ -584,6 +585,7 @@ class MainWindow(QMainWindow):
         self.big_mail_answer: str | None = None
         self.find_mail_program = mail.default_program
         self.mail_program_send = mail.send_with_program
+        self.open_web_address = lambda address: QDesktopServices.openUrl(QUrl(address))
         self.open_mail_address = lambda address: QDesktopServices.openUrl(QUrl(address))
         self.show_file_in_folder = mail.show_in_folder
         self.last_mail: tuple | None = None  # (how, file attached), for the tests
@@ -687,6 +689,18 @@ class MainWindow(QMainWindow):
         self._saving_to_close: list[DocumentPage] = []  # being saved before closing
         self._after_saving = None  # what to do once they are all saved
         self.statusBar().addPermanentWidget(self.speed_label)
+        # Only there after a jump (a link, the index, a search…): task H.1.
+        self.back_button = QToolButton()
+        self.back_button.setObjectName("backButton")
+        self.back_button.setText(self.tr("Volver"))
+        self.back_button.setIcon(icons.icon("go_back"))
+        self.back_button.setIconSize(QSize(16, 16))
+        self.back_button.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
+        self.back_button.setToolTip(self.tr("Volver a donde estabas antes de saltar aquí"))
+        self.back_button.setAccessibleName(self.tr("Volver a donde estabas"))
+        self.back_button.clicked.connect(lambda _checked=False: self.go_back())
+        self.back_button.hide()
+        self.statusBar().addPermanentWidget(self.back_button)
         self.statusBar().addPermanentWidget(self.page_box)
         self.zoom_control = ZoomControl(self.pdf_view)
         self.statusBar().addPermanentWidget(self.zoom_control)
@@ -712,6 +726,8 @@ class MainWindow(QMainWindow):
             "sign_certificate": self.sign_with_certificate,
             "sign_many": self.sign_many,
             "reopen_tab": self.reopen_closed_tab,
+            "go_back": self.go_back,
+            "go_forward": self.go_forward,
             "properties": self.show_properties,
             "check_signatures": self.check_signatures,
             "ocr": self.recognize_text,
@@ -925,6 +941,8 @@ class MainWindow(QMainWindow):
             ("reading_cursor", self.reading_cursor_action, view_group),
             ("go_to_page", self.go_to_page_action, view_group),
             ("bookmark", self.bookmark_action, view_group),
+            ("go_back", self.go_back_action, view_group),
+            ("go_forward", self.go_forward_action, view_group),
             ("rotate_view", self.rotate_view_action, view_group),
             ("side_panel", self.side_panel_action, view_group),
             ("help", self.help_action, self.tr("Ayuda")),
@@ -4099,6 +4117,10 @@ class MainWindow(QMainWindow):
         self.rotate_view_action.triggered.connect(
             lambda _checked=False: self.pdf_view.rotate_view()
         )
+        self.go_back_action = QAction(self.tr("&Volver a donde estabas"), self)
+        self.go_back_action.triggered.connect(lambda _checked=False: self.go_back())
+        self.go_forward_action = QAction(self.tr("Ir adelante &otra vez"), self)
+        self.go_forward_action.triggered.connect(lambda _checked=False: self.go_forward())
         self.side_panel_action = QAction(
             self.tr("Panel &lateral (miniaturas, índice y anotaciones)"), self
         )
@@ -4138,6 +4160,8 @@ class MainWindow(QMainWindow):
             self.full_screen_action,
             self.go_to_page_action,
             self.bookmark_action,
+            self.go_back_action,
+            self.go_forward_action,
             self.rotate_view_action,
         ):
             # They must also answer while the menu bar is hidden (full screen).
@@ -6346,6 +6370,8 @@ class MainWindow(QMainWindow):
         view.translation_wanted.connect(lambda: self.translate_selection())
         view.text_corrected.connect(self._text_corrected)
         view.doc_link_clicked.connect(lambda link, p=page: self.follow_doc_link(p, link))
+        view.address_clicked.connect(self.follow_address)
+        view.places_changed.connect(self._refresh_places)
         self.pages.addWidget(page)
         return page
 
@@ -6973,6 +6999,7 @@ class MainWindow(QMainWindow):
             self.setWindowTitle(APP_NAME)
         self.page_box.set_view(page.view)
         self.zoom_control.set_view(page.view)
+        self._refresh_places()
         self.translate_panel.set_view(page.view if self.documents else None)
         # The box at the top shows what is being searched in this document.
         searching = page.search_panel.isVisible()
@@ -7806,6 +7833,43 @@ class MainWindow(QMainWindow):
         # After both halves have taken their new size.
         QTimer.singleShot(0, target.view, lambda: target.view.go_to_link_place(link.page, link.top))
         return True
+
+    def follow_address(self, link: PageLink) -> bool:
+        """A click on a link to a web or an e-mail: it opens in the browser or
+        in the mail program. Anything else (a program, a file) is never opened."""
+        if link.blocked:
+            self.statusBar().showMessage(
+                self.tr(
+                    "Ese enlace no lleva a una web ni a un correo: por seguridad, no se abre ({0})."
+                ).format(link.address[:80]),
+                STATUS_MESSAGE_MS * 2,
+            )
+            return False
+        if not self.open_web_address(link.address):
+            self.statusBar().showMessage(
+                self.tr("No se ha podido abrir {0}.").format(link.address[:80]), STATUS_MESSAGE_MS
+            )
+            return False
+        return True
+
+    def go_back(self) -> bool:
+        """«Volver»: where the reader was before the last jump."""
+        return self._gone(self.pdf_view.go_back())
+
+    def go_forward(self) -> bool:
+        """Again to the place «Volver» came from."""
+        return self._gone(self.pdf_view.go_forward())
+
+    def _gone(self, done: bool) -> bool:
+        if not done:
+            self.statusBar().showMessage(
+                self.tr("No hay ningún salto al que volver en este documento."), STATUS_MESSAGE_MS
+            )
+        self.pdf_view.setFocus()
+        return done
+
+    def _refresh_places(self) -> None:
+        self.back_button.setVisible(self.pdf_view.can_go_back)
 
     def _find_moved(self, source: DocumentPage, file: str) -> Path | None:
         """The document of a link that is not there: an open one or a topic of

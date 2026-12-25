@@ -526,6 +526,10 @@ msgstr "&Veure"
 msgid "&Volver a como estaba al abrirlo"
 msgstr "&Tornar a com estava en obrir-lo"
 
+#: app/ui/main_window.py
+msgid "&Volver a donde estabas"
+msgstr "&Torna on eres"
+
 #: app/ui/settings_dialog.py
 msgid "&Volver a las pestañas de la última vez"
 msgstr "&Tornar a les pestanyes de l'última vegada"
@@ -1010,10 +1014,19 @@ msgstr "Actualitzar ara"
 msgid "actualizar versión nueva"
 msgstr "actualitzar versió nova"
 
+#: app/ui/help_topics.py
+msgid "adelante enlace"
+msgstr "endavant enllaç"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "adelante repetir"
 msgstr "endavant repetir"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "adelante siguiente enlace salto vista historial"
+msgstr "endavant següent enllaç salt vista historial"
 
 #: app/ui/series_dialog.py
 msgid "Además, &un PDF con todos juntos (para imprimir)"
@@ -1539,6 +1552,11 @@ msgstr "Així surt una sola part igual que l'original."
 #: app/ui/help_topics.py
 msgid "atajos teclado tecla combinación"
 msgstr "dreceres teclat tecla combinació"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "atrás anterior regresar volver enlace salto vista página anterior historial"
+msgstr "enrere anterior tornar enllaç salt vista pàgina anterior historial"
 
 #: app/ui/help_topics.py
 msgid "atrás error equivocado"
@@ -3236,6 +3254,15 @@ msgstr "Després de la pàgina que estàs llegint ({0})"
 msgid "Después de la página:"
 msgstr "Després de la pàgina:"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Después de «Volver a donde estabas», ir de nuevo al sitio del que volviste"
+msgstr "Després de «Torna on eres», ves de nou al lloc d'on has tornat"
+
+#: app/ui/help_topics.py
+msgid "Después de «Volver», te lleva de nuevo al sitio del que volviste."
+msgstr "Després de «Torna», et porta de nou al lloc d'on has tornat."
+
 #: app/ui/help_topics.py
 msgid "Después puedes «Reconocer texto» para buscar y subrayar en él."
 msgstr "Després pots «Reconèixer el text» per cercar-hi i subratllar."
@@ -4422,6 +4449,10 @@ msgstr "Troba paraules partides amb guionet al final de línia i frases que pass
 msgid "Encuentra también palabras mal reconocidas en un escaneado: «1» por «l», «0» por «o», «rn» por «m», «n» por «ñ» o una palabra partida por un espacio"
 msgstr "Troba també paraules mal reconegudes en un escanejat: «1» per «l», «0» per «o», «rn» per «m», «n» per «ñ» o una paraula partida per un espai"
 
+#: app/ui/help_topics.py
+msgid "enlace enlaces link hipervínculo web página internet pulsar atrás regresar"
+msgstr "enllaç enllaços link hipervincle web pàgina internet prémer enrere tornar"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "enlace enlazar vincular otro documento artículo ley ir a remitir referencia"
@@ -4758,6 +4789,10 @@ msgstr "escàner scanner impressora multifunció alimentador doble cara digitali
 #: app/ui/main_window.py
 msgid "Ese archivo está abierto"
 msgstr "Aquest fitxer està obert"
+
+#: app/ui/main_window.py
+msgid "Ese enlace no lleva a una web ni a un correo: por seguridad, no se abre ({0})."
+msgstr "Aquest enllaç no porta a un web ni a un correu: per seguretat, no s'obre ({0})."
 
 #: app/ui/help_topics.py
 msgid "Ese PDF es una copia: para conservarlo con tus cambios, «Guardar» o «Guardar como» lo guarda junto al original, con el mismo nombre y «.pdf»."
@@ -5872,6 +5907,10 @@ msgid "Haz clic en un párrafo para escribir en él, o arrástralo para moverlo 
 msgstr "Fes clic en un paràgraf per escriure-hi, o arrossega'l per moure'l (Esc: deixar-ho)."
 
 #: app/ui/help_topics.py
+msgid "Haz clic en un enlace del documento, por ejemplo en una línea de su índice: te lleva a su página."
+msgstr "Fes clic en un enllaç del document, per exemple en una línia del seu índex: et porta a la seva pàgina."
+
+#: app/ui/help_topics.py
 msgid "Haz clic en un subrayado para cambiarle el color sin hacerlo otra vez."
 msgstr "Fes clic en un subratllat per canviar-ne el color sense tornar-lo a fer."
 
@@ -6199,6 +6238,15 @@ msgstr "Anar a la signatura (pàgina {0})"
 #: app/ui/help_topics.py
 msgid "Ir a página"
 msgstr "Anar a la pàgina"
+
+#: app/ui/main_window.py
+msgid "Ir adelante &otra vez"
+msgstr "Ves endavant &un altre cop"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Ir adelante otra vez"
+msgstr "Ves endavant un altre cop"
 
 #: app/ui/side_panel.py
 msgid "Ir allí"
@@ -6829,6 +6877,10 @@ msgstr "Localitat"
 #: app/ui/help_topics.py
 msgid "Los adjuntos se ven igual en Adobe Reader (el clip de la barra de la izquierda). «Preparar para enviar» puede quitarlos, si la sede no los quiere."
 msgstr "Els adjunts es veuen igual a l'Adobe Reader (el clip de la barra de l'esquerra). «Preparar per enviar» els pot treure, si la seu no els vol."
+
+#: app/ui/help_topics.py
+msgid "Los botones laterales del ratón van atrás y adelante, como en un navegador."
+msgstr "Els botons laterals del ratolí van enrere i endavant, com en un navegador."
 
 #: app/ui/recovery_dialog.py
 msgid "Los cambios descartados se conservan {0}."
@@ -7521,6 +7573,10 @@ msgstr "No hi ha cap certificat amb clau instal·lat al Windows. Si fas servir e
 msgid "No hay ningún PDF en esta carpeta."
 msgstr "No hi ha cap PDF en aquesta carpeta."
 
+#: app/ui/main_window.py
+msgid "No hay ningún salto al que volver en este documento."
+msgstr "No hi ha cap salt d'on tornar en aquest document."
+
 #: app/ui/help_topics.py
 msgid "No importan las mayúsculas ni las tildes: {direccion} es la columna «Dirección»."
 msgstr "No importen les majúscules ni els accents: {direccion} és la columna «Dirección»."
@@ -7600,6 +7656,10 @@ msgstr "No s'ha pogut obrir l'Adobe Reader."
 #: app/ui/sign_dialog.py
 msgid "No se ha podido abrir ese archivo de certificado. Comprueba la contraseña e inténtalo otra vez."
 msgstr "No s'ha pogut obrir aquest fitxer de certificat. Comprova la contrasenya i torna-ho a provar."
+
+#: app/ui/main_window.py
+msgid "No se ha podido abrir {0}."
+msgstr "No s'ha pogut obrir {0}."
 
 #: app/ui/attachments_dialog.py
 msgid "No se ha podido abrir «{0}»."
@@ -8712,6 +8772,10 @@ msgid "Por páginas:"
 msgstr "Per pàgines:"
 
 #: app/ui/help_topics.py
+msgid "Por seguridad, los enlaces a programas o archivos del ordenador no se abren."
+msgstr "Per seguretat, els enllaços a programes o fitxers de l'ordinador no s'obren."
+
+#: app/ui/help_topics.py
 msgid "Por seguridad, los programas (.exe, .js, .bat…) no se abren desde un PDF, igual que en Adobe Reader. Se pueden guardar: pásales el antivirus antes de abrirlos."
 msgstr "Per seguretat, els programes (.exe, .js, .bat…) no s'obren des d'un PDF, igual que a l'Adobe Reader. Es poden desar: passa-hi l'antivirus abans d'obrir-los."
 
@@ -9169,6 +9233,10 @@ msgstr "Prem «Veure al costat»: amb dos documents oberts, l'altre es posa a la
 #: app/ui/help_topics.py
 msgid "Pulsa «Ver página entera»: cabe la hoja completa en la pantalla."
 msgstr "Prem «Veure la pàgina sencera»: hi cap el full complet a la pantalla."
+
+#: app/ui/help_topics.py
+msgid "Pulsa «Volver», abajo junto al número de página, y estás otra vez donde leías."
+msgstr "Prem «Torna», a baix al costat del número de pàgina, i tornes a ser on llegies."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Índice»: se abre el panel de la izquierda con los apartados del documento."
@@ -9711,6 +9779,11 @@ msgstr "reemplaçar canviar canvi substituir pàgina signada escanejada annex ve
 #: app/ui/help_topics.py
 msgid "registro entrada acuse cuño"
 msgstr "registre entrada justificant tampó"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Regresar al sitio que leías antes de seguir un enlace, el índice o una búsqueda"
+msgstr "Torna al lloc que llegies abans de seguir un enllaç, l'índex o una cerca"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -10536,6 +10609,10 @@ msgid "Si quieres, escribe un texto arriba (encabezado) o abajo (pie), como el n
 msgstr "Si vols, escriu un text a dalt (capçalera) o a baix (peu), com el nom del contracte. Amb «Afegir» poses el número de pàgina, la data d'avui o el nom del document."
 
 #: app/ui/help_topics.py
+msgid "Si sigues otro enlace, se empieza desde ahí."
+msgstr "Si segueixes un altre enllaç, es comença des d'allà."
+
+#: app/ui/help_topics.py
 msgid "Si tienes cambios sin guardar, primero se guardan, para que vayan en el correo."
 msgstr "Si tens canvis sense desar, primer es desen, perquè vagin al correu."
 
@@ -10973,6 +11050,10 @@ msgid "También se salva lo que estabas escribiendo en una nota o un texto."
 msgstr "També es desa el que estaves escrivint en una nota o un text."
 
 #: app/ui/help_topics.py
+msgid "También vuelve después de ir a un apartado, a una página, a un marcador o al resultado de una búsqueda."
+msgstr "També torna després d'anar a un apartat, a una pàgina, a un marcador o al resultat d'una cerca."
+
+#: app/ui/help_topics.py
 msgid "tampón cuño logo membrete"
 msgstr "tampó segell logo capçalera"
 
@@ -11404,6 +11485,10 @@ msgstr "Un document d'una sola pàgina no es pot dividir."
 msgid "Un documento escaneado necesita antes «Reconocer texto»."
 msgstr "Un document escanejat necessita abans «Reconèixer el text»."
 
+#: app/ui/help_topics.py
+msgid "Un enlace a una web se abre en tu navegador, y uno a un correo, en tu programa de correo. Al pasar el ratón ves a dónde lleva de verdad."
+msgstr "Un enllaç a un web s'obre al teu navegador, i un a un correu, al teu programa de correu. En passar-hi el ratolí veus on porta de debò."
+
 #: app/ui/main_window.py
 msgid "Un enlace lleva a otro documento: elige uno distinto de este."
 msgstr "Un enllaç porta a un altre document: tria'n un de diferent d'aquest."
@@ -11582,6 +11667,10 @@ msgstr "Fer servir un fitxer .p12 o .pfx…"
 #: app/ui/sign_dialog.py
 msgid "Usar «{0}»"
 msgstr "Fer servir «{0}»"
+
+#: app/ui/pdf_view.py
+msgid "Va a la página {0}"
+msgstr "Va a la pàgina {0}"
 
 #: app/ui/main_window.py
 msgid "Vaciar esta lista"
@@ -11820,6 +11909,10 @@ msgid "Visible: un recuadro con el nombre y la fecha, donde hagas clic"
 msgstr "Visible: un requadre amb el nom i la data, on facis clic"
 
 #: app/ui/main_window.py
+msgid "Volver"
+msgstr "Torna"
+
+#: app/ui/main_window.py
 msgid "Volver a abrir la pestaña &cerrada"
 msgstr "Tornar a obrir la pestanya &tancada"
 
@@ -11843,6 +11936,16 @@ msgstr "Tornar a com estava en obrir-lo"
 #: app/ui/command_palette.py
 msgid "Volver a como estaba el PDF antes de guardarlo"
 msgstr "Tornar a com era el PDF abans de desar-lo"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+#: app/ui/main_window.py
+msgid "Volver a donde estabas"
+msgstr "Torna on eres"
+
+#: app/ui/main_window.py
+msgid "Volver a donde estabas antes de saltar aquí"
+msgstr "Torna on eres abans de saltar aquí"
 
 #: app/ui/keys_tab.py
 msgid "Volver a la tecla de siempre de esta función"
