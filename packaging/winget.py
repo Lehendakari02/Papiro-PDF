@@ -31,24 +31,25 @@ TAGS = ["pdf", "pdf-editor", "pdf-reader", "annotate", "sign", "forms", "ocr", "
 LOCALES = {
     "es-ES": {
         "ShortDescription": (
-            "Editor de PDF gratuito y libre: lee, anota, rellena, firma y organiza tus PDF."
+            "Editor de PDF gratuito y libre: lee, anota, edita, rellena, firma y organiza tus PDF."
         ),
         "Description": (
             "Papiro PDF es un editor de PDF gratuito, sin anuncios y de código abierto. "
-            "Sirve para leer, subrayar y anotar, rellenar formularios, firmar a mano o con "
-            "certificado digital (FNMT, DNIe), reconocer el texto de documentos escaneados "
-            "y unir, dividir u ordenar páginas. Todo funciona en el ordenador: sin cuentas "
-            "y sin enviar los documentos a internet."
+            "Sirve para leer, subrayar y anotar, cambiar el texto como en Word, rellenar "
+            "formularios, firmar a mano o con certificado digital (FNMT, DNIe), reconocer el "
+            "texto de documentos escaneados y unir, dividir u ordenar páginas. "
+            "Todo funciona en el ordenador: sin cuentas y sin enviar los documentos a internet."
         ),
     },
     "en-US": {
         "ShortDescription": (
-            "Free and open-source PDF editor: read, annotate, fill in, sign and organize your PDFs."
+            "Free and open-source PDF editor: read, annotate, edit, fill in and sign your PDFs."
         ),
         "Description": (
             "Papiro PDF is a free, ad-free and open-source PDF editor. Read, highlight and "
-            "annotate, fill in forms, sign by hand or with a digital certificate, recognise "
-            "the text of scanned documents (OCR) and merge, split or reorder pages. "
+            "annotate, edit the text as in Word, fill in forms, sign by hand or with a digital "
+            "certificate, recognise the text of scanned documents (OCR) "
+            "and merge, split or reorder pages. "
             "Everything works on your computer: no accounts, and your documents are never "
             "sent anywhere."
         ),
