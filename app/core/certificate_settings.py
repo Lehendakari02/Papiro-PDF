@@ -11,7 +11,7 @@ counts as the default.
 
 from app.core.batch_signing import BOTTOM_RIGHT, CORNERS, LAST, PAGES
 from app.core.settings import Settings
-from app.core.signing import DEFAULT_TIMESTAMP_SERVER
+from app.core.signing_base import DEFAULT_TIMESTAMP_SERVER
 
 # Visible (a box on the page) or invisible (only in the signature panel of
 # the reader).

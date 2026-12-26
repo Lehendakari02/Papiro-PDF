@@ -161,14 +161,14 @@ from app.core.printing import BOOKLET
 from app.core.replace_text import ACROSS, NOWHERE, ReplaceText, reason_said
 from app.core.search import SearchHit
 from app.core.settings import Settings
-from app.core.signing import (
+from app.core.signing_base import (
     NotAllowed,
     PasswordProtected,
     SigningError,
     TimestampFailed,
     Visible,
-    WindowsStoreSigner,
     empty_signature_fields,
+    is_store_signer,
     sign_pdf,
 )
 from app.core.stamps import Stamp
@@ -195,6 +195,7 @@ from app.ui.document_page import DocumentPage
 from app.ui.error_reporting import ErrorReporter, ProvokedError
 from app.ui.favourites_bar import FavouritesBar
 from app.ui.features import (
+    ALSO_IN_MENU,
     FEATURES,
     GROUP_STARTS,
     GROUPS,
@@ -1242,7 +1243,7 @@ class MainWindow(QMainWindow):
             action = QAction(translate(group.name), self)
             action.setObjectName(f"group_{group.id}")
             action.setToolTip(translate(group.description))
-            action.setIcon(icons.icon("more_tools" if group.id.startswith("more") else group.id))
+            action.setIcon(icons.icon(group.icon or group.id))
             menu = QMenu(self)
             menu.setObjectName(f"{group.id}Menu")
             menu.setToolTipsVisible(True)
@@ -1274,6 +1275,8 @@ class MainWindow(QMainWindow):
             if feature.id in GROUP_STARTS and not menu.isEmpty():
                 menu.addSeparator()
             menu.addAction(self.feature_actions[feature.id])
+        for feature_id, group in ALSO_IN_MENU.items():
+            self.group_actions[group].menu().addAction(self.feature_actions[feature_id])
 
     def _menu_of(self, action: QAction, mode: Mode, menu: QMenu) -> None:
         """Give ``menu`` to the button of ``action``: in the arrow next to it,
@@ -4430,6 +4433,7 @@ class MainWindow(QMainWindow):
         view_menu.addSeparator()
         view_menu.addAction(self.feature_actions["translate"])
         view_menu.addSeparator()
+        view_menu.addAction(self.feature_actions["beside"])
         view_menu.addAction(self.feature_actions["two_pages"])
         self.cover_alone_action = QAction(self.tr("Portada &aparte"), self)
         self.cover_alone_action.setCheckable(True)
@@ -5067,7 +5071,7 @@ class MainWindow(QMainWindow):
         beside = self.beside.page is not None
         self._say_state(
             "beside",
-            self.tr("Dejar de ver al lado") if beside else translate("Ver al lado"),
+            self.tr("Dejar de ver dos documentos") if beside else translate("Ver dos documentos"),
             self.tr("Quitar el documento de la derecha, sin cerrarlo") if beside else "",
         )
 
@@ -8997,7 +9001,7 @@ class MainWindow(QMainWindow):
     def _ask_pin_over_this_window(self, signer) -> None:
         """Windows shows its PIN window over the window it is given: this one,
         which stays open (not the closed window where the certificate was chosen)."""
-        if isinstance(signer, WindowsStoreSigner):
+        if is_store_signer(signer):
             signer.window_handle = int(self.winId())
 
     def _ask_card_pin(self, name: str, last_try: bool) -> str | None:

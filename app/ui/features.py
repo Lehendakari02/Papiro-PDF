@@ -164,6 +164,14 @@ FEATURES: list[Feature] = [
         toolbar=False,
     ),
     _f(
+        "beside",
+        READ,
+        "Ver dos documentos",
+        "Ver dos documentos a la vez, uno junto al otro",
+        "dos pdf documentos lado a lado al lado izquierda derecha dividir partir pantalla comparar "
+        "a la vez tema ley",
+    ),
+    _f(
         "rotate_view",
         READ,
         "Girar vista",
@@ -313,13 +321,6 @@ FEATURES: list[Feature] = [
         "Modo repaso",
         "Tapar lo resaltado y subrayado para intentar recordarlo; un clic lo destapa",
         "repasar estudiar memorizar tapar ocultar recordar examen",
-    ),
-    _f(
-        "beside",
-        STUDY,
-        "Ver al lado",
-        "Ver dos documentos a la vez, uno junto al otro",
-        "dos documentos lado a lado dividir pantalla comparar a la vez tema ley",
     ),
     _f(
         "add_image",
@@ -786,11 +787,19 @@ class Group:
     mode: Mode
     name: str
     description: str
+    icon: str = ""  # its own name if ""
 
 
 GROUPS = {
     group.id: group
     for group in (
+        Group(
+            "two_views",
+            READ,
+            QT_TRANSLATE_NOOP("Features", "Ver dos"),
+            QT_TRANSLATE_NOOP("Features", "Dos documentos a la vez, o las páginas de dos en dos"),
+            "beside",
+        ),
         Group(
             "more_study",
             STUDY,
@@ -800,6 +809,7 @@ GROUPS = {
                 "Reconocer texto, ver al lado, poner una imagen, enlazar, carpeta de documentos, "
                 "márgenes y hojas",
             ),
+            "more_tools",
         ),
         Group(
             "convert",
@@ -815,9 +825,13 @@ GROUPS = {
             ORGANIZE,
             QT_TRANSLATE_NOOP("Features", "Más"),
             QT_TRANSLATE_NOOP("Features", "Índice, adjuntos, comprimir y contraseña"),
+            "more_tools",
         ),
     )
 }
+
+# Functions wanted in the middle of other work: in that menu too.
+ALSO_IN_MENU = {"beside": "more_study"}  # studying with two documents
 
 IN_MENU = {
     "edit_images": "edit_text",
@@ -830,11 +844,14 @@ IN_MENU = {
     "copy_pages": "pages",
     "paste_pages": "pages",
     "replace_pages": "insert_pages",
+    "extract_pages": "pages",
     "hide_annotations": "annotations",
     "summary": "annotations",
     "clean_copy": "annotations",
     "ocr": "more_study",
-    "beside": "more_study",
+    "fit_comfortable": "fit_width",
+    "beside": "two_views",
+    "two_pages": "two_views",
     "add_image": "more_study",
     "link": "more_study",
     "library": "more_study",

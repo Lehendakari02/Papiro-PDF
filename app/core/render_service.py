@@ -22,13 +22,14 @@ import sys
 import threading
 import time
 import uuid
+from collections import deque
 from collections.abc import Callable
 from dataclasses import dataclass
 from multiprocessing.connection import Connection
 from pathlib import Path
 from weakref import WeakSet
 
-from app.core import attachments
+from app.core import attachments, computer
 from app.core.annotation_list import Entry, document_entries
 from app.core.blank_pages import blank_pages
 from app.core.bookmarks import changes_outline
@@ -67,6 +68,11 @@ from app.core.search import (
 from app.core.selection import selected_text
 from app.core.versions import VersionError, Versions
 
+# A page that takes longer than this, or with so many bytes of drawing, is
+# drawn in strips, so that it can be left halfway.
+SLOW_PAGE_S = 0.25
+HEAVY_CONTENT_BYTES = 200_000
+STRIPS = 12
 # Never draw absurdly large images, whatever is asked (protects memory).
 MAX_PIXELS_PER_PAGE = 60_000_000
 # If the helper dies this many times with the same document, the document is
@@ -225,6 +231,86 @@ def render_page(
     )
 
 
+def _looks_heavy(doc, page_index: int) -> bool:
+    """Whether a page has so much drawn on it (a plan, a map) that it may take
+    seconds. Only what the document says is read: nothing is drawn."""
+    total = 0
+    try:
+        for xref in doc[page_index].get_contents():
+            kind, value = doc.xref_get_key(xref, "Length")
+            if kind == "xref":
+                value = doc.xref_object(int(value.split()[0]))
+            total += int(value)
+    except Exception:
+        return False
+    return total > HEAVY_CONTENT_BYTES
+
+
+def render_in_strips(
+    doc, page_index: int, zoom: float, rotation: int, stop: Callable[[float], bool]
+) -> RenderedPage | None:
+    """As ``render_page``, from top to bottom and strip by strip. Between two
+    of them, ``stop(part done)`` says whether to leave it (None is returned):
+    the engine cannot be interrupted while it draws, and jumping to another
+    page would otherwise wait for one that nobody looks at any more."""
+    import pymupdf
+
+    started = time.perf_counter()
+    page = doc[page_index]
+    pixels = page.rect.width * zoom * page.rect.height * zoom
+    if pixels > MAX_PIXELS_PER_PAGE:
+        zoom *= (MAX_PIXELS_PER_PAGE / pixels) ** 0.5
+    matrix = pymupdf.Matrix(zoom, zoom).prerotate(rotation % 360)
+    whole = (page.rect * matrix).irect
+    drawn = page.get_displaylist()
+    back = ~matrix
+    pieces = []
+    for number in range(STRIPS):
+        top = whole.y0 + whole.height * number // STRIPS
+        bottom = whole.y0 + whole.height * (number + 1) // STRIPS
+        if bottom <= top:
+            continue
+        if number and stop(number / STRIPS):
+            return None
+        box = pymupdf.IRect(whole.x0, top, whole.x1, bottom)
+        piece = drawn.get_pixmap(matrix=matrix, alpha=False, clip=pymupdf.Rect(box) * back)
+        if piece.irect != box:  # rounded to other pixels: all of it at once
+            return render_page(doc, page_index, zoom, rotation)
+        pieces.append(piece.samples)
+        stride = piece.stride
+    return RenderedPage(
+        page=page_index,
+        zoom=zoom,
+        width=whole.width,
+        height=whole.height,
+        stride=stride,
+        samples=b"".join(pieces),
+        seconds=time.perf_counter() - started,
+        rotation=rotation % 360,
+    )
+
+
+def _no_longer_first(connection, waiting: deque, request: tuple | None, done: float) -> bool:
+    """Whether the window wants something else before the page being drawn
+    (``request`` None: a small picture, that any page goes before). What it
+    says meanwhile goes to ``waiting``."""
+    while connection.poll():
+        waiting.append(connection.recv())
+    latest = None
+    for message in waiting:
+        if message[0] in ("open", "close", "quit"):
+            return True
+        if message[0] == "want":
+            latest = message[2]
+    if latest is None:
+        return False
+    if request is None:
+        return bool(latest)
+    if request not in map(tuple, latest):
+        return True
+    return tuple(latest[0]) != request and done < 0.5
+
+
 @dataclass
 class _SearchJob:
     search_id: int
@@ -333,8 +419,9 @@ def _same_file(first: str, second: str) -> bool:
         return os.path.normcase(os.path.abspath(first)) == os.path.normcase(os.path.abspath(second))
 
 
-# Up to this size the open document is read whole into memory (see _open_pdf).
-IN_MEMORY_LIMIT = 512 * 1024 * 1024
+# Up to this size the open document is read whole into memory (see _open_pdf);
+# less in a computer with little memory.
+IN_MEMORY_LIMIT = computer.at_most(512 * 1024 * 1024)
 
 
 def _open_pdf(source):
@@ -485,26 +572,27 @@ def _send_reading(connection, token: int, doc, page_index: int) -> None:
     connection.send_bytes(picture.samples)
 
 
-def _form_fields(doc) -> dict:
-    """page -> its form fields, for the pages that have some."""
-    found: dict = {}
+def _send_next_fields(connection, token: int, doc, number: int) -> int | None:
+    """Send the form fields of the next page that has some, from ``number`` on.
+    The page to go on with, or None at the end."""
     try:
         if not doc.is_form_pdf:
-            return found
-        for number in range(doc.page_count):
+            return None
+        while number < doc.page_count:
             # Only pages with annotations can have fields (no page is loaded for
             # the others: a long document with a form on page 1 stays quick).
-            if doc.xref_get_key(doc.page_xref(number), "Annots")[0] == "null":
-                continue
-            try:
-                fields = page_fields(doc, number)
-            except Exception:
-                continue
-            if fields:
-                found[number] = fields
+            if doc.xref_get_key(doc.page_xref(number), "Annots")[0] != "null":
+                break
+            number += 1
+        else:
+            return None
     except Exception:
-        pass  # a damaged document: the pages seen still give theirs
-    return found
+        return None  # a damaged document: the pages seen still give theirs
+    with contextlib.suppress(Exception):
+        fields = page_fields(doc, number)
+        if fields:
+            connection.send(("fields", token, {number: fields}))
+    return number + 1
 
 
 def _worker_main(connection: Connection) -> None:
@@ -535,6 +623,11 @@ def _serve(connection: Connection) -> None:
     # Pages whose picture is wanted to read their text (OCR), drawn after the
     # pages being read and the printer, before the small pictures.
     readings: list[int] = []
+    # The page whose form fields are read next (None: all are known). One page
+    # at a time and after drawing: a form of many pages opens at once.
+    filling: int | None = None
+    slow_pages: set[int] = set()  # those that take long are drawn in strips
+    waiting: deque = deque()  # messages read while a page was being drawn
     # Only for the automatic tests: pages that "kill" the helper when drawn.
     crash_pages = {int(n) for n in os.environ.get(TEST_CRASH_PAGES, "").split(",") if n.strip()}
     while True:
@@ -548,10 +641,11 @@ def _serve(connection: Connection) -> None:
             or search
             or place is not None
             or checking is not None
+            or filling is not None
         )
-        if not busy or connection.poll():
+        if waiting or not busy or connection.poll():
             try:
-                message = connection.recv()
+                message = waiting.popleft() if waiting else connection.recv()
             except (EOFError, OSError):
                 return  # the program has gone
             kind = message[0]
@@ -560,7 +654,8 @@ def _serve(connection: Connection) -> None:
             if kind == "open":
                 _, token, path, password = message
                 wanted, prints, thumbnails, search, readings = [], [], [], None, []
-                place = None
+                place = filling = None
+                slow_pages.clear()
                 page_texts.clear()
                 if doc is not None:
                     doc.close()
@@ -635,7 +730,7 @@ def _serve(connection: Connection) -> None:
             elif kind == "fields":
                 _, fields_token = message
                 if fields_token == token and doc is not None:
-                    connection.send(("fields", token, _form_fields(doc)))
+                    filling = 0
             elif kind == "annotations":
                 list_token, list_id = message[1], message[2]
                 whole = len(message) > 3 and message[3]  # for the summary: nothing cut
@@ -807,6 +902,7 @@ def _serve(connection: Connection) -> None:
                             # far belong to other places now, and the index
                             # points elsewhere. The window searches again.
                             page_texts.clear()
+                            slow_pages.clear()
                             search = place = None
                             connection.send(("outline", token, read_outline(doc)))
                             checking, scanned, recognised = 0, [], []  # other numbers now
@@ -837,7 +933,7 @@ def _serve(connection: Connection) -> None:
                         connection.send(("saved", token, save_id, target))
             elif kind == "close":
                 wanted, prints, thumbnails, search, readings = [], [], [], None, []
-                place = None
+                place = filling = None
                 checking = None
                 page_texts.clear()
                 if doc is not None:
@@ -847,6 +943,10 @@ def _serve(connection: Connection) -> None:
 
         if readings and not wanted and not prints:
             _send_reading(connection, token, doc, readings.pop(0))
+            continue
+
+        if filling is not None and not wanted and not prints:
+            filling = _send_next_fields(connection, token, doc, filling)
             continue
 
         if not wanted and not prints and not thumbnails:
@@ -871,7 +971,29 @@ def _serve(connection: Connection) -> None:
         if page_index in crash_pages:
             os._exit(13)
         try:
-            result = render_page(doc, page_index, zoom, rotation, annotations, tile)
+            request = (page_index, zoom, rotation, annotations, tile)
+            if kind != "print" and tile is None and annotations is True:
+                in_strips = page_index in slow_pages or _looks_heavy(doc, page_index)
+            else:
+                in_strips = False
+            if in_strips:
+                result = render_in_strips(
+                    doc,
+                    page_index,
+                    zoom,
+                    rotation,
+                    lambda done, asked=request, small=kind == "thumbnail": _no_longer_first(
+                        connection, waiting, None if small else asked, done
+                    ),
+                )
+                if result is None:  # something more urgent is wanted now
+                    if kind == "thumbnail":
+                        thumbnails.insert(0, request)
+                    continue
+            else:
+                result = render_page(doc, *request)
+            if kind == "page" and result.seconds > SLOW_PAGE_S:
+                slow_pages.add(page_index)
             connection.send(
                 (
                     kind,

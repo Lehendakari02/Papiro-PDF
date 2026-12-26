@@ -170,7 +170,7 @@ def test_double_click_prepares_the_certificate_once(qt_app, monkeypatch):
     chosen = describe(certificates.der(certificates.make_certificate("ANA", key)))
     made = []
     monkeypatch.setattr(
-        sign_dialog, "WindowsStoreSigner", lambda certificate, window_handle: made.append(1) or 1
+        sign_dialog, "store_signer", lambda certificate, window_handle: made.append(1) or 1
     )
     dialog = CertificateDialog(certificates=[chosen])
     dialog.list.itemDoubleClicked.emit(dialog.list.item(0))

@@ -13,13 +13,14 @@ next document would ask for the PIN again, and a card locks itself after a few
 wrong ones.
 """
 
+from __future__ import annotations
+
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from pathlib import Path
+from typing import TYPE_CHECKING
 
-from pyhanko.sign.signers import Signer
-
-from app.core.signing import (
+from app.core.signing_base import (
     BOX_SIZE,
     NotAllowed,
     PasswordProtected,
@@ -29,6 +30,9 @@ from app.core.signing import (
     key_kept_open,
     sign_pdf,
 )
+
+if TYPE_CHECKING:
+    from pyhanko.sign.signers import Signer
 
 FIRST, LAST = "primera", "ultima"
 PAGES = (LAST, FIRST)

@@ -1422,6 +1422,10 @@ msgid "Antes de subir un formulario a una sede, «Preparar para enviar» lo deja
 msgstr "Inprimaki bat egoitza batera igo aurretik, «Prestatu bidaltzeko» aukerak finko, garbi eta eskatzen duten tamainan uzten du."
 
 #: app/ui/help_topics.py
+msgid "Antes, elige las páginas en las miniaturas; si no, se extrae la que estás leyendo."
+msgstr "Lehenik, aukeratu orrialdeak miniaturetan; bestela, irakurtzen ari zarena ateratzen da."
+
+#: app/ui/help_topics.py
 msgid "anverso reverso escáner"
 msgstr "aurrealde atzealde eskaner"
 
@@ -3521,8 +3525,8 @@ msgid "Dejar de crear y rellenar el formulario para probarlo"
 msgstr "Utzi sortzeari eta bete inprimakia probatzeko"
 
 #: app/ui/main_window.py
-msgid "Dejar de ver al lado"
-msgstr "Utzi ondoan ikusteari"
+msgid "Dejar de ver dos documentos"
+msgstr "Utzi bi dokumentu ikusteari"
 
 #: app/ui/main_window.py
 #: app/ui/side_by_side.py
@@ -4015,9 +4019,13 @@ msgid "dos documentos a la vez tema y ley comparar"
 msgstr "bi dokumentu batera gaia eta legea konparatu"
 
 #: app/ui/features.py
+msgid "Dos documentos a la vez, o las páginas de dos en dos"
+msgstr "Bi dokumentu batera, edo orrialdeak binaka"
+
+#: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "dos documentos lado a lado dividir pantalla comparar a la vez tema ley"
-msgstr "bi dokumentu elkarren ondoan pantaila zatitu alderatu batera gaia legea"
+msgid "dos pdf documentos lado a lado al lado izquierda derecha dividir partir pantalla comparar a la vez tema ley"
+msgstr "bi pdf dokumentu alboz albo ondoan ezkerra eskuina zatitu banatu pantaila konparatu batera gaia legea"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -4620,10 +4628,6 @@ msgstr "Aukeratu orrialdeak koadro txikietan (edo irakurri nahi duzuna) eta saka
 #: app/ui/help_topics.py
 msgid "Elige las páginas en las miniaturas y pulsa «Copiar páginas» (o Ctrl+C en las miniaturas)."
 msgstr "Aukeratu orrialdeak koadro txikietan eta sakatu «Kopiatu orrialdeak» (edo Ctrl+C koadro txikietan)."
-
-#: app/ui/help_topics.py
-msgid "Elige las páginas en las miniaturas y, con el botón derecho, «Extraer páginas»."
-msgstr "Aukeratu orrialdeak koadro txikietan eta, eskuineko botoiarekin, «Atera orrialdeak»."
 
 #: app/ui/help_topics.py
 msgid "Elige las páginas: la que lees, todas o unas concretas."
@@ -8057,8 +8061,8 @@ msgid "Mientras están ocultas, el mismo sitio dice «Mostrar anotaciones»: pú
 msgstr "Ezkutatuta dauden bitartean, leku berean «Erakutsi oharrak» jartzen du: sakatu eta itzuliko dira."
 
 #: app/ui/help_topics.py
-msgid "Mientras lo ves, el mismo sitio dice «Dejar de ver al lado»."
-msgstr "Ikusten duzun bitartean, leku berean «Utzi ondoan ikusteari» jartzen du."
+msgid "Mientras lo ves, el mismo sitio dice «Dejar de ver dos documentos»."
+msgstr "Ikusten dituzun bitartean, leku berean «Utzi bi dokumentu ikusteari» jartzen du."
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -10081,10 +10085,6 @@ msgstr "NAN bat benetan estal dezakezu dokumentu bat bidali aurretik."
 msgid "Puedes unir varios PDF en uno, o dividir uno en partes."
 msgstr "Hainbat PDF bakarrean batu ditzakezu, edo bat zatitan zatitu."
 
-#: app/ui/help_topics.py
-msgid "Puedes ver dos documentos a la vez, uno al lado del otro."
-msgstr "Bi dokumentu batera ikus ditzakezu, bata bestearen ondoan."
-
 #: app/ui/main_window.py
 msgid "Puesto. Se guarda en el PDF al guardar; Deshacer lo quita."
 msgstr "Jarrita. Gordetzean PDFan gordetzen da; Desegin aukerak kentzen du."
@@ -10378,8 +10378,8 @@ msgid "Pulsa «Unir» y añade los documentos, o arrástralos a la lista; ordén
 msgstr "Sakatu «Batu» eta gehitu dokumentuak, edo arrastatu zerrendara; ordenatu igoz, jaitsiz edo arrastatuz."
 
 #: app/ui/help_topics.py
-msgid "Pulsa «Ver al lado»: con dos documentos abiertos, el otro se pone a la derecha; con más, te pregunta cuál."
-msgstr "Sakatu «Ikusi ondoan»: bi dokumentu irekita, bestea eskuinean jartzen da; gehiagorekin, zein galdetzen dizu."
+msgid "Pulsa «Ver dos documentos»: con dos documentos abiertos, el otro se pone a la derecha; con más, te pregunta cuál."
+msgstr "Sakatu «Ikusi bi dokumentu»: bi dokumentu irekita badaude, bestea eskuinean jartzen da; gehiagorekin, zein nahi duzun galdetzen dizu."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Ver página entera»: cabe la hoja completa en la pantalla."
@@ -12419,8 +12419,12 @@ msgid "También abre documentos de Word (.docx y el antiguo .doc), Excel (.xlsx,
 msgstr "Word dokumentuak (.docx eta .doc zaharra), Excel (.xlsx, .xls), PowerPoint (.pptx, .ppt), LibreOffice (.odt), RTF, liburu elektronikoak (ePub, MOBI, FB2), XPS, testua (.txt) eta irudiak ere irekitzen ditu: irekitzean PDF bihurtzen dira, beren formatuarekin (letra lodiak, zerrendak, taulak, irudiak), eta beste edozein bezala azpimarratu eta oharrak jar ditzakezu. Jatorrizkoa ez da ukitzen."
 
 #: app/ui/help_topics.py
-msgid "También con el botón derecho sobre una pestaña → «Ver al lado»."
-msgstr "Baita fitxa baten gainean eskuineko botoiarekin ere → «Ikusi ondoan»."
+msgid "También con el botón derecho sobre las miniaturas → «Extraer a un documento nuevo…»."
+msgstr "Baita eskuineko botoiarekin miniaturen gainean ere → «Atera dokumentu berri batera…»."
+
+#: app/ui/help_topics.py
+msgid "También está en Menú → Ver, en Anotar → «Más» y con el botón derecho sobre una pestaña («Ver al lado»)."
+msgstr "Hemen ere badago: Menua → Ikusi, Oharrak hartu → «Gehiago» eta eskuineko botoiarekin fitxa baten gainean («Ikusi ondoan»)."
 
 #: app/ui/help_topics.py
 msgid "También funciona en la casilla de la página, abajo."
@@ -13199,8 +13203,6 @@ msgstr "Ikusi"
 msgid "Ver adjuntos"
 msgstr "Ikusi eranskinak"
 
-#: app/ui/features.py
-#: app/ui/help_topics.py
 #: app/ui/main_window.py
 msgid "Ver al lado"
 msgstr "Ikusi ondoan"
@@ -13212,6 +13214,15 @@ msgstr "Ikusi nola lagundu proiektuari, nahi baduzu"
 #: app/ui/help_window.py
 msgid "Ver cómo se hace"
 msgstr "Ikusi nola egiten den"
+
+#: app/ui/features.py
+msgid "Ver dos"
+msgstr "Ikusi bi"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Ver dos documentos"
+msgstr "Ikusi bi dokumentu"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -13934,9 +13945,17 @@ msgstr "«Gehitu atala» aukerak berri bat jartzen du. Arrastatu ordenatzeko; es
 msgid "«Buscar en todos los documentos» busca a la vez en todos, con las reglas del buscador."
 msgstr "«Bilatu dokumentu guztietan» aukerak guztietan batera bilatzen du, bilatzailearen arauekin."
 
+#: app/ui/help_topics.py
+msgid "«Buscar y reemplazar» cambia una palabra en todo el documento de una vez."
+msgstr "«Bilatu eta ordeztu» aukerak hitz bat dokumentu osoan aldatzen du, behin batean."
+
 #: app/ui/search_panel.py
 msgid "«casa» no encuentra «casas»"
 msgstr "«etxe» bilatuta ez da «etxeak» aurkitzen"
+
+#: app/ui/help_topics.py
+msgid "«Comparar» te enseña qué ha cambiado entre dos versiones de un documento."
+msgstr "«Konparatu» aukerak dokumentu baten bi bertsioen artean zer aldatu den erakusten dizu."
 
 #: app/ui/help_topics.py
 msgid "«Cuáles» imprime solo las impares o solo las pares: para las dos caras a mano, primero las impares, da la vuelta al papel y luego las pares."
@@ -13945,6 +13964,10 @@ msgstr "«Horietako zeintzuk» aukerak bakoitiak edo bikoitiak bakarrik inprimat
 #: app/ui/help_topics.py
 msgid "«Dar la vuelta al orden» pone la última página primero."
 msgstr "«Alderantzikatu ordena» aukerak azken orrialdea jartzen du lehenik."
+
+#: app/ui/help_topics.py
+msgid "«Editar imágenes» mueve, cambia o quita una foto que ya estaba en el PDF."
+msgstr "«Editatu irudiak» aukerak PDFan lehendik zegoen argazki bat mugitu, aldatu edo kentzen du."
 
 #: app/ui/help_topics.py
 msgid "«En orden inverso» saca la última primero, para impresoras que dejan las hojas boca arriba."
@@ -13977,6 +14000,10 @@ msgstr "«Ezer ez: ikusi berriro orrialde osoa» aukerak moztea kentzen du, best
 #: app/ui/help_topics.py
 msgid "«Normal (200 ppp)» basta para casi todo; «Alta (300 ppp)» es para la letra muy pequeña y ocupa más."
 msgstr "«Normala (200 ppp)» nahikoa da ia guztirako; «Altua (300 ppp)» letra oso txikirako da eta gehiago betetzen du."
+
+#: app/ui/help_topics.py
+msgid "«Nuevo PDF en blanco» te da una hoja lisa, de rayas o cuadriculada para tomar notas."
+msgstr "«PDF zuri berria» aukerak orri zuri, marradun edo laukidun bat ematen dizu oharrak hartzeko."
 
 #: app/ui/help_topics.py
 msgid "«Nuevo sello con imagen…» guarda el sello de tinta o el logotipo de tu empresa."
@@ -14023,8 +14050,8 @@ msgid "«Recibido» pone la fecha, la hora y el número de entrada, uno más cad
 msgstr "«Jasota» zigiluak data, ordua eta sarrera-zenbakia jartzen ditu, bakoitzean bat gehiago."
 
 #: app/ui/help_topics.py
-msgid "«Reconocer texto» lee también los escaneados en inglés."
-msgstr "«Ezagutu testua» aukerak ingelesezko eskaneatuak ere irakurtzen ditu."
+msgid "«Reconocer texto» lee escaneados en español, inglés, catalán, euskera y gallego."
+msgstr "«Ezagutu testua» aukerak gaztelaniaz, ingelesez, katalanez, euskaraz eta galegoz eskaneatutakoak irakurtzen ditu."
 
 #: app/ui/help_topics.py
 msgid "«Reemplazar todo» lo cambia en todo el documento y dice cuántos sitios son."
@@ -14037,6 +14064,10 @@ msgstr "«Ordeztu» aukerak markatutako emaitza bakarrik aldatzen du eta hurreng
 #: app/ui/help_topics.py
 msgid "«Restablecer todas» vuelve a las de siempre."
 msgstr "«Berrezarri guztiak» aukerak betikoetara itzultzen ditu."
+
+#: app/ui/help_topics.py
+msgid "«Sacar las imágenes» guarda las fotos de un PDF con su calidad original."
+msgstr "«Irudiak atera» aukerak PDF baten argazkiak jatorrizko kalitatearekin gordetzen ditu."
 
 #: app/ui/help_topics.py
 msgid "«Seguridad» dice qué deja hacer el autor; «Letras», si van dentro del archivo."
@@ -14053,6 +14084,10 @@ msgstr "«Itzuli» aukerak orrialdea zure hizkuntzan erakusten du ondoan, testua
 #: app/ui/help_topics.py
 msgid "«Varios archivos a la vez» comprime o convierte una carpeta entera de una vez."
 msgstr "«Hainbat fitxategi batera» aukerak karpeta oso bat aldi berean konprimitzen edo bihurtzen du."
+
+#: app/ui/help_topics.py
+msgid "«Ver dos», en Leer, pone dos documentos a la vez, uno al lado del otro."
+msgstr "«Ikusi bi» aukerak, Irakurri moduan, bi dokumentu batera jartzen ditu, bata bestearen ondoan."
 
 #: app/ui/help_topics.py
 msgid "«Versiones anteriores» te deja volver a como estaba un PDF esta mañana."
@@ -14305,6 +14340,10 @@ msgstr "Ba al zenekien…? {0}"
 #: app/ui/help_topics.py
 msgid "¿Un impreso en papel o en PDF sin campos? «Crear formulario» le pone cajas, casillas y listas para que otros lo rellenen en cualquier lector."
 msgstr "Paperezko inprimaki bat edo eremurik gabeko PDF bat? «Sortu inprimakia» aukerak laukiak, laukitxoak eta zerrendak jartzen dizkio, besteek edozein irakurgailutan bete dezaten."
+
+#: app/ui/help_topics.py
+msgid "¿Un libro escaneado abierto? «Partir páginas dobles» deja cada página en su hoja."
+msgstr "Liburu bat irekita eskaneatuta? «Zatitu orrialde bikoitzak» aukerak orrialde bakoitza bere orrian uzten du."
 
 #: app/ui/help_topics.py
 msgid "¿Un PDF largo sin índice? Selecciona cada título, pulsa «Añadir apartado» y le haces uno."

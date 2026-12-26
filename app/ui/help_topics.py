@@ -668,13 +668,14 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     ),
     "beside": (
         (
-            "Pulsa «Ver al lado»: con dos documentos abiertos, el otro se pone a la "
+            "Pulsa «Ver dos documentos»: con dos documentos abiertos, el otro se pone a la "
             "derecha; con más, te pregunta cuál.",
             "La raya del medio se puede mover.",
-            "Mientras lo ves, el mismo sitio dice «Dejar de ver al lado».",
+            "Mientras lo ves, el mismo sitio dice «Dejar de ver dos documentos».",
         ),
         (
-            "También con el botón derecho sobre una pestaña → «Ver al lado».",
+            "También está en Menú → Ver, en Anotar → «Más» y con el botón derecho sobre una "
+            "pestaña («Ver al lado»).",
             "La X de la barra del de la derecha deja de verlo al lado sin cerrarlo.",
         ),
         "dos documentos a la vez tema y ley comparar",
@@ -1231,10 +1232,10 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     ),
     "extract_pages": (
         (
-            "Elige las páginas en las miniaturas y, con el botón derecho, «Extraer páginas».",
+            "Antes, elige las páginas en las miniaturas; si no, se extrae la que estás leyendo.",
             "Se crea un documento nuevo con ellas, que se abre.",
         ),
-        (),
+        ("También con el botón derecho sobre las miniaturas → «Extraer a un documento nuevo…».",),
         "sacar copiar páginas",
     ),
     "photo_to_pdf": (
@@ -2117,7 +2118,7 @@ TIPS: list[tuple[str, str]] = [
         "edit_outline",
     ),
     ("Si dijiste «No guardar» con prisa, aún puedes recuperar los cambios.", "recover_discarded"),
-    ("Puedes ver dos documentos a la vez, uno al lado del otro.", "beside"),
+    ("«Ver dos», en Leer, pone dos documentos a la vez, uno al lado del otro.", "beside"),
     ("Guarda tu firma una vez y firma contratos con un clic.", "sign_drawn"),
     ("Con «Mis datos» rellenas tu DNI y tu dirección en un formulario de una vez.", "my_data"),
     (
@@ -2169,6 +2170,24 @@ TIPS: list[tuple[str, str]] = [
         "en un párrafo y escribe.",
         "edit_text",
     ),
+    (
+        "«Buscar y reemplazar» cambia una palabra en todo el documento de una vez.",
+        "replace",
+    ),
+    (
+        "«Editar imágenes» mueve, cambia o quita una foto que ya estaba en el PDF.",
+        "edit_images",
+    ),
+    ("«Sacar las imágenes» guarda las fotos de un PDF con su calidad original.", "extract_images"),
+    (
+        "¿Un libro escaneado abierto? «Partir páginas dobles» deja cada página en su hoja.",
+        "split_pages",
+    ),
+    (
+        "«Nuevo PDF en blanco» te da una hoja lisa, de rayas o cuadriculada para tomar notas.",
+        "new_document",
+    ),
+    ("«Comparar» te enseña qué ha cambiado entre dos versiones de un documento.", "compare"),
     ("Puedes firmar con tu certificado FNMT o tu DNIe, con validez legal.", "sign_certificate"),
     ("Puedes cambiar la tecla de cualquier función en Ajustes → Teclado.", "keys"),
     ("Con el modo lectura el papel se vuelve sepia, más cómodo para leer horas.", "reading_mode"),
@@ -2181,7 +2200,7 @@ TIPS: list[tuple[str, str]] = [
     ("Guarda el sello de tu empresa una vez y ponlo con un clic, sin fondo.", "company_stamp"),
     ("«Recibido» pone la fecha, la hora y el número de entrada, uno más cada vez.", "received"),
     (
-        "«Reconocer texto» lee también los escaneados en inglés.",
+        "«Reconocer texto» lee escaneados en español, inglés, catalán, euskera y gallego.",
         "ocr_language",
     ),
 ]

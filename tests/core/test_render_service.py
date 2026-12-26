@@ -756,3 +756,121 @@ def test_helper_ends_quietly_when_the_program_is_gone(tmp_path, capsys):
     doc.close()
     render_service._worker_main(_GoneProgram(path))  # returns, raises nothing
     assert "Traceback" not in capsys.readouterr().err
+
+
+# ---- slow computers and heavy pages (task P.1) ----------------------------------
+
+
+@pytest.fixture
+def plan(tmp_path):
+    """A document whose pages have thousands of lines, as plans and maps have."""
+    path = tmp_path / "plano.pdf"
+    lines = "\n".join(
+        f"{x % 590} {x % 830} m {x * 7 % 590} {x * 3 % 830} l S" for x in range(12000)
+    )
+    with pymupdf.open() as doc:
+        for _ in range(3):
+            page = doc.new_page()
+            xref = doc.get_new_xref()
+            doc.update_object(xref, "<<>>")
+            doc.update_stream(xref, ("0.2 w\n" + lines).encode(), compress=False)
+            doc.xref_set_key(page.xref, "Contents", f"{xref} 0 R")
+        doc.new_page().insert_text((50, 60), "ligera")
+        doc.save(path)
+    return path
+
+
+@pytest.mark.parametrize(("zoom", "rotation"), [(0.6, 0), (1.37, 90)])
+def test_a_page_drawn_in_strips_is_the_same_page(sample, zoom, rotation):
+    with pymupdf.open(sample("boe.pdf")) as doc:
+        whole = render_page(doc, 0, zoom, rotation)
+        strips = render_service.render_in_strips(doc, 0, zoom, rotation, lambda _done: False)
+    assert (strips.width, strips.height, strips.stride) == (whole.width, whole.height, whole.stride)
+    assert len(strips.samples) == len(whole.samples)
+    far = sum(
+        abs(a - b) > 40 for a, b in zip(whole.samples[::11], strips.samples[::11], strict=True)
+    )
+    assert far < 0.001 * len(whole.samples) / 11, "only the rounding of an edge may differ"
+
+
+def test_a_heavy_page_is_left_when_another_is_wanted(plan):
+    with pymupdf.open(plan) as doc:
+        assert render_service._looks_heavy(doc, 0)
+        assert not render_service._looks_heavy(doc, 3)
+        asked = []
+
+        def stop(done):
+            asked.append(done)
+            return len(asked) == 2
+
+        assert render_service.render_in_strips(doc, 0, 1.0, 0, stop) is None
+        assert len(asked) == 2, "nothing more is drawn"
+
+
+def test_what_is_wanted_first():
+    class Pipe:
+        def __init__(self, *messages):
+            self.messages = list(messages)
+
+        def poll(self):
+            return bool(self.messages)
+
+        def recv(self):
+            return self.messages.pop(0)
+
+    page, other = (0, 1.0, 0, True, None), (7, 1.0, 0, True, None)
+
+    def left(*messages, request=page, done=0.2):
+        waiting = render_service.deque()
+        answer = render_service._no_longer_first(Pipe(*messages), waiting, request, done)
+        assert list(waiting) == list(messages), "nothing said is lost"
+        return answer
+
+    assert not left()
+    assert not left(("want", 1, [page, other]))
+    assert not left(("notes", 1, 3))
+    assert left(("want", 1, [other]))
+    assert left(("want", 1, [other, page]))
+    assert not left(("want", 1, [other, page]), done=0.8), "almost done: finished first"
+    assert left(("close",))
+    assert left(("want", 1, [page]), request=None), "a page goes before the small pictures"
+    assert not left(("want", 1, []), request=None)
+
+
+def test_heavy_pages_arrive_and_the_small_pictures_too(collector, plan):
+    collector.service.open(plan)
+    collector.service.want_thumbnails([RenderRequest(number, 0.2) for number in range(4)])
+    collector.service.want([RenderRequest(0, 1.0), RenderRequest(1, 1.0)])
+    collector.service.want([RenderRequest(3, 1.0), RenderRequest(2, 1.0)])
+    collector.wait(lambda: {3, 2} <= {one.page for one in collector.pages})
+    collector.wait(lambda: len(collector.thumbnails) == 4)
+    assert [one.page for one in collector.thumbnails] == [0, 1, 2, 3]
+
+
+def test_the_fields_of_a_long_form_come_page_by_page(tmp_path):
+    path = tmp_path / "formulario.pdf"
+    with pymupdf.open() as doc:
+        for number in range(5):
+            page = doc.new_page()
+            if number == 2:
+                continue
+            field = pymupdf.Widget()
+            field.field_name, field.field_type = f"campo{number}", pymupdf.PDF_WIDGET_TYPE_TEXT
+            field.rect = pymupdf.Rect(50, 50, 200, 70)
+            page.add_widget(field)
+        doc.save(path)
+    found, every = {}, threading.Event()
+
+    def heard(page, fields):
+        found[page] = [one.name for one in fields]
+        if len(found) == 4:
+            every.set()
+
+    service = RenderService(on_page=lambda _page: None, on_fields=heard)
+    try:
+        service.open(path)
+        service.want_fields()
+        assert every.wait(WAIT_SECONDS)
+        assert found == {number: [f"campo{number}"] for number in (0, 1, 3, 4)}
+    finally:
+        service.shutdown()
