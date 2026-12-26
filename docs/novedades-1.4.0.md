@@ -31,7 +31,11 @@ Si la página ya tenía numeración, encabezado o marca de agua puestos con Papi
 - **Nuevo PDF en blanco**: hoja lisa, de rayas o cuadriculada.
 - **Proteger una copia** para que se abra, pero no deje imprimir, copiar o cambiar. Es una protección débil, porque hay programas que no la respetan, y Papiro te lo avisa.
 
+**Más rápido en ordenadores modestos**
+- El programa arranca antes, los formularios grandes se abren mucho más rápido y usa menos memoria con PDF enormes.
+
 **Encontrar las cosas**
+- **Ver dos documentos** a la vez, uno al lado del otro, está ahora en Leer.
 - El **buscador de funciones** (Ctrl+K) y la ayuda entienden palabras corrientes: «firmar pdf», «modo oscuro», «el pdf pesa mucho»…
 - Un botón pequeño, **«Apoyar»**, abajo a la derecha, para quien quiera ayudar al proyecto. Se quita en Ajustes → General.
 

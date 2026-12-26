@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<!-- What a browser prints: navegador.pdf is this page printed by Chromium to PDF
+     (page.pdf of Playwright, with the backgrounds). Inter is there a variable
+     font, which it keeps as drawings (Type3). -->
+<meta charset="utf-8">
+<title>Página impresa por un navegador</title>
+<style>
+@page { size: A4; margin: 20mm }
+section { break-after: page }
+p { margin: 0 0 6px }
+.apart { font: 10.5pt "Liberation Sans"; letter-spacing: .4px }
+.columns { columns: 3; column-gap: 5mm }
+.modern { font: 11pt Inter }
+.magazine { font: 9.5pt/1.35 "Liberation Sans"; columns: 2; column-gap: 8mm; text-align: justify }
+h2 { font-size: 14pt; color: #204a87 }
+</style>
+<section class="apart">
+<p>La persona trabajadora prestará <b>sus servicios como técnico</b> en el centro de trabajo ubicado en la calle Mayor, número 14, con un período de prueba de dos meses.</p>
+<p>El texto normal tiene letras que la negrita no usa: barco, queso, yate, 2039, jabón.</p>
+<div class="columns">
+<h2>Primera</h2>
+<p>Quien suscribe declara bajo su responsabilidad que son ciertos los datos consignados. El contrato se regirá por las cláusulas siguientes y, en lo no previsto, por la legislación vigente.</p>
+<p>Con fecha 12/03/2026 se notificó la resolución definitiva, a efectos de lo dispuesto en el artículo 21.3 de la Ley 39/2015. Quien suscribe declara bajo su responsabilidad que son ciertos.</p>
+<p>La jornada será de 40 horas semanales, prestadas de lunes a viernes, con los descansos que establece la ley y los que acuerden las partes.</p>
+</div>
+</section>
+<section class="modern">
+<h2>EXPERIENCIA</h2>
+<p>Una carta escrita con una fuente de las de ahora, que el navegador guarda como dibujos.</p>
+<p><b>Título en negrita</b></p>
+</section>
+<section class="magazine">
+<h2>Noticia</h2>
+<p>Ambas partes acuerdan un período de prueba de dos meses; durante ese tiempo cualquiera podrá desistir. El salario bruto anual ascenderá a 24.500,00 € repartidos en catorce pagas.</p>
+<p>La persona trabajadora prestará sus servicios como técnico, con la categoría profesional de oficial de primera, en el centro de trabajo.</p>
+<p>Con fecha 12/03/2026 se notificó la resolución definitiva, a efectos de lo dispuesto en el artículo 21.3 de la Ley 39/2015.</p>
+<h2 style="break-before: column; margin-top: 3px">Aviso</h2>
+<p>El contrato se regirá por las cláusulas siguientes y, en lo no previsto, por la legislación vigente. La jornada será de 40 horas semanales, prestadas de lunes a viernes.</p>
+<p>Quien suscribe declara bajo su responsabilidad que son ciertos los datos consignados en esta solicitud y en los documentos que la acompañan.</p>
+<p>El salario bruto anual ascenderá a 24.500,00 € repartidos en catorce pagas, de igual cuantía.</p>
+</section>
+</html>

@@ -34,6 +34,7 @@ import re
 import struct
 import unicodedata
 from dataclasses import dataclass, field, replace
+from functools import cached_property
 from pathlib import Path
 from statistics import median
 
@@ -193,6 +194,11 @@ class _Font:
     # has): any letter of its encoding can be written.
     complete: bool = False
     from_code: dict[bytes, str] = field(default_factory=dict)  # what each code says
+    # Its letters are drawn by the document itself (Type3): browsers keep many
+    # of the fonts of today so, cut in pieces of 256 letters. ``whose``: what
+    # the pieces of the same font share.
+    drawn: bool = False
+    whose: int = 0
 
     def code_for_new(self, letter: str) -> bytes | None:
         """The code to write a new ``letter`` with this font, if it has it."""
@@ -205,6 +211,8 @@ class _Font:
         return None
 
     def code(self, letter: str, gid: int | None = None) -> bytes | None:
+        if self.drawn and gid is not None and 0 <= gid < 256:
+            return bytes([gid])
         if gid is not None and self.gid_codes and gid > 0:
             return gid.to_bytes(2, "big")
         return self.to_code.get(letter)
@@ -443,8 +451,10 @@ def _load_font(doc, xref: int) -> _Font | None:
             complete=not in_part,
             from_code=two,
         )
+    if subtype == "/Type3":
+        return _load_drawn_font(doc, xref, mapping)
     if subtype not in ("/TrueType", "/Type1", "/MMType1"):
-        return None  # Type3 fonts are drawn by the document: not written again
+        return None
     has_encoding = doc.xref_get_key(xref, "Encoding")[0] != "null"
     descriptor = _ref(doc.xref_get_key(xref, "FontDescriptor")[1])
     symbolic = False
@@ -478,6 +488,43 @@ def _load_font(doc, xref: int) -> _Font | None:
     )
     complete = not embedded or not in_part
     return _Font(xref, name, False, False, to_code, widths, missing, complete=complete)
+
+
+def _drawn_name(doc, xref: int) -> str:
+    """The name of a font drawn by the document itself, if it says it."""
+    descriptor = _ref(doc.xref_get_key(xref, "FontDescriptor")[1])
+    if descriptor is None:
+        return ""
+    kind, name = doc.xref_get_key(descriptor, "FontName")
+    return re.sub(r"^/?([A-Z]{6}\+)?", "", name) if kind == "name" else ""
+
+
+def _load_drawn_font(doc, xref: int, mapping: dict[bytes, str]) -> _Font | None:
+    """A font whose letters are drawings of the document (Type3)."""
+    matrix = _array(_value(doc, xref, "FontMatrix")[1])
+    first = doc.xref_get_key(xref, "FirstChar")
+    widths = _array(_value(doc, xref, "Widths")[1])
+    if len(matrix) != 6 or matrix[1] or matrix[2] or matrix[0] <= 0 or first[0] != "int":
+        return None
+    descriptor = _ref(doc.xref_get_key(xref, "FontDescriptor")[1])
+    single = {code: text for code, text in mapping.items() if len(code) == 1}
+    return _Font(
+        xref,
+        _drawn_name(doc, xref),
+        False,
+        False,
+        _invert(single),
+        {
+            int(first[1]) + step: width * matrix[0] * 1000
+            for step, width in enumerate(widths)
+            if not isinstance(width, list)
+        },
+        0.0,
+        complete=bool(single),  # it only has, and names, the letters it uses
+        from_code=single,
+        drawn=True,
+        whose=descriptor or 0,
+    )
 
 
 def _invert(mapping: dict[bytes, str]) -> dict[str, bytes]:
@@ -532,6 +579,7 @@ class _Span:
     opacity: float
     linewidth: float
     flags: int
+    drawn_font: int = 0  # the font, if the document draws its letters (Type3)
 
 
 @contextlib.contextmanager
@@ -567,12 +615,17 @@ def _own_trace(page) -> list[dict]:
 
 def _read_trace(page) -> tuple[list[_Span], list[_Glyph]]:
     spans, glyphs = [], []
+    names: dict[str, tuple[int, str, int]] = {}
     for number, span in enumerate(_own_trace(page)):
+        called = span.get("font", "")
+        if called not in names:
+            names[called] = _drawn_called(page.parent, called)
+        drawn_font, font_name, more_flags = names[called]
         direction = span.get("dir", (1.0, 0.0))
         box = span.get("bbox") or (0, 0, 0, 0)
         spans.append(
             _Span(
-                font_name=span.get("font", ""),
+                font_name=font_name,
                 size=float(span.get("size") or 0),
                 # The box of a letter is as tall as the vertical size (the
                 # box of a span may cover several lines).
@@ -583,7 +636,8 @@ def _read_trace(page) -> tuple[list[_Span], list[_Glyph]]:
                 colorspace=int(span.get("colorspace") or 1),
                 opacity=float(span.get("opacity", 1.0) if span.get("opacity") is not None else 1),
                 linewidth=float(span.get("linewidth") or 0),
-                flags=int(span.get("flags") or 0),
+                flags=int(span.get("flags") or 0) | more_flags,
+                drawn_font=drawn_font,
             )
         )
         for ucs, gid, origin, char_box in span.get("chars", ()):
@@ -591,6 +645,21 @@ def _read_trace(page) -> tuple[list[_Span], list[_Glyph]]:
                 _Glyph(chr(ucs) if ucs > 0 else "", gid, origin[0], origin[1], char_box, number)
             )
     return spans, glyphs
+
+
+def _drawn_called(doc, called: str) -> tuple[int, str, int]:
+    """For the name the engine gives to a font drawn by the document
+    («Type3 (12 0 R)»): which one it is, its real name and its look."""
+    number = re.fullmatch(r"Type3 \((\d+) \d+ R\)", called)
+    if number is None:
+        return 0, called, 0
+    xref = int(number[1])
+    try:
+        name = _drawn_name(doc, xref)
+    except Exception:
+        name = ""
+    _plain, bold, italic = _family(name)
+    return xref, name or called, (BOLD if bold else 0) | (ITALIC if italic else 0)
 
 
 def _letter_height(chars, span_box) -> float:
@@ -1041,6 +1110,7 @@ class _PageFonts:
         self.resources: dict[int, str] = {}
         self.page_fonts = page.get_fonts(full=True)
         self._other_pages_read = False
+        self._pieces: dict[int, None] | None = None
         for xref, _ext, _type, _base, refname, _enc, referencer in self.page_fonts:
             if referencer == 0 and refname:
                 self.resources.setdefault(xref, refname)
@@ -1061,6 +1131,10 @@ class _PageFonts:
     def _find(self, number: int) -> _Font | None:
         span = self.spans[number]
         letters = [glyph for glyph in self.glyphs if glyph.span == number and glyph.letter]
+        if span.drawn_font:
+            font = self.font(span.drawn_font)
+            upright = not any((round(g.x), round(g.y)) in self._upside_down for g in letters)
+            return font if upright else None
         wanted = _plain_name(span.font_name)
         candidates = []
         for xref, _ext, _type, base, _ref_name, _enc, _referencer in self.page_fonts:
@@ -1101,9 +1175,60 @@ class _PageFonts:
             score = _width_agreement(letters, codes, font, span.size)
             if _plain_name(self.doc.xref_get_key(xref, "BaseFont")[1]) == wanted:
                 score += 0.05  # the very name, when the widths say nothing
+            if font.from_code:  # letters it does not name: they are not its own
+                strange = sum(
+                    code not in font.from_code and not glyph.space and not glyph.rider
+                    for glyph, code in zip(letters, codes, strict=True)
+                )
+                score -= strange / max(1, len(letters))
             if score > best_score:
                 best, best_score = font, score
         return best
+
+    @cached_property
+    def _upside_down(self) -> set[tuple[int, int]]:
+        """Where the page writes with letters drawn upside down in their
+        font: written as the others they would be seen so."""
+        try:
+            things = page_flow.drawn(self.page.read_contents(), lambda _name: None)
+        except pdf_content.ContentError:
+            return set()
+        page = self.page
+        left, top = page.cropbox_position.x, page.mediabox.y1 - page.cropbox.y0
+        found = set()
+        for thing in things:
+            if thing.kind == page_flow.TEXT and thing.scale < 0:
+                high, low = thing.box[3], thing.box[1]
+                y = top - (low + 0.25 * (high - low))
+                found |= {
+                    (round(thing.box[0] - left) + dx, round(y) + dy)
+                    for dx in (0, -1, 1)
+                    for dy in (0, -1, 1)
+                }
+        return found
+
+    def with_letter(self, font: _Font, letter: str) -> tuple[_Font, bytes] | None:
+        """The piece of the same font that has a letter, and its code."""
+        code = font.code_for_new(letter)
+        if code is not None:
+            return font, code
+        if not font.drawn or not font.whose:
+            return None
+        if self._pieces is None:
+            pages = range(min(self.doc.page_count, 60))
+            self._pieces = {
+                entry[0]: None
+                for number in (self.page.number, *pages)
+                for entry in self.doc.get_page_fonts(number)
+                if entry[2] == "Type3"
+            }
+        for xref in self._pieces:
+            other = self.font(xref)
+            if other is not None and other.whose == font.whose:
+                code = other.code_for_new(letter)
+                if code is not None:
+                    return other, code
+        return None
 
     def dress(self, glyph: _Glyph, riders: str = "") -> None:
         """Find out how to write this letter again (its style), if it can be.
@@ -1174,18 +1299,21 @@ def _accent_of(drawn: str, glyph: _Glyph) -> bool:
 
 def _width_agreement(letters, codes, font: _Font, size: float) -> float:
     """How well the widths of a font explain where its letters are (0 to 1)."""
-    good = total = 0
+    more = []  # how much farther than expected the next letter is, and the room
     for at in range(len(letters) - 1):
         glyph, following = letters[at], letters[at + 1]
         if glyph.space or following.space:
             continue
         expected = font.width(codes[at]) * size / 1000
-        if expected <= 0:
-            continue
-        total += 1
-        if abs((following.x - glyph.x) - expected) <= max(0.05 * expected, 0.3):
-            good += 1
-    return good / total if total else 0.5
+        if expected > 0:
+            more.append(((following.x - glyph.x) - expected, max(0.05 * expected, 0.3)))
+    if not more:
+        return 0.5
+    good = sum(abs(one) <= room for one, room in more)
+    if len(more) >= 6:  # letters written apart: all of them the same
+        apart = median(one for one, _room in more)
+        good = max(good, sum(abs(one - apart) <= 0.5 * room for one, room in more))
+    return good / len(more)
 
 
 def _style(font_key, span: _Span, size: float) -> tuple:
@@ -1220,11 +1348,11 @@ def _new_letters(new: str, model: _Glyph | None, span: _Span, fonts: _PageFonts,
                 glyph.font, glyph.code = font, font.seen[" "]
             written.append((glyph, ()))
             continue
-        code = font.code_for_new(letter) if font is not None else None
-        if code is not None:
-            glyph.font, glyph.code = font, code
-            glyph.width = font.width(glyph.code) * size / 1000
-            written.append((glyph, model.style))
+        own = fonts.with_letter(font, letter) if font is not None else None
+        if own is not None:
+            glyph.font, glyph.code = own
+            glyph.width = own[0].width(glyph.code) * size / 1000
+            written.append((glyph, (("doc", own[0].xref), *model.style[1:])))
             continue
         if spare is None:
             chosen = _spare_font(font.name if font else span.font_name, span.flags)
