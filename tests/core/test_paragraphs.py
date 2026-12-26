@@ -528,6 +528,61 @@ def test_another_font():
     assert names == {"Helvetica", "Courier", "Times-Bold"}
 
 
+def test_letters_drawn_joined_keep_them_all_in_another_font():
+    """«finalidad», with its «fi» drawn as one, came out as «fnalidad»."""
+    doc = pymupdf.open()
+    page = doc.new_page(width=400, height=200)
+    said = "Su finalidad es la oficina."
+    page.insert_htmlbox((50, 40, 350, 150), f"<p>{said}</p>")
+    joined = [c for s in page.get_texttrace() for c in s["chars"] if c[1] < 0 or c[0] == 0xFB01]
+    assert joined, "the sample must have its «fi» joined"
+    for look in (
+        Format(0, len(said), font="Times New Roman"),
+        Format(0, len(said), bold=True, scale=1.5, underline=True),
+        Format(3, 12, font="Courier New", color=(1.0, 0.0, 0.0)),
+    ):
+        order = change(doc, "Su", said, formats=(look,))
+        assert texts(doc) == [said]
+        order.undo(doc)
+    change(doc, "Su", said, formats=(Format(3, 12, font="Courier New"),))
+    ends = [c[3][2] for s in doc[0].get_texttrace() for c in s["chars"] if chr(c[0]).strip()]
+    assert ends == sorted(ends), "no letter over the one before it"
+
+
+def test_letters_drawn_twice_to_look_bold_go_to_the_other_font_twice():
+    doc = pymupdf.open()
+    page = doc.new_page(width=400, height=200)
+    for x in (50, 50.3):
+        page.insert_text((x, 60), "Camino", fontname="helv", fontsize=12)
+    assert texts(doc) == ["Camino"]
+    change(doc, "Cam", "Camino", formats=(Format(0, 6, font="Times New Roman"),))
+    letters = [(s["font"], chr(c[0])) for s in page.get_texttrace() for c in s["chars"]]
+    assert {font for font, _letter in letters} == {"Times-Roman"}, "none left in the one before"
+    assert texts(doc) == ["Camino"]
+
+
+def test_centred_and_underlined_it_is_still_one_paragraph():
+    """It came back in three: the first lines were as wide as each other, and
+    the underline of the last but one was taken for a rule."""
+    said = (
+        "Estas normas regulan el servicio de la sala de lectura y de los ordenadores "
+        "que hay en la planta baja, y las firma la dirección del centro municipal ahora."
+    )
+    doc = new_doc((said, 50, LEFT), width=360)
+    for extra in ("", " Fin", " Fin de todo", " Fin de todo lo que se dice"):
+        whole = said + extra
+        order = edit_paragraph(
+            found(doc, "Estas"),
+            whole,
+            formats=(Format(0, len(whole), font="Times New Roman", scale=1.2, underline=True),),
+            align=CENTRED,
+            leading=1.5,
+        ).prepared(doc)
+        order.apply(doc)
+        assert texts(doc) == [whole]
+        order.undo(doc)
+
+
 def test_the_new_things_are_written_down_and_old_journals_are_read():
     doc = new_doc((LONG, 50, LEFT))
     look = Format(0, 2, font="Arial", underline=True)

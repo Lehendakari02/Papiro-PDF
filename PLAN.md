@@ -1979,7 +1979,7 @@ Notas de la Fase 5:
 | 6.1b | Arreglos de la revisión del código de las Fases 5 y 6 | «Buscar y tapar» tapa todas las apariciones; una foto del móvil se inserta derecha | 🔶 hecho; falta tu prueba (`docs/pruebas-pendientes.md`, «Revisión de las Fases 5 y 6») |
 | 6.2 | Editar texto por párrafos, como en Word (pedido por Julen el 24/12/2026: a un familiar suyo le faltaba editar, borrar y mover el texto) | Hago clic en un párrafo, escribo en la página, y lo de debajo se recoloca; lo arrastro y se mueve; lo borro y se cierra el hueco | ✅ probado en Windows con un contrato con tabla, y visto en Edge, 25/12/2026 |
 | 6.3 | Formato en «Editar texto»: negrita, cursiva, tamaño y color | Selecciono un título, lo pongo más grande y en negrita, y lo de debajo se recoloca | ✅ probado en Windows con un contrato con tabla, y visto en Edge, 25/12/2026 |
-| 6.4 | «Editar texto» completo para la versión final (pedido por Julen el 25/12/2026): tipo de letra, tamaño exacto, subrayado, cualquier color, alineación y espacio entre líneas | Pongo un párrafo en Arial 14, centrado y con más espacio, y se ve igual en Edge | 🔶 fusionado (PR 223, 25/12/2026); falta probarlo a mano en Windows |
+| 6.4 | «Editar texto» completo para la versión final (pedido por Julen el 25/12/2026): tipo de letra, tamaño exacto, subrayado, cualquier color, alineación y espacio entre líneas | Pongo un párrafo en Arial 14, centrado y con más espacio, y se ve igual en Edge | ✅ fusionado (PR 223, 25/12/2026) y probado a mano en Windows el 26/12/2026: tres fallos encontrados y arreglados en el PR 221 |
 
 Notas de la Fase 6:
 - **6.2 Editar texto (24/12/2026)** (`core/paragraphs.py`, `core/page_flow.py`,
@@ -2022,6 +2022,15 @@ Notas de la Fase 6:
     vez para todas las letras, y al aligerarlas MuPDF lo dejaba a cero → se vuelve a poner
     (`text_edit._with_last_width`). De paso, los espacios son los de la letra elegida y la
     lista no ofrece fuentes sin letras normales (Wingdings).
+  - **Fallos vistos al probar la 1.4.0 en Windows (26/12/2026, PR 221):**
+    1) al cambiar la letra a Georgia, «finalidad» quedaba «fnalidad» → el PDF dibujaba «fi»
+    como una sola letra y solo se escribía la primera → se escriben todas, separadas
+    (`_Fonts.restyled` devuelve una lista). 2) Lo dibujado dos veces para parecer negrita
+    dejaba debajo la copia con la letra de antes → las dos cambian. 3) Un párrafo centrado
+    y subrayado se leía como tres al volver a abrirlo → sus dos primeras líneas medían casi
+    lo mismo, y el subrayado de una línea larga sobre una corta parecía una raya de
+    separación → `_goes_on` y `_fence` lo distinguen. Los 1.684 párrafos de los PDF de
+    muestra se leen igual que antes.
   - **Seguro:** se hace en el proceso ayudante, se comprueba que ninguna otra letra ha
     cambiado y, si algo falla, la página se queda como estaba y lo escrito vuelve al
     editor para no teclearlo otra vez.

@@ -461,13 +461,23 @@ class _Page:
 
     # -- paragraphs
 
-    def _fence(self, x0: float, x1: float, y0: float, y1: float) -> bool:
-        """Whether a rule across (not an underline) lies between two lines."""
+    def _fence(
+        self, x0: float, x1: float, y0: float, y1: float, above: _Line | None = None
+    ) -> bool:
+        """Whether a rule across (not an underline, as the one that goes from
+        end to end of the line ``above``) lies between two lines."""
         at = bisect_left(self.across, y0, key=lambda rule: rule.y0)
         while at < len(self.across) and self.across[at].y0 <= y1:
             rule = self.across[at]
-            if min(rule.x1, x1) - max(rule.x0, x0) > 0.5 * (x1 - x0) and (
-                rule.x0 < x0 - 1.2 and rule.x1 > x1 + 1.2
+            if (
+                min(rule.x1, x1) - max(rule.x0, x0) > 0.5 * (x1 - x0)
+                and (rule.x0 < x0 - 1.2 and rule.x1 > x1 + 1.2)
+                and not (
+                    above is not None
+                    and rule.y1 <= above.y + 0.25 * above.size
+                    and abs(rule.x0 - above.left) <= 1.5
+                    and abs(rule.x1 - above.right) <= 1.5
+                )
             ):
                 return True
             at += 1
@@ -565,6 +575,7 @@ class _Page:
             min(last.right, line.right),
             last.y + 0.02 * size,
             line.y - 0.6 * size,
+            last,
         ):
             return False
         if (
@@ -608,7 +619,10 @@ class _Page:
         body = paragraph.lines[1].left
         if abs(line.left - body) <= near:
             return full or self._looks_centred(paragraph)
-        return self._looks_centred(paragraph) and abs(line.middle - last.middle) <= 2.0
+        if any(abs(line.middle - one.middle) > 2.0 for one in paragraph.lines[-2:]):
+            return False
+        # Centred, or so it is seen now: its first lines were as wide as each other.
+        return self._looks_centred(paragraph) or (full and last.letters[-1].text not in ".:;!?…")
 
     @cached_property
     def _edge(self) -> float:
@@ -1144,8 +1158,9 @@ class _Fonts:
             x += glyph.width
         return pieces
 
-    def restyled(self, piece: _Piece, look: Format, span) -> _Piece:
-        """The same letter with another look, in the same place."""
+    def restyled(self, piece: _Piece, look: Format, span) -> list[_Piece]:
+        """The same letter with another look, in the same place. Letters drawn
+        joined in one («fi») come out apart if they get another font."""
         font_key, kind, space, color, stroke, height, size = piece.style
         scale = look.scale or 1.0
         glyph = piece.glyph
@@ -1158,7 +1173,12 @@ class _Fonts:
         )
         if look.font is not None:
             wanted = text_edit.nearest_font(look.font, *wanted[1:])
-        if wanted != now and piece.text:
+        source = piece.source.glyph if piece.source is not None else piece.glyph
+        if wanted != now and not piece.text and glyph.letter != source.letter:
+            return []  # an accent drawn by itself: the new letter has its own
+        letters = [(glyph, font_key, width)]
+        text = piece.text or glyph.letter
+        if wanted != now and text:
             if wanted not in self.others:
                 self.others[wanted] = next(
                     (
@@ -1181,7 +1201,7 @@ class _Fonts:
                 flags &= ~(MONO | text_edit.SERIF)
             flags |= (BOLD if wanted[1] else 0) | (ITALIC if wanted[2] else 0)
             written, _look, borrowed = text_edit._new_letters(
-                piece.text,
+                text,
                 like if like is not None and like.style else None,
                 replace(span, font_name=name, flags=flags, size=size),
                 self.fonts,
@@ -1189,19 +1209,26 @@ class _Fonts:
             )
             # (Which font it is is not told: another look was asked for.)
             self.borrowed.update(borrowed)
-            glyph, style = written[0]
-            font_key, width = style[0], glyph.width
+            letters = [(one, style[0], one.width) for one, style in written]
         if look.color is not None:
             space, color = 3, look.color
             stroke = stroke if kind == text_edit.STROKE else 0.0
-        return replace(
-            piece,
-            glyph=replace(glyph, width=glyph.width * scale),
-            style=(font_key, kind, space, color, stroke, height * scale, size * scale),
-            end=piece.dx + width * scale,
-            up=piece.up * scale,
-            underline=look.underline,
-        )
+        pieces, at = [], piece.dx
+        for one, key, wide in letters:
+            pieces.append(
+                replace(
+                    piece,
+                    glyph=replace(one, width=one.width * scale),
+                    style=(key, kind, space, color, stroke, height * scale, size * scale),
+                    dx=at,
+                    end=at + wide * scale,
+                    up=piece.up * scale,
+                    text=one.letter if len(letters) > 1 else piece.text,
+                    underline=look.underline,
+                )
+            )
+            at += wide * scale
+        return pieces
 
     def blank_of(self, piece: _Piece) -> float:
         """How wide a space is in the font a letter is to be written with."""
@@ -1388,7 +1415,7 @@ def _with_looks(fonts: _Fonts, words: list, text: str, formats: tuple) -> list:
                 place = at
                 at += len(piece.text)
             twin = not piece.text  # the same letter drawn again, to look bolder
-            new = piece
+            new = [piece]
             here = [look for look in looks if look.start <= place < look.end]
             if here:
                 look = _together(here)
@@ -1399,8 +1426,8 @@ def _with_looks(fonts: _Fonts, words: list, text: str, formats: tuple) -> list:
                 new = fonts.restyled(piece, look, span)
             if not twin:
                 shift = now - was
-                was, now = piece.end, new.end + shift
-            pieces.append(replace(new, dx=new.dx + shift, end=new.end + shift))
+                was, now = piece.end, new[-1].end + shift
+            pieces += [replace(one, dx=one.dx + shift, end=one.end + shift) for one in new]
         whole = [
             one.scale
             for one in looks
