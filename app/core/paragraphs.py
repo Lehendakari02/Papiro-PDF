@@ -819,7 +819,10 @@ class _Page:
         right = max(one.right for one in self.lines)
         middle = (left + right) / 2 if right - left > 0.5 * width else width / 2
         far = line.left > max(0.15 * width, left + 0.08 * width)
-        return far and min(abs(line.middle - width / 2), abs(line.middle - middle)) <= 2.5
+        off = min(abs(line.middle - width / 2), abs(line.middle - middle))
+        # A title almost as wide as the page: nothing else starts where it does.
+        alone = all(one is line or abs(one.left - line.left) > 1.5 for one in self.lines)
+        return (far and off <= 2.5) or (alone and len(self.lines) > 3 and off <= 1.0)
 
     def _stretched(self, line: _Line) -> bool:
         words = _words_of(line.letters)
@@ -1266,16 +1269,20 @@ class _Fonts:
             if look.font is not None:  # nor is it like the one it was
                 flags &= ~(MONO | text_edit.SERIF)
             flags |= (BOLD if wanted[1] else 0) | (ITALIC if wanted[2] else 0)
-            written, _look, borrowed = text_edit._new_letters(
-                text,
-                like if like is not None and like.style else None,
-                replace(span, font_name=name, flags=flags, size=size),
-                self.fonts,
-                0.0,
-            )
-            # (Which font it is is not told: another look was asked for.)
-            self.borrowed.update(borrowed)
-            letters = [(one, style[0], one.width) for one, style in written]
+            try:
+                written, _look, borrowed = text_edit._new_letters(
+                    text,
+                    like if like is not None and like.style else None,
+                    replace(span, font_name=name, flags=flags, size=size),
+                    self.fonts,
+                    0.0,
+                )
+            except CommandError:
+                pass  # a sign of its own that no other font has: it stays as it is
+            else:
+                # (Which font it is is not told: another look was asked for.)
+                self.borrowed.update(borrowed)
+                letters = [(one, style[0], one.width) for one, style in written]
         if look.color is not None:
             space, color = 3, look.color
             stroke = stroke if kind == text_edit.STROKE else 0.0

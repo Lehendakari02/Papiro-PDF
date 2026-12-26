@@ -742,3 +742,9 @@ def test_letters_written_apart_are_not_a_stretched_line(sample):
         assert found(doc, "La persona").align == LEFT
         assert found(doc, "previsto").align == LEFT
         assert found(doc, "Ambas partes", page=2).align == JUSTIFIED
+
+
+def test_a_wide_title_in_the_middle_is_centred():
+    title = "Un título centrado casi tan ancho como el texto"
+    doc = new_doc((title, 40, CENTRED), (LONG, 80, JUSTIFIED), (LONG, 200, JUSTIFIED))
+    assert found(doc, "Un título").align == CENTRED
