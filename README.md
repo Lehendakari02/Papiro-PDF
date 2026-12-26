@@ -8,6 +8,7 @@ Pensado para el día a día:
 
 - 📖 **Leer** PDFs con comodidad: pestañas, modo oscuro, modo lectura.
 - ✏️ **Anotar y estudiar**: subrayar, resaltar, notas y dibujo, guardado dentro del propio PDF.
+- 🖊️ **Editar** el texto del PDF como en Word, y sus imágenes, enlaces e índice.
 - 📝 **Rellenar** formularios y escribir sobre cualquier documento.
 - ✍️ **Firmar** con firma manuscrita o con **certificado digital** (FNMT, DNIe) con validez legal.
 - 📑 **Organizar** páginas: unir, dividir, reordenar, rotar, comprimir, comparar.
@@ -21,7 +22,7 @@ Tus documentos nunca salen de tu ordenador. Los PDFs que guarda son estándar y 
 
 ## Estado
 
-Versión 1.3: **todo lo previsto para leer, estudiar, rellenar, firmar, organizar y el papeleo de oficina**.
+Versión 1.4: **leer, estudiar, editar, rellenar, firmar, organizar y el papeleo de oficina**.
 
 - **Leer**: pestañas que vuelven al abrir, buscador sin tildes ni mayúsculas (la ñ
   no es una n, encuentra palabras partidas con guion), índice, miniaturas, modo
@@ -32,8 +33,10 @@ Versión 1.3: **todo lo previsto para leer, estudiar, rellenar, firmar, organiza
   repaso, saltar a un artículo, dos documentos lado a lado, carpeta de documentos
   (buscar en todos a la vez)
   y enlaces entre documentos; guardar una copia sin tus anotaciones para pasarla.
-- **Documentos escaneados**: reconocer el texto (OCR en español e inglés, sin
-  internet) y escanear desde el escáner o la multifunción.
+- **Documentos escaneados**: reconocer el texto (OCR en español, inglés,
+  catalán, euskera y gallego, sin internet), marcarlos aunque no se haya reconocido,
+  partir en dos los escaneos a doble página y escanear desde el escáner o la
+  multifunción.
 - **Rellenar y firmar**: formularios, «Mis datos», sellos, firma manuscrita y firma
   con certificado digital (FNMT, archivo .p12/.pfx, DNIe), también de varios
   documentos a la vez, y comprobar las firmas de un PDF.
@@ -46,13 +49,16 @@ Versión 1.3: **todo lo previsto para leer, estudiar, rellenar, firmar, organiza
 - **Otros formatos**: abre Word (.docx y .doc), Excel, PowerPoint, LibreOffice,
   RTF, libros electrónicos, texto e imágenes, aunque no tengas Office.
 - **Organizar**: ordenar, girar, eliminar e insertar páginas; unir, dividir y
-  extraer; de foto a PDF; exportar como imagen o texto; tapar datos de verdad;
+  extraer; de foto a PDF; pasar a Word, las tablas a Excel; exportar
+  como imagen o texto y sacar las imágenes; muchos archivos a la vez; tapar datos de verdad;
   comprimir; poner o quitar la contraseña; comparar dos versiones de un documento;
   recortar, cambiar el tamaño, duplicar y sustituir páginas; quitar las páginas
   en blanco.
 - **Editar el texto del PDF como en Word**: haces clic en un párrafo y escribes,
-  lo borras o lo arrastras, y lo de debajo se recoloca; también en tablas. Y
-  mover, cambiar o quitar sus imágenes.
+  lo borras o lo arrastras, y lo de debajo se recoloca; también en tablas. Con
+  tipo de letra, tamaño, color, alineación y espacio entre líneas. Y
+  mover, cambiar, quitar o poner imágenes; buscar y reemplazar en todo el documento;
+  hacer y cambiar enlaces y el índice.
 - **Nunca perder trabajo**: diario de recuperación tras un apagón, versiones
   anteriores y recuperar lo que se descartó con «No guardar».
 - **Ayuda** dentro del programa (F1) y buscador de funciones (Ctrl+K).
@@ -65,9 +71,9 @@ El avance está en [`PLAN.md`](PLAN.md).
 | --- | --- |
 | ![Buscar «dias» encuentra «días» y lista cada resultado con su frase](docs/capturas/buscar-oscuro.png) | ![Un formulario rellenado y firmado](docs/capturas/rellenar-y-firmar.png) |
 
-| Organizar | Anotar |
+| Organizar | Editar el texto |
 | --- | --- |
-| ![El modo Organizar con las miniaturas de las páginas](docs/capturas/organizar.png) | ![Subrayados de colores, una nota y el panel de anotaciones](docs/capturas/anotar.png) |
+| ![El modo Organizar con las miniaturas de las páginas](docs/capturas/organizar.png) | ![Un párrafo abierto para escribir, con su barra de letra, tamaño, color y alineación](docs/capturas/editar-texto.png) |
 
 Los documentos de las capturas son de ejemplo.
 
@@ -152,8 +158,8 @@ ayudar, cualquiera de estas cosas sirve:
 ## In English
 
 Papiro PDF is a free, ad-free and open-source PDF editor for Windows, Mac and
-Linux: read, highlight and annotate, fill in forms, sign by hand or with a
-digital certificate, recognise the text of scanned documents (OCR) and merge,
+Linux: read, highlight and annotate, edit the text as in Word, fill in forms, sign
+by hand or with a digital certificate, recognise the text of scanned documents (OCR) and merge,
 split or reorder pages. Everything works offline on your computer: no accounts,
 and your documents are never sent anywhere. The program speaks Spanish,
 English, Catalan, Basque and Galician (it follows the language of the system).

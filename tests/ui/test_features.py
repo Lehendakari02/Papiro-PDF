@@ -64,3 +64,8 @@ def test_old_names_still_find_the_new_ones():
     assert ids("biblioteca")[0] == "library"
     assert ids("temario")[0] == "library"
     assert ids("carpeta de documentos")[0] == "library"
+
+
+def test_a_name_typed_as_it_is_comes_first():
+    assert search_features("pdf en blanco")[0].id == "new_document"
+    assert search_features("páginas en blanco")[0].id == "remove_blank_pages"

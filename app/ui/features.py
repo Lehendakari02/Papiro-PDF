@@ -895,6 +895,7 @@ def search_features(query: str, features: list[Feature] | None = None) -> list[F
 
 def _find_features(query: str, candidates: list[Feature]) -> list[Feature]:
     words = normalize_for_search(everyday.words_that_matter(query)).split()
+    typed = " ".join(normalize_for_search(query).split())
     scored = []
     for position, feature in enumerate(candidates):
         asked = everyday.fit(feature.id, query)
@@ -919,5 +920,6 @@ def _find_features(query: str, candidates: list[Feature]) -> list[Feature]:
             rank = 6  # found only through the name of its mode
         else:
             continue
-        scored.append((rank, position, feature))
-    return [feature for _, _, feature in sorted(scored, key=lambda item: item[:2])]
+        # («pdf en blanco» is «Nuevo PDF en blanco» before «Quitar páginas en blanco».)
+        scored.append((rank, typed not in name, position, feature))
+    return [feature for *_, feature in sorted(scored, key=lambda item: item[:3])]
