@@ -3448,7 +3448,7 @@ en voz alta, medir y pasar a PowerPoint estaban descartados: los aprobó el 27/1
 | V.9 | Anotar: globo con flecha, nube, polígono, línea de varios tramos y subrayado ondulado | Edge enseña cada una igual | ✅ en main; falta probarlo en el ordenador de Julen |
 | V.10 | Formularios: vaciarlos, y sacar o meter sus datos | Saco los datos de un formulario, lo vacío y los vuelvo a meter | ✅ en main; falta probarlo en el ordenador de Julen |
 | V.11 | Imagen como marca de agua, color de fondo y numeración seguida entre varios documentos | Tres PDF de un expediente salen numerados del 000001 en adelante | ✅ en main; falta probarlo en el ordenador de Julen |
-| V.12 | Imprimir una página grande en varias hojas (póster) | Un A2 sale en cuatro A4 con solape para pegarlas | ⬜ |
+| V.12 | Imprimir una página grande en varias hojas (póster) | Un A2 sale en cuatro A4 con solape para pegarlas | ✅ en main; falta probarlo en el ordenador de Julen |
 | V.13 | Firmar con certificado y cerrar el documento a cambios | Los validadores dicen que no se permiten cambios | ✅ en `main`; falta probarlo en el ordenador de Julen |
 | V.14 | Mover, borrar y cambiar de color las líneas y los recuadros del propio PDF | Quito una raya de un impreso y lo demás no se mueve | ✅ en main; falta probarlo en el ordenador de Julen |
 | V.15 | Vista de solo texto, desplazamiento automático y contar palabras | Leo un PDF de dos columnas con letra grande y en una sola |✅ en main; falta probarlo en el ordenador de Julen |
@@ -3629,7 +3629,20 @@ Lo decidido de cada una:
   - Error resuelto: al cambiar la numeración salían los números dos veces → «Editar texto» junta
     todo el contenido de la página en un trozo y el programa ya no reconocía el suyo → cada
     marca se busca también dentro del contenido, entre sus señales (`page_marks._PIECE`).
-- **V.12**: en Imprimir; con solape, marcas para cortar y vista previa del reparto.
+- **V.12** (hecha): «Póster» en «Páginas por hoja» del cuadro de imprimir, y «Imprimir en póster»
+  en la flecha de «Imprimir» y en el menú Archivo. El reparto es de `core/printing.plan_poster`;
+  las opciones y la vista previa, de `ui/poster_box`.
+  - Decidido: el tamaño se dice por hojas (de ancho × de alto), a tamaño real, por centímetros
+    de ancho o en tanto por ciento. De pie o tumbado lo elige el programa. Un A2 en cuatro A4
+    sale al 87 %, porque los márgenes y lo que se repite quitan papel; se dice.
+  - Decidido: las marcas y el número de hoja van fuera del dibujo, en un borde de 6 mm. Se
+    recorta arriba y a la izquierda y cada hoja se pega sobre la franja de la anterior.
+  - Cada hoja se dibuja por separado, solo su trozo: la página entera a ese tamaño no cabría en
+    la memoria.
+  - Error resuelto: todas las hojas menos la primera salían en blanco → el ayudante decía dónde
+    empieza cada trozo, pero al imprimir se tiraba ese dato → `render_service` lo pasa también.
+  - Error resuelto: «Pruebas en Windows» salía cancelada sin fallar ninguna → con tantas pruebas,
+    una máquina lenta de GitHub pasa de los 30 minutos que tenía de límite → el límite es de 50.
 - **V.13** (hecho): «Firmar y cerrar», en la flecha de «Firmar con certificado» y en Archivo;
   también una casilla en la ventana del certificado y en «Firmar varios documentos». Es la
   firma que certifica del estándar (DocMDP con `P 1`, `signing.sign_pdf(close=True)`). Una firma

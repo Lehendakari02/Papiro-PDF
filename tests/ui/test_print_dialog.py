@@ -5,7 +5,8 @@ import pytest
 from PySide6.QtGui import QPageSize
 from PySide6.QtPrintSupport import QPrinter, QPrinterInfo
 
-from app.core.printing import Scaling
+from app.core.document import PageSize
+from app.core.printing import POSTER, PosterSize, Scaling, Subset
 from app.ui.print_dialog import PRINT_SETTING, PrintChoices, PrintDialog
 
 PRINTERS = ["Impresora del salón", "Microsoft Print to PDF"]
@@ -113,6 +114,98 @@ def test_strange_stored_choices_are_ignored(qt_app, settings):
     settings.set(PRINT_SETTING, "roto")
     made = PrintDialog(PRINTERS, PRINTERS[0], 5, 0, settings)
     assert made.scaling_box.currentData() is Scaling.FIT
+    made.deleteLater()
+
+
+# ---- a poster ----
+
+A2 = PageSize(1191, 1684)
+
+
+@pytest.fixture
+def big(qt_app, settings):
+    sizes = [A2, PageSize(595, 842), PageSize(842, 595)]
+    made = PrintDialog(PRINTERS, PRINTERS[0], 3, 0, settings, page_sizes=sizes)
+    made.show()
+    yield made
+    made.close()
+    made.deleteLater()
+
+
+def choose_poster(dialog):
+    dialog.per_sheet_box.setCurrentIndex(dialog.per_sheet_box.findData(POSTER))
+
+
+def test_choosing_a_poster_shows_how_it_is_shared_out(big):
+    assert not big.poster_box.isVisible()
+    choose_poster(big)
+    assert big.poster_box.isVisible()
+    assert not big.scaling_box.isEnabled() and not big.both_sides_box.isEnabled()
+    big.current_button.setChecked(True)
+    assert "4 hojas" in big.pages_note.text()
+    assert "2 de ancho y 2 de alto" in big.poster_box.note.text()
+    big.poster_box.columns_box.setValue(3)
+    big.poster_box.rows_box.setValue(3)
+    assert "9 hojas" in big.pages_note.text()
+    big.per_sheet_box.setCurrentIndex(0)
+    assert not big.poster_box.isVisible() and big.both_sides_box.isEnabled()
+
+
+def test_the_preview_goes_through_the_pages_asked_for(big):
+    asked = []
+    big.poster_box.picture_wanted.connect(asked.append)
+    choose_poster(big)
+    box = big.poster_box
+    assert "página 1" in box.title.text() and not box.before_button.isEnabled()
+    box.after_button.click()
+    box.after_button.click()
+    assert "página 3" in box.title.text() and not box.after_button.isEnabled()
+    assert asked == [0, 1, 2]
+    box.overlap_box.setValue(20)
+    assert asked == [0, 1, 2], "changing the overlap does not draw the page again"
+    big.subset_box.setCurrentIndex(big.subset_box.findData(Subset.EVEN))
+    assert "página 2" in box.title.text() and not box.after_button.isVisible()
+
+
+def test_a_poster_of_too_many_sheets_cannot_be_printed(big):
+    choose_poster(big)
+    big.poster_box.size_box.setCurrentIndex(big.poster_box.size_box.findData(PosterSize.PERCENT))
+    big.poster_box.percent_box.setValue(2000)
+    assert "demasiadas hojas" in big.pages_note.text()
+    assert not big.print_button.isEnabled()
+    big.poster_box.percent_box.setValue(100)
+    assert big.print_button.isEnabled()
+
+
+def test_the_poster_is_remembered_but_not_chosen_by_itself(qt_app, settings, big):
+    big.both_sides_box.setChecked(True)
+    choose_poster(big)
+    big.poster_box.columns_box.setValue(4)
+    big.poster_box.overlap_box.setValue(25)
+    big.poster_box.marks_box.setChecked(False)
+    big.accept()
+    poster = big.choices.poster
+    assert (poster.columns, poster.overlap_mm, poster.marks) == (4, 25, False)
+    assert big.choices.per_sheet == POSTER and not big.choices.both_sides
+
+    # A normal job in between does not forget it.
+    for _time in range(2):
+        again = PrintDialog(PRINTERS, PRINTERS[0], 1, 0, settings, page_sizes=[A2])
+        assert again.per_sheet_box.currentData() == 1
+        assert again.both_sides_box.isChecked()
+        assert again.poster_box.columns_box.value() == 4
+        assert again.poster_box.overlap_box.value() == 25
+        assert not again.poster_box.marks_box.isChecked()
+        again.accept()
+        assert again.choices.poster is None
+        again.deleteLater()
+
+
+def test_strange_stored_posters_are_ignored(qt_app, settings):
+    settings.set(PRINT_SETTING, {"poster": {"ancho_hojas": "dos", "solape": 9999, "tamano": 3}})
+    made = PrintDialog(PRINTERS, PRINTERS[0], 1, 0, settings, page_sizes=[A2], poster=True)
+    assert made.per_sheet_box.currentData() == POSTER and made.current_button.isChecked()
+    assert made.poster_box.columns_box.value() == 2 and made.poster_box.overlap_box.value() == 10
     made.deleteLater()
 
 
@@ -259,3 +352,36 @@ def test_a_booklet_picks_fronts_or_backs_not_pages(dialog):
     dialog.accept()
     assert dialog.choices.pages == list(range(39))
     assert dialog.choices.sides is Subset.ODD
+
+
+def test_a_poster_from_the_menu_shows_its_preview_and_is_printed(
+    quiet, sample, tmp_path, wait_until, monkeypatch
+):
+    quiet.open_document(sample("boe.pdf"))
+    wait_until(lambda: quiet.pdf_view.cached_pages())
+    out = tmp_path / "poster.pdf"
+    seen = []
+
+    def choose(dialog):
+        dialog.show()
+        assert dialog.per_sheet_box.currentData() == POSTER
+        wait_until(lambda: 0 in dialog.poster_box._pictures)
+        dialog.annotations_box.setChecked(False)
+        assert 0 not in dialog.poster_box._pictures, "drawn again, clean"
+        wait_until(lambda: 0 in dialog.poster_box._pictures)
+        seen.append(dialog.poster_box.note.text())
+        dialog.accept()
+        return PrintDialog.DialogCode.Accepted
+
+    monkeypatch.setattr(QPrinterInfo, "availablePrinterNames", lambda: PRINTERS)
+    monkeypatch.setattr(PrintDialog, "exec", choose)
+    start = quiet.start_printing
+    monkeypatch.setattr(
+        quiet, "start_printing", lambda _printer, choices: start(file_printer(out), choices)
+    )
+    quiet.feature_actions["print_poster"].trigger()
+    assert seen and "4 hojas" in seen[0]
+    wait_until(lambda: quiet._print_run is None)
+    assert "4 hojas" in quiet.statusBar().currentMessage()
+    with pymupdf.open(out) as printed:
+        assert printed.page_count == 4

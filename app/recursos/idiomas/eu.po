@@ -720,6 +720,10 @@ msgstr "Leku 1 aldatu da."
 msgid "1 versión anterior guardada dentro"
 msgstr "aurreko bertsio 1 barruan gordeta"
 
+#: app/ui/poster_box.py
+msgid "100 % es el tamaño real; 200 %, el doble de ancho"
+msgstr "% 100 benetako tamaina da; % 200, zabalera bikoitza"
+
 #: app/ui/page_box.py
 msgid "3.2"
 msgstr "3.2"
@@ -1219,6 +1223,10 @@ msgstr "Administratzaile bakarra, kudeatzailea…"
 msgid "Adobe Acrobat Reader es gratuito."
 msgstr "Adobe Acrobat Reader doakoa da."
 
+#: app/ui/poster_box.py
+msgid "Agrandar o encoger"
+msgstr "Handitu edo txikitu"
+
 #: app/ui/keys_tab.py
 msgid "Ahora es de «{0}»: si la pones aquí, se le quita."
 msgstr "Orain «{0}»(r)ena da: hemen jartzen baduzu, hari kentzen zaio."
@@ -1453,6 +1461,14 @@ msgstr "Hori argia"
 #: app/ui/margin_dialog.py
 msgid "Ancho (8 cm)"
 msgstr "Zabala (8 cm)"
+
+#: app/ui/poster_box.py
+msgid "Ancho del póster"
+msgstr "Posterraren zabalera"
+
+#: app/ui/poster_box.py
+msgid "Ancho del póster:"
+msgstr "Posterraren zabalera:"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -1779,6 +1795,10 @@ msgstr "Horrela geratuko da:"
 #: app/ui/organize_dialogs.py
 msgid "Así sale una sola parte igual que el original."
 msgstr "Horrela zati bakarra ateratzen da, jatorrizkoaren berdina."
+
+#: app/ui/poster_box.py
+msgid "Así se reparte la página {0}"
+msgstr "Horrela banatzen da {0}. orrialdea"
 
 #: app/ui/help_topics.py
 msgid "atajos teclado tecla combinación"
@@ -2363,6 +2383,10 @@ msgid "Cada foto será una página. Si las esquinas no están sobre las de la ho
 msgstr "Argazki bakoitza orrialde bat izango da. Izkinak ez badaude orriarenen gainean, arrastatu. Eskuinean ikusten duzu nola geratuko den."
 
 #: app/ui/help_topics.py
+msgid "Cada hoja lleva abajo su número, su fila y su columna. Si no quieres nada en los bordes, quita «Marcas para cortar y el número de cada hoja»."
+msgstr "Orri bakoitzak bere zenbakia, errenkada eta zutabea ditu behean. Ertzetan ezer nahi ez baduzu, kendu «Mozteko markak eta orri bakoitzaren zenbakia»."
+
+#: app/ui/help_topics.py
 msgid "Cada imagen es una hoja A4 con la foto entera."
 msgstr "Irudi bakoitza A4 orri bat da argazki osoarekin."
 
@@ -2761,6 +2785,15 @@ msgstr "Karpeta:"
 #: app/ui/library_window.py
 msgid "Carpeta: {0}"
 msgstr "Karpeta: {0}"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "cartel mural plano mapa grande a3 a2 a1 a0 varias hojas pegar trozos mosaico ampliar tamaño real"
+msgstr "kartela horma-irudia planoa mapa handia a3 a2 a1 a0 hainbat orri itsatsi zatiak mosaikoa handitu benetako tamaina"
+
+#: app/ui/help_topics.py
+msgid "cartel mural plano mapa grande a3 a2 a1 a0 varias hojas pegar trozos mosaico ampliar tamaño real escala solape marcas de corte"
+msgstr "kartela horma-irudia planoa mapa handia a3 a2 a1 a0 hainbat orri itsatsi zatiak mosaikoa handitu benetako tamaina eskala gainjartzea mozteko markak"
 
 #: app/ui/form_bar.py
 #: app/ui/form_designer.py
@@ -3161,6 +3194,10 @@ msgstr "Errotuladorea, azpimarra edo marratua eskuan, zure testuko hitzak markat
 #: app/ui/help_topics.py
 msgid "Con el teclado: F2 cambia el nombre, Supr quita el apartado y Alt+flechas lo mueven."
 msgstr "Teklatuarekin: F2 teklak izena aldatzen du, Ezabatu teklak atala kentzen du eta Alt+geziek mugitzen dute."
+
+#: app/ui/poster_box.py
+msgid "Con este ancho"
+msgstr "Zabalera honekin"
 
 #: app/ui/help_topics.py
 msgid "Con F1 sobre una función de la lista, ves cómo se usa."
@@ -3833,6 +3870,14 @@ msgstr "Datuak jarri dira. Betetako eremuak: {0}. Ctrl+Z sakatuta desegiten da."
 #: app/ui/my_data_dialog.py
 msgid "dd/mm/aaaa"
 msgstr "ee/hh/uuuu"
+
+#: app/ui/poster_box.py
+msgid "de alto"
+msgstr "luze"
+
+#: app/ui/poster_box.py
+msgid "de ancho  ×"
+msgstr "zabal  ×"
 
 #: app/ui/settings_dialog.py
 msgid "De cada &documento se conservan:"
@@ -4877,6 +4922,14 @@ msgstr "Programa gordetzeko astirik gabe itxi zen. Dokumentu hauek gorde gabeko 
 msgid "El puntero se pega solo a las esquinas y a las líneas del plano. Con Ctrl va libre, y se apaga del todo en «Ajustarse a las líneas del plano». Con Mayús sale recto."
 msgstr "Erakuslea bakarrik itsasten zaie planoaren izkinei eta lerroei. Ctrl teklarekin aske doa, eta «Planoaren lerroetara doitu» aukeran erabat itzaltzen da. Maius teklarekin zuzen ateratzen da."
 
+#: app/ui/poster_box.py
+msgid "El póster mide {0} × {1} cm, al {2} % de su tamaño."
+msgstr "Posterrak {0} × {1} cm ditu, bere tamainaren % {2}."
+
+#: app/ui/print_dialog.py
+msgid "El póster saldría en demasiadas hojas: hazlo más pequeño."
+msgstr "Posterra orri gehiegitan aterako litzateke: egin txikiagoa."
+
 #: app/ui/main_window.py
 msgid "El resumen no puede ocupar el lugar del documento."
 msgstr "Laburpenak ezin du dokumentuaren lekua hartu."
@@ -4884,6 +4937,10 @@ msgstr "Laburpenak ezin du dokumentuaren lekua hartu."
 #: app/ui/help_topics.py
 msgid "El sello solo se guarda en este ordenador, nunca se envía."
 msgstr "Zigilua ordenagailu honetan bakarrik gordetzen da, ez da inoiz bidaltzen."
+
+#: app/ui/poster_box.py
+msgid "El tamaño real del documento"
+msgstr "Dokumentuaren benetako tamaina"
 
 #: app/ui/about_dialog.py
 msgid "El texto completo de cada licencia"
@@ -5629,6 +5686,10 @@ msgstr "«Orrialdeak» atalean denak jar ditzakezu, ikusten ari zarena edo zehat
 #: app/ui/help_topics.py
 msgid "En «Rellenar y firmar», en la flecha de «Rellenar campos», elige «Vaciar el formulario» (también está en Editar → Formulario y con el botón derecho sobre un campo)."
 msgstr "«Bete eta sinatu» atalean, «Bete eremuak» aukeraren gezian, aukeratu «Hustu formularioa» (Editatu → Formularioa menuan ere badago, eta eremu baten gainean eskuineko botoia sakatuta)."
+
+#: app/ui/help_topics.py
+msgid "En «Tamaño del póster» di cuántas hojas quieres. También puede salir a su tamaño real, con el ancho en centímetros que escribas o agrandado."
+msgstr "«Posterraren tamaina» atalean esan zenbat orri nahi dituzun. Benetako tamainan ere atera daiteke, idazten duzun zentimetroko zabalerarekin edo handituta."
 
 #: app/ui/main_window.py
 msgid "En «{0}» has quitado algo hecho con otro programa que es demasiado grande para guardar una copia. Si guardas, Deshacer ya no podrá devolverlo (seguirá en Archivo → Versiones anteriores).\n\nSi no estás seguro, guarda una copia."
@@ -7624,9 +7685,21 @@ msgstr "Tresna gogokoak"
 msgid "Hoja añadida después de la página {0}. Deshacer (Ctrl+Z) la quita."
 msgstr "Orria gehituta {0}. orrialdearen ondoren. Desegin (Ctrl+Z) aukerak kentzen du."
 
+#: app/ui/poster_box.py
+msgid "Hojas de alto"
+msgstr "Orriak luze"
+
+#: app/ui/poster_box.py
+msgid "Hojas de ancho"
+msgstr "Orriak zabal"
+
 #: app/ui/scan_dialog.py
 msgid "Hojas desde"
 msgstr "Orriak hemendik:"
+
+#: app/ui/poster_box.py
+msgid "Hojas:"
+msgstr "Orriak:"
 
 #: app/ui/when.py
 msgid "hoy a las {0}"
@@ -7726,6 +7799,10 @@ msgid "Imprimiendo"
 msgstr "Inprimatzen"
 
 #: app/ui/main_window.py
+msgid "Imprimiendo hoja {0} de {1}…"
+msgstr "{0}/{1}. orria inprimatzen…"
+
+#: app/ui/main_window.py
 msgid "Imprimiendo página {0} de {1}…"
 msgstr "{0}/{1}. orrialdea inprimatzen…"
 
@@ -7741,8 +7818,22 @@ msgid "Imprimir el documento o unas páginas"
 msgstr "Inprimatu dokumentua edo orrialde batzuk"
 
 #: app/ui/everyday.py
+msgid "imprimir en grande; imprimir un cartel; imprimir un plano en varias hojas; imprimir un a3 en dos a4; hacer un mural; partir una página en varias hojas"
+msgstr "handian inprimatu; kartel bat inprimatu; plano bat hainbat orritan inprimatu; a3 bat bi a4tan inprimatu; horma-irudi bat egin; orrialde bat hainbat orritan zatitu"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Imprimir en póster"
+msgstr "Inprimatu poster gisa"
+
+#: app/ui/everyday.py
 msgid "imprimir pdf; imprimir folleto; imprimir a doble cara; imprimir por las dos caras; imprimir dos páginas por hoja; varias páginas por hoja; imprimir en blanco y negro; sacar por la impresora"
 msgstr "pdf-a inprimatu; liburuxka inprimatu; bi aldeetatik inprimatu; aurki-ifrentzu inprimatu; orriko bi orrialde inprimatu; hainbat orrialde orriko; zuri-beltzean inprimatu; inprimagailutik atera"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Imprimir una página grande (un plano, un cartel) en varias hojas para pegarlas"
+msgstr "Inprimatu orrialde handi bat (planoa, kartela) hainbat orritan, gero itsasteko"
 
 #: app/ui/properties_dialog.py
 msgid "Imprimir:"
@@ -8740,6 +8831,14 @@ msgstr "Irekitzen duzuna kopia bat da: aldatzen baduzu, PDFa ez da aldatzen. Era
 msgid "Lo que acabas de medir: {0} {1}."
 msgstr "Neurtu berri duzuna: {0} {1}."
 
+#: app/ui/help_topics.py
+msgid "Lo que cada hoja repite de la de al lado (la franja azul) sirve para pegarlas. Cambia cuánto en «Se repite para pegar»."
+msgstr "Orri bakoitzak aldamenekotik errepikatzen duena (zerrenda urdina) itsasteko da. Aldatu zenbat «Itsasteko errepikatzen da» atalean."
+
+#: app/ui/poster_box.py
+msgid "Lo que cada hoja repite de la de al lado, para pegar una encima de otra"
+msgstr "Orri bakoitzak aldamenekotik errepikatzen duena, bata bestearen gainean itsasteko"
+
 #: app/ui/settings_dialog.py
 msgid "Lo que dejas sin guardar al cerrar sigue en Archivo → Recuperar cambios descartados durante este tiempo."
 msgstr "Ixtean gorde gabe uzten duzuna Fitxategia → Berreskuratu baztertutako aldaketak atalean dago denbora honetan."
@@ -8779,6 +8878,10 @@ msgstr "Benetan neurtzen duena"
 #: app/ui/help_topics.py
 msgid "Lo que no se puede cambiar (una foto que se lee mal, una casilla sin sitio) se queda como estaba, y te dice en qué página está."
 msgstr "Aldatu ezin dena (gaizki irakurtzen den argazki bat, lekurik gabeko lauki bat) zegoen bezala geratzen da, eta zein orritan dagoen esaten dizu."
+
+#: app/ui/poster_box.py
+msgid "Lo que quepa en estas hojas"
+msgstr "Orri hauetan sartzen dena"
 
 #: app/ui/signature_dialog.py
 msgid "Lo que se escribe"
@@ -9075,6 +9178,10 @@ msgstr "testua markatu; errotuladorez azpimarratu; horiz nabarmendu; testua marg
 msgid "Marcas"
 msgstr "Markak"
 
+#: app/ui/poster_box.py
+msgid "Marcas para cortar y el número de cada hoja"
+msgstr "Mozteko markak eta orri bakoitzaren zenbakia"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Marcas rápidas: ✓, ✗, fecha, «Recibido», sellos propios y de empresa"
@@ -9283,6 +9390,10 @@ msgstr "Orrialdeen koadro txikiak"
 #: app/ui/prepare_dialog.py
 msgid "miniaturas guardadas"
 msgstr "gordetako koadro txikiak"
+
+#: app/ui/help_topics.py
+msgid "Mira a la derecha cómo se reparte y pulsa «Imprimir»."
+msgstr "Begiratu eskuinean nola banatzen den eta sakatu «Inprimatu»."
 
 #: app/ui/library_window.py
 msgid "Mirando los documentos…"
@@ -10699,8 +10810,8 @@ msgid "Papel en tono cálido (sepia) para leer muchas horas; no cambia el archiv
 msgstr "Tonu beroko papera (sepia) ordu askoz irakurtzeko; ez du fitxategia aldatzen"
 
 #: app/ui/help_topics.py
-msgid "papel impresora pares impares folleto libro varias por hoja inverso dos caras"
-msgstr "paper inprimagailu bikoitiak bakoitiak liburuxka liburu hainbat orriko alderantzizko bi alde"
+msgid "papel impresora pares impares folleto libro varias por hoja inverso dos caras poster"
+msgstr "paper inprimagailu bikoitiak bakoitiak liburuxka liburu hainbat orriko alderantzizko bi alde posterra"
 
 #: app/ui/help_topics.py
 msgid "Papiro lee con las voces de tu ordenador; se pueden añadir más, gratis, de otros idiomas."
@@ -10982,6 +11093,10 @@ msgstr "Kontu bat dirudi, baina zenbakiak ez datoz bat"
 #: app/ui/data_panel.py
 msgid "Parece una tarjeta, pero sus números no cuadran"
 msgstr "Txartel bat dirudi, baina zenbakiak ez datoz bat"
+
+#: app/ui/poster_box.py
+msgid "Parte que se repite para pegar"
+msgstr "Itsasteko errepikatzen den zatia"
 
 #: app/ui/organize_dialogs.py
 msgid "Partir"
@@ -12034,6 +12149,10 @@ msgstr "Orrialdea"
 msgid "página"
 msgstr "orrialdea"
 
+#: app/ui/poster_box.py
+msgid "Página anterior"
+msgstr "Aurreko orrialdea"
+
 #: app/ui/help_topics.py
 msgid "página en blanco rayas cuadros esquema"
 msgstr "orrialde zuri marrak laukiak eskema"
@@ -12050,6 +12169,10 @@ msgstr "Orrialdea edo atala"
 #: app/ui/help_topics.py
 msgid "página rayas cuadrícula"
 msgstr "orrialde marrak laukitxoak"
+
+#: app/ui/poster_box.py
+msgid "Página siguiente"
+msgstr "Hurrengo orrialdea"
 
 #: app/core/excel_export.py
 #: app/ui/compare_window.py
@@ -12076,6 +12199,10 @@ msgstr "{0}/{1}. orrialdea"
 #: app/ui/main_window.py
 msgid "Página {0} de {1}…"
 msgstr "{0}/{1}. orrialdea…"
+
+#: app/ui/print_run.py
+msgid "Página {0} · Fila {1}, columna {2} · Hoja {3} de {4}"
+msgstr "{0}. orrialdea · {1}. errenkada, {2}. zutabea · {3}/{4}. orria"
 
 #: app/ui/text_only.py
 msgid "Página {0}: es una imagen, no tiene texto"
@@ -12214,6 +12341,10 @@ msgstr "Paragrafoak"
 #: app/ui/help_topics.py
 msgid "Pártelas antes de «Reconocer texto»: lee mejor cada página por separado."
 msgstr "Zatitu «Ezagutu testua» erabili aurretik: hobeto irakurtzen du orrialde bakoitza bereizita."
+
+#: app/ui/print_dialog.py
+msgid "Póster (una página en varias hojas)"
+msgstr "Posterra (orrialde bat hainbat orritan)"
 
 #: app/ui/everyday.py
 msgid "que baje solo; que pase solo; leer sin tocar el ratón; bajar la página solo"
@@ -12631,6 +12762,18 @@ msgstr "Ezagutza bertan behera utzita."
 #: app/ui/main_window.py
 msgid "Reconocimiento cancelado. Las {0} páginas ya leídas tienen su texto."
 msgstr "Ezagutza bertan behera utzita. Irakurritako {0} orrialdeek beren testua dute."
+
+#: app/ui/poster_box.py
+msgid "Recorta el borde de arriba y el de la izquierda de cada hoja y pégala encima de la franja azul de la anterior."
+msgstr "Moztu orri bakoitzaren goiko eta ezkerreko ertzak eta itsatsi aurrekoaren zerrenda urdinaren gainean."
+
+#: app/ui/help_topics.py
+msgid "Recorta el borde de arriba y el de la izquierda de cada hoja, por las marcas, y pégala encima de la anterior."
+msgstr "Moztu orri bakoitzaren goiko eta ezkerreko ertzak, marketatik, eta itsatsi aurrekoaren gainean."
+
+#: app/ui/poster_box.py
+msgid "Recorta los bordes blancos y pega las hojas una al lado de otra."
+msgstr "Moztu ertz zuriak eta itsatsi orriak bata bestearen ondoan."
 
 #: app/ui/main_window.py
 msgid "Recortando…"
@@ -13063,6 +13206,10 @@ msgstr "orrialde bat atera; orrialde bat bakarrik gorde; orrialde solte bat gord
 msgid "Saldrán {0} documentos."
 msgstr "{0} dokumentu aterako dira."
 
+#: app/ui/poster_box.py
+msgid "Saldrían {0} hojas de esa página, y el máximo es {1}."
+msgstr "Orrialde horretatik {0} orri aterako lirateke, eta gehienekoa {1} da."
+
 #: app/ui/help_topics.py
 msgid "Sale con el mismo color y la misma opacidad que «Subrayar»."
 msgstr "«Azpimarratu» tresnaren kolore eta opakutasun berarekin ateratzen da."
@@ -13346,6 +13493,10 @@ msgstr "Amaitu baino lehen gelditu da; gainerakoak ez dira egin."
 msgid "Se paró antes de terminar; los demás no se han tocado."
 msgstr "Amaitu aurretik gelditu zen; besteak ez dira ukitu."
 
+#: app/ui/help_topics.py
+msgid "Se pone de pie o tumbado solo, como salga más grande o con menos hojas."
+msgstr "Papera berez jartzen da zutik edo etzanda, handiago edo orri gutxiagorekin ateratzeko."
+
 #: app/ui/page_marks_dialog.py
 msgid "Se pone lo mismo en todos los documentos, cada uno en su copia. Se ve igual en cualquier programa, también al imprimir."
 msgstr "Gauza bera jartzen da dokumentu guztietan, bakoitza bere kopian. Berdin ikusten da edozein programatan, baita inprimatzean ere."
@@ -13369,6 +13520,10 @@ msgstr "Zure azpimarrak, oharrak, testuak eta marrazkiak kentzen dira ({0})."
 #: app/ui/clean_dialog.py
 msgid "Se quitan tus subrayados, notas, textos, dibujos y marcadores ({0})."
 msgstr "Zure azpimarrak, oharrak, testuak, marrazkiak eta laster-markak kentzen dira ({0})."
+
+#: app/ui/poster_box.py
+msgid "Se repite para pegar:"
+msgstr "Itsasteko errepikatzen da:"
 
 #: app/ui/help_topics.py
 msgid "Se traduce al idioma del programa; puedes elegir otro en «A»."
@@ -14294,6 +14449,14 @@ msgstr "Dokumentuaren tamaina, ehunekotan"
 msgid "Tamaño del papel"
 msgstr "Paperaren tamaina"
 
+#: app/ui/poster_box.py
+msgid "Tamaño del póster"
+msgstr "Posterraren tamaina"
+
+#: app/ui/poster_box.py
+msgid "Tamaño del póster:"
+msgstr "Posterraren tamaina:"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
@@ -14381,6 +14544,14 @@ msgstr "Atal batera, orrialde batera, laster-marka batera edo bilaketa baten ema
 #: app/ui/help_topics.py
 msgid "tampón cuño logo membrete"
 msgstr "tanpoia zigilua logoa goiburua"
+
+#: app/ui/poster_box.py
+msgid "Tanto por ciento"
+msgstr "Ehunekoa"
+
+#: app/ui/poster_box.py
+msgid "Tanto por ciento:"
+msgstr "Ehunekoa:"
 
 #: app/ui/data_panel.py
 msgid "Tapado 1 sitio. Guarda para que quede borrado en el archivo."
@@ -15006,6 +15177,10 @@ msgstr "PDF bete bat Excel taula bateko errenkada bakoitzeko: gutunak, formulari
 msgid "Un PDF/A no puede llevar archivos adjuntos."
 msgstr "PDF/A batek ezin du fitxategi erantsirik eraman."
 
+#: app/ui/help_topics.py
+msgid "Un plano A2 sale en cuatro hojas A4 un poco más pequeño, por los márgenes de la impresora. Para medir sobre el papel, elige «El tamaño real del documento»."
+msgstr "A2 plano bat lau A4 orritan ateratzen da, pixka bat txikiago, inprimagailuaren marjinengatik. Paperaren gainean neurtzeko, aukeratu «Dokumentuaren benetako tamaina»."
+
 #: app/ui/paragraph_editor.py
 msgid "Un poco juntas"
 msgstr "Pixka bat elkartuta"
@@ -15280,8 +15455,8 @@ msgid "Valor al marcarla"
 msgstr "Balioa markatzean"
 
 #: app/ui/print_dialog.py
-msgid "Varias páginas en cada cara del papel, más pequeñas. «Folleto» pone dos por cara en el orden justo para doblar las hojas como un libro"
-msgstr "Hainbat orrialde paperaren alde bakoitzean, txikiago. «Liburuxka» aukerak bi jartzen ditu alde bakoitzeko, orriak liburu bat bezala tolesteko ordena egokian"
+msgid "Varias páginas en cada cara del papel, más pequeñas. «Folleto» pone dos por cara en el orden justo para doblar las hojas como un libro. «Póster» hace lo contrario: reparte una página grande en varias hojas para pegarlas"
+msgstr "Hainbat orrialde paperaren alde bakoitzean, txikiago. «Liburuxka» aukerak bi jartzen ditu alde bakoitzeko, orriak liburu bat bezala tolesteko ordena egokian. «Posterra» aukerak alderantziz egiten du: orrialde handi bat hainbat orritan banatzen du, itsasteko"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -15297,6 +15472,10 @@ msgstr "hainbat dokumentu irekita"
 #: app/ui/help_topics.py
 msgid "Ve a la pestaña del otro documento, elige dónde y pulsa «Pegar páginas» (o Ctrl+V en las miniaturas): quedan detrás de la página elegida."
 msgstr "Joan beste dokumentuaren fitxara, aukeratu non eta sakatu «Itsatsi orrialdeak» (edo Ctrl+V koadro txikietan): aukeratutako orrialdearen atzean geratzen dira."
+
+#: app/ui/help_topics.py
+msgid "Ve a la página y elige «Imprimir en póster» (en la flecha de «Imprimir», en Leer, o en el menú Archivo)."
+msgstr "Joan orrialdera eta aukeratu «Inprimatu poster gisa» («Inprimatu» botoiaren gezian, Irakurri moduan, edo Fitxategia menuan)."
 
 #: app/ui/side_by_side.py
 msgid "Ve al sitio al que quieres enlazar «{0}» y pulsa «Enlazar aquí»."
@@ -15937,6 +16116,10 @@ msgstr "{0} kopiatuta. Itsatsi «Itsatsi orrialdeak» aukerarekin, hemen edo bes
 msgid "{0} de las {1} páginas de este documento están escaneadas (son imágenes, sin texto)."
 msgstr "Dokumentu honetako {1} orrialdeetatik {0} eskaneatuta daude (irudiak dira, testurik gabe)."
 
+#: app/ui/poster_box.py
+msgid "{0} de pie"
+msgstr "{0} zutik"
+
 #: app/ui/compare_window.py
 msgid "{0} diferencias: {1}."
 msgstr "{0} desberdintasun: {1}."
@@ -15996,6 +16179,18 @@ msgstr "{0} h"
 #: app/ui/word_count_dialog.py
 msgid "{0} h {1} min"
 msgstr "{0} h {1} min"
+
+#: app/ui/poster_box.py
+msgid "{0} hoja {1}."
+msgstr "Orri {0}: {1}."
+
+#: app/ui/main_window.py
+msgid "{0} hojas enviadas a la impresora."
+msgstr "{0} orri bidali dira inprimagailura."
+
+#: app/ui/poster_box.py
+msgid "{0} hojas {1}: {2} de ancho y {3} de alto."
+msgstr "{0} orri, {1}: {2} zabal eta {3} luze."
 
 #: app/ui/main_window.py
 msgid "{0} imágenes guardadas en «{1}»."
@@ -16080,6 +16275,10 @@ msgstr "{0} lekuk ez dute beren izena duen zutaberik: aukeratu zuk. Horrela uzte
 #: app/ui/data_panel.py
 msgid "{0} sitios · pág. {1}"
 msgstr "{0} leku · {1}. or."
+
+#: app/ui/poster_box.py
+msgid "{0} tumbadas"
+msgstr "{0} etzanda"
 
 #: app/ui/settings_dialog.py
 msgid "{0} versiones"
@@ -16260,6 +16459,10 @@ msgstr "«Probatu» aukerak sortzeari uzten dio eta betetzen uzten dizu nola ger
 #: app/ui/help_topics.py
 msgid "«Páginas por hoja» pone 2, 4, 6, 9 o 16 páginas en cada cara, más pequeñas, para gastar menos papel con los apuntes."
 msgstr "«Orrialdeak orriko» aukerak 2, 4, 6, 9 edo 16 orrialde jartzen ditu alde bakoitzean, txikiago, apunteekin paper gutxiago gastatzeko."
+
+#: app/ui/help_topics.py
+msgid "«Póster» reparte una página grande en varias hojas. Está también en «Imprimir en póster»."
+msgstr "«Posterra» aukerak orrialde handi bat hainbat orritan banatzen du. «Inprimatu poster gisa» aukeran ere badago."
 
 #: app/ui/help_topics.py
 msgid "«Quitar los que hay» quita los números, el encabezado, el pie y la marca de agua puestos con este programa. Los que traía el documento de otro programa no se tocan."
@@ -16624,6 +16827,10 @@ msgstr "Liburu bat irekita eskaneatuta? «Zatitu orrialde bikoitzak» aukerak or
 #: app/ui/help_topics.py
 msgid "¿Un PDF largo sin índice? Selecciona cada título, pulsa «Añadir apartado» y le haces uno."
 msgstr "Aurkibiderik gabeko PDF luze bat? Hautatu izenburu bakoitza, sakatu «Gehitu atala» eta egin aurkibidea."
+
+#: app/ui/help_topics.py
+msgid "¿Un plano o un cartel y solo tienes impresora de A4? «Imprimir en póster» lo saca en varias hojas para pegarlas."
+msgstr "Plano edo kartel bat eta A4 inprimagailua besterik ez? «Inprimatu poster gisa» aukerak hainbat orritan ateratzen du, itsasteko."
 
 #: app/ui/help_topics.py
 msgid "¿Una copia para entregar? «Números y marca de agua» numera las páginas y le pone «COPIA» en diagonal."

@@ -720,6 +720,10 @@ msgstr "1 place changed."
 msgid "1 versión anterior guardada dentro"
 msgstr "1 previous version kept inside"
 
+#: app/ui/poster_box.py
+msgid "100 % es el tamaño real; 200 %, el doble de ancho"
+msgstr "100 % is the actual size; 200 %, twice as wide"
+
 #: app/ui/page_box.py
 msgid "3.2"
 msgstr "3.2"
@@ -1219,6 +1223,10 @@ msgstr "Sole director, manager…"
 msgid "Adobe Acrobat Reader es gratuito."
 msgstr "Adobe Acrobat Reader is free."
 
+#: app/ui/poster_box.py
+msgid "Agrandar o encoger"
+msgstr "Enlarge or shrink"
+
 #: app/ui/keys_tab.py
 msgid "Ahora es de «{0}»: si la pones aquí, se le quita."
 msgstr "It now belongs to “{0}”: if you put it here, it is taken from there."
@@ -1453,6 +1461,14 @@ msgstr "Light yellow"
 #: app/ui/margin_dialog.py
 msgid "Ancho (8 cm)"
 msgstr "Wide (8 cm)"
+
+#: app/ui/poster_box.py
+msgid "Ancho del póster"
+msgstr "Width of the poster"
+
+#: app/ui/poster_box.py
+msgid "Ancho del póster:"
+msgstr "Width of the poster:"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -1779,6 +1795,10 @@ msgstr "It will look like this:"
 #: app/ui/organize_dialogs.py
 msgid "Así sale una sola parte igual que el original."
 msgstr "This way a single part comes out the same as the original."
+
+#: app/ui/poster_box.py
+msgid "Así se reparte la página {0}"
+msgstr "This is how page {0} is shared out"
 
 #: app/ui/help_topics.py
 msgid "atajos teclado tecla combinación"
@@ -2363,6 +2383,10 @@ msgid "Cada foto será una página. Si las esquinas no están sobre las de la ho
 msgstr "Each photo will be a page. If the corners are not on those of the sheet, drag them. On the right you see how it will look."
 
 #: app/ui/help_topics.py
+msgid "Cada hoja lleva abajo su número, su fila y su columna. Si no quieres nada en los bordes, quita «Marcas para cortar y el número de cada hoja»."
+msgstr "Each sheet has its number, row and column at the bottom. If you do not want anything on the edges, untick “Marks for cutting and the number of each sheet”."
+
+#: app/ui/help_topics.py
 msgid "Cada imagen es una hoja A4 con la foto entera."
 msgstr "Each image is an A4 sheet with the whole photo."
 
@@ -2761,6 +2785,15 @@ msgstr "Folder:"
 #: app/ui/library_window.py
 msgid "Carpeta: {0}"
 msgstr "Folder: {0}"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "cartel mural plano mapa grande a3 a2 a1 a0 varias hojas pegar trozos mosaico ampliar tamaño real"
+msgstr "poster banner wall plan blueprint map large a3 a2 a1 a0 several sheets glue pieces tile tiling enlarge actual size"
+
+#: app/ui/help_topics.py
+msgid "cartel mural plano mapa grande a3 a2 a1 a0 varias hojas pegar trozos mosaico ampliar tamaño real escala solape marcas de corte"
+msgstr "poster banner wall plan blueprint map large a3 a2 a1 a0 several sheets glue pieces tile tiling enlarge actual size scale overlap crop marks"
 
 #: app/ui/form_bar.py
 #: app/ui/form_designer.py
@@ -3161,6 +3194,10 @@ msgstr "With the highlighter, underline or strikethrough in hand you mark words 
 #: app/ui/help_topics.py
 msgid "Con el teclado: F2 cambia el nombre, Supr quita el apartado y Alt+flechas lo mueven."
 msgstr "With the keyboard: F2 renames, Delete removes the section and Alt+arrows move it."
+
+#: app/ui/poster_box.py
+msgid "Con este ancho"
+msgstr "With this width"
 
 #: app/ui/help_topics.py
 msgid "Con F1 sobre una función de la lista, ves cómo se usa."
@@ -3833,6 +3870,14 @@ msgstr "Data put in. Fields filled in: {0}. Ctrl+Z undoes it."
 #: app/ui/my_data_dialog.py
 msgid "dd/mm/aaaa"
 msgstr "dd/mm/yyyy"
+
+#: app/ui/poster_box.py
+msgid "de alto"
+msgstr "down"
+
+#: app/ui/poster_box.py
+msgid "de ancho  ×"
+msgstr "across  ×"
 
 #: app/ui/settings_dialog.py
 msgid "De cada &documento se conservan:"
@@ -4877,6 +4922,14 @@ msgstr "The program closed before it could save. These documents had unsaved cha
 msgid "El puntero se pega solo a las esquinas y a las líneas del plano. Con Ctrl va libre, y se apaga del todo en «Ajustarse a las líneas del plano». Con Mayús sale recto."
 msgstr "The pointer sticks by itself to the corners and lines of the plan. With Ctrl it goes free, and you can switch it off altogether in “Stick to the lines of the plan”. With Shift it comes out straight."
 
+#: app/ui/poster_box.py
+msgid "El póster mide {0} × {1} cm, al {2} % de su tamaño."
+msgstr "The poster measures {0} × {1} cm, at {2} % of its size."
+
+#: app/ui/print_dialog.py
+msgid "El póster saldría en demasiadas hojas: hazlo más pequeño."
+msgstr "The poster would take too many sheets: make it smaller."
+
 #: app/ui/main_window.py
 msgid "El resumen no puede ocupar el lugar del documento."
 msgstr "The summary cannot take the place of the document."
@@ -4884,6 +4937,10 @@ msgstr "The summary cannot take the place of the document."
 #: app/ui/help_topics.py
 msgid "El sello solo se guarda en este ordenador, nunca se envía."
 msgstr "The stamp is only kept on this computer, it is never sent."
+
+#: app/ui/poster_box.py
+msgid "El tamaño real del documento"
+msgstr "The actual size of the document"
 
 #: app/ui/about_dialog.py
 msgid "El texto completo de cada licencia"
@@ -5629,6 +5686,10 @@ msgstr "In “Pages” you can put all of them, the one you are looking at or so
 #: app/ui/help_topics.py
 msgid "En «Rellenar y firmar», en la flecha de «Rellenar campos», elige «Vaciar el formulario» (también está en Editar → Formulario y con el botón derecho sobre un campo)."
 msgstr "In “Fill and Sign”, in the arrow of “Fill in fields”, choose “Clear the form” (it is also in Edit → Form and with the right button on a field)."
+
+#: app/ui/help_topics.py
+msgid "En «Tamaño del póster» di cuántas hojas quieres. También puede salir a su tamaño real, con el ancho en centímetros que escribas o agrandado."
+msgstr "In “Size of the poster” say how many sheets you want. It can also come out at its actual size, with the width in centimetres you type, or enlarged."
 
 #: app/ui/main_window.py
 msgid "En «{0}» has quitado algo hecho con otro programa que es demasiado grande para guardar una copia. Si guardas, Deshacer ya no podrá devolverlo (seguirá en Archivo → Versiones anteriores).\n\nSi no estás seguro, guarda una copia."
@@ -7624,9 +7685,21 @@ msgstr "Favourite tools"
 msgid "Hoja añadida después de la página {0}. Deshacer (Ctrl+Z) la quita."
 msgstr "Sheet added after page {0}. Undo (Ctrl+Z) removes it."
 
+#: app/ui/poster_box.py
+msgid "Hojas de alto"
+msgstr "Sheets down"
+
+#: app/ui/poster_box.py
+msgid "Hojas de ancho"
+msgstr "Sheets across"
+
 #: app/ui/scan_dialog.py
 msgid "Hojas desde"
 msgstr "Sheets from"
+
+#: app/ui/poster_box.py
+msgid "Hojas:"
+msgstr "Sheets:"
 
 #: app/ui/when.py
 msgid "hoy a las {0}"
@@ -7726,6 +7799,10 @@ msgid "Imprimiendo"
 msgstr "Printing"
 
 #: app/ui/main_window.py
+msgid "Imprimiendo hoja {0} de {1}…"
+msgstr "Printing sheet {0} of {1}…"
+
+#: app/ui/main_window.py
 msgid "Imprimiendo página {0} de {1}…"
 msgstr "Printing page {0} of {1}…"
 
@@ -7741,8 +7818,22 @@ msgid "Imprimir el documento o unas páginas"
 msgstr "Print the document or some pages"
 
 #: app/ui/everyday.py
+msgid "imprimir en grande; imprimir un cartel; imprimir un plano en varias hojas; imprimir un a3 en dos a4; hacer un mural; partir una página en varias hojas"
+msgstr "print large; print a poster; print a plan on several sheets; print an a3 on two a4; tile printing; split a page over several sheets"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Imprimir en póster"
+msgstr "Print as a poster"
+
+#: app/ui/everyday.py
 msgid "imprimir pdf; imprimir folleto; imprimir a doble cara; imprimir por las dos caras; imprimir dos páginas por hoja; varias páginas por hoja; imprimir en blanco y negro; sacar por la impresora"
 msgstr "print pdf; print booklet; print double sided; print both sides; two pages per sheet; several pages per sheet; print in black and white"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Imprimir una página grande (un plano, un cartel) en varias hojas para pegarlas"
+msgstr "Print a large page (a plan, a poster) on several sheets to glue together"
 
 #: app/ui/properties_dialog.py
 msgid "Imprimir:"
@@ -8740,6 +8831,14 @@ msgstr "What you open is a copy: if you change it, the PDF does not change. To c
 msgid "Lo que acabas de medir: {0} {1}."
 msgstr "What you have just measured: {0} {1}."
 
+#: app/ui/help_topics.py
+msgid "Lo que cada hoja repite de la de al lado (la franja azul) sirve para pegarlas. Cambia cuánto en «Se repite para pegar»."
+msgstr "What each sheet repeats of the one beside it (the blue strip) is for gluing them. Change how much in “Repeated for gluing”."
+
+#: app/ui/poster_box.py
+msgid "Lo que cada hoja repite de la de al lado, para pegar una encima de otra"
+msgstr "What each sheet repeats of the one beside it, to glue one on top of the other"
+
 #: app/ui/settings_dialog.py
 msgid "Lo que dejas sin guardar al cerrar sigue en Archivo → Recuperar cambios descartados durante este tiempo."
 msgstr "What you leave unsaved when closing stays in File → Recover discarded changes for this time."
@@ -8779,6 +8878,10 @@ msgstr "How long it really is"
 #: app/ui/help_topics.py
 msgid "Lo que no se puede cambiar (una foto que se lee mal, una casilla sin sitio) se queda como estaba, y te dice en qué página está."
 msgstr "What cannot be changed (a picture that is hard to read, a box with no room) stays as it was, and it tells you which page it is on."
+
+#: app/ui/poster_box.py
+msgid "Lo que quepa en estas hojas"
+msgstr "As big as fits on these sheets"
 
 #: app/ui/signature_dialog.py
 msgid "Lo que se escribe"
@@ -9075,6 +9178,10 @@ msgstr "mark text; highlight text; highlight in yellow; highlighter; paint text;
 msgid "Marcas"
 msgstr "Marks"
 
+#: app/ui/poster_box.py
+msgid "Marcas para cortar y el número de cada hoja"
+msgstr "Marks for cutting and the number of each sheet"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Marcas rápidas: ✓, ✗, fecha, «Recibido», sellos propios y de empresa"
@@ -9283,6 +9390,10 @@ msgstr "Thumbnails of the pages"
 #: app/ui/prepare_dialog.py
 msgid "miniaturas guardadas"
 msgstr "saved thumbnails"
+
+#: app/ui/help_topics.py
+msgid "Mira a la derecha cómo se reparte y pulsa «Imprimir»."
+msgstr "See on the right how it is shared out and press “Print”."
 
 #: app/ui/library_window.py
 msgid "Mirando los documentos…"
@@ -10699,8 +10810,8 @@ msgid "Papel en tono cálido (sepia) para leer muchas horas; no cambia el archiv
 msgstr "Warm-toned (sepia) paper for reading for hours; it does not change the file"
 
 #: app/ui/help_topics.py
-msgid "papel impresora pares impares folleto libro varias por hoja inverso dos caras"
-msgstr "paper printer even odd booklet book several per sheet reverse two sides"
+msgid "papel impresora pares impares folleto libro varias por hoja inverso dos caras poster"
+msgstr "paper printer even odd booklet book several per sheet reverse two sides poster"
 
 #: app/ui/help_topics.py
 msgid "Papiro lee con las voces de tu ordenador; se pueden añadir más, gratis, de otros idiomas."
@@ -10982,6 +11093,10 @@ msgstr "Looks like an account, but its digits do not match"
 #: app/ui/data_panel.py
 msgid "Parece una tarjeta, pero sus números no cuadran"
 msgstr "Looks like a card, but its digits do not match"
+
+#: app/ui/poster_box.py
+msgid "Parte que se repite para pegar"
+msgstr "Part repeated for gluing"
 
 #: app/ui/organize_dialogs.py
 msgid "Partir"
@@ -12034,6 +12149,10 @@ msgstr "Page"
 msgid "página"
 msgstr "page"
 
+#: app/ui/poster_box.py
+msgid "Página anterior"
+msgstr "Previous page"
+
 #: app/ui/help_topics.py
 msgid "página en blanco rayas cuadros esquema"
 msgstr "blank page lines squares diagram"
@@ -12050,6 +12169,10 @@ msgstr "Page or section"
 #: app/ui/help_topics.py
 msgid "página rayas cuadrícula"
 msgstr "page lines grid"
+
+#: app/ui/poster_box.py
+msgid "Página siguiente"
+msgstr "Next page"
 
 #: app/core/excel_export.py
 #: app/ui/compare_window.py
@@ -12076,6 +12199,10 @@ msgstr "Page {0} of {1}"
 #: app/ui/main_window.py
 msgid "Página {0} de {1}…"
 msgstr "Page {0} of {1}…"
+
+#: app/ui/print_run.py
+msgid "Página {0} · Fila {1}, columna {2} · Hoja {3} de {4}"
+msgstr "Page {0} · Row {1}, column {2} · Sheet {3} of {4}"
 
 #: app/ui/text_only.py
 msgid "Página {0}: es una imagen, no tiene texto"
@@ -12214,6 +12341,10 @@ msgstr "Paragraphs"
 #: app/ui/help_topics.py
 msgid "Pártelas antes de «Reconocer texto»: lee mejor cada página por separado."
 msgstr "Split them before “Recognize text”: it reads each page better on its own."
+
+#: app/ui/print_dialog.py
+msgid "Póster (una página en varias hojas)"
+msgstr "Poster (one page on several sheets)"
 
 #: app/ui/everyday.py
 msgid "que baje solo; que pase solo; leer sin tocar el ratón; bajar la página solo"
@@ -12631,6 +12762,18 @@ msgstr "Recognition cancelled."
 #: app/ui/main_window.py
 msgid "Reconocimiento cancelado. Las {0} páginas ya leídas tienen su texto."
 msgstr "Recognition cancelled. The {0} pages already read have their text."
+
+#: app/ui/poster_box.py
+msgid "Recorta el borde de arriba y el de la izquierda de cada hoja y pégala encima de la franja azul de la anterior."
+msgstr "Cut off the top and left edges of each sheet and glue it over the blue strip of the one before it."
+
+#: app/ui/help_topics.py
+msgid "Recorta el borde de arriba y el de la izquierda de cada hoja, por las marcas, y pégala encima de la anterior."
+msgstr "Cut off the top and left edges of each sheet, along the marks, and glue it over the one before it."
+
+#: app/ui/poster_box.py
+msgid "Recorta los bordes blancos y pega las hojas una al lado de otra."
+msgstr "Cut off the white edges and glue the sheets side by side."
 
 #: app/ui/main_window.py
 msgid "Recortando…"
@@ -13063,6 +13206,10 @@ msgstr "take out one page; save only one page; save a single page; separate page
 msgid "Saldrán {0} documentos."
 msgstr "{0} documents will come out."
 
+#: app/ui/poster_box.py
+msgid "Saldrían {0} hojas de esa página, y el máximo es {1}."
+msgstr "That page would take {0} sheets, and the most is {1}."
+
 #: app/ui/help_topics.py
 msgid "Sale con el mismo color y la misma opacidad que «Subrayar»."
 msgstr "It has the same colour and opacity as “Underline”."
@@ -13346,6 +13493,10 @@ msgstr "It was stopped before the end; the others have not been done."
 msgid "Se paró antes de terminar; los demás no se han tocado."
 msgstr "It stopped before finishing; the others have not been touched."
 
+#: app/ui/help_topics.py
+msgid "Se pone de pie o tumbado solo, como salga más grande o con menos hojas."
+msgstr "The paper is turned upright or sideways by itself, whichever gives a bigger poster or fewer sheets."
+
 #: app/ui/page_marks_dialog.py
 msgid "Se pone lo mismo en todos los documentos, cada uno en su copia. Se ve igual en cualquier programa, también al imprimir."
 msgstr "The same is put on every document, each one in its copy. It looks the same in any program, also when printed."
@@ -13369,6 +13520,10 @@ msgstr "Your underlines, notes, texts and drawings are removed ({0})."
 #: app/ui/clean_dialog.py
 msgid "Se quitan tus subrayados, notas, textos, dibujos y marcadores ({0})."
 msgstr "Your underlines, notes, texts, drawings and bookmarks are removed ({0})."
+
+#: app/ui/poster_box.py
+msgid "Se repite para pegar:"
+msgstr "Repeated for gluing:"
 
 #: app/ui/help_topics.py
 msgid "Se traduce al idioma del programa; puedes elegir otro en «A»."
@@ -14294,6 +14449,14 @@ msgstr "Size of the document, as a percentage"
 msgid "Tamaño del papel"
 msgstr "Paper size"
 
+#: app/ui/poster_box.py
+msgid "Tamaño del póster"
+msgstr "Size of the poster"
+
+#: app/ui/poster_box.py
+msgid "Tamaño del póster:"
+msgstr "Size of the poster:"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
@@ -14381,6 +14544,14 @@ msgstr "It also goes back after going to a section, a page, a bookmark or a sear
 #: app/ui/help_topics.py
 msgid "tampón cuño logo membrete"
 msgstr "rubber stamp seal logo letterhead"
+
+#: app/ui/poster_box.py
+msgid "Tanto por ciento"
+msgstr "Percentage"
+
+#: app/ui/poster_box.py
+msgid "Tanto por ciento:"
+msgstr "Percentage:"
 
 #: app/ui/data_panel.py
 msgid "Tapado 1 sitio. Guarda para que quede borrado en el archivo."
@@ -15006,6 +15177,10 @@ msgstr "A filled-in PDF for each row of an Excel table: letters, forms, receipts
 msgid "Un PDF/A no puede llevar archivos adjuntos."
 msgstr "A PDF/A cannot have attached files."
 
+#: app/ui/help_topics.py
+msgid "Un plano A2 sale en cuatro hojas A4 un poco más pequeño, por los márgenes de la impresora. Para medir sobre el papel, elige «El tamaño real del documento»."
+msgstr "An A2 plan comes out on four A4 sheets a little smaller, because of the margins of the printer. To measure on the paper, choose “The actual size of the document”."
+
 #: app/ui/paragraph_editor.py
 msgid "Un poco juntas"
 msgstr "A bit closer"
@@ -15280,8 +15455,8 @@ msgid "Valor al marcarla"
 msgstr "Value when ticked"
 
 #: app/ui/print_dialog.py
-msgid "Varias páginas en cada cara del papel, más pequeñas. «Folleto» pone dos por cara en el orden justo para doblar las hojas como un libro"
-msgstr "Several pages on each side of the paper, smaller. “Booklet” puts two per side in the right order to fold the sheets like a book"
+msgid "Varias páginas en cada cara del papel, más pequeñas. «Folleto» pone dos por cara en el orden justo para doblar las hojas como un libro. «Póster» hace lo contrario: reparte una página grande en varias hojas para pegarlas"
+msgstr "Several pages on each side of the paper, smaller. “Booklet” puts two per side in the right order to fold the sheets like a book. “Poster” does the opposite: it shares a large page out over several sheets to glue together"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -15297,6 +15472,10 @@ msgstr "several open documents"
 #: app/ui/help_topics.py
 msgid "Ve a la pestaña del otro documento, elige dónde y pulsa «Pegar páginas» (o Ctrl+V en las miniaturas): quedan detrás de la página elegida."
 msgstr "Go to the tab of the other document, choose where and press “Paste pages” (or Ctrl+V in the thumbnails): they go after the chosen page."
+
+#: app/ui/help_topics.py
+msgid "Ve a la página y elige «Imprimir en póster» (en la flecha de «Imprimir», en Leer, o en el menú Archivo)."
+msgstr "Go to the page and choose “Print as a poster” (in the arrow of “Print”, in Read, or in the File menu)."
 
 #: app/ui/side_by_side.py
 msgid "Ve al sitio al que quieres enlazar «{0}» y pulsa «Enlazar aquí»."
@@ -15937,6 +16116,10 @@ msgstr "{0} copied. Paste them with “Paste pages”, here or in another tab."
 msgid "{0} de las {1} páginas de este documento están escaneadas (son imágenes, sin texto)."
 msgstr "{0} of the {1} pages of this document are scanned (they are images, without text)."
 
+#: app/ui/poster_box.py
+msgid "{0} de pie"
+msgstr "{0} upright"
+
 #: app/ui/compare_window.py
 msgid "{0} diferencias: {1}."
 msgstr "{0} differences: {1}."
@@ -15996,6 +16179,18 @@ msgstr "{0} h"
 #: app/ui/word_count_dialog.py
 msgid "{0} h {1} min"
 msgstr "{0} h {1} min"
+
+#: app/ui/poster_box.py
+msgid "{0} hoja {1}."
+msgstr "{0} sheet of {1}."
+
+#: app/ui/main_window.py
+msgid "{0} hojas enviadas a la impresora."
+msgstr "{0} sheets sent to the printer."
+
+#: app/ui/poster_box.py
+msgid "{0} hojas {1}: {2} de ancho y {3} de alto."
+msgstr "{0} sheets of {1}: {2} across and {3} down."
 
 #: app/ui/main_window.py
 msgid "{0} imágenes guardadas en «{1}»."
@@ -16080,6 +16275,10 @@ msgstr "{0} places have no column with their name: choose it yourself. Those you
 #: app/ui/data_panel.py
 msgid "{0} sitios · pág. {1}"
 msgstr "{0} places · p. {1}"
+
+#: app/ui/poster_box.py
+msgid "{0} tumbadas"
+msgstr "{0} sideways"
 
 #: app/ui/settings_dialog.py
 msgid "{0} versiones"
@@ -16260,6 +16459,10 @@ msgstr "“Try it” stops creating and lets you fill it in to see how it looks;
 #: app/ui/help_topics.py
 msgid "«Páginas por hoja» pone 2, 4, 6, 9 o 16 páginas en cada cara, más pequeñas, para gastar menos papel con los apuntes."
 msgstr "“Pages per sheet” puts 2, 4, 6, 9 or 16 pages on each side, smaller, to use less paper with your notes."
+
+#: app/ui/help_topics.py
+msgid "«Póster» reparte una página grande en varias hojas. Está también en «Imprimir en póster»."
+msgstr "“Poster” shares a large page out over several sheets. It is also in “Print as a poster”."
 
 #: app/ui/help_topics.py
 msgid "«Quitar los que hay» quita los números, el encabezado, el pie y la marca de agua puestos con este programa. Los que traía el documento de otro programa no se tocan."
@@ -16624,6 +16827,10 @@ msgstr "A book scanned open? “Split double pages” leaves each page on its ow
 #: app/ui/help_topics.py
 msgid "¿Un PDF largo sin índice? Selecciona cada título, pulsa «Añadir apartado» y le haces uno."
 msgstr "A long PDF with no contents? Select each title, press “Add section” and make them."
+
+#: app/ui/help_topics.py
+msgid "¿Un plano o un cartel y solo tienes impresora de A4? «Imprimir en póster» lo saca en varias hojas para pegarlas."
+msgstr "A plan or a poster and only an A4 printer? “Print as a poster” puts it on several sheets to glue together."
 
 #: app/ui/help_topics.py
 msgid "¿Una copia para entregar? «Números y marca de agua» numera las páginas y le pone «COPIA» en diagonal."

@@ -7,9 +7,9 @@ from PySide6.QtPrintSupport import QPrinter
 
 from app.core import render_service
 from app.core.document import PdfDocument
-from app.core.printing import Scaling
+from app.core.printing import Poster, Scaling, plan_poster
 from app.ui.pdf_view import PdfView
-from app.ui.print_run import PrintRun
+from app.ui.print_run import PrintRun, printable_areas
 
 
 @pytest.fixture
@@ -208,3 +208,85 @@ def test_a_booklet_puts_the_last_page_beside_the_first(view, tmp_path, wait_unti
         # Side one: page 4 on the left, page 1 on the right; side two: 2 and 3.
         assert [darkest_quarter(printed[0], 0), darkest_quarter(printed[0], 1)] == [3, 0]
         assert [darkest_quarter(printed[1], 0), darkest_quarter(printed[1], 1)] == [1, 2]
+
+
+# ---- a poster ----
+
+
+def test_a_poster_put_together_is_the_page_again(view, tmp_path, wait_until):
+    """The sheets, cut and laid one over another, give the page as it was."""
+    source = tmp_path / "plano.pdf"
+    with pymupdf.open() as doc:
+        page = doc.new_page(width=1191, height=1684)  # an A2
+        page.draw_circle((595, 842), 500, color=(0, 0, 0), width=20)
+        page.draw_line((0, 0), (1191, 1684), color=(0, 0, 0), width=14)
+        doc.save(source)
+    view.set_document(PdfDocument(source))
+    out = tmp_path / "impreso.pdf"
+    printer = file_printer(out)
+    upright, sideways = printable_areas(printer)
+    run = PrintRun(view, printer, [0], poster=Poster())
+    (failed, cancelled), steps = run_to_the_end(run, wait_until)
+    assert (failed, cancelled, steps[-1]) == ([], False, (4, 4))
+    plan = plan_poster(1191, 1684, upright, sideways, Poster())
+    dpi = 36
+    with pymupdf.open(out) as printed, pymupdf.open(source) as original:
+        assert printed.page_count == 4
+        assert "Hoja 2 de 4" in printed[1].get_text() or printed[1].get_drawings()
+        # From the paper's corner to the drawing, in the middle of each side.
+        left = (595 - upright[0]) / 2 + plan.edge
+        top = (842 - upright[1]) / 2 + plan.edge
+        for sheet, page in zip(plan.sheets, printed, strict=True):
+            piece = pymupdf.Rect(sheet.left, sheet.top, sheet.right, sheet.bottom)
+            zoom = pymupdf.Matrix(dpi / 72 * plan.scale, dpi / 72 * plan.scale)
+            wanted = original[0].get_pixmap(matrix=zoom, clip=piece, colorspace=pymupdf.csGRAY)
+            drawn = pymupdf.Rect(
+                left,
+                top,
+                left + piece.width * plan.scale,
+                top + piece.height * plan.scale,
+            )
+            got = page.get_pixmap(dpi=dpi, clip=drawn, colorspace=pymupdf.csGRAY)
+            width, height = min(wanted.width, got.width), min(wanted.height, got.height)
+            assert abs(wanted.width - got.width) <= 1 and abs(wanted.height - got.height) <= 1
+            different = sum(
+                (wanted.pixel(x, y)[0] < 128) != (got.pixel(x, y)[0] < 128)
+                for x in range(0, width, 2)
+                for y in range(0, height, 2)
+            )
+            assert different < width * height / 4 * 0.03
+
+
+def test_the_sheets_of_a_poster_go_the_way_each_page_needs(view, tmp_path, wait_until):
+    source = tmp_path / "mixto.pdf"
+    with pymupdf.open() as doc:
+        doc.new_page(width=1191, height=1684).insert_text((72, 100), "De pie", fontsize=40)
+        doc.new_page(width=1684, height=1191).insert_text((72, 100), "Tumbada", fontsize=40)
+        doc.save(source)
+    view.set_document(PdfDocument(source))
+    out = tmp_path / "impreso.pdf"
+    run_to_the_end(PrintRun(view, file_printer(out), [0, 1], poster=Poster()), wait_until)
+    with pymupdf.open(out) as printed:
+        assert [page.rect.width > page.rect.height for page in printed] == [False] * 4 + [True] * 4
+
+
+def test_a_damaged_page_of_a_poster_is_left_out(view, sample, tmp_path, wait_until, monkeypatch):
+    monkeypatch.setenv(render_service.TEST_CRASH_PAGES, "1")
+    view.set_document(PdfDocument(sample("boe.pdf")))
+    out = tmp_path / "impreso.pdf"
+    run = PrintRun(view, file_printer(out), [0, 1, 2], poster=Poster(columns=1, rows=2))
+    (failed, cancelled), steps = run_to_the_end(run, wait_until)
+    assert (failed, cancelled) == ([1], False) and steps[-1][0] == run.total
+    with pymupdf.open(out) as printed:
+        assert printed.page_count == run.total * 2 // 3
+
+
+def test_a_poster_can_be_cancelled(view, sample, tmp_path, wait_until):
+    view.set_document(PdfDocument(sample("largo.pdf")))
+    run = PrintRun(view, file_printer(tmp_path / "impreso.pdf"), list(range(300)), poster=Poster())
+    ended = []
+    run.finished.connect(lambda failed, cancelled: ended.append(cancelled))
+    run.progress.connect(lambda done, total: run.cancel() if done == 2 else None)
+    assert run.start()
+    wait_until(lambda: ended)
+    assert ended == [True]

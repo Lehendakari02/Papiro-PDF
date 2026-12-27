@@ -280,6 +280,14 @@ FEATURES: list[Feature] = [
     ),
     _f("print", READ, "Imprimir", "Imprimir el documento o unas páginas", "impresora papel"),
     _f(
+        "print_poster",
+        READ,
+        "Imprimir en póster",
+        "Imprimir una página grande (un plano, un cartel) en varias hojas para pegarlas",
+        "cartel mural plano mapa grande a3 a2 a1 a0 varias hojas pegar trozos mosaico ampliar "
+        "tamaño real",
+    ),
+    _f(
         "email",
         READ,
         "Enviar por correo",
@@ -963,6 +971,7 @@ IN_MENU = {
     "squiggly": "underline",
     "callout": "text_box",
     "measure": "shapes",
+    "print_poster": "print",
     "edit_images": "edit_text",
     "edit_shapes": "edit_text",
     "replace": "edit_text",
