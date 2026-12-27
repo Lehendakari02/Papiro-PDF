@@ -44,7 +44,7 @@ from app.core.commands import (
 from app.core.crop import crop_boxes
 from app.core.doc_links import page_doc_links
 from app.core.drawing import PageDrawing, page_drawings
-from app.core.forms import page_fields
+from app.core.forms import page_fields, without_sign_flags
 from app.core.journal import write_seal
 from app.core.measures import page_scales
 from app.core.notes import PageNote, box_marks_for_selection, page_notes
@@ -212,13 +212,14 @@ def render_page(
         left, top, right, bottom = tile
         piece = pymupdf.Rect(whole.x0 + left, whole.y0 + top, whole.x0 + right, whole.y0 + bottom)
         clip = (piece & pymupdf.Rect(whole)) * ~matrix
-    if isinstance(annotations, tuple):
-        with _hidden(doc, page, annotations):
+    with without_sign_flags(doc, page):
+        if isinstance(annotations, tuple):
+            with _hidden(doc, page, annotations):
+                pixmap = page.get_pixmap(matrix=matrix, alpha=False, clip=clip)
+        elif annotations:
             pixmap = page.get_pixmap(matrix=matrix, alpha=False, clip=clip)
-    elif annotations:
-        pixmap = page.get_pixmap(matrix=matrix, alpha=False, clip=clip)
-    else:
-        pixmap = _clean_pixmap(page, matrix, clip)
+        else:
+            pixmap = _clean_pixmap(page, matrix, clip)
     return RenderedPage(
         page=page_index,
         zoom=zoom,
@@ -266,7 +267,8 @@ def render_in_strips(
         zoom *= (MAX_PIXELS_PER_PAGE / pixels) ** 0.5
     matrix = pymupdf.Matrix(zoom, zoom).prerotate(rotation % 360)
     whole = (page.rect * matrix).irect
-    drawn = page.get_displaylist()
+    with without_sign_flags(doc, page):
+        drawn = page.get_displaylist()
     back = ~matrix
     pieces = []
     for number in range(STRIPS):

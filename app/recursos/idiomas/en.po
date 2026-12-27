@@ -11400,6 +11400,10 @@ msgstr "To translate {0} → {1} it has to be downloaded once ({2}). After that,
 msgid "Para un correo o una web que no admite archivos más grandes. En cada parte van todas las páginas que caben."
 msgstr "For an email or a website that does not accept larger files. Each part gets as many pages as fit."
 
+#: app/ui/help_topics.py
+msgid "Para un DNI, un código postal o una cuenta, marca «Una casilla para cada letra» en los datos del campo y di cuántas son."
+msgstr "For an ID number, a postcode or an account, tick “A cell for each letter” in the field's details and say how many there are."
+
 #: app/ui/organize_dialogs.py
 msgid "Para un escáner que solo lee una cara: escanea las de delante, da la vuelta al montón y escanea las de detrás en el mismo documento."
 msgstr "For a scanner that reads only one side: scan the fronts, turn the pile over and scan the backs in the same document."
@@ -15691,6 +15695,10 @@ msgstr "A te&xt"
 #: app/ui/help_topics.py
 msgid "Un texto en un recuadro, con una flecha que señala lo que comenta"
 msgstr "A text in a box, with an arrow pointing at what it comments on"
+
+#: app/ui/field_dialog.py
+msgid "Una &casilla para cada letra (DNI, código postal…)"
+msgstr "A &cell for each letter (ID, postcode…)"
 
 #: app/ui/form_bar.py
 msgid "Una caja para escribir"

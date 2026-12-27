@@ -14,6 +14,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from app.core.combine import CombineError, Source, _open, free_name, safe_name
+from app.core.forms import without_sign_flags
 from app.core.i18n import tr
 
 PNG = "png"
@@ -84,9 +85,10 @@ def export_images(
             _check(progress, done, len(pages))
             page = doc[number]
             zoom = _zoom(page, resolution)
-            pix = page.get_pixmap(
-                matrix=pymupdf.Matrix(zoom, zoom), alpha=False, annots=annotations
-            )
+            with without_sign_flags(doc, page):
+                pix = page.get_pixmap(
+                    matrix=pymupdf.Matrix(zoom, zoom), alpha=False, annots=annotations
+                )
             pix.set_dpi(round(resolution), round(resolution))
             target = free_name(Path(target))
             temporary = target.with_name(f".{target.name}.tmp")

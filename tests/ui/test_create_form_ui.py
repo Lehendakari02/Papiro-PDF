@@ -219,3 +219,14 @@ def test_the_settings_have_their_tab(window):
     dialog.date_format_box.setCurrentIndex(2)
     dialog.date_format_box.activated.emit(2)
     assert design.date_format_wanted(window.settings) == "yyyy-mm-dd"
+
+
+def test_cells_for_each_letter_say_how_many(qt_app):
+    spec = design.FieldSpec(design.TEXT, "DNI", (0, 0, 100, 20), multiline=True, border=False)
+    dialog = FieldDialog(spec, {"DNI"}, [], {design.TEXT: "Texto"})
+    dialog.taken = set()
+    dialog.comb_box.setChecked(True)
+    answer = dialog.answer()
+    assert answer.comb and answer.max_length == 9 and answer.border and not answer.multiline
+    dialog.length_box.setValue(0)  # without a number there are no cells
+    assert not dialog.answer().comb
