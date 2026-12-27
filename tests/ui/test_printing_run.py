@@ -7,9 +7,11 @@ from PySide6.QtPrintSupport import QPrinter
 
 from app.core import render_service
 from app.core.document import PdfDocument
-from app.core.printing import Poster, Scaling, plan_poster
+from app.core.printing import Layout, PaperWay, Poster, Scaling, plan_poster
 from app.ui.pdf_view import PdfView
-from app.ui.print_run import PrintRun, printable_areas
+from app.ui.print_run import PrintRun
+from app.ui.printer_papers import paper_in
+from app.ui.sheet_preview import SheetPreview
 
 
 @pytest.fixture
@@ -224,18 +226,18 @@ def test_a_poster_put_together_is_the_page_again(view, tmp_path, wait_until):
     view.set_document(PdfDocument(source))
     out = tmp_path / "impreso.pdf"
     printer = file_printer(out)
-    upright, sideways = printable_areas(printer)
+    paper = paper_in(printer)
     run = PrintRun(view, printer, [0], poster=Poster())
     (failed, cancelled), steps = run_to_the_end(run, wait_until)
     assert (failed, cancelled, steps[-1]) == ([], False, (4, 4))
-    plan = plan_poster(1191, 1684, upright, sideways, Poster())
+    plan = plan_poster(1191, 1684, paper.upright, paper.sideways, Poster())
     dpi = 36
     with pymupdf.open(out) as printed, pymupdf.open(source) as original:
         assert printed.page_count == 4
         assert "Hoja 2 de 4" in printed[1].get_text() or printed[1].get_drawings()
         # From the paper's corner to the drawing, in the middle of each side.
-        left = (595 - upright[0]) / 2 + plan.edge
-        top = (842 - upright[1]) / 2 + plan.edge
+        left = (595 - paper.upright[0]) / 2 + plan.edge
+        top = (842 - paper.upright[1]) / 2 + plan.edge
         for sheet, page in zip(plan.sheets, printed, strict=True):
             piece = pymupdf.Rect(sheet.left, sheet.top, sheet.right, sheet.bottom)
             zoom = pymupdf.Matrix(dpi / 72 * plan.scale, dpi / 72 * plan.scale)
@@ -290,3 +292,60 @@ def test_a_poster_can_be_cancelled(view, sample, tmp_path, wait_until):
     assert run.start()
     wait_until(lambda: ended)
     assert ended == [True]
+
+
+def test_the_size_can_be_a_percentage_or_only_shrunk(view, tmp_path, wait_until):
+    source = tmp_path / "pequeno.pdf"
+    with pymupdf.open() as doc:
+        page = doc.new_page(width=200, height=300)
+        page.draw_rect(page.rect, color=(0, 0, 0), fill=(0, 0, 0))
+        doc.save(source)
+    view.set_document(PdfDocument(source))
+    shares = []
+    for scaling, percent in ((Scaling.SHRINK, 100), (Scaling.PERCENT, 200)):
+        out = tmp_path / f"{scaling.value}.pdf"
+        run = PrintRun(view, file_printer(out), [0], scaling, percent=percent)
+        run_to_the_end(run, wait_until)
+        with pymupdf.open(out) as printed:
+            shares.append(ink(printed[0]))
+    assert 0.05 < shares[0] < 0.2, "it fits: it stays as it is"
+    assert 3.6 < shares[1] / shares[0] < 4.4, "twice as wide and twice as tall"
+
+
+def test_the_paper_goes_the_way_asked(view, sample, tmp_path, wait_until):
+    view.set_document(PdfDocument(sample("largo.pdf")))
+    out = tmp_path / "impreso.pdf"
+    run = PrintRun(view, file_printer(out), [0, 1], way=PaperWay.SIDEWAYS)
+    run_to_the_end(run, wait_until)
+    with pymupdf.open(out) as printed:
+        assert all(page.rect.width > page.rect.height for page in printed)
+
+
+def test_what_the_preview_shows_is_what_comes_out(view, tmp_path, wait_until, qt_app):
+    """The same sums for both: the box of each page on the sheet."""
+    source = tmp_path / "negro.pdf"
+    with pymupdf.open() as doc:
+        for _number in range(3):
+            page = doc.new_page(width=300, height=400)
+            page.draw_rect(page.rect, color=(0, 0, 0), fill=(0, 0, 0))
+        doc.save(source)
+    view.set_document(PdfDocument(source))
+    out = tmp_path / "impreso.pdf"
+    printer = file_printer(out)
+    preview = SheetPreview(view.page_sizes())
+    layout = Layout(per_sheet=2)
+    preview.show_sides([[0, 1], [2]], layout, paper_in(printer), False, False)
+    run_to_the_end(PrintRun(view, printer, [0, 1, 2], per_sheet=2), wait_until)
+    with pymupdf.open(out) as printed:
+        assert printed.page_count == 2
+        sheet = printed[0]
+        assert (round(sheet.rect.width), round(sheet.rect.height)) == (
+            round(preview.picture.paper.width()),
+            round(preview.picture.paper.height()),
+        )
+        places = sorted(info["bbox"] for info in sheet.get_image_info())
+        assert len(places) == 2
+        for place, (_page, box) in zip(places, preview.picture.boxes, strict=True):
+            shown = (box.left(), box.top(), box.right(), box.bottom())
+            assert all(abs(a - b) < 2 for a, b in zip(place, shown, strict=True))
+    preview.deleteLater()

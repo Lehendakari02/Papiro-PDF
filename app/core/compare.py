@@ -13,6 +13,7 @@ a capital, a comma.
 """
 
 import difflib
+import re
 import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
@@ -34,6 +35,10 @@ SHOWN_WORDS = 40
 SLOW_LIMIT = 4_000_000
 
 Rect = tuple[float, float, float, float]
+
+# The number of a clause or an article ("3.", "1.4", "b)", "2.ª"). Taking one out
+# gives its number to the next, so the same number is not the same place.
+_NUMBERING = re.compile(r"(\d+([.\-]\d+)*|[a-zA-Z]|[ivxIVX]+)[.)º:ª\-]*$")
 
 _SAME = str.maketrans(
     {
@@ -198,6 +203,10 @@ def _bisect_tails(pairs, tails, j) -> int:
     return low
 
 
+def _next(words: list[str], index: int) -> str:
+    return words[index + 1] if index + 1 < len(words) else ""
+
+
 def _same_words(a: list[str], b: list[str]) -> list[tuple[int, int, int]]:
     """Blocks of words that are the same in both, as (a start, b start, size).
 
@@ -226,7 +235,11 @@ def _same_words(a: list[str], b: list[str]) -> list[tuple[int, int, int]]:
             word = b[j]
             if word in seen_a and seen_a[word] >= 0:
                 seen_b[word] = -1 if word in seen_b else j
-        pairs = sorted((seen_a[w], j) for w, j in seen_b.items() if j >= 0)
+        pairs = sorted(
+            (seen_a[w], j)
+            for w, j in seen_b.items()
+            if j >= 0 and not (_NUMBERING.match(w) and _next(a, seen_a[w]) != _next(b, j))
+        )
         anchors = _longest_rising(pairs)
         if not anchors:
             if (ahi - alo) * (bhi - blo) <= SLOW_LIMIT:

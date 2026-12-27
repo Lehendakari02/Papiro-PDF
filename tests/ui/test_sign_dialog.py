@@ -73,7 +73,7 @@ def test_without_certificates_the_dialog_offers_a_file(qt_app):
     assert dialog.list.isHidden()
     assert not dialog.sign_button.isEnabled()
     assert ".p12" in dialog.explanation.text()
-    assert dialog.file_button.isEnabled()
+    assert dialog.file_button.isEnabled() and dialog.file_button.isDefault()
 
 
 def test_certificate_file_with_right_and_wrong_password(qt_app, sample):
@@ -358,8 +358,10 @@ def test_the_batch_window_lists_documents_once_and_tells_unsaved_ones(qt_app, tm
     dialog = BatchSignDialog(
         open_documents=[(one, False), (two, True)], page=FIRST, corner=TOP_RIGHT
     )
-    assert not dialog.sign_button.isEnabled()
+    assert not dialog.sign_button.isEnabled() and dialog.sign_button.text() == "Firmar"
+    assert dialog.add_button.isDefault()
     dialog.add_open()
+    assert dialog.sign_button.isDefault()  # Enter goes on
     dialog.add([one, tmp_path / "foto.jpg"])
     assert dialog.paths == [one, two], "each once, only PDFs"
     assert dialog.sign_button.text() == "Firmar 2 documentos"
@@ -536,6 +538,7 @@ def test_sign_and_close_leaves_a_document_that_admits_nothing_else(
     wait_until(lambda: 0 in page.view._notes)
     assert page.view.put_text_box(0, 100, 100, "Tarde")
     wait_until(lambda: page.view.modified)
+    assert "cerrado por su firma" in window.statusBar().currentMessage()  # at once
     assert window._save_warnings(page) == [save_checks.SIGNED]
     before = target.read_bytes()
     assert not window.save_document()

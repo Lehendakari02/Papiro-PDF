@@ -100,3 +100,28 @@ def test_the_received_window_keeps_what_is_chosen(qt_app):
     assert chosen.heading == "Naviera, S.L."
     dialog.numbered.setChecked(False)
     assert not dialog.next_number.isEnabled()
+
+
+def test_what_is_in_hand_is_seen_under_the_mouse(window, sample, tmp_path, wait_until):
+    path = tmp_path / "hoja.pdf"
+    shutil.copy(sample("escaneado.pdf"), path)
+    window.show_problem_dialogs = False
+    assert window.open_document(path)
+    view = window.pdf_view
+    wait_until(lambda: 0 in view.cached_pages())
+    for stamp in (
+        stamps.Stamp(stamps.CHECK),
+        stamps.Stamp(stamps.TODAY),
+        stamps.own_stamp("COPIA", stamps.BLUE),
+    ):
+        window.use_stamp(stamp)
+        view._show_ghost(place(view, 0, 200, 300))
+        page, (x0, y0, x1, y1) = view._ghost
+        assert page == 0 and x0 < 200 < x1 and y0 < 300 < y1, stamp.kind
+    window.put_received()
+    view._show_ghost(place(view, 0, 200, 300))
+    assert view._ghost is not None and window.received.next_number == 1, "only looking"
+    view.put_stamp(view.stamp, 0, 200, 300)
+    assert window.received.next_number == 2 and view._ghost_look is None
+    view.use_stamp(None)
+    assert view._ghost is None

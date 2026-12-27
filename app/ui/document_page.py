@@ -51,6 +51,9 @@ class DocumentPage(QWidget):
         self.mode = Mode.READ  # the work mode this document is used in
         self.last_seen = time.monotonic()  # when it was last on screen (sleeping tabs)
         self.has_layers = False  # said when it was opened
+        # A signature allows no change after it («Firmar y cerrar»): said when
+        # it was opened, and with the first change, before working in vain.
+        self.closed_by_signature = False
         self.view = PdfView()
         self.search_panel = SearchPanel(self.view)
         self.search_panel.setMinimumWidth(SEARCH_PANEL_WIDTH)
@@ -77,6 +80,7 @@ class DocumentPage(QWidget):
         self.data_panel.hide()
         self.search_panel.installEventFilter(self)
         self._side_panel_sized = False
+        self._width_before: int | None = None  # of the side panel, while «Ordenar» widens it
 
         # Offers to recognise the text when the document turns out to be scanned.
         self.ocr_banner = OcrBanner()
@@ -134,6 +138,26 @@ class DocumentPage(QWidget):
             sizes = self.splitter.sizes()
             extra = sizes[0] - SIDE_PANEL_WIDTH
             self.splitter.setSizes([SIDE_PANEL_WIDTH, sizes[1] + extra, *sizes[2:]])
+
+    def widen_side_panel(self, wanted: int) -> None:
+        """Room to see many miniatures at once, as «Ordenar» needs: up to
+        ``wanted``, leaving the document at least a third of the width."""
+        sizes = self.splitter.sizes()
+        room = sizes[0] + sizes[1]
+        width = min(wanted, room * 2 // 3)
+        if width <= sizes[0]:
+            return
+        if self._width_before is None:
+            self._width_before = sizes[0]
+        self.splitter.setSizes([width, room - width, *sizes[2:]])
+
+    def narrow_side_panel(self) -> None:
+        """As it was before ``widen_side_panel``."""
+        before, self._width_before = self._width_before, None
+        if before is None or self.side_panel.isHidden():
+            return
+        sizes = self.splitter.sizes()
+        self.splitter.setSizes([before, sizes[1] + sizes[0] - before, *sizes[2:]])
 
     def eventFilter(self, watched, event) -> bool:  # noqa: N802 (Qt naming)
         if watched is self.search_panel and event.type() == QEvent.Type.Show:

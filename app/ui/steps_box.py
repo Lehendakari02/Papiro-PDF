@@ -233,7 +233,7 @@ class StepsBox(QWidget):
 
     def _fill_lists(self) -> None:
         self.lists_box.clear()
-        self.lists_box.addItem(self.tr("Elige una lista ya hecha o añade los pasos"), None)
+        self.lists_box.addItem(self.tr("Listas ya hechas"), None)
         for one in self.lists:
             self.lists_box.addItem(one["nombre"], one)
         self.lists_box.insertSeparator(self.lists_box.count())

@@ -33,6 +33,7 @@ from app.core.protection import MIN_LENGTH
 from app.ui.organize_dialogs import _FileList
 from app.ui.page_marks_dialog import PageMarksDialog
 from app.ui.steps_box import StepsBox, step_name
+from app.ui.theme import enter_presses
 
 BESIDE, FOLDER = "al lado", "carpeta"
 ROLE = 256
@@ -250,6 +251,7 @@ class ManyFilesDialog(QDialog):
         layout.addLayout(self.body, 1)
         layout.addWidget(self.note)
         layout.addWidget(self.buttons)
+        enter_presses(self, self.start_button)
         self._told = ""  # about the last folder added
         self.add(first or [])
 
@@ -593,9 +595,10 @@ class ManyFilesResult(QDialog):
                 self.tr("Abrir la carpeta"), QDialogButtonBox.ButtonRole.ActionRole
             )
             show.clicked.connect(self.open_folder)
-        buttons.addButton(self.tr("Cerrar"), QDialogButtonBox.ButtonRole.RejectRole)
+        close = buttons.addButton(self.tr("Cerrar"), QDialogButtonBox.ButtonRole.RejectRole)
         buttons.rejected.connect(self.reject)
         layout.addWidget(buttons)
+        enter_presses(self, close)
 
     def open_folder(self) -> None:
         QDesktopServices.openUrl(QUrl.fromLocalFile(str(self.folder)))

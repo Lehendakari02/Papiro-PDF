@@ -201,3 +201,14 @@ def test_several_documents_are_closed_also_the_ones_signed_before(sample, signer
         "nuevo-firmado.pdf",
         "nuevo.pdf",
     ]
+
+
+def test_the_copies_have_the_name_the_window_promises_in_each_language(tmp_path):
+    from app.core import i18n
+
+    i18n.use("en")
+    try:
+        assert signed_copy_name(tmp_path / "lease.pdf").name == "lease-signed.pdf"
+        assert signed_copy_name(tmp_path / "lease-signed.pdf").name == "lease-signed.pdf"
+    finally:
+        i18n.use(i18n.SOURCE)

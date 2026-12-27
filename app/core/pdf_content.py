@@ -14,6 +14,7 @@ text. Pictures written inside the content (``BI`` … ``ID`` … ``EI``) are
 skipped whole.
 """
 
+import re
 from dataclasses import dataclass
 
 Matrix = tuple[float, float, float, float, float, float]
@@ -414,3 +415,72 @@ def strings_apart(data: bytes) -> bytes:
             last = end
         array = None
     return b"".join(pieces) + data[last:]
+
+
+def letters_apart(data: bytes, letter_bytes: dict[bytes, int], rows=None) -> bytes:
+    """The same drawing with each letter of a ``Tj`` shown on its own:
+    ``(DNI)Tj`` becomes ``(D)Tj (N)Tj (I)Tj``.
+
+    When a single letter in the middle of a string is taken out, MuPDF also
+    forgets its width, and what comes after moves to the left. It does not
+    when the letter is the first of its string.
+
+    ``letter_bytes``: how many bytes a letter takes in each font, by the name
+    it has here; a string of any other font is left as it is. ``rows``: if
+    given, only the text written along these heights ((from, to), …, in PDF
+    space) is changed, to keep the page as small as it was."""
+    _shown, ops = read(data)
+    where = {end: (multiply(line, ctm)) for _s, end, _n, ctm, _t, line, _m, _r in ops}
+    pieces, last = [], 0
+    font, fonts = 0, []
+    operands: list[tuple[int, bytes]] = []
+    for start, end, kind, value in tokens(data):
+        if kind == "operand":
+            operands.append((start, value))
+            continue
+        if value == b"q":
+            fonts.append(font)
+        elif value == b"Q" and fonts:
+            font = fonts.pop()
+        elif value == b"Tf" and len(operands) >= 2:
+            font = letter_bytes.get(operands[-2][1][1:], 0)
+        elif value == b"Tj" and operands and font:
+            at, text = operands[-1]
+            letters = _string_bytes(text)
+            if len(letters) > font and not len(letters) % font and _along(where.get(end), rows):
+                pieces.append(data[last:at])
+                for first in range(0, len(letters), font):
+                    pieces.append(b"<" + letters[first : first + font].hex().encode() + b">Tj ")
+                last = end
+        operands = []
+    return b"".join(pieces) + data[last:]
+
+
+def _along(matrix: Matrix | None, rows) -> bool:
+    if rows is None or matrix is None:
+        return True
+    if abs(matrix[1]) > 0.001 or abs(matrix[2]) > 0.001:
+        return True  # not a level line: its height says nothing
+    return any(low <= matrix[5] <= high for low, high in rows)
+
+
+_ESCAPES = {b"n": b"\n", b"r": b"\r", b"t": b"\t", b"b": b"\b", b"f": b"\f"}
+
+
+def _string_bytes(text: bytes) -> bytes:
+    """What a string of the content holds (ISO 32000-1, 7.3.4)."""
+    if text[:1] == b"<":
+        digits = b"".join(text[1:-1].split())
+        try:
+            return bytes.fromhex((digits + b"0" * (len(digits) % 2)).decode("ascii"))
+        except ValueError as error:  # (a wrong letter is also a UnicodeDecodeError)
+            raise ContentError("a wrong hex string") from error
+    inside = text[1:-1].replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+
+    def plain(match) -> bytes:
+        said = match.group(1)
+        if said[:1] in b"01234567":
+            return bytes([int(said, 8) & 255])
+        return b"" if said == b"\n" else _ESCAPES.get(said, said)
+
+    return re.sub(rb"\\([0-7]{1,3}|.)", plain, inside, flags=re.DOTALL)

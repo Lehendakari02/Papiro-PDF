@@ -408,12 +408,18 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     ),
     "print": (
         (
-            "Pulsa «Imprimir» y elige la impresora.",
+            "Pulsa «Imprimir» y elige la impresora y el papel.",
             "En «Páginas» puedes poner todas, la que estás viendo o unas concretas, "
             "como «1-5, 8, 12-».",
+            "A la derecha se ve cómo va a salir cada hoja: pasa de una a otra con las flechas. "
+            "La raya de puntos es hasta donde llega la impresora.",
         ),
         (
             "La casilla «Con las anotaciones» decide si salen tus subrayados y notas.",
+            "En «Tamaño» puedes ajustar la página al papel, encoger solo lo que no quepa, "
+            "dejarla a su tamaño real o elegir el tanto por ciento.",
+            "«Orientación» pone el papel vertical u horizontal; en «Automática», como es cada "
+            "página.",
             "«Cuáles» imprime solo las impares o solo las pares: para las dos caras a "
             "mano, primero las impares, da la vuelta al papel y luego las pares.",
             "«En orden inverso» saca la última primero, para impresoras que dejan las "
@@ -428,7 +434,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "póster».",
             "Se imprime en segundo plano: puedes seguir leyendo.",
         ),
-        "papel impresora pares impares folleto libro varias por hoja inverso dos caras poster",
+        "papel tamaño A3 A4 vista previa escala orientación "
+        "impresora pares impares folleto libro varias por hoja inverso dos caras poster",
     ),
     "layers": (
         (
@@ -1123,14 +1130,17 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     ),
     "stamps": (
         (
-            "Pulsa «Sellos» y elige uno: ✓, ✗, ●, la fecha de hoy, «Recibido» o uno tuyo.",
+            "Pulsa «Sellos» y elige uno: ✓, ✗, ●, la fecha de hoy, «Recibido», PAGADO, COPIA… "
+            "o uno tuyo. Lo ves debajo del ratón antes de ponerlo.",
             "Haz clic donde va. Sigue en la mano para poner más, hasta que pulses Esc.",
         ),
         (
-            "«Nuevo sello…» guarda un sello con tus palabras. «Tamaño» elige lo grande que sale.",
+            "«Nuevo sello…» guarda un sello con tus palabras, en rojo, azul, verde o negro, y "
+            "con la fecha debajo si quieres. «Tamaño» elige lo grande que sale.",
+            "Pulsa «Sellos» otra vez para cambiar de sello sin soltar el que llevas.",
             "«Nuevo sello con imagen…» guarda el sello de tinta o el logotipo de tu empresa.",
         ),
-        "marca casilla visto bueno cruz fecha",
+        "marca casilla visto bueno cruz fecha pagado copia aprobado borrador urgente anulado",
     ),
     "company_stamp": (
         (
@@ -1173,7 +1183,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "Se mueve y se cambia de tamaño como cualquier dibujo.",
         ),
         (
-            "Debajo se pone la fecha de hoy (se puede quitar en el menú de Firmar).",
+            "Debajo se pone la fecha de hoy, que se mueve con la firma (se puede quitar en el "
+            "menú de Firmar).",
             "Al guardar, propone el nombre con «-firmado» para no pisar el original.",
             "Para una firma con validez legal, usa «Firmar con certificado».",
         ),
@@ -1201,8 +1212,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     ),
     "sign_certificate": (
         (
-            "Pulsa «Firmar con certificado» y haz clic donde quieres el recuadro de la "
-            "firma (si el documento trae un hueco de firma, haz clic dentro).",
+            "Si el documento trae un hueco que dice «Firmar aquí», haz clic en él. Si no, "
+            "pulsa «Firmar con certificado» y haz clic donde quieres el recuadro de la firma.",
             "Elige tu certificado (FNMT, DNIe…) o «Usar un archivo .p12 o .pfx…».",
             QT_TRANSLATE_NOOP("Help", "Pon el PIN o la contraseña cuando el Mac te lo pida.")
             if sys.platform == "darwin"
@@ -1311,12 +1322,16 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     # ---- Organizar ----
     "pages": (
         (
-            "Pulsa «Ordenar páginas»: se abren las miniaturas.",
-            "Arrastra una página (o varias, con Ctrl o Mayús) a otro sitio.",
+            "Pulsa «Ordenar páginas»: se abren las miniaturas, en varias columnas.",
+            "Arrastra una página (o varias, con Ctrl o Mayús) a otro sitio: una raya dice "
+            "dónde van a quedar.",
             "Con el botón derecho: girar, mover al principio o al final, eliminar, "
             "extraer, insertar.",
         ),
-        ("Alt + las flechas mueven las páginas elegidas desde el teclado.",),
+        (
+            "Alt + las flechas mueven las páginas elegidas desde el teclado.",
+            "Suelta un PDF, una foto o un Word entre dos miniaturas y sus páginas se insertan ahí.",
+        ),
         "reordenar mover orden",
     ),
     "rotate": (
@@ -1333,10 +1348,12 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         (
             "Pulsa «Recortar páginas».",
             "Elige «Los márgenes blancos» para que quede solo lo impreso, con 6 mm de "
-            "papel alrededor (cámbialo en «Dejar alrededor»; 0 lo deja pegado al texto), "
-            "o pon cuántos milímetros quitar de cada lado (para el borde negro de un "
-            "escaneo). La próxima vez recuerda lo que elegiste.",
-            "Elige las páginas: la que lees, todas o unas concretas.",
+            "papel alrededor (cámbialo en «Dejar alrededor»; 0 lo deja pegado al texto).",
+            "O marca en la página de la derecha la parte que queda: arrastra para dibujarla, y "
+            "luego sus lados o la parte entera. También puedes escribir los milímetros. Con las "
+            "flechas ves cómo queda en las demás páginas.",
+            "Elige las páginas: la que lees, todas o unas concretas; y, en un libro escaneado, "
+            "solo las pares o las impares.",
         ),
         (
             "Las páginas se ven más grandes en pantalla y en la tableta, y se imprimen "
@@ -1364,8 +1381,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     "split_pages": (
         (
             "Pulsa «Partir páginas dobles» (en Organizar, en la flecha de «Ordenar páginas»).",
-            "Elige si se parten todas las hojas que son más anchas que altas o solo la que "
-            "estás viendo.",
+            "Elige si se parten todas las hojas que son más anchas que altas, solo la que "
+            "estás viendo o las que escribas.",
             "Pulsa «Partir»: de cada hoja salen dos páginas, en orden.",
         ),
         (
@@ -1441,8 +1458,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     ),
     "resize_pages": (
         (
-            "Elige el papel (A4, A3, A5, Carta o Legal) y si cambian todas las páginas o "
-            "solo la que lees, y pulsa «Cambiar».",
+            "Elige el papel (A4, A3, A5, Carta, Legal u «Otro tamaño…», en centímetros) y qué "
+            "páginas cambian, y pulsa «Cambiar».",
         ),
         (
             "Cada página se hace más grande o más pequeña sin deformarse y se centra en "
@@ -1455,17 +1472,24 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         "a4 papel escalar",
     ),
     "delete_pages": (
-        ("Elige las páginas en las miniaturas (o la que lees) y pulsa «Eliminar páginas».",),
-        ("Siempre pregunta antes. Deshacer las recupera.",),
+        (
+            "Pulsa «Eliminar páginas» y elige cuáles: las elegidas en las miniaturas, la que "
+            "lees o las que escribas («3, 8-10»).",
+        ),
+        ("El archivo no cambia hasta que guardes. Deshacer las recupera.",),
         "borrar quitar páginas",
     ),
     "insert_pages": (
         (
-            "Pulsa «Insertar páginas» y elige PDF o imágenes (varios a la vez).",
+            "Pulsa «Insertar páginas» y elige PDF, fotos, Word… (varios a la vez).",
             "Elige dónde van: después de la página que lees, al principio, al final o "
             "tras la página que digas.",
+            "De un PDF puedes insertar solo algunas páginas: «Solo estas».",
         ),
-        ("Cada imagen es una hoja A4 con la foto entera.",),
+        (
+            "Cada imagen es una hoja A4 con la foto entera.",
+            "También puedes arrastrar los archivos hasta las miniaturas.",
+        ),
         "añadir meter páginas imagen foto",
     ),
     "merge": (
@@ -1477,7 +1501,11 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "Se crea un PDF nuevo, que se abre. Los originales no se tocan.",
         ),
         (
-            "Cada documento queda como un apartado del índice.",
+            "«Por nombre» ordena la lista: «Tema 2» va antes que «Tema 10».",
+            "Para que de un documento entren solo algunas páginas, elígelo en la lista y "
+            "escribe cuáles en «Páginas del elegido».",
+            "Cada documento queda como un apartado del índice, y los enlaces siguen funcionando.",
+            "Si alguno tenía contraseña, el nuevo se abre sin ella: te lo dice y puedes ponérsela.",
             "Para enderezar fotos de papeles, usa antes «De foto a PDF».",
         ),
         "juntar combinar varios en uno fotos imágenes word",
@@ -1504,6 +1532,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         ),
         (
             "Se crean archivos nuevos; nunca pisa uno que ya exista.",
+            "Si el documento tiene contraseña, las partes la llevan también; quita la casilla "
+            "si no la quieres.",
             "Si una sola página ya pasa del tamaño, va aparte y te lo dice. Prueba antes con "
             "«Comprimir».",
         ),
@@ -1511,10 +1541,15 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     ),
     "extract_pages": (
         (
-            "Antes, elige las páginas en las miniaturas; si no, se extrae la que estás leyendo.",
-            "Se crea un documento nuevo con ellas, que se abre.",
+            "Pulsa «Extraer páginas» y elige cuáles: las elegidas en las miniaturas, la que "
+            "lees, todas o las que escribas, en el orden que quieras («5, 1-3»).",
+            "Se crea un documento nuevo con ellas, que se abre; o uno por página, si marcas "
+            "«Cada página en su propio documento».",
         ),
-        ("También con el botón derecho sobre las miniaturas → «Extraer a un documento nuevo…».",),
+        (
+            "Con «Quitarlas después de este documento» pasan de uno a otro. Deshacer las recupera.",
+            "También con el botón derecho sobre las miniaturas → «Extraer a un documento nuevo…».",
+        ),
         "sacar copiar páginas",
     ),
     "photo_to_pdf": (
@@ -1809,6 +1844,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         ),
         (
             "Se borra de verdad: debajo de la caja negra no queda nada que copiar.",
+            "La caja se ajusta a las líneas: una letra tapada a medias se tapa entera, y una "
+            "línea que la caja solo roza se queda como estaba.",
             "Mientras el documento está abierto, Deshacer lo recupera. Te propone "
             "«Guardar como» para conservar el original.",
         ),
@@ -1854,7 +1891,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "toda la página, como un papel con membrete.",
             "En «Color de fondo» eliges el color del papel. Vale también en las páginas "
             "escaneadas.",
-            "A la derecha ves cómo queda la primera página. Pulsa «Poner» y guarda.",
+            "A la derecha ves cómo queda cada página. Si los números caen encima de algo "
+            "escrito, te avisa y «Buscarles un sitio libre» lo arregla. Pulsa «Poner» y guarda.",
         ),
         (
             "Se escriben en las propias páginas como texto normal: se ven igual en Adobe "
@@ -1883,6 +1921,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "el archivo de Excel (.xlsx) tal cual, o un CSV.",
             "Revisa qué columna va en cada campo o marca: las que se llaman igual ya vienen "
             "elegidas. Abajo eliges cómo se llama cada archivo y en qué carpeta se guardan.",
+            "Con las flechas ‹ › miras los datos de cada fila antes de crear nada. Para hacer "
+            "solo algunas, escribe sus números en «Filas»: «2-10, 15».",
             "Pulsa «Crear». Sale un PDF por fila en la carpeta; el documento no cambia.",
         ),
         (
@@ -2036,8 +2076,9 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     "compare": (
         (
             "Abre la versión nueva del documento.",
-            "Pulsa «Comparar» y elige la versión anterior.",
-            "Las dos se ven una al lado de la otra, con una lista de diferencias: lo "
+            "Pulsa «Comparar» y elige con qué: otro documento abierto, cómo estaba este mismo "
+            "antes de guardarlo, u otro archivo.",
+            "Las dos se ven una al lado de la otra, con una lista de diferencias debajo: lo "
             "añadido, lo quitado y lo cambiado, con la página y las palabras de alrededor.",
             "Elige una diferencia de la lista: se marca en las dos versiones y las dos van "
             "a ese sitio. «Anterior» y «Siguiente» pasan de una a otra.",

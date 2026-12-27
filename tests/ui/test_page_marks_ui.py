@@ -163,3 +163,36 @@ def test_every_choice_can_be_drawn(qt_app, sample):
     dialog.first_page.setValue(3)
     assert dialog.order().first == 2
     dialog.deleteLater()
+
+
+def test_numbers_over_what_is_written_are_told_and_moved(qt_app, sample):
+    dialog = PageMarksDialog(None, sample("boe.pdf"), None, 39, False)
+    assert not dialog.warning.isHidden() and "encima" in dialog.warning.text()
+    before = dialog.distance.value()
+    dialog.move_button.click()
+    assert dialog.distance.value() != before
+    dialog._show_preview()
+    assert dialog.warning.isHidden() and dialog.move_button.isHidden()
+    dialog.after_button.click()
+    assert "2" in dialog.picture_title.text()
+    dialog.reject()
+    dialog.deleteLater()
+
+
+def test_who_asks_only_for_a_watermark_does_not_get_numbers_too(qt_app, sample):
+    """Audit V.18: the numbers come ticked, in another tab."""
+    dialog = PageMarksDialog(None, sample("boe.pdf"), None, 39, False)
+    dialog.watermark.click()
+    assert not dialog.numbers.isChecked()
+    assert dialog.order().texts == () and dialog.order().watermark is not None
+    dialog.reject()
+    chosen = PageMarksDialog(None, sample("boe.pdf"), None, 39, False)
+    chosen.numbers.click()
+    chosen.numbers.click()
+    chosen.watermark.click()
+    assert chosen.numbers.isChecked(), "asked for by hand: they stay"
+    chosen.reject()
+    before = PageMarksDialog(None, sample("boe.pdf"), None, 39, False, {"numerar": True})
+    before.watermark.click()
+    assert before.numbers.isChecked(), "remembered from another time: they stay"
+    before.reject()

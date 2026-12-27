@@ -3,6 +3,7 @@ document, where the copies go and how they are named."""
 
 from pathlib import Path
 
+from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
@@ -16,11 +17,13 @@ from PySide6.QtWidgets import (
     QPushButton,
     QTableWidget,
     QTableWidgetItem,
+    QToolButton,
     QVBoxLayout,
     QWidget,
 )
 
 from app.core import series
+from app.core.printing import PageRangeError
 from app.core.series import FIELD, Plan, Table, Template
 
 LEAVE = -1  # a field nobody chose a column for: it stays as it is
@@ -55,11 +58,45 @@ class SeriesDialog(QDialog):
         )
         intro.setWordWrap(True)
 
+        self.shown_row = 0  # the row of the table shown as an example
+        self.example = QLabel()
+        self.example.setTextFormat(Qt.TextFormat.PlainText)
+        self.example.setMaximumWidth(330)  # a very long name does not widen the window
+        self.before = QToolButton()
+        self.before.setText("‹")
+        self.before.setToolTip(self.tr("Ver los datos de la fila anterior"))
+        self.before.setAccessibleName(self.tr("Fila anterior"))
+        self.before.clicked.connect(lambda: self._show_row(self.shown_row - 1))
+        self.after = QToolButton()
+        self.after.setText("›")
+        self.after.setToolTip(self.tr("Ver los datos de la fila siguiente"))
+        self.after.setAccessibleName(self.tr("Fila siguiente"))
+        self.after.clicked.connect(lambda: self._show_row(self.shown_row + 1))
+        self.rows_asked = QLineEdit()
+        self.rows_asked.setPlaceholderText(self.tr("todas"))
+        self.rows_asked.setFixedWidth(150)
+        self.rows_asked.setAccessibleName(self.tr("Filas de la tabla"))
+        self.rows_asked.setToolTip(
+            self.tr(
+                "Vacío, todas. Para hacer solo algunas, su número en Excel: «2», «2-10» o "
+                "«2-10, 15». La fila 1 son los nombres de las columnas."
+            )
+        )
+        self.rows_asked.textChanged.connect(self._show_count)
+        rows_row = QHBoxLayout()
+        rows_row.addWidget(QLabel(self.tr("Filas:")))
+        rows_row.addWidget(self.rows_asked)
+        rows_row.addStretch(1)
+        rows_row.addWidget(self.example)
+        rows_row.addWidget(self.before)
+        rows_row.addWidget(self.after)
+
         self.places = QTableWidget(len(template.places), 3)
         self.places.setHorizontalHeaderLabels(
-            [self.tr("En el documento"), self.tr("Columna de la tabla"), self.tr("Fila 1")]
+            [self.tr("En el documento"), self.tr("Columna de la tabla"), self.tr("Ejemplo")]
         )
         self.places.verticalHeader().setVisible(False)
+        self.places.verticalHeader().setDefaultSectionSize(36)  # a chooser fits in it
         self.places.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
         self.places.setSelectionMode(QTableWidget.SelectionMode.NoSelection)
         header = self.places.horizontalHeader()
@@ -86,16 +123,16 @@ class SeriesDialog(QDialog):
             chosen = guessed.get(place.id)
             if chosen is not None:
                 chooser.setCurrentIndex(chosen + 1)
-            chooser.currentIndexChanged.connect(lambda _i, r=row: self._show_example(r))
+            chooser.currentIndexChanged.connect(lambda _i, r=row: self._chosen(r))
             self.places.setCellWidget(row, 1, chooser)
             self.places.setItem(row, 2, QTableWidgetItem(""))
             self.choosers.append(chooser)
             self._show_example(row)
-        self.places.setMinimumHeight(min(360, 60 + 32 * len(template.places)))
+        self.places.setMinimumHeight(min(250, 40 + 36 * len(template.places)))
 
         self.unmatched = QLabel()
         self.unmatched.setWordWrap(True)
-        self._say_unmatched(guessed)
+        self._say_unmatched()
 
         self.stem = QLineEdit(stem)
         self.stem.setAccessibleName(self.tr("Principio del nombre de cada archivo"))
@@ -159,13 +196,13 @@ class SeriesDialog(QDialog):
             self.tr("Crear {0} PDF").format(len(table.rows)),
             QDialogButtonBox.ButtonRole.AcceptRole,
         )
-        self.go.setDefault(True)
         buttons.addButton(self.tr("Cancelar"), QDialogButtonBox.ButtonRole.RejectRole)
         buttons.accepted.connect(self.accept)
         buttons.rejected.connect(self.reject)
 
         layout = QVBoxLayout(self)
         layout.addWidget(intro)
+        layout.addLayout(rows_row)
         layout.addWidget(self.places, 1)
         layout.addWidget(self.unmatched)
         layout.addLayout(name_row)
@@ -175,7 +212,10 @@ class SeriesDialog(QDialog):
         layout.addWidget(self.together)
         layout.addWidget(self.warning)
         layout.addWidget(buttons)
-        self._show_name()
+        # Once it is in the window: before, «Cambiar…» answered to Enter.
+        self.go.setDefault(True)
+        self._show_row(0)
+        self._show_count()
 
     # ---- what is shown ------------------------------------------------------
 
@@ -183,27 +223,62 @@ class SeriesDialog(QDialog):
         column = self.choosers[row].currentData()
         value = ""
         if column is not None and column >= 0 and self.table.rows:
-            value = self.table.rows[0][column]
+            value = self.table.rows[self.shown_row][column]
         item = self.places.item(row, 2)
         if item is not None:
             item.setText(value)
 
-    def _say_unmatched(self, guessed: dict) -> None:
-        missing = [place for place in self.template.places if place.id not in guessed]
-        if not missing:
-            self.unmatched.setText(
-                self.tr("Cada sitio tiene ya su columna. Revísalo y pulsa «Crear».")
-            )
-            return
-        self.unmatched.setText(
-            self.tr(
-                "{0} sitios no tienen una columna con su nombre: elígela tú. Los que "
-                "dejes así no se tocan."
-            ).format(len(missing))
+    def _chosen(self, row: int) -> None:
+        self._show_example(row)
+        self._say_unmatched()
+
+    def _show_row(self, row: int) -> None:
+        """Show the data of another row: a look at what will be made."""
+        self.shown_row = max(0, min(row, len(self.table.rows) - 1))
+        self.before.setEnabled(self.shown_row > 0)
+        self.after.setEnabled(self.shown_row < len(self.table.rows) - 1)
+        self.example.setText(
+            self.tr("Ejemplo: fila {0} de la tabla").format(self.table.number(self.shown_row))
         )
+        for place in range(len(self.choosers)):
+            self._show_example(place)
+        self._show_name()
+
+    def _show_count(self) -> None:
+        """How many are made, on the button; off when the rows are not understood."""
+        try:
+            rows = series.chosen_rows(self.table, self.rows_asked.text())
+        except PageRangeError:
+            self.go.setEnabled(False)
+            self.go.setText(self.tr("Revisa las filas"))
+            return
+        self.go.setEnabled(True)
+        count = len(self.table.rows) if rows is None else len(rows)
+        self.go.setText(self.tr("Crear {0} PDF").format(count))
+        if rows is not None and self.shown_row not in rows:
+            self._show_row(rows[0])
+
+    def _say_unmatched(self) -> None:
+        """What happens with the places without a column, as they are now."""
+        left = [
+            place
+            for place, chooser in zip(self.template.places, self.choosers, strict=True)
+            if chooser.currentData() == LEAVE
+        ]
+        if not left:
+            self.unmatched.setText(self.tr("Todos los sitios tienen su columna."))
+            return
+        fields = sum(place.kind == FIELD for place in left)
+        marks = len(left) - fields
+        parts = [self.tr("Sitios sin columna: {0}.").format(len(left))]
+        if fields:
+            parts.append(self.tr("Los campos se quedan como están."))
+        if marks:
+            parts.append(self.tr("Las marcas como {Nombre} se borran."))
+        self.unmatched.setText(" ".join(parts))
 
     def _show_name(self) -> None:
-        names = series.file_names(self.table, self._plan(rows=(0,)))
+        names = series.file_names(self.table, self._plan(rows=(self.shown_row,)))
         self.example_name.setText(self.tr("Por ejemplo: «{0}»").format(names[0] if names else ""))
 
     def _choose_folder(self) -> None:
@@ -228,7 +303,11 @@ class SeriesDialog(QDialog):
         )
 
     def plan(self) -> Plan:
-        return self._plan()
+        try:
+            rows = series.chosen_rows(self.table, self.rows_asked.text())
+        except PageRangeError:  # the button is off: only when it was cancelled
+            rows = ()
+        return self._plan(rows)
 
     def choose(self, place_name: str, column: str | None) -> None:
         """Choose a column for a place (by its name), as a click would."""

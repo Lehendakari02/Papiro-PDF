@@ -257,3 +257,36 @@ def test_it_runs_in_a_process_of_its_own(sample, tmp_path):
 )
 def test_names_portals_accept(stem, name):
     assert portal_name(stem) == name
+
+
+def test_what_was_changed_for_another_does_not_travel_in_the_copy(tmp_path):
+    """Audit V.18: a header and a logo put first and then changed were still in the file."""
+    from app.core.page_marks import PageMarks, Watermark
+
+    with pymupdf.open() as small:
+        logo = small.new_page(width=30, height=30).get_pixmap().tobytes("png")
+    path = tmp_path / "carta.pdf"
+    with pymupdf.open() as doc:
+        doc.new_page().insert_text((72, 300), "Carta")
+        old = PageMarks(
+            texts=(("top-left", "SECRETO"),), count=1, watermark=Watermark(text="", picture=logo)
+        )
+        old.apply(doc)
+        PageMarks(texts=(("top-left", "Nuevo"),), count=1).apply(doc)
+        doc.save(path)
+
+    def everything(file):
+        with pymupdf.open(file) as doc:
+            streams = b"".join(
+                doc.xref_stream(xref) or b""
+                for xref in range(1, doc.xref_length())
+                if doc.xref_is_stream(xref)
+            )
+            return streams, len(doc.get_page_images(0)), doc[0].get_text()
+
+    assert b"SECRETO" in everything(path)[0], "kept to be able to undo"
+    target = tmp_path / "copia.pdf"
+    prepare(Source(path), target)
+    streams, pictures, text = everything(target)
+    assert b"SECRETO" not in streams and pictures == 0
+    assert "Nuevo" in text and "Carta" in text
