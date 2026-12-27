@@ -39,6 +39,14 @@ class NotAllowed(SigningError):
     """The author of the document does not allow filling it in or signing it."""
 
 
+class AlreadySigned(SigningError):
+    """The document has a signature: only the first one can close it."""
+
+
+class DocumentClosed(SigningError):
+    """A signature of the document allows no change, not even another signature."""
+
+
 class TimestampFailed(SigningError):
     """The timestamping server could not be reached or gave a bad answer."""
 

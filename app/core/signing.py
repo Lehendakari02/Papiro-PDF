@@ -32,13 +32,16 @@ from pyhanko.pdf_utils.reader import PdfFileReader
 from pyhanko.sign import fields, signers
 from pyhanko.sign.signers import Signer
 from pyhanko.sign.timestamps import TimeStamper
+from pyhanko.sign.validation import read_certification_data
 from pyhanko_certvalidator.registry import SimpleCertificateStore
 
 from app.core import windows_store
 from app.core.signing_base import (  # noqa: F401 - kept here, where they were
     BOX_SIZE,
     DEFAULT_TIMESTAMP_SERVER,
+    AlreadySigned,
     CertificateExpired,
+    DocumentClosed,
     NotAllowed,
     NotForSigning,
     PasswordProtected,
@@ -400,6 +403,17 @@ def _rewritten(data: bytes) -> bytes:
         return doc.tobytes(garbage=0, deflate=True)
 
 
+def _check_not_closed(reader: PdfFileReader, close: bool) -> None:
+    """Refuse to sign what a signature closed (signing it would only spoil
+    that one), and to close what somebody signed already: the standard keeps
+    it for the first signature (ISO 32000-1, 12.8.2.2)."""
+    closed = read_certification_data(reader)
+    if closed is not None and closed.permission == fields.MDPPerm.NO_CHANGES:
+        raise DocumentClosed("A signature of the document allows no changes")
+    if close and any(True for _signature in reader.embedded_signatures):
+        raise AlreadySigned("Only the first signature can close a document")
+
+
 def sign_pdf(
     source: str | Path,
     target: str | Path,
@@ -407,11 +421,19 @@ def sign_pdf(
     visible: Visible | None = None,
     timestamp_server: str = "",
     password: str | None = None,
+    close: bool = False,
 ) -> Path:
     """Write to ``target`` a copy of ``source`` with a PAdES signature:
     invisible, or visible where ``visible`` says; with a timestamp from
     ``timestamp_server`` if one is given (``TimestampFailed`` if it fails).
     ``password``: the one the document was opened with, if it has one.
+
+    ``close``: the signature also declares that no change is allowed after it
+    (a "certifying" signature, DocMDP with P 1): neither filling in nor other
+    signatures. A normal one already gives away any change; with this one,
+    validators say that the change was not permitted. Only the first signature
+    of a document can do it (``AlreadySigned``), and a closed document is not
+    signed again (``DocumentClosed``).
 
     A problem with the key (a wrong PIN, the card out of its reader) comes
     out as the ``StoreError`` of Windows, not as a problem of the document.
@@ -429,6 +451,7 @@ def sign_pdf(
             raise
         except Exception:
             writer = _open_for_signing(_rewritten(data))
+        _check_not_closed(writer.prev, close)
         field_name = next_field_name(writer.prev)
         if visible is not None and visible.field:
             field_name = visible.field  # the place the document has for it
@@ -437,6 +460,8 @@ def sign_pdf(
             md_algorithm="sha256",
             subfilter=fields.SigSeedSubFilter.PADES,
             name=signer_name(signer) or None,
+            certify=close,
+            docmdp_permissions=(fields.MDPPerm.NO_CHANGES if close else fields.MDPPerm.FILL_FORMS),
         )
         options = {}
         if visible is not None:

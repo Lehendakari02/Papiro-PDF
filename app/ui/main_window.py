@@ -184,6 +184,8 @@ from app.core.scan_read import LYING, UNREAD
 from app.core.search import SearchHit
 from app.core.settings import Settings
 from app.core.signing_base import (
+    AlreadySigned,
+    DocumentClosed,
     NotAllowed,
     PasswordProtected,
     SigningError,
@@ -702,6 +704,7 @@ class MainWindow(QMainWindow):
 
             linux_card.ask_pin = self._ask_card_pin
         self._sign_when_saved: DocumentPage | None = None
+        self._closing = False  # the signature being made closes the document
         # For the tests, Unir / Dividir / Extraer: whether to save first, the
         # documents to join, how to cut (parts, titles, folder; or a function that
         # fills the window in) and where the result goes (given the proposal).
@@ -806,6 +809,7 @@ class MainWindow(QMainWindow):
             "open": self.choose_and_open,
             "search": self.show_search,
             "sign_certificate": self.sign_with_certificate,
+            "sign_close": self.sign_and_close,
             "sign_many": self.sign_many,
             "many_files": lambda: self.do_many_files(),
             "reopen_tab": self.reopen_closed_tab,
@@ -4621,6 +4625,7 @@ class MainWindow(QMainWindow):
             self.tr("Firmar con certificado muchos documentos de una vez")
         )
         self.sign_many_action.triggered.connect(lambda _checked=False: self.sign_many())
+        file_menu.addAction(self.feature_actions["sign_close"])
         file_menu.addAction(self.sign_many_action)
         self.many_files_action = QAction(self.tr("&Varios archivos a la vez…"), self)
         self.many_files_action.setStatusTip(
@@ -6406,6 +6411,7 @@ class MainWindow(QMainWindow):
             save_checks.SIGNED in found
             and not by_itself  # a signed PDF is never saved by itself
             and not page.view.breaks_signatures
+            and not save_checks.is_closed(page.path, password)  # nothing is allowed
             and save_checks.signatures_kept(page.path, password)
         ):
             # Notes, marks and filled fields are added at the end of the file,
@@ -6455,6 +6461,19 @@ class MainWindow(QMainWindow):
                 ),
             ),
         }
+        document = page.view._document
+        if reason == save_checks.SIGNED and save_checks.is_closed(
+            page.path, document.password if document is not None else None
+        ):
+            texts[reason] = (
+                self.tr("El documento está firmado y cerrado"),
+                self.tr(
+                    "Quien firmó «{0}» lo cerró: no permite ningún cambio, ni siquiera rellenar "
+                    "un campo o poner una nota. Si lo guardas con cambios, la firma deja de "
+                    "ser válida.\n\nLo normal es guardar una copia para tus cambios y dejar el "
+                    "original firmado como está."
+                ),
+            )
         title, text = texts[reason]
         text = text.format(name)
         if self.save_warning_answer is not None:
@@ -7434,7 +7453,15 @@ class MainWindow(QMainWindow):
         if remembered is not None and not self._full_screen:
             self.show_side_panel(remembered, remember=False)
         self._save_session()
-        if save_checks.is_signed(page.path, document.password):
+        if save_checks.is_closed(page.path, document.password):
+            self.statusBar().showMessage(
+                self.tr(
+                    "Este documento está firmado y cerrado: su firma no permite cambios. Para "
+                    "ver quién lo firmó: Rellenar y firmar → Comprobar firmas."
+                ),
+                STATUS_MESSAGE_MS * 2,
+            )
+        elif save_checks.is_signed(page.path, document.password):
             self.statusBar().showMessage(
                 self.tr(
                     "Este documento está firmado con certificado. Para ver quién lo firmó: "
@@ -9243,7 +9270,12 @@ class MainWindow(QMainWindow):
 
     # ---- signing with a digital certificate -------------------------------
 
-    def sign_with_certificate(self) -> bool:
+    def sign_and_close(self) -> bool:
+        """«Firmar y cerrar»: the signature also says that no change is
+        allowed afterwards, not even another signature."""
+        return self.sign_with_certificate(close=True)
+
+    def sign_with_certificate(self, close: bool = False) -> bool:
         """«Firmar con certificado»: the document in front, as it is saved.
 
         Changes not saved are saved first (asked), so that what is signed is
@@ -9252,6 +9284,9 @@ class MainWindow(QMainWindow):
         first) and where the signed document goes: a copy «-firmado» unless the
         document already is one. Returns True if it was signed (or the saving
         before signing, or choosing the place, has started).
+
+        ``close``: what the window of the certificate proposes (see
+        ``sign_and_close``); it can be changed there.
         """
         page = self.current_document
         view = page.view
@@ -9262,6 +9297,9 @@ class MainWindow(QMainWindow):
             return False
         view.finish_writing()
         if view.saving:
+            return False
+        self._closing = close
+        if self._cannot_sign(page, close):
             return False
         if view.unsaved:
             if not self._save_before_signing(page):
@@ -9295,7 +9333,7 @@ class MainWindow(QMainWindow):
         """The place of a visible signature was chosen on ``page``."""
         if page.path is None or page.view.unsaved:
             # Changed after «Firmar con certificado» was pressed: start again.
-            self.sign_with_certificate()
+            self.sign_with_certificate(self._closing)
             return False
         png = None
         if certificate_settings.handwritten_wanted(self.settings):
@@ -9303,14 +9341,47 @@ class MainWindow(QMainWindow):
         field = page.view.placed_field  # an empty signature field, if it was clicked
         return self._sign_at(page, Visible(number, tuple(rect), png, field))
 
+    def _cannot_sign(self, page: DocumentPage, close: bool) -> bool:
+        """Say so at once, before asking for anything, when the document
+        cannot be signed (it is closed) or cannot be closed (signed already)."""
+        document = page.view._document
+        password = document.password if document is not None else None
+        if save_checks.is_closed(page.path, password):
+            self._say_closed(page.path.name)
+            return True
+        if close and save_checks.is_signed(page.path, password):
+            self._say_signed_already(page.path.name)
+            return True
+        return False
+
+    def _say_closed(self, name: str) -> None:
+        self._show_problem(
+            self.tr("Este documento está cerrado"),
+            self.tr(
+                "Una firma de «{0}» lo cerró: no permite cambios ni más firmas. Si lo "
+                "firmaras, esa firma dejaría de ser válida.\n\nSi tiene que firmarlo alguien "
+                "más, pide a quien lo cerró una copia sin cerrar."
+            ).format(name),
+        )
+
+    def _say_signed_already(self, name: str) -> None:
+        self._show_problem(
+            self.tr("No se puede cerrar"),
+            self.tr(
+                "«{0}» ya tiene una firma, y solo la primera puede cerrar un documento.\n\n"
+                "Puedes firmarlo sin cerrarlo con «Firmar con certificado»: también se notará "
+                "si alguien lo cambia después."
+            ).format(name),
+        )
+
     def _sign_at(self, page: DocumentPage, visible: Visible | None) -> bool:
-        signer = self._choose_signer()
+        signer = self._choose_signer(page, visible)
         if signer is None:
             return False
         target = self._signed_target(page.path)
         if target is None:
             return False
-        return self.sign_document(page.path, target, signer, visible)
+        return self.sign_document(page.path, target, signer, visible, self._closing)
 
     def _save_before_signing(self, page: DocumentPage) -> bool:
         if self.sign_save_answer is not None:
@@ -9334,7 +9405,7 @@ class MainWindow(QMainWindow):
             return
         self._sign_when_saved = None
         if worked and page is self.current_document:
-            QTimer.singleShot(0, self.sign_with_certificate)
+            QTimer.singleShot(0, lambda: self.sign_with_certificate(self._closing))
 
     def check_signatures(self) -> SignaturesDialog | None:
         """«Comprobar firmas»: who signed the document in front, and whether it holds."""
@@ -9346,7 +9417,10 @@ class MainWindow(QMainWindow):
             return None
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
         try:
-            reports = signature_check.check_signatures(page.path)
+            document = page.view._document
+            reports = signature_check.check_signatures(
+                page.path, password=document.password if document is not None else None
+            )
         except (OSError, ValueError) as error:
             self.reporter.log.record(type(error), error, error.__traceback__, "comprobar firmas")
             self._show_problem(
@@ -9368,7 +9442,8 @@ class MainWindow(QMainWindow):
         the key allows it), a «-firmado» copy of each beside it."""
         settings = self.settings
         if self.sign_many_answer is not None:
-            paths, placement = self.sign_many_answer
+            paths, placement, *more = self.sign_many_answer
+            closing = bool(more and more[0])
         else:
             dialog = BatchSignDialog(
                 self,
@@ -9383,7 +9458,7 @@ class MainWindow(QMainWindow):
             )
             if dialog.exec() != BatchSignDialog.DialogCode.Accepted:
                 return False
-            paths, placement = dialog.paths, dialog.placement
+            paths, placement, closing = dialog.paths, dialog.placement, dialog.closing
         if not paths:
             return False
         if placement is not None:
@@ -9433,6 +9508,7 @@ class MainWindow(QMainWindow):
                 self._sign_without_timestamp,
                 step,
                 passwords=passwords,
+                close=closing,
             )
         except SigningCancelled as stopped:
             outcomes, cancelled = list(getattr(stopped, "outcomes", [])), True
@@ -9456,7 +9532,7 @@ class MainWindow(QMainWindow):
                 self.reporter.log.record(
                     SigningError, SigningError(outcome.details), None, "firmar varios"
                 )
-        self._tell_batch(outcomes, len(paths), cancelled)
+        self._tell_batch(outcomes, len(paths), cancelled, closing)
         return any(outcome.result == batch_signing.SIGNED for outcome in outcomes)
 
     def do_many_files(
@@ -9541,19 +9617,34 @@ class MainWindow(QMainWindow):
         result.deleteLater()
         return any(outcome.result == many_files.DONE for outcome in work.outcomes)
 
-    def _tell_batch(self, outcomes, asked: int, cancelled: bool) -> None:
+    def _tell_batch(self, outcomes, asked: int, cancelled: bool, closed: bool = False) -> None:
         signed = [outcome for outcome in outcomes if outcome.result == batch_signing.SIGNED]
         message = self.tr("Firmados {0} de {1} documentos.").format(len(signed), asked)
         self.statusBar().showMessage(message, STATUS_MESSAGE_MS)
         lines = [message]
         if signed:
             lines.append(self.tr("Cada uno está en su misma carpeta, como «…-firmado.pdf»."))
+            if closed:
+                lines.append(self.tr("Están cerrados: no se permiten cambios ni más firmas."))
         if cancelled or len(outcomes) < asked:
             lines.append(self.tr("Se paró antes de terminar; los demás no se han tocado."))
         for outcome in outcomes:
             if outcome.result == batch_signing.PASSWORD:
                 lines.append(
                     self.tr("· «{0}»: tiene contraseña (ábrelo antes en el programa).").format(
+                        outcome.source.name
+                    )
+                )
+            elif outcome.result == batch_signing.ALREADY_SIGNED:
+                lines.append(
+                    self.tr(
+                        "· «{0}»: ya tenía una firma, y solo la primera puede cerrar un "
+                        "documento. Fírmalo sin cerrarlo."
+                    ).format(outcome.source.name)
+                )
+            elif outcome.result == batch_signing.CLOSED:
+                lines.append(
+                    self.tr("· «{0}»: está cerrado, no permite más firmas.").format(
                         outcome.source.name
                     )
                 )
@@ -9589,24 +9680,44 @@ class MainWindow(QMainWindow):
         box.exec()
         return box.clickedButton() is go
 
-    def _choose_signer(self):
-        """The certificate to sign with, ready (None: cancelled)."""
+    def _choose_signer(self, page: DocumentPage | None = None, visible: Visible | None = None):
+        """The certificate to sign with, ready (None: cancelled).
+
+        ``page``: the document to sign, when it is only one: the window also
+        offers closing it (``self._closing`` is how that was left).
+        """
         if self.signer_answer is not None:
             return self.signer_answer
         dialog = CertificateDialog(
             self,
             preferred=str(self.settings.get(CERTIFICATE_SETTING) or ""),
             last_file=str(self.settings.get(CERTIFICATE_FILE_SETTING) or ""),
+            **(self._closing_choices(page, visible) if page is not None else {}),
         )
         accepted = dialog.exec() == CertificateDialog.DialogCode.Accepted
         dialog.deleteLater()  # one window less each time (it is read just below)
         if not accepted or dialog.signer is None:
             return None
+        if page is not None:
+            self._closing = dialog.closing
         if dialog.chosen:
             self.settings.set(CERTIFICATE_SETTING, dialog.chosen)
         if dialog.chosen_file:  # where it is, never its password
             self.settings.set(CERTIFICATE_FILE_SETTING, dialog.chosen_file)
         return dialog.signer
+
+    def _closing_choices(self, page: DocumentPage, visible: Visible | None) -> dict:
+        """What the window of the certificate says about closing the document."""
+        document = page.view._document
+        password = document.password if document is not None else None
+        if save_checks.is_signed(page.path, password):
+            why = self.tr(
+                "No se puede cerrar: ya tiene una firma, y solo la primera puede hacerlo."
+            )
+            return {"close": False, "cannot_close": why}
+        signed_here = visible is not None and bool(visible.field)
+        places = len(empty_signature_fields(page.path, password)) - signed_here
+        return {"close": self._closing, "still_to_sign": max(0, places)}
 
     def _ask_pin_over_this_window(self, signer) -> None:
         """Windows shows its PIN window over the window it is given: this one,
@@ -9682,7 +9793,12 @@ class MainWindow(QMainWindow):
         return target
 
     def sign_document(
-        self, source: Path, target: Path, signer, visible: Visible | None = None
+        self,
+        source: Path,
+        target: Path,
+        signer,
+        visible: Visible | None = None,
+        close: bool = False,
     ) -> bool:
         """Sign ``source`` into ``target`` and tell how it went. The signed
         document is shown: in its own tab if it was open (``source`` itself,
@@ -9735,7 +9851,7 @@ class MainWindow(QMainWindow):
         try:
             QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
             try:
-                sign_pdf(source, written, signer, visible, server, password)
+                sign_pdf(source, written, signer, visible, server, password, close=close)
             except TimestampFailed as error:
                 self.reporter.log.record(type(error), error, error.__traceback__, "sello de tiempo")
                 QApplication.restoreOverrideCursor()
@@ -9743,7 +9859,7 @@ class MainWindow(QMainWindow):
                 QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
                 if not go_on:
                     raise SigningCancelled() from error
-                sign_pdf(source, written, signer, visible, password=password)
+                sign_pdf(source, written, signer, visible, password=password, close=close)
             finally:
                 QApplication.restoreOverrideCursor()
         except SigningCancelled:
@@ -9761,6 +9877,14 @@ class MainWindow(QMainWindow):
                 self.tr("Este PDF tiene contraseña"),
                 self.tr("Ábrelo en el programa con su contraseña y vuelve a firmar."),
             )
+            return False
+        except DocumentClosed:
+            self._forget_file(written if in_place else None)
+            self._say_closed(source.name)
+            return False
+        except AlreadySigned:
+            self._forget_file(written if in_place else None)
+            self._say_signed_already(source.name)
             return False
         except NotAllowed:
             self._forget_file(written if in_place else None)
@@ -9793,6 +9917,8 @@ class MainWindow(QMainWindow):
             if name
             else self.tr("Documento firmado y guardado como «{0}».").format(target.name)
         )
+        if close:
+            message += " " + self.tr("Está cerrado: no se permiten cambios ni más firmas.")
         self.statusBar().showMessage(message, STATUS_MESSAGE_MS)
         if self.show_problem_dialogs:
             QMessageBox.information(

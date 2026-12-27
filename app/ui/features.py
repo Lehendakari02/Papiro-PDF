@@ -547,6 +547,13 @@ FEATURES: list[Feature] = [
         "firmar firma digital electrónica",
     ),
     _f(
+        "sign_close",
+        FILL,
+        "Firmar y cerrar",
+        "Firmar con certificado y que no se permita ningún cambio después, ni otra firma",
+        "firmar cerrar bloquear certificar sellar lacre final definitivo cambios docmdp",
+    ),
+    _f(
         "sign_many",
         FILL,
         "Firmar varios documentos",
@@ -960,6 +967,7 @@ IN_MENU = {
     "edit_shapes": "edit_text",
     "replace": "edit_text",
     "find_data": "redact",
+    "sign_close": "sign_certificate",
     "clear_form": "fill_form",
     "export_form": "fill_form",
     "import_form": "fill_form",

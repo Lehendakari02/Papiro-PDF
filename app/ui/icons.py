@@ -302,6 +302,12 @@ ICONS: dict[str, str] = {
         '<circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/>'
         '<path d="M9.8 9l1.6 1.6 2.9-3"/>'
     ),
+    "sign_close": (
+        '<circle cx="9.5" cy="8.5" r="5"/><path d="M6.5 12.5L5 20l4.5-2.3"/>'
+        '<path d="M7.5 8.5l1.5 1.5 2.6-2.7"/>'
+        '<rect x="12.5" y="15" width="8.5" height="6" rx="1"/>'
+        '<path d="M14.5 15v-1.5a2.2 2.2 0 0 1 4.5 0V15"/>'
+    ),
     "sign_many": (
         '<rect x="7" y="3" width="11" height="14" rx="1.5"/>'
         '<path d="M4 6.5V19.5A1.5 1.5 0 0 0 5.5 21H14"/>'

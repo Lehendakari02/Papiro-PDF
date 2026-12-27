@@ -178,6 +178,14 @@ msgstr "&Cambiar tecla…"
 msgid "&Cambiarla por otra"
 msgstr "&Cambiala por outra"
 
+#: app/ui/sign_dialog.py
+msgid "&Cerrar el documento a cambios con esta firma"
+msgstr "&Pechar o documento a cambios con esta sinatura"
+
+#: app/ui/batch_sign_dialog.py
+msgid "&Cerrar los documentos a cambios con esta firma"
+msgstr "&Pechar os documentos a cambios con esta sinatura"
+
 #: app/ui/main_window.py
 msgid "&Cerrar pestaña"
 msgstr "&Pechar lapela"
@@ -2795,6 +2803,14 @@ msgstr "centímetros (cm)"
 msgid "Cerrar"
 msgstr "Pechar"
 
+#: app/ui/help_topics.py
+msgid "cerrar bloquear certificar lacre definitivo última firma sin cambios docmdp"
+msgstr "pechar bloquear certificar lacre definitivo última sinatura sen cambios docmdp"
+
+#: app/ui/everyday.py
+msgid "cerrar documento; bloquear pdf; que nadie lo cambie; que no se pueda modificar; firmar y bloquear; última firma; proteger contra cambios"
+msgstr "pechar documento; bloquear pdf; que ninguén o cambie; que non se poida modificar; asinar e bloquear; última sinatura; protexer contra cambios"
+
 #: app/ui/side_panel.py
 msgid "Cerrar el panel (F4)"
 msgstr "Pechar o panel (F4)"
@@ -2814,6 +2830,10 @@ msgstr "Pechar as da dereita"
 #: app/ui/main_window.py
 msgid "Cerrar las demás"
 msgstr "Pechar as demais"
+
+#: app/ui/help_topics.py
+msgid "Cerrar no es poner una contraseña: el documento se sigue abriendo, imprimiendo y copiando igual."
+msgstr "Pechar non é poñer un contrasinal: o documento séguese abrindo, imprimindo e copiando igual."
 
 #: app/ui/main_window.py
 msgid "Cerrar pestaña (Ctrl+W)"
@@ -2851,6 +2871,10 @@ msgstr "Ci&fras:"
 msgid "ciego accesibilidad nvda jaws narrador voiceover orca leer en voz cursor"
 msgstr "cego accesibilidade nvda jaws narrador voiceover orca ler en voz cursor"
 
+#: app/ui/signatures_dialog.py
+msgid "Cierra el documento: no permite ningún cambio ni otra firma."
+msgstr "Pecha o documento: non permite ningún cambio nin outra sinatura."
+
 #: app/ui/settings_dialog.py
 msgid "Cierra sin preguntar y sin tocar el PDF. Los cambios se conservan {0} en Archivo → Recuperar cambios descartados."
 msgstr "Pecha sen preguntar e sen tocar o PDF. Os cambios consérvanse {0} en Arquivo → Recuperar cambios descartados."
@@ -2862,6 +2886,10 @@ msgstr "CIF / NIF"
 #: app/ui/page_marks_dialog.py
 msgid "Cifras del número"
 msgstr "Cifras do número"
+
+#: app/ui/help_topics.py
+msgid "Ciérralo solo si no tiene que firmarlo nadie más. Solo puede hacerlo la primera firma del documento."
+msgstr "Péchao só se non o ten que asinar ninguén máis. Só pode facelo a primeira sinatura do documento."
 
 #: app/ui/main_window.py
 #: app/ui/settings_dialog.py
@@ -3067,6 +3095,14 @@ msgid "Con contraseña"
 msgstr "Con contrasinal"
 
 #: app/ui/help_topics.py
+msgid "Con cualquier firma se nota si alguien cambia el documento. Al cerrarlo, además, queda dicho que no se permite ningún cambio: Papiro y los demás programas que comprueban firmas darán la tuya por no válida si alguien lo rellena, lo anota o lo firma después."
+msgstr "Con calquera sinatura nótase se alguén cambia o documento. Ao pechalo, ademais, queda dito que non se permite ningún cambio: Papiro e os demais programas que comproban sinaturas darán a túa por non válida se alguén o enche, o anota ou o asina despois."
+
+#: app/ui/sign_dialog.py
+msgid "Con cualquier firma se nota si alguien cambia el documento. Al cerrarlo, además, queda dicho que no se permite ningún cambio: si alguien lo rellena, lo anota o añade otra firma, la tuya saldrá como no válida. Ciérralo solo si no tiene que firmarlo nadie más. No se puede deshacer en el archivo cerrado."
+msgstr "Con calquera sinatura nótase se alguén cambia o documento. Ao pechalo, ademais, queda dito que non se permite ningún cambio: se alguén o enche, o anota ou engade outra sinatura, a túa sairá como non válida. Péchao só se non o ten que asinar ninguén máis. Non se pode desfacer no ficheiro pechado."
+
+#: app/ui/help_topics.py
 msgid "Con DNIe en un Mac: instala OpenSC (de opensc-project.org) la primera vez; después mete la tarjeta en el lector y pulsa «Actualizar» en la ventana del certificado. El PIN lo pide el Mac."
 msgstr "Co DNIe nun Mac: instala OpenSC (de opensc-project.org) a primeira vez; despois mete a tarxeta no lector e preme «Actualizar» na xanela do certificado. O PIN pídeo o Mac."
 
@@ -3213,6 +3249,10 @@ msgstr "Cun texto diante ou detrás"
 #: app/ui/help_topics.py
 msgid "Con varios perfiles, «Mis datos» ofrece rellenar con cada uno: eliges con cuáles se rellena el formulario."
 msgstr "Con varios perfís, «Os meus datos» ofrece encher con cada un: escolles con cales se enche o formulario."
+
+#: app/ui/help_topics.py
+msgid "Con «Cerrar los documentos a cambios con esta firma», ya no se permite cambiarlos ni que los firme nadie más."
+msgstr "Con «Pechar os documentos a cambios con esta sinatura», xa non se permite cambialos nin que os asine ninguén máis."
 
 #: app/ui/help_topics.py
 msgid "Con «Con sus subcarpetas» entra también lo que hay dentro de las carpetas, y las copias se guardan en las mismas subcarpetas."
@@ -4096,8 +4136,16 @@ msgid "Después puedes «Reconocer texto» para buscar y subrayar en él."
 msgstr "Despois podes «Recoñecer texto» para buscar e subliñar nel."
 
 #: app/ui/signatures_dialog.py
+msgid "Después se añadieron notas o marcas."
+msgstr "Despois engadíronse notas ou marcas."
+
+#: app/ui/signatures_dialog.py
 msgid "Después se añadieron notas o marcas: no cambian lo firmado."
 msgstr "Despois engadíronse notas ou marcas: non cambian o asinado."
+
+#: app/ui/signatures_dialog.py
+msgid "Después se rellenaron campos o se añadieron firmas."
+msgstr "Despois enchéronse campos ou engadíronse sinaturas."
 
 #: app/ui/signatures_dialog.py
 msgid "Después se rellenaron campos o se añadieron firmas: está permitido y no la anula."
@@ -4630,6 +4678,10 @@ msgid "El documento está firmado"
 msgstr "O documento está asinado"
 
 #: app/ui/main_window.py
+msgid "El documento está firmado y cerrado"
+msgstr "O documento está asinado e pechado"
+
+#: app/ui/main_window.py
 msgid "El documento nuevo no puede ocupar el lugar de uno de los que se usan para hacerlo. Elige otro nombre. No se ha cambiado nada."
 msgstr "O documento novo non pode ocupar o lugar dun dos que se usan para facelo. Escolle outro nome. Non se cambiou nada."
 
@@ -4748,6 +4800,10 @@ msgstr "O ordenador non ten ningunha impresora. Engádea na configuración do si
 #: app/ui/attachments_dialog.py
 msgid "El ordenador no tiene un programa para abrir «{0}». Guárdalo con «Guardar…» y ábrelo desde la carpeta."
 msgstr "O ordenador non ten un programa para abrir «{0}». Gárdao con «Gardar…» e ábreo desde o cartafol."
+
+#: app/ui/help_topics.py
+msgid "El original sin cerrar no se toca si guardas el firmado como copia."
+msgstr "O orixinal sen pechar non se toca se gardas o asinado como copia."
 
 #: app/ui/help_topics.py
 msgid "El papel blanco se quita solo. Ponle un nombre y pulsa «Guardar»."
@@ -6219,6 +6275,10 @@ msgstr "Este campo non se pode cambiar."
 msgid "Este documento es un formulario: haz clic en un campo para rellenarlo (Tab pasa al siguiente)."
 msgstr "Este documento é un formulario: fai clic nun campo para enchelo (Tab pasa ao seguinte)."
 
+#: app/ui/main_window.py
+msgid "Este documento está cerrado"
+msgstr "Este documento está pechado"
+
 #: app/ui/ocr_banner.py
 msgid "Este documento está escaneado: sus páginas son imágenes, sin texto. Para buscar, subrayar o copiar, reconoce su texto."
 msgstr "Este documento está escaneado: as súas páxinas son imaxes, sen texto. Para buscar, subliñar ou copiar, recoñece o seu texto."
@@ -6246,6 +6306,10 @@ msgstr "Este documento está asinado con certificado: na copia as sinaturas xa n
 #: app/ui/series_dialog.py
 msgid "Este documento está firmado con certificado: en las copias las firmas ya no serán válidas. Firma después cada copia (con «Firmar varios documentos», de una vez)."
 msgstr "Este documento está asinado con certificado: nas copias as sinaturas xa non serán válidas. Asina despois cada copia (con «Asinar varios documentos», dunha vez)."
+
+#: app/ui/main_window.py
+msgid "Este documento está firmado y cerrado: su firma no permite cambios. Para ver quién lo firmó: Rellenar y firmar → Comprobar firmas."
+msgstr "Este documento está asinado e pechado: a súa sinatura non permite cambios. Para ver quen o asinou: Encher e asinar → Comprobar sinaturas."
 
 #: app/ui/properties_dialog.py
 msgid "Este documento no deja cambiar su descripción."
@@ -6376,6 +6440,10 @@ msgstr "estudar; preguntarme a lección; aprender de memoria; preparar exame"
 msgid "Está apagado cuando no hay nada pendiente."
 msgstr "Está apagado cando non hai nada pendente."
 
+#: app/ui/main_window.py
+msgid "Está cerrado: no se permiten cambios ni más firmas."
+msgstr "Está pechado: non se permiten cambios nin máis sinaturas."
+
 #: app/ui/help_topics.py
 msgid "Está en la flecha del botón «Formas» y en «Más». Se abre un panel con «Distancia», «Perímetro» y «Superficie»: elige una."
 msgstr "Está na frecha do botón «Formas» e en «Máis». Ábrese un panel con «Distancia», «Perímetro» e «Superficie»: elixe unha."
@@ -6407,6 +6475,10 @@ msgstr "Está asinado con certificado, así que vai tal cal: unha copia máis li
 #: app/ui/clean_dialog.py
 msgid "Está firmado con certificado: en la copia esa firma ya no valdrá, porque es otro archivo."
 msgstr "Está asinado con certificado: na copia esa sinatura xa non valerá, porque é outro ficheiro."
+
+#: app/ui/main_window.py
+msgid "Están cerrados: no se permiten cambios ni más firmas."
+msgstr "Están pechados: non se permiten cambios nin máis sinaturas."
 
 #: app/ui/main_window.py
 msgid "Están dañadas y no se han podido imprimir: {0}. Las demás ({1}) se han enviado a la impresora."
@@ -6672,6 +6744,11 @@ msgstr "Asinar"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
+msgid "firmar cerrar bloquear certificar sellar lacre final definitivo cambios docmdp"
+msgstr "asinar pechar bloquear certificar selar lacre final definitivo cambios docmdp"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
 #: app/ui/main_window.py
 #: app/ui/sign_dialog.py
 msgid "Firmar con certificado"
@@ -6685,6 +6762,11 @@ msgstr "Asinar con certificado moitos documentos dunha vez"
 #: app/ui/help_topics.py
 msgid "Firmar con certificado muchos documentos de una vez, poniendo el PIN una sola vez"
 msgstr "Asinar con certificado moitos documentos dunha vez, poñendo o PIN unha soa vez"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Firmar con certificado y que no se permita ningún cambio después, ni otra firma"
+msgstr "Asinar con certificado e que non se permita ningún cambio despois, nin outra sinatura"
 
 #: app/ui/sign_dialog.py
 msgid "Firmar con este"
@@ -6722,6 +6804,11 @@ msgstr "asinar todas as páxinas; asinar todas as follas; rubricar contrato"
 #: app/ui/main_window.py
 msgid "Firmar varios documentos"
 msgstr "Asinar varios documentos"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Firmar y cerrar"
+msgstr "Asinar e pechar"
 
 #: app/ui/batch_sign_dialog.py
 msgid "Firmar {0} documentos"
@@ -7371,6 +7458,10 @@ msgstr "Fai clic onde queiras poñer «{0}» (Esc: deixalo)."
 #: app/ui/main_window.py
 msgid "Haz clic donde quieras ponerlo; cada clic pone otro (Esc: dejarlo)."
 msgstr "Fai clic onde queiras poñelo; cada clic pon outro (Esc: deixalo)."
+
+#: app/ui/help_topics.py
+msgid "Haz clic donde quieres la firma y elige tu certificado, como siempre. La casilla «Cerrar el documento a cambios con esta firma» ya sale marcada."
+msgstr "Fai clic onde queres a sinatura e elixe o teu certificado, coma sempre. A caixa «Pechar o documento a cambios con esta sinatura» xa sae marcada."
 
 #: app/ui/form_designer.py
 msgid "Haz clic donde va el campo, o arrastra un recuadro del tamaño que quieras (Esc: dejarlo)."
@@ -9983,6 +10074,14 @@ msgid "No se puede abrir esa versión"
 msgstr "Non se pode abrir esa versión"
 
 #: app/ui/main_window.py
+msgid "No se puede cerrar"
+msgstr "Non se pode pechar"
+
+#: app/ui/main_window.py
+msgid "No se puede cerrar: ya tiene una firma, y solo la primera puede hacerlo."
+msgstr "Non se pode pechar: xa ten unha sinatura, e só a primeira pode facelo."
+
+#: app/ui/main_window.py
 msgid "No se puede deshacer: ya se guardó sin eso. Está en Archivo → Versiones anteriores."
 msgstr "Non se pode desfacer: xa se gardou sen iso. Está en Arquivo → Versións anteriores."
 
@@ -10385,6 +10484,10 @@ msgstr "Ofrecer &recoñecer o texto ao abrir un documento escaneado"
 #: app/ui/settings_dialog.py
 msgid "Ofrecer una copia más &ligera si el PDF ocupa más de 20 MB"
 msgstr "Ofrecer unha copia máis &lixeira se o PDF ocupa máis de 20 MB"
+
+#: app/ui/sign_dialog.py
+msgid "Ojo: le quedan huecos de firma sin firmar ({0}). Si los tienen que firmar otras personas, no lo cierres todavía."
+msgstr "Ollo: quédanlle ocos de sinatura sen asinar ({0}). Se os teñen que asinar outras persoas, non o peches aínda."
 
 #: app/ui/spelling.py
 msgid "Omitir"
@@ -11598,6 +11701,10 @@ msgstr "Preme o botón «Funcións» de arriba e escribe, por exemplo, «asinar�
 msgid "Pulsa en lo que quieres señalar y arrastra hasta donde irá el texto. Con un clic, el texto se coloca solo al lado."
 msgstr "Preme no que queres sinalar e arrastra ata onde irá o texto. Cun clic, o texto colócase só ao lado."
 
+#: app/ui/help_topics.py
+msgid "Pulsa la flecha de «Firmar con certificado» y elige «Firmar y cerrar» (también en el menú Archivo)."
+msgstr "Preme a frecha de «Asinar con certificado» e elixe «Asinar e pechar» (tamén no menú Arquivo)."
+
 #: app/ui/keys_tab.py
 msgid "Pulsa la tecla o la combinación (por ejemplo Ctrl+U)."
 msgstr "Preme a tecla ou a combinación (por exemplo Ctrl+U)."
@@ -12143,6 +12250,10 @@ msgstr "Que se abra sen contrasinal, pero non &deixe:"
 #: app/ui/help_topics.py
 msgid "Queda recto y sin sombras, como un escaneado."
 msgstr "Queda recto e sen sombras, como un escaneado."
+
+#: app/ui/main_window.py
+msgid "Quien firmó «{0}» lo cerró: no permite ningún cambio, ni siquiera rellenar un campo o poner una nota. Si lo guardas con cambios, la firma deja de ser válida.\n\nLo normal es guardar una copia para tus cambios y dejar el original firmado como está."
+msgstr "Quen asinou «{0}» pechouno: non permite ningún cambio, nin sequera encher un campo ou poñer unha nota. Se o gardas con cambios, a sinatura deixa de ser válida.\n\nO normal é gardar unha copia para os teus cambios e deixar o orixinal asinado como está."
 
 #: app/ui/organize_dialogs.py
 msgid "Quien hizo este documento lo protegió para que no se pueda imprimir, copiar o cambiar del todo. Si tienes su contraseña de autor, se crea una copia sin esa protección; el documento no cambia."
@@ -13143,6 +13254,14 @@ msgstr "Gárdanse en: {0}"
 msgid "Se ha atascado el papel. Sácalo con cuidado y vuelve a escanear."
 msgstr "Atascouse o papel. Sácao con coidado e volve escanear."
 
+#: app/ui/signatures_dialog.py
+msgid "Se ha cambiado algo que esta firma no permite"
+msgstr "Cambiouse algo que esta sinatura non permite"
+
+#: app/ui/signatures_dialog.py
+msgid "Se ha cambiado, y esta firma lo cerró a cualquier cambio"
+msgstr "Cambiouse, e esta sinatura pechárao a calquera cambio"
+
 #: app/ui/main_window.py
 msgid "Se ha creado «{0}», pero no es PDF/A: el documento usa la fuente «{1}» sin llevarla dentro, y este ordenador no la tiene. Si la sede exige PDF/A, instala esa fuente y vuelve a prepararlo, o pide el documento a quien lo hizo con las fuentes incluidas (en Word: «Guardar como» → PDF → Opciones → «Compatible con ISO 19005-1 (PDF/A)»)."
 msgstr "Creouse «{0}», pero non é PDF/A: o documento usa a fonte «{1}» sen levala dentro, e este ordenador non a ten. Se a sede esixe PDF/A, instala esa fonte e volve preparalo, ou pídelle o documento a quen o fixo coas fontes incluídas (en Word: «Gardar como» → PDF → Opcións → «Compatible con ISO 19005-1 (PDF/A)»)."
@@ -13722,6 +13841,10 @@ msgid "Si un formulario sale en blanco o solo dice «Please wait…», está hec
 msgstr "Se un formulario sae en branco ou só di «Please wait…», está feito con Adobe LiveCycle (chámanse formularios XFA). Avísacho unha franxa arriba."
 
 #: app/ui/help_topics.py
+msgid "Si una firma cierra el documento, también se dice."
+msgstr "Se unha sinatura pecha o documento, tamén se di."
+
+#: app/ui/help_topics.py
 msgid "Si una página corta sale en el idioma que no es, fija el idioma en los ajustes y usa «Volver a reconocer texto»."
 msgstr "Se unha páxina curta sae no idioma que non é, fixa o idioma nos axustes e usa «Volver recoñecer texto»."
 
@@ -13937,6 +14060,10 @@ msgstr "Só as pares (2, 4, 6…)"
 #: app/ui/settings_dialog.py
 msgid "Solo mueve la página"
 msgstr "Só move a páxina"
+
+#: app/ui/signatures_dialog.py
+msgid "Solo permite rellenar campos y añadir firmas."
+msgstr "Só permite encher campos e engadir sinaturas."
 
 #: app/ui/form_data_work.py
 msgid "Son los datos de un formulario"
@@ -14950,6 +15077,10 @@ msgstr "Unha data escríbese e vese como escollas (31/03/2026…), e a sinatura 
 #: app/ui/pdf_view.py
 msgid "una fecha, por ejemplo {example}"
 msgstr "unha data, por exemplo {example}"
+
+#: app/ui/main_window.py
+msgid "Una firma de «{0}» lo cerró: no permite cambios ni más firmas. Si lo firmaras, esa firma dejaría de ser válida.\n\nSi tiene que firmarlo alguien más, pide a quien lo cerró una copia sin cerrar."
+msgstr "Unha sinatura de «{0}» pechouno: non permite cambios nin máis sinaturas. Se o asinases, esa sinatura deixaría de ser válida.\n\nSe o ten que asinar alguén máis, pídelle a quen o pechou unha copia sen pechar."
 
 #: app/ui/settings_dialog.py
 msgid "Una franja pequeña con algo que el programa sabe hacer y cómo se hace"
@@ -16354,6 +16485,10 @@ msgstr "«{0}» xa non está no índice; as súas páxinas seguen. Desfacer dev�
 msgid "«{0}» ya no tiene tecla."
 msgstr "«{0}» xa non ten tecla."
 
+#: app/ui/main_window.py
+msgid "«{0}» ya tiene una firma, y solo la primera puede cerrar un documento.\n\nPuedes firmarlo sin cerrarlo con «Firmar con certificado»: también se notará si alguien lo cambia después."
+msgstr "«{0}» xa ten unha sinatura, e só a primeira pode pechar un documento.\n\nPodes asinalo sen pechalo con «Asinar con certificado»: tamén se notará se alguén o cambia despois."
+
 #: app/ui/form_data_work.py
 msgid "«{0}»: el formulario no deja cambiar este campo."
 msgstr "«{0}»: o formulario non deixa cambiar este campo."
@@ -16383,6 +16518,10 @@ msgid "«{field}» se calcula solo con los demás campos."
 msgstr "«{field}» calcúlase só cos demais campos."
 
 #: app/ui/main_window.py
+msgid "· «{0}»: está cerrado, no permite más firmas."
+msgstr "· «{0}»: está pechado, non permite máis sinaturas."
+
+#: app/ui/main_window.py
 msgid "· «{0}»: no se ha podido firmar (dañado o no es un PDF)."
 msgstr "· «{0}»: non se puido asinar (danado ou non é un PDF)."
 
@@ -16393,6 +16532,10 @@ msgstr "· «{0}»: o seu autor non permite asinalo."
 #: app/ui/main_window.py
 msgid "· «{0}»: tiene contraseña (ábrelo antes en el programa)."
 msgstr "· «{0}»: ten contrasinal (ábreo antes no programa)."
+
+#: app/ui/main_window.py
+msgid "· «{0}»: ya tenía una firma, y solo la primera puede cerrar un documento. Fírmalo sin cerrarlo."
+msgstr "· «{0}»: xa tiña unha sinatura, e só a primeira pode pechar un documento. Asínao sen pechalo."
 
 #: app/ui/link_dialog.py
 msgid "¿A dónde lleva «{0}»?"
