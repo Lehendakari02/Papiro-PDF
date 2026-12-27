@@ -554,8 +554,8 @@ def _create(doc, number: int, spec: FieldSpec) -> int:
         # fields were put in.
         doc.xref_set_key(doc.page_xref(number), "Tabs", "/R")
     _reload(doc, number)
-    if spec.kind in (TEXT, DATE) and spec.align:
-        _redraw(doc, number, xref)  # drawn again with its alignment
+    if (spec.kind in (TEXT, DATE) and spec.align) or (spec.kind == LIST and spec.value):
+        _redraw(doc, number, xref)  # drawn with its alignment, or its choice marked
         _reload(doc, number)
     return xref
 
@@ -667,9 +667,14 @@ def _redraw(doc, number: int, xref: int) -> None:
     engine's own drawing, as when a field is filled)."""
     from pymupdf import mupdf
 
+    from app.core.forms import draw_list
+
     _reload(doc, number)
     for widget in doc[number].widgets() or ():
         if widget.xref == xref:
+            if _kind(doc, widget) == LIST:
+                draw_list(doc, widget)
+                break
             annot = widget._annot.this
             mupdf.pdf_dirty_annot(annot)
             mupdf.pdf_update_annot(annot)

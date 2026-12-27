@@ -251,6 +251,10 @@ msgstr "&Sinatu hainbat dokumentu…"
 msgid "&Formato:"
 msgstr "&Formatua:"
 
+#: app/ui/main_window.py
+msgid "&Formulario"
+msgstr "&Formularioa"
+
 #: app/ui/organize_dialogs.py
 msgid "&Fuerte: las fotos y las páginas escaneadas pierden algo de nitidez"
 msgstr "&Indartsua: argazkiek eta eskaneatutako orrialdeek garbitasun pixka bat galtzen dute"
@@ -905,6 +909,10 @@ msgid "Abre el formulario o la carta en este programa. En «Rellenar y firmar»,
 msgstr "Ireki inprimakia edo gutuna programa honetan. «Bete eta sinatu» atalean, ireki «Bete seriean» (edo bilatu funtzio-bilatzailearekin) eta aukeratu taula: Excel fitxategia (.xlsx) dagoen bezala, edo CSV bat."
 
 #: app/ui/help_topics.py
+msgid "Abre el formulario. En la flecha de «Rellenar campos», elige «Traer datos»."
+msgstr "Ireki formularioa. «Bete eremuak» aukeraren gezian, aukeratu «Ekarri datuak»."
+
+#: app/ui/help_topics.py
 msgid "Abre el PDF que quieres convertir en formulario (también uno escaneado) y pulsa «Crear formulario». Arriba sale su barra."
 msgstr "Ireki inprimaki bihurtu nahi duzun PDFa (eskaneatutako bat ere bai) eta sakatu «Sortu inprimakia». Goian bere barra agertzen da."
 
@@ -944,6 +952,7 @@ msgstr "Ireki dokumentuaren bertsio berria."
 msgid "Abre primero un documento de varias páginas."
 msgstr "Ireki lehenik orrialde bat baino gehiagoko dokumentu bat."
 
+#: app/ui/form_data_work.py
 #: app/ui/main_window.py
 #: app/ui/translate_panel.py
 msgid "Abre primero un documento."
@@ -2062,6 +2071,10 @@ msgstr "Ezabatu oharra"
 #: app/ui/conversation_panel.py
 msgid "Borrar la respuesta de {0}"
 msgstr "Ezabatu honen erantzuna: {0}"
+
+#: app/ui/everyday.py
+msgid "borrar lo rellenado; borrar lo escrito en el formulario; empezar de nuevo; limpiar formulario; dejar en blanco; formulario en blanco; quitar lo rellenado"
+msgstr "betetakoa ezabatu; formularioan idatzitakoa ezabatu; berriro hasi; formularioa garbitu; zuriz utzi; formularioa zuriz; betetakoa kendu"
 
 #: app/ui/everyday.py
 msgid "borrar página; quitar página; eliminar hoja; quitar hoja; borrar hoja"
@@ -3621,6 +3634,18 @@ msgstr "&Alderantzikatu ordena: azken orrialdea lehenik"
 msgid "dar la vuelta tumbar de lado"
 msgstr "buelta eman etzan alboz"
 
+#: app/ui/form_data_work.py
+msgid "Datos de formulario (*.xlsx *.xlsm *.csv *.txt *.fdf *.xfdf *.pdf);;Todos los archivos (*)"
+msgstr "Formularioko datuak (*.xlsx *.xlsm *.csv *.txt *.fdf *.xfdf *.pdf);;Fitxategi guztiak (*)"
+
+#: app/ui/form_data_work.py
+msgid "Datos de formulario de Acrobat (*.fdf)"
+msgstr "Acrobaten formulario-datuak (*.fdf)"
+
+#: app/ui/form_data_work.py
+msgid "Datos de formulario en XML (*.xfdf)"
+msgstr "Formulario-datuak XMLn (*.xfdf)"
+
 #: app/ui/prepare_dialog.py
 msgid "datos de otros programas"
 msgstr "beste programetako datuak"
@@ -3629,9 +3654,17 @@ msgstr "beste programetako datuak"
 msgid "Datos encontrados"
 msgstr "Aurkitutako datuak"
 
+#: app/ui/form_data_work.py
+msgid "Datos guardados en «{0}». Campos rellenos: {1}."
+msgstr "Datuak «{0}» fitxategian gorde dira. Betetako eremuak: {1}."
+
 #: app/ui/help_topics.py
 msgid "Datos ocultos son lo que el PDF guarda sin que se vea: quién lo hizo, con qué programa, fechas y versiones anteriores del archivo guardadas dentro. Los adjuntos (como el XML de una factura electrónica) se quedan, salvo que pidas quitarlos."
 msgstr "Datu ezkutuak PDFak ikusi gabe gordetzen dituenak dira: nork egin zuen, zein programarekin, datak eta barruan gordetako fitxategiaren aurreko bertsioak. Eranskinak (faktura elektroniko baten XMLa, adibidez) geratu egiten dira, kentzeko eskatzen ez baduzu."
+
+#: app/ui/form_data_work.py
+msgid "Datos puestos. Campos rellenados: {0}. Ctrl+Z lo deshace."
+msgstr "Datuak jarri dira. Betetako eremuak: {0}. Ctrl+Z sakatuta desegiten da."
 
 #: app/ui/my_data_dialog.py
 msgid "dd/mm/aaaa"
@@ -3744,6 +3777,11 @@ msgstr "Utzi testua orrialdean (Ctrl+Sartu)"
 #: app/ui/pdf_view.py
 msgid "Dejar en blanco"
 msgstr "Utzi hutsik"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Dejar en blanco todos los campos del formulario, para volver a empezar"
+msgstr "Formularioaren eremu guztiak zuriz utzi, berriro hasteko"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -4487,6 +4525,18 @@ msgstr "Eskanerrak ez du erantzuten. Egiaztatu piztuta eta konektatuta dagoela, 
 msgid "El escáner se está calentando. Espera unos segundos y vuelve a probar."
 msgstr "Eskanerra berotzen ari da. Itxaron segundo batzuk eta saiatu berriro."
 
+#: app/ui/form_data_work.py
+msgid "El formulario está vacío: no hay datos que guardar."
+msgstr "Formularioa hutsik dago: ez dago gordetzeko daturik."
+
+#: app/ui/form_data_work.py
+msgid "El formulario ya está vacío."
+msgstr "Formularioa hutsik dago jada."
+
+#: app/ui/form_data_work.py
+msgid "El formulario ya tenía esos datos: no cambia nada."
+msgstr "Formularioak bazituen datu horiek: ez da ezer aldatzen."
+
 #: app/ui/translate_panel.py
 msgid "El idioma al que se traduce"
 msgstr "Zein hizkuntzatara itzultzen den"
@@ -4802,6 +4852,14 @@ msgstr "Aukeratu non doan sinadura (edo ikusezina) eta ziurtagiria, behin bakarr
 msgid "Elige dónde van: después de la página que lees, al principio, al final o tras la página que digas."
 msgstr "Aukeratu non doazen: irakurtzen duzun orrialdearen ondoren, hasieran, amaieran edo esaten duzun orrialdearen ondoren."
 
+#: app/ui/form_data_work.py
+msgid "Elige el archivo con los datos"
+msgstr "Aukeratu datuak dituen fitxategia"
+
+#: app/ui/help_topics.py
+msgid "Elige el archivo: una tabla de Excel o CSV, un FDF o XFDF, u otro PDF con el mismo formulario relleno."
+msgstr "Aukeratu fitxategia: Excel edo CSV taula bat, FDF edo XFDF bat, edo formulario bera beteta duen beste PDF bat."
+
 #: app/ui/help_topics.py
 msgid "Elige el aspecto (Documento, Gris, Blanco y negro o Foto sin retocar) y se crea un PDF, una página por foto."
 msgstr "Aukeratu itxura (Dokumentua, Grisa, Zuri-beltza edo Ukitu gabeko argazkia) eta PDF bat sortzen da, orrialde bat argazki bakoitzeko."
@@ -4845,6 +4903,10 @@ msgstr "Aukeratu gaia (argia, iluna edo Mac-arena), orrialdeen papera eta interf
 #: app/ui/help_topics.py
 msgid "Elige el tema (claro, oscuro o el del sistema), el papel de las páginas y el tamaño de la interfaz."
 msgstr "Aukeratu gaia (argia, iluna edo sistemarena), orrialdeen papera eta interfazearen tamaina."
+
+#: app/ui/help_topics.py
+msgid "Elige el tipo de archivo y dónde guardarlo. El documento no cambia."
+msgstr "Aukeratu fitxategi mota eta non gorde. Dokumentua ez da aldatzen."
 
 #: app/ui/main_window.py
 msgid "Elige en la barra qué campo poner y haz clic donde va. Con «Seleccionar», un clic elige un campo para moverlo o cambiarlo."
@@ -5090,6 +5152,10 @@ msgstr "Orri honetan ez dago alda daitekeen marrarik edo laukirik. Eskaneatutako
 msgid "En esta página no hay texto que editar. Para escribir algo nuevo, usa «Cuadro de texto»."
 msgstr "Orrialde honetan ez dago editatzeko testurik. Zerbait berria idazteko, erabili «Testu-koadroa»."
 
+#: app/ui/form_data_work.py
+msgid "En este formulario no hay campos para: {0}."
+msgstr "Formulario honetan ez dago eremurik hauentzat: {0}."
+
 #: app/ui/help_topics.py
 msgid "En facturas y formularios con sumas, los totales se calculan al rellenar."
 msgstr "Baturak dituzten faktura eta inprimakietan, guztirakoak betetzean kalkulatzen dira."
@@ -5109,6 +5175,10 @@ msgstr "Barran, ireki «{0}» eta aukeratu «{1}»."
 #: app/ui/help_topics.py
 msgid "En la flecha de «Reconocer texto», elige «Volver a reconocer texto»."
 msgstr "«Ezagutu testua» botoiaren gezian, aukeratu «Ezagutu testua berriro»."
+
+#: app/ui/help_topics.py
+msgid "En la flecha de «Rellenar campos», elige «Guardar los datos»."
+msgstr "«Bete eremuak» aukeraren gezian, aukeratu «Gorde datuak»."
 
 #: app/ui/help_topics.py
 msgid "En la flecha del botón elige la forma: flecha, línea, recuadro, óvalo, triángulo, rombo, llave, línea de varios tramos, polígono, nube…"
@@ -5227,6 +5297,10 @@ msgid "En una foto, lo que no toques se queda tal cual, aunque se haya leído ma
 msgstr "Argazki batean, ukitzen ez duzuna bere horretan geratzen da, hitzen bat gaizki irakurri bada ere. Eskuz idatzitakoa ezin da aldatu, eta orria etzanda edo buruz behera badago, biratu lehenik."
 
 #: app/ui/help_topics.py
+msgid "En una lista donde se pueden elegir varias opciones, cada clic pone o quita una."
+msgstr "Hainbat aukera har daitezkeen zerrenda batean, klik bakoitzak bat jartzen edo kentzen du."
+
+#: app/ui/help_topics.py
 msgid "En una página escaneada (una foto), haz clic en el texto: tarda unos segundos en leerlo y se cambia igual. Lo nuevo se escribe en la propia foto, con una letra y un tono como los suyos."
 msgstr "Eskaneatutako orri batean (argazki bat), egin klik testuan: segundo batzuk behar ditu irakurtzeko, eta berdin aldatzen da. Berria argazkian bertan idazten da, bertakoen antzeko letra eta tonuarekin."
 
@@ -5237,6 +5311,10 @@ msgstr "Eskaneatutako orrialde batean ez dago kopiatzeko testurik: lehenik «Eza
 #: app/ui/help_topics.py
 msgid "En una página escaneada, pasa el rotulador por encima de los renglones: se marcan aunque no haya texto que seleccionar. Con Ctrl, también sobre una imagen dentro de un texto."
 msgstr "Orrialde eskaneatu batean, pasatu errotuladorea lerroen gainetik: markatu egiten dira, hautatzeko testurik ez egon arren. Ctrl teklarekin, testu baten barruko irudi baten gainean ere bai."
+
+#: app/ui/help_topics.py
+msgid "En una tabla, los nombres van en la primera fila (o en la primera columna) y no importan las mayúsculas ni las tildes. Una celda vacía no borra lo que haya."
+msgstr "Taula batean, izenak lehen errenkadan (edo lehen zutabean) doaz, eta maiuskulek eta azentuek ez dute axola. Gelaxka huts batek ez du dagoena ezabatzen."
 
 #: app/ui/features.py
 msgid "En voz alta"
@@ -5301,6 +5379,10 @@ msgstr "«Antolatu» atalean, sakatu «Prestatu bidaltzeko». Leihoak dokumentua
 #: app/ui/help_topics.py
 msgid "En «Páginas» puedes poner todas, la que estás viendo o unas concretas, como «1-5, 8, 12-»."
 msgstr "«Orrialdeak» atalean denak jar ditzakezu, ikusten ari zarena edo zehatz batzuk, «1-5, 8, 12-» bezala."
+
+#: app/ui/help_topics.py
+msgid "En «Rellenar y firmar», en la flecha de «Rellenar campos», elige «Vaciar el formulario» (también está en Editar → Formulario y con el botón derecho sobre un campo)."
+msgstr "«Bete eta sinatu» atalean, «Bete eremuak» aukeraren gezian, aukeratu «Hustu formularioa» (Editatu → Formularioa menuan ere badago, eta eremu baten gainean eskuineko botoia sakatuta)."
 
 #: app/ui/main_window.py
 msgid "En «{0}» has quitado algo hecho con otro programa que es demasiado grande para guardar una copia. Si guardas, Deshacer ya no podrá devolverlo (seguirá en Archivo → Versiones anteriores).\n\nSi no estás seguro, guarda una copia."
@@ -5769,6 +5851,10 @@ msgstr "eskaner scanner inprimagailu funtzio anitzeko elikagailu bi alde digital
 msgid "Ese archivo está abierto"
 msgstr "Fitxategi hori irekita dago"
 
+#: app/ui/form_data_work.py
+msgid "Ese archivo no tiene datos de un formulario."
+msgstr "Fitxategi horrek ez du formulario bateko daturik."
+
 #: app/ui/main_window.py
 msgid "Ese enlace no lleva a una web ni a un correo: por seguridad, no se abre ({0})."
 msgstr "Esteka horrek ez darama webgune batera ezta helbide elektroniko batera ere: segurtasunagatik, ez da irekitzen ({0})."
@@ -5837,10 +5923,6 @@ msgstr "Orriaren izkinak argazkian"
 #: app/ui/crop_dialog.py
 msgid "Esta &medida de cada lado (milímetros):"
 msgstr "Alde bakoitzeko &neurri hau (milimetroak):"
-
-#: app/ui/pdf_view.py
-msgid "Esta lista tiene varias opciones elegidas y este programa aún no sabe cambiarla sin perder alguna. Rellénala con otro lector."
-msgstr "Zerrenda honek hainbat aukera ditu hautatuta eta programa honek oraindik ez daki aldatzen bat ere galdu gabe. Bete beste irakurgailu batekin."
 
 #: app/ui/translate_panel.py
 msgid "Esta página"
@@ -5938,6 +6020,7 @@ msgstr "Dokumentu hau ziurtagiriz sinatuta dago: kopietan sinadurak ez dira bali
 msgid "Este documento no deja cambiar su descripción."
 msgstr "Dokumentu honek ez du bere deskribapena aldatzen uzten."
 
+#: app/ui/form_data_work.py
 #: app/ui/main_window.py
 msgid "Este documento no tiene campos de formulario."
 msgstr "Dokumentu honek ez du inprimaki-eremurik."
@@ -6041,6 +6124,10 @@ msgstr "Programa honek ez ditu inprimaki hauek aldatzen, Adoben balio izaten jar
 #: app/ui/scan_dialog.py
 msgid "Este Windows no tiene el servicio de escáneres (Adquisición de imágenes de Windows, WIA) o está parado."
 msgstr "Windows honek ez du eskaner-zerbitzua (Windows-en irudiak eskuratzea, WIA) edo geldituta dago."
+
+#: app/ui/form_data_work.py
+msgid "Estos se han dejado como estaban:"
+msgstr "Hauek zeuden bezala utzi dira:"
 
 #: app/ui/unsaved_dialog.py
 msgid "Estos {0} documentos tienen cambios sin guardar:"
@@ -6195,6 +6282,10 @@ msgstr "gogoko seinale markatu orrialde"
 #: app/ui/help_topics.py
 msgid "favorito señal marcar página volver artículo clave"
 msgstr "gogoko seinale markatu orrialde itzuli artikulu gako"
+
+#: app/ui/help_topics.py
+msgid "FDF y XFDF son los archivos de Acrobat para esto: elígelos si te los pide otro programa o una oficina."
+msgstr "FDF eta XFDF horretarako Acrobaten fitxategiak dira: aukeratu beste programa batek edo bulego batek eskatzen badizkizu."
 
 #: app/ui/form_bar.py
 #: app/ui/form_designer.py
@@ -6464,6 +6555,14 @@ msgstr "inprimakia sortu eremuak gehitu jarri diseinatu prestatu txantiloia bete
 msgid "formulario rellenar campos casilla solicitud impreso instancia"
 msgstr "inprimaki bete eremu lauki eskaera inprimaki eskabide"
 
+#: app/ui/form_data_work.py
+msgid "Formulario vacío. Campos borrados: {0}. Ctrl+Z lo deshace."
+msgstr "Formularioa hutsik. Ezabatutako eremuak: {0}. Ctrl+Z sakatuta desegiten da."
+
+#: app/ui/form_data_work.py
+msgid "Formulario vacío. Campos borrados: {0}; de ellos, con el valor que trae el propio formulario: {1}. Ctrl+Z lo deshace."
+msgstr "Formularioa hutsik. Ezabatutako eremuak: {0}; horietatik, formularioak berak dakarren balioarekin: {1}. Ctrl+Z sakatuta desegiten da."
+
 #: app/ui/properties_dialog.py
 msgid "Formulario:"
 msgstr "Inprimakia:"
@@ -6730,6 +6829,11 @@ msgstr "Gorde &guztiak…"
 msgid "Guardar (Ctrl+Intro)"
 msgstr "Gorde (Ctrl+Sartu)"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Guardar aparte lo que hay escrito en el formulario: en Excel, CSV, FDF o XFDF"
+msgstr "Formularioan idatzita dagoena bereiz gorde: Excel, CSV, FDF edo XFDF formatuan"
+
 #: app/ui/main_window.py
 msgid "Guardar aquí de todos modos"
 msgstr "Gorde hemen hala ere"
@@ -6879,6 +6983,15 @@ msgstr "Gorde aukeratutako fitxategiak ordenagailuan"
 #: app/ui/help_topics.py
 msgid "Guardar los cambios en el mismo archivo (Ctrl+S)"
 msgstr "Gorde aldaketak fitxategi berean (Ctrl+S)"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Guardar los datos"
+msgstr "Gorde datuak"
+
+#: app/ui/form_data_work.py
+msgid "Guardar los datos del formulario"
+msgstr "Gorde formularioko datuak"
 
 #: app/ui/everyday.py
 msgid "guardar pdf; guardar cambios"
@@ -7590,6 +7703,10 @@ msgid "La flecha del botón elige el tipo de letra, el tamaño y el color."
 msgstr "Botoiaren geziak letra-mota, tamaina eta kolorea aukeratzen ditu."
 
 #: app/ui/help_topics.py
+msgid "La flecha del botón vacía el formulario, guarda aparte sus datos o trae los de un archivo. También sale con el botón derecho sobre un campo."
+msgstr "Botoiaren geziak formularioa husten du, datuak bereiz gordetzen ditu edo fitxategi batekoak ekartzen ditu. Eremu baten gainean eskuineko botoia sakatuta ere agertzen da."
+
+#: app/ui/help_topics.py
 msgid "La flecha elige en blanco, de rayas o cuadriculada."
 msgstr "Geziak zuria, marraduna edo laukiduna aukeratzen du."
 
@@ -7632,6 +7749,10 @@ msgstr "«{0}» inprimagailuak ez du erantzuten. Egiaztatu piztuta dagoela."
 #: app/ui/help_topics.py
 msgid "La línea de varios tramos y el polígono se dibujan con un clic en cada esquina y doble clic en la última. La nube, igual o arrastrando para rodear una zona."
 msgstr "Hainbat zatiko lerroa eta poligonoa izkina bakoitzean klik eginez eta azkenean klik bikoitza eginez marrazten dira. Hodeia, berdin edo eremu bat inguratzeko arrastatuz."
+
+#: app/ui/help_topics.py
+msgid "La misma tabla, con una fila más por cada persona, sirve para «Rellenar en serie»."
+msgstr "Taula bera, pertsona bakoitzeko errenkada bat gehiagorekin, «Bete seriean» aukerarako balio du."
 
 #: app/ui/help_topics.py
 msgid "La pestaña lleva el nombre del original («Informe.doc», «Informe.docx»), para distinguirlos aunque se llamen igual."
@@ -7727,6 +7848,14 @@ msgstr "Taula hutsik dago."
 msgid "La tabla solo tiene una fila. La primera fila son los nombres de las columnas; los datos van debajo, una fila por documento."
 msgstr "Taulak errenkada bakarra du. Lehen errenkada zutabeen izenak dira; datuak azpian doaz, errenkada bat dokumentu bakoitzeko."
 
+#: app/ui/form_data_work.py
+msgid "La tabla solo tiene una fila. La primera fila son los nombres de los campos; los datos van debajo."
+msgstr "Taulak errenkada bakarra du. Lehen errenkadan eremuen izenak doaz; datuak azpian doaz."
+
+#: app/ui/form_data_work.py
+msgid "La tabla tiene {0} filas. Elige cuál va en este formulario.\n(Para hacer un PDF por cada fila está «Rellenar en serie».)"
+msgstr "Taulak {0} errenkada ditu. Aukeratu zein doan formulario honetan.\n(Errenkada bakoitzeko PDF bat egiteko «Bete seriean» dago.)"
+
 #: app/ui/main_window.py
 msgid "La tarjeta está bloqueada por demasiados PIN equivocados. El DNIe se desbloquea en los puntos de actualización de las comisarías."
 msgstr "Txartela blokeatuta dago PIN oker gehiegirengatik. NANe polizia-etxeetako eguneratze-puntuetan desblokeatzen da."
@@ -7786,6 +7915,10 @@ msgstr "Laukiak klik batez markatzen dira; goitibeherakoek beren aukerak erakust
 #: app/ui/help_topics.py
 msgid "Las columnas se leen una detrás de otra, y no salen las cabeceras, los pies ni los números de página."
 msgstr "Zutabeak bata bestearen atzetik irakurtzen dira, eta ez dira agertzen goiburuak, oinak ez orrialde-zenbakiak."
+
+#: app/ui/form_data_work.py
+msgid "Las contraseñas no se guardan."
+msgstr "Pasahitzak ez dira gordetzen."
 
 #: app/ui/organize_dialogs.py
 msgid "Las de &detrás van de la última a la primera (diste la vuelta al montón)"
@@ -8110,6 +8243,7 @@ msgstr "liburu ireki bikoitz pantaila zabal"
 msgid "libro de Excel"
 msgstr "Excel liburua"
 
+#: app/ui/form_data_work.py
 #: app/ui/main_window.py
 msgid "Libro de Excel (*.xlsx)"
 msgstr "Excel liburua (*.xlsx)"
@@ -8316,6 +8450,10 @@ msgid "Los cambios descartados se conservan {0}."
 msgstr "Baztertutako aldaketak {0} gordetzen dira."
 
 #: app/ui/help_topics.py
+msgid "Los campos de contraseña no se guardan nunca en el archivo."
+msgstr "Pasahitz-eremuak ez dira inoiz fitxategian gordetzen."
+
+#: app/ui/help_topics.py
 msgid "Los campos de formulario y lo escrito en ellos, el índice del documento y sus propios enlaces se quedan siempre. Tus firmas a mano y sellos se quedan, salvo que marques quitarlos."
 msgstr "Inprimaki-eremuak eta haietan idatzitakoa, dokumentuaren aurkibidea eta bere estekak beti geratzen dira. Zure eskuzko sinadurak eta zigiluak geratzen dira, kentzea markatzen ez baduzu."
 
@@ -8334,6 +8472,10 @@ msgstr "Nik jartzen ditudan eremuek &ertza dute"
 #: app/ui/help_topics.py
 msgid "Los campos que se calculan solos no se tiñen de azul y no se pueden escribir: cambian cuando cambias los campos de los que salen."
 msgstr "Berez kalkulatzen diren eremuak ez dira urdinez tindatzen eta ezin da haietan idatzi: ateratzen diren eremuak aldatzen dituzunean aldatzen dira."
+
+#: app/ui/help_topics.py
+msgid "Los campos que se llaman igual se rellenan de una vez; Deshacer lo quita. Si algún dato no se puede poner, te dice cuál y por qué."
+msgstr "Izen bera duten eremuak batera betetzen dira; Desegin aukerak kentzen du. Daturen bat ezin bada jarri, zein eta zergatik esaten dizu."
 
 #: app/ui/help_topics.py
 msgid "Los campos que ya tienen algo no se tocan."
@@ -8382,6 +8524,10 @@ msgstr "Zenbatekoak, ehunekoak eta datak Excel-eko zenbaki eta data gisa ateratz
 #: app/ui/crop_dialog.py
 msgid "Los márgenes &blancos (hasta lo impreso)"
 msgstr "Marjina &zuriak (inprimatutakoraino)"
+
+#: app/ui/form_data_work.py
+msgid "Los nombres de «{0}» no coinciden con los campos de este documento. En una tabla, la primera fila lleva los nombres de los campos: «Guardar los datos» hace una con todos los de este formulario."
+msgstr "«{0}» fitxategiko izenak ez datoz bat dokumentu honetako eremuekin. Taula batean, lehen errenkadak eremuen izenak ditu: «Gorde datuak» aukerak bat egiten du formulario honetako guztiekin."
 
 #: app/ui/help_topics.py
 msgid "Los nombres y las direcciones no se encuentran solos: repasa el documento antes de enviarlo."
@@ -8614,6 +8760,10 @@ msgstr "Sartu orri marradun edo laukidun bat orrialdeen artean eskemak egiteko."
 msgid "meter colocar pantallazo fotografía escudo plano mapa portapapeles"
 msgstr "sartu kokatu pantaila-kaptura argazkia armarria planoa mapa arbela"
 
+#: app/ui/everyday.py
+msgid "meter datos en el formulario; importar datos; rellenar desde un archivo; rellenar con otro formulario; abrir fdf; abrir xfdf; importar fdf; importar xfdf"
+msgstr "datuak formularioan sartu; datuak inportatu; fitxategi batetik bete; beste formulario batekin bete; fdf ireki; xfdf ireki; fdf inportatu; xfdf inportatu"
+
 #: app/ui/side_panel.py
 msgid "Meter dentro del anterior"
 msgstr "Sartu aurrekoaren barruan"
@@ -8621,6 +8771,15 @@ msgstr "Sartu aurrekoaren barruan"
 #: app/ui/attachments_dialog.py
 msgid "Meter dentro del PDF archivos del ordenador"
 msgstr "Sartu ordenagailuko fitxategiak PDFaren barruan"
+
+#: app/ui/help_topics.py
+msgid "meter importar cargar datos formulario excel csv fdf xfdf rellenar otro pdf"
+msgstr "sartu inportatu kargatu datuak formularioa excel csv fdf xfdf bete beste pdf"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "meter importar cargar poner datos campos formulario excel csv fdf xfdf pdf relleno"
+msgstr "sartu inportatu kargatu jarri datuak eremuak formularioa excel csv fdf xfdf pdf beteta"
 
 #: app/ui/my_data_dialog.py
 msgid "Mi empresa"
@@ -8959,6 +9118,10 @@ msgstr "Beltza"
 msgid "NIF de empresas (CIF)"
 msgstr "Enpresen IFZ (IFK)"
 
+#: app/ui/form_data_work.py
+msgid "Ningún dato es de este formulario"
+msgstr "Datu bakar bat ere ez da formulario honetakoa"
+
 #: app/ui/scan_dialog.py
 msgid "Ningún escáner"
 msgstr "Eskanerrik ez"
@@ -9187,6 +9350,10 @@ msgstr "Ez duzu egiten ari zinena galtzen."
 msgid "No preguntar más en este documento"
 msgstr "Ez galdetu gehiago dokumentu honetan"
 
+#: app/ui/form_data_work.py
+msgid "No queda sitio en el disco para guardar «{0}»."
+msgstr "Ez da lekurik geratzen diskoan «{0}» gordetzeko."
+
 #: app/ui/main_window.py
 msgid "No queda sitio en el disco para guardar «{0}». Libera espacio o guárdalo en otro sitio con «Guardar como»."
 msgstr "Ez dago lekurik diskoan «{0}» gordetzeko. Askatu lekua edo gorde beste leku batean «Gorde honela» aukerarekin."
@@ -9335,6 +9502,10 @@ msgstr "Ezin izan da aldaketa egin: hor ez dago markatzeko testurik."
 msgid "no se ha podido hacer: está dañado o no es un documento."
 msgstr "ezin izan da egin: hondatuta dago edo ez da dokumentu bat."
 
+#: app/ui/form_data_work.py
+msgid "No se ha podido leer el archivo: está dañado, tiene contraseña o no es de los que se pueden usar (Excel, CSV, FDF, XFDF o un PDF con el formulario relleno)."
+msgstr "Ezin izan da fitxategia irakurri: hondatuta dago, pasahitza du edo ez da erabil daitezkeenetakoa (Excel, CSV, FDF, XFDF edo formularioa beteta duen PDF bat)."
+
 #: app/ui/main_window.py
 msgid "No se ha podido leer esa imagen."
 msgstr "Ezin izan da irudi hori irakurri."
@@ -9379,6 +9550,10 @@ msgstr "Ezin izan da ziurtagiria erabili. Ez da dokumenturik ukitu."
 msgid "No se ha podido. Comprueba que puedes escribir en tu carpeta personal."
 msgstr "Ezin izan da. Egiaztatu zure karpeta pertsonalean idatz dezakezula."
 
+#: app/ui/form_data_work.py
+msgid "No se ha puesto ningún dato."
+msgstr "Ez da daturik jarri."
+
 #: app/ui/prepare_dialog.py
 msgid "No se ha visto ninguno, pero se revisa igual al preparar."
 msgstr "Ez da bat ere ikusi, baina prestatzean berdin berrikusten da."
@@ -9407,6 +9582,10 @@ msgstr "Azken aldiko dokumentuetatik {0} ez dira aurkitu."
 msgid "No se han podido copiar las páginas."
 msgstr "Ezin izan dira orrialdeak kopiatu."
 
+#: app/ui/form_data_work.py
+msgid "No se han podido guardar los datos"
+msgstr "Ezin izan dira datuak gorde"
+
 #: app/ui/main_window.py
 msgid "No se han podido leer las firmas"
 msgstr "Ezin izan dira sinadurak irakurri"
@@ -9422,6 +9601,10 @@ msgstr "Ezin izan dira irakurri: {0}."
 #: app/ui/main_window.py
 msgid "No se han podido mirar las páginas."
 msgstr "Ezin izan dira orrialdeak begiratu."
+
+#: app/ui/form_data_work.py
+msgid "No se han podido traer los datos"
+msgstr "Ezin izan dira datuak ekarri"
 
 #: app/ui/help_topics.py
 msgid "No se pierde nada: «Rehacer» los devuelve uno a uno."
@@ -9510,6 +9693,10 @@ msgstr "Ezin dira orrialde guztiak ordeztu: horretarako, ireki beste dokumentua.
 #: app/ui/translate_panel.py
 msgid "No se reconoce el idioma del texto. Elígelo en «De»."
 msgstr "Ez da testuaren hizkuntza ezagutzen. Aukeratu «Nondik» atalean."
+
+#: app/ui/help_topics.py
+msgid "No se tocan los campos que el formulario no deja cambiar ni lo escrito encima con «Escribir»."
+msgstr "Ez dira ukitzen formularioak aldatzen uzten ez dituen eremuak, ezta «Idatzi» aukerarekin gainean idatzitakoa ere."
 
 #: app/ui/signature_dialog.py
 msgid "No se ve ninguna firma en esa imagen. Prueba con una foto de la firma en tinta oscura sobre papel blanco."
@@ -9944,6 +10131,10 @@ msgstr "beste programa batek fitxategia aldatu du"
 msgid "Otro programa tiene abierto «{0}» (o se está sincronizando con la nube). Ciérralo en el otro programa y vuelve a guardar."
 msgstr "Beste programa batek «{0}» irekita du (edo hodeiarekin sinkronizatzen ari da). Itxi beste programan eta gorde berriro."
 
+#: app/ui/form_data_work.py
+msgid "Otro programa tiene abierto «{0}». Ciérralo y vuelve a probar."
+msgstr "Beste programa batek «{0}» irekita du. Itxi eta saiatu berriro."
+
 #: app/ui/data_panel.py
 msgid "Otro texto que tapar"
 msgstr "Estali beharreko beste testu bat"
@@ -10126,6 +10317,10 @@ msgstr "Orri gehiago nahi badituzu: Oharrak hartu → Gehiago → «Txertatu orr
 #: app/ui/help_topics.py
 msgid "Para no numerar la portada, elige «Desde la 2» y que la primera lleve el número 1."
 msgstr "Azala ez zenbakitzeko, aukeratu «2.etik» eta lehenak 1 zenbakia eraman dezala."
+
+#: app/ui/help_topics.py
+msgid "Para no perder los datos, usa antes «Guardar los datos»."
+msgstr "Datuak ez galtzeko, erabili lehenago «Gorde datuak»."
 
 #: app/ui/help_topics.py
 msgid "Para ordenarlos, arrástralos. Si sueltas uno encima de otro, queda dentro de él."
@@ -12020,6 +12215,11 @@ msgstr "Bete eremuak"
 msgid "Rellenar con «{0}» ({1} campos)"
 msgstr "Bete «{0}»(r)ekin ({1} eremu)"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Rellenar el formulario con los datos de un archivo: Excel, CSV, FDF, XFDF u otro PDF"
+msgstr "Formularioa fitxategi bateko datuekin bete: Excel, CSV, FDF, XFDF edo beste PDF bat"
+
 #: app/ui/main_window.py
 msgid "Rellenar el formulario con mis datos ({0} campos)"
 msgstr "Bete inprimakia nire datuekin ({0} eremu)"
@@ -12229,6 +12429,10 @@ msgstr "atera kopiatu orrialdeak"
 msgid "sacar copiar separar páginas nuevo"
 msgstr "atera kopiatu bereizi orrialdeak berria"
 
+#: app/ui/everyday.py
+msgid "sacar datos del formulario; exportar datos; pasar formulario a excel; guardar lo rellenado; copiar datos de un formulario; exportar fdf"
+msgstr "formularioko datuak atera; datuak esportatu; formularioa excelera pasatu; betetakoa gorde; formulario bateko datuak kopiatu; fdf esportatu"
+
 #: app/ui/attachments_dialog.py
 msgid "Sacar del PDF los archivos elegidos (Supr). Deshacer los devuelve."
 msgstr "Atera aukeratutako fitxategiak PDFtik (Supr). Desegin aukerak itzultzen ditu."
@@ -12237,6 +12441,15 @@ msgstr "Atera aukeratutako fitxategiak PDFtik (Supr). Desegin aukerak itzultzen 
 #: app/ui/help_topics.py
 msgid "Sacar en PDF o en Word todo lo subrayado y anotado, página a página"
 msgstr "Atera PDFan edo Word-en azpimarratutako eta oharrekin dagoen guztia, orrialdez orrialde"
+
+#: app/ui/help_topics.py
+msgid "sacar exportar datos formulario excel csv fdf xfdf tabla copiar"
+msgstr "atera esportatu datuak formularioa excel csv fdf xfdf taula kopiatu"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "sacar exportar extraer datos campos formulario excel csv fdf xfdf tabla"
+msgstr "atera esportatu erauzi datuak eremuak formularioa excel csv fdf xfdf taula"
 
 #: app/ui/everyday.py
 msgid "sacar fotos de un pdf; sacar las fotos; extraer imágenes; guardar una foto del pdf; guardar las imágenes; copiar una foto del pdf; recuperar fotos"
@@ -12892,6 +13105,10 @@ msgid "Si la que elegiste era la nueva, pulsa «Intercambiar»."
 msgstr "Aukeratu zenuena berria bazen, sakatu «Trukatu»."
 
 #: app/ui/help_topics.py
+msgid "Si la tabla tiene varias filas, te pregunta cuál. Para un PDF por cada fila está «Rellenar en serie»."
+msgstr "Taulak hainbat errenkada baditu, zein den galdetzen dizu. Errenkada bakoitzeko PDF bat egiteko «Bete seriean» dago."
+
+#: app/ui/help_topics.py
 msgid "Si la tecla ya era de otra función, te lo dice y se la quita."
 msgstr "Tekla beste funtzio batena bazen, esaten dizu eta hari kentzen dio."
 
@@ -13124,6 +13341,10 @@ msgid "Sirve para cualquier carpeta: apuntes, contratos, facturas, manuales…"
 msgstr "Edozein karpetatarako balio du: apunteak, kontratuak, fakturak, eskuliburuak…"
 
 #: app/ui/help_topics.py
+msgid "Sirve para pasar tus datos de un impreso a su versión nueva, o para volver a empezar desde una copia."
+msgstr "Inprimaki bateko zure datuak bertsio berrira pasatzeko balio du, edo kopia batetik berriro hasteko."
+
+#: app/ui/help_topics.py
 msgid "Sirve, por ejemplo, para cambiar la última hoja por la misma firmada a mano y escaneada, o un anexo por su versión nueva."
 msgstr "Balio du, adibidez, azken orria eskuz sinatutako eta eskaneatutako berberarekin aldatzeko, edo eranskin bat bere bertsio berriarekin."
 
@@ -13232,6 +13453,10 @@ msgstr "Bikoitiak bakarrik (2, 4, 6…)"
 msgid "Solo mueve la página"
 msgstr "Orrialdea mugitzen du bakarrik"
 
+#: app/ui/form_data_work.py
+msgid "Son los datos de un formulario"
+msgstr "Formulario bateko datuak dira"
+
 #: app/ui/search_panel.py
 msgid "Son muchos sitios (más de {0}): puede tardar unos minutos, y mientras tanto las páginas no se mueven. ¿Seguir?"
 msgstr "Leku asko dira ({0} baino gehiago): minutu batzuk iraun ditzake, eta bitartean orriak ez dira mugituko. Jarraitu?"
@@ -13333,6 +13558,10 @@ msgstr "Ta&maina:"
 #: app/ui/help_topics.py
 msgid "Tab guarda lo escrito y pasa al siguiente; Mayús+Tab, al anterior."
 msgstr "Tab teklak idatzitakoa gordetzen du eta hurrengora pasatzen da; Maius+Tab, aurrekora."
+
+#: app/ui/form_data_work.py
+msgid "Tabla CSV (*.csv)"
+msgstr "CSV taula (*.csv)"
 
 #: app/ui/series_dialog.py
 msgid "Tabla «{0}»: {1} filas. Se crea un PDF por fila, con los datos de esa fila; el documento no cambia. Elige qué columna va en cada sitio."
@@ -13864,6 +14093,10 @@ msgstr "Dena zure ordenagailuan egiten da: testua ez da inoiz handik ateratzen. 
 msgid "Todos"
 msgstr "Guztiak"
 
+#: app/ui/help_topics.py
+msgid "Todos los campos quedan en blanco de una vez. Si te equivocas, Deshacer los recupera."
+msgstr "Eremu guztiak batera geratzen dira zuriz. Oker bazabiltza, Desegin aukerak berreskuratzen ditu."
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Todos los documentos de una carpeta: buscar en todos a la vez y cuánto llevas de cada uno"
@@ -13934,6 +14167,12 @@ msgstr "Itzuli irakurtzen ari zaren orrialdea"
 #: app/ui/everyday.py
 msgid "traducir pdf; traducir al español; traducir del inglés; pasar a otro idioma"
 msgstr "pdf-a itzuli; euskarara itzuli; ingelesetik itzuli; beste hizkuntza batera pasatu"
+
+#: app/ui/features.py
+#: app/ui/form_data_work.py
+#: app/ui/help_topics.py
+msgid "Traer datos"
+msgstr "Ekarri datuak"
 
 #: app/ui/help_topics.py
 msgid "Tras un apagón o un cierre inesperado"
@@ -14008,9 +14247,17 @@ msgstr "Izenburua:"
 msgid "Un apartado nuevo que lleva a donde estás leyendo; si seleccionas antes un título, lo usa"
 msgstr "Irakurtzen ari zaren lekura daraman atal berri bat; aurretik izenburu bat hautatzen baduzu, hura erabiltzen du"
 
+#: app/ui/help_topics.py
+msgid "Un archivo FDF o XFDF también se puede arrastrar sobre el formulario abierto."
+msgstr "FDF edo XFDF fitxategi bat irekitako formularioaren gainera ere arrasta daiteke."
+
 #: app/ui/settings_dialog.py
 msgid "Un botón pequeño para quien quiera ayudar al proyecto. Sigue en Menú → Ayuda aunque lo quites de aquí"
 msgstr "Botoi txiki bat proiektuari lagundu nahi dionarentzat. Menua → Laguntza atalean jarraitzen du hemendik kentzen baduzu ere"
+
+#: app/ui/help_topics.py
+msgid "Un campo que el propio formulario trae ya puesto, como el país, vuelve a ese valor."
+msgstr "Formularioak berak beteta dakarren eremu bat, herrialdea adibidez, balio horretara itzultzen da."
 
 #: app/ui/main_window.py
 msgid "Un clic en cada esquina y doble clic en la última (Esc: dejarlo)."
@@ -14289,9 +14536,23 @@ msgstr "Erabili «{0}»"
 msgid "Va a la página {0}"
 msgstr "{0}. orrialdera doa"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Vaciar el formulario"
+msgstr "Hustu formularioa"
+
 #: app/ui/main_window.py
 msgid "Vaciar esta lista"
 msgstr "Hustu zerrenda hau"
+
+#: app/ui/help_topics.py
+msgid "vaciar limpiar borrar formulario campos blanco empezar otra vez"
+msgstr "hustu garbitu ezabatu formularioa eremuak zuriz berriro hasi"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "vaciar limpiar borrar quitar reiniciar restablecer campos datos formulario blanco"
+msgstr "hustu garbitu ezabatu kendu berrabiarazi berrezarri eremuak datuak formularioa zuriz"
 
 #: app/ui/help_topics.py
 msgid "vacías escaneo"
@@ -14771,6 +15032,7 @@ msgid "y poner las páginas de «{0}»"
 msgstr "eta jarri «{0}» dokumentuaren orrialdeak"
 
 #: app/ui/attachments_banner.py
+#: app/ui/form_data_work.py
 msgid "y {0} más"
 msgstr "eta beste {0}"
 
@@ -14917,6 +15179,10 @@ msgstr "{0} ({1})"
 #: app/ui/main_window.py
 msgid "{0} - copia.pdf"
 msgstr "{0} - kopia.pdf"
+
+#: app/ui/form_data_work.py
+msgid "{0} - datos"
+msgstr "{0} - datuak"
 
 #: app/ui/main_window.py
 msgid "{0} - imagen"
@@ -15227,6 +15493,10 @@ msgid "«Guardar solo mientras trabajo» guarda tras un rato sin editar."
 msgstr "«Gorde berez lanean ari naizen bitartean» aukerak editatu gabeko denbora tarte baten ondoren gordetzen du."
 
 #: app/ui/help_topics.py
+msgid "«Libro de Excel» es lo más cómodo: una fila con los nombres de los campos y otra con lo que hay en cada uno. Los ceros de delante de un código postal no se pierden, como pasa al abrir un CSV en Excel."
+msgstr "«Excel liburua» da erosoena: errenkada bat eremuen izenekin eta beste bat bakoitzean dagoenarekin. Posta-kode baten aurreko zeroak ez dira galtzen, CSV bat Excelen irekitzean gertatzen den bezala."
+
+#: app/ui/help_topics.py
 msgid "«Mis datos» guarda también los de tu empresa (CIF, IBAN, representante)."
 msgstr "«Nire datuak» atalak zure enpresarenak ere gordetzen ditu (IFK, IBAN, ordezkaria)."
 
@@ -15406,6 +15676,10 @@ msgstr "«{0}» {1} zegoen bezala itzuli da."
 msgid "«{0}» lleva ahora a la página {1}."
 msgstr "«{0}» atalak {1}. orrialdera darama orain."
 
+#: app/ui/form_data_work.py
+msgid "«{0}» lleva solo los datos, no el formulario. Abre antes el PDF del formulario y después este archivo."
+msgstr "«{0}» fitxategiak datuak bakarrik ditu, ez formularioa. Ireki lehenik formularioaren PDFa eta gero fitxategi hau."
+
 #: app/ui/main_window.py
 msgid "«{0}» no es un número o una fecha válida para «{1}»: se ha escrito tal cual."
 msgstr "«{0}» ez da «{1}» eremurako zenbaki edo data baliozkoa: dagoen bezala idatzi da."
@@ -15417,6 +15691,10 @@ msgstr "«{0}» ez da «{1}» eremuaren aukeretako bat: hutsik utzi da."
 #: app/ui/main_window.py
 msgid "«{0}» no se guarda solo: {1}. Guárdalo tú con Guardar."
 msgstr "«{0}» ez da berez gordetzen: {1}. Gorde zuk Gorde aukerarekin."
+
+#: app/ui/form_data_work.py
+msgid "«{0}» no se puede escribir ahí. Prueba en otra carpeta."
+msgstr "«{0}» ezin da hor idatzi. Saiatu beste karpeta batean."
 
 #: app/ui/main_window.py
 msgid "«{0}» no se puede leer: está dañado o incompleto, o protegido con contraseña. Quítalo de la lista o arréglalo. No se ha cambiado nada."
@@ -15489,6 +15767,22 @@ msgstr "«{0}» ez dago jada aurkibidean; haren orrialdeek hor jarraitzen dute. 
 #: app/ui/keys_tab.py
 msgid "«{0}» ya no tiene tecla."
 msgstr "«{0}» funtzioak ez du teklarik jada."
+
+#: app/ui/form_data_work.py
+msgid "«{0}»: el formulario no deja cambiar este campo."
+msgstr "«{0}»: formularioak ez du eremu hau aldatzen uzten."
+
+#: app/ui/form_data_work.py
+msgid "«{0}»: «{1}» no cabe en el campo."
+msgstr "«{0}»: «{1}» ez da eremuan sartzen."
+
+#: app/ui/form_data_work.py
+msgid "«{0}»: «{1}» no es la cantidad o la fecha que pide."
+msgstr "«{0}»: «{1}» ez da eskatzen duen kopurua edo data."
+
+#: app/ui/form_data_work.py
+msgid "«{0}»: «{1}» no es una de sus opciones."
+msgstr "«{0}»: «{1}» ez da bere aukeretako bat."
 
 #: app/ui/pdf_view.py
 msgid "«{field}» se calcula solo con los demás campos."
@@ -15577,6 +15871,10 @@ msgstr "Zer atera nahi duzu?"
 #: app/ui/help_window.py
 msgid "¿Sabías que…? {0}"
 msgstr "Ba al zenekien…? {0}"
+
+#: app/ui/help_topics.py
+msgid "¿Sale una versión nueva de un impreso que ya rellenaste? «Traer datos» copia lo que escribiste en el PDF antiguo."
+msgstr "Lehendik bete zenuen inprimaki baten bertsio berria atera da? «Ekarri datuak» aukerak PDF zaharrean idatzitakoa kopiatzen du."
 
 #: app/ui/help_topics.py
 msgid "¿Sobra una línea o el borde de una tabla? «Editar líneas y recuadros» los quita, los mueve o les cambia el color."

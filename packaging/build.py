@@ -14,6 +14,7 @@ time (it unpacks itself on each start) against under 1 s for the folder.
 """
 
 import argparse
+import importlib.util
 import os
 import plistlib
 import re
@@ -283,6 +284,25 @@ def copy_licences(target: Path) -> int:
     return with_text
 
 
+def windows_libraries(package: str) -> list[Path]:
+    """The DLLs a package brings in its own ``<package>.libs`` folder (Windows).
+
+    Named one by one: numpy brings one with the very same name, and PyInstaller
+    keeps only the first it meets, whose order changes from one build to the
+    next. When it was numpy's (which is not even shipped), the program was left
+    without translation.
+    """
+    if os.name != "nt":
+        return []
+    found = importlib.util.find_spec(package)
+    if found is None or found.origin is None:
+        return []
+    libraries = sorted((Path(found.origin).parents[1] / f"{package}.libs").glob("*.dll"))
+    if not libraries:
+        raise SystemExit(f"{package} has no DLLs of its own any more: look at build.py")
+    return libraries
+
+
 def run_pyinstaller(onefile: bool) -> None:
     command = [
         sys.executable,
@@ -308,6 +328,8 @@ def run_pyinstaller(onefile: bool) -> None:
         command += ["--exclude-module", module]
     # CTranslate2 loads its DLLs by itself from its own folder (task R.11).
     command += ["--collect-binaries", "ctranslate2"]
+    for library in windows_libraries("sentencepiece"):
+        command += ["--add-binary", f"{library}{os.pathsep}{library.parent.name}"]
     for folder in DATA_FOLDERS:
         command += ["--add-data", f"{ROOT / folder}{os.pathsep}{folder}"]
     if onefile:

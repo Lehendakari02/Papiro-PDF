@@ -218,7 +218,7 @@ def test_a_password_field_shows_dots(window, tmp_path, wait_until):
     QTest.keyClick(view.field_editor.box, Qt.Key.Key_Escape)
 
 
-def test_a_list_with_several_choices_is_not_changed(window, tmp_path, wait_until):
+def test_a_list_with_several_choices_keeps_them_all(window, tmp_path, wait_until):
     from app.core.forms import field_object
 
     path = tmp_path / "dias.pdf"
@@ -238,9 +238,12 @@ def test_a_list_with_several_choices_is_not_changed(window, tmp_path, wait_until
     assert window.open_document(path)
     view = window.pdf_view
     wait_until(lambda: view.fields_of(0))
-    assert not view.use_field(view.fields_of(0)[0])
-    assert "varias opciones" in window.statusBar().currentMessage()
-    assert view.choice_menu is None and not view.modified
+    assert view.use_field(view.fields_of(0)[0])
+    actions = {action.text(): action for action in view.choice_menu.actions()}
+    assert [name for name, action in actions.items() if action.isChecked()] == ["lunes", "jueves"]
+    assert not view.modified, "looking at the choices changes nothing"
+    actions["martes"].trigger()
+    wait_until(lambda: view.fields_of(0)[0].value == "lunes\nmartes\njueves")
 
 
 def test_the_surnames_go_one_in_each_box(window, tmp_path, wait_until):
