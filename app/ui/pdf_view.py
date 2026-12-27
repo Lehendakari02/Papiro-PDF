@@ -69,7 +69,6 @@ from app.core import (
     crop,
     doc_links,
     drawing,
-    extract_images,
     form_calc,
     form_design,
     layers,
@@ -156,6 +155,7 @@ from app.ui import picture_input, theme
 from app.ui.conversation_panel import ConversationPanel
 from app.ui.field_editor import FieldEditor
 from app.ui.form_designer import FormDesigner
+from app.ui.image_tool import ImageTool
 from app.ui.measure_tool import MEASURE_TOOL, MeasureTool
 from app.ui.note_panel import COMMENT, NotePanel
 from app.ui.page_reader import PageReader
@@ -273,7 +273,6 @@ WRITING = (TEXT_BOX, CALLOUT)  # the tools that write on the page itself
 ERASER_REACH = 5.0  # screen units around the pointer that the eraser takes
 PICK_REACH = 4.0  # screen units around the pointer that count as on a drawing
 HANDLE_SIZE = 9.0  # side of the little squares that resize, in screen units
-IMAGES_WAIT = 0.3  # seconds the right button waits to know the pictures of a page
 HANDLE_REACH = 8.0  # how near a handle the pointer grabs it
 # A side of a shape of several corners: dragged by its middle, a corner is born
 # there. These handles are counted from here, one per side.
@@ -567,9 +566,6 @@ class PdfView(QAbstractScrollArea):
     # copy it (or save it), and the ``extract_images.Picture`` (or None).
     picture_came = Signal(bool, object)
     _design_ready = Signal(int, object)
-    image_picked_changed = Signal()  # «Editar imágenes»: a picture is picked, or not
-    image_swap_wanted = Signal()  # the picked picture: choose another to put in its place
-    no_image_here = Signal()  # «Editar imágenes»: a click on a page with no pictures to change
     look_kept = Signal(object)  # the next ones, with the look of this order
     item_copied = Signal()  # the picked annotation was copied, to paste it
     pen_seen_changed = Signal()  # a pen touched a page for the first time
@@ -733,7 +729,6 @@ class PdfView(QAbstractScrollArea):
         self._form_data_ready.connect(self._form_data_came)
         self._form_data_id = 0
         self._copy_ready.connect(self._copy_came)
-        self._images_ready.connect(self._images_came)
         self._picture_ready.connect(self._picture_arrived)
         self._picture_asked: tuple[int, bool] | None = None  # (its id, to copy it)
         # «Crear formulario»: what is on the pages and what is done with it.
@@ -754,10 +749,8 @@ class PdfView(QAbstractScrollArea):
         self._shapes_ready.connect(self.shape_tool.came)
         self._fonts_ready.connect(self.paragraph_tool.fonts_came)
         self.page_drawn.connect(self.paragraph_tool.page_drawn)
-        self._images: dict[int, list] = {}  # the pictures each page draws (page_images)
-        self._asked_images: set[int] = set()
-        self._image_picked: tuple[int, int] | None = None  # (page, index)
-        self._image_grab: dict | None = None
+        self.image_tool = ImageTool(self)  # the pictures the pages draw
+        self._images_ready.connect(self.image_tool.came)
         self._copy_id = 0
         self._crop_id = 0
         self._properties_id = 0
@@ -997,12 +990,11 @@ class PdfView(QAbstractScrollArea):
                 self.paragraph_tool.stop()
             elif self._markup_tool == RULES_TOOL:
                 self.shape_tool.stop()
+            elif self._markup_tool == IMAGE_TOOL:
+                self.image_tool.stop()
             self._sketch = None
             self._erasing = False
             self._grab = None
-            self._image_grab = None
-            if self._image_picked is not None:
-                self.pick_image(None)
             if kind:
                 # What was being written stays, and the next gesture is already
                 # of the new tool (it was lost closing the text).
@@ -1019,6 +1011,8 @@ class PdfView(QAbstractScrollArea):
                 self.paragraph_tool.start()
             elif kind == RULES_TOOL:
                 self.shape_tool.start()
+            elif kind == IMAGE_TOOL:
+                self.image_tool.start()
             self.markup_tool_changed.emit(kind)
             if kind and not self.hasFocus():
                 # Taken from a button or a menu: Esc, Intro and the arrows are
@@ -1210,9 +1204,7 @@ class PdfView(QAbstractScrollArea):
         grown = margins.size_change(order, undone)
         if grown:
             self._resize(grown)
-        if self._images or self._asked_images:
-            self._images.clear()  # where the pictures are is asked again
-            self._asked_images.clear()
+        self.image_tool.changed()
         if self._markup_tool == FORM_TOOL:
             self.form_designer.forget()  # the fields are read again
         self.paragraph_tool.changed()
@@ -1475,6 +1467,7 @@ class PdfView(QAbstractScrollArea):
             self.service.close_document()
         self.paragraph_tool.close()
         self.shape_tool.close()
+        self.image_tool.close()
         self.path_tool.cancel()
         self.measure_tool.forget()
         was_modified = self.modified
@@ -2339,6 +2332,7 @@ class PdfView(QAbstractScrollArea):
         self._place_field_editor()
         self._place_picked_bar()
         self.shape_tool.place_bar()
+        self.image_tool.place_bar()
         self.viewport().update()
 
     def _request_pages(self) -> None:
@@ -2690,7 +2684,7 @@ class PdfView(QAbstractScrollArea):
                 self._paint_comment_signs(painter, page, target)
             self._paint_sketches(painter, page, target, zoom)
             if self._markup_tool == IMAGE_TOOL:
-                self._paint_images(painter, page, target, zoom)
+                self.image_tool.paint(painter, page, target, zoom)
             self.paragraph_tool.paint(painter, page, target, zoom)
             if self._markup_tool == RULES_TOOL:
                 self.shape_tool.paint(painter, page, target, zoom)
@@ -4504,6 +4498,7 @@ class PdfView(QAbstractScrollArea):
         (``unsaved`` counts the ones that are still on their way after that).
         """
         self.settle_path()  # a shape half drawn is put as it is
+        self.image_tool.end_crop()  # the part chosen is what stays
         if self.field_editor is not None:
             # A box of a form being written in: what it has is a change now.
             self.field_editor.finish(0)
@@ -4603,15 +4598,24 @@ class PdfView(QAbstractScrollArea):
         return self.start_note(CALLOUT, page, x, y + 0.55 * self.text_size, near, tip)
 
     def start_note(
-        self, kind: str, page: int, x: float, y: float, near: QPoint, tip=None
+        self, kind: str, page: int, x: float, y: float, near: QPoint, tip=None, look=None
     ) -> NotePanel | TextEditor | None:
         """Start a new note or text at a point of a page (None: a datum was put).
 
         A note is written in a small panel. A text is written on the page
         itself, its first line at the height of the click. (With the pages
         turned, the text is written in the panel too.) ``tip`` is where the
-        arrow of a callout points to.
+        arrow of a callout points to. ``look``: the font, size, color, bold and
+        italic to start with, instead of the ones in use.
         """
+        look = {
+            "font": self.text_font,
+            "size": self.text_size,
+            "color": self.text_color,
+            "bold": self.text_bold,
+            "italic": self.text_italic,
+            **(look or {}),
+        }
         self.close_note_panel(keep=True)
         if kind == TEXT_BOX and self.text_to_put:
             # A datum chosen to put: it goes there at once, the middle of its
@@ -4625,13 +4629,9 @@ class PdfView(QAbstractScrollArea):
             line = {"tip": tip, "line_color": self.shape_color, "line_width": self.shape_width}
         if kind in WRITING and self._rotation == 0:
             # The click is where the middle of the first line goes.
-            x, y = self._text_origin(page, x, y - 0.55 * self.text_size, self.text_size)
+            x, y = self._text_origin(page, x, y - 0.55 * look["size"], look["size"])
             editor = TextEditor(
-                font=self.text_font,
-                size=self.text_size,
-                color=self.text_color,
-                bold=self.text_bold,
-                italic=self.text_italic,
+                **look,
                 parent=self.viewport(),
                 typed_arrows=self.typed_arrows,
                 mark_colors=self.markup_colors,
@@ -4659,8 +4659,8 @@ class PdfView(QAbstractScrollArea):
         if kind == NOTE:
             panel.saved.connect(lambda text: self.put_note(page, x, y, text))
         else:
-            panel.show_text_style(self.text_font, self.text_size, self.text_color)
-            panel.saved.connect(lambda text: self.put_text_box(page, x, y, text, **line))
+            panel.show_text_style(look["font"], look["size"], look["color"])
+            panel.saved.connect(lambda text: self.put_text_box(page, x, y, text, **look, **line))
         return self._show_panel(panel, near)
 
     def open_note(self, note: PageNote, near: QPoint | None = None) -> NotePanel | TextEditor:
@@ -5310,47 +5310,7 @@ class PdfView(QAbstractScrollArea):
                 return self._do(notes.Remove(item.order()))
         return False
 
-    # ---- the pictures of the document itself («Editar imágenes») -------------
-
-    def _want_images(self, page: int) -> None:
-        if page not in self._images and page not in self._asked_images:
-            self._asked_images.add(page)
-            self.service.ask_page_images(page)
-
-    def _images_came(self, _ask_id: int, found: object) -> None:
-        if self._document is None or not isinstance(found, tuple):
-            return
-        page, images = found
-        if page not in self._asked_images:
-            return  # asked before a change: it is asked again
-        self._asked_images.discard(page)
-        self._images[page] = list(images)
-        picked = self._image_picked
-        if picked is not None and picked[0] == page and picked[1] >= len(images):
-            self.pick_image(None)
-        self.viewport().update()
-
-    def page_images_of(self, page: int) -> list | None:
-        """The pictures a page draws, if they are known (None: asked)."""
-        images = self._images.get(page)
-        if images is None:
-            self._want_images(page)
-        return images
-
-    def image_to_take(self, position: QPoint):
-        """The picture under the right button, as (page, PageImage), or None.
-        Which ones the page has may have to be asked: it waits a moment."""
-        point = self._point_on_page(position)
-        if point is None:
-            return None
-        limit = time.monotonic() + IMAGES_WAIT
-        while self.page_images_of(point[0]) is None and time.monotonic() < limit:
-            QApplication.processEvents(QEventLoop.ProcessEventsFlag.ExcludeUserInputEvents, 20)
-            time.sleep(0.005)
-        found = self._image_under(position)
-        return (
-            found if found is not None and min(found[1].pixels) >= extract_images.SMALLEST else None
-        )
+    # ---- the pictures of the document itself («Editar imágenes»: image_tool) -
 
     def take_image(self, found, copy: bool) -> None:
         """Ask for a picture as a file, to copy it or to save it."""
@@ -5361,210 +5321,6 @@ class PdfView(QAbstractScrollArea):
         if self._picture_asked is not None and self._picture_asked[0] == ask_id:
             copy, self._picture_asked = self._picture_asked[1], None
             self.picture_came.emit(copy, picture)
-
-    def picked_image(self):
-        """The picture picked with «Editar imágenes»: (page, PageImage), or None."""
-        if self._image_picked is None:
-            return None
-        page, index = self._image_picked
-        images = self._images.get(page) or ()
-        return (page, images[index]) if index < len(images) else None
-
-    def pick_image(self, found) -> None:
-        """Pick a picture ((page, PageImage)), or none."""
-        chosen = (found[0], found[1].index) if found is not None else None
-        if chosen != self._image_picked:
-            self._image_picked = chosen
-            self.image_picked_changed.emit()
-            self.viewport().update()
-
-    def _image_under(self, position: QPoint):
-        """The picture of the document under a place of the window (the one
-        drawn last, on top), as (page, PageImage)."""
-        point = self._point_on_page(position)
-        if point is None:
-            return None
-        page, x, y = point
-        images = self.page_images_of(page) or ()
-        for image in reversed(images):
-            x0, y0, x1, y1 = image.box
-            if x0 <= x <= x1 and y0 <= y <= y1:
-                return page, image
-        return None
-
-    @staticmethod
-    def _corners(box) -> list[tuple[float, float]]:
-        x0, y0, x1, y1 = box
-        return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
-
-    def _image_corner_under(self, position: QPoint) -> int | None:
-        found = self.picked_image()
-        if found is None:
-            return None
-        page, image = found
-        _, x, y = self._page_point(position, page)
-        reach = HANDLE_REACH / self._zoom
-        for index, (cx, cy) in enumerate(self._corners(image.box)):
-            if abs(x - cx) <= reach and abs(y - cy) <= reach:
-                return index
-        return None
-
-    def _image_cursor(self, position: QPoint):
-        corner = self._image_corner_under(position)
-        if corner is not None:
-            falling = (corner in (0, 2)) != (self._rotation in (90, 270))
-            return Qt.CursorShape.SizeFDiagCursor if falling else Qt.CursorShape.SizeBDiagCursor
-        if self._image_under(position) is not None:
-            return Qt.CursorShape.SizeAllCursor
-        return Qt.CursorShape.ArrowCursor
-
-    def _press_image(self, position: QPoint) -> None:
-        self.clear_selection()
-        corner = self._image_corner_under(position)
-        found = self.picked_image() if corner is not None else self._image_under(position)
-        if found is None:
-            self.pick_image(None)
-            point = self._point_on_page(position)
-            if point is not None and self._images.get(point[0]) == []:
-                self.no_image_here.emit()
-            return
-        self.pick_image(found)
-        page, image = found
-        _, x, y = self._page_point(position, page)
-        self._image_grab = {
-            "page": page,
-            "image": image,
-            "corner": corner,
-            "from": (x, y),
-            "box": image.box,
-            "moved": False,
-        }
-
-    def _drag_image(self, position: QPoint, modifiers=Qt.KeyboardModifier.NoModifier) -> None:
-        grab = self._image_grab
-        page, image = grab["page"], grab["image"]
-        _, x, y = self._page_point(position, page)
-        from_x, from_y = grab["from"]
-        if not grab["moved"]:
-            if math.hypot(x - from_x, y - from_y) * self._zoom < DRAG_START:
-                return
-            grab["moved"] = True
-        # Never past the edge of the page (R.6), as the notes and shapes.
-        size = self._page_size(page)
-        if grab["corner"] is None:
-            grab["box"] = page_images.moved_box(image.box, x - from_x, y - from_y, size)
-        else:
-            corners = self._corners(image.box)
-            grab["box"] = page_images.resized_box(
-                image.box,
-                corners[(grab["corner"] + 2) % 4],
-                (x, y),
-                size,
-                # Not deformed, as in Word: Mayús lets it stretch.
-                keep_shape=not modifiers & Qt.KeyboardModifier.ShiftModifier,
-            )
-        self.viewport().update()
-
-    def _end_image_grab(self) -> None:
-        grab, self._image_grab = self._image_grab, None
-        if grab["moved"]:
-            self.move_picked_image(grab["box"])
-        self.viewport().update()
-
-    def move_picked_image(self, box) -> bool:
-        """Put the picked picture in ``box`` (as seen on its page)."""
-        found = self.picked_image()
-        if found is None:
-            return False
-        page, image = found
-        order = page_images.move_image(image, page, box)
-        return order is not None and self._do(order)
-
-    def remove_picked_image(self) -> bool:
-        """Take the picked picture away from its page (Deshacer brings it back)."""
-        found = self.picked_image()
-        if found is None:
-            return False
-        page, image = found
-        self.pick_image(None)
-        return self._do(page_images.remove_image(image, page))
-
-    def swap_picked_image(self, picture: bytes) -> bool:
-        """Draw ``picture`` (a file's bytes) where the picked one is, upright
-        and keeping its proportions."""
-        found = self.picked_image()
-        if found is None or not picture:
-            return False
-        page, image = found
-        return self._do(page_images.swap_image(image, page, picture))
-
-    def _image_key(self, event) -> bool:
-        key = event.key()
-        if key in (Qt.Key.Key_Delete, Qt.Key.Key_Backspace):
-            self.remove_picked_image()
-            return True
-        if key == Qt.Key.Key_Escape:
-            self._image_grab = None
-            self.pick_image(None)
-            return True
-        step = BIG_NUDGE if event.modifiers() & Qt.KeyboardModifier.ShiftModifier else NUDGE
-        seen = {
-            Qt.Key.Key_Left: (-step, 0.0),
-            Qt.Key.Key_Right: (step, 0.0),
-            Qt.Key.Key_Up: (0.0, -step),
-            Qt.Key.Key_Down: (0.0, step),
-        }
-        if key not in seen:
-            return False
-        turn = {0: lambda x, y: (x, y), 90: lambda x, y: (y, -x)}
-        turn |= {180: lambda x, y: (-x, -y), 270: lambda x, y: (-y, x)}
-        dx, dy = turn[self._rotation](*seen[key])
-        x0, y0, x1, y1 = self.picked_image()[1].box
-        self.move_picked_image((x0 + dx, y0 + dy, x1 + dx, y1 + dy))
-        return True
-
-    def _paint_images(self, painter: QPainter, page: int, target: QRect, zoom: float) -> None:
-        """With «Editar imágenes»: a thin frame round each picture of the
-        page, and the picked one (or the one being dragged) with its corners."""
-        images = self.page_images_of(page)
-        if not images:
-            return
-        scale = self._scale()
-        accent = QColor(theme.colours().accent)
-        picked = self.picked_image()
-        grab = self._image_grab
-        painter.save()
-        painter.setClipRect(target)
-        painter.setBrush(Qt.BrushStyle.NoBrush)
-
-        def frame(box) -> QRectF:
-            x0, y0, x1, y1 = box
-            return QRectF(
-                self._on_screen(page, (x0, y0), target, zoom),
-                self._on_screen(page, (x1, y1), target, zoom),
-            ).normalized()
-
-        faint = QColor(accent)
-        faint.setAlpha(140)
-        painter.setPen(QPen(faint, max(1.0, scale), Qt.PenStyle.DashLine))
-        for image in images:
-            painter.drawRect(frame(image.box))
-        if picked is not None and picked[0] == page:
-            box = grab["box"] if grab is not None and grab["moved"] else picked[1].box
-            shown = frame(box)
-            painter.setPen(QPen(accent, max(1.0, 2 * scale)))
-            if grab is not None and grab["moved"]:
-                fill = QColor(accent)
-                fill.setAlpha(40)
-                painter.setBrush(fill)
-            painter.drawRect(shown)
-            half = HANDLE_SIZE * scale / 2
-            painter.setPen(QPen(accent, max(1.0, 1.5 * scale)))
-            painter.setBrush(QColor("white"))
-            for corner in self._corners(box):
-                centre = self._on_screen(page, corner, target, zoom)
-                painter.drawRect(QRectF(centre.x() - half, centre.y() - half, 2 * half, 2 * half))
-        painter.restore()
 
     # ---- picking, moving, resizing and copying -------------------------------
 
@@ -6046,6 +5802,8 @@ class PdfView(QAbstractScrollArea):
         """Whether what is being written is not what was there: it is not a
         change of the document yet, but saving keeps it (``finish_writing``)."""
         writer = self.field_editor if self.field_editor is not None else self.note_panel
+        if isinstance(writer, TextEditor):
+            return writer.changed  # its look and its place count too
         return writer is not None and writer.text != self._written_first
 
     def _watch_writing(self, writer: QWidget) -> None:
@@ -6054,6 +5812,11 @@ class PdfView(QAbstractScrollArea):
         for kind in (QLineEdit, QPlainTextEdit, QTextEdit):
             for box in writer.findChildren(kind):
                 box.textChanged.connect(lambda *_text: self.writing_changed.emit())
+        if isinstance(writer, TextEditor):
+            writer.arranged.connect(self.writing_changed)
+            writer.moved.connect(lambda *_by: self.writing_changed.emit())
+        if isinstance(writer, ParagraphEditor):
+            writer.marks_changed.connect(self.writing_changed)
 
     def close_text_only(self) -> None:
         """Back to the pages, where the text was."""
@@ -6190,7 +5953,7 @@ class PdfView(QAbstractScrollArea):
                 return
             self.pick(None)
         if self._markup_tool == IMAGE_TOOL:
-            self._press_image(position)
+            self.image_tool.press(position)
             return
         if self._markup_tool == PARAGRAPH_TOOL:
             self.paragraph_tool.press(position)
@@ -6340,8 +6103,8 @@ class PdfView(QAbstractScrollArea):
         if self._grab is not None:
             self._drag_grab(position)
             return
-        if self._image_grab is not None:
-            self._drag_image(position, modifiers)
+        if self._markup_tool == IMAGE_TOOL and self.image_tool.move(position, modifiers):
+            self.viewport().setCursor(self.image_tool.cursor(position))
             return
         if self._markup_tool == FORM_TOOL and self.form_designer.move(position, modifiers):
             return
@@ -6380,9 +6143,9 @@ class PdfView(QAbstractScrollArea):
         if self._grab is not None:
             self._drag_grab(position)
             self._end_grab(position)
-        if self._image_grab is not None:
-            self._drag_image(position, modifiers)
-            self._end_image_grab()
+        if self._markup_tool == IMAGE_TOOL:
+            self.image_tool.move(position, modifiers)
+            self.image_tool.release()
         if self._markup_tool == FORM_TOOL:
             self.form_designer.release(position, modifiers)
         elif self._markup_tool == PARAGRAPH_TOOL:
@@ -6416,7 +6179,7 @@ class PdfView(QAbstractScrollArea):
         self._erasing = False
         self.path_tool.let_go()
         self._grab = None
-        self._image_grab = None
+        self.image_tool.cancel_drag()
         self.form_designer.cancel_drag()
         self.paragraph_tool.cancel_drag()
         self.shape_tool.cancel_drag()
@@ -6663,6 +6426,8 @@ class PdfView(QAbstractScrollArea):
         if self._markup_tool == RULES_TOOL:
             self.shape_tool.double_click(position)
             return
+        if self._markup_tool == PARAGRAPH_TOOL and self.paragraph_tool.double_click(position):
+            return
         if self.path_tool.active and self.path_tool.enough():
             self.path_tool.finish()  # the last corner was put by the first click
             return
@@ -6731,7 +6496,7 @@ class PdfView(QAbstractScrollArea):
                 self._place_hover = hover
                 self.viewport().update()
         if self._markup_tool == IMAGE_TOOL:
-            self.viewport().setCursor(self._image_cursor(position))
+            self.viewport().setCursor(self.image_tool.cursor(position))
             return
         if self._markup_tool == PARAGRAPH_TOOL:
             self.viewport().setCursor(self.paragraph_tool.cursor(position))
@@ -6928,17 +6693,7 @@ class PdfView(QAbstractScrollArea):
             self.form_menu(menu, where)
             return menu
         if self._markup_tool == IMAGE_TOOL:
-            found = self._image_under(where)
-            if found is not None:
-                self.pick_image(found)
-                menu.addAction(self.tr("Sustituir la imagen…")).triggered.connect(
-                    lambda _checked=False: self.image_swap_wanted.emit()
-                )
-                menu.addAction(self.tr("Quitar la imagen")).triggered.connect(
-                    lambda _checked=False: self.remove_picked_image()
-                )
-                self._take_image_menu(menu, found)
-                menu.addSeparator()
+            self.image_tool.fill_menu(menu, where)
         if self._markup_tool == PARAGRAPH_TOOL:
             self.paragraph_tool.fill_menu(menu, where)
         if self._markup_tool == RULES_TOOL:
@@ -7048,7 +6803,7 @@ class PdfView(QAbstractScrollArea):
         if self.has_selection:
             menu.addAction(self.tr("Copiar")).triggered.connect(self.copy_selection)
         menu.addAction(self.tr("Seleccionar todo")).triggered.connect(self.select_all)
-        found = self.image_to_take(where) if not self._markup_tool else None
+        found = self.image_tool.to_take(where) if not self._markup_tool else None
         if found is not None:
             self._take_image_menu(menu, found)
         menu.addSeparator()
@@ -7140,7 +6895,7 @@ class PdfView(QAbstractScrollArea):
             return
         if self.picked_item() is not None and self._picked_key(event):
             return
-        if self.picked_image() is not None and self._image_key(event):
+        if self._markup_tool == IMAGE_TOOL and self.image_tool.key(event):
             return
         if self._markup_tool == RULES_TOOL and self.shape_tool.key(event):
             return

@@ -244,7 +244,7 @@ class ParagraphEditor(TextEditor):
         self.size_box.setMaxVisibleItems(len(SIZES))
         self.size_box.setValidator(QDoubleValidator(SMALLEST, BIGGEST, 1, self.size_box))
         self.size_box.setCompleter(None)
-        self.size_box.setFixedWidth(66)
+        self.size_box.setFixedWidth(72)
         self.size_box.setToolTip(self.tr("Tamaño de la letra"))
         self.size_box.setAccessibleName(self.tr("Tamaño de la letra"))
         self.size_box.activated.connect(self._size_picked)
@@ -774,6 +774,7 @@ class ParagraphEditor(TextEditor):
         self.in_button.setEnabled(not aside)
         self.out_button.setEnabled(not aside)
         self.size_box.setEditText(self.locale().toString(float(number), "g", 4))
+        self.size_box.lineEdit().setCursorPosition(0)  # «10,6» is seen from its start
         at = self.font_box.findText(self._now(FONT))
         self.font_box.setCurrentIndex(max(at, 0))
         for side, button in self.side_buttons.items():

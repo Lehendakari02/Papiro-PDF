@@ -217,3 +217,25 @@ def test_a_line_in_bits_is_one():
 def test_a_map_is_too_much():
     lines = "".join(f"{at % 190} {at // 30} m {at % 190 + 5} {at // 30} l S " for at in range(6100))
     assert page_shapes(drawn(lines), 0) is None
+
+
+@pytest.mark.parametrize("inside", ["q {} Q", "{}"])
+def test_a_line_seen_through_a_window_of_its_size_is_not_lost(inside):
+    """The BOE draws each line of its pages so: moved, it was not seen."""
+    window = "19 99 102 3 re W n 0 0.3 0.5 RG 1.5 w q 2 0 0 2 0 0 cm 10 50 m 60 50 l S Q"
+    doc = drawn(inside.format(window) + (" 20 250 m 120 250 l S" if "q" in inside else ""))
+    before = doc[0].get_pixmap(dpi=72)
+    line = page_shapes(doc, 0)[0]
+    x0, y0, x1, y1 = line.box
+    order = place_shapes(0, [line], (x0 + 40, y0 - 60, x1 + 40, y1 - 60))
+    done(doc, order)
+    after = doc[0].get_pixmap(dpi=72)
+    y = round(y0)
+    assert before.pixel(70, y) == after.pixel(110, y - 60) != (255, 255, 255)
+    assert after.pixel(70, y) == (255, 255, 255)
+    if "q" in inside:
+        assert before.pixel(70, 50) == after.pixel(70, 50) != (255, 255, 255), (
+            "the rest is as it was"
+        )
+    now = page_shapes(doc, 0)
+    assert any(one.line == line.line and one.box[1] == pytest.approx(y0 - 60) for one in now)

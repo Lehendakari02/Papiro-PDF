@@ -394,7 +394,8 @@ REQUESTS = {
     "edit_images": QT_TRANSLATE_NOOP(
         "Everyday",
         "quitar imagen; borrar imagen; borrar foto; cambiar imagen; mover imagen; mover foto; "
-        "quitar logo; editar pdf",
+        "quitar logo; girar imagen; voltear imagen; recortar imagen; recortar foto; traer al "
+        "frente; enviar al fondo; editar pdf",
     ),
     "edit_shapes": QT_TRANSLATE_NOOP(
         "Everyday",

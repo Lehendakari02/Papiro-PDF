@@ -30,11 +30,12 @@ import difflib
 import re
 import unicodedata
 from bisect import bisect_left
+from collections import Counter
 from dataclasses import dataclass, field, replace
 from functools import cached_property
 from statistics import median
 
-from app.core import page_flow, pdf_content, scan_read, text_edit
+from app.core import page_flow, page_level, pdf_content, scan_read, text_edit
 from app.core.commands import CommandError, register_reader
 from app.core.font_heights import real_heights
 from app.core.page_orders import MAX_JOURNAL_COPY, DeletePages, copy_of_pages, put_back_pages
@@ -162,6 +163,7 @@ def next_marker(marker: str, steps: int = 1) -> str:
 def number_for(paragraph: PageParagraph, others: list[PageParagraph]) -> str:
     """The number a paragraph would get: the one after the list right above
     it, or the first."""
+    others = [one for one in others if one.turned == paragraph.turned]
     above = [
         one
         for one in others
@@ -220,6 +222,13 @@ class PageParagraph:
     # In a scanned page, its place on the straightened picture: the change is
     # worked out there (``app.core.scan_edit``).
     scan: tuple = ()
+    # Words that need the page turned to be level (``app.core.page_level``):
+    # how much, how they look on the screen (turned to the right) and, if they
+    # are not level there, their box on the page put level, as the measures
+    # above are.
+    level: int = 0
+    turned: int = 0
+    lies: tuple = ()
 
 
 LOOKS = (
@@ -418,13 +427,22 @@ class _Page:
 
     starts: list[float] = []  # where the lines seen so far start, in order
 
-    def __init__(self, page) -> None:
+    def __init__(self, page, turn: int = 0, trace: tuple | None = None) -> None:
+        """``turn``: read the words that are level when the page is turned
+        so. ``trace``: its letters, if they were read before."""
         self.page = page
-        self.spans, self.glyphs = text_edit._read_trace(page)
+        self.width, self.height = page.cropbox.width, page.cropbox.height
+        self.spans, self.glyphs = trace or text_edit._read_trace(page)
+        seen = None
+        if turn:
+            seen = page_level.seen_turned(turn, (self.width, self.height))
+            self.spans, self.glyphs = _turned_trace(self.spans, self.glyphs, turn, seen)
+            if turn in (90, 270):
+                self.width, self.height = self.height, self.width
         self.scanned = any(
             self.spans[g.span].kind == INVISIBLE and not g.space for g in self.glyphs if g.letter
         )
-        self.across, self.upright, self.frames, self.thin = _rules(page)
+        self.across, self.upright, self.frames, self.thin = _rules(page, seen)
         rows = self._rows(self._letters())
         self.lines = [line for row in rows for line in self._pieces(row) if line.letters]
         # Cells side by side without a line between them, closer than usual:
@@ -853,7 +871,7 @@ class _Page:
     @cached_property
     def _wide(self) -> float:
         """What reaches this far has the look of a full line of the page."""
-        return self.page.cropbox.width - 1.35 * self._margin()
+        return self.width - 1.35 * self._margin()
 
     @cached_property
     def _flush_right(self) -> set[int]:
@@ -902,7 +920,7 @@ class _Page:
         )
         if same_start:
             return False
-        if self._edge - line.right <= 2 and line.left > 0.4 * self.page.cropbox.width:
+        if self._edge - line.right <= 2 and line.left > 0.4 * self.width:
             return True
         ragged = sum(abs(one.left - line.left) > 2 for one in alike)
         return ragged >= 2 and line.right - line.left < 12 * size
@@ -928,7 +946,7 @@ class _Page:
     def _finish(self, paragraph: _Paragraph, limit: float) -> None:
         """Its words, how it is aligned and how wide it can be."""
         lines = paragraph.lines
-        width = self.page.cropbox.width
+        width = self.width
         size = paragraph.size
         if all(self._at_the_right(line) for line in lines):
             paragraph.align = RIGHT
@@ -1005,7 +1023,7 @@ class _Page:
     def _margin(self) -> float:
         """The left margin of the page (the right one is taken to be the same)."""
         lefts = [line.left for line in self.lines]
-        width = self.page.cropbox.width
+        width = self.width
         return min(max(min(lefts, default=36.0), 18.0), 0.2 * width)
 
     def _keep_clear(self, paragraph: _Paragraph) -> None:
@@ -1121,6 +1139,29 @@ def _words_of(letters: list[_Letter]) -> list[list[_Letter]]:
     return words
 
 
+def _turned_trace(spans: list, glyphs: list, turn: int, seen: tuple) -> tuple[list, list]:
+    """The letters of a page as they are when it is turned."""
+    a, b, c, d, e, f = seen
+    out = []
+    tall: dict[int, list[float]] = {}
+    for glyph in glyphs:
+        box = page_level.through(seen, glyph.box)
+        tall.setdefault(glyph.span, []).append(box[3] - box[1])
+        x, y = glyph.x * a + glyph.y * c + e, glyph.x * b + glyph.y * d + f
+        out.append(replace(glyph, x=x, y=y, box=box))
+    turned = []
+    for at, span in enumerate(spans):
+        height = span.height
+        if turn in (90, 270) and at in tall:
+            height = float(median(tall[at]))
+        turned.append(replace(span, turn=_less(span.turn, turn), height=height))
+    return turned, out
+
+
+def _less(turn: int | None, done: int) -> int | None:
+    return None if turn is None else (turn - done) % 360
+
+
 def _own_drawings(page) -> list[dict]:
     """The page's own drawings: a mark or a note over it is not one of them."""
     drawings = page.get_cdrawings()
@@ -1138,9 +1179,10 @@ def _own_drawings(page) -> list[dict]:
     return found
 
 
-def _rules(page):
+def _rules(page, seen: tuple | None = None):
     """The straight lines drawn on the page: across and upright, the boxes
-    drawn, and every thin drawing (what may be an underline)."""
+    drawn, and every thin drawing (what may be an underline). ``seen``: the
+    turn that puts the page level."""
     across: list[_Rule] = []
     upright: list[_Rule] = []
     frames: list[_Rule] = []
@@ -1153,6 +1195,8 @@ def _rules(page):
         drawings = []
 
     def add(x0, y0, x1, y1) -> None:
+        if seen is not None:
+            x0, y0, x1, y1 = page_level.through(seen, (x0, y0, x1, y1))
         x0, x1 = min(x0, x1), max(x0, x1)
         y0, y1 = min(y0, y1), max(y0, y1)
         if y1 - y0 <= 2.5 and x1 - x0 > 3:
@@ -1174,9 +1218,14 @@ def _rules(page):
                     add(x0, y1, x1, y1)
                     add(x0, y0, x0, y1)
                     add(x1, y0, x1, y1)
+                    if seen is not None:
+                        x0, y0, x1, y1 = page_level.through(seen, (x0, y0, x1, y1))
                     frames.append(_Rule(x0, y0, x1, y1))
         if len(items) == 1 and items[0][0] in ("l", "re"):
             box = drawing["rect"]
+            if seen is not None:
+                box = page_level.through(seen, box)
+                drawing = {**drawing, "rect": box}
             if box[3] - box[1] <= 3 and box[2] - box[0] > 1:
                 thin.append(drawing)
     across.sort(key=lambda rule: rule.y0)
@@ -1380,11 +1429,35 @@ def _scanned_paragraphs(doc, number: int, recognise: bool | None) -> list[PagePa
 
 
 def _paragraphs_of(doc, number: int) -> tuple[list[PageParagraph], str]:
+    page = doc[number]
+    trace = text_edit._read_trace(page)
+    spans, glyphs = trace
+    # The ones that are level on the screen, first.
+    ways = Counter(
+        spans[glyph.span].turn
+        for glyph in glyphs
+        if glyph.letter.strip() and spans[glyph.span].kind != INVISIBLE
+    )
+    slanted = ways.pop(None, 0)
+    found: list[PageParagraph] = []
+    for turn in sorted(ways, key=lambda one: (one - page.rotation) % 360):
+        found += _written_so(page, number, turn, trace)
+    if found:
+        return found, ""
+    scanned = any(span.kind == INVISIBLE for span in spans) or page.get_images()
+    if scanned:
+        return [], SCANNED
+    return [], NOT_LEVEL if slanted else NOT_THERE
+
+
+def _written_so(page, number: int, turn: int, trace: tuple) -> list[PageParagraph]:
+    """The paragraphs whose words are level when the page is turned so."""
     import pymupdf
 
-    page = doc[number]
-    read = _Page(page)
-    turn = page.rotation_matrix
+    read = _Page(page, turn, trace)
+    turned = (page.rotation - turn) % 360
+    size = (page.cropbox.width, page.cropbox.height)
+    seen = page_level.from_level(turn, size, page.rotation)
     found = []
     for paragraph in read.paragraphs:
         lines = paragraph.lines
@@ -1399,7 +1472,7 @@ def _paragraphs_of(doc, number: int) -> tuple[list[PageParagraph], str]:
         found.append(
             PageParagraph(
                 number,
-                tuple((box * turn).normalize()),
+                page_level.through(seen, box) if turned else tuple(box),
                 paragraph.text,
                 round(paragraph.size, 2),
                 _color(span),
@@ -1422,17 +1495,12 @@ def _paragraphs_of(doc, number: int) -> tuple[list[PageParagraph], str]:
                 round(_apart_now(paragraph), 3),
                 "".join(letter.text for letter in lines[0].marker),
                 lines[0].marker[0].x if lines[0].marker else 0.0,
+                level=turn,
+                turned=turned,
+                lies=tuple(box) if turned else (),
             )
         )
-    if found and not page.rotation:
-        return found, ""
-    if page.rotation and any(glyph.letter.strip() for glyph in read.glyphs):
-        return [], NOT_LEVEL
-    if read.scanned or page.get_images():
-        return [], SCANNED
-    if any(glyph.letter.strip() for glyph in read.glyphs):
-        return [], NOT_LEVEL
-    return [], NOT_THERE
+    return found
 
 
 # ---- writing it again ----------------------------------------------------------
@@ -2066,6 +2134,8 @@ class EditParagraph:
     mark: str | None = None
     indent: float = 0.0
     scan: tuple = ()  # its place on the straightened picture of a scanned page
+    level: int = 0  # the turn that puts its words level (``page_level``); ``box`` and
+    # the way it moves are the ones of the page turned so
 
     text_change = True  # the letters of this page are different afterwards
 
@@ -2087,25 +2157,41 @@ class EditParagraph:
             raise CommandError(f"{NOT_THERE}: there is no page {self.page + 1}")
         # (Without a change on a scan: its look is in the picture.) Otherwise
         # it fails here, before touching anything.
-        look = "" if self.scan else _Change(doc, self).look
+        look = ""
+        if not self.scan:
+            with contextlib.closing(self.steps(doc)) as steps:
+                look = next(steps)
         return replace(self, copy=copy_of_pages(doc, [self.page]), look=look)
 
     def apply(self, doc) -> list[int]:
         if not 0 <= self.page < doc.page_count:
             raise CommandError(f"{NOT_THERE}: there is no page {self.page + 1}")
-        change = None if self.scan else _Change(doc, self)
+        begun = False
         try:
-            if change is None:
+            if self.scan:
+                begun = True
                 self._on_the_scan(doc)
             else:
-                change.carry_out()
+                for _look in self.steps(doc):
+                    begun = True
         except CommandError:
-            self._put_back(doc)
+            if begun:
+                self._put_back(doc)
             raise
         except Exception as error:  # PyMuPDF raises several unrelated error types
-            self._put_back(doc)
+            if begun:
+                self._put_back(doc)
             raise CommandError(f"text_edit: cannot change the paragraph: {error}") from error
         return [self.page]
+
+    def steps(self, doc):
+        """Do it in two steps: once it is worked out (how its letters look is
+        given then, and nothing is touched yet), going on writes it."""
+        with page_level.levelled(doc, self.page, self.level) as lent:
+            change = _Change(doc, self)
+            yield change.look
+            change.carry_out()
+            lent.redraw |= change.redrawn
 
     def _on_the_scan(self, doc) -> None:
         import pymupdf
@@ -2152,6 +2238,7 @@ class EditParagraph:
             "mark": self.mark,
             "indent": self.indent,
             "scan": list(self.scan),
+            "level": self.level,
         }
 
     @classmethod
@@ -2174,6 +2261,7 @@ class EditParagraph:
             None if data.get("mark") is None else str(data["mark"]),
             float(data.get("indent") or 0),
             tuple(float(value) for value in data.get("scan") or ()),
+            int(data.get("level") or 0),
         )
 
 
@@ -2231,13 +2319,14 @@ def edit_paragraph(
     same = same and not (formats or align or leading or indent)
     if same and not moved and not reshaped:
         return None
+    dx, dy = page_level.way(paragraph.turned, float(dx), float(dy))
     return EditParagraph(
         paragraph.page,
-        paragraph.box,
+        paragraph.lies or paragraph.box,
         paragraph.text,
         text,
-        float(dx) if moved else 0.0,
-        float(dy) if moved else 0.0,
+        dx if moved else 0.0,
+        dy if moved else 0.0,
         max(float(width), SMALLEST_WIDTH) if reshaped else 0.0,
         bool(flow),
         formats=formats,
@@ -2246,6 +2335,7 @@ def edit_paragraph(
         mark=mark,
         indent=float(indent),
         scan=tuple(paragraph.scan),
+        level=paragraph.level,
     )
 
 
@@ -2254,6 +2344,7 @@ class _Change:
 
     def __init__(self, doc, order: EditParagraph) -> None:
         self.doc, self.order = doc, order
+        self.redrawn: set[int] = set()  # marks that changed
         self.number = order.page
         page = doc[order.page]
         if page.rotation:
@@ -3249,6 +3340,7 @@ class _Change:
         ]
         self.doc.xref_set_key(xref, "QuadPoints", "[" + " ".join(points) + "]")
         annot.update()
+        self.redrawn.add(xref)
 
     def _link_to_words(self, page, xref: int, box: Box) -> None:
         """A link goes where the words it lay on are now."""
@@ -3352,33 +3444,13 @@ def _row_content(page, y: float, row: list, names: dict) -> bytes:
     return text_edit._content(page, plan, names)
 
 
-_POINTS = ("QuadPoints", "Vertices", "L", "CL", "InkList")
-
-
 def _move_annotation(doc, xref: int, right: float, up: float) -> None:
     """Move an annotation (a link, a mark, a note, a field) by so many points."""
-
-    def moved(text: str) -> str:
-        numbers = re.split(r"([\[\]\s]+)", text)
-        at = 0
-        out = []
-        for part in numbers:
-            try:
-                value = float(part)
-            except ValueError:
-                out.append(part)
-                continue
-            out.append(pdf_content.number(value + (right if at % 2 == 0 else up)))
-            at += 1
-        return "".join(out)
-
-    for key in ("Rect", *_POINTS):
-        kind, value = doc.xref_get_key(xref, key)
-        if kind == "xref":
-            value = doc.xref_object(int(value.split()[0]), compressed=True)
-            kind = "array"
-        if kind == "array" and "R" not in value:
-            doc.xref_set_key(xref, key, moved(value))
+    for key in ("Rect", *page_level.POINTS):
+        value = page_level.points_of(doc, xref, key)
+        if value is not None:
+            moved = page_level.changed_points(value, lambda x, y: (x + right, y + up))
+            doc.xref_set_key(xref, key, moved)
 
 
 register_reader("edit_paragraph", EditParagraph.from_dict)

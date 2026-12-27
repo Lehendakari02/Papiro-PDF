@@ -106,6 +106,14 @@ class _Piece:
     box: Box  # as seen
 
 
+@dataclass(frozen=True)
+class _Window:
+    """A clipping path in force."""
+
+    level: int  # how many ``q`` were open when it was made
+    box: Box  # in PDF space
+
+
 @dataclass
 class _Path:
     start: int
@@ -115,6 +123,23 @@ class _Path:
     pieces: list[_Piece] = field(default_factory=list)
     extra: list[bytes] = field(default_factory=list)  # colours said in the middle of it
     shapes: list[PageShape] = field(default_factory=list)
+    windows: tuple[_Window, ...] = ()
+    given: tuple[tuple[int, bytes], ...] = ()  # (level, order): colours, thickness…
+    # Each ``q`` open there: {"end": where it closes, "ctm": the matrix before it}
+    opens: tuple[dict, ...] = ()
+
+
+SLACK = 0.75  # points: what a window may take from a shape without cutting it
+_LOOK = b"gs g rg k cs sc scn G RG K CS SC SCN w J j M d ri i".split()
+
+
+def _within(box: Box, window: Box) -> bool:
+    return (
+        box[0] >= window[0] - SLACK
+        and box[1] >= window[1] - SLACK
+        and box[2] <= window[2] + SLACK
+        and box[3] <= window[3] + SLACK
+    )
 
 
 def _points(steps):
@@ -199,6 +224,9 @@ def _read(doc, page) -> tuple[bytes, list[_Path]]:
     steps: list[tuple[bytes, tuple[float, ...]]] = []
     clips = False
     extra: list[bytes] = []
+    opens: list[dict] = []
+    windows: list[_Window] = []
+    given: list[tuple[int, bytes]] = []
 
     def numbers(count: int) -> list[float]:
         if len(operands) < count:
@@ -232,12 +260,24 @@ def _read(doc, page) -> tuple[bytes, list[_Path]]:
         elif op in PAINT:
             if begin is not None and steps and not clips and op != b"n":
                 pieces = _pieces(steps, ink, seen, op)
-                paths.append(_Path(begin, end, op, replace(ink), pieces, extra))
+                path = _Path(begin, end, op, replace(ink), pieces, extra)
+                path.windows, path.given = tuple(windows), tuple(given)
+                path.opens = tuple(opens)
+                paths.append(path)
+            elif begin is not None and steps and clips:
+                box = _box_of([_through(ink.ctm, x, y) for x, y in _points(steps)])
+                windows.append(_Window(len(opens), box))
             begin, steps, clips = None, [], False
         elif op == b"q":
             stack.append(replace(ink))
+            kept = (list(windows), list(given))
+            opens.append({"ctm": ink.ctm, "end": len(data), "kept": kept})
         elif op == b"Q":
             ink = stack.pop() if stack else ink
+            if opens:
+                last = opens.pop()
+                last["end"] = end
+                windows, given = last["kept"]
         elif op == b"cm":
             ink.ctm = multiply(tuple(numbers(6)), ink.ctm)
         elif op == b"w":
@@ -263,6 +303,8 @@ def _read(doc, page) -> tuple[bytes, list[_Path]]:
                 ink.fill = color
             else:
                 ink.line = color
+        if op in _LOOK:
+            given.append((len(opens), data[here:end]))
         if begin is not None and op not in BUILD:
             extra.append(data[here:end])  # (not as it should be, but it is done)
         operands = []
@@ -484,7 +526,9 @@ class ChangeShapes:
             raise CommandError(f"{CROWDED}: {error}") from error
         seen = _to_seen(page)
         wanted = dict(zip(self.indexes, self.places, strict=True))
-        out, at = [], 0
+        # What to put, and in place of what: (start, end, orders).
+        edits: list[tuple[int, int, bytes]] = []
+        last = []  # what goes over everything
         for path in paths:
             those = [shape for shape in path.shapes if shape.index in wanted]
             if not those:
@@ -493,15 +537,29 @@ class ChangeShapes:
                 place = wanted.pop(shape.index)
                 if any(abs(a - b) > 0.5 for a, b in zip(shape.box, place, strict=True)):
                     raise CommandError(f"{GONE}: the drawing is not there any more")
-            out += [data[at : path.start], self._written(data, path, seen, those)]
-            at = path.end
+            here, apart = self._written(path, seen, those)
+            edits.append((path.start, path.end, here))
+            for level, orders in apart:
+                if level:
+                    place = path.opens[level - 1]["end"]
+                    edits.append((place, place, orders))
+                else:
+                    last.append(orders)
         if wanted:
             raise CommandError(f"{GONE}: the drawing is not there any more")
+        out, at = [], 0
+        for start, end, orders in sorted(edits, key=lambda one: one[:2]):
+            out += [data[at:start], orders]
+            at = end
         out.append(data[at:])
+        if last:  # (whatever the page leaves changed)
+            out = [b"q\n", *out, b"\nQ\n", *last]
         return b"".join(out)
 
-    def _written(self, data: bytes, path: _Path, seen: Matrix, those: list[PageShape]) -> bytes:
-        """The path again: what stays as it was, and what changes apart."""
+    def _written(self, path: _Path, seen: Matrix, those: list[PageShape]):
+        """The path again: what stays as it was, and what changes apart. And
+        what has to be drawn out of a window that would cut it in its new
+        place: (how many ``q`` are open there, its orders)."""
         chosen = {shape.index for shape in those}
         parts = list(path.extra)
         stay = [
@@ -512,13 +570,45 @@ class ChangeShapes:
         if stay:
             steps = [_step(op, values) for piece in stay for op, values in piece.steps]
             parts.append(b"\n".join([*steps, path.paint]))
+        apart = []
         if not self.remove:
             for piece, shape in zip(path.pieces, path.shapes, strict=True):
-                if shape.index in chosen:
-                    parts.append(self._changed(path, piece, shape, seen))
-        return b"\n".join(parts) if parts else b" "
+                if shape.index not in chosen:
+                    continue
+                orders, steps = self._changed(path, piece, shape, seen)
+                level = self._cut_there(path, piece.steps, steps)
+                if level is None:
+                    parts.append(orders)
+                else:
+                    apart.append((level, self._taken_out(path, level, orders)))
+        return b"\n".join(parts) if parts else b" ", apart
 
-    def _changed(self, path: _Path, piece: _Piece, shape: PageShape, seen: Matrix) -> bytes:
+    @staticmethod
+    def _cut_there(path: _Path, before, after) -> int | None:
+        """The outermost window that let see it whole and now would not: the
+        BOE, for one, draws each line through a window of its size."""
+        if before is after:
+            return None
+        old, new = (
+            _box_of([_through(path.ink.ctm, x, y) for x, y in _points(steps)])
+            for steps in (before, after)
+        )
+        cutting = [
+            one.level for one in path.windows if _within(old, one.box) and not _within(new, one.box)
+        ]
+        return min(cutting, default=None)
+
+    @staticmethod
+    def _taken_out(path: _Path, level: int, orders: bytes) -> bytes:
+        """The same orders to be given once ``level`` is closed (0: at the end)."""
+        now = path.opens[level - 1]["ctm"] if level else IDENTITY
+        look = b" ".join(order for where, order in path.given if where >= level)
+        there = multiply(path.ink.ctm, inverse(now))
+        matrix = pdf_content.matrix_text(there).encode()
+        return b"\nq " + look + b" " + matrix + b" cm\n" + orders + b"\nQ\n"
+
+    def _changed(self, path: _Path, piece: _Piece, shape: PageShape, seen: Matrix):
+        """Its orders as they have to be, and the steps of its outline."""
         steps, paint, before = piece.steps, path.paint, []
         whole = multiply(path.ink.ctm, seen)
         back = inverse(whole)
@@ -553,7 +643,7 @@ class ChangeShapes:
         elif fill == NONE:
             filled = False
         if not stroked and not filled:
-            return b" "
+            return b" ", piece.steps
         scale = abs(whole[0] * whole[3] - whole[1] * whole[2]) ** 0.5 or 1.0
         if stroked and (width is not None or not shape.stroked):
             before.append(number((width or 1.0) / scale) + " w")
@@ -569,8 +659,8 @@ class ChangeShapes:
                 steps = [*steps, (b"h", ())]
         body = b"\n".join([*(_step(op, values) for op, values in steps), paint])
         if not before:
-            return body
-        return b"q " + " ".join(before).encode() + b"\n" + body + b"\nQ"
+            return body, steps
+        return b"q " + " ".join(before).encode() + b"\n" + body + b"\nQ", steps
 
     def to_dict(self) -> dict:
         def said(value):
