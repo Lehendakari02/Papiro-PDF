@@ -35,6 +35,7 @@ from PySide6.QtGui import (
     QContextMenuEvent,
     QCursor,
     QFont,
+    QFontMetricsF,
     QGuiApplication,
     QImage,
     QInputDevice,
@@ -50,7 +51,10 @@ from PySide6.QtWidgets import (
     QAbstractScrollArea,
     QApplication,
     QFrame,
+    QLineEdit,
     QMenu,
+    QPlainTextEdit,
+    QTextEdit,
     QToolTip,
     QWidget,
 )
@@ -503,6 +507,8 @@ class PdfView(QAbstractScrollArea):
     # saved (the number of the save and the file it lives in now); it could not
     # be saved (number, one of the kinds of ``app.core.saving``, details).
     modified_changed = Signal(bool)
+    # Something is being written on the page, or not any more (see ``has_draft``).
+    writing_changed = Signal()
     # The document was changed (a mark was made, undone or made again): the
     # pages that look different now. ``edit_failed`` says a change did not work.
     pages_changed = Signal(object)
@@ -513,6 +519,8 @@ class PdfView(QAbstractScrollArea):
     # The place chosen for a signature with a certificate: page and rectangle
     # (as shown), see ``choose_certificate_place``.
     certificate_place = Signal(int, object)
+    # A place ready for a signature was clicked: page, name of its field, box.
+    sign_here = Signal(int, str, object)
     # The grey picture of a page, to read its text: page, width, height, dpi, bytes.
     reading_ready = Signal(int, int, int, int, object)
     reading_failed = Signal(int, str)
@@ -547,6 +555,7 @@ class PdfView(QAbstractScrollArea):
     _shapes_ready = Signal(int, object)
     _lines_ready = Signal(int, object)
     _scales_ready = Signal(int, object)
+    _sign_places_ready = Signal(int, object)
     _fonts_ready = Signal(object)
     _picture_ready = Signal(int, object)
     # A picture of the document asked for with the right button: whether to
@@ -700,6 +709,7 @@ class PdfView(QAbstractScrollArea):
             on_page_shapes=self._shapes_ready.emit,
             on_plan_lines=self._lines_ready.emit,
             on_scales=self._scales_ready.emit,
+            on_sign_places=self._sign_places_ready.emit,
             on_form_design=self._design_ready.emit,
             on_page_paragraphs=self._paragraphs_ready.emit,
             on_font_families=self._fonts_ready.emit,
@@ -730,6 +740,10 @@ class PdfView(QAbstractScrollArea):
         self.measure_tool = MeasureTool(self)  # what is measured on a plan
         self._lines_ready.connect(self.measure_tool.lines_came)
         self._scales_ready.connect(self.measure_tool.scales_came)
+        self._sign_places_ready.connect(self._store_sign_places)
+        # The places of each page ready for a signature nobody has made yet:
+        # (name, box as shown). A click on one signs there with a certificate.
+        self._sign_places: dict[int, list[tuple[str, tuple]]] = {}
         self._callout: tuple | None = None  # of the one written: tip, colour, thickness
         self._shapes_ready.connect(self.shape_tool.came)
         self._fonts_ready.connect(self.paragraph_tool.fonts_came)
@@ -866,6 +880,7 @@ class PdfView(QAbstractScrollArea):
         # wide it goes, and the date written under it ("" for none).
         self.picture_in_hand: tuple[bytes, str, float] | None = None
         self.received_look = None  # -> its picture and words, without giving its number
+        self._written_first = ""  # what the box being written in had at first
         self._ghost = None  # (page, box): where what is in hand would go
         self._ghost_look: tuple[object, QPixmap, bytes, float] | None = None
         # Saving what was just signed asks once about a copy "-firmado".
@@ -994,6 +1009,10 @@ class PdfView(QAbstractScrollArea):
             elif kind == RULES_TOOL:
                 self.shape_tool.start()
             self.markup_tool_changed.emit(kind)
+            if kind and not self.hasFocus():
+                # Taken from a button or a menu: Esc, Intro and the arrows are
+                # for the page now, not for what was used before.
+                self.setFocus(Qt.FocusReason.OtherFocusReason)
             self._update_pointer(self.viewport().mapFromGlobal(QCursor.pos()))
 
     def mark_selection(self, kind: str) -> bool:
@@ -1285,6 +1304,7 @@ class PdfView(QAbstractScrollArea):
         self._doc_links.clear()
         self._page_links.clear()
         self._fields.clear()
+        self._sign_places.clear()
         self._filled.clear()
         self._form_told = False
         self._end_field_editing()
@@ -1496,6 +1516,7 @@ class PdfView(QAbstractScrollArea):
         self._page_links.clear()
         self._forget_places()
         self._fields.clear()
+        self._sign_places.clear()
         self._filled.clear()
         self._form_told = False
         self._end_field_editing()
@@ -2650,6 +2671,8 @@ class PdfView(QAbstractScrollArea):
                 self._paint_doc_links(painter, page, target, zoom)
             if self._fields.get(page) and self._markup_tool != FORM_TOOL:
                 self._paint_fields(painter, page, target, zoom)
+            if self._sign_places.get(page) and self.highlight_fields and not self._markup_tool:
+                self._paint_sign_places(painter, page, target, zoom)
             if self._review:
                 self._paint_covers(painter, page, target, zoom)
             self._paint_sketches(painter, page, target, zoom)
@@ -3624,6 +3647,45 @@ class PdfView(QAbstractScrollArea):
             self._form_told = True
             self.form_found.emit()
 
+    def _store_sign_places(self, page: int, found: object) -> None:
+        if self._document is None or list(found) == self._sign_places.get(page, []):
+            return
+        self._sign_places[page] = list(found)
+        self.viewport().update()
+
+    def sign_place_under(self, position: QPoint) -> tuple[int, str, tuple] | None:
+        """The place ready for a signature under a point of the window:
+        (page, name, box), or None."""
+        point = self._point_on_page(position)
+        if point is None:
+            return None
+        page, x, y = point
+        for name, box in self._sign_places.get(page, ()):
+            if box[0] <= x <= box[2] and box[1] <= y <= box[3]:
+                return page, name, box
+        return None
+
+    def _paint_sign_places(self, painter: QPainter, page: int, target: QRect, zoom: float) -> None:
+        """«Firmar aquí» in each place ready for a signature (only on the
+        screen: the document does not have it)."""
+        painter.save()
+        for _name, place in self._sign_places.get(page, ()):
+            x0, y0, x1, y1 = self._shown_rect(page, place)
+            box = QRectF(x0 * zoom, y0 * zoom, (x1 - x0) * zoom, (y1 - y0) * zoom)
+            box.translate(target.left(), target.top())
+            painter.fillRect(box, FIELD_COLOR)
+            words = self.tr("Firmar aquí")
+            font = QFont(self.font())
+            font.setPixelSize(max(1, round(min(11 * zoom, box.height() * 0.6))))
+            wide = QFontMetricsF(font).horizontalAdvance(words)
+            if wide > box.width() * 0.9:
+                font.setPixelSize(max(1, int(font.pixelSize() * box.width() * 0.9 / wide)))
+            if font.pixelSize() >= 6 * self._scale():
+                painter.setFont(font)
+                painter.setPen(PLACE_COLOR)
+                painter.drawText(box, Qt.AlignmentFlag.AlignCenter, words)
+        painter.restore()
+
     def fields_of(self, page: int) -> list[FormField]:
         """The fields of a form known on a page (asked for if not yet)."""
         self._want_notes(page)
@@ -3826,6 +3888,7 @@ class PdfView(QAbstractScrollArea):
         self._field_focus = field
         editor.finished.connect(lambda text, step: self._field_written(editor, text, step))
         editor.cancelled.connect(lambda: self._field_written(editor, None, 0))
+        self._watch_writing(editor)
         self._draft_timer.start()
         self._place_field_editor()
         editor.start(None if clicked is None else clicked - editor.pos())
@@ -3845,6 +3908,7 @@ class PdfView(QAbstractScrollArea):
         if editor is not self.field_editor:
             return
         self.field_editor = None
+        self.writing_changed.emit()
         self._draft_timer.stop()
         editor.hide()
         editor.deleteLater()
@@ -4411,6 +4475,7 @@ class PdfView(QAbstractScrollArea):
 
     def _panel_closed(self) -> None:
         self.note_panel = None
+        self.writing_changed.emit()
         self._editor_place = None
         self._callout = None
         self._draft_timer.stop()
@@ -4609,6 +4674,7 @@ class PdfView(QAbstractScrollArea):
 
     def _show_panel(self, panel: NotePanel | ConversationPanel, near: QPoint) -> NotePanel:
         self.note_panel = panel
+        self._watch_writing(panel)
         self._draft_timer.start()
         panel.closed.connect(self._panel_closed)
         panel.place_near(self.viewport().mapTo(self, near))
@@ -4617,6 +4683,7 @@ class PdfView(QAbstractScrollArea):
 
     def _show_editor(self, editor: TextEditor, page: int, x: float, y: float) -> TextEditor:
         self.note_panel = editor
+        self._watch_writing(editor)
         self._draft_timer.start()
         self._editor_place = (page, x, y)
         editor.closed.connect(self._panel_closed)
@@ -5800,6 +5867,20 @@ class PdfView(QAbstractScrollArea):
         """Whether something is being written on the page."""
         return self.note_panel is not None or self.field_editor is not None
 
+    @property
+    def has_draft(self) -> bool:
+        """Whether what is being written is not what was there: it is not a
+        change of the document yet, but saving keeps it (``finish_writing``)."""
+        writer = self.field_editor if self.field_editor is not None else self.note_panel
+        return writer is not None and writer.text != self._written_first
+
+    def _watch_writing(self, writer: QWidget) -> None:
+        """«Guardar» must light up with the first letter, not when it is put."""
+        self._written_first = writer.text
+        for kind in (QLineEdit, QPlainTextEdit, QTextEdit):
+            for box in writer.findChildren(kind):
+                box.textChanged.connect(lambda *_text: self.writing_changed.emit())
+
     def close_text_only(self) -> None:
         """Back to the pages, where the text was."""
         if self.text_only is not None:
@@ -5999,6 +6080,11 @@ class PdfView(QAbstractScrollArea):
             if self._field_focus is not None:
                 self._field_focus = None
                 self.viewport().update()
+            place = self.sign_place_under(position)
+            if place is not None and not self._review:
+                self.clear_selection()
+                self.sign_here.emit(*place)
+                return
         note = self.note_under(position)
         writing = self._markup_tool in (NOTE, *WRITING)
         if self._markup_tool == CALLOUT:
@@ -6526,6 +6612,10 @@ class PdfView(QAbstractScrollArea):
                 shape = Qt.CursorShape.ForbiddenCursor
             tip = field.title + (self.tr(" (no se puede cambiar)") if field.read_only else "")
             QToolTip.showText(self.viewport().mapToGlobal(position), tip, self.viewport())
+        elif not self._markup_tool and note is None and self.sign_place_under(position):
+            shape = Qt.CursorShape.PointingHandCursor
+            tip = self.tr("Firmar aquí con certificado")
+            QToolTip.showText(self.viewport().mapToGlobal(position), tip, self.viewport())
         elif link is not None and note is None:
             shape = Qt.CursorShape.PointingHandCursor
             if isinstance(link, DocLink):
@@ -6918,6 +7008,19 @@ class PdfView(QAbstractScrollArea):
         else:
             return False
         return True
+
+    def show_box(self, page: int, box) -> None:
+        """Scroll until a box of a page (as shown) is seen, in the middle of
+        the window; not at all if it is already seen whole."""
+        if not 0 <= page < self.page_count:
+            return
+        zoom = self._render_zoom()
+        x0, y0, x1, y1 = self._shown_rect(page, box)
+        top, bottom = self._tops[page] + y0 * zoom, self._tops[page] + y1 * zoom
+        height = self._to_pixels(self.viewport().height())
+        if top < self._scroll_y() or bottom > self._scroll_y() + height:
+            middle = self._to_units((top + bottom - height) / 2)
+            self.verticalScrollBar().setValue(middle)
 
     def scroll_to_page(self, page: int) -> None:
         """Put the top of ``page`` (counting from 0) at the top of the window."""

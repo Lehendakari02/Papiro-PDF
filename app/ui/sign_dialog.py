@@ -281,6 +281,14 @@ class CertificateDialog(QDialog):
 
     def _update_buttons(self) -> None:
         self.sign_button.setEnabled(self.selected() is not None)
+        # What Enter does, and what stands out: signing with the one chosen or,
+        # without any, the file (the one used last time, if there is one).
+        if self.selected() is not None:
+            self.sign_button.setDefault(True)
+        elif self.last_file:
+            self.last_file_button.setDefault(True)
+        else:
+            self.file_button.setDefault(True)
 
     def use_selected(self) -> None:
         certificate = self.selected()

@@ -73,7 +73,7 @@ def test_without_certificates_the_dialog_offers_a_file(qt_app):
     assert dialog.list.isHidden()
     assert not dialog.sign_button.isEnabled()
     assert ".p12" in dialog.explanation.text()
-    assert dialog.file_button.isEnabled()
+    assert dialog.file_button.isEnabled() and dialog.file_button.isDefault()
 
 
 def test_certificate_file_with_right_and_wrong_password(qt_app, sample):

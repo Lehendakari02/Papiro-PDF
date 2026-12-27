@@ -44,7 +44,7 @@ from app.core.commands import (
 from app.core.crop import crop_boxes
 from app.core.doc_links import page_doc_links
 from app.core.drawing import PageDrawing, page_drawings
-from app.core.forms import page_fields, without_sign_flags
+from app.core.forms import page_fields, sign_places, without_sign_flags
 from app.core.journal import write_seal
 from app.core.measures import page_scales
 from app.core.notes import PageNote, box_marks_for_selection, page_notes
@@ -751,9 +751,12 @@ def _serve(connection: Connection) -> None:
                         scales = page_scales(doc, page_index)
                     except Exception:
                         scales = []
-                    connection.send(
-                        ("notes", token, page_index, found, drawn, linked, fields, scales)
-                    )
+                    try:
+                        places = sign_places(doc, page_index)
+                    except Exception:
+                        places = []
+                    read = (found, drawn, linked, fields, scales, places)
+                    connection.send(("notes", token, page_index, *read))
             elif kind == "fields":
                 _, fields_token = message
                 if fields_token == token and doc is not None:
@@ -1160,6 +1163,7 @@ class RenderService:
         on_page_shapes: Callable[[int, object], None] | None = None,
         on_plan_lines: Callable[[int, object], None] | None = None,
         on_scales: Callable[[int, object], None] | None = None,
+        on_sign_places: Callable[[int, object], None] | None = None,
         on_form_design: Callable[[int, object], None] | None = None,
         on_page_paragraphs: Callable[[int, object], None] | None = None,
         on_font_families: Callable[[object], None] | None = None,
@@ -1174,6 +1178,7 @@ class RenderService:
         self._on_page_shapes = on_page_shapes or (lambda ask_id, found: None)
         self._on_plan_lines = on_plan_lines or (lambda page, found: None)
         self._on_scales = on_scales or (lambda page, found: None)
+        self._on_sign_places = on_sign_places or (lambda page, found: None)
         self._images_id = 0
         self._shapes_id = 0
         self._on_page_paragraphs = on_page_paragraphs or (lambda ask_id, found: None)
@@ -2020,6 +2025,8 @@ class RenderService:
                     self._tell(self._on_fields, message[2], message[6])
                 if len(message) > 7:
                     self._tell(self._on_scales, message[2], message[7])
+                if len(message) > 8:
+                    self._tell(self._on_sign_places, message[2], message[8])
                 self._tell(self._on_drawings, message[2], message[4])
                 self._tell(self._on_notes, message[2], message[3])
             elif kind == "page_failed":

@@ -641,6 +641,24 @@ def unsigned_places(doc, page) -> list[int]:
     return found
 
 
+def sign_places(doc, number: int) -> list[tuple[str, tuple[float, float, float, float]]]:
+    """The places of a page ready for a signature that nobody has made yet
+    («Firma del trabajador»…): the name of each field and its box as shown."""
+    import pymupdf
+
+    page = doc[number]
+    empty = set(unsigned_places(doc, page))
+    if not empty:
+        return []
+    found = []
+    for widget in page.widgets(types=[pymupdf.PDF_WIDGET_TYPE_SIGNATURE]) or ():
+        box = (widget.rect * page.rotation_matrix).normalize()
+        shown = widget.xref in empty and not _hidden(doc, widget.xref)
+        if shown and widget.field_name and box.width > 2 and box.height > 2:
+            found.append((str(widget.field_name), (box.x0, box.y0, box.x1, box.y1)))
+    return found
+
+
 @contextlib.contextmanager
 def without_sign_flags(doc, page):
     """While drawing a page: the engine puts an orange «SIGN» flag of its own

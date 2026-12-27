@@ -160,7 +160,9 @@ def test_a_phone_photo_is_turned_as_it_is_meant(tmp_path, qt_app):
 # ---- B2 and B3: the date and the stamps stay clear and inside the page -------------
 
 
-def test_a_signature_with_its_date_stays_whole_at_the_foot_of_the_page(window, tmp_path, wait_until):
+def test_a_signature_with_its_date_stays_whole_at_the_foot_of_the_page(
+    window, tmp_path, wait_until
+):
     path = tmp_path / "contrato.pdf"
     with pymupdf.open() as doc:
         doc.new_page(width=595, height=842)

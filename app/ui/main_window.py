@@ -707,6 +707,8 @@ class MainWindow(QMainWindow):
 
             linux_card.ask_pin = self._ask_card_pin
         self._sign_when_saved: DocumentPage | None = None
+        # «Firmar aquí»: the place clicked, until the certificate is asked for.
+        self._sign_in: tuple[DocumentPage, int, str, object] | None = None
         self._closing = False  # the signature being made closes the document
         # For the tests, Unir / Dividir / Extraer: whether to save first, the
         # documents to join, how to cut (parts, titles, folder; or a function that
@@ -6243,7 +6245,8 @@ class MainWindow(QMainWindow):
         """ "Guardar" only lights up when the document in front has something to save."""
         view = self.pdf_view
         is_open = view.page_count > 0
-        can_save = is_open and view.modified and not view.saving
+        pending = is_open and (view.modified or view.has_draft)
+        can_save = pending and not view.saving
         for action in (self.save_action, self.feature_actions["save"]):
             action.setEnabled(can_save)
         for action in (self.save_as_action, self.feature_actions["save_as"]):
@@ -6254,14 +6257,20 @@ class MainWindow(QMainWindow):
             state = ""
         elif view.saving:
             state = self.tr("Guardando…")
-        elif view.modified:
+        elif pending:
             state = self.tr("Cambios sin guardar")
         else:
             state = self.tr("Guardado")
         self.save_state_label.setText(state)
-        self.save_state_label.setProperty("pending", is_open and view.modified)
+        self.save_state_label.setProperty("pending", pending)
         self.save_state_label.style().unpolish(self.save_state_label)
         self.save_state_label.style().polish(self.save_state_label)
+
+    def _writing_changed(self, page: DocumentPage) -> None:
+        if page in self.documents and page is self.current_document:
+            pending = page.view.has_draft or page.view.modified
+            if pending != bool(self.save_state_label.property("pending")):
+                self._refresh_save_actions()
 
     def _modified_changed(self, page: DocumentPage) -> None:
         if page in self.documents:
@@ -7289,6 +7298,7 @@ class MainWindow(QMainWindow):
         page.xfa_banner.help_wanted.connect(lambda: self.open_help("xfa_forms"))
         page.attachments_banner.show_wanted.connect(lambda p=page: self.show_attachments(p))
         view.modified_changed.connect(lambda _modified, p=page: self._modified_changed(p))
+        view.writing_changed.connect(lambda p=page: self._writing_changed(p))
         view.saved.connect(lambda number, path, p=page: self._document_saved(p, number, path))
         view.save_failed.connect(
             lambda number, kind, details, p=page: self._save_failed(p, number, kind)
@@ -7371,6 +7381,9 @@ class MainWindow(QMainWindow):
         page.form_bar.try_wanted.connect(self.try_form)
         page.form_bar.help_wanted.connect(lambda: self.open_help("create_form"))
         page.form_bar.done_wanted.connect(self._refresh_edit_actions)
+        view.sign_here.connect(
+            lambda number, name, rect, p=page: self._sign_in_place(p, number, name, rect)
+        )
         view.certificate_place.connect(
             lambda number, rect, p=page: self._certificate_placed(p, number, rect)
         )
@@ -9409,6 +9422,9 @@ class MainWindow(QMainWindow):
                 self._sign_when_saved = None
                 return False
             return True
+        chosen, self._sign_in = self._sign_in, None
+        if chosen is not None and chosen[0] is page:
+            return self._sign_at(page, self._visible(*chosen[1:]))
         if certificate_settings.visible_wanted(self.settings):
             password = view._document.password if view._document is not None else None
             fields = empty_signature_fields(page.path, password)
@@ -9419,7 +9435,7 @@ class MainWindow(QMainWindow):
                     "para firmar en él, o en otro sitio de la página (Intro: en el hueco). "
                     "Esc para cancelar."
                 )
-                view.scroll_to_page(fields[0][1])
+                view.show_box(*fields[0][1:])
             else:
                 text = self.tr(
                     "Haz clic en la página donde quieres la firma (Intro: abajo a la "
@@ -9435,11 +9451,25 @@ class MainWindow(QMainWindow):
             # Changed after «Firmar con certificado» was pressed: start again.
             self.sign_with_certificate(self._closing)
             return False
+        field = page.view.placed_field  # an empty signature field, if it was clicked
+        return self._sign_at(page, self._visible(number, field, rect))
+
+    def _visible(self, number: int, field: str, rect) -> Visible:
         png = None
         if certificate_settings.handwritten_wanted(self.settings):
             png = self.saved_signature(my_signature.SIGNATURE)
-        field = page.view.placed_field  # an empty signature field, if it was clicked
-        return self._sign_at(page, Visible(number, tuple(rect), png, field))
+        return Visible(number, tuple(rect), png, field)
+
+    def _sign_in_place(self, page: DocumentPage, number: int, name: str, rect) -> bool:
+        """«Firmar aquí»: a place ready for a signature was clicked. The place
+        is already said, so it asks for the certificate at once."""
+        if page is not self.current_document:
+            return False
+        self._sign_in = (page, number, name, rect)
+        started = self.sign_with_certificate()
+        if self._sign_when_saved is None:
+            self._sign_in = None  # done or let go: the next one starts afresh
+        return started
 
     def _cannot_sign(self, page: DocumentPage) -> bool:
         """Say so at once, before asking for anything, when the document
@@ -9493,6 +9523,8 @@ class MainWindow(QMainWindow):
         self._sign_when_saved = None
         if worked and page is self.current_document:
             QTimer.singleShot(0, lambda: self.sign_with_certificate(self._closing))
+        else:
+            self._sign_in = None
 
     def check_signatures(self) -> SignaturesDialog | None:
         """«Comprobar firmas»: who signed the document in front, and whether it holds."""
@@ -9996,8 +10028,12 @@ class MainWindow(QMainWindow):
             return False
         if in_place and not self._put_signed_in_place(written, target):
             return False
+        mode = self._mode
         if self.index_of_document(target) < 0:
             self.open_document(target)
+        self.set_mode(mode)  # go on where one was, with the signature in sight
+        if visible is not None:
+            self.pdf_view.show_box(visible.page, visible.rect)
         who = getattr(getattr(signer, "signing_cert", None), "subject", None)
         name = ""
         if who is not None:
@@ -10017,8 +10053,8 @@ class MainWindow(QMainWindow):
                 message
                 + "\n\n"
                 + self.tr(
-                    "Para comprobar la firma, ábrelo con Adobe Reader o súbelo a VALIDe "
-                    "(valide.redsara.es)."
+                    "«Comprobar firmas» te dice si todo está bien. Para comprobarla también "
+                    "fuera, ábrelo con Adobe Reader o súbelo a VALIDe (valide.redsara.es)."
                 ),
             )
         return True
