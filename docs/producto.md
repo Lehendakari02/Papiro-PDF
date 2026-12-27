@@ -239,6 +239,8 @@ que el OCR es una pieza central y se hace antes de las herramientas de estudio.
 - **Tapar datos de verdad** (opcional, solo cuando se use): borrar definitivamente
   texto e imágenes de una zona (DNI, cuenta bancaria…) antes de enviar, de forma que
   no se pueda recuperar.
+  «Buscar y tapar datos» encuentra solo los DNI, teléfonos, correos, cuentas y tarjetas; se
+  revisan en una lista y nada se tapa sin pedirlo (tarea V.6).
 - Comprimir, poner/quitar contraseña.
 - **Comparar dos versiones** de un documento: muestra qué texto se ha añadido, quitado
   o cambiado (p. ej. cuando se modifica una ley del temario).

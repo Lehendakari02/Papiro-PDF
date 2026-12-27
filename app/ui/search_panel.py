@@ -276,6 +276,11 @@ class SearchPanel(QWidget):
         self.view.set_search_marks([])
         self.closed.emit()
 
+    def forget(self) -> None:
+        """Nothing is looked for any more (the marks of another panel come)."""
+        self.box.clear()
+        self.search_now()
+
     def document_changed(self) -> None:
         """Another document was opened: the old results mean nothing now."""
         if self.box.text():

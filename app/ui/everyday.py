@@ -354,6 +354,14 @@ REQUESTS = {
         "tapar texto; tapar nombre; poner negro; censurar pdf; típex; blanquear; anonimizar; "
         "protección de datos",
     ),
+    "find_data": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "buscar dni; buscar y tapar; tapar todos los dni; tapar teléfonos; tapar correos; "
+        "tapar emails; tapar cuentas; tapar iban; tapar tarjetas; ocultar datos personales; "
+        "tapar datos personales; borrar datos personales; quitar datos personales; "
+        "encontrar datos personales; tapar un nombre en todo el documento; "
+        "tapar cif; anonimizar un documento; rgpd",
+    ),
     "prepare_send": QT_TRANSLATE_NOOP(
         "Everyday",
         "aplanar pdf; que no lo cambien; que no se pueda editar; no editable; bloquear edición; "

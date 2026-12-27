@@ -412,6 +412,23 @@ QLabel#welcomeBuild {{
 QLabel#welcomeDetails {{ color: {c.muted}; font-size: 8pt; }}
 
 /* ---- search panel ---- */
+QWidget#dataPanel {{ background: {c.surface}; border-left: 1px solid {c.border}; }}
+QWidget#dataPanel QTreeWidget {{
+    border: none; padding: 0; background: {c.surface}; color: {c.text}; outline: none;
+}}
+QWidget#dataPanel QTreeWidget::item {{ padding: 5px 2px; }}
+QWidget#dataPanel QTreeWidget::item:hover {{ background: {c.hover}; }}
+QWidget#dataPanel QTreeWidget::item:selected {{ background: {c.accent_soft}; color: {c.text}; }}
+QWidget#dataPanel QTreeWidget::indicator {{
+    width: 16px; height: 16px; background: {c.surface};
+    border: 1px solid {c.muted}; border-radius: 4px;
+}}
+QWidget#dataPanel QTreeWidget::indicator:checked {{
+    background: {c.accent}; border-color: {c.accent}; image: url("{tick}");
+}}
+QWidget#dataPanel QTreeWidget::indicator:indeterminate {{
+    background: {c.accent_soft}; border: 4px solid {c.accent}; width: 10px; height: 10px;
+}}
 QWidget#searchPanel {{ background: {c.surface}; border-left: 1px solid {c.border}; }}
 QWidget#sidePanel {{ background: {c.surface}; border-right: 1px solid {c.border}; }}
 QWidget#sidePanel QListWidget, QWidget#sidePanel QTreeWidget {{
@@ -492,6 +509,9 @@ QPushButton#bannerMainButton {{
     background: {c.accent}; color: {c.on_accent}; border-color: {c.accent}; font-weight: 600;
 }}
 QPushButton#bannerMainButton:hover {{ background: {c.accent_hover}; }}
+QPushButton#bannerMainButton:disabled {{
+    background: {c.hover}; color: {c.disabled}; border-color: {c.border};
+}}
 QLabel#dialogNote {{ color: {c.muted}; }}
 QToolBar#favouritesBar {{ border-top: none; padding: 0 8px 1px 8px; }}
 QToolBar#favouritesBar QToolButton {{ padding: 1px 6px; }}

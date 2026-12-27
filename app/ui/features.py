@@ -757,6 +757,14 @@ FEATURES: list[Feature] = [
         "ocultar censurar",
     ),
     _f(
+        "find_data",
+        ORGANIZE,
+        "Buscar y tapar datos",
+        "Encontrar los DNI, teléfonos, correos, cuentas y tarjetas del documento, revisarlos "
+        "y taparlos",
+        "personales nif nie cif iban seguridad social email ocultar censurar anonimizar protección",
+    ),
+    _f(
         "prepare_send",
         ORGANIZE,
         "Preparar para enviar",
@@ -895,6 +903,7 @@ IN_MENU = {
     "edit_images": "edit_text",
     "edit_shapes": "edit_text",
     "replace": "edit_text",
+    "find_data": "redact",
     "resize_pages": "crop_pages",
     "remove_blank_pages": "delete_pages",
     "interleave_pages": "pages",
