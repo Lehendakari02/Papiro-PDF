@@ -195,3 +195,45 @@ def test_the_letter_n_with_tilde_is_still_its_own_letter():
     document.new_page().insert_text((50, 50), "Ibáñez y Ibanez", fontname="tiro")
     cover_text("Ibáñez").prepared(document).apply(document)
     assert "Ibanez" in document[0].get_text()
+
+
+def _places(page) -> list[tuple[str, float]]:
+    return [
+        (char["c"], round(char["origin"][0], 1))
+        for block in page.get_text("rawdict")["blocks"]
+        for line in block["lines"]
+        for span in line["spans"]
+        for char in span["chars"]
+        if char["c"].strip()
+    ]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "[(con DNI 12345678Z, vive en Bilbao)]TJ",
+        "[(con )-30(DNI 123)40(456)10(78Z, )-20(vive)] TJ",
+        "[(con DNI 1)20<32333435>-5(678Z, vive)]TJ % [(not)]TJ",
+        "(con DNI 12345678Z, vive)Tj",
+        "2 Tc 3 Tw [(con DNI 12345678Z, vive)]TJ",
+    ],
+)
+@pytest.mark.parametrize("inside", [False, True])
+def test_what_is_left_does_not_move(text, inside):
+    """After covering a word in the middle of a line, the rest of the line
+    stays where it was (the engine moved it one letter to the left)."""
+    import pymupdf
+
+    doc = pymupdf.open()
+    page = doc.new_page()
+    page.insert_text((60, 100), "x", fontsize=11)
+    doc.update_stream(page.get_contents()[0], f"BT /helv 11 Tf 60 742 Td {text} ET".encode())
+    if inside:  # the text in an object the page draws
+        whole = pymupdf.open()
+        whole.new_page().show_pdf_page(page.rect, doc, 0)
+        doc = whole
+    before = _places(doc[0])
+    first = "".join(letter for letter, _x in before).index("12345678Z")
+    (x0, x1) = before[first][1], before[first + 9][1]
+    cover_areas([(0, (x0, 85, x1, 103))]).prepared(doc).apply(doc)
+    assert _places(doc[0]) == before[:first] + before[first + 9 :]

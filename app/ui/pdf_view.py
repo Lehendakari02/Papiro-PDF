@@ -4113,13 +4113,6 @@ class PdfView(QAbstractScrollArea):
         self.clear_selection()
         return self._do(replace_text.replace_text(query, new, options, hit))
 
-    def cover_text(self, query: str) -> bool:
-        """Cover every place where this text is written. If it is not in the
-        document, ``edit_failed`` says so."""
-        if self._document is None or not query.strip():
-            return False
-        return self._do(redaction.cover_text(query.strip()))
-
     def put_text_box(
         self, page: int, x: float, y: float, text: str, width: float = 0.0, **look
     ) -> bool:

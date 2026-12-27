@@ -1604,8 +1604,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     "redact": (
         (
             "Pulsa «Tapar datos» y arrastra un recuadro sobre lo que quieres borrar.",
-            "La flecha ofrece tapar el texto seleccionado o «Buscar y tapar en todo el "
-            "documento…» (un DNI, una cuenta).",
+            "La flecha ofrece tapar el texto seleccionado o «Buscar y tapar datos», que "
+            "encuentra solo los DNI, teléfonos, cuentas y demás.",
             "Guarda para que quede borrado en el archivo.",
         ),
         (
@@ -1614,6 +1614,31 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "«Guardar como» para conservar el original.",
         ),
         "tachar ocultar censurar dni cuenta privado",
+    ),
+    "find_data": (
+        (
+            "En «Organizar», en la flecha de «Tapar datos», elige «Buscar y tapar datos» "
+            "(también está en el menú Editar).",
+            "A la derecha salen los DNI y NIE, teléfonos, correos, cuentas, tarjetas, "
+            "números de la Seguridad Social y NIF de empresas del documento. Haz clic en "
+            "uno para verlo en su página.",
+            "Quita la marca de lo que no quieras tapar: uno, un tipo entero o todos los "
+            "sitios donde sale el mismo dato.",
+            "Para tapar también un nombre o una dirección, escríbelo en la casilla de arriba.",
+            "Pulsa «Tapar lo marcado» y guarda.",
+        ),
+        (
+            "Comprueba la letra de los DNI y los números de control de las cuentas y las "
+            "tarjetas. Lo que se parece pero no cuadra sale en «Por comprobar», sin marcar: "
+            "puede ser una errata o un número cualquiera.",
+            "Los nombres y las direcciones no se encuentran solos: repasa el documento "
+            "antes de enviarlo.",
+            "En las páginas escaneadas hay que reconocer antes el texto.",
+            "Nada se tapa hasta que lo pides, y Deshacer lo recupera mientras el documento "
+            "esté abierto.",
+        ),
+        "dni nif nie cif iban teléfono correo email cuenta tarjeta seguridad social datos "
+        "personales anonimizar rgpd protección ocultar censurar",
     ),
     "page_marks": (
         (
@@ -2342,7 +2367,11 @@ TIPS: list[tuple[str, str]] = [
     ("Copia una captura de pantalla y pégala en la página con el botón derecho.", "add_image"),
     ("Un enlace puede abrir otro PDF justo en la página o el apartado que citas.", "link"),
     ("«Versiones anteriores» te deja volver a como estaba un PDF esta mañana.", "versions"),
-    ("Puedes tapar un DNI de verdad antes de enviar un documento.", "redact"),
+    (
+        "«Buscar y tapar datos» encuentra solo los DNI, teléfonos y cuentas de un "
+        "documento, para taparlos de verdad antes de enviarlo.",
+        "find_data",
+    ),
     (
         "¿Una copia para entregar? «Números y marca de agua» numera las páginas y le pone "
         "«COPIA» en diagonal.",

@@ -723,6 +723,10 @@ msgid "A la derecha"
 msgstr "A la dreta"
 
 #: app/ui/help_topics.py
+msgid "A la derecha salen los DNI y NIE, teléfonos, correos, cuentas, tarjetas, números de la Seguridad Social y NIF de empresas del documento. Haz clic en uno para verlo en su página."
+msgstr "A la dreta surten els DNI i NIE, telèfons, correus, comptes, targetes, números de la Seguretat Social i NIF d'empreses del document. Fes clic en un per veure'l a la seva pàgina."
+
+#: app/ui/help_topics.py
 msgid "A la derecha ves cómo queda la primera página. Pulsa «Poner» y guarda."
 msgstr "A la dreta veus com queda la primera pàgina. Prem «Posar» i desa."
 
@@ -1994,6 +1998,10 @@ msgstr "blanc buides buida escaneig eliminar esborrar fulls sobrants"
 msgid "Blanco y negro"
 msgstr "Blanc i negre"
 
+#: app/ui/data_panel.py
+msgid "Borra de verdad lo marcado y deja una caja negra. Deshacer lo recupera."
+msgstr "Esborra de debò el que està marcat i deixa una caixa negra. Desfer ho recupera."
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Borrador"
@@ -2124,6 +2132,7 @@ msgstr "S'estan cercant pàgines en blanc…"
 msgid "Buscando versiones nuevas…"
 msgstr "S'estan cercant versions noves…"
 
+#: app/ui/data_panel.py
 #: app/ui/search_panel.py
 msgid "Buscando…"
 msgstr "S'està cercant…"
@@ -2146,6 +2155,10 @@ msgstr "Cercar &versions noves…"
 #: app/ui/main_window.py
 msgid "Buscar cualquier función por su nombre"
 msgstr "Cercar qualsevol funció pel seu nom"
+
+#: app/ui/everyday.py
+msgid "buscar dni; buscar y tapar; tapar todos los dni; tapar teléfonos; tapar correos; tapar emails; tapar cuentas; tapar iban; tapar tarjetas; ocultar datos personales; tapar datos personales; borrar datos personales; quitar datos personales; encontrar datos personales; tapar un nombre en todo el documento; tapar cif; anonimizar un documento; rgpd"
+msgstr "cercar dni; cercar i tapar; tapar tots els dni; tapar telèfons; tapar correus; tapar emails; tapar comptes; tapar iban; tapar targetes; amagar dades personals; tapar dades personals; esborrar dades personals; treure dades personals; trobar dades personals; tapar un nom a tot el document; tapar cif; anonimitzar un document; rgpd"
 
 #: app/ui/main_window.py
 #: app/ui/search_panel.py
@@ -2207,6 +2220,10 @@ msgstr "cercar buscar reemplaçar substituir canviar tot nom paraula arreu llocs
 msgid "buscar sustituir cambiar todos nombre contrato palabra repetida"
 msgstr "cercar substituir canviar tots nom contracte paraula repetida"
 
+#: app/ui/data_panel.py
+msgid "Buscar también un nombre, una dirección…"
+msgstr "Cercar també un nom, una adreça…"
+
 #: app/ui/command_palette.py
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
@@ -2226,13 +2243,11 @@ msgstr "Cercar una funció…"
 msgid "Buscar y reemplazar"
 msgstr "Cercar i substituir"
 
-#: app/ui/main_window.py
-msgid "Buscar y tapar"
-msgstr "Cercar i tapar"
-
-#: app/ui/main_window.py
-msgid "Buscar y tapar en todo el documento…"
-msgstr "Cercar i tapar a tot el document…"
+#: app/ui/data_panel.py
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Buscar y tapar datos"
+msgstr "Cercar i tapar dades"
 
 #: app/ui/command_palette.py
 msgid "Buscarlo en la ayuda"
@@ -2679,6 +2694,7 @@ msgstr "Centrar"
 #: app/ui/attachments_dialog.py
 #: app/ui/compare_window.py
 #: app/ui/conversation_panel.py
+#: app/ui/data_panel.py
 #: app/ui/error_reporting.py
 #: app/ui/help_window.py
 #: app/ui/main_window.py
@@ -2717,6 +2733,10 @@ msgstr "Tancar les altres"
 #: app/ui/main_window.py
 msgid "Cerrar pestaña (Ctrl+W)"
 msgstr "Tancar la pestanya (Ctrl+W)"
+
+#: app/ui/data_panel.py
+msgid "Cerrar sin tapar nada más (Esc)"
+msgstr "Tancar sense tapar res més (Esc)"
 
 #: app/ui/signatures_dialog.py
 msgid "Certificado emitido por: {0}"
@@ -2920,6 +2940,10 @@ msgstr "Comprimir, convertir o reconèixer el text de molts fitxers o d'una carp
 #: app/ui/help_topics.py
 msgid "Comprobar firmas"
 msgstr "Comprovar signatures"
+
+#: app/ui/help_topics.py
+msgid "Comprueba la letra de los DNI y los números de control de las cuentas y las tarjetas. Lo que se parece pero no cuadra sale en «Por comprobar», sin marcar: puede ser una errata o un número cualquiera."
+msgstr "Comprova la lletra dels DNI i els números de control dels comptes i les targetes. El que s'hi assembla però no quadra surt a «Per comprovar», sense marcar: pot ser una errada o un número qualsevol."
 
 #: app/ui/field_dialog.py
 msgid "Con &borde"
@@ -3340,6 +3364,10 @@ msgstr "Correu amb què s'envien els documents"
 msgid "Correo electrónico"
 msgstr "Correu electrònic"
 
+#: app/ui/data_panel.py
+msgid "Correos electrónicos"
+msgstr "Correus electrònics"
+
 #: app/ui/help_topics.py
 msgid "Corrige una nota, un dibujo o un subrayado sin hacerlo otra vez."
 msgstr "Corregeix una nota, un dibuix o un subratllat sense tornar-lo a fer."
@@ -3465,6 +3493,10 @@ msgstr "Quan es passa d'aquí, s'esborren les més antigues la propera vegada qu
 msgid "Cuenta todo lo escrito, también cabeceras, pies y números de página."
 msgstr "Compta tot el que hi ha escrit, també capçaleres, peus i números de pàgina."
 
+#: app/ui/data_panel.py
+msgid "Cuentas bancarias"
+msgstr "Comptes bancaris"
+
 #: app/ui/main_window.py
 msgid "Cuidado: es el último intento. Si el PIN no es correcto, la tarjeta se bloquea."
 msgstr "Compte: és l'últim intent. Si el PIN no és correcte, la targeta es bloqueja."
@@ -3588,6 +3620,10 @@ msgstr "girar ajeure de costat"
 #: app/ui/prepare_dialog.py
 msgid "datos de otros programas"
 msgstr "dades d'altres programes"
+
+#: app/ui/data_panel.py
+msgid "Datos encontrados"
+msgstr "Dades trobades"
 
 #: app/ui/help_topics.py
 msgid "Datos ocultos son lo que el PDF guarda sin que se vea: quién lo hizo, con qué programa, fechas y versiones anteriores del archivo guardadas dentro. Los adjuntos (como el XML de una factura electrónica) se quedan, salvo que pidas quitarlos."
@@ -4012,6 +4048,14 @@ msgstr "DNI del representant"
 #: app/ui/help_topics.py
 msgid "dni nie dirección teléfono correo nombre empresa cif nif razón social iban cuenta domicilio fiscal representante perfil"
 msgstr "dni nie adreça telèfon correu nom empresa cif nif raó social iban compte domicili fiscal representant perfil"
+
+#: app/ui/help_topics.py
+msgid "dni nif nie cif iban teléfono correo email cuenta tarjeta seguridad social datos personales anonimizar rgpd protección ocultar censurar"
+msgstr "dni nif nie cif iban telèfon correu email compte targeta seguretat social dades personals anonimitzar rgpd protecció amagar censurar"
+
+#: app/ui/data_panel.py
+msgid "DNI y NIE"
+msgstr "DNI i NIE"
 
 #: app/ui/help_topics.py
 msgid "Doble clic abre un documento."
@@ -4567,6 +4611,10 @@ msgstr "El text d'aquesta pàgina està girat: selecciona les paraules que vulgu
 msgid "El texto elegido ya no está ahí: vuelve a seleccionarlo."
 msgstr "El text triat ja no és aquí: torna'l a seleccionar."
 
+#: app/ui/data_panel.py
+msgid "El texto escrito arriba"
+msgstr "El text escrit a dalt"
+
 #: app/core/replace_text.py
 msgid "El texto nuevo no cabe ahí."
 msgstr "El text nou no hi cap."
@@ -5071,6 +5119,10 @@ msgid "En las miniaturas también está con el clic derecho. Deshacer quita la c
 msgstr "A les miniatures també hi és amb el clic dret. Desfer treu la còpia."
 
 #: app/ui/help_topics.py
+msgid "En las páginas escaneadas hay que reconocer antes el texto."
+msgstr "A les pàgines escanejades cal reconèixer abans el text."
+
+#: app/ui/help_topics.py
 msgid "En Linux, el DNIe y otras tarjetas se leen con OpenSC (el paquete «opensc»): mete la tarjeta y pulsa «Actualizar» en la ventana del certificado. Si tu certificado está en Firefox o en Chrome, expórtalo desde allí como copia de seguridad (.p12)."
 msgstr "A Linux, el DNIe i altres targetes es llegeixen amb OpenSC (el paquet «opensc»): posa la targeta i prem «Actualitzar» a la finestra del certificat. Si el teu certificat és al Firefox o al Chrome, exporta'l des d'allà com a còpia de seguretat (.p12)."
 
@@ -5211,6 +5263,10 @@ msgid "En «Leer», abre la flecha de «Modo lectura» y elige «Ver solo el tex
 msgstr "A «Llegir», obre la fletxa de «Mode lectura» i tria «Veure només el text»: el document surt amb la lletra gran i en una sola columna."
 
 #: app/ui/help_topics.py
+msgid "En «Organizar», en la flecha de «Tapar datos», elige «Buscar y tapar datos» (también está en el menú Editar)."
+msgstr "A «Organitzar», a la fletxa de «Tapar dades», tria «Cercar i tapar dades» (també és al menú Editar)."
+
+#: app/ui/help_topics.py
 msgid "En «Organizar», pulsa «Números y marca de agua»."
 msgstr "A «Organitzar», prem «Números i marca d'aigua»."
 
@@ -5249,6 +5305,19 @@ msgstr "A sobre de «REBUT»:"
 #: app/ui/help_topics.py
 msgid "Encima sale una barra pequeña: letra más grande o más pequeña (A+, A−), negrita (N), cursiva (I), resaltar (ab), subrayar (S), tachar (T) y colores."
 msgstr "A sobre surt una barra petita: lletra més gran o més petita (A+, A−), negreta (N), cursiva (I), ressaltar (ab), subratllar (S), ratllar (T) i colors."
+
+#: app/ui/data_panel.py
+msgid "Encontrados: {0}"
+msgstr "Trobats: {0}"
+
+#: app/ui/data_panel.py
+msgid "Encontrados: {0}. Marcados: {1}."
+msgstr "Trobats: {0}. Marcats: {1}."
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Encontrar los DNI, teléfonos, correos, cuentas y tarjetas del documento, revisarlos y taparlos"
+msgstr "Trobar els DNI, telèfons, correus, comptes i targetes del document, revisar-los i tapar-los"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -5532,10 +5601,6 @@ msgstr "Escriu què vols fer i et porta a la funció, sigui on sigui."
 #: app/ui/command_palette.py
 msgid "Escribe lo que quieres hacer: firmar, unir, rotar…"
 msgstr "Escriu què vols fer: signar, unir, rotar…"
-
-#: app/ui/main_window.py
-msgid "Escribe lo que quieres tapar en todo el documento (por ejemplo, tu DNI o tu número de cuenta):"
-msgstr "Escriu el que vols tapar a tot el document (per exemple, el teu DNI o el teu número de compte):"
 
 #: app/ui/print_dialog.py
 msgid "Escribe qué páginas quieres, por ejemplo: 1-5, 8, 12-"
@@ -6878,6 +6943,10 @@ msgstr "Has arribat al final del document."
 msgid "hasta la"
 msgstr "fins a la"
 
+#: app/ui/data_panel.py
+msgid "Hay 1 página escaneada: lo que pone en ella no se puede buscar todavía."
+msgstr "Hi ha 1 pàgina escanejada: el que hi posa encara no es pot cercar."
+
 #: app/ui/organize_dialogs.py
 msgid "Hay documentos con cambios sin guardar: guárdalos antes si los quieres."
 msgstr "Hi ha documents amb canvis sense desar: desa'ls abans si els vols."
@@ -6894,6 +6963,10 @@ msgstr "Hi ha documents amb canvis sense desar: es fa servir el que està desat.
 msgid "Hay formularios XFA que también traen campos normales. Esos se pueden rellenar aquí, pero en Adobe Reader, y para quien lo reciba, pueden salir vacíos. Si lo vas a enviar a la administración o a un banco, rellénalo en Adobe Reader."
 msgstr "Hi ha formularis XFA que també porten camps normals. Aquests es poden emplenar aquí, però a l'Adobe Reader, i per a qui el rebi, poden sortir buits. Si l'has d'enviar a l'administració o a un banc, emplena'l a l'Adobe Reader."
 
+#: app/ui/data_panel.py
+msgid "Hay más: tapa estos y saldrán los demás."
+msgstr "N'hi ha més: tapa aquests i sortiran els altres."
+
 #: app/ui/word_count_dialog.py
 msgid "Hay páginas escaneadas sin texto, y esas no se cuentan ({0}). Usa antes «Reconocer texto»."
 msgstr "Hi ha pàgines escanejades sense text, i aquestes no es compten ({0}). Fes servir abans «Reconèixer el text»."
@@ -6905,6 +6978,10 @@ msgstr "Hi ha una versió nova del Papiro PDF: la {0}."
 #: app/ui/main_window.py
 msgid "Hay {0} en blanco: {1}.\n\n¿Las quito? Deshacer (Ctrl+Z) las devuelve."
 msgstr "N'hi ha {0} en blanc: {1}.\n\nLes trec? Desfer (Ctrl+Z) les retorna."
+
+#: app/ui/data_panel.py
+msgid "Hay {0} páginas escaneadas: lo que pone en ellas no se puede buscar todavía."
+msgstr "Hi ha {0} pàgines escanejades: el que hi posa encara no es pot cercar."
 
 #: app/ui/main_window.py
 msgid "Haz clic donde quieras escribir (Esc: dejarlo)."
@@ -7497,8 +7574,8 @@ msgid "La flecha ofrece otras direcciones y «todas las páginas»."
 msgstr "La fletxa ofereix altres direccions i «totes les pàgines»."
 
 #: app/ui/help_topics.py
-msgid "La flecha ofrece tapar el texto seleccionado o «Buscar y tapar en todo el documento…» (un DNI, una cuenta)."
-msgstr "La fletxa ofereix tapar el text seleccionat o «Cercar i tapar a tot el document…» (un DNI, un compte)."
+msgid "La flecha ofrece tapar el texto seleccionado o «Buscar y tapar datos», que encuentra solo los DNI, teléfonos, cuentas y demás."
+msgstr "La fletxa ofereix tapar el text seleccionat o «Cercar i tapar dades», que troba tot sol els DNI, telèfons, comptes i la resta."
 
 #: app/ui/help_topics.py
 msgid "La flecha y el recuadro salen con el color y el grosor de «Formas». Con el globo elegido, la barra pequeña les cambia el color."
@@ -7842,6 +7919,10 @@ msgstr "Lector de pantalla (Orca)"
 msgid "Lector de pantalla (VoiceOver)"
 msgstr "Lector de pantalla (VoiceOver)"
 
+#: app/ui/data_panel.py
+msgid "Lee el texto de las páginas escaneadas, para poder buscar en ellas"
+msgstr "Llegeix el text de les pàgines escanejades, per poder-hi cercar"
+
 #: app/ui/help_topics.py
 msgid "Lee español, inglés, catalán, euskera y gallego: cada página en su idioma."
 msgstr "Llegeix espanyol, anglès, català, basc i gallec: cada pàgina en el seu idioma."
@@ -8125,6 +8206,10 @@ msgstr "El que el formulari desa quan està marcada (només lletres i números)"
 msgid "Lo que es cada archivo se mira por dentro, no por el nombre: un Word que alguien ha llamado «.pdf» se abre igual."
 msgstr "Què és cada fitxer es mira per dins, no pel nom: un Word que algú ha anomenat «.pdf» s'obre igual."
 
+#: app/ui/data_panel.py
+msgid "Lo que escribas aquí se busca en todo el documento y se puede tapar"
+msgstr "El que escriguis aquí es cerca a tot el document i es pot tapar"
+
 #: app/ui/help_topics.py
 msgid "Lo que estaba encima de la imagen sigue encima, y el texto no se toca."
 msgstr "El que hi havia a sobre de la imatge continua a sobre, i el text no es toca."
@@ -8265,6 +8350,10 @@ msgstr "Els imports, percentatges i dates surten com a números i dates d’Exce
 #: app/ui/crop_dialog.py
 msgid "Los márgenes &blancos (hasta lo impreso)"
 msgstr "Els marges &blancs (fins al que està imprès)"
+
+#: app/ui/help_topics.py
+msgid "Los nombres y las direcciones no se encuentran solos: repasa el documento antes de enviarlo."
+msgstr "Els noms i les adreces no es troben sols: repassa el document abans d'enviar-lo."
 
 #: app/ui/help_topics.py
 msgid "Los números 1 a 9 cogen las favoritas en su orden."
@@ -8806,6 +8895,10 @@ msgstr "Núm. d'entrada: {0}"
 msgid "Nada se ha cambiado desde que se firmó."
 msgstr "No s'ha canviat res des que es va signar."
 
+#: app/ui/help_topics.py
+msgid "Nada se tapa hasta que lo pides, y Deshacer lo recupera mientras el documento esté abierto."
+msgstr "Res no es tapa fins que ho demanes, i Desfer ho recupera mentre el document estigui obert."
+
 #: app/ui/color_menu.py
 #: app/ui/shape_tool.py
 msgid "Naranja"
@@ -8829,6 +8922,10 @@ msgstr "Negreta (Ctrl+B)"
 #: app/ui/text_editor.py
 msgid "Negro"
 msgstr "Negre"
+
+#: app/ui/data_panel.py
+msgid "NIF de empresas (CIF)"
+msgstr "NIF d'empreses (CIF)"
 
 #: app/ui/scan_dialog.py
 msgid "Ningún escáner"
@@ -9105,6 +9202,10 @@ msgstr "No s'ha trobat en cap document."
 #: app/ui/many_files_dialog.py
 msgid "no se ha encontrado ninguna tabla."
 msgstr "no s'hi ha trobat cap taula."
+
+#: app/ui/data_panel.py
+msgid "No se ha encontrado ningún dato de estos."
+msgstr "No s'ha trobat cap dada d'aquestes."
 
 #: app/ui/main_window.py
 msgid "No se ha encontrado «{0}»: ve tú al sitio."
@@ -9811,6 +9912,10 @@ msgstr "un altre programa ha canviat el fitxer"
 msgid "Otro programa tiene abierto «{0}» (o se está sincronizando con la nube). Ciérralo en el otro programa y vuelve a guardar."
 msgstr "Un altre programa té obert «{0}» (o s'està sincronitzant amb el núvol). Tanca'l a l'altre programa i torna a desar."
 
+#: app/ui/data_panel.py
+msgid "Otro texto que tapar"
+msgstr "Un altre text per tapar"
+
 #: app/ui/help_window.py
 msgid "Otro truco"
 msgstr "Un altre truc"
@@ -10027,6 +10132,10 @@ msgid "Para quitarla, pulsa Supr. Para poner otra en su lugar, clic derecho y «
 msgstr "Per treure-la, prem Supr. Per posar-ne una altra al seu lloc, clic dret i «Substituir la imatge…»: la nova es posa dreta i de la mateixa mida, sense deformar-se."
 
 #: app/ui/help_topics.py
+msgid "Para tapar también un nombre o una dirección, escríbelo en la casilla de arriba."
+msgstr "Per tapar també un nom o una adreça, escriu-lo a la casella de dalt."
+
+#: app/ui/help_topics.py
 msgid "Para tapar un dato y que nadie pueda leerlo, usa «Tapar datos»."
 msgstr "Per tapar una dada i que ningú la pugui llegir, fes servir «Tapar dades»."
 
@@ -10122,6 +10231,30 @@ msgstr "Aturar (Espai)"
 #: app/ui/main_window.py
 msgid "Parar un momento la lectura en voz alta, o seguir desde donde iba"
 msgstr "Aturar un moment la lectura en veu alta, o continuar des d'on anava"
+
+#: app/ui/data_panel.py
+msgid "Parece de la Seguridad Social, pero sus números no cuadran"
+msgstr "Sembla de la Seguretat Social, però els seus números no quadren"
+
+#: app/ui/data_panel.py
+msgid "Parece el NIF de una empresa, pero no cuadra"
+msgstr "Sembla el NIF d'una empresa, però no quadra"
+
+#: app/ui/data_panel.py
+msgid "Parece un DNI sin la letra"
+msgstr "Sembla un DNI sense la lletra"
+
+#: app/ui/data_panel.py
+msgid "Parece un DNI, pero la letra no cuadra"
+msgstr "Sembla un DNI, però la lletra no quadra"
+
+#: app/ui/data_panel.py
+msgid "Parece una cuenta, pero sus números no cuadran"
+msgstr "Sembla un compte, però els seus números no quadren"
+
+#: app/ui/data_panel.py
+msgid "Parece una tarjeta, pero sus números no cuadran"
+msgstr "Sembla una targeta, però els seus números no quadren"
 
 #: app/ui/organize_dialogs.py
 msgid "Partir"
@@ -10275,6 +10408,11 @@ msgstr "perfil empresa afegir treure"
 #: app/ui/my_data_dialog.py
 msgid "Perfiles"
 msgstr "Perfils"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "personales nif nie cif iban seguridad social email ocultar censurar anonimizar protección"
+msgstr "personals nif nie cif iban seguretat social email amagar censurar anonimitzar protecció"
 
 #: app/ui/main_window.py
 msgid "Pestaña &siguiente"
@@ -10494,6 +10632,10 @@ msgstr "Posar nom a aquest color…"
 msgid "Ponerle una flecha"
 msgstr "Posar-hi una fletxa"
 
+#: app/ui/data_panel.py
+msgid "Por comprobar"
+msgstr "Per comprovar"
+
 #: app/ui/organize_dialogs.py
 msgid "por ejemplo 1-3, 7"
 msgstr "per exemple 1-3, 7"
@@ -10707,6 +10849,10 @@ msgstr "Prova-ho amb un altre nom o en una altra carpeta. ({0})"
 msgid "Puede que se haya movido o cambiado de nombre, o que este documento se haya compartido sin él. Lo subrayado y las notas se siguen viendo."
 msgstr "Potser s'ha mogut o se n'ha canviat el nom, o aquest document s'ha compartit sense ell. El que està subratllat i les notes es continuen veient."
 
+#: app/ui/data_panel.py
+msgid "Puede ser un teléfono partido en dos líneas"
+msgstr "Pot ser un telèfon partit en dues línies"
+
 #: app/ui/help_topics.py
 msgid "Puedes añadir margen a las páginas para escribir tus apuntes."
 msgstr "Pots afegir marge a les pàgines per escriure els teus apunts."
@@ -10750,10 +10896,6 @@ msgstr "Pots pujar o baixar tu amb la roda del ratolí: continua des d'on ho dei
 #: app/ui/help_topics.py
 msgid "Puedes subrayar o tomar notas mientras escuchas, y mirar otro documento sin que pare."
 msgstr "Pots subratllar o prendre notes mentre escoltes, i mirar un altre document sense que s'aturi."
-
-#: app/ui/help_topics.py
-msgid "Puedes tapar un DNI de verdad antes de enviar un documento."
-msgstr "Pots tapar un DNI de debò abans d'enviar un document."
 
 #: app/ui/help_topics.py
 msgid "Puedes unir varios PDF en uno, o dividir uno en partes."
@@ -11048,6 +11190,10 @@ msgid "Pulsa «Tapar datos» y arrastra un recuadro sobre lo que quieres borrar.
 msgstr "Prem «Tapar dades» i arrossega un requadre sobre el que vols esborrar."
 
 #: app/ui/help_topics.py
+msgid "Pulsa «Tapar lo marcado» y guarda."
+msgstr "Prem «Tapar el que està marcat» i desa."
+
+#: app/ui/help_topics.py
 msgid "Pulsa «Terminar» y guarda: cualquiera puede rellenarlo en Adobe Reader, Edge, el navegador o este programa."
 msgstr "Prem «Acabar» i desa: qualsevol el pot emplenar a l'Adobe Reader, l'Edge, el navegador o aquest programa."
 
@@ -11089,6 +11235,7 @@ msgid "Pág. {0}"
 msgstr "Pàg. {0}"
 
 #: app/ui/annotation_panel.py
+#: app/ui/data_panel.py
 msgid "Pág. {0} · {1}"
 msgstr "Pàg. {0} · {1}"
 
@@ -11326,6 +11473,14 @@ msgstr "Treu sencer el que toca (un traç, una forma, un subratllat, una nota)."
 #: app/ui/xfa_banner.py
 msgid "Quita este aviso"
 msgstr "Treu aquest avís"
+
+#: app/ui/data_panel.py
+msgid "Quita la marca de lo que no quieras tapar. Haz clic en uno para verlo."
+msgstr "Treu la marca del que no vulguis tapar. Fes clic en un per veure'l."
+
+#: app/ui/help_topics.py
+msgid "Quita la marca de lo que no quieras tapar: uno, un tipo entero o todos los sitios donde sale el mismo dato."
+msgstr "Treu la marca del que no vulguis tapar: un, un tipus sencer o tots els llocs on surt la mateixa dada."
 
 #: app/ui/page_marks_dialog.py
 msgid "Quita los números, el encabezado, el pie y la marca de agua puestos con este programa."
@@ -11633,6 +11788,7 @@ msgstr "Reconèixer el text dels escanejats"
 msgid "Reconocer las páginas escaneadas sin texto"
 msgstr "Reconèixer les pàgines escanejades sense text"
 
+#: app/ui/data_panel.py
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/ocr_banner.py
@@ -12325,6 +12481,10 @@ msgstr "Es mou i es canvia de mida com qualsevol dibuix."
 msgid "Se mueve y se cambia de tamaño como tu firma. «Tamaño» elige lo grande que sale."
 msgstr "Es mou i es canvia de mida com la teva signatura. «Mida» tria com de gran surt."
 
+#: app/ui/data_panel.py
+msgid "Se parecen a un dato, pero no pasan la comprobación. Míralos."
+msgstr "S'assemblen a una dada, però no passen la comprovació. Mira-les."
+
 #: app/ui/many_files_dialog.py
 msgid "Se paró antes de terminar; los demás no se han hecho."
 msgstr "S'ha aturat abans d'acabar; els altres no s'han fet."
@@ -12401,6 +12561,10 @@ msgstr "Continuar llegint des d'on anava"
 #: app/ui/properties_dialog.py
 msgid "Seguridad"
 msgstr "Seguretat"
+
+#: app/ui/data_panel.py
+msgid "Seguridad Social"
+msgstr "Seguretat Social"
 
 #: app/ui/help_topics.py
 msgid "Según el certificado, Windows pide el PIN una vez o en cada firma."
@@ -13296,6 +13460,18 @@ msgstr "També torna després d'anar a un apartat, a una pàgina, a un marcador 
 msgid "tampón cuño logo membrete"
 msgstr "tampó segell logo capçalera"
 
+#: app/ui/data_panel.py
+msgid "Tapado 1 sitio. Guarda para que quede borrado en el archivo."
+msgstr "Tapat 1 lloc. Desa perquè quedi esborrat al fitxer."
+
+#: app/ui/data_panel.py
+msgid "Tapados {0} sitios. Guarda para que queden borrados en el archivo."
+msgstr "Tapats {0} llocs. Desa perquè quedin esborrats al fitxer."
+
+#: app/ui/data_panel.py
+msgid "Tapando…"
+msgstr "S'està tapant…"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
@@ -13310,6 +13486,14 @@ msgstr "tapar dni; ratllar dni; ratllar dades; esborrar dades; amagar dades; ama
 msgid "Tapar el texto seleccionado"
 msgstr "Tapar el text seleccionat"
 
+#: app/ui/data_panel.py
+msgid "Tapar lo marcado"
+msgstr "Tapar el que està marcat"
+
+#: app/ui/data_panel.py
+msgid "Tapar lo marcado ({0})"
+msgstr "Tapar el que està marcat ({0})"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Tapar lo resaltado y subrayado para intentar recordarlo; un clic lo destapa"
@@ -13318,6 +13502,10 @@ msgstr "Tapar el que has ressaltat i subratllat per intentar recordar-ho; un cli
 #: app/ui/main_window.py
 msgid "Tapar una zona (arrastrando)"
 msgstr "Tapar una zona (arrossegant)"
+
+#: app/ui/data_panel.py
+msgid "Tarjetas"
+msgstr "Targetes"
 
 #: app/ui/help_topics.py
 msgid "Te dice cuánto ocupaba y cuánto ocupa ahora. Si apenas reduce, no crea la copia y te lo dice."
@@ -13378,6 +13566,10 @@ msgstr "Tecles de cada funció"
 #: app/ui/my_data_dialog.py
 msgid "Teléfono"
 msgstr "Telèfon"
+
+#: app/ui/data_panel.py
+msgid "Teléfonos"
+msgstr "Telèfons"
 
 #: app/ui/settings_dialog.py
 msgid "Tema"
@@ -14854,6 +15046,10 @@ msgstr "{0} llocs canviats."
 msgid "{0} sitios no tienen una columna con su nombre: elígela tú. Los que dejes así no se tocan."
 msgstr "{0} llocs no tenen una columna amb el seu nom: tria-la tu. Els que deixis així no es toquen."
 
+#: app/ui/data_panel.py
+msgid "{0} sitios · pág. {1}"
+msgstr "{0} llocs · pàg. {1}"
+
 #: app/ui/settings_dialog.py
 msgid "{0} versiones"
 msgstr "{0} versions"
@@ -14921,6 +15117,10 @@ msgstr "«Cercar a tots els documents» cerca alhora a tots, amb les regles del 
 #: app/ui/help_topics.py
 msgid "«Buscar y reemplazar» cambia una palabra en todo el documento de una vez."
 msgstr "«Cercar i substituir» canvia una paraula a tot el document d'un sol cop."
+
+#: app/ui/help_topics.py
+msgid "«Buscar y tapar datos» encuentra solo los DNI, teléfonos y cuentas de un documento, para taparlos de verdad antes de enviarlo."
+msgstr "«Cercar i tapar dades» troba tot sol els DNI, telèfons i comptes d'un document, per tapar-los de debò abans d'enviar-lo."
 
 #: app/ui/search_panel.py
 msgid "«casa» no encuentra «casas»"
@@ -15197,10 +15397,6 @@ msgstr "«{0}» continua com estava. Potser un altre programa el té obert."
 #: app/ui/main_window.py
 msgid "«{0}» sigue como estaba: otro programa lo tiene abierto. Ciérralo y vuelve a firmar, o firma una copia con otro nombre."
 msgstr "«{0}» continua com estava: un altre programa el té obert. Tanca'l i torna a signar, o signa una còpia amb un altre nom."
-
-#: app/ui/main_window.py
-msgid "«{0}» tapado en todo el documento. Deshacer (Ctrl+Z) lo recupera."
-msgstr "«{0}» tapat a tot el document. Desfer (Ctrl+Z) el recupera."
 
 #: app/ui/main_window.py
 msgid "«{0}» tiene cambios sin guardar. Para que entren en la firma, primero se guardan."

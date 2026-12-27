@@ -3442,7 +3442,7 @@ en voz alta, medir y pasar a PowerPoint estaban descartados: los aprobó el 27/1
 | V.3 | Pasar a PowerPoint | Un PDF de diapositivas sale en PowerPoint con sus textos editables y sus imágenes |✅ en main; falta probarlo en el ordenador de Julen |
 | V.4 | Leer en voz alta, con las voces del ordenador y sin internet | Pulso «Leer en voz alta», oigo la página y veo por dónde va |✅ en main; falta oírlo en el ordenador de Julen |
 | V.5 | Medir distancias, perímetros y superficies, con la escala del plano | Pongo la escala con una medida conocida y una pared sale en metros | ⬜ |
-| V.6 | Buscar y tapar por tipo de dato: DNI/NIE, teléfonos, correos, cuentas y tarjetas | Un clic encuentra todos los DNI de un documento, los reviso y los tapo | ⬜ |
+| V.6 | Buscar y tapar por tipo de dato: DNI/NIE, teléfonos, correos, cuentas y tarjetas | Un clic encuentra todos los DNI de un documento, los reviso y los tapo |✅ en main; falta probarlo en el ordenador de Julen |
 | V.7 | Dividir por tamaño máximo | Un PDF de 40 MB sale en partes de menos de 10 MB | ⬜ |
 | V.8 | Capas: verlas, ocultarlas e imprimir lo que se ve | En un plano apago la capa de electricidad | ⬜ |
 | V.9 | Anotar: globo con flecha, nube, polígono, línea de varios tramos y subrayado ondulado | Edge enseña cada una igual | ✅ en main; falta probarlo en el ordenador de Julen |
@@ -3529,9 +3529,19 @@ Lo decidido de cada una:
   escribiéndola (1:50), y se guarda en el PDF como manda el estándar (`/Measure` en la
   anotación y `/VP` en la página), para que otros programas la entiendan. Cada medida se puede
   mover, cambiar por sus puntos y volver a editar, y hay una lista con el total.
-- **V.6**: dentro de «Buscar y tapar». Con comprobación de la letra del DNI/NIE, del IBAN y de
-  las tarjetas (Luhn) para no dar falsos; se enseña la lista y nada se tapa sin revisarlo. Lo
-  que falla la comprobación se enseña aparte, sin marcar.
+- **V.6** (hecho): «Buscar y tapar datos», en la flecha de «Tapar datos» y en el menú Editar.
+  Abre un panel a la derecha, como el de buscar (`ui/data_panel.py`), que busca solo; en la
+  página se ve marcado lo que se va a tapar. Encuentra DNI y NIE, teléfonos (también de otros
+  países), correos, cuentas (IBAN de cualquier país y cuentas antiguas), tarjetas, números de la
+  Seguridad Social y NIF de empresas, y además el texto que se escriba (`core/personal_data.py`).
+  Se comprueban la letra del DNI/NIE y los números de control del IBAN, las tarjetas, la
+  Seguridad Social y los NIF de empresa; lo que no cuadra sale en «Por comprobar», sin marcar.
+  Recuerda los tipos sin marcar. Avisa de las páginas escaneadas sin texto. La Seguridad Social
+  y los NIF de empresa los añadió Claude. No busca nombres ni direcciones (haría falta IA).
+  - **Fallo resuelto:** al tapar algo en mitad de una línea, el resto de la línea se corría una
+    letra a la izquierda y se metía bajo la caja → MuPDF olvida el ancho de la primera letra que
+    quita si el texto va en una lista (`TJ`) → antes de tapar, cada trozo se escribe aparte
+    (`pdf_content.strings_apart`). Pasaba desde siempre en «Tapar datos».
 - **V.7**: otra forma de dividir en `combine.WAYS`. Una página que sola pasa del máximo se dice.
 - **V.8**: capas del propio PDF (`/OCProperties`). Lo que se apaga no cambia el archivo hasta
   que se pide, y se imprime y se exporta lo que se ve.
