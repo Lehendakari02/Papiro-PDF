@@ -145,6 +145,7 @@ class CertificateDialog(QDialog):
         layout = QVBoxLayout(self)
         layout.addWidget(self.explanation)
         layout.addWidget(self.list, 1)
+        layout.addStretch()  # without a list, the texts stay together
         layout.addWidget(self.close_box)
         layout.addWidget(self.close_note)
         layout.addWidget(self.buttons)

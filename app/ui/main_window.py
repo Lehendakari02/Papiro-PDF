@@ -9901,7 +9901,11 @@ class MainWindow(QMainWindow):
 
     def _signed_target(self, source: Path) -> Path | None:
         """Where the signed document goes: asked, «-firmado» proposed."""
-        suggested = source if source.stem.lower().endswith("-firmado") else signed_name(source)
+        suggested = (
+            source
+            if source.stem.lower().endswith(("-firmado", signed_suffix()))
+            else signed_name(source)
+        )
         if self.sign_target_answer is not None:
             chosen = self.sign_target_answer(suggested)
         else:
