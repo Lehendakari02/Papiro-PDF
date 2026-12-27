@@ -302,3 +302,99 @@ def test_marks_and_stamps_go_where_it_is_clicked(window, sample, tmp_path, wait_
     assert "Pagado" in [a.text() for a in window.show_stamps().actions()]
     window.forget_stamp("Pagado")
     assert window.settings.get("sellos/propios") == []
+
+
+# ---- what is written looks as it will (audit V.18) -------------------------
+
+
+@pytest.fixture
+def looks(window, tmp_path, wait_until):
+    """A form whose fields say how their letters are."""
+    text, combo = pymupdf.PDF_WIDGET_TYPE_TEXT, pymupdf.PDF_WIDGET_TYPE_COMBOBOX
+    path = tmp_path / "letras.pdf"
+    with pymupdf.open() as doc:
+        page = doc.new_page()
+        for i, (name, kind, more) in enumerate(
+            [
+                ("dni", text, {"text_maxlen": 9, "field_flags": 1 << 24}),
+                ("importe", text, {"text_fontsize": 11, "text_color": (1, 0, 0)}),
+                ("libre", text, {}),
+                ("provincia", combo, {"choice_values": ["Álava", "Bizkaia"]}),
+                (
+                    "ciudad",
+                    combo,
+                    {
+                        "choice_values": ["Bilbao", "Donostia"],
+                        "field_flags": 1 << 17 | 1 << 18,
+                        "field_value": "Bilbao",
+                    },
+                ),
+            ]
+        ):
+            widget = pymupdf.Widget()
+            widget.field_name, widget.field_type = name, kind
+            widget.rect = pymupdf.Rect(100, 60 + i * 40, 280, 80 + i * 40)
+            widget.border_width, widget.border_color = 1, (0, 0, 0)
+            for key, value in more.items():
+                setattr(widget, key, value)
+            page.add_widget(widget)
+            if name == "importe":
+                doc.xref_set_key(widget.xref, "Q", "2")
+        doc.save(path)
+    window.show_problem_dialogs = False
+    assert window.open_document(path)
+    wait_until(lambda: window.pdf_view.fields_of(0))
+    return window.pdf_view
+
+
+def test_what_is_written_looks_as_it_will(looks):
+    click_field(looks, "importe")
+    box = looks.field_editor.box
+    box.ensurePolished()
+    assert box.font().pixelSize() == round(11 * looks._zoom), "the size of the form"
+    assert box.alignment() & Qt.AlignmentFlag.AlignRight
+    assert box.palette().text().color().name() == "#ff0000"
+    looks.field_editor.cancel()
+
+    click_field(looks, "libre")  # no size given: what fits, less and less
+    editor = looks.field_editor
+    editor.box.insert("corto")
+    assert editor.letter_size() == pytest.approx(16, abs=0.5)
+    editor.box.insert(" y ahora un texto bastante más largo que su casilla")
+    assert editor.letter_size() < 9
+
+
+def test_a_box_with_cells_shows_a_letter_in_each(looks):
+    click_field(looks, "dni")
+    box = looks.field_editor.box
+    QTest.keyClicks(box, "12345678Z9")
+    assert box.text() == "12345678Z", "as many as cells"
+    middle = QPoint(round(box.width() * 3 / 9), box.height() // 2)
+    QTest.mouseClick(box, LEFT, NO_KEYS, middle)
+    assert box.cursorPosition() == 3
+    assert not box.grab().isNull()
+
+
+def test_the_arrows_open_a_list_and_a_click_on_one_to_write_in_too(looks, wait_until):
+    field = next(field for field in looks.fields_of(0) if field.name == "provincia")
+    looks._field_focus = field
+    QTest.keyClick(looks, Qt.Key.Key_Down)
+    assert [a.text() for a in looks.choice_menu.actions()] == ["Álava", "Bizkaia"]
+    looks.choice_menu.close()
+
+    click_field(looks, "ciudad")
+    box = looks.field_editor.box
+    assert box.completer().completionCount() == 2, "all the choices, not only «Bilbao»"
+    assert box.selectedText() == "Bilbao", "writing puts another one in its place"
+    box.completer().popup().hide()
+
+
+def test_tab_selects_what_a_field_had(looks, wait_until):
+    click_field(looks, "libre")
+    looks.field_editor.box.insert("Ana")
+    looks.field_editor.finish(0)
+    wait_until(lambda: not looks._changing)
+    looks._field_focus = next(f for f in looks.fields_of(0) if f.name == "importe")
+    looks.focus_field(+1)
+    assert looks.field_editor.field.name == "libre"
+    assert looks.field_editor.box.selectedText() == "Ana"

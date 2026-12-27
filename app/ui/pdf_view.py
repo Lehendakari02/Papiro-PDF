@@ -3729,8 +3729,11 @@ class PdfView(QAbstractScrollArea):
             ]
         self.viewport().update()
 
-    def use_field(self, field: FormField, near: QPoint | None = None) -> bool:
-        """What a click on a field does: write in it, tick it, or choose."""
+    def use_field(
+        self, field: FormField, near: QPoint | None = None, clicked: QPoint | None = None
+    ) -> bool:
+        """What a click on a field does: write in it (where it was ``clicked``),
+        tick it, or choose (the choices, ``near`` a point of the window)."""
         self._field_focus = field
         self.viewport().update()
         if field.read_only:
@@ -3746,7 +3749,7 @@ class PdfView(QAbstractScrollArea):
         if field.kind == RADIO:
             return self.fill(field, field.on)
         if field.kind == TEXT or (field.kind == COMBO and field.editable):
-            self._open_field_editor(field)
+            self._open_field_editor(field, clicked)
             return True
         self._choose_in(field, near)
         return True
@@ -3795,7 +3798,7 @@ class PdfView(QAbstractScrollArea):
             max(8, self._to_units((y1 - y0) * zoom)),
         )
 
-    def _open_field_editor(self, field: FormField) -> FieldEditor:
+    def _open_field_editor(self, field: FormField, clicked: QPoint | None = None) -> FieldEditor:
         self._end_field_editing()
         shown = form_calc.editing_text(field.format, self._field_value(field))
         editor = FieldEditor(replace(field, value=shown), self.viewport())
@@ -3805,7 +3808,7 @@ class PdfView(QAbstractScrollArea):
         editor.cancelled.connect(lambda: self._field_written(editor, None, 0))
         self._draft_timer.start()
         self._place_field_editor()
-        editor.start()
+        editor.start(None if clicked is None else clicked - editor.pos())
         return editor
 
     def _place_field_editor(self) -> None:
@@ -3816,12 +3819,7 @@ class PdfView(QAbstractScrollArea):
         if not 0 <= field.page < self.page_count:
             return
         where = self._field_window_rect(field)
-        height = where.width() if self._rotation in (90, 270) else where.height()
-        size = field.font_size or (
-            min(14.0, (field.rect[3] - field.rect[1]) * 0.7) if not field.multiline else 10.0
-        )
-        letters = self._to_units(size * self._render_zoom())
-        editor.put(where, min(letters, max(9, height * 0.8)) if not field.multiline else letters)
+        editor.put(where, max(0.01, self._zoom))
 
     def _field_written(self, editor: FieldEditor, text: str | None, step: int) -> None:
         if editor is not self.field_editor:
@@ -3887,7 +3885,10 @@ class PdfView(QAbstractScrollArea):
         elif key == Qt.Key.Key_Escape:
             self._field_focus = None
             self.viewport().update()
-        elif key in (Qt.Key.Key_Space, Qt.Key.Key_Return, Qt.Key.Key_Enter):
+        elif key in (Qt.Key.Key_Space, Qt.Key.Key_Return, Qt.Key.Key_Enter) or (
+            # The arrows open the list, as in any other one.
+            key in (Qt.Key.Key_Down, Qt.Key.Key_Up) and field.kind in (COMBO, LIST)
+        ):
             current = next(
                 (known for known in self._fields.get(field.page, ()) if known.xref == field.xref),
                 field,
@@ -3929,10 +3930,30 @@ class PdfView(QAbstractScrollArea):
             )
             if self.highlight_fields and not field.read_only and not field.calculated:
                 painter.fillRect(box, FIELD_COLOR)
+                if field.kind == COMBO and field.align != 2:
+                    self._paint_list_arrow(painter, box)
             if focus is not None and (focus.page, focus.xref) == (page, field.xref):
                 painter.setPen(QPen(FIELD_FOCUS_COLOR, max(1.0, 1.5 * self._scale())))
                 painter.setBrush(Qt.BrushStyle.NoBrush)
                 painter.drawRect(box.adjusted(-1, -1, 1, 1))
+        painter.restore()
+
+    def _paint_list_arrow(self, painter: QPainter, box: QRectF) -> None:
+        """A small arrow where a list opens (only on the screen)."""
+        half = min(4.5 * self._scale(), box.height() * 0.25)
+        if box.width() < box.height() * 2:
+            return
+        x, y = box.right() - half * 2.6, box.center().y()
+        painter.save()
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        painter.setPen(QPen(FIELD_FOCUS_COLOR, max(1.0, half * 0.4)))
+        painter.drawPolyline(
+            [
+                QPointF(x - half, y - half / 2),
+                QPointF(x, y + half / 2),
+                QPointF(x + half, y - half / 2),
+            ]
+        )
         painter.restore()
 
     def note_under(self, position: QPoint) -> PageNote | None:
@@ -5904,7 +5925,7 @@ class PdfView(QAbstractScrollArea):
             field = self.field_under(position)
             if field is not None:
                 self.clear_selection()
-                self.use_field(field)  # write in it, tick it or choose
+                self.use_field(field, clicked=position)  # write in it, tick it or choose
                 return
             if self._field_focus is not None:
                 self._field_focus = None

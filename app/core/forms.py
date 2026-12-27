@@ -25,6 +25,7 @@ from dataclasses import dataclass
 
 from app.core import form_calc
 from app.core.commands import CommandError, register_reader
+from app.core.notes import MONO, SANS, SERIF
 
 TEXT = "text"
 CHECK = "check"
@@ -41,6 +42,7 @@ MULTILINE = 1 << 12
 PASSWORD = 1 << 13
 EDIT = 1 << 18  # a drop-down list where one can also write
 MULTI_SELECT = 1 << 21
+COMB = 1 << 24
 # Annotation flags (PDF 1.7, 12.5.3): not shown on the screen.
 _HIDDEN = (1 << 1) | (1 << 5)
 
@@ -67,6 +69,12 @@ class FormField:
     several: bool = False  # a list where more than one choice can be taken
     calculated: bool = False  # the form works it out from other fields (a total)
     format: form_calc.Format | None = None  # an amount, a percentage or a date
+    # How the engine draws what is written, for the box to look the same meanwhile.
+    align: int = 0  # 0 left, 1 centred, 2 right
+    comb: bool = False  # a cell for each letter (``max_length`` of them)
+    font: str = SANS  # one of notes.FONTS, the closest one
+    ink: tuple[float, float, float] = (0.0, 0.0, 0.0)
+    border: float = 0.0  # what is written starts at twice this from the edge
 
     @property
     def taken(self) -> tuple[str, ...]:
@@ -234,18 +242,87 @@ def page_fields(doc, number: int) -> list[FormField]:
                     multiline=kind == TEXT and bool(flags & MULTILINE),
                     max_length=int(widget.text_maxlen or 0) if kind == TEXT else 0,
                     editable=kind == COMBO and bool(flags & EDIT),
-                    font_size=float(widget.text_fontsize or 0.0),
+                    **_writing(doc, widget),
                     password=kind == TEXT and bool(flags & PASSWORD),
                     several=kind == LIST
                     and (bool(flags & MULTI_SELECT) or len(_codes(widget)) > 1),
                     calculated=kind == TEXT and _calculated(doc, widget.xref, worked_out),
                     format=form_calc.field_format(doc, widget.xref) if kind == TEXT else None,
+                    comb=kind == TEXT
+                    and bool(flags & COMB)
+                    and not flags & (MULTILINE | PASSWORD)
+                    and int(widget.text_maxlen or 0) > 0,
                 )
             )
         except Exception:
             continue  # a damaged field is left out; the rest are filled
-    found.sort(key=lambda field: (round(field.rect[1]), field.rect[0]))
-    return found
+    return _by_rows(found)
+
+
+def _by_rows(fields: list[FormField]) -> list[FormField]:
+    """From top to bottom and, in each row, from left to right. Boxes drawn by
+    hand are never at exactly the same height: a row is the ones side by side."""
+    rows: list[list[FormField]] = []
+    for field in sorted(fields, key=lambda field: (field.rect[1], field.rect[0])):
+        first = rows[-1][0].rect if rows else None
+        top, bottom = field.rect[1], field.rect[3]
+        if (
+            first is not None
+            and first[1] <= top < first[1] + (first[3] - first[1]) / 2
+            and (
+                bottom - top <= 2 * (first[3] - first[1])
+                and first[3] - first[1] <= 2 * (bottom - top)
+            )
+        ):
+            rows[-1].append(field)
+        else:
+            rows.append([field])
+    return [field for row in rows for field in sorted(row, key=lambda one: one.rect[0])]
+
+
+_FONT_AND_SIZE = re.compile(r"/(\S+)\s+(-?[\d.]+)\s+Tf")
+
+
+def _writing(doc, widget) -> dict:
+    """How the letters of a field are: size, side, kind of font, colour and border."""
+    name, size = str(widget.text_font or ""), float(widget.text_fontsize or 0.0)
+    ink = widget.text_color
+    if _inherited(doc, widget.xref, "DA")[0] == "null":  # said once for the whole form
+        said = _FONT_AND_SIZE.search(_of_the_form(doc, "DA"))
+        if said is not None:
+            name, size = said[1], float(said[2])
+    known = name.lower()
+    font = SANS
+    if any(word in known for word in ("cour", "mono", "consol")):
+        font = MONO
+    elif any(word in known for word in ("ti", "roman", "serif", "georgia", "garamond")) and (
+        "sans" not in known
+    ):
+        font = SERIF
+    colour = tuple(float(part) for part in ink or ())
+    if len(colour) == 1:
+        colour *= 3
+    side = _side(doc, widget.xref)
+    framed = doc.xref_get_key(widget.xref, "MK/BC")[0] == "array"
+    return {
+        "font_size": size,
+        "font": font,
+        "ink": colour if len(colour) == 3 else (0.0, 0.0, 0.0),
+        "align": int(side) if side in ("1", "2") else 0,
+        "border": max(0.0, float(widget.border_width or 0.0)) if framed else 0.0,
+    }
+
+
+def _of_the_form(doc, key: str) -> str:
+    """What the form says once for all its fields (/DA, /Q)."""
+    kind, value = doc.xref_get_key(doc.pdf_catalog(), f"AcroForm/{key}")
+    return "" if kind == "null" else value
+
+
+def _side(doc, xref: int) -> str:
+    """/Q of a field: its own, the one of the fields above it or the form's."""
+    kind, value = _inherited(doc, xref, "Q")
+    return value if kind != "null" else _of_the_form(doc, "Q")
 
 
 def _calculated(doc, xref: int, worked_out: set[int]) -> bool:
@@ -272,6 +349,10 @@ def _set(doc, widget, kind: str, value: str) -> None:
     if kind == LIST:
         _choose(doc, widget, choices_in(value))
         return
+    if kind in (TEXT, COMBO) and doc.xref_get_key(widget.xref, "Q")[0] == "null":
+        side = _side(doc, widget.xref)
+        if side in ("1", "2"):  # the engine only looks for it in the box itself
+            doc.xref_set_key(widget.xref, "Q", side)
     if kind in (TEXT, COMBO) and not value:
         # The engine leaves a value as it was when given an empty one.
         doc.xref_set_key(field_object(doc, widget.xref), "V", "()")
