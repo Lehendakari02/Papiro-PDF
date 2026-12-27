@@ -1,8 +1,11 @@
 """Tests for joining, cutting and taking pages out into new documents."""
 
+import json
+
 import pymupdf
 import pytest
 
+from app.core import file_work
 from app.core.combine import (
     CombineError,
     NeedsPassword,
@@ -204,3 +207,97 @@ def test_links_between_pages_of_a_part_stay(tmp_path):
     with pymupdf.open(made) as part:
         assert [link["page"] for link in part[0].get_links()] == [2], "to page 4, now the third"
         assert [link["page"] for link in part[2].get_links()] == [2], "to itself, once"
+
+
+def test_links_to_a_place_with_a_name_stay(tmp_path):
+    """The index of a law points to places with a name, and joining, cutting or
+    taking pages out left it dead (57 links of the sample of the BOE)."""
+    path = make(tmp_path / "ley.pdf", "Ley", 4)
+    with pymupdf.open(path) as doc:
+        names = doc.get_new_xref()
+        doc.update_object(names, f"<</Dests <</Names [(art3) [{doc.page_xref(2)} 0 R /Fit]]>>>>")
+        doc.xref_set_key(doc.pdf_catalog(), "Names", f"{names} 0 R")
+        link = doc.get_new_xref()
+        doc.update_object(
+            link,
+            "<</Type/Annot/Subtype/Link/Rect[72 700 200 715]/Border[0 0 0]/A<</S/GoTo/D(art3)>>>>",
+        )
+        doc.xref_set_key(doc.page_xref(0), "Annots", f"[{link} 0 R]")
+        doc.save(tmp_path / "con-nombre.pdf")
+    source = Source(tmp_path / "con-nombre.pdf")
+    made = extract(source, [2, 0], tmp_path / "parte.pdf")
+    with pymupdf.open(made) as part:
+        assert texts(made) == ["Ley 3", "Ley 1"], "in the order asked"
+        assert [found["page"] for found in part[1].get_links()] == [0]
+    alone = extract(source, [0], tmp_path / "sola.pdf")
+    with pymupdf.open(alone) as part:
+        assert part[0].get_links() == [], "it would lead nowhere"
+
+
+def test_the_parts_keep_the_password_if_asked(tmp_path, sample):
+    """Audit V.18: the parts of a document with a password were left open."""
+    locked = Source(sample("con-contrasena.pdf"), "lector")
+    closed = extract(locked, [0], tmp_path / "cerrado.pdf", password="lector")
+    with pymupdf.open(closed) as doc:
+        assert doc.needs_pass and doc.authenticate("lector")
+        assert doc.page_count == 1
+    freed = extract(locked, [0], tmp_path / "abierto.pdf")
+    with pymupdf.open(freed) as doc:
+        assert not doc.needs_pass
+
+
+def test_joining_only_some_pages(three, tmp_path):
+    target = tmp_path / "junto.pdf"
+    steps = []
+    count = merge(
+        [Source(path) for path in three],
+        target,
+        pages=[[1], None, [2, 0]],
+        progress=lambda done, total: steps.append((done, total)),
+    )
+    assert count == 4 and texts(target) == ["A 2", "B 1", "C 3", "C 1"]
+    assert [title for level, title, _page in outline(target) if level == 1] == [
+        "tema1",
+        "tema2",
+        "tema3",
+    ]
+    assert steps[0] == (0, 4) and steps[-1] == (3, 4)
+    with pytest.raises(CombineError):
+        merge([Source(three[0]), Source(three[1])], tmp_path / "mal.pdf", pages=[[9], None])
+    assert not (tmp_path / "mal.pdf").exists()
+
+
+def test_if_a_part_fails_none_is_left(tmp_path):
+    path = make(tmp_path / "libro.pdf", "L", 3)
+    folder = tmp_path / "partes"
+    folder.mkdir()
+
+    def stop(done, _total):
+        if done == 2:
+            raise CombineError("stopped")
+
+    with pytest.raises(CombineError):
+        split(Source(path), [[0], [1], [2]], folder, ["1.pdf", "2.pdf", "3.pdf"], progress=stop)
+    assert list(folder.iterdir()) == []
+
+
+def test_a_process_of_its_own_joins_and_cuts(three, tmp_path, sample):
+    """What ``FileWork`` runs for the heavy ones, and how it answers."""
+    asked = {
+        "sources": [[str(three[0]), None, None], [str(three[2]), None, [0]]],
+        "titles": ["Uno", "Dos"],
+    }
+    target = tmp_path / "junto.pdf"
+    answer = file_work.run(file_work.MERGE, str(three[0]), None, str(target), json.dumps(asked))
+    assert answer == ("merged", 3) and texts(target) == ["A 1", "A 2", "C 1"]
+    locked = str(sample("con-contrasena.pdf"))
+    asked["sources"][1] = [locked, None, None]
+    answer = file_work.run(file_work.MERGE, str(three[0]), None, str(target), json.dumps(asked))
+    assert answer == ("needs_password", locked)
+    asked["sources"][1] = [str(target), None, None]
+    answer = file_work.run(file_work.MERGE, str(three[0]), None, str(target), json.dumps(asked))
+    assert answer == ("over_a_source",)
+    cut = json.dumps({"parts": [[1], [0]], "names": ["b.pdf", "a.pdf"], "overwrite": True})
+    answer = file_work.run(file_work.SPLIT, str(three[0]), None, str(tmp_path), cut)
+    assert answer == ("files", (tmp_path / "b.pdf", tmp_path / "a.pdf"))
+    assert texts(tmp_path / "b.pdf") == ["A 2"]

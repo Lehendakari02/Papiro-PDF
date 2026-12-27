@@ -3744,9 +3744,24 @@ Lo decidido de cada una:
     - Una palabra en rojo salía gris → la foto era de grises → pasa a color cuando hace falta.
     - Un garabato de firma se leía como letras → se compara cada palabra dudosa con su dibujo, y
       lo que no se parece se queda como dibujo.
-- **V.18**, visto al hacer las otras y sin arreglar todavía:
-  - Las partes que salen al dividir un PDF con contraseña no llevan contraseña, y no se dice.
-  - El cuadro de imprimir no deja elegir el tamaño del papel: usa el de la impresora.
+- **V.18**, organizar, imprimir y exportar (hilo «Auditar organizar, imprimir y exportar»):
+  - Organizar (primera PR). Decisiones: «Extraer», «Eliminar», «Cambiar el tamaño» y «Partir»
+    preguntan qué páginas (las elegidas en las miniaturas, la que se lee, todas o las que se
+    escriban, `app/ui/pages_dialog.py`); al unir y al insertar se puede coger solo una parte de
+    cada documento; insertar admite Word, Excel… y soltar archivos entre las miniaturas; unir,
+    dividir o extraer algo pesado va en un proceso aparte, con progreso y «Cancelar», y si falla
+    o se cancela no queda ningún archivo a medias.
+  - Fallos arreglados, cada uno con su prueba:
+    - Arrastrar una miniatura no hacía nada → `setMovement(Static)` cierra el interior de la
+      lista a lo que se suelta → lo gestiona `ThumbnailList`, con una raya que dice dónde cae.
+    - Dividir, extraer o dividir por tamaño un PDF con contraseña dejaba las partes abiertas →
+      no se pasaba la contraseña → la llevan (casilla marcada de fábrica), y al unir se avisa de
+      que el nuevo se abre sin ella, con el botón para ponérsela.
+    - Al unir, dividir, extraer o insertar se perdían los enlaces a un sitio con nombre (los del
+      índice del BOE) y los de páginas en otro orden → el motor los rehace a su manera → se
+      copian tal como están escritos (`app/core/carried_links.py`).
+    - Dividir por tamaño no respetaba las capas ocultas → no se le pasaban → ya sí.
+  - Sin arreglar todavía: el cuadro de imprimir no deja elegir el tamaño del papel: usa el de la impresora.
 
 ## Después de la publicación y de la Fase 7
 Tareas que se harán cuando estén terminadas R.5 (publicación) y la Fase 7.

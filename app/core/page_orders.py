@@ -607,26 +607,48 @@ def _unpack_answers(doc, number: int) -> None:
         doc.xref_set_key(note, "Popup", f"{popup} 0 R")
 
 
+def _runs(pages: list[int]) -> list[tuple[int, int]]:
+    """The pages in stretches of one after the other: (first, last)."""
+    found: list[tuple[int, int]] = []
+    for page in pages:
+        if found and page == found[-1][1] + 1:
+            found[-1] = (found[-1][0], page)
+        else:
+            found.append((page, page))
+    return found
+
+
 def copy_pages(source, target, pages=None, at: int = -1) -> None:
-    """Copy pages of ``source`` (from 0, one after the other; None: all) into
+    """Copy pages of ``source`` (from 0, in the order given; None: all) into
     ``target`` at place ``at`` (-1: the end), with everything written on them,
-    also the replies to the notes and their pop-ups."""
+    also the replies to the notes and their pop-ups, and the links from some
+    of them to the others."""
     pages = list(range(source.page_count)) if pages is None else list(pages)
     if not pages:
         return
+    from app.core import carried_links
     from app.core.measures import viewports_written
 
     first = target.page_count if at < 0 else at
     scales = [viewports_written(source, source[page]) for page in pages]  # of a plan
+    links_here = all(carried_links.can_carry(source, page) for page in pages)
     with contextlib.ExitStack() as stack:
-        for page in pages:
+        for page in dict.fromkeys(pages):
             stack.enter_context(_answers_packed(source, page))
-        target.insert_pdf(source, from_page=pages[0], to_page=pages[-1], start_at=at)
+        place = first
+        for start, end in _runs(pages):
+            target.insert_pdf(
+                source, from_page=start, to_page=end, start_at=place, links=not links_here
+            )
+            place += end - start + 1
     for place in range(first, first + len(pages)):
         _unpack_answers(target, place)
         if scales[place - first] != "null":
             target.xref_set_key(target.page_xref(place), "VP", scales[place - first])
-    layers.carry(source, target, [(page, first + index) for index, page in enumerate(pages)])
+    pairs = [(page, first + index) for index, page in enumerate(pages)]
+    if links_here:
+        carried_links.carry(source, target, pairs)
+    layers.carry(source, target, pairs)
 
 
 def _outline_keys(doc) -> tuple[dict, ...]:
@@ -837,10 +859,8 @@ def insert_pages(at: int, sources) -> InsertPages:
             with doc:
                 if doc.needs_pass and not (password and doc.authenticate(password)):
                     raise SourceNeedsPassword(path)
-                pages = list(range(doc.page_count)) if chosen is None else list(chosen)
-                for page in pages:
-                    if 0 <= page < doc.page_count:
-                        copy_pages(doc, result, [page])
+                pages = range(doc.page_count) if chosen is None else chosen
+                copy_pages(doc, result, [page for page in pages if 0 <= page < doc.page_count])
         if result.page_count == 0:
             raise CommandError("no pages to put")
         sizes = tuple((page.rect.width, page.rect.height) for page in result)
@@ -861,9 +881,7 @@ def kept_pages(doc, pages) -> tuple[bytes, tuple[Size, ...]]:
 
     result = pymupdf.open()
     try:
-        for page in pages:
-            if 0 <= page < doc.page_count:
-                copy_pages(doc, result, [page])
+        copy_pages(doc, result, [page for page in pages if 0 <= page < doc.page_count])
         if result.page_count == 0:
             raise CommandError("no pages to copy")
         sizes = tuple((page.rect.width, page.rect.height) for page in result)

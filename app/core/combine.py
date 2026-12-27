@@ -11,6 +11,7 @@ the sections of its pages.
 
 import os
 import re
+from collections.abc import Callable
 from contextlib import suppress
 from dataclasses import dataclass
 from pathlib import Path
@@ -75,19 +76,37 @@ def _open(source: Source):
     return doc
 
 
-def _save(doc, target: Path) -> None:
+def _save(doc, target: Path, password: str | None = None) -> None:
     """Each copied page brings its own copy of the letters and the pictures it
     shares with the others: with ``garbage=4`` they are kept once (39 pages of
-    the BOE went from 330 KB to 2,3 MB without it)."""
-    doc.save(target, garbage=4, deflate=True, deflate_fonts=True, use_objstms=1)
+    the BOE went from 330 KB to 2,3 MB without it). With ``password``, the
+    file asks for it to be opened, as those of «Contraseña»."""
+    if not password:
+        doc.save(target, garbage=4, deflate=True, deflate_fonts=True, use_objstms=1)
+        return
+    import pymupdf
+
+    from app.core.protection import protection_apart
+
+    doc.save(
+        target,
+        garbage=4,
+        deflate=True,
+        deflate_fonts=True,
+        encryption=pymupdf.PDF_ENCRYPT_AES_256,
+        owner_pw=password,
+        user_pw=password,
+        permissions=-1,
+    )
+    protection_apart(target, password)  # so that it can be signed afterwards
 
 
-def _write(doc, target: Path) -> None:
+def _write(doc, target: Path, password: str | None = None) -> None:
     """Write the whole file beside its place, then put it there."""
     target = Path(target)
     temporary = target.with_name(f".{target.name}.tmp")
     try:
-        _save(doc, temporary)
+        _save(doc, temporary, password)
         os.replace(temporary, target)
     except Exception as error:
         temporary.unlink(missing_ok=True)
@@ -137,10 +156,19 @@ def _outline_of(doc, pages: list[int]) -> list[list]:
 # ---- joining ---------------------------------------------------------------
 
 
-def merge(sources: list[Source], target: Path, titles: list[str] | None = None) -> int:
+def merge(
+    sources: list[Source],
+    target: Path,
+    titles: list[str] | None = None,
+    pages: list[list[int] | None] | None = None,
+    password: str | None = None,
+    progress: Callable[[int, int], object] | None = None,
+) -> int:
     """Join the documents, in that order, into ``target``. Returns how many
     pages it has. Each document is an entry of the outline (``titles``, or the
-    name of its file), with its own sections inside."""
+    name of its file), with its own sections inside. ``pages``: for each
+    document, which ones go (from 0; None: all). With ``password``, the new
+    document asks for it. ``progress(done, total)`` counts documents."""
     import pymupdf
 
     if not sources:
@@ -150,20 +178,28 @@ def merge(sources: list[Source], target: Path, titles: list[str] | None = None) 
     outline: list[list] = []
     try:
         for index, source in enumerate(sources):
+            if progress is not None:
+                progress(index, len(sources) + 1)
             doc = _open(source)
             with doc:
                 start = result.page_count
+                chosen = pages[index] if pages and index < len(pages) else None
+                chosen = list(range(doc.page_count)) if chosen is None else list(chosen)
+                if not chosen or min(chosen) < 0 or max(chosen) >= doc.page_count:
+                    raise CombineError(f"{source.path.name} does not have those pages")
                 try:
-                    copy_pages(doc, result)
+                    copy_pages(doc, result, chosen)
                 except Exception as error:
                     raise CombineError(f"{source.path.name} cannot be joined: {error}") from error
                 title = titles[index] if titles and index < len(titles) else source.path.stem
                 outline.append([1, title, start + 1])
-                for level, name, page in _outline_of(doc, list(range(doc.page_count))):
+                for level, name, page in _outline_of(doc, chosen):
                     outline.append([level + 1, name, start + page])
         with suppress(Exception):  # an outline that cannot be made is not worth failing
             result.set_toc(_clean_outline(outline))
-        _write(result, target)
+        if progress is not None:
+            progress(len(sources), len(sources) + 1)
+        _write(result, target, password)
         return result.page_count
     finally:
         result.close()
@@ -269,23 +305,6 @@ def _not_over(target: Path, sources: list[Source]) -> None:
             raise OverASource(f"{Path(target).name} is one of the documents used")
 
 
-def _links_between(doc, part, pages: list[int]) -> None:
-    """The links from one page of the part to another («ver artículo 14»):
-    copying the pages one by one leaves them out."""
-    import pymupdf
-
-    place = {page: index for index, page in enumerate(pages)}
-    for index, page in enumerate(pages):
-        for link in doc[page].get_links():
-            target = link.get("page")
-            if link.get("kind") != pymupdf.LINK_GOTO or target not in place or target == page:
-                continue  # one to its own page is copied with it
-            link = {key: value for key, value in link.items() if key not in ("xref", "id")}
-            link["page"] = place[link["page"]]
-            with suppress(Exception):  # a link that cannot be made is not worth failing
-                part[index].insert_link(link)
-
-
 def _pages_apart(doc, pages: list[int]):
     """Those pages of ``doc``, in a new document in memory, with their links
     and their part of the outline."""
@@ -293,9 +312,7 @@ def _pages_apart(doc, pages: list[int]):
 
     part = pymupdf.open()
     try:
-        for page in pages:
-            copy_pages(doc, part, [page])
-        _links_between(doc, part, pages)
+        copy_pages(doc, part, pages)
         with suppress(Exception):
             part.set_toc(_clean_outline(_outline_of(doc, pages)))
     except Exception:
@@ -310,37 +327,55 @@ def split(
     folder: Path,
     names: list[str],
     overwrite: bool = False,
+    password: str | None = None,
+    progress: Callable[[int, int], object] | None = None,
 ) -> list[Path]:
     """One new document for each part, in ``folder``, with those names (a name
-    already taken gets a number, unless ``overwrite``). Returns the files made."""
+    already taken gets a number, unless ``overwrite``). Returns the files made.
+    With ``password``, they ask for it. If one cannot be made, or this is
+    stopped, none is left. ``progress(done, total)`` counts parts."""
     folder = Path(folder)
     for name in names:
         _not_over(folder / name, [source])
-    made = []
+    written: list[tuple[Path, str]] = []
     doc = _open(source)
-    with doc:
-        for pages, name in zip(parts, names, strict=True):
+    try:
+        for index, (pages, name) in enumerate(zip(parts, names, strict=True)):
+            if progress is not None:
+                progress(index, len(parts))
             if not pages or min(pages) < 0 or max(pages) >= doc.page_count:
                 raise CombineError("a part with pages that are not in the document")
+            # «.name.pdf.tmp»: what ``FileWork.stop`` takes away if it is cancelled.
+            temporary = folder / f".{name}.tmp"
+            written.append((temporary, name))
             try:
                 part = _pages_apart(doc, pages)
+                try:
+                    _save(part, temporary, password)
+                finally:
+                    part.close()
             except Exception as error:
                 raise CombineError(f"{name} cannot be made: {error}") from error
+        made = []
+        for temporary, name in written:
+            target = folder / name if overwrite else free_name(folder / name)
             try:
-                target = folder / name if overwrite else free_name(folder / name)
-                _write(part, target)
-            except CombineError:
-                raise
-            except Exception as error:
-                raise CombineError(f"{name} cannot be made: {error}") from error
-            finally:
-                part.close()
+                os.replace(temporary, target)
+            except OSError as error:
+                for path in made if not overwrite else ():
+                    path.unlink(missing_ok=True)
+                raise CombineError(f"{name} cannot be written: {error}") from error
             made.append(target)
-    return made
+        return made
+    finally:
+        doc.close()
+        for temporary, _name in written:
+            with suppress(OSError):
+                temporary.unlink(missing_ok=True)
 
 
-def extract(source: Source, pages: list[int], target: Path) -> Path:
+def extract(source: Source, pages: list[int], target: Path, password: str | None = None) -> Path:
     """A new document with those pages, in that order (``target`` is
     replaced if it exists: the user chose it)."""
     target = Path(target)
-    return split(source, [list(pages)], target.parent, [target.name], overwrite=True)[0]
+    return split(source, [list(pages)], target.parent, [target.name], True, password)[0]

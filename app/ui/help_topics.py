@@ -1299,12 +1299,16 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     # ---- Organizar ----
     "pages": (
         (
-            "Pulsa «Ordenar páginas»: se abren las miniaturas.",
-            "Arrastra una página (o varias, con Ctrl o Mayús) a otro sitio.",
+            "Pulsa «Ordenar páginas»: se abren las miniaturas, en varias columnas.",
+            "Arrastra una página (o varias, con Ctrl o Mayús) a otro sitio: una raya dice "
+            "dónde van a quedar.",
             "Con el botón derecho: girar, mover al principio o al final, eliminar, "
             "extraer, insertar.",
         ),
-        ("Alt + las flechas mueven las páginas elegidas desde el teclado.",),
+        (
+            "Alt + las flechas mueven las páginas elegidas desde el teclado.",
+            "Suelta un PDF, una foto o un Word entre dos miniaturas y sus páginas se insertan ahí.",
+        ),
         "reordenar mover orden",
     ),
     "rotate": (
@@ -1350,8 +1354,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     "split_pages": (
         (
             "Pulsa «Partir páginas dobles» (en Organizar, en la flecha de «Ordenar páginas»).",
-            "Elige si se parten todas las hojas que son más anchas que altas o solo la que "
-            "estás viendo.",
+            "Elige si se parten todas las hojas que son más anchas que altas, solo la que "
+            "estás viendo o las que escribas.",
             "Pulsa «Partir»: de cada hoja salen dos páginas, en orden.",
         ),
         (
@@ -1427,8 +1431,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     ),
     "resize_pages": (
         (
-            "Elige el papel (A4, A3, A5, Carta o Legal) y si cambian todas las páginas o "
-            "solo la que lees, y pulsa «Cambiar».",
+            "Elige el papel (A4, A3, A5, Carta, Legal u «Otro tamaño…», en centímetros) y qué "
+            "páginas cambian, y pulsa «Cambiar».",
         ),
         (
             "Cada página se hace más grande o más pequeña sin deformarse y se centra en "
@@ -1441,17 +1445,24 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         "a4 papel escalar",
     ),
     "delete_pages": (
-        ("Elige las páginas en las miniaturas (o la que lees) y pulsa «Eliminar páginas».",),
-        ("Siempre pregunta antes. Deshacer las recupera.",),
+        (
+            "Pulsa «Eliminar páginas» y elige cuáles: las elegidas en las miniaturas, la que "
+            "lees o las que escribas («3, 8-10»).",
+        ),
+        ("El archivo no cambia hasta que guardes. Deshacer las recupera.",),
         "borrar quitar páginas",
     ),
     "insert_pages": (
         (
-            "Pulsa «Insertar páginas» y elige PDF o imágenes (varios a la vez).",
+            "Pulsa «Insertar páginas» y elige PDF, fotos, Word… (varios a la vez).",
             "Elige dónde van: después de la página que lees, al principio, al final o "
             "tras la página que digas.",
+            "De un PDF puedes insertar solo algunas páginas: «Solo estas».",
         ),
-        ("Cada imagen es una hoja A4 con la foto entera.",),
+        (
+            "Cada imagen es una hoja A4 con la foto entera.",
+            "También puedes arrastrar los archivos hasta las miniaturas.",
+        ),
         "añadir meter páginas imagen foto",
     ),
     "merge": (
@@ -1463,7 +1474,11 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "Se crea un PDF nuevo, que se abre. Los originales no se tocan.",
         ),
         (
-            "Cada documento queda como un apartado del índice.",
+            "«Por nombre» ordena la lista: «Tema 2» va antes que «Tema 10».",
+            "Para que de un documento entren solo algunas páginas, elígelo en la lista y "
+            "escribe cuáles en «Páginas del elegido».",
+            "Cada documento queda como un apartado del índice, y los enlaces siguen funcionando.",
+            "Si alguno tenía contraseña, el nuevo se abre sin ella: te lo dice y puedes ponérsela.",
             "Para enderezar fotos de papeles, usa antes «De foto a PDF».",
         ),
         "juntar combinar varios en uno fotos imágenes word",
@@ -1490,6 +1505,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         ),
         (
             "Se crean archivos nuevos; nunca pisa uno que ya exista.",
+            "Si el documento tiene contraseña, las partes la llevan también; quita la casilla "
+            "si no la quieres.",
             "Si una sola página ya pasa del tamaño, va aparte y te lo dice. Prueba antes con "
             "«Comprimir».",
         ),
@@ -1497,10 +1514,15 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     ),
     "extract_pages": (
         (
-            "Antes, elige las páginas en las miniaturas; si no, se extrae la que estás leyendo.",
-            "Se crea un documento nuevo con ellas, que se abre.",
+            "Pulsa «Extraer páginas» y elige cuáles: las elegidas en las miniaturas, la que "
+            "lees, todas o las que escribas, en el orden que quieras («5, 1-3»).",
+            "Se crea un documento nuevo con ellas, que se abre; o uno por página, si marcas "
+            "«Cada página en su propio documento».",
         ),
-        ("También con el botón derecho sobre las miniaturas → «Extraer a un documento nuevo…».",),
+        (
+            "Con «Quitarlas después de este documento» pasan de uno a otro. Deshacer las recupera.",
+            "También con el botón derecho sobre las miniaturas → «Extraer a un documento nuevo…».",
+        ),
         "sacar copiar páginas",
     ),
     "photo_to_pdf": (
