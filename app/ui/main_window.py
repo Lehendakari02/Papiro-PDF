@@ -298,6 +298,7 @@ from app.ui.sign_dialog import CertificateDialog
 from app.ui.signature_dialog import SignatureDialog
 from app.ui.signatures_dialog import SignaturesDialog
 from app.ui.stamp_dialogs import PictureStampDialog, ReceivedDialog
+from app.ui.steps_box import step_name
 from app.ui.text_recognition import TextRecognition
 from app.ui.theme import PAPER_SETTING, THEME_SETTING, Paper, Theme, apply_theme
 from app.ui.tool_strip import ToolStrip
@@ -322,6 +323,7 @@ def signed_suffix() -> str:
 
 
 EXPORT_SETTING = "exportar"  # what «Exportar» took out last time
+TASK_LISTS_SETTING = "varios_archivos/listas"  # «Varias tareas seguidas», with their names
 MANY_FILES_SETTING = "varios_archivos/opciones"  # what was chosen last time
 COMPRESS_SETTING = "comprimir/nivel"  # the level «Comprimir» used last time
 PREPARE_SETTING = "preparar_envio"  # what «Preparar para enviar» chose last time
@@ -813,6 +815,7 @@ class MainWindow(QMainWindow):
             "sign_close": self.sign_and_close,
             "sign_many": self.sign_many,
             "many_files": lambda: self.do_many_files(),
+            "task_list": lambda: self.do_task_list(),
             "reopen_tab": self.reopen_closed_tab,
             "go_back": self.go_back,
             "go_forward": self.go_forward,
@@ -4644,6 +4647,7 @@ class MainWindow(QMainWindow):
         )
         self.many_files_action.triggered.connect(lambda _checked=False: self.do_many_files())
         file_menu.addAction(self.many_files_action)
+        file_menu.addAction(self.feature_actions["task_list"])
         file_menu.addSeparator()
         self.versions_action = QAction(self.tr("Versiones &anteriores…"), self)
         self.versions_action.setStatusTip(
@@ -9597,6 +9601,13 @@ class MainWindow(QMainWindow):
         self._tell_batch(outcomes, len(paths), cancelled, closing)
         return any(outcome.result == batch_signing.SIGNED for outcome in outcomes)
 
+    def do_task_list(self) -> bool:
+        """«Varias tareas seguidas»: with the document that is open to begin
+        with; others, or a whole folder, can be added."""
+        page = self.current_document
+        here = (page.converted_from or page.path) if page is not None else None
+        return self.do_many_files(many_files.STEPS, [here] if here is not None else [])
+
     def do_many_files(
         self, work: str | None = None, first: list[Path] | None = None, marks: dict | None = None
     ) -> bool:
@@ -9619,13 +9630,21 @@ class MainWindow(QMainWindow):
             ],
             remembered,
             first,
+            self.settings.get(TASK_LISTS_SETTING),
+            lambda lists: self.settings.set(TASK_LISTS_SETTING, lists),
         )
         if self.many_files_answer is not None:
             go_on = self.many_files_answer(dialog)
         else:
             go_on = dialog.exec() == ManyFilesDialog.DialogCode.Accepted
         tasks = dialog.tasks
-        options = replace(dialog.options, language=ocr.language_choice(self.settings))
+        language = ocr.language_choice(self.settings)
+        options = dialog.options
+        options = replace(
+            options,
+            language=language,
+            steps=tuple(replace(one, language=language) for one in options.steps),
+        )
         remembered = dialog.remembered()
         dialog.deleteLater()
         if not go_on or not tasks:
@@ -9654,6 +9673,10 @@ class MainWindow(QMainWindow):
                 text = self.tr("«{0}» ({1} de {2})").format(
                     work.current.path.name, done + 1, len(tasks)
                 )
+                if work.step is not None:
+                    text += "\n" + self.tr("Paso {0} de {1}: {2}").format(
+                        work.step + 1, len(options.steps), step_name(options.works[work.step])
+                    )
                 if work.pages is not None and work.pages[1] > 1:
                     page_now, pages = min(work.pages[0] + 1, work.pages[1]), work.pages[1]
                     text += "\n" + self.tr("Página {0} de {1}").format(page_now, pages)

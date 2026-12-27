@@ -807,6 +807,15 @@ FEATURES: list[Feature] = [
         "reconocer pdf word excel imágenes",
     ),
     _f(
+        "task_list",
+        ORGANIZE,
+        "Varias tareas seguidas",
+        "Hacer varias cosas de una vez con un archivo o con una carpeta entera: reconocer, "
+        "numerar, comprimir…",
+        "lista pasos tareas seguidas automatizar automático repetir macro acción carpeta lote "
+        "reconocer numerar comprimir contraseña word",
+    ),
+    _f(
         "edit_images",
         ORGANIZE,
         "Editar imágenes",
@@ -1022,6 +1031,7 @@ IN_MENU = {
     "to_excel": "convert",
     "extract_images": "convert",
     "many_files": "convert",
+    "task_list": "convert",
     "edit_outline": "more_organize",
     "attachments": "more_organize",
     "compress": "more_organize",

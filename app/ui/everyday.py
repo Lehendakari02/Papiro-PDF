@@ -359,6 +359,11 @@ REQUESTS = {
         "sacar fotos de un pdf; sacar las fotos; extraer imágenes; guardar una foto del pdf; "
         "guardar las imágenes; copiar una foto del pdf; recuperar fotos",
     ),
+    "task_list": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "hacer varias cosas a la vez; hacer siempre lo mismo; reconocer y comprimir una carpeta; "
+        "automatizar tareas; guardar una lista de tareas; hacer todo de una vez",
+    ),
     "many_files": QT_TRANSLATE_NOOP(
         "Everyday",
         "comprimir varios pdf; comprimir muchos pdf; convertir varios archivos; "

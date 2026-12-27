@@ -1,12 +1,15 @@
 """«Varios archivos a la vez»: what to do, with which documents and where the
 copies go; and, at the end, how it went."""
 
+from collections.abc import Callable
+from dataclasses import replace
 from pathlib import Path
 
 from PySide6.QtCore import Qt, QUrl
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import (
     QApplication,
+    QBoxLayout,
     QCheckBox,
     QComboBox,
     QDialog,
@@ -15,6 +18,7 @@ from PySide6.QtWidgets import (
     QFormLayout,
     QHBoxLayout,
     QLabel,
+    QLineEdit,
     QListWidget,
     QListWidgetItem,
     QPushButton,
@@ -25,8 +29,10 @@ from PySide6.QtWidgets import (
 from app.core import compress, export, many_files, other_formats
 from app.core.many_files import Options, Outcome, Task
 from app.core.page_marks import PageMarks
+from app.core.protection import MIN_LENGTH
 from app.ui.organize_dialogs import _FileList
 from app.ui.page_marks_dialog import PageMarksDialog
+from app.ui.steps_box import StepsBox, step_name
 
 BESIDE, FOLDER = "al lado", "carpeta"
 ROLE = 256
@@ -41,6 +47,8 @@ class ManyFilesDialog(QDialog):
         open_documents: list[tuple[Path, bool]] | None = None,
         remembered: dict | None = None,
         first: list[Path] | None = None,
+        lists: object = None,
+        keep_lists: Callable[[list[dict]], None] = lambda _lists: None,
     ) -> None:
         super().__init__(parent)
         self.setWindowTitle(self.tr("Varios archivos a la vez"))
@@ -60,9 +68,15 @@ class ManyFilesDialog(QDialog):
         self.work_box = QComboBox()
         self.work_box.setAccessibleName(self.tr("Qué hacer con ellos"))
         for work, name in (
+            (many_files.STEPS, self.tr("Varias tareas seguidas (una lista de pasos)")),
             (many_files.COMPRESS, self.tr("Comprimir (que ocupen menos)")),
             (many_files.READ, self.tr("Reconocer el texto de los escaneados")),
             (many_files.MARKS, self.tr("Numerar las páginas o poner una marca de agua")),
+            (many_files.BLANK, self.tr("Quitar las hojas en blanco")),
+            (many_files.FIX, self.tr("Fijar lo rellenado y las notas en la página")),
+            (many_files.HIDDEN, self.tr("Quitar los datos ocultos (autor, fechas…)")),
+            (many_files.PDFA, self.tr("Guardar como PDF/A (para archivar)")),
+            (many_files.PROTECT, self.tr("Poner una contraseña")),
             (many_files.TO_PDF, self.tr("Pasar a PDF (Word, Excel, fotos…)")),
             (many_files.TO_WORD, self.tr("Pasar a Word")),
             (many_files.TO_POWERPOINT, self.tr("Pasar a PowerPoint")),
@@ -72,7 +86,12 @@ class ManyFilesDialog(QDialog):
             (many_files.PICTURES, self.tr("Sacar las fotos e imágenes que llevan dentro")),
         ):
             self.work_box.addItem(name, work)
-        self.work_box.setCurrentIndex(max(0, self.work_box.findData(remembered.get("work"))))
+        self.work_box.insertSeparator(1)
+        self.work_box.setMaxVisibleItems(20)
+        known = self.work_box.findData(str(remembered.get("work") or ""))
+        self.work_box.setCurrentIndex(
+            known if known >= 0 else self.work_box.findData(many_files.COMPRESS)
+        )
         self.work_box.currentIndexChanged.connect(lambda _index: self._update())
 
         self.level_box = QComboBox()
@@ -117,12 +136,38 @@ class ManyFilesDialog(QDialog):
         self.marks_row = QWidget()
         self.marks_row.setLayout(marks)
 
+        # Never kept: it is typed every time.
+        self.password_edit = QLineEdit()
+        self.password_edit.setEchoMode(QLineEdit.EchoMode.Password)
+        self.password_edit.setAccessibleName(self.tr("Contraseña para las copias"))
+        self.password_edit.textChanged.connect(lambda _text: self._update())
+        show = QCheckBox(self.tr("&Mostrar lo que escribo"))
+        show.toggled.connect(
+            lambda on: self.password_edit.setEchoMode(
+                QLineEdit.EchoMode.Normal if on else QLineEdit.EchoMode.Password
+            )
+        )
+        password = QHBoxLayout()
+        password.setContentsMargins(0, 0, 0, 0)
+        password.addWidget(self.password_edit, 1)
+        password.addWidget(show)
+        self.password_row = QWidget()
+        self.password_row.setLayout(password)
+
+        self.steps = StepsBox(self._choices, lists, keep_lists)
+        self.steps.keep_pdf.setChecked(remembered.get("guardar_pdf") is not False)
+        self.steps.set_works(remembered.get("pasos"), str(remembered.get("lista") or ""))
+        self.steps.changed.connect(self._update)
+        self.steps.list_chosen.connect(self._use_choices)
+
         self.form = QFormLayout()
         self.form.addRow(self.tr("&Qué hacer:"), self.work_box)
+        self.form.addRow(self.tr("Pasos:"), self.steps)
         self.form.addRow(self.tr("Qué poner:"), self.marks_row)
         self.form.addRow(self.tr("Nivel:"), self.level_box)
         self.form.addRow(self.tr("Imágenes:"), self.kind_box)
         self.form.addRow(self.tr("Calidad:"), self.resolution_box)
+        self.form.addRow(self.tr("Contraseña:"), self.password_row)
 
         self.list = _FileList(self.add)
         self.list.setAcceptDrops(True)
@@ -152,9 +197,11 @@ class ManyFilesDialog(QDialog):
         for widget in (add_folder, add, self.add_open_button):
             row.addWidget(widget)
         row.addStretch(1)
-        row.addWidget(self.up_button)
-        row.addWidget(self.down_button)
-        row.addWidget(self.remove_button)
+        below = QHBoxLayout()
+        below.addWidget(self.subfolders_box)
+        below.addStretch(1)
+        for widget in (self.up_button, self.down_button, self.remove_button):
+            below.addWidget(widget)
 
         self.where_box = QComboBox()
         self.where_box.setAccessibleName(self.tr("Dónde se guardan las copias"))
@@ -187,13 +234,20 @@ class ManyFilesDialog(QDialog):
         self.buttons.accepted.connect(self.accept)
         self.buttons.rejected.connect(self.reject)
 
+        # What to do over the files; beside them when it is a list of steps,
+        # which needs more room.
+        files = QVBoxLayout()
+        files.addWidget(self.list, 1)
+        files.addLayout(row)
+        files.addLayout(below)
+        files.addLayout(where)
+        self.body = QBoxLayout(QBoxLayout.Direction.TopToBottom)
+        self.body.setSpacing(12)
+        self.body.addLayout(self.form)
+        self.body.addLayout(files, 1)
         layout = QVBoxLayout(self)
         layout.addWidget(explanation)
-        layout.addLayout(self.form)
-        layout.addWidget(self.list, 1)
-        layout.addLayout(row)
-        layout.addWidget(self.subfolders_box)
-        layout.addLayout(where)
+        layout.addLayout(self.body, 1)
         layout.addWidget(self.note)
         layout.addWidget(self.buttons)
         self._told = ""  # about the last folder added
@@ -210,25 +264,61 @@ class ManyFilesDialog(QDialog):
         return [self.list.item(row).data(ROLE) for row in range(self.list.count())]
 
     @property
-    def options(self) -> Options:
+    def works(self) -> list[str]:
+        """What is done to each one: one thing, or the steps."""
+        return self.steps.works if self.work == many_files.STEPS else [self.work]
+
+    def _options_for(self, work: str) -> Options:
         return Options(
-            work=self.work,
-            folder=self.folder if self.where_box.currentData() == FOLDER else None,
+            work=work,
             level=self.level_box.currentData(),
             kind=self.kind_box.currentData(),
             resolution=self.resolution_box.currentData(),
-            marks=self.marks if self.work == many_files.MARKS else None,
-            continuous=self.work == many_files.MARKS and self.continuous,
+            marks=self.marks if work == many_files.MARKS else None,
+            continuous=work == many_files.MARKS and self.continuous,
+            password=self.password_edit.text() if work == many_files.PROTECT else "",
         )
+
+    @property
+    def options(self) -> Options:
+        steps = self.work == many_files.STEPS
+        return replace(
+            self._options_for(self.work),
+            folder=self.folder if self.where_box.currentData() == FOLDER else None,
+            steps=tuple(map(self._options_for, self.works)) if steps else (),
+            keep_pdf=self.steps.keep_pdf.isChecked(),
+        )
+
+    def _choices(self) -> dict:
+        """How each thing is done, to have it again another day."""
+        return {
+            "level": self.level_box.currentData(),
+            "kind": self.kind_box.currentData(),
+            "resolution": self.resolution_box.currentData(),
+            "marcas": self.marks_choice,
+        }
+
+    def _use_choices(self, kept: dict) -> None:
+        for box, name in (
+            (self.level_box, "level"),
+            (self.kind_box, "kind"),
+            (self.resolution_box, "resolution"),
+        ):
+            index = box.findData(kept.get(name))
+            if index >= 0:
+                box.setCurrentIndex(index)
+        if isinstance(kept.get("marcas"), dict):
+            self.marks_choice, self.marks = kept["marcas"], None  # made again from it
+        self._update()
 
     def remembered(self) -> dict:
         options = self.options
         return {
             "work": options.work,
-            "level": options.level,
-            "kind": options.kind,
-            "resolution": options.resolution,
-            "marcas": self.marks_choice,
+            **self._choices(),
+            "pasos": self.steps.works,
+            "lista": self.steps.list_name,
+            "guardar_pdf": options.keep_pdf,
             "subfolders": self.subfolders_box.isChecked(),
             "folder": str(options.folder) if options.folder else "",
         }
@@ -271,8 +361,20 @@ class ManyFilesDialog(QDialog):
         self._update()
 
     def add_folder(self, folder: Path) -> None:
-        found = many_files.documents_in(folder, self.work, self.subfolders_box.isChecked())
-        if not found:
+        works = tuple(self.works) if self.work == many_files.STEPS else ()
+        subfolders = self.subfolders_box.isChecked()
+        found = many_files.documents_in(folder, self.work, subfolders, works)
+        others = 0
+        if works and many_files.TO_PDF not in works:
+            every = (*works, many_files.TO_PDF)
+            others = len(many_files.documents_in(folder, self.work, subfolders, every))
+            others -= len(found)
+        if others:
+            self._told = self.tr(
+                "En «{0}» hay además {1} archivos que no son PDF. Para incluirlos, añade el paso "
+                "«Pasar a PDF lo que no lo sea» y vuelve a añadir la carpeta."
+            ).format(folder.name, others)
+        elif not found:
             self._told = self.tr("En «{0}» no hay archivos para esto.").format(folder.name)
         elif len(found) >= many_files.MAX_FILES:
             self._told = self.tr(
@@ -308,7 +410,7 @@ class ManyFilesDialog(QDialog):
             "",
             self.tr("Documentos ({0})").format(
                 "*.pdf"
-                if self.work not in (many_files.TO_PDF, many_files.READ)
+                if not {many_files.TO_PDF, many_files.READ} & set(self.works)
                 else other_formats.open_filter()
             ),
         )
@@ -341,38 +443,42 @@ class ManyFilesDialog(QDialog):
         self._update()
 
     def _update(self) -> None:
-        work, count = self.work, self.list.count()
-        if work == many_files.MARKS and self.marks is None:
+        works, count = self.works, self.list.count()
+        marking = many_files.MARKS in works
+        if marking and self.marks is None:
             dialog = self._marks_dialog()  # as it was left, or as it comes
             self._take_marks(dialog)
             dialog.deleteLater()
         for box, wanted in (
-            (self.marks_row, work == many_files.MARKS),
-            (self.level_box, work == many_files.COMPRESS),
-            (self.kind_box, work == many_files.TO_IMAGES),
-            (self.resolution_box, work == many_files.TO_IMAGES),
+            (self.steps, self.work == many_files.STEPS),
+            (self.marks_row, marking),
+            (self.level_box, many_files.COMPRESS in works),
+            (self.kind_box, many_files.TO_IMAGES in works),
+            (self.resolution_box, many_files.TO_IMAGES in works),
+            (self.password_row, many_files.PROTECT in works),
         ):
             self.form.setRowVisible(box, wanted)
+        self._make_room(self.work == many_files.STEPS)
         in_folder = self.where_box.currentData() == FOLDER
         self.folder_button.setVisible(in_folder)
         self.folder_button.setText(str(self.folder or self.tr("Elegir la carpeta…")))
-        nothing = work == many_files.MARKS and (self.marks is None or self.marks.empty)
+        wrong = self._wrong(works)
         self.start_button.setEnabled(
-            count > 0 and not nothing and (not in_folder or self.folder is not None)
+            count > 0 and wrong is None and (not in_folder or self.folder is not None)
         )
         self.start_button.setText(
             self.tr("Empezar con {0} archivos").format(count) if count > 1 else self.tr("Empezar")
         )
         picked = bool(self.list.selectedItems())
         self.remove_button.setEnabled(picked)
-        ordered = work == many_files.MARKS and self.continuous
+        ordered = marking and self.continuous
         self.list.setDragDropMode(
             QListWidget.DragDropMode.InternalMove if ordered else QListWidget.DragDropMode.DropOnly
         )
         for button in (self.up_button, self.down_button):
             button.setVisible(ordered)
             button.setEnabled(picked)
-        notes = [self._told] if self._told else []
+        notes = [text for text in (wrong, self._told) if text]
         if ordered and count > 1:
             notes.append(self.tr("Se numeran en este orden: arrástralos para cambiarlo."))
         if any(task.path in self.unsaved for task in self.tasks):
@@ -381,6 +487,53 @@ class ManyFilesDialog(QDialog):
             )
         self.note.setText("\n".join(notes))
         self.note.setVisible(bool(notes))
+
+    def _make_room(self, steps: bool) -> None:
+        ways = QBoxLayout.Direction
+        way = ways.LeftToRight if steps else ways.TopToBottom
+        if self.body.direction() != way:
+            self.body.setDirection(way)
+            self.setMinimumWidth(1000 if steps else 620)
+            if not steps:
+                self.resize(620, self.height())
+        self.layout().activate()
+        needed = self.layout().minimumSize().height()
+        if self.height() < needed:
+            self.resize(self.width(), needed)
+
+    def _wrong(self, works: list[str]) -> str | None:
+        """What is missing or would not come out right (None if it is fine)."""
+        if not works:
+            return self.tr("Elige una lista ya hecha o añade los pasos con «Añadir un paso».")
+        problem = {
+            many_files.PDFA_LAST: self.tr(
+                "«Guardar como PDF/A» tiene que ir después de los otros cambios: si no, lo que "
+                "se hace luego lo estropea."
+            ),
+            many_files.PASSWORD_LAST: self.tr(
+                "«Poner una contraseña» tiene que ir después de los otros cambios."
+            ),
+            many_files.PDFA_OR_PASSWORD: self.tr(
+                "Un PDF/A no puede llevar contraseña: quita uno de los dos pasos."
+            ),
+        }.get(many_files.problem_with(works))
+        if problem:
+            return problem
+        if many_files.MARKS in works:
+            choice = self.marks_choice if isinstance(self.marks_choice, dict) else {}
+            picture = choice.get("imagen") if choice.get("marca") else ""
+            if choice.get("con_imagen") and picture and not Path(str(picture)).is_file():
+                return self.tr(
+                    "La imagen de la marca de agua («{0}») ya no está donde estaba: pulsa "
+                    "«Elegir…»."
+                ).format(Path(str(picture)).name)
+            if self.marks is None or self.marks.empty:
+                return ""
+        if many_files.PROTECT in works and len(self.password_edit.text()) < MIN_LENGTH:
+            return self.tr("Escribe la contraseña: al menos {0} letras o números.").format(
+                MIN_LENGTH
+            )
+        return None
 
 
 class ManyFilesResult(QDialog):
@@ -400,7 +553,7 @@ class ManyFilesResult(QDialog):
         made = [outcome for outcome in outcomes if outcome.result == many_files.DONE]
         lines = [self.tr("Hechos {0} de {1} archivos.").format(len(made), asked)]
         saved = sum(outcome.before - outcome.after for outcome in made)
-        if options.work == many_files.COMPRESS and saved > 0:
+        if many_files.COMPRESS in options.works and saved > 0:
             lines.append(self.tr("Entre todos ocupan {0} menos.").format(compress.size_text(saved)))
         if stopped:
             lines.append(self.tr("Se paró antes de terminar; los demás no se han hecho."))
@@ -448,12 +601,23 @@ class ManyFilesResult(QDialog):
         QDesktopServices.openUrl(QUrl.fromLocalFile(str(self.folder)))
 
     def _failure(self, options: Options, outcome: Outcome) -> str:
+        if outcome.result == many_files.FAILED and outcome.failed_at:
+            return self.tr("«{0}»: no se ha podido hacer el paso «{1}».").format(
+                outcome.source.name, step_name(outcome.failed_at)
+            )
         texts = {
             many_files.PASSWORD: self.tr("tiene contraseña: ábrelo antes en el programa."),
             many_files.FAILED: self.tr("no se ha podido hacer: está dañado o no es un documento."),
             many_files.NO_WRITE: self.tr(
                 "no se puede escribir en la carpeta (no deja, o el disco está lleno)."
             ),
+            many_files.NO_FONTS: self.tr(
+                "no puede ser PDF/A: usa un tipo de letra que no lleva dentro."
+            ),
+            many_files.PROTECTED: self.tr(
+                "no puede ser PDF/A: su autor lo protegió contra cambios."
+            ),
+            many_files.ONLY_ADOBE: self.tr("es un formulario que solo abre Adobe Reader."),
             many_files.NO_TABLES: self.tr("no se ha encontrado ninguna tabla."),
             many_files.NO_PICTURES: self.tr("no lleva ninguna imagen."),
             many_files.NO_TEXT: self.tr("es un escaneado sin texto: reconócelo antes.")
@@ -465,6 +629,14 @@ class ManyFilesResult(QDialog):
                 text = self.tr("ya es un PDF.")
             elif options.work == many_files.READ:
                 text = self.tr("no tiene páginas escaneadas sin texto.")
+            elif options.work == many_files.BLANK:
+                text = self.tr("no tiene hojas en blanco.")
+            elif options.work == many_files.STEPS:
+                text = (
+                    self.tr("no había nada que cambiar: se ha copiado tal cual.")
+                    if outcome.targets
+                    else self.tr("no había nada que cambiar: no se ha hecho copia.")
+                )
             elif outcome.targets:
                 text = self.tr("ya ocupaba casi lo mínimo: se ha copiado tal cual.")
             else:
@@ -474,7 +646,8 @@ class ManyFilesResult(QDialog):
         return f"«{outcome.source.name}»: {text}" if text else ""
 
     def _numbers(self, options: Options, outcome: Outcome) -> str:
-        first, last = (str(number).zfill(options.marks.digits) for number in outcome.numbers)
+        marks = many_files.marking(options).marks
+        first, last = (str(number).zfill(marks.digits) for number in outcome.numbers)
         name = outcome.source.name
         if first == last:
             return self.tr("«{0}»: página {1}").format(name, first)
@@ -487,6 +660,15 @@ class ManyFilesResult(QDialog):
             ),
             many_files.SHORT: self.tr(
                 "no llega a la página en la que empieza: la copia va sin nada puesto."
+            ),
+            many_files.UNLOCKED: self.tr("hecho; la copia ya no pide contraseña."),
+            many_files.NO_LETTERS: self.tr(
+                "hecho, pero en lo escaneado no se han encontrado letras."
+            ),
+            many_files.NO_TABLES: self.tr("hecho, pero sin Excel: no tiene ninguna tabla."),
+            many_files.NO_PICTURES: self.tr("hecho, pero no lleva ninguna imagen que sacar."),
+            many_files.NO_TEXT: self.tr(
+                "hecho, pero sin pasarlo a otro formato: es un escaneado sin texto."
             ),
         }.get(note, self.tr("hecho, pero alguna página escaneada se ha quedado sin texto."))
         return f"«{outcome.source.name}»: {text}"

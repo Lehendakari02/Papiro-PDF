@@ -381,6 +381,7 @@ msgstr "&Nire hitzak…"
 msgid "&Mostrar la contraseña"
 msgstr "&Erakutsi pasahitza"
 
+#: app/ui/many_files_dialog.py
 #: app/ui/organize_dialogs.py
 msgid "&Mostrar lo que escribo"
 msgstr "&Erakutsi idazten dudana"
@@ -1513,6 +1514,10 @@ msgstr "Aurrekoa"
 msgid "Anterior: «{0}»\nNueva: «{1}»"
 msgstr "Aurrekoa: «{0}»\nBerria: «{1}»"
 
+#: app/ui/steps_box.py
+msgid "Antes"
+msgstr "Lehenago"
+
 #: app/ui/help_topics.py
 msgid "Antes de subir un formulario a una sede, «Preparar para enviar» lo deja fijo, limpio y del tamaño que piden."
 msgstr "Inprimaki bat egoitza batera igo aurretik, «Prestatu bidaltzeko» aukerak finko, garbi eta eskatzen duten tamainan uzten du."
@@ -1892,6 +1897,10 @@ msgstr "&Gehitu…"
 msgid "Añade al menos dos documentos."
 msgstr "Gehitu gutxienez bi dokumentu."
 
+#: app/ui/help_topics.py
+msgid "Añade los archivos o una carpeta entera, elige dónde se guardan las copias y pulsa «Empezar»."
+msgstr "Gehitu fitxategiak edo karpeta oso bat, aukeratu non gordeko diren kopiak eta sakatu «Hasi»."
+
 #: app/ui/attachments_dialog.py
 msgid "Añadido. Se guarda dentro del PDF al guardar; Deshacer lo quita."
 msgstr "Gehituta. Gordetzean PDFaren barruan gordetzen da; Desegin aukerak kentzen du."
@@ -1999,6 +2008,10 @@ msgstr "Gehitu beste PDF bateko orrialdeak edo irudiak"
 #: app/ui/everyday.py
 msgid "añadir texto; poner texto; insertar texto; meter texto; escribir en el pdf; escribir encima; cambiar letra; cambiar fuente; negrita; color de letra; tamaño de letra; poner fecha"
 msgstr "testua gehitu; testua jarri; testua txertatu; testua sartu; pdf-an idatzi; gainean idatzi; letra aldatu; letra-tipoa aldatu; lodia; letraren kolorea; letraren tamaina; data jarri"
+
+#: app/ui/steps_box.py
+msgid "Añadir un &paso"
+msgstr "Gehitu &urrats bat"
 
 #: app/ui/settings_dialog.py
 msgid "Añadir un &sello de tiempo (necesita internet)"
@@ -2134,6 +2147,10 @@ msgstr "Ezabatu forma"
 #: app/ui/pdf_view.py
 msgid "Borrar la imagen"
 msgstr "Ezabatu irudia"
+
+#: app/ui/steps_box.py
+msgid "Borrar la lista"
+msgstr "Ezabatu zerrenda"
 
 #: app/ui/pdf_view.py
 msgid "Borrar la marca"
@@ -3113,6 +3130,7 @@ msgid "Comprimir"
 msgstr "Konprimitu"
 
 #: app/ui/many_files_dialog.py
+#: app/ui/steps_box.py
 msgid "Comprimir (que ocupen menos)"
 msgstr "Konprimitu (gutxiago bete dezaten)"
 
@@ -3407,6 +3425,14 @@ msgstr "Dokumentuaren pasahitza"
 #: app/ui/organize_dialogs.py
 msgid "Contraseña nueva"
 msgstr "Pasahitz berria"
+
+#: app/ui/many_files_dialog.py
+msgid "Contraseña para las copias"
+msgstr "Kopietarako pasahitza"
+
+#: app/ui/many_files_dialog.py
+msgid "Contraseña:"
+msgstr "Pasahitza:"
 
 #: app/ui/features.py
 msgid "Convertir"
@@ -3954,6 +3980,10 @@ msgid "De:"
 msgstr "Nondik:"
 
 #: app/ui/help_topics.py
+msgid "Debajo de los pasos di cómo se hace cada uno: cuánto comprimir, qué números poner…"
+msgstr "Urratsen azpian esan nola egiten den bakoitza: zenbat konprimatu, zer zenbaki jarri…"
+
+#: app/ui/help_topics.py
 msgid "Debajo se pone la fecha de hoy (se puede quitar en el menú de Firmar)."
 msgstr "Azpian gaurko data jartzen da (Sinatu menuan ken daiteke)."
 
@@ -4177,6 +4207,10 @@ msgstr "Korritze automatikoa"
 #: app/ui/form_designer.py
 msgid "Desplegable"
 msgstr "Zabalgarria"
+
+#: app/ui/steps_box.py
+msgid "Después"
+msgstr "Geroago"
 
 #: app/ui/help_topics.py
 msgid "Después busca, subraya y copia como en cualquier documento."
@@ -5322,6 +5356,14 @@ msgstr "Aukeratu zerrendako desberdintasun bat: bi bertsioetan markatzen da eta 
 msgid "Elige una foto o un escaneado del sello de tinta de tu empresa, o su logotipo. El papel blanco se quita solo y el sello queda guardado en este ordenador para ponerlo con un clic."
 msgstr "Aukeratu zure enpresaren tinta-zigiluaren argazki edo eskaneatu bat, edo bere logotipoa. Paper zuria berez kentzen da eta zigilua ordenagailu honetan gordetzen da klik batez jartzeko."
 
+#: app/ui/steps_box.py
+msgid "Elige una lista ya hecha o añade los pasos"
+msgstr "Aukeratu egindako zerrenda bat edo gehitu urratsak"
+
+#: app/ui/many_files_dialog.py
+msgid "Elige una lista ya hecha o añade los pasos con «Añadir un paso»."
+msgstr "Aukeratu egindako zerrenda bat edo gehitu urratsak «Gehitu urrats bat» botoiarekin."
+
 #: app/ui/help_topics.py
 msgid "Elige «Capas» (en la flecha de «Miniaturas», en Leer, o en el menú Ver). Se abre la lista a la izquierda."
 msgstr "Aukeratu «Geruzak» («Koadro txikiak» botoiaren gezian, Irakurri moduan, edo Ikusi menuan). Zerrenda ezkerrean irekitzen da."
@@ -5337,6 +5379,10 @@ msgstr "Aukeratu «Tartekatu eskaneatutako aldeak» eta sakatu «Ordenatu»: aur
 #: app/ui/help_topics.py
 msgid "Elige «Los márgenes blancos» para que quede solo lo impreso, con 6 mm de papel alrededor (cámbialo en «Dejar alrededor»; 0 lo deja pegado al texto), o pon cuántos milímetros quitar de cada lado (para el borde negro de un escaneo). La próxima vez recuerda lo que elegiste."
 msgstr "Aukeratu «Marjina zuriak» inprimatutakoa bakarrik gera dadin, inguruan 6 mm-ko paperarekin (aldatu «Inguruan utzi» atalean; 0k testuari itsatsita uzten du), edo jarri alde bakoitzetik zenbat milimetro kendu (eskaneatze baten ertz beltzerako). Hurrengo aldian aukeratu zenuena gogoratzen du."
+
+#: app/ui/help_topics.py
+msgid "Elige «Varias tareas seguidas» (en Archivo, o en Organizar, en «Convertir»)."
+msgstr "Aukeratu «Hainbat zeregin jarraian» (Fitxategia menuan, edo Antolatu moduan, «Bihurtu» barruan)."
 
 #: app/ui/help_topics.py
 msgid "Elige «Varios archivos a la vez» (en Archivo, o en Organizar, en «Convertir»)."
@@ -5731,6 +5777,10 @@ msgid "En «{0}» has quitado algo hecho con otro programa que es demasiado gran
 msgstr "«{0}» dokumentuan beste programa batekin egindako zerbait kendu duzu, kopia bat gordetzeko handiegia dena. Gordetzen baduzu, Desegin aukerak ezin izango du itzuli (Fitxategia → Aurreko bertsioak atalean jarraituko du).\n\nZiur ez bazaude, gorde kopia bat."
 
 #: app/ui/many_files_dialog.py
+msgid "En «{0}» hay además {1} archivos que no son PDF. Para incluirlos, añade el paso «Pasar a PDF lo que no lo sea» y vuelve a añadir la carpeta."
+msgstr "«{0}» karpetan PDF ez diren {1} fitxategi ere badaude. Sartzeko, gehitu «Bihurtu PDF hala ez dena» urratsa eta gehitu karpeta berriro."
+
+#: app/ui/many_files_dialog.py
 msgid "En «{0}» no hay archivos para esto."
 msgstr "«{0}» karpetan ez dago honetarako fitxategirik."
 
@@ -5902,6 +5952,10 @@ msgstr "Adoberen inprimaki bat da (XFA): kopian, Adobek ere hemen ikusten duzuna
 msgid "Es un formulario de Adobe (XFA): en las copias, también Adobe mostrará lo que se ve aquí."
 msgstr "Adoberen inprimaki bat da (XFA): kopietan, Adobek ere hemen ikusten dena erakutsiko du."
 
+#: app/ui/many_files_dialog.py
+msgid "es un formulario que solo abre Adobe Reader."
+msgstr "Adobe Reader-ek bakarrik irekitzen duen formulario bat da."
+
 #: app/core/replace_text.py
 msgid "Es una foto y ahí no se lee bien: cámbialo a mano con «Editar texto»."
 msgstr "Argazki bat da eta hor ez da ondo irakurtzen: aldatu eskuz «Editatu testua» erabiliz."
@@ -5999,6 +6053,14 @@ msgstr "Eskala…"
 msgid "Escaneado"
 msgstr "Eskaneatua"
 
+#: app/ui/steps_box.py
+msgid "Escaneados a Word"
+msgstr "Eskaneatutakoak Word-era"
+
+#: app/ui/steps_box.py
+msgid "Escaneados para guardar"
+msgstr "Gordetzeko eskaneatutakoak"
+
 #: app/ui/scan_dialog.py
 msgid "Escaneando…"
 msgstr "Eskaneatzen…"
@@ -6031,6 +6093,10 @@ msgstr "Eskaneatu orriak eskanerretik edo funtzio anitzeko inprimagailutik PDF b
 msgid "escanear pdf; escanear documento; escanear a pdf; usar el escáner"
 msgstr "pdf-a eskaneatu; dokumentua eskaneatu; pdf-ra eskaneatu; eskanerra erabili"
 
+#: app/ui/help_topics.py
+msgid "Escoge una lista ya hecha, o ponle tú los pasos con «Añadir un paso». Cada uno se coloca donde mejor queda; con «Antes» y «Después», o arrastrándolo, lo cambias."
+msgstr "Aukeratu egindako zerrenda bat, edo jarri zuk urratsak «Gehitu urrats bat» botoiarekin. Bakoitza ondoen dagoen tokian jartzen da; «Lehenago» eta «Geroago» botoiekin, edo arrastatuta, aldatzen duzu."
+
 #: app/ui/field_dialog.py
 msgid "Escribe al menos una opción, una por línea."
 msgstr "Idatzi aukera bat gutxienez, bat lerro bakoitzeko."
@@ -6054,6 +6120,10 @@ msgstr "Idatzi orrialdearen gainean joango den testua…"
 #: app/ui/help_topics.py
 msgid "Escribe en la casilla «Buscar» de arriba."
 msgstr "Idatzi goiko «Bilatu» laukian."
+
+#: app/ui/many_files_dialog.py
+msgid "Escribe la contraseña: al menos {0} letras o números."
+msgstr "Idatzi pasahitza: gutxienez {0} letra edo zenbaki."
 
 #: app/ui/link_dialog.py
 msgid "Escribe la dirección de una web o de un correo."
@@ -6605,6 +6675,10 @@ msgstr "excel xlsx taula kalkulu-orria zenbakiak bankuko laburpena csv calc"
 msgid "excel xlsx tabla tablas hoja de cálculo números sumar columnas filas extracto banco libreoffice calc csv"
 msgstr "excel xlsx taula taulak kalkulu-orria zenbakiak batu zutabeak errenkadak bankuko laburpena libreoffice calc csv"
 
+#: app/ui/steps_box.py
+msgid "Expediente numerado"
+msgstr "Zenbakitutako espedientea"
+
 #: app/ui/xfa_banner.py
 msgid "Explica qué formularios son estos y cómo rellenarlos"
 msgstr "Azaltzen du zer inprimaki diren hauek eta nola bete"
@@ -6730,6 +6804,14 @@ msgstr "Data: {0} (sinatu zuen ordenagailuarena)"
 #: app/ui/prepare_dialog.py
 msgid "Fijar lo &rellenado en la página ({0} campos): ya no se podrá cambiar"
 msgstr "Finkatu &betetakoa orrialdean ({0} eremu): ezin izango da aldatu"
+
+#: app/ui/steps_box.py
+msgid "Fijar lo rellenado y las notas"
+msgstr "Finkatu betetakoa eta oharrak"
+
+#: app/ui/many_files_dialog.py
+msgid "Fijar lo rellenado y las notas en la página"
+msgstr "Finkatu betetakoa eta oharrak orrialdean"
 
 #: app/ui/prepare_dialog.py
 msgid "Fijar también las &notas, marcas, firmas y sellos ({0})"
@@ -7283,6 +7365,11 @@ msgstr "Gorde &PDF/A gisa (artxibatzeko)"
 msgid "Guardar como documento de Word"
 msgstr "Gorde Word dokumentu gisa"
 
+#: app/ui/many_files_dialog.py
+#: app/ui/steps_box.py
+msgid "Guardar como PDF/A (para archivar)"
+msgstr "Gorde PDF/A gisa (artxibatzeko)"
+
 #: app/ui/main_window.py
 msgid "Guardar como presentación de PowerPoint"
 msgstr "PowerPoint aurkezpen gisa gorde"
@@ -7358,6 +7445,14 @@ msgstr "Gorde gogokoetan"
 msgid "Guardar en una carpeta las fotos e imágenes que lleva el documento, con su calidad"
 msgstr "Dokumentuak dituen argazkiak eta irudiak karpeta batean gorde, beren kalitatearekin"
 
+#: app/ui/steps_box.py
+msgid "Guardar estos pasos con un nombre, para usarlos otro día"
+msgstr "Gorde urrats hauek izen batekin, beste egun batean erabiltzeko"
+
+#: app/ui/steps_box.py
+msgid "Guardar la &lista…"
+msgstr "Gorde &zerrenda…"
+
 #: app/ui/clean_dialog.py
 msgid "Guardar la copia"
 msgstr "Gorde kopia"
@@ -7393,6 +7488,10 @@ msgstr "Irudia gorde"
 #: app/ui/pdf_view.py
 msgid "Guardar la imagen…"
 msgstr "Irudia gorde…"
+
+#: app/ui/steps_box.py
+msgid "Guardar la lista"
+msgstr "Gorde zerrenda"
 
 #: app/ui/main_window.py
 msgid "Guardar la página como imagen"
@@ -7445,6 +7544,10 @@ msgstr "Gorde berez lanean ari naizen bitartean"
 msgid "Guardar solo y qué hacer al cerrar"
 msgstr "Berez gordetzea eta zer egin ixtean"
 
+#: app/ui/steps_box.py
+msgid "Guardar también el PDF"
+msgstr "Gorde PDFa ere"
+
 #: app/ui/attachments_dialog.py
 msgid "Guardar todos los archivos en una carpeta"
 msgstr "Gorde fitxategi guztiak karpeta batean"
@@ -7491,6 +7594,14 @@ msgstr "Aurrekotik berrira aldatu da"
 msgid "Ha ocurrido un error"
 msgstr "Errore bat gertatu da"
 
+#: app/ui/steps_box.py
+msgid "Hacer este paso antes"
+msgstr "Egin urrats hau lehenago"
+
+#: app/ui/steps_box.py
+msgid "Hacer este paso después"
+msgstr "Egin urrats hau geroago"
+
 #: app/ui/everyday.py
 msgid "hacer formulario; pdf rellenable; hacer pdf rellenable; poner casillas; campo para escribir; formulario editable"
 msgstr "formularioa egin; pdf betegarria; pdf betegarria egin; laukiak jarri; idazteko eremua; formulario editagarria"
@@ -7498,6 +7609,15 @@ msgstr "formularioa egin; pdf betegarria; pdf betegarria egin; laukiak jarri; id
 #: app/ui/everyday.py
 msgid "hacer resumen; sacar lo subrayado; copiar lo subrayado; imprimir solo lo subrayado; exportar notas"
 msgstr "laburpena egin; azpimarratutakoa atera; azpimarratutakoa kopiatu; azpimarratutakoa bakarrik inprimatu; oharrak esportatu"
+
+#: app/ui/everyday.py
+msgid "hacer varias cosas a la vez; hacer siempre lo mismo; reconocer y comprimir una carpeta; automatizar tareas; guardar una lista de tareas; hacer todo de una vez"
+msgstr "hainbat gauza batera egin; beti gauza bera egin; karpeta bat ezagutu eta konprimatu; zereginak automatizatu; zeregin-zerrenda bat gorde; dena batera egin"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Hacer varias cosas de una vez con un archivo o con una carpeta entera: reconocer, numerar, comprimir…"
+msgstr "Egin hainbat gauza batera fitxategi batekin edo karpeta oso batekin: ezagutu, zenbakitu, konprimatu…"
 
 #: app/ui/library_window.py
 msgid "Has llegado a la página {0} de {1}"
@@ -7683,6 +7803,22 @@ msgstr "eginda, baina eskaneatutako orriren bat testurik gabe geratu da."
 msgid "hecho, pero en la copia su firma con certificado ya no vale."
 msgstr "eginda, baina kopian ziurtagiriarekin egindako sinadurak ez du balio."
 
+#: app/ui/many_files_dialog.py
+msgid "hecho, pero en lo escaneado no se han encontrado letras."
+msgstr "eginda, baina eskaneatutakoan ez da letrarik aurkitu."
+
+#: app/ui/many_files_dialog.py
+msgid "hecho, pero no lleva ninguna imagen que sacar."
+msgstr "eginda, baina ez du ateratzeko irudirik."
+
+#: app/ui/many_files_dialog.py
+msgid "hecho, pero sin Excel: no tiene ninguna tabla."
+msgstr "eginda, baina Excel gabe: ez du taularik."
+
+#: app/ui/many_files_dialog.py
+msgid "hecho, pero sin pasarlo a otro formato: es un escaneado sin texto."
+msgstr "eginda, baina beste formatu batera pasatu gabe: testurik gabeko eskaneatua da."
+
 #: app/ui/settings_dialog.py
 msgid "Hecho. Ahora, clic derecho en un PDF → Abrir con → Elegir otra aplicación → Papiro PDF → Siempre."
 msgstr "Eginda. Orain, eskuineko klik PDF batean → Ireki honekin → Aukeratu beste aplikazio bat → Papiro PDF → Beti."
@@ -7702,6 +7838,10 @@ msgstr "Eginda. Jarri hurrengo orria eta sakatu «Eskaneatu beste orri bat», ed
 #: app/ui/scan_dialog.py
 msgid "Hecho: {0} páginas."
 msgstr "Eginda: {0} orrialde."
+
+#: app/ui/many_files_dialog.py
+msgid "hecho; la copia ya no pide contraseña."
+msgstr "eginda; kopiak ez du jada pasahitzik eskatzen."
 
 #: app/ui/many_files_dialog.py
 msgid "Hechos {0} de {1} archivos."
@@ -8132,6 +8272,10 @@ msgstr "«Oharrekin» laukiak erabakitzen du zure azpimarrak eta oharrak ateratz
 msgid "La comprobación se hace en este ordenador, sin internet, y no mira si el certificado se ha anulado. Para la comprobación oficial, sube el documento a VALIDe (valide.redsara.es)."
 msgstr "Egiaztapena ordenagailu honetan egiten da, internetik gabe, eta ez du begiratzen ziurtagiria baliogabetu den. Egiaztapen ofizialerako, igo dokumentua VALIDe-ra (valide.redsara.es)."
 
+#: app/ui/help_topics.py
+msgid "La contraseña no se guarda con la lista: se escribe cada vez."
+msgstr "Pasahitza ez da zerrendarekin gordetzen: aldiro idazten da."
+
 #: app/ui/password_dialog.py
 msgid "La contraseña no se guarda: se pedirá cada vez que lo abras."
 msgstr "Pasahitza ez da gordetzen: irekitzen duzun bakoitzean eskatuko da."
@@ -8227,6 +8371,10 @@ msgstr "Arkatzaren borragomak, edo bere botoiak, ezabatzen dute tresnaz aldatu g
 #: app/ui/help_topics.py
 msgid "La goma del lápiz, o su botón, borran."
 msgstr "Arkatzaren borragomak, edo bere botoiak, ezabatzen dute."
+
+#: app/ui/many_files_dialog.py
+msgid "La imagen de la marca de agua («{0}») ya no está donde estaba: pulsa «Elegir…»."
+msgstr "Ur-markaren irudia («{0}») ez dago jada zegoen tokian: sakatu «Aukeratu…»."
 
 #: app/ui/help_topics.py
 msgid "La imagen sale en la página que ves: arrástrala a su sitio y tira de una esquina para cambiar el tamaño."
@@ -8810,8 +8958,21 @@ msgid "Lista de todos tus subrayados, notas y dibujos; por colores, y salta a ca
 msgstr "Zure azpimarra, ohar eta marrazki guztien zerrenda; koloreka, eta bakoitzera salto egiten du"
 
 #: app/ui/help_topics.py
+msgid "lista pasos macro acción automatizar repetir lote carpeta reconocer numerar comprimir contraseña pdf/a word hojas en blanco datos ocultos"
+msgstr "zerrenda urratsak makroa ekintza automatizatu errepikatu sorta karpeta ezagutu zenbakitu konprimatu pasahitza pdf/a word orri zuriak datu ezkutuak"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "lista pasos tareas seguidas automatizar automático repetir macro acción carpeta lote reconocer numerar comprimir contraseña word"
+msgstr "zerrenda urratsak zereginak jarraian automatizatu automatikoa errepikatu makroa ekintza karpeta sorta ezagutu zenbakitu konprimatu pasahitza word"
+
+#: app/ui/help_topics.py
 msgid "lista subrayados notas filtrar color"
 msgstr "zerrenda azpimarrak oharrak iragazi kolore"
+
+#: app/ui/steps_box.py
+msgid "Listas de tareas"
+msgstr "Zeregin-zerrendak"
 
 #: app/ui/help_topics.py
 msgid "Listas: el botón de puntos o el de números pone uno delante de cada línea que separes con Intro. En una lista que ya está, Intro añade otro punto y los números de debajo se corrigen solos, también al quitar uno."
@@ -8820,6 +8981,10 @@ msgstr "Zerrendak: puntuen edo zenbakien botoiak bat jartzen du Sartu teklarekin
 #: app/ui/main_window.py
 msgid "Listo para enviar: «{0}» ({1})."
 msgstr "Bidaltzeko prest: «{0}» ({1})."
+
+#: app/ui/steps_box.py
+msgid "Listos para enviar"
+msgstr "Bidaltzeko prest"
 
 #: app/ui/help_topics.py
 msgid "llamada bocadillo señalar indicar apuntar flecha comentario recuadro globo"
@@ -9090,6 +9255,10 @@ msgstr "1etik 9ra arteko zenbakiek gogokoak hartzen dituzte beren ordenan."
 #: app/ui/help_topics.py
 msgid "Los números empiezan otra vez en el 1 cada año, salvo que quites esa marca."
 msgstr "Zenbakiak berriro 1etik hasten dira urtero, marka hori kentzen ez baduzu."
+
+#: app/ui/help_topics.py
+msgid "Los originales no se tocan nunca. De cada uno sale una copia con todo hecho, no una por cada paso."
+msgstr "Jatorrizkoak ez dira inoiz ukitzen. Bakoitzetik kopia bat ateratzen da dena eginda, ez urrats bakoitzeko bat."
 
 #: app/ui/help_topics.py
 msgid "Los originales no se tocan nunca. Si un nombre ya existe, la copia lleva un «(2)»."
@@ -9815,6 +9984,14 @@ msgstr "ez gorde galdua nahi gabe baztertuak"
 msgid "no guardar sin querer perdido"
 msgstr "ez gorde nahi gabe galdua"
 
+#: app/ui/many_files_dialog.py
+msgid "no había nada que cambiar: no se ha hecho copia."
+msgstr "ez zegoen ezer aldatzeko: ez da kopiarik egin."
+
+#: app/ui/many_files_dialog.py
+msgid "no había nada que cambiar: se ha copiado tal cual."
+msgstr "ez zegoen ezer aldatzeko: dagoen bezala kopiatu da."
+
 #: app/ui/search_panel.py
 msgid "No hace falta poner tildes ni mayúsculas. Intro o flecha abajo: siguiente resultado. Flecha arriba: el anterior."
 msgstr "Ez da azenturik ez maiuskularik jarri behar. Sartu edo behera gezia: hurrengo emaitza. Gora gezia: aurrekoa."
@@ -9958,6 +10135,14 @@ msgstr "Ez duzu egiten ari zinena galtzen."
 #: app/ui/ocr_banner.py
 msgid "No preguntar más en este documento"
 msgstr "Ez galdetu gehiago dokumentu honetan"
+
+#: app/ui/many_files_dialog.py
+msgid "no puede ser PDF/A: su autor lo protegió contra cambios."
+msgstr "ezin da PDF/A izan: egileak aldaketen aurka babestu zuen."
+
+#: app/ui/many_files_dialog.py
+msgid "no puede ser PDF/A: usa un tipo de letra que no lleva dentro."
+msgstr "ezin da PDF/A izan: barruan ez daraman letra-mota bat erabiltzen du."
 
 #: app/ui/form_data_work.py
 msgid "No queda sitio en el disco para guardar «{0}»."
@@ -10324,6 +10509,10 @@ msgid "No tiene anotaciones tuyas: la copia saldrá igual que el documento."
 msgstr "Ez du zure oharrik: kopia dokumentuaren berdina aterako da."
 
 #: app/ui/many_files_dialog.py
+msgid "no tiene hojas en blanco."
+msgstr "ez du orri zuririk."
+
+#: app/ui/many_files_dialog.py
 msgid "no tiene páginas escaneadas sin texto."
 msgstr "ez du testurik gabeko orri eskaneaturik."
 
@@ -10364,6 +10553,10 @@ msgstr "Fitxategi bakoitzaren izena:"
 #: app/ui/main_window.py
 msgid "Nombre de la favorita"
 msgstr "Gogokoaren izena"
+
+#: app/ui/steps_box.py
+msgid "Nombre de la lista:"
+msgstr "Zerrendaren izena:"
 
 #: app/ui/main_window.py
 msgid "Nombre de la medida"
@@ -10497,6 +10690,10 @@ msgstr "zenbakitu zenbaki orrialde orrialdekatu goiburu orri-oin ur-marka kopia 
 #: app/ui/help_topics.py
 msgid "numerar número de página paginar encabezado pie de página cabecera marca de agua copia borrador confidencial original anulado sello fondo logotipo imagen membrete color expediente foliar"
 msgstr "zenbakitu orrialde-zenbaki orrialdekatu goiburu orri-oin ur-marka kopia zirriborro konfidentzial jatorrizko baliogabetua zigilu hondo logotipo irudi goiburudun kolore espediente foliatu"
+
+#: app/ui/steps_box.py
+msgid "Numerar o poner una marca de agua"
+msgstr "Zenbakitu edo jarri ur-marka"
 
 #: app/ui/everyday.py
 msgid "numerar páginas; poner número de página; poner encabezado; poner pie de página; poner marca de agua; quitar marca de agua; poner mi logo en todas las páginas; papel con membrete; cambiar el color del fondo; foliar un expediente; numerar varios documentos seguidos"
@@ -11187,14 +11384,20 @@ msgstr "Pasatu marrazki, marka edo ohar baten gainetik ezabatzeko (Esc: utzi)."
 msgid "Pasar a PDF (Word, Excel, fotos…)"
 msgstr "PDF bihurtu (Word, Excel, argazkiak…)"
 
+#: app/ui/steps_box.py
+msgid "Pasar a PDF lo que no lo sea"
+msgstr "Bihurtu PDF hala ez dena"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
 #: app/ui/many_files_dialog.py
+#: app/ui/steps_box.py
 msgid "Pasar a PowerPoint"
 msgstr "PowerPoint-era pasatu"
 
 #: app/ui/many_files_dialog.py
+#: app/ui/steps_box.py
 msgid "Pasar a texto"
 msgstr "Testu bihurtu"
 
@@ -11202,14 +11405,21 @@ msgstr "Testu bihurtu"
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
 #: app/ui/many_files_dialog.py
+#: app/ui/steps_box.py
 msgid "Pasar a Word"
 msgstr "Word-era pasatu"
 
+#: app/ui/help_topics.py
+msgid "Pasar a Word, Excel, imágenes… saca otro archivo tal como está el documento en ese momento. Si no quieres además el PDF, quita «Guardar también el PDF»."
+msgstr "Word, Excel, irudi… bihurtzeak beste fitxategi bat ateratzen du, dokumentua une horretan dagoen bezala. PDFa ere nahi ez baduzu, kendu «Gorde PDFa ere»."
+
 #: app/ui/many_files_dialog.py
+#: app/ui/steps_box.py
 msgid "Pasar las páginas a imágenes"
 msgstr "Orriak irudi bihurtu"
 
 #: app/ui/many_files_dialog.py
+#: app/ui/steps_box.py
 msgid "Pasar las tablas a Excel"
 msgstr "Taulak Excelera pasatu"
 
@@ -11222,6 +11432,18 @@ msgstr "pasatu mugitu beste dokumentu fitxa"
 #: app/ui/main_window.py
 msgid "Pasar tablas a Excel"
 msgstr "Taulak Excel-era pasatu"
+
+#: app/ui/main_window.py
+msgid "Paso {0} de {1}: {2}"
+msgstr "{0}/{1}. urratsa: {2}"
+
+#: app/ui/steps_box.py
+msgid "Pasos, en orden"
+msgstr "Urratsak, ordenean"
+
+#: app/ui/many_files_dialog.py
+msgid "Pasos:"
+msgstr "Urratsak:"
 
 #: app/ui/read_aloud.py
 msgid "Pausar"
@@ -11531,6 +11753,11 @@ msgstr "Jarri &hondoaren kolore bat orrialdeetan"
 #: app/ui/page_marks_dialog.py
 msgid "Poner una &marca de agua"
 msgstr "Jarri &ur-marka bat"
+
+#: app/ui/many_files_dialog.py
+#: app/ui/steps_box.py
+msgid "Poner una contraseña"
+msgstr "Jarri pasahitza"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -12586,6 +12813,10 @@ msgstr "Kendu hondo zuria"
 msgid "Quitar el fondo blanco de la imagen"
 msgstr "Kendu irudiaren hondo zuria"
 
+#: app/ui/steps_box.py
+msgid "Quitar el paso"
+msgstr "Kendu urratsa"
+
 #: app/ui/paragraph_editor.py
 msgid "Quitar el párrafo de la página"
 msgstr "Kendu paragrafoa orrialdetik"
@@ -12632,9 +12863,19 @@ msgstr "Kendu oharra orrialdetik"
 msgid "Quitar las caras en bla&nco"
 msgstr "Kendu alde &zuriak"
 
+#: app/ui/many_files_dialog.py
+#: app/ui/steps_box.py
+msgid "Quitar las hojas en blanco"
+msgstr "Kendu orri zuriak"
+
 #: app/ui/prepare_dialog.py
 msgid "Quitar los &datos ocultos"
 msgstr "Kendu &datu ezkutuak"
+
+#: app/ui/many_files_dialog.py
+#: app/ui/steps_box.py
+msgid "Quitar los datos ocultos (autor, fechas…)"
+msgstr "Kendu datu ezkutuak (egilea, datak…)"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -12814,6 +13055,7 @@ msgid "Reconocer de nuevo"
 msgstr "Ezagutu berriro"
 
 #: app/ui/many_files_dialog.py
+#: app/ui/steps_box.py
 msgid "Reconocer el texto de los escaneados"
 msgstr "Eskaneatutakoen testua ezagutu"
 
@@ -13262,6 +13504,7 @@ msgid "sacar fotos de un pdf; sacar las fotos; extraer imágenes; guardar una fo
 msgstr "pdf bateko argazkiak atera; argazkiak atera; irudiak erauzi; pdfko argazki bat gorde; irudiak gorde; pdfko argazki bat kopiatu; argazkiak berreskuratu"
 
 #: app/ui/many_files_dialog.py
+#: app/ui/steps_box.py
 msgid "Sacar las fotos e imágenes que llevan dentro"
 msgstr "Barruan dituzten argazkiak eta irudiak atera"
 
@@ -13911,6 +14154,10 @@ msgid "Si eliges «Ahora no», se conservan {0} en Archivo → Recuperar cambios
 msgstr "«Orain ez» aukeratzen baduzu, {0} gordetzen dira Fitxategia → Berreskuratu baztertutako aldaketak atalean."
 
 #: app/ui/help_topics.py
+msgid "Si en la carpeta hay también Word o fotos, añade el paso «Pasar a PDF lo que no lo sea»."
+msgstr "Karpetan Word edo argazkiak ere badaude, gehitu «Bihurtu PDF hala ez dena» urratsa."
+
+#: app/ui/help_topics.py
 msgid "Si escribes algo que no es una cantidad o una fecha, el campo se queda como estaba y abajo se explica qué va en él."
 msgstr "Kopurua edo data ez den zerbait idazten baduzu, eremua zegoen bezala geratzen da eta behean azaltzen da zer doan bertan."
 
@@ -14077,6 +14324,10 @@ msgstr "Eskaneatu batek beste programa bateko testu txarra badakar, erabili «Ez
 #: app/ui/help_topics.py
 msgid "Si un formulario sale en blanco o solo dice «Please wait…», está hecho con Adobe LiveCycle (se llaman formularios XFA). Te lo avisa una franja arriba."
 msgstr "Inprimaki bat zuri ateratzen bada edo «Please wait…» bakarrik esaten badu, Adobe LiveCycle-rekin egina dago (XFA inprimakiak deitzen dira). Goiko marra batek abisatzen dizu."
+
+#: app/ui/help_topics.py
+msgid "Si un paso no se puede hacer con un documento, no se guarda nada de ese a medias; al final se dice cuál fue y los demás siguen."
+msgstr "Urrats bat dokumentu batekin ezin bada egin, ez da haren ezer erdizka gordetzen; amaieran zein izan den esaten da eta besteek aurrera jarraitzen dute."
 
 #: app/ui/help_topics.py
 msgid "Si una firma cierra el documento, también se dice."
@@ -14614,8 +14865,8 @@ msgid "También puedes arrastrar uno o varios PDF a la ventana: cada uno se abre
 msgstr "PDF bat edo batzuk leihora arrastatu ditzakezu ere: bakoitza bere fitxan irekitzen da."
 
 #: app/ui/help_topics.py
-msgid "También puedes numerar las páginas de todos o ponerles una marca de agua: con «Elegir…» dices qué poner."
-msgstr "Guztien orrialdeak zenbakitu edo ur-marka bat jar diezaiekezu ere: «Aukeratu…» sakatuta esaten duzu zer jarri."
+msgid "También puedes numerar las páginas de todos o ponerles una marca de agua: con «Elegir…» dices qué poner. O quitar las hojas en blanco y los datos ocultos, fijar lo rellenado, hacer un PDF/A o poner una contraseña."
+msgstr "Denen orrialdeak zenbakitu edo ur-marka bat ere jar diezaiekezu: «Aukeratu…» botoiarekin esaten duzu zer jarri. Edo orri zuriak eta datu ezkutuak kendu, betetakoa finkatu, PDF/A bat egin edo pasahitza jarri."
 
 #: app/ui/help_topics.py
 msgid "También puedes pegar una captura de pantalla o una foto copiada (botón derecho → «Pegar aquí»), o arrastrar el archivo hasta la página."
@@ -15269,6 +15520,10 @@ msgstr "PDF bete bat Excel taula bateko errenkada bakoitzeko: gutunak, formulari
 msgid "Un PDF/A no puede llevar archivos adjuntos."
 msgstr "PDF/A batek ezin du fitxategi erantsirik eraman."
 
+#: app/ui/many_files_dialog.py
+msgid "Un PDF/A no puede llevar contraseña: quita uno de los dos pasos."
+msgstr "PDF/A batek ezin du pasahitzik izan: kendu bi urratsetako bat."
+
 #: app/ui/help_topics.py
 msgid "Un plano A2 sale en cuatro hojas A4 un poco más pequeño, por los márgenes de la impresora. Para medir sobre el papel, elige «El tamaño real del documento»."
 msgstr "A2 plano bat lau A4 orritan ateratzen da, pixka bat txikiago, inprimagailuaren marjinengatik. Paperaren gainean neurtzeko, aukeratu «Dokumentuaren benetako tamaina»."
@@ -15549,6 +15804,16 @@ msgstr "Balioa markatzean"
 #: app/ui/print_dialog.py
 msgid "Varias páginas en cada cara del papel, más pequeñas. «Folleto» pone dos por cara en el orden justo para doblar las hojas como un libro. «Póster» hace lo contrario: reparte una página grande en varias hojas para pegarlas"
 msgstr "Hainbat orrialde paperaren alde bakoitzean, txikiago. «Liburuxka» aukerak bi jartzen ditu alde bakoitzeko, orriak liburu bat bezala tolesteko ordena egokian. «Posterra» aukerak alderantziz egiten du: orrialde handi bat hainbat orritan banatzen du, itsasteko"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+#: app/ui/steps_box.py
+msgid "Varias tareas seguidas"
+msgstr "Hainbat zeregin jarraian"
+
+#: app/ui/many_files_dialog.py
+msgid "Varias tareas seguidas (una lista de pasos)"
+msgstr "Hainbat zeregin jarraian (urratsen zerrenda)"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -16041,6 +16306,10 @@ msgstr "Gogokoetan zegoen jada: {0}."
 msgid "Ya hay otro campo que se llama «{name}». Elige otro nombre."
 msgstr "Badago «{name}» izeneko beste eremu bat. Aukeratu beste izen bat."
 
+#: app/ui/steps_box.py
+msgid "Ya hay una lista que se llama «{0}». ¿Cambiarla por esta?"
+msgstr "Badago «{0}» izeneko zerrenda bat. Honekin ordeztu?"
+
 #: app/ui/many_files_dialog.py
 msgid "ya ocupa casi lo mínimo: no se ha hecho copia."
 msgstr "ia gutxienekoa betetzen du: ez da kopiarik egin."
@@ -16132,6 +16401,7 @@ msgstr "{0} (ondoan)"
 msgid "{0} (comprimido)"
 msgstr "{0} (konprimatua)"
 
+#: app/core/many_files.py
 #: app/ui/main_window.py
 msgid "{0} (con contraseña)"
 msgstr "{0} (pasahitzarekin)"
@@ -16144,6 +16414,14 @@ msgstr "{0} (markarekin)"
 msgid "{0} (con texto)"
 msgstr "{0} (testuarekin)"
 
+#: app/core/many_files.py
+msgid "{0} (fijado)"
+msgstr "{0} (finkatua)"
+
+#: app/core/many_files.py
+msgid "{0} (listo)"
+msgstr "{0} (prest)"
+
 #: app/ui/properties_dialog.py
 msgid "{0} (no todas iguales)"
 msgstr "{0} (ez guztiak berdinak)"
@@ -16151,6 +16429,10 @@ msgstr "{0} (ez guztiak berdinak)"
 #: app/core/many_files.py
 msgid "{0} (numerado)"
 msgstr "{0} (zenbakitua)"
+
+#: app/core/many_files.py
+msgid "{0} (PDF-A)"
+msgstr "{0} (PDF-A)"
 
 #: app/ui/main_window.py
 msgid "{0} (protegido)"
@@ -16163,6 +16445,14 @@ msgstr "{0} ({1}. orrialdea)"
 #: app/ui/main_window.py
 msgid "{0} (sin contraseña)"
 msgstr "{0} (pasahitzik gabe)"
+
+#: app/core/many_files.py
+msgid "{0} (sin datos ocultos)"
+msgstr "{0} (datu ezkuturik gabe)"
+
+#: app/core/many_files.py
+msgid "{0} (sin hojas en blanco)"
+msgstr "{0} (orri zuririk gabe)"
 
 #: app/ui/main_window.py
 msgid "{0} (todavía no disponible)"
@@ -16517,6 +16807,10 @@ msgstr "«Eskaneatu» aukerak elikagailuko orri guztiak bilaketak egin daitezkee
 msgid "«Folleto» pone dos páginas por cara en el orden justo: dobla las hojas por la mitad, grápalas y se leen como un libro. Se imprime por las dos caras; si tu impresora no puede, elige en «Cuáles» «Solo las caras de delante», da la vuelta al montón de hojas y luego «Solo las de detrás»."
 msgstr "«Liburuxka» aukerak bi orrialde jartzen ditu alde bakoitzeko ordena egokian: tolestu orriak erditik, grapatu eta liburu bat bezala irakurtzen dira. Bi aldeetatik inprimatzen da; zure inprimagailuak ezin badu, aukeratu «Horietako zeintzuk» atalean «Aurreko aldeak bakarrik», eman buelta orri-multzoari eta gero «Atzekoak bakarrik»."
 
+#: app/ui/many_files_dialog.py
+msgid "«Guardar como PDF/A» tiene que ir después de los otros cambios: si no, lo que se hace luego lo estropea."
+msgstr "«Gorde PDF/A gisa» beste aldaketen ondoren joan behar da: bestela, gero egiten denak hondatzen du."
+
 #: app/ui/help_topics.py
 msgid "«Guardar solo mientras trabajo» guarda tras un rato sin editar."
 msgstr "«Gorde berez lanean ari naizen bitartean» aukerak editatu gabeko denbora tarte baten ondoren gordetzen du."
@@ -16572,6 +16866,10 @@ msgstr "«Word-era pasatu» aukerak PDF bat Word dokumentu bihurtzen du, zure gu
 #: app/ui/help_topics.py
 msgid "«Pasar tablas a Excel» saca las tablas de un PDF con sus números listos para sumar."
 msgstr "«Taulak Excel-era pasatu» aukerak PDF baten taulak ateratzen ditu, zenbakiak batzeko prest."
+
+#: app/ui/many_files_dialog.py
+msgid "«Poner una contraseña» tiene que ir después de los otros cambios."
+msgstr "«Jarri pasahitza» beste aldaketen ondoren joan behar da."
 
 #: app/ui/help_topics.py
 msgid "«Probar» deja de crear y te deja rellenarlo para ver cómo queda; vuelve con «Crear formulario»."
@@ -16810,6 +17108,10 @@ msgid "«{0}»: el formulario no deja cambiar este campo."
 msgstr "«{0}»: formularioak ez du eremu hau aldatzen uzten."
 
 #: app/ui/many_files_dialog.py
+msgid "«{0}»: no se ha podido hacer el paso «{1}»."
+msgstr "«{0}»: ezin izan da «{1}» urratsa egin."
+
+#: app/ui/many_files_dialog.py
 msgid "«{0}»: página {1}"
 msgstr "«{0}»: {1}. orrialdea"
 
@@ -16853,6 +17155,10 @@ msgstr "· «{0}»: pasahitza du (ireki lehenago programan)."
 msgid "¿A dónde lleva «{0}»?"
 msgstr "Nora darama «{0}» estekak?"
 
+#: app/ui/steps_box.py
+msgid "¿Borrar la lista «{0}»?"
+msgstr "«{0}» zerrenda ezabatu?"
+
 #: app/ui/mail_dialog.py
 msgid "¿Con qué correo escribes?"
 msgstr "Zein postarekin idazten duzu?"
@@ -16884,6 +17190,14 @@ msgstr "Formulario bera 20 bezerorentzat? «Bete seriean» aukerak PDF bat atera
 #: app/ui/main_window.py
 msgid "¿Eliminar {0} de «{1}»?\n\nEl archivo no cambia hasta que guardes, y Deshacer (Ctrl+Z) lo deja como estaba, incluso después de guardar."
 msgstr "«{1}» dokumentutik {0} ezabatu?\n\nFitxategia ez da aldatzen gorde arte, eta Desegin (Ctrl+Z) aukerak lehen bezala uzten du, gorde ondoren ere bai."
+
+#: app/ui/help_topics.py
+msgid "¿Haces siempre lo mismo con lo que escaneas? En «Varias tareas seguidas» guardas los pasos en una lista y los haces todos de una vez."
+msgstr "Beti gauza bera egiten duzu eskaneatzen duzunarekin? «Hainbat zeregin jarraian» aukeran urratsak zerrenda batean gorde eta denak batera egiten dituzu."
+
+#: app/ui/help_topics.py
+msgid "¿Lo vas a repetir? «Guardar la lista…» la guarda con el nombre que quieras y otro día la eliges arriba."
+msgstr "Errepikatuko duzu? «Gorde zerrenda…» botoiak nahi duzun izenarekin gordetzen du, eta beste egun batean goian aukeratzen duzu."
 
 #: app/ui/help_topics.py
 msgid "¿Papeles de una empresa? En «Editar mis datos» pulsa «Añadir empresa» y escribe la razón social, el CIF, el domicilio fiscal, el IBAN y el representante. Puedes tener varias: la tuya y otra que gestiones."
@@ -16968,6 +17282,10 @@ msgstr "Kopia bat entregatzeko? «Zenbakiak eta ur-marka» aukerak orrialdeak ze
 #: app/ui/help_topics.py
 msgid "¿Una factura electrónica en PDF? «Adjuntos» te enseña el XML que lleva dentro y lo guarda en una carpeta."
 msgstr "Faktura elektroniko bat PDFan? «Eranskinak» atalak barruan daraman XMLa erakusten dizu eta karpeta batean gordetzen du."
+
+#: app/ui/help_topics.py
+msgid "¿Varias de estas cosas con los mismos archivos? Elige «Varias tareas seguidas»."
+msgstr "Gauza hauetako bat baino gehiago fitxategi berekin? Aukeratu «Hainbat zeregin jarraian»."
 
 #: app/ui/help_topics.py
 msgid "¿Vas a pasar un documento? «Copia sin anotaciones» lo guarda limpio, sin tus subrayados ni notas, y el tuyo no cambia."
