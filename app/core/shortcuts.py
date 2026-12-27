@@ -65,6 +65,9 @@ DEFAULTS: dict[str, tuple[str, ...]] = {
     "zoom_out": ("Ctrl+-",),
     "read_aloud": ("Ctrl+Shift+U",),  # as in Edge
     "read_aloud_pause": ("Ctrl+Shift+Space",),
+    "only_text": ("F9",),  # as in Edge
+    "auto_scroll": ("Ctrl+Shift+H",),  # as in Acrobat
+    "word_count": ("Ctrl+Shift+G",),  # as in Word
     "search": ("Ctrl+F",),
     "replace": ("Ctrl+H",),
     "finder": ("Ctrl+K",),

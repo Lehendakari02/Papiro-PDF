@@ -91,8 +91,11 @@ def is_said(passage: Passage) -> bool:
 class Script:
     """The paragraphs of a document, as they are read aloud."""
 
-    def __init__(self, count: int, height_of: Callable[[int], float]) -> None:
+    def __init__(
+        self, count: int, height_of: Callable[[int], float], kept: int = KEPT_AROUND
+    ) -> None:
         self.count = count
+        self._kept = kept
         self._height_of = height_of
         self._texts: dict[int, PageText] = {}
         self._own: dict[int, list[Passage]] = {}
@@ -107,7 +110,7 @@ class Script:
         if self._texts.get(page) is text:
             return
         self._texts[page] = text
-        for far in [kept for kept in self._texts if abs(kept - page) > KEPT_AROUND]:
+        for far in [kept for kept in self._texts if abs(kept - page) > self._kept]:
             del self._texts[far]
         self._forget_made(page)
 
@@ -143,6 +146,7 @@ class Script:
             self._own[page] = reading_order.passages(
                 self._texts[page], page, self._height_of(page), others
             )
+            reading_order.mark_headings(self._own[page])
         return self._own[page]
 
     def _taken_back(self, page: int) -> bool:
@@ -214,6 +218,10 @@ class Script:
         """The pages that are read."""
         return sorted(self.only) if self.only else range(self.count)
 
+    def letters(self, page: int) -> PageText | None:
+        """The letters of a page, if they have come."""
+        return self._texts.get(page)
+
     def letters_in(self, page: int) -> int | None:
         """How many letters a page has (None: not known yet)."""
         text = self._texts.get(page)
@@ -239,9 +247,9 @@ class Script:
         _distance, number, offset, passage = best
         return Place(page, number, sentence_at(passage.text, offset)[0])
 
-    def at_height(self, page: int, top: float) -> Place | None:
+    def at_height(self, page: int, top: float, sentence: bool = True) -> Place | None:
         """Where to begin when the page is seen from ``top`` (in points)
-        downwards: the sentence of the first line that is seen whole."""
+        downwards: the first line that is seen whole, or the ``sentence`` of it."""
         text = self._texts.get(page)
         found = self.paragraphs(page)
         if text is None or not found:
@@ -251,7 +259,8 @@ class Script:
                 if passage.pages[offset] != page or passage.text[offset] == " ":
                     continue
                 if text.box(letter)[1] >= top - 1:
-                    return Place(page, number, sentence_at(passage.text, offset)[0])
+                    start = sentence_at(passage.text, offset)[0] if sentence else offset
+                    return Place(page, number, start)
         return None
 
 

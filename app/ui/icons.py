@@ -65,6 +65,14 @@ ICONS: dict[str, str] = {
         '<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5'
         'C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/>'
     ),
+    "only_text": (
+        '<path d="M4 7V5h9v2M8.5 5v14M6.5 19h4"/><path d="M15 10h5.5M15 14h5.5M15 18h5.5"/>'
+    ),
+    "auto_scroll": ('<path d="M5 3.5h14M5 7.5h14"/><path d="M12 11v9.5M8 16.5l4 4 4-4"/>'),
+    "word_count": (
+        '<path d="M4 5h16M4 9.5h10"/><path d="M8.5 13.5L7 20.5M13.5 13.5L12 20.5'
+        'M5.5 15.7h10M5 18.4h10"/>'
+    ),
     "fullscreen": '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
     "go_to_page": (
         '<path d="M6.5 3.5h7l4 4v13h-11z"/><path d="M9.5 14h5M12.5 11.5l2.5 2.5-2.5 2.5"/>'

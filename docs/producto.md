@@ -111,6 +111,12 @@ solo, siempre) y **cambiar el PDF** (lo decide el usuario). Decidido el 12/11/20
   - Opciones para palabra completa o coincidencia exacta.
 - Seleccionar y copiar texto.
 - Modo oscuro y modo lectura (tono sepia/cálido para leer muchas horas).
+- **Leer en voz alta** (V.4, decidido por Julen el 27/12/2026): con las voces del ordenador, sin
+  internet; se ve la frase y la palabra que se oye. Lee por columnas y se salta cabeceras, pies y
+  números de página.
+- **Ver solo el texto** (V.15): letra grande en una sola columna, con los colores de lectura; lo que
+  se subraya ahí queda en el PDF. **Desplazamiento automático**, con velocidad y pausa. **Contar
+  palabras** de lo seleccionado, de la página y del documento.
 - Archivos recientes. Imprimir.
 - **Instalador** y **versión portátil** (funciona sin instalar, por ejemplo en el
   ordenador del trabajo). La versión portátil guarda ajustes, diario y versiones
