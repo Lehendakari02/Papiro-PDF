@@ -29,7 +29,7 @@ from multiprocessing.connection import Connection
 from pathlib import Path
 from weakref import WeakSet
 
-from app.core import attachments, computer, layers
+from app.core import attachments, computer, layers, page_numbers
 from app.core.annotation_list import Entry, document_entries
 from app.core.blank_pages import blank_pages
 from app.core.bookmarks import changes_outline
@@ -984,6 +984,7 @@ def _serve(connection: Connection) -> None:
                             slow_pages.clear()
                             search = place = None
                             connection.send(("outline", token, read_outline(doc)))
+                            connection.send(("page_numbers", token, page_numbers.texts(doc)))
                             checking, scanned, recognised = 0, [], []  # other numbers now
                             readings = []  # the window asks again with the new numbers
             elif kind == "save":
@@ -1131,6 +1132,7 @@ class RenderService:
         on_hits: Callable[[int, list[SearchHit]], None] | None = None,
         on_search_done: Callable[[int, bool], None] | None = None,
         on_outline: Callable[[list[OutlineEntry]], None] | None = None,
+        on_page_numbers: Callable[[tuple[str, ...]], None] | None = None,
         on_thumbnail: Callable[[RenderedPage], None] | None = None,
         on_text: Callable[[int, PageText], None] | None = None,
         on_copied: Callable[[int, str], None] | None = None,
@@ -1237,6 +1239,7 @@ class RenderService:
         self._on_copied = on_copied or (lambda copy_id, text: None)
         self._copy_id = 0
         self._on_outline = on_outline or (lambda entries: None)
+        self._on_page_numbers = on_page_numbers or (lambda numbers: None)
         self._on_thumbnail = on_thumbnail or (lambda page: None)
         self._on_hits = on_hits or (lambda search_id, hits: None)
         self._on_search_done = on_search_done or (lambda search_id, too_many: None)
@@ -1962,6 +1965,8 @@ class RenderService:
                 self._tell(self._on_page if kind == "page" else self._on_thumbnail, drawn)
             elif kind == "outline":
                 self._tell(self._on_outline, message[2])
+            elif kind == "page_numbers":
+                self._tell(self._on_page_numbers, message[2])
             elif kind == "reading":
                 _, _, page, width, height, dpi = message
                 self._readings.discard(page)

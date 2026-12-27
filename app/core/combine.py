@@ -6,16 +6,20 @@ whole beside its place and then put there (nothing is left half written).
 What is written on the pages (notes, marks, filled fields, links between
 them) goes with them, and so does the outline: when joining, each document
 becomes an entry with its own sections inside; when cutting, each part keeps
-the sections of its pages.
+the sections of its pages. The pages keep the numbers the document gives them
+(i, ii, iii…: ``page_numbers``), and what its author asks not to be done with
+it (print, copy, change…) is asked in the new ones too (``Limits``).
 """
 
 import os
 import re
+import secrets
 from collections.abc import Callable
 from contextlib import suppress
 from dataclasses import dataclass
 from pathlib import Path
 
+from app.core import page_numbers
 from app.core.i18n import tr
 from app.core.layers import open_as
 from app.core.page_orders import copy_pages
@@ -76,37 +80,139 @@ def _open(source: Source):
     return doc
 
 
-def _save(doc, target: Path, password: str | None = None) -> None:
+# ---- what the author does not let be done -----------------------------------
+
+
+@dataclass(frozen=True)
+class Limits:
+    """What the author of a document asks not to be done with it (print, copy,
+    change…), for the documents made from it.
+
+    ``like``: the document whose protection they have, the very same, so that
+    the author's password, which this program does not know, takes the limits
+    off them too. Without it (documents of several authors, or one that no
+    longer asks for its password) they have a protection of their own, with
+    an author's password that nobody has."""
+
+    permissions: int
+    like: Source | None = None
+
+
+def _every_permission() -> int:
+    import pymupdf
+
+    return (
+        pymupdf.PDF_PERM_PRINT
+        | pymupdf.PDF_PERM_PRINT_HQ
+        | pymupdf.PDF_PERM_COPY
+        | pymupdf.PDF_PERM_MODIFY
+        | pymupdf.PDF_PERM_ANNOTATE
+        | pymupdf.PDF_PERM_ASSEMBLE
+        | pymupdf.PDF_PERM_FORM
+    )
+
+
+def limits_of(doc, source: Source, password: str | None = None) -> Limits | None:
+    """The limits for what is made from ``doc``, which will ask for
+    ``password``. None: its author lets everything be done, or it is the author
+    who opened it and wants the new ones without a password."""
+    import pymupdf
+
+    if doc.xref_get_key(-1, "Encrypt")[0] == "null":
+        return None
+    every = _every_permission()
+    if doc.permissions & every == every:
+        return None
+    permissions = doc.permissions
+    # Asked of the file, not of ``doc``: the engine tries an empty password to
+    # answer, and ``doc`` would read nonsense from there on.
+    with pymupdf.open(source.path, filetype="pdf") as closed:
+        if not closed.needs_pass or (password and password == source.password):
+            return Limits(permissions, source)
+        if source.password and closed.authenticate(source.password) & 4:
+            return None
+    return Limits(permissions)
+
+
+def _joined_limits(found: list[Limits]) -> Limits | None:
+    """All of them at once: what any of the authors does not want."""
+    if not found:
+        return None
+    permissions = found[0].permissions
+    for limits in found[1:]:
+        permissions &= limits.permissions
+    every = _every_permission()
+    for limits in found:
+        if limits.like is not None and limits.permissions & every == permissions & every:
+            return limits
+    return Limits(permissions)
+
+
+def has_limits(source: Source) -> bool:
+    """Whether what is made from this document keeps limits of its author."""
+    try:
+        doc = _open(source)
+    except CombineError:
+        return False
+    with doc:
+        return limits_of(doc, source, source.password) is not None
+
+
+def _new_document(limits: Limits | None = None):
+    """An empty document to put pages in, with the protection of the one they
+    come from if it has to be kept (nothing else of that one)."""
+    import pymupdf
+
+    if limits is None or limits.like is None:
+        return pymupdf.open()
+    doc = _open(Source(limits.like.path, limits.like.password))
+    try:
+        # The engine keeps the protection of a file, but cannot give it to
+        # another: so it is the same document, left without anything.
+        nothing = doc.get_new_xref()
+        doc.update_object(nothing, "<</Type/Pages/Kids[]/Count 0>>")
+        doc.update_object(doc.pdf_catalog(), f"<</Type/Catalog/Pages {nothing} 0 R>>")
+        doc.xref_set_key(-1, "Info", "null")
+        if doc.page_count != 0:
+            raise CombineError("the protection cannot be kept")
+    except Exception:
+        doc.close()
+        raise
+    return doc
+
+
+def _save(doc, target: Path, password: str | None = None, limits: Limits | None = None) -> None:
     """Each copied page brings its own copy of the letters and the pictures it
     shares with the others: with ``garbage=4`` they are kept once (39 pages of
     the BOE went from 330 KB to 2,3 MB without it). With ``password``, the
-    file asks for it to be opened, as those of «Contraseña»."""
-    if not password:
+    file asks for it to be opened, as those of «Contraseña». With ``limits``
+    (those ``doc`` was made with), it has them."""
+    if not password and limits is None:
         doc.save(target, garbage=4, deflate=True, deflate_fonts=True, use_objstms=1)
         return
     import pymupdf
 
     from app.core.protection import protection_apart
 
-    doc.save(
-        target,
-        garbage=4,
-        deflate=True,
-        deflate_fonts=True,
-        encryption=pymupdf.PDF_ENCRYPT_AES_256,
-        owner_pw=password,
-        user_pw=password,
-        permissions=-1,
-    )
+    if limits is not None and limits.like is not None:
+        how = {"encryption": pymupdf.PDF_ENCRYPT_KEEP}
+    else:
+        how = {
+            "encryption": pymupdf.PDF_ENCRYPT_AES_256,
+            "owner_pw": password if limits is None else secrets.token_urlsafe(24),
+            "user_pw": password or "",
+            "permissions": -1 if limits is None else limits.permissions,
+        }
+    doc.save(target, garbage=4, deflate=True, deflate_fonts=True, **how)
     protection_apart(target, password)  # so that it can be signed afterwards
 
 
-def _write(doc, target: Path, password: str | None = None) -> None:
+def _write(doc, target: Path, password: str | None = None, limits: Limits | None = None) -> None:
     """Write the whole file beside its place, then put it there."""
     target = Path(target)
     temporary = target.with_name(f".{target.name}.tmp")
     try:
-        _save(doc, temporary, password)
+        _save(doc, temporary, password, limits)
         os.replace(temporary, target)
     except Exception as error:
         temporary.unlink(missing_ok=True)
@@ -169,13 +275,20 @@ def merge(
     name of its file), with its own sections inside. ``pages``: for each
     document, which ones go (from 0; None: all). With ``password``, the new
     document asks for it. ``progress(done, total)`` counts documents."""
-    import pymupdf
-
     if not sources:
         raise CombineError("no documents to join")
     _not_over(target, sources)
-    result = pymupdf.open()
+    found = []
+    for source in sources:
+        with _open(source) as doc:
+            limits = limits_of(doc, source, password)
+        found += [limits] if limits is not None else []
+    limits = _joined_limits(found)
+    if password and limits is not None and password != getattr(limits.like, "password", None):
+        limits = Limits(limits.permissions)  # with this password, not as that document opens
+    result = _new_document(limits)
     outline: list[list] = []
+    numbers: list[tuple[int, list | None]] = []  # those of the pages of each document
     try:
         for index, source in enumerate(sources):
             if progress is not None:
@@ -191,15 +304,17 @@ def merge(
                     copy_pages(doc, result, chosen)
                 except Exception as error:
                     raise CombineError(f"{source.path.name} cannot be joined: {error}") from error
+                numbers.append((len(chosen), page_numbers.of_pages(doc, chosen)))
                 title = titles[index] if titles and index < len(titles) else source.path.stem
                 outline.append([1, title, start + 1])
                 for level, name, page in _outline_of(doc, chosen):
                     outline.append([level + 1, name, start + page])
         with suppress(Exception):  # an outline that cannot be made is not worth failing
             result.set_toc(_clean_outline(outline))
+        page_numbers.write(result, page_numbers.joined(numbers))
         if progress is not None:
             progress(len(sources), len(sources) + 1)
-        _write(result, target, password)
+        _write(result, target, password, limits)
         return result.page_count
     finally:
         result.close()
@@ -305,16 +420,15 @@ def _not_over(target: Path, sources: list[Source]) -> None:
             raise OverASource(f"{Path(target).name} is one of the documents used")
 
 
-def _pages_apart(doc, pages: list[int]):
-    """Those pages of ``doc``, in a new document in memory, with their links
-    and their part of the outline."""
-    import pymupdf
-
-    part = pymupdf.open()
+def _pages_apart(doc, pages: list[int], limits: Limits | None = None):
+    """Those pages of ``doc``, in a new document in memory, with their links,
+    their numbers and their part of the outline."""
+    part = _new_document(limits)
     try:
         copy_pages(doc, part, pages)
         with suppress(Exception):
             part.set_toc(_clean_outline(_outline_of(doc, pages)))
+        page_numbers.carry(doc, part, pages)
     except Exception:
         part.close()
         raise
@@ -340,6 +454,7 @@ def split(
     written: list[tuple[Path, str]] = []
     doc = _open(source)
     try:
+        limits = limits_of(doc, source, password)
         for index, (pages, name) in enumerate(zip(parts, names, strict=True)):
             if progress is not None:
                 progress(index, len(parts))
@@ -349,9 +464,9 @@ def split(
             temporary = folder / f".{name}.tmp"
             written.append((temporary, name))
             try:
-                part = _pages_apart(doc, pages)
+                part = _pages_apart(doc, pages, limits)
                 try:
-                    _save(part, temporary, password)
+                    _save(part, temporary, password, limits)
                 finally:
                     part.close()
             except Exception as error:

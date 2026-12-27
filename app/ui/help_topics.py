@@ -1504,6 +1504,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "escribe cuáles en «Páginas del elegido».",
             "Cada documento queda como un apartado del índice, y los enlaces siguen funcionando.",
             "Si alguno tenía contraseña, el nuevo se abre sin ella: te lo dice y puedes ponérsela.",
+            "Las páginas conservan su numeración (i, ii, iii…), y el nuevo, lo que el autor de "
+            "alguno no deje hacer (imprimir, copiar o cambiar).",
             "Para enderezar fotos de papeles, usa antes «De foto a PDF».",
         ),
         "juntar combinar varios en uno fotos imágenes word",
@@ -1532,6 +1534,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "Se crean archivos nuevos; nunca pisa uno que ya exista.",
             "Si el documento tiene contraseña, las partes la llevan también; quita la casilla "
             "si no la quieres.",
+            "Las partes conservan la numeración de las páginas (i, ii, iii…) y lo que el autor "
+            "no deje hacer (imprimir, copiar o cambiar).",
             "Si una sola página ya pasa del tamaño, va aparte y te lo dice. Prueba antes con "
             "«Comprimir».",
         ),

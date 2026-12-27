@@ -9013,12 +9013,20 @@ msgid "Las palabras que añadiste con «Añadir al diccionario». Las que añadi
 msgstr "The words you added with “Add to dictionary”. Those you added in Word or in Windows also count, but they are removed there."
 
 #: app/ui/help_topics.py
+msgid "Las partes conservan la numeración de las páginas (i, ii, iii…) y lo que el autor no deje hacer (imprimir, copiar o cambiar)."
+msgstr "The parts keep the numbering of the pages (i, ii, iii…) and whatever the author does not allow (printing, copying or changing)."
+
+#: app/ui/help_topics.py
 msgid "Las pestañas que llevan rato sin mirarse «duermen» para gastar menos memoria."
 msgstr "Tabs not looked at for a while “sleep” to use less memory."
 
 #: app/ui/organize_dialogs.py
 msgid "Las páginas como &imagen"
 msgstr "The pages as &images"
+
+#: app/ui/help_topics.py
+msgid "Las páginas conservan su numeración (i, ii, iii…), y el nuevo, lo que el autor de alguno no deje hacer (imprimir, copiar o cambiar)."
+msgstr "The pages keep their numbering (i, ii, iii…), and the new document keeps whatever the author of any of them does not allow (printing, copying or changing)."
 
 #: app/ui/main_window.py
 msgid "las páginas de {0} archivos"
@@ -14184,6 +14192,10 @@ msgstr "It is checked without internet. For the official check, use VALIDe."
 #: app/ui/help_topics.py
 msgid "Se conservan 7 días (se cambia en Ajustes → Guardado)."
 msgstr "They are kept for 7 days (it is changed in Settings → Saving)."
+
+#: app/ui/main_window.py
+msgid "Se conservan las restricciones del original: otros programas pueden no dejar imprimir, copiar o cambiar."
+msgstr "The restrictions of the original are kept: other programs may not allow printing, copying or changing."
 
 #: app/ui/help_topics.py
 msgid "Se copia como imagen: pégalo en Word, en un correo o en tus apuntes."

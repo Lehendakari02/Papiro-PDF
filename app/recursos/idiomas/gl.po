@@ -9013,12 +9013,20 @@ msgid "Las palabras que añadiste con «Añadir al diccionario». Las que añadi
 msgstr "As palabras que engadiches con «Engadir ao dicionario». As que engadiches en Word ou en Windows tamén valen, pero quítanse alí."
 
 #: app/ui/help_topics.py
+msgid "Las partes conservan la numeración de las páginas (i, ii, iii…) y lo que el autor no deje hacer (imprimir, copiar o cambiar)."
+msgstr "As partes conservan a numeración das páxinas (i, ii, iii…) e o que o autor non deixe facer (imprimir, copiar ou cambiar)."
+
+#: app/ui/help_topics.py
 msgid "Las pestañas que llevan rato sin mirarse «duermen» para gastar menos memoria."
 msgstr "As lapelas que levan tempo sen mirarse «dormen» para gastar menos memoria."
 
 #: app/ui/organize_dialogs.py
 msgid "Las páginas como &imagen"
 msgstr "As páxinas como &imaxe"
+
+#: app/ui/help_topics.py
+msgid "Las páginas conservan su numeración (i, ii, iii…), y el nuevo, lo que el autor de alguno no deje hacer (imprimir, copiar o cambiar)."
+msgstr "As páxinas conservan a súa numeración (i, ii, iii…), e o novo, o que o autor dalgún non deixe facer (imprimir, copiar ou cambiar)."
 
 #: app/ui/main_window.py
 msgid "las páginas de {0} archivos"
@@ -14184,6 +14192,10 @@ msgstr "Compróbase sen internet. Para a comprobación oficial, usa VALIDe."
 #: app/ui/help_topics.py
 msgid "Se conservan 7 días (se cambia en Ajustes → Guardado)."
 msgstr "Consérvanse 7 días (cámbiase en Axustes → Gardado)."
+
+#: app/ui/main_window.py
+msgid "Se conservan las restricciones del original: otros programas pueden no dejar imprimir, copiar o cambiar."
+msgstr "Consérvanse as restricións do orixinal: outros programas poden non deixar imprimir, copiar ou cambiar."
 
 #: app/ui/help_topics.py
 msgid "Se copia como imagen: pégalo en Word, en un correo o en tus apuntes."

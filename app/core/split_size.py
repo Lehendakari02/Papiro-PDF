@@ -20,6 +20,7 @@ from app.core.combine import (
     _pages_apart,
     _save,
     free_name,
+    limits_of,
     part_names,
 )
 
@@ -60,15 +61,16 @@ def split_by_size(
     doc = _open(source)
     try:
         count = doc.page_count
+        limits = limits_of(doc, source, password)
         per_page = max(1.0, source.path.stat().st_size / count)
         start = 0
 
         def write(pages: int) -> int:
             if progress is not None and progress(start, count) is False:
                 raise CombineError("stopped")
-            part = _pages_apart(doc, list(range(start, start + pages)))
+            part = _pages_apart(doc, list(range(start, start + pages)), limits)
             try:
-                _save(part, trial, password)
+                _save(part, trial, password, limits)
             finally:
                 part.close()
             return trial.stat().st_size

@@ -499,6 +499,7 @@ class PdfView(QAbstractScrollArea):
     zone_marked = Signal()  # a marker was passed over a page with no text
     _open_failed = Signal(str)
     _outline_ready = Signal(object)
+    _page_numbers_ready = Signal(object)
     _text_ready = Signal(int, object)
     _copied = Signal(int, str)
     _crashed = Signal()
@@ -671,6 +672,7 @@ class PdfView(QAbstractScrollArea):
 
         self._rendered.connect(self._store_page)
         self._outline_ready.connect(self._store_outline)
+        self._page_numbers_ready.connect(self._store_page_numbers)
         self._text_ready.connect(self._store_text)
         self._copied.connect(self._put_on_clipboard)
         self._open_failed.connect(self.document_failed)
@@ -684,6 +686,7 @@ class PdfView(QAbstractScrollArea):
             on_hits=self.search_hits.emit,
             on_search_done=self.search_finished.emit,
             on_outline=self._outline_ready.emit,
+            on_page_numbers=self._page_numbers_ready.emit,
             on_thumbnail=self.thumbnail_drawn.emit,
             on_text=self._text_ready.emit,
             on_copied=self._copied.emit,
@@ -1240,6 +1243,14 @@ class PdfView(QAbstractScrollArea):
         if getattr(order, "attachment_change", False):
             self.attachments_changed.emit()
 
+    def _store_page_numbers(self, numbers: object) -> None:
+        """The document's own numbers, after its pages were put, moved or taken."""
+        if self._document is None or tuple(numbers) == tuple(self._labels):
+            return
+        self._labels = tuple(numbers)
+        if self.page_count and self._current_page >= 0:
+            self.page_changed.emit(self._current_page + 1, self.page_count)
+
     def _store_scanned(self, pages: object, count: int, recognised: object = ()) -> None:
         if self._document is None or count != self.page_count:
             return  # about another document, or before pages were put or taken
@@ -1339,7 +1350,7 @@ class PdfView(QAbstractScrollArea):
         self._scrolled()
         if self.reading_cursor and self.page_count:
             self.reader.show_page(nearest if reading is None else reading, self.page_count, None)
-        self._labels = ()  # the document's own numbers no longer fit the pages
+        self._labels = ()  # the document's own numbers: told again by the helper
         self.pages_renumbered.emit(list(mapping))
         self.pages_reshaped.emit()
 
@@ -1760,7 +1771,7 @@ class PdfView(QAbstractScrollArea):
 
     def page_label(self, page: int) -> str:
         """The number the document itself gives ``page`` («vii», «A-3»), or ""
-        when it gives none (or the pages were moved since it was opened)."""
+        when it gives none."""
         labels = self._labels
         return labels[page] if 0 <= page < len(labels) == self.page_count else ""
 

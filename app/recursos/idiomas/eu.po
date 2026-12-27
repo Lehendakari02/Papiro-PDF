@@ -9013,12 +9013,20 @@ msgid "Las palabras que añadiste con «Añadir al diccionario». Las que añadi
 msgstr "«Gehitu hiztegira» aukerarekin gehitu zenituen hitzak. Word-en edo Windows-en gehitu zenituenek ere balio dute, baina han kentzen dira."
 
 #: app/ui/help_topics.py
+msgid "Las partes conservan la numeración de las páginas (i, ii, iii…) y lo que el autor no deje hacer (imprimir, copiar o cambiar)."
+msgstr "Zatiek orrialdeen zenbakiei eusten diete (i, ii, iii…), bai eta egileak egiten uzten ez duenari ere (inprimatu, kopiatu edo aldatu)."
+
+#: app/ui/help_topics.py
 msgid "Las pestañas que llevan rato sin mirarse «duermen» para gastar menos memoria."
 msgstr "Denbora batez begiratu gabe dauden fitxak «lo» geratzen dira memoria gutxiago gastatzeko."
 
 #: app/ui/organize_dialogs.py
 msgid "Las páginas como &imagen"
 msgstr "Orrialdeak &irudi gisa"
+
+#: app/ui/help_topics.py
+msgid "Las páginas conservan su numeración (i, ii, iii…), y el nuevo, lo que el autor de alguno no deje hacer (imprimir, copiar o cambiar)."
+msgstr "Orrialdeek beren zenbakiei eusten diete (i, ii, iii…), eta berriak, dokumenturen baten egileak egiten uzten ez duenari (inprimatu, kopiatu edo aldatu)."
 
 #: app/ui/main_window.py
 msgid "las páginas de {0} archivos"
@@ -14184,6 +14192,10 @@ msgstr "Internetik gabe egiaztatzen da. Egiaztapen ofizialerako, erabili VALIDe.
 #: app/ui/help_topics.py
 msgid "Se conservan 7 días (se cambia en Ajustes → Guardado)."
 msgstr "7 egunez gordetzen dira (Ezarpenak → Gordetzea atalean aldatzen da)."
+
+#: app/ui/main_window.py
+msgid "Se conservan las restricciones del original: otros programas pueden no dejar imprimir, copiar o cambiar."
+msgstr "Jatorrizkoaren murrizketak gordetzen dira: beste programa batzuek agian ez dute utziko inprimatzen, kopiatzen edo aldatzen."
 
 #: app/ui/help_topics.py
 msgid "Se copia como imagen: pégalo en Word, en un correo o en tus apuntes."

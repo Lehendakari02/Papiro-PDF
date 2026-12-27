@@ -3790,6 +3790,21 @@ Lo decidido de cada una:
     - «Exportar» el texto de un escaneado hacía un archivo vacío → no lo hace y dice qué hacer.
     - «De foto a PDF»: textos cortados en los botones, y Intro añadía fotos en vez de crear el PDF →
       dos filas, y `theme.enter_presses` dice qué botón pulsa Intro.
+  - Numeración y restricciones (tercera PR). Decisiones: el número que el documento da a cada
+    página (i, ii, iii…) va con ella, porque es el que lleva impreso: a las partes, al documento
+    unido y a su nuevo sitio al moverla (`app/core/page_numbers.py`). Una hoja nueva entre medias
+    no lleva número y no cambia el de las demás; al unir, un documento sin numeración sigue la
+    cuenta. Lo que el autor no deja hacer (imprimir, copiar, cambiar) pasa a lo que sale de dividir,
+    extraer y unir, con su misma contraseña de autor; si hay varios autores se suma lo que prohíbe
+    cada uno, y entonces la contraseña de autor es una al azar (`combine.Limits`). Se avisa.
+    - Se perdía la numeración al dividir o unir, y al deshacer una eliminación volvía cambiada → el
+      motor la guarda por posición, no por página → se lee antes de cada cambio y se escribe después.
+      Tras un cambio, «Página» volvía a 1, 2, 3 hasta reabrir → la ventana la olvidaba → se la
+      vuelve a decir el proceso que dibuja.
+    - Las partes de un PDF con restricciones salían sin ellas → se hacían en un documento nuevo →
+      se hacen en el mismo, vaciado, que es la única forma de conservar su protección.
+    - Una parte con contraseña salía en blanco (visto en las pruebas) → preguntar `needs_pass` a un
+      documento ya abierto le cambia la clave al motor → se pregunta a otra copia del archivo.
 - **V.18, rellenar, firmar y proteger** (hilo aparte de la auditoría):
   - Al escribir en un campo, la letra se ve ya como va a quedar (tamaño, tipo, color y lado), con
     una letra en cada casilla si el campo las tiene (`ui/field_editor.CellsBox`). Tab selecciona lo
