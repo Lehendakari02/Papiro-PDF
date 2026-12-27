@@ -362,6 +362,17 @@ ICONS: dict[str, str] = {
         '<path d="M14 10h6v11H8v-3M16 18l4 3M16 21h4v-3"/>'
     ),
     "crop_pages": '<path d="M7 3v14h14"/><path d="M3 7h14v14"/>',
+    "turn_left": '<path d="M4 11.5A8 8 0 1 1 6.3 17.7"/><path d="M4 5v6.5h6.5"/>',
+    "mirror": '<path d="M12 3v18"/><path d="M9 6v12H3z"/><path d="M15 6v12h6z"/>',
+    "upside": '<path d="M3 12h18"/><path d="M6 9h12V3z"/><path d="M6 15h12v6z"/>',
+    "to_front": (
+        '<rect x="7" y="7" width="13" height="13" rx="1.5" fill="{colour}" fill-opacity=".25"/>'
+        '<path d="M4 14V5.5A1.5 1.5 0 0 1 5.5 4H14"/>'
+    ),
+    "to_back": (
+        '<rect x="4" y="4" width="13" height="13" rx="1.5"/>'
+        '<path d="M20 9.5v9a1.5 1.5 0 0 1-1.5 1.5h-9"/><path d="M10.5 7.5v6M8 11l2.5 2.5L13 11"/>'
+    ),
     "rotate": '<path d="M20 11.5A8 8 0 1 0 17.7 17.7"/><path d="M20 5v6.5h-6.5"/>',
     "delete_pages": (
         '<path d="M4 7h16M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2M6.5 7l.8 11.2a2 2 0 0 0 '

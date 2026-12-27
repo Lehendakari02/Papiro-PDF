@@ -135,7 +135,7 @@ def test_a_new_helper_sees_the_same_layers(window, tmp_path, wait_until):
     window.side_panel.layers.none_button.click()
     wait_until(lambda: not any(seen(view).values()))
     wait_until(view.service.sleep)  # as a tab not looked at for a while
-    view._images.clear()
+    view.image_tool.forget()
     view._texts.clear()
     view._asked_texts.clear()
     assert text_of(view, wait_until) == ["PARED"]

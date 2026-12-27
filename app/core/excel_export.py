@@ -128,6 +128,10 @@ def habits_of(texts) -> Habits:
     return Habits(decimal, day >= month if day or month else unsaid)
 
 
+# A phone number as they are written in Spain, not six hundred million.
+_PHONE = re.compile(r"[6-9]\d{2}[ \u00a0]\d{3}[ \u00a0]\d{3}")
+
+
 def _plain_number(digits: str, decimal: str) -> tuple[float | int, int, bool] | None:
     """The value, how many decimals it was written with, and whether it had
     its thousands apart. None: not a number (a code, a phone, a section)."""
@@ -166,6 +170,8 @@ def value_of(text: str, habits: Habits) -> tuple[object, str]:
         return _date(year, month, day, text, "dd/mm/yyyy" if habits.day_first else "mm/dd/yyyy")
     if iso := _ISO_DATE.match(said):
         return _date(int(iso[1]), int(iso[2]), int(iso[3]), text, "yyyy-mm-dd")
+    if _PHONE.fullmatch(said):
+        return text, ""
     match = _NUMBER.match(said)
     if not match or bool(match["open"]) != bool(match["close"]):
         return text, ""
@@ -405,15 +411,15 @@ def page_grids(doc, number: int, running, annotations: bool = True) -> tuple[lis
     page = _upright(doc[number])
     matrix = page.rotation_matrix
     height = page.rect.height
-    lines = _merge_justified(_lines(page, matrix, _Marks()))
-    lines = _with_written(page, matrix, lines, annotations)
-    has_text = sum(len(line.text.strip()) for line in lines) >= 3
-    lines = [line for line in lines if not _repeated(line, height, running)]
     try:
         drawings = page.get_drawings()
     except Exception:  # an odd page: only its text
         drawings = []
     tables = _tables(page, matrix, drawings)
+    lines = _merge_justified(_lines(page, matrix, _Marks(), tables=tables))
+    lines = _with_written(page, matrix, lines, annotations)
+    has_text = sum(len(line.text.strip()) for line in lines) >= 3
+    lines = [line for line in lines if not _repeated(line, height, running)]
     lines = _split_runs_at(lines, tables)
     placed = []
     for table in tables:

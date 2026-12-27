@@ -32,6 +32,9 @@ def window(qt_app, settings):
     yield main_window
     main_window.unsaved_answer = "discard"  # never wait for an answer when a test ends
     main_window.close()
+    # A test that answers «Cancelar» keeps it open: its helper must not go on
+    # sending results to a window that is being destroyed (it crashed).
+    main_window.shutdown_documents()
     # Really destroy it. Windows left behind make every later change of the
     # style sheet slower, and the tests ended up taking twice as long.
     main_window.deleteLater()

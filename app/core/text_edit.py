@@ -38,7 +38,7 @@ from functools import cached_property
 from pathlib import Path
 from statistics import median
 
-from app.core import page_flow, pdf_content
+from app.core import page_flow, page_level, pdf_content
 from app.core.commands import CommandError, register_reader
 from app.core.font_heights import real_heights
 from app.core.page_orders import MAX_JOURNAL_COPY, DeletePages, copy_of_pages, put_back_pages
@@ -97,22 +97,45 @@ class ChangeText:
         page as it is now."""
         if not 0 <= self.page < doc.page_count:
             raise CommandError(f"{NOT_THERE}: there is no page {self.page + 1}")
-        plan = _plan(doc, self.page, self.boxes, self.old, self.text)
-        return replace(self, copy=copy_of_pages(doc, [self.page]), look=plan.look)
+        with contextlib.closing(self.steps(doc)) as steps:
+            look = next(steps)
+        return replace(self, copy=copy_of_pages(doc, [self.page]), look=look)
 
     def apply(self, doc) -> list[int]:
         if not 0 <= self.page < doc.page_count:
             raise CommandError(f"{NOT_THERE}: there is no page {self.page + 1}")
-        plan = _plan(doc, self.page, self.boxes, self.old, self.text)
+        begun = False
         try:
-            _carry_out(doc, plan)
+            for _look in self.steps(doc):
+                begun = True
         except CommandError:
-            self._put_back(doc)
+            if begun:
+                self._put_back(doc)
             raise
         except Exception as error:  # PyMuPDF raises several unrelated error types
-            self._put_back(doc)
+            if begun:
+                self._put_back(doc)
             raise CommandError(f"cannot change the text: {error}") from error
         return [self.page]
+
+    def steps(self, doc):
+        """Do it in two steps: once it is worked out (how its letters look is
+        given then, and nothing is touched yet), going on writes it."""
+        try:
+            plan = _plan(doc, self.page, self.boxes, self.old, self.text)
+        except CommandError as error:
+            turn = _turn_there(doc, self.page, self.boxes)
+            if not str(error).startswith(NOT_LEVEL) or not turn:
+                raise
+        else:
+            yield plan.look
+            _carry_out(doc, plan)
+            return
+        with page_level.levelled(doc, self.page, turn) as lent:  # turned words
+            boxes = tuple(lent.box(box) for box in self.boxes)
+            plan = _plan(doc, self.page, boxes, self.old, self.text)
+            yield plan.look
+            _carry_out(doc, plan)
 
     def _put_back(self, doc) -> None:
         if self.copy is not None and self.copy.kept:
@@ -572,7 +595,7 @@ class _Span:
     font_name: str
     size: float  # horizontal size, in points (with any squeezing)
     height: float  # vertical size, in points
-    level: bool  # written from left to right, not turned
+    turn: int | None  # how much the page has to be turned for it to be level (None: slanting)
     kind: int
     color: tuple
     colorspace: int
@@ -580,6 +603,21 @@ class _Span:
     linewidth: float
     flags: int
     drawn_font: int = 0  # the font, if the document draws its letters (Type3)
+
+    @property
+    def level(self) -> bool:
+        """Written from left to right, not turned."""
+        return self.turn == 0
+
+
+def _turn_of(direction, upright: bool) -> int | None:
+    """The turn to the right that puts level what is written that way."""
+    if upright:  # one letter under another (Chinese, Japanese)
+        return None
+    for turn, (x, y) in ((0, (1, 0)), (90, (0, -1)), (180, (-1, 0)), (270, (0, 1))):
+        if abs(direction[0] - x) < 1e-3 and abs(direction[1] - y) < 1e-3:
+            return turn
+    return None
 
 
 @contextlib.contextmanager
@@ -630,7 +668,7 @@ def _read_trace(page) -> tuple[list[_Span], list[_Glyph]]:
                 # The box of a letter is as tall as the vertical size (the
                 # box of a span may cover several lines).
                 height=_letter_height(span.get("chars") or (), box),
-                level=abs(direction[0] - 1) < 1e-3 and abs(direction[1]) < 1e-3,
+                turn=_turn_of(direction, bool(span.get("wmode"))),
                 kind=int(span.get("type", FILL)),
                 color=tuple(span.get("color") or (0.0,)),
                 colorspace=int(span.get("colorspace") or 1),
@@ -687,6 +725,21 @@ class _Plan:
     new: str = ""
     baseline: float = 0.0
     before: _Glyph | None = None  # the letter drawn just before those taken out
+
+
+def _turn_there(doc, number: int, boxes) -> int | None:
+    """The turn that puts level the words of those places."""
+    import pymupdf
+
+    page = doc[number]
+    rects = [(pymupdf.Rect(box) * page.derotation_matrix).normalize() for box in boxes]
+    spans, glyphs = _read_trace(page)
+    for glyph in glyphs:
+        x0, y0, x1, y1 = glyph.box
+        middle = pymupdf.Point((x0 + x1) / 2, (y0 + y1) / 2)
+        if glyph.letter.strip() and any(middle in rect for rect in rects):
+            return spans[glyph.span].turn
+    return None
 
 
 def _plan(doc, number: int, boxes, old: str, new: str) -> _Plan:

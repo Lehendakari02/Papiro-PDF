@@ -3,7 +3,7 @@
 Finds the same as the search panel (``app.core.search``) and writes something
 else there with the tools of «Editar texto»: each paragraph is written again,
 so a longer name makes the line longer and the rest of the paragraph follows.
-Where a paragraph cannot be written again (a tight cell, a turned page), the
+Where a paragraph cannot be written again (a tight cell), the
 words are changed in their line, as «Corregir texto» does. What cannot be
 changed either way stays as it was, and the order says how many and on which
 pages.
@@ -381,13 +381,11 @@ class _PageWork:
         try:
             # Working it out fails before anything is touched; writing it, not.
             if isinstance(part, paragraphs.EditParagraph) and not part.scan:
-                change = paragraphs._Change(self.doc, part)
-                begun, look = True, change.look
-                change.carry_out()
+                for look in part.steps(self.doc):  # noqa: B007 (it is kept below)
+                    begun = True
             elif isinstance(part, text_edit.ChangeText):
-                plan = text_edit._plan(self.doc, self.at, part.boxes, part.old, part.text)
-                begun, look = True, plan.look
-                text_edit._carry_out(self.doc, plan)
+                for look in part.steps(self.doc):  # noqa: B007
+                    begun = True
             elif isinstance(part, paragraphs.EditParagraph):  # on a scanned page
                 part.prepared(self.doc).apply(self.doc)  # (with its copy to go back)
             else:

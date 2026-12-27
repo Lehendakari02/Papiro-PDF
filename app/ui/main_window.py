@@ -1646,8 +1646,15 @@ class MainWindow(QMainWindow):
         return True
 
     def _correct_words(self) -> None:
-        """Turned or slanted text: the words selected are changed in a window."""
-        self.pdf_view.set_markup_tool("")
+        """Slanted text: the words selected are changed in a window."""
+        view = self.pdf_view
+        if view.selected_line() is None:  # (all the page, for one): the tool stays in hand
+            page = view.selected_place()[0] if view.has_selection else view.current_page
+            view.clear_selection()
+            if not view.paragraph_tool.of(page):
+                self._no_paragraph_here(view.paragraph_tool.why_none(page))
+            return
+        view.set_markup_tool("")
         self._refresh_edit_actions()
         self.correct_text()
 
@@ -1682,15 +1689,13 @@ class MainWindow(QMainWindow):
             )
         elif why == text_edit.NOT_LEVEL:
             message = self.tr(
-                "El texto de esta página está girado: selecciona las palabras que quieras "
-                "cambiar y pulsa «Editar texto»."
+                "Ese texto está inclinado: no se puede editar. Puedes taparlo y escribir encima."
             )
         elif why == ELSEWHERE:
-            message = self.tr("Ahí no hay texto. Para escribir algo nuevo, usa «Cuadro de texto».")
+            message = self.tr("Ahí no hay texto. Doble clic para escribir algo nuevo.")
         else:
             message = self.tr(
-                "En esta página no hay texto que editar. Para escribir algo nuevo, usa "
-                "«Cuadro de texto»."
+                "En esta página no hay texto que editar. Doble clic para escribir algo nuevo."
             )
         self.statusBar().showMessage(message, STATUS_MESSAGE_MS * 2)
 
@@ -6154,8 +6159,8 @@ class MainWindow(QMainWindow):
         view.set_markup_tool(IMAGE_TOOL)
         self.statusBar().showMessage(
             self.tr(
-                "Haz clic en una imagen para elegirla: arrástrala, tira de una esquina, Supr "
-                "la quita y el botón derecho la sustituye (Esc: dejarlo)."
+                "Haz clic en una imagen para elegirla: arrástrala, tira de una esquina o usa "
+                "su barra para girarla, recortarla o sustituirla (Esc: dejarlo)."
             ),
             STATUS_MESSAGE_MS * 2,
         )
@@ -6204,7 +6209,7 @@ class MainWindow(QMainWindow):
         picked one is. A phone photo is put as it is seen (turned by its
         note, EXIF)."""
         view = self.pdf_view
-        if view.picked_image() is None:
+        if view.image_tool.picked() is None:
             return False
         if path is None:
             path = self.swap_image_answer
@@ -6225,7 +6230,7 @@ class MainWindow(QMainWindow):
                 self.tr("No se ha podido leer esa imagen."), STATUS_MESSAGE_MS
             )
             return False
-        if not view.swap_picked_image(picture):
+        if not view.image_tool.swap(picture):
             return False
         self.statusBar().showMessage(
             self.tr("Imagen sustituida. Deshacer (Ctrl+Z) la deja como estaba."),
@@ -6649,7 +6654,7 @@ class MainWindow(QMainWindow):
                 "taparlo o escribir encima."
             ),
             text_edit.NOT_LEVEL: self.tr(
-                "Ese texto está inclinado o en vertical: no se puede editar."
+                "Ese texto está inclinado: no se puede editar. Puedes taparlo y escribir encima."
             ),
             NO_ROOM: self.tr(
                 "No cabe en esta página, así que no se ha cambiado nada. Acórtalo, haz sitio "
@@ -7825,9 +7830,9 @@ class MainWindow(QMainWindow):
         view.cropped.connect(self._cropped)
         view.blank_pages_found.connect(lambda found, v=view: self._blank_pages_found(v, found))
         view.pages_copied.connect(lambda found, v=view: self._pages_copied(v, found))
-        view.image_swap_wanted.connect(lambda: self.swap_picked_image())
+        view.image_tool.swap_wanted.connect(lambda: self.swap_picked_image())
         view.picture_came.connect(self._picture_taken)
-        view.no_image_here.connect(self._no_image_here)
+        view.image_tool.nothing_here.connect(self._no_image_here)
         view.shape_tool.nothing_here.connect(self._no_shape_here)
         designer = view.form_designer
         designer.told.connect(

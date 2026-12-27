@@ -29,8 +29,11 @@ from app.core.word_export import (
     Run,
     Table,
     _cell_items,
+    _cut,
     _emu,
+    _even_sizes,
     _hex,
+    _hidden_text,
     _is_bold,
     _is_italic,
     _lines,
@@ -138,18 +141,6 @@ def _bare(doc, number: int):
         images=pymupdf.PDF_REDACT_IMAGE_NONE, graphics=pymupdf.PDF_REDACT_LINE_ART_NONE
     )
     return alone
-
-
-def _hidden_text(page) -> bool:
-    """The letters are the invisible ones of a scanned page already recognised."""
-    seen = hidden = 0
-    for span in page.get_texttrace():
-        letters = len(span["chars"])
-        if span["type"] == 3 or span.get("opacity", 1) == 0:
-            hidden += letters
-        else:
-            seen += letters
-    return hidden > 3 * seen
 
 
 def _turned_boxes(page, matrix) -> list[TextBox]:
@@ -514,6 +505,8 @@ def read_slide(doc, number: int, media: _Media, annotations: bool = True) -> Sli
     written = sum(len(line.text.strip()) for line in lines) + sum(len(b.text) for b in turned)
     slide.has_text = written >= 3
     hidden = slide.has_text and _hidden_text(page)
+    if hidden:
+        _even_sizes(lines)
     bare = _bare(doc, number)
     try:
         order = _order(bare[0], matrix)
@@ -563,7 +556,10 @@ def read_slide(doc, number: int, media: _Media, annotations: bool = True) -> Sli
     behind.sort(key=lambda item: item[0])
     slide.things = [thing for _at, thing in behind]
     if tables:
-        pieces = _split_runs_at(lines, tables)
+        # Read again: texts close to each other in two cells are not one text.
+        pieces = _merge_justified(_lines(page, matrix, marks, tables=tables))
+        pieces = _with_written(page, matrix, pieces, annotations)
+        pieces = _split_runs_at(pieces, tables)
         for table in tables:
             _cell_items(table, [line for line in pieces if _within(line, table)], [])
             _dress(table, drawings, matrix)
@@ -921,16 +917,6 @@ def _filled(color: str | None, seen: float = 1.0) -> str:
         alpha = f'<a:alpha val="{round(max(0.0, seen) * 100000)}"/>'
         return f'<a:solidFill><a:srgbClr val="{color}">{alpha}</a:srgbClr></a:solidFill>'
     return f'<a:solidFill><a:srgbClr val="{color}"/></a:solidFill>'
-
-
-def _cut(runs: list[Run], letters: int) -> None:
-    """Take the first ``letters`` out."""
-    for run in runs:
-        gone = min(letters, len(run.text))
-        run.text = run.text[gone:]
-        letters -= gone
-        if not letters:
-            break
 
 
 def _numbering(found: re.Match) -> tuple[str, int]:

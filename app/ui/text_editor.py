@@ -864,14 +864,22 @@ class TextEditor(QWidget):
     def was_moved(self) -> bool:
         return abs(self._shift[0]) > 0.01 or abs(self._shift[1]) > 0.01
 
+    @property
+    def changed(self) -> bool:
+        """Whether keeping it would change the document: its words, its look or
+        its place."""
+        if not self.existing:
+            return bool(self.text)
+        original = (self._original[0].strip(), *self._original[1:])
+        return self._look() != original or self.was_moved
+
     def save(self) -> None:
         """Keep what is written. Emptied, an existing one is taken away."""
         if self._done:
             return
-        original = (self._original[0].strip(), *self._original[1:])
         if not self.text:
             self._finish(self.removed) if self.existing else self._finish()
-        elif self.existing and self._look() == original and not self.was_moved:
+        elif not self.changed:
             self._finish()
         else:
             self._finish(self.saved, self.text)

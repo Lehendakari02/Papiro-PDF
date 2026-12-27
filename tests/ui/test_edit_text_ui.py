@@ -282,7 +282,7 @@ def test_a_click_where_there_is_no_text_says_what_to_use(window, opened, wait_un
     view, _path = opened
     take(window, view, wait_until)
     click(view, place(view, 200, 250))
-    assert "Cuadro de texto" in window.statusBar().currentMessage()
+    assert "Doble clic" in window.statusBar().currentMessage()
 
 
 def a_scan(path, text: str = SECOND) -> None:
@@ -444,3 +444,102 @@ def test_a_list_from_the_bar(window, opened, wait_until):
     editor.save()
     settle(view, wait_until)
     assert view.paragraph_tool.of(0)[1].marker == ""
+
+
+def test_a_double_click_where_there_is_nothing_writes_something_new(window, opened, wait_until):
+    view, _path = opened
+    take(window, view, wait_until)
+    empty = place(view, 200, 300)
+    click(view, empty)
+    assert "Doble clic" in window.statusBar().currentMessage() and view.note_panel is None
+    QTest.mouseDClick(view.viewport(), Qt.MouseButton.LeftButton, pos=empty)
+    editor = view.note_panel
+    assert editor is not None and not isinstance(editor, ParagraphEditor)
+    assert editor.size == 12 and editor.font_name == "sans", "as the text beside it"
+    write(editor, "Algo nuevo")
+    editor.save()
+    settle(view, wait_until)
+    (new,) = view.notes_of(0)
+    assert new.text == "Algo nuevo"
+    assert view.markup_tool == PARAGRAPH_TOOL, "still in hand"
+
+
+def test_saving_while_writing_keeps_what_is_written(window, opened, wait_until):
+    view, path = opened
+    take(window, view, wait_until)
+    assert not window.save_action.isEnabled()
+    click(view, middle(view, 1))
+    assert not window.save_action.isEnabled(), "nothing has been changed yet"
+    write(view.note_panel, "Guardado sin salir.")
+    assert window.save_action.isEnabled(), "Ctrl+S works before leaving the writer"
+    window.save_action.trigger()
+    settle(view, wait_until)
+    with pymupdf.open(path) as doc:
+        assert "Guardado sin salir." in doc[0].get_text()
+    assert not window.save_action.isEnabled()
+
+
+@pytest.mark.parametrize("change", ["bold", "side", "place"])
+def test_a_new_look_or_place_can_be_saved_while_writing(window, opened, wait_until, change):
+    view, _path = opened
+    take(window, view, wait_until)
+    click(view, middle(view, 1))
+    editor = view.note_panel
+    assert not window.save_action.isEnabled()
+    if change == "bold":
+        editor.edit.selectAll()
+        editor.set_bold()
+    elif change == "side":
+        editor.set_side("right")
+    else:
+        editor.set_indent(12)
+    assert window.save_action.isEnabled(), "Ctrl+S must keep it, with the same words"
+    editor.cancel()
+    assert not window.save_action.isEnabled()
+
+
+def test_words_up_the_side_are_written_in_a_panel(window, tmp_path, wait_until):
+    from app.ui.note_panel import NotePanel
+
+    path = tmp_path / "lateral.pdf"
+    with pymupdf.open() as doc:
+        page = doc.new_page(width=400, height=300)
+        page.insert_text((60, 60), "Texto normal de la página", fontsize=11)
+        page.insert_text((30, 250), "Referencia 2024", fontsize=9, rotate=90)
+        doc.save(path)
+    window.show_problem_dialogs = False
+    assert window.open_document(path)
+    view = window.pdf_view
+    wait_until(lambda: 0 in view.cached_pages())
+    take(window, view, wait_until)
+    index = texts(view).index("Referencia 2024")
+    click(view, middle(view, index))
+    panel = view.note_panel
+    assert isinstance(panel, NotePanel)
+    panel.edit.setPlainText("Referencia 2025")
+    view.close_note_panel(keep=True)
+    settle(view, wait_until)
+    assert "Referencia 2025" in texts(view)
+    assert view.rotation == 0
+
+
+def test_a_selection_that_cannot_be_opened_leaves_the_tool_in_hand(window, tmp_path, wait_until):
+    """Everything selected on a page of slanting text: the tool was dropped
+    without a word."""
+    path = tmp_path / "inclinado.pdf"
+    with pymupdf.open() as doc:
+        page = doc.new_page(width=400, height=300)
+        for y in (150, 200):
+            pivot = pymupdf.Point(100, y)
+            page.insert_text(pivot, "Borrador", morph=(pivot, pymupdf.Matrix(30)))
+        doc.save(path)
+    window.show_problem_dialogs = False
+    assert window.open_document(path)
+    view = window.pdf_view
+    wait_until(lambda: 0 in view.cached_pages() and 0 in view._texts)
+    window.set_mode(Mode.ORGANIZE)
+    view.select_all()
+    window.feature_actions["edit_text"].trigger()
+    wait_until(lambda: view.paragraph_tool.of(0) is not None)
+    wait_until(lambda: "inclinado" in window.statusBar().currentMessage())
+    assert view.markup_tool == PARAGRAPH_TOOL and not view.has_selection
