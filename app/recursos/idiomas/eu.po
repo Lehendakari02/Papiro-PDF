@@ -5018,10 +5018,6 @@ msgid "El texto completo de cada licencia"
 msgstr "Lizentzia bakoitzaren testu osoa"
 
 #: app/ui/main_window.py
-msgid "El texto de esta página está girado: selecciona las palabras que quieras cambiar y pulsa «Editar texto»."
-msgstr "Orrialde honetako testua biratuta dago: hautatu aldatu nahi dituzun hitzak eta sakatu «Editatu testua»."
-
-#: app/ui/main_window.py
 msgid "El texto elegido ya no está ahí: vuelve a seleccionarlo."
 msgstr "Aukeratutako testua ez dago hor jada: hautatu berriro."
 
@@ -5589,6 +5585,10 @@ msgstr "Koadro txikietan ere badago, eskuineko klikarekin. Desegin aukerak kopia
 #: app/ui/help_topics.py
 msgid "En las páginas escaneadas hay que reconocer antes el texto."
 msgstr "Eskaneatutako orrialdeetan, lehenik testua ezagutu behar da."
+
+#: app/ui/help_topics.py
+msgid "En las páginas giradas funciona igual. El texto que sube o baja por un lado de la página se escribe en un recuadro aparte; el inclinado, como una marca de agua en diagonal, no se puede editar."
+msgstr "Biratutako orrietan berdin funtzionatzen du. Orriaren alde batetik gora edo behera doan testua aparteko lauki batean idazten da; okertuta dagoena, hala nola ur-marka diagonal bat, ezin da editatu."
 
 #: app/ui/help_topics.py
 msgid "En Linux, el DNIe y otras tarjetas se leen con OpenSC (el paquete «opensc»): mete la tarjeta y pulsa «Actualizar» en la ventana del certificado. Si tu certificado está en Firefox o en Chrome, expórtalo desde allí como copia de seguridad (.p12)."
@@ -6323,8 +6323,8 @@ msgid "Ese PDF es una copia: para conservarlo con tus cambios, «Guardar» o «G
 msgstr "PDF hori kopia bat da: zure aldaketekin gordetzeko, «Gorde» edo «Gorde honela» aukerak jatorrizkoaren ondoan gordetzen du, izen berarekin eta «.pdf»."
 
 #: app/ui/main_window.py
-msgid "Ese texto está inclinado o en vertical: no se puede editar."
-msgstr "Testu hori makurtuta edo bertikalean dago: ezin da editatu."
+msgid "Ese texto está inclinado: no se puede editar. Puedes taparlo y escribir encima."
+msgstr "Testu hori okertuta dago: ezin da editatu. Estali eta gainean idatz dezakezu."
 
 #: app/ui/main_window.py
 msgid "Ese texto no está en el documento: no se ha cambiado nada."

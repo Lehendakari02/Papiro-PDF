@@ -476,3 +476,28 @@ def test_saving_while_writing_keeps_what_is_written(window, opened, wait_until):
     with pymupdf.open(path) as doc:
         assert "Guardado sin salir." in doc[0].get_text()
     assert not window.save_action.isEnabled()
+
+
+def test_words_up_the_side_are_written_in_a_panel(window, tmp_path, wait_until):
+    from app.ui.note_panel import NotePanel
+
+    path = tmp_path / "lateral.pdf"
+    with pymupdf.open() as doc:
+        page = doc.new_page(width=400, height=300)
+        page.insert_text((60, 60), "Texto normal de la página", fontsize=11)
+        page.insert_text((30, 250), "Referencia 2024", fontsize=9, rotate=90)
+        doc.save(path)
+    window.show_problem_dialogs = False
+    assert window.open_document(path)
+    view = window.pdf_view
+    wait_until(lambda: 0 in view.cached_pages())
+    take(window, view, wait_until)
+    index = texts(view).index("Referencia 2024")
+    click(view, middle(view, index))
+    panel = view.note_panel
+    assert isinstance(panel, NotePanel)
+    panel.edit.setPlainText("Referencia 2025")
+    view.close_note_panel(keep=True)
+    settle(view, wait_until)
+    assert "Referencia 2025" in texts(view)
+    assert view.rotation == 0

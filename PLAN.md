@@ -3765,6 +3765,14 @@ Lo decidido de cada una:
     guardar y borrar. Al arrastrar se ve la imagen, y sigue elegida después de cada cambio.
     El recorte es una ventana del propio PDF: la imagen sigue entera en el archivo, se puede
     volver a estirar y la ayuda lo avisa.
+  - En las páginas giradas (`/Rotate`: apaisadas, enderezadas, giradas en Organizar) no se podía
+    editar ni reemplazar, y el texto en vertical tampoco → `core/page_level.py` presta la página
+    puesta derecha para esas palabras y al acabar la deja como estaba (una sola vuelta, aunque se
+    cambie muchas veces). `PageParagraph.level` dice cuánto hay que girar la página y `turned`
+    cómo se ve; lo que no está derecho en pantalla se escribe en el panel. Lo inclinado sigue
+    sin poder editarse.
+  - Una línea del BOE, al moverla, desaparecía → la misma causa que las imágenes: cada una va
+    por una ventana de su tamaño → `page_shapes` la saca de esa ventana (`_cut_there`).
 
 ## Después de la publicación y de la Fase 7
 Tareas que se harán cuando estén terminadas R.5 (publicación) y la Fase 7.

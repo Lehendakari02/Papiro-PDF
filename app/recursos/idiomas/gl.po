@@ -5018,10 +5018,6 @@ msgid "El texto completo de cada licencia"
 msgstr "O texto completo de cada licenza"
 
 #: app/ui/main_window.py
-msgid "El texto de esta página está girado: selecciona las palabras que quieras cambiar y pulsa «Editar texto»."
-msgstr "O texto desta páxina está xirado: selecciona as palabras que queiras cambiar e preme «Editar texto»."
-
-#: app/ui/main_window.py
 msgid "El texto elegido ya no está ahí: vuelve a seleccionarlo."
 msgstr "O texto escollido xa non está aí: volve seleccionalo."
 
@@ -5589,6 +5585,10 @@ msgstr "Nas miniaturas tamén está co clic dereito. Desfacer quita a copia."
 #: app/ui/help_topics.py
 msgid "En las páginas escaneadas hay que reconocer antes el texto."
 msgstr "Nas páxinas escaneadas hai que recoñecer antes o texto."
+
+#: app/ui/help_topics.py
+msgid "En las páginas giradas funciona igual. El texto que sube o baja por un lado de la página se escribe en un recuadro aparte; el inclinado, como una marca de agua en diagonal, no se puede editar."
+msgstr "Nas páxinas xiradas funciona igual. O texto que sobe ou baixa por un lado da páxina escríbese nun recadro á parte; o inclinado, como unha marca de auga en diagonal, non se pode editar."
 
 #: app/ui/help_topics.py
 msgid "En Linux, el DNIe y otras tarjetas se leen con OpenSC (el paquete «opensc»): mete la tarjeta y pulsa «Actualizar» en la ventana del certificado. Si tu certificado está en Firefox o en Chrome, expórtalo desde allí como copia de seguridad (.p12)."
@@ -6323,8 +6323,8 @@ msgid "Ese PDF es una copia: para conservarlo con tus cambios, «Guardar» o «G
 msgstr "Ese PDF é unha copia: para conservalo cos teus cambios, «Gardar» ou «Gardar como» gárdao xunto ao orixinal, co mesmo nome e «.pdf»."
 
 #: app/ui/main_window.py
-msgid "Ese texto está inclinado o en vertical: no se puede editar."
-msgstr "Ese texto está inclinado ou en vertical: non se pode editar."
+msgid "Ese texto está inclinado: no se puede editar. Puedes taparlo y escribir encima."
+msgstr "Ese texto está inclinado: non se pode editar. Podes tapalo e escribir enriba."
 
 #: app/ui/main_window.py
 msgid "Ese texto no está en el documento: no se ha cambiado nada."

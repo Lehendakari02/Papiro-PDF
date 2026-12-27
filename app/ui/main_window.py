@@ -1642,8 +1642,7 @@ class MainWindow(QMainWindow):
             )
         elif why == text_edit.NOT_LEVEL:
             message = self.tr(
-                "El texto de esta página está girado: selecciona las palabras que quieras "
-                "cambiar y pulsa «Editar texto»."
+                "Ese texto está inclinado: no se puede editar. Puedes taparlo y escribir encima."
             )
         elif why == ELSEWHERE:
             message = self.tr("Ahí no hay texto. Doble clic para escribir algo nuevo.")
@@ -6212,7 +6211,7 @@ class MainWindow(QMainWindow):
                 "taparlo o escribir encima."
             ),
             text_edit.NOT_LEVEL: self.tr(
-                "Ese texto está inclinado o en vertical: no se puede editar."
+                "Ese texto está inclinado: no se puede editar. Puedes taparlo y escribir encima."
             ),
             NO_ROOM: self.tr(
                 "No cabe en esta página, así que no se ha cambiado nada. Acórtalo, haz sitio "

@@ -5018,10 +5018,6 @@ msgid "El texto completo de cada licencia"
 msgstr "The full text of each licence"
 
 #: app/ui/main_window.py
-msgid "El texto de esta página está girado: selecciona las palabras que quieras cambiar y pulsa «Editar texto»."
-msgstr "The text on this page is turned: select the words you want to change and press “Edit text”."
-
-#: app/ui/main_window.py
 msgid "El texto elegido ya no está ahí: vuelve a seleccionarlo."
 msgstr "The chosen text is no longer there: select it again."
 
@@ -5589,6 +5585,10 @@ msgstr "In the thumbnails it is also on the right-click. Undo removes the copy."
 #: app/ui/help_topics.py
 msgid "En las páginas escaneadas hay que reconocer antes el texto."
 msgstr "On scanned pages, the text has to be recognized first."
+
+#: app/ui/help_topics.py
+msgid "En las páginas giradas funciona igual. El texto que sube o baja por un lado de la página se escribe en un recuadro aparte; el inclinado, como una marca de agua en diagonal, no se puede editar."
+msgstr "It works the same on rotated pages. Text that goes up or down one side of the page is written in a separate box; slanted text, such as a diagonal watermark, cannot be edited."
 
 #: app/ui/help_topics.py
 msgid "En Linux, el DNIe y otras tarjetas se leen con OpenSC (el paquete «opensc»): mete la tarjeta y pulsa «Actualizar» en la ventana del certificado. Si tu certificado está en Firefox o en Chrome, expórtalo desde allí como copia de seguridad (.p12)."
@@ -6323,8 +6323,8 @@ msgid "Ese PDF es una copia: para conservarlo con tus cambios, «Guardar» o «G
 msgstr "That PDF is a copy: to keep it with your changes, “Save” or “Save as” saves it next to the original, with the same name and “.pdf”."
 
 #: app/ui/main_window.py
-msgid "Ese texto está inclinado o en vertical: no se puede editar."
-msgstr "That text is slanted or vertical: it cannot be edited."
+msgid "Ese texto está inclinado: no se puede editar. Puedes taparlo y escribir encima."
+msgstr "That text is slanted: it cannot be edited. You can cover it and write over it."
 
 #: app/ui/main_window.py
 msgid "Ese texto no está en el documento: no se ha cambiado nada."

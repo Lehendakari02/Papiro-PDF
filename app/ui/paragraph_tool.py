@@ -360,8 +360,10 @@ class ParagraphTool(QObject):
         view = self.view
         view.close_note_panel(keep=True)
         view.clear_selection()
-        if view.rotation:  # turned to read: it is written in a panel
+        if view.rotation or one.turned:  # not level on the screen: it is written in a panel
             panel = NotePanel(TEXT_BOX, one.text, existing=True, parent=view)
+            if kept is not None:
+                panel.edit.setPlainText(kept["text"])
             panel.saved.connect(lambda text: self._send(one, text, 0.0, 0.0, 0.0, self.flow))
             panel.removed.connect(lambda: self._send(one, "", 0.0, 0.0, 0.0, self.flow))
             return view._show_panel(panel, click if click is not None else QPoint(40, 40))
@@ -513,7 +515,7 @@ class ParagraphTool(QObject):
             or any(tried[what] for what in ("width", "formats", "align", "leading", "indent"))
             or tried["mark"] is not None
         )
-        if written and self.view.note_panel is None and not self.view.rotation:
+        if written and self.view.note_panel is None:
             self.open(one, kept=tried)
 
     # ---- the menu and the painting ---------------------------------------------------------

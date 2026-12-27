@@ -1781,6 +1781,9 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             ),
             "Cada página se edita por separado: si el texto ya no cabe en ella, te lo dice y "
             "no cambia nada. Para rehacer un documento entero, mejor «Pasar a Word».",
+            "En las páginas giradas funciona igual. El texto que sube o baja por un lado de la "
+            "página se escribe en un recuadro aparte; el inclinado, como una marca de agua en "
+            "diagonal, no se puede editar.",
             "En una página escaneada (una foto), haz clic en el texto: tarda unos segundos en "
             "leerlo y se cambia igual. Lo nuevo se escribe en la propia foto, con una letra y un "
             "tono como los suyos.",
