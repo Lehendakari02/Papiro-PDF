@@ -996,6 +996,9 @@ class PdfView(QAbstractScrollArea):
             self._erasing = False
             self._grab = None
             if kind:
+                # What was being written stays, and the next gesture is already
+                # of the new tool (it was lost closing the text).
+                self.close_note_panel(keep=True)
                 self.pick(None)
                 if kind not in MARKUP_KINDS:
                     self.close_text_only()  # it works on the page itself
@@ -4436,7 +4439,7 @@ class PdfView(QAbstractScrollArea):
         marks = look.get("marks", ())
         if marks:
             order = replace(order, marks=notes.tidy_marks(marks, len(order.text)))
-        return self._do(order)
+        return self._do(arrange.raised(order, self._page_size(page)))
 
     def _text_origin(self, page: int, x: float, y: float, size: float) -> tuple[float, float]:
         """Where a text can start so that it begins inside its page."""
@@ -4466,6 +4469,8 @@ class PdfView(QAbstractScrollArea):
             # Written in the panel, which does not show them: they follow their letters.
             look["marks"] = notes.marks_after_edit(old.text, text.strip(), old.marks)
         new = replace(old, text=text.strip(), **look)
+        if isinstance(new, notes.AddTextBox):
+            new = arrange.raised(new, self._page_size(note.page))
         if new == old:
             return False
         return self._do(notes.Replace(old, new))
@@ -5496,6 +5501,15 @@ class PdfView(QAbstractScrollArea):
             keep.triggered.connect(lambda _checked=False: self.look_kept.emit(order))
         return menu
 
+    def turn_picked(self) -> bool:
+        """Give a picked picture a quarter turn to the right."""
+        item = self.picked_item()
+        order = self._order_of(item) if item is not None else None
+        if not isinstance(order, pictures.AddPicture):
+            return False
+        turned = pictures.quarter_turned(order, self._page_size(item.page))
+        return self._do(notes.Replace(order, turned))
+
     def _show_look_menu(self, where: QPoint) -> None:
         menu = self.look_menu(self)
         menu.exec(where)
@@ -5506,6 +5520,8 @@ class PdfView(QAbstractScrollArea):
         something picked, or about it ("" if nothing can be)."""
         if item.kind == NOTE:
             return self.tr("Abrir"), self.tr("Leer o cambiar la nota (Intro)")
+        if isinstance(order, pictures.AddPicture):
+            return self.tr("Girar"), self.tr("Girar un cuarto de vuelta a la derecha")
         if item.kind == TEXT_BOX:
             return self.tr("Editar"), self.tr("Cambiar lo que dice (Intro, o doble clic)")
         if self._can_say(item):
@@ -5524,7 +5540,7 @@ class PdfView(QAbstractScrollArea):
     def open_words_of_picked(self) -> None:
         """Open what is written in what is picked, or about it."""
         item = self.picked_item()
-        if item is None:
+        if item is None or self.turn_picked():
             return
         page = item.page
         x0, _, x1, y1 = arrange.bounds(self._order_of(item), self._sizes[page].width)
@@ -6755,6 +6771,10 @@ class PdfView(QAbstractScrollArea):
                     lambda _checked=False: self.duplicate_picked()
                 )
             self._shape_menu(menu, item, where)
+            if isinstance(self._order_of(item), pictures.AddPicture):
+                menu.addAction(self.tr("Girar")).triggered.connect(
+                    lambda _checked=False: self.turn_picked()
+                )
             if arrange.look_of(self._order_of(item)):
                 menu.addMenu(self.look_menu(menu))
             if note is None:

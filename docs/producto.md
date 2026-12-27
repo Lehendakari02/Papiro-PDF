@@ -23,7 +23,8 @@ Reglas:
 - Cambiar de modo con un clic (pestañas arriba) o un atajo (Ctrl+1…4). El programa
   recuerda el último modo usado en cada documento.
 - **Guardar, Deshacer y Rehacer** están siempre a la vista arriba, junto a «Menú», en todos los
-  modos (V.18).
+  modos (V.18). Los cuatro modos también: si falta sitio, antes se encogen la caja de buscar y
+  «Funciones». Un aviso que no cabe en la barra de abajo se lee entero justo encima.
 - **Nada en un solo sitio** (V.18, pedido por Julen el 27/12/2026): cada modo tiene en su barra lo
   suyo, y Menú → «Herramientas» tiene todas las funciones ordenadas por lo que se quiere hacer
   (`TOOL_MENUS` en `features.py`; una prueba falla si falta alguna). Elegir ahí lleva a su modo.

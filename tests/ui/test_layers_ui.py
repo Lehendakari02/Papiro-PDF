@@ -171,3 +171,20 @@ def test_no_tab_is_cut_short(window, tmp_path, wait_until):
     for button in panel.tab_buttons.values():
         assert button.width() >= button.sizeHint().width()
     assert panel.width() < 480
+
+
+def test_a_click_on_the_message_shows_the_layers(window, tmp_path, wait_until):
+    from PySide6.QtCore import Qt
+    from PySide6.QtTest import QTest
+
+    open_plan(window, tmp_path, wait_until)
+    window.show()
+    message = window.long_message
+    wait_until(message.isVisible)
+    window.statusBar().clearMessage()  # as when the pointer passes over a button
+    assert message.isVisible()
+    QTest.mouseClick(message, Qt.MouseButton.LeftButton)
+    assert window.side_panel.tab is Tab.LAYERS and window.side_dock.isVisible()
+    assert not message.isVisible()
+    window.statusBar().showMessage("Guardado")
+    assert not message.isVisible(), "the next one is an ordinary message"

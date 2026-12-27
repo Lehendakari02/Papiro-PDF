@@ -209,6 +209,15 @@ def _kept_inside(order: Command, dx: float, dy: float, page: Size) -> tuple[floa
     return dx, dy
 
 
+def raised(order: AddTextBox, page: Size) -> AddTextBox:
+    """A text that would go on below its page, higher up so that all of it is
+    read. One taller than the page starts at its top."""
+    below = bounds(order, page[0])[3] - page[1]
+    if below <= PAGE_MARGIN:
+        return order
+    return _shifted(order, 0.0, -min(below, order.origin[1]), with_tip=False)
+
+
 def moved(order: Command, dx: float, dy: float, page: Size) -> Replace | None:
     """The order that moves something by that much, without leaving its page.
 

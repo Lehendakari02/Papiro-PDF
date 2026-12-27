@@ -335,6 +335,10 @@ msgstr "&Desa:"
 msgid "&Guardar…"
 msgstr "&Desar…"
 
+#: app/ui/rotate_dialog.py
+msgid "&Hacia dónde:"
+msgstr "Cap a &on:"
+
 #: app/ui/main_window.py
 msgid "&Herramientas"
 msgstr "&Eines"
@@ -826,6 +830,7 @@ msgstr "A aquesta alçada no hi ha lloc lliure a totes. Prova en un altre costat
 #: app/ui/field_dialog.py
 #: app/ui/margin_dialog.py
 #: app/ui/page_marks_dialog.py
+#: app/ui/rotate_dialog.py
 msgid "A la derecha"
 msgstr "A la dreta"
 
@@ -844,6 +849,7 @@ msgstr "A la dreta veus com queda cada pàgina. Si els números cauen damunt d'a
 #: app/ui/field_dialog.py
 #: app/ui/margin_dialog.py
 #: app/ui/page_marks_dialog.py
+#: app/ui/rotate_dialog.py
 msgid "A la izquierda"
 msgstr "A l'esquerra"
 
@@ -2480,6 +2486,7 @@ msgstr "C&opiar-ne el text i les imatges"
 
 #: app/ui/crop_dialog.py
 #: app/ui/print_dialog.py
+#: app/ui/rotate_dialog.py
 msgid "C&uáles:"
 msgstr "&Quines:"
 
@@ -7421,6 +7428,11 @@ msgstr "Gallec"
 msgid "General"
 msgstr "General"
 
+#: app/ui/pdf_view.py
+#: app/ui/rotate_dialog.py
+msgid "Girar"
+msgstr "Girar"
+
 #: app/ui/main_window.py
 #: app/ui/side_panel.py
 msgid "Girar 180°"
@@ -7455,6 +7467,14 @@ msgstr "girar donar la volta"
 msgid "Girar las páginas para leerlas del derecho (no cambia el archivo)"
 msgstr "Girar les pàgines per llegir-les del dret (no canvia el fitxer)"
 
+#: app/ui/rotate_dialog.py
+msgid "Girar otras páginas"
+msgstr "Girar altres pàgines"
+
+#: app/ui/main_window.py
+msgid "Girar otras páginas (un tramo, pares, impares)…"
+msgstr "Girar altres pàgines (un tram, parells, senars)…"
+
 #: app/ui/everyday.py
 msgid "girar página; girar pdf; poner en horizontal; poner en vertical; dar la vuelta"
 msgstr "girar pàgina; girar pdf; posar en horitzontal; posar en vertical; donar la volta"
@@ -7467,6 +7487,10 @@ msgstr "Girar pàgines"
 #: app/ui/main_window.py
 msgid "Girar todas las páginas a la derecha"
 msgstr "Girar totes les pàgines a la dreta"
+
+#: app/ui/pdf_view.py
+msgid "Girar un cuarto de vuelta a la derecha"
+msgstr "Girar un quart de volta a la dreta"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -8728,8 +8752,8 @@ msgid "La imagen nueva se pone derecha y del mismo tamaño, sin deformarse."
 msgstr "La imatge nova es posa dreta i de la mateixa mida, sense deformar-se."
 
 #: app/ui/help_topics.py
-msgid "La imagen sale en la página que ves: arrástrala a su sitio y tira de una esquina para cambiar el tamaño."
-msgstr "La imatge surt a la pàgina que veus: arrossega-la al seu lloc i estira d'una cantonada per canviar la mida."
+msgid "La imagen sale en la página que ves: arrástrala a su sitio y tira de una esquina para cambiar el tamaño. «Girar» le da un cuarto de vuelta."
+msgstr "La imatge surt a la pàgina que veus: arrossega-la al seu lloc i estira una cantonada per canviar-ne la mida. «Girar» li fa donar un quart de volta."
 
 #: app/ui/page_marks_dialog.py
 msgid "la imagen «{0}»"
@@ -9851,6 +9875,10 @@ msgstr "Marge que es deixa al voltant del que està imprès"
 msgid "Matemáticas"
 msgstr "Matemàtiques"
 
+#: app/ui/rotate_dialog.py
+msgid "Media vuelta (180°)"
+msgstr "Mitja volta (180°)"
+
 #: app/ui/page_marks_dialog.py
 msgid "Mediana"
 msgstr "Mitjana"
@@ -9951,8 +9979,8 @@ msgid "Mete una hoja de rayas o cuadriculada entre páginas para hacer esquemas.
 msgstr "Posa un full de ratlles o quadriculat entre pàgines per fer esquemes."
 
 #: app/ui/help_topics.py
-msgid "meter colocar pantallazo fotografía escudo plano mapa portapapeles"
-msgstr "ficar col·locar captura fotografia escut plànol mapa porta-retalls"
+msgid "meter colocar girar rotar pantallazo fotografía escudo plano mapa portapapeles"
+msgstr "ficar col·locar girar rotar captura de pantalla fotografia escut plànol mapa porta-retalls"
 
 #: app/ui/everyday.py
 msgid "meter datos en el formulario; importar datos; rellenar desde un archivo; rellenar con otro formulario; abrir fdf; abrir xfdf; importar fdf; importar xfdf"
@@ -10338,6 +10366,10 @@ msgstr "NIF d'empreses (CIF)"
 #: app/ui/page_marks_dialog.py
 msgid "Ninguna"
 msgstr "Cap"
+
+#: app/ui/rotate_dialog.py
+msgid "Ninguna página cumple lo que has pedido."
+msgstr "Cap pàgina compleix el que has demanat."
 
 #: app/ui/form_data_work.py
 msgid "Ningún dato es de este formulario"
@@ -12541,6 +12573,10 @@ msgid "Prote&ger y enviar"
 msgstr "Prote&gir i enviar"
 
 #: app/ui/features.py
+msgid "Proteger"
+msgstr "Protegir"
+
+#: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "proteger clave cifrar quitar cambiar impedir imprimir copiar permisos restringir"
 msgstr "protegir clau xifrar treure canviar impedir imprimir copiar permisos restringir"
@@ -13133,6 +13169,10 @@ msgstr "Pàgines per reconèixer de nou"
 #: app/ui/organize_dialogs.py
 msgid "Páginas que se exportan"
 msgstr "Pàgines que s'exporten"
+
+#: app/ui/rotate_dialog.py
+msgid "Páginas que se giran: {0}"
+msgstr "Pàgines que es giren: {0}"
 
 #: app/ui/print_dialog.py
 msgid "Páginas que se imprimen"
@@ -15201,11 +15241,13 @@ msgstr "Només les de darrere"
 
 #: app/ui/crop_dialog.py
 #: app/ui/print_dialog.py
+#: app/ui/rotate_dialog.py
 msgid "Solo las impares (1, 3, 5…)"
 msgstr "Només les senars (1, 3, 5…)"
 
 #: app/ui/crop_dialog.py
 #: app/ui/print_dialog.py
+#: app/ui/rotate_dialog.py
 msgid "Solo las pares (2, 4, 6…)"
 msgstr "Només les parells (2, 4, 6…)"
 
@@ -15594,6 +15636,10 @@ msgstr "S'està tapant…"
 msgid "Tapar datos"
 msgstr "Tapar dades"
 
+#: app/ui/features.py
+msgid "Tapar datos, poner contraseña y preparar el documento para enviarlo"
+msgstr "Tapar dades, posar contrasenya i preparar el document per enviar-lo"
+
 #: app/ui/everyday.py
 msgid "tapar dni; tachar dni; tachar datos; borrar datos; ocultar datos; ocultar texto; tapar texto; tapar nombre; poner negro; censurar pdf; típex; blanquear; anonimizar; protección de datos"
 msgstr "tapar dni; ratllar dni; ratllar dades; esborrar dades; amagar dades; amagar text; tapar text; tapar nom; posar negre; censurar pdf; típex; blanquejar; anonimitzar; protecció de dades"
@@ -15858,6 +15904,7 @@ msgstr "Tipus de lletra"
 
 #: app/ui/crop_dialog.py
 #: app/ui/print_dialog.py
+#: app/ui/rotate_dialog.py
 msgid "Todas"
 msgstr "Totes"
 
@@ -16647,6 +16694,10 @@ msgstr "veure signatura; signatura vàlida; saber si està signat; qui signa; va
 #: app/ui/help_topics.py
 msgid "Ver la página o lo seleccionado en otro idioma, al lado; se traduce en tu ordenador, sin enviar el texto a internet"
 msgstr "Veure la pàgina o el text seleccionat en un altre idioma, al costat; es tradueix al teu ordinador, sense enviar el text a internet"
+
+#: app/ui/main_window.py
+msgid "Ver las capas"
+msgstr "Veure les capes"
 
 #: app/ui/tool_strip.py
 msgid "Ver las herramientas de la izquierda"
@@ -17563,6 +17614,10 @@ msgstr "«Escanejar» passa tots els fulls de l'alimentador a un PDF en què es 
 #: app/ui/help_topics.py
 msgid "«Folleto» pone dos páginas por cara en el orden justo: dobla las hojas por la mitad, grápalas y se leen como un libro. Se imprime por las dos caras; si tu impresora no puede, elige en «Cuáles» «Solo las caras de delante», da la vuelta al montón de hojas y luego «Solo las de detrás»."
 msgstr "«Fullet» posa dues pàgines per cara en l'ordre just: doblega els fulls per la meitat, grapa'ls i es llegeixen com un llibre. S'imprimeix per les dues cares; si la teva impressora no pot, tria a «Quines d'elles» «Només les cares de davant», gira la pila de fulls i després «Només les de darrere»."
+
+#: app/ui/help_topics.py
+msgid "«Girar otras páginas» gira un tramo, o solo las pares o las impares: va bien para un montón escaneado por las dos caras."
+msgstr "«Girar altres pàgines» gira un tram, o només les parells o les senars: va bé per a una pila escanejada per les dues cares."
 
 #: app/ui/many_files_dialog.py
 msgid "«Guardar como PDF/A» tiene que ir después de los otros cambios: si no, lo que se hace luego lo estropea."

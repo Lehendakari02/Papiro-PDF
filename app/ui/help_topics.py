@@ -883,7 +883,7 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         (
             "Pulsa «Poner imagen» y elige la foto o el dibujo (o varios).",
             "La imagen sale en la página que ves: arrástrala a su sitio y tira de una esquina "
-            "para cambiar el tamaño.",
+            "para cambiar el tamaño. «Girar» le da un cuarto de vuelta.",
             "Guarda el documento.",
         ),
         (
@@ -896,7 +896,7 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "Se ve igual en Adobe y en los navegadores. «Preparar para enviar» puede dejarla "
             "fija, para que nadie la mueva.",
         ),
-        "meter colocar pantallazo fotografía escudo plano mapa portapapeles",
+        "meter colocar girar rotar pantallazo fotografía escudo plano mapa portapapeles",
     ),
     "link": (
         (
@@ -1338,6 +1338,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         (
             "Pulsa «Rotar»: gira las páginas elegidas en las miniaturas, o la que lees.",
             "La flecha ofrece otras direcciones y «todas las páginas».",
+            "«Girar otras páginas» gira un tramo, o solo las pares o las impares: va bien para "
+            "un montón escaneado por las dos caras.",
         ),
         ("Este giro sí cambia el archivo al guardar (al contrario que «Girar vista»).",),
         "girar dar la vuelta",

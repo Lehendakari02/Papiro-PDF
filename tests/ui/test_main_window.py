@@ -1,7 +1,7 @@
 """Tests for the main window: modes, tools, theme."""
 
 import pytest
-from PySide6.QtGui import QPalette
+from PySide6.QtGui import QPalette, QStatusTipEvent
 from PySide6.QtWidgets import QLabel
 
 from app import APP_NAME, __version__
@@ -363,3 +363,34 @@ def test_the_window_fits_on_a_small_laptop(window, sample):
     window.show_search()
     window.read_aloud_bar.show()
     assert window.minimumSizeHint().height() <= 700
+
+
+def test_a_message_too_long_for_the_bar_is_read_whole_over_it(window, qt_app):
+    window.resize(700, 600)
+    window.show()
+    qt_app.processEvents()
+    bar, whole = window.statusBar(), window.long_message
+    bar.showMessage("Hola")
+    assert not whole.isVisible(), "it fits"
+    long = "Haz clic en un trozo para verlo y otra vez para taparlo. " * 3
+    bar.showMessage(long)
+    assert whole.isVisible() and whole.text() == long
+    assert whole.geometry().bottom() < bar.geometry().top()
+    bar.clearMessage()
+    assert not whole.isVisible()
+    qt_app.sendEvent(window, QStatusTipEvent(long))
+    assert bar.currentMessage() == long and not whole.isVisible(), "a button says it already"
+
+
+def test_the_four_modes_stay_in_sight_when_there_is_little_room(window, qt_app):
+    window.show()
+    tabs, finder = window.mode_tabs, window.finder_button
+    whole = finder.text()  # with its keys, which are others on a Mac
+    for width in (1240, 960, 900):
+        window.resize(width, 600)
+        qt_app.processEvents()
+        assert tabs.width() >= tabs.sizeHint().width(), f"cut at {width}"
+    assert finder.text() == "" and finder.accessibleName()
+    window.resize(1240, 600)
+    qt_app.processEvents()
+    assert finder.text() == whole, "back when there is room"

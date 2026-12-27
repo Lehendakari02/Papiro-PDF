@@ -225,6 +225,7 @@ class ReceivedDialog(QDialog):
         form.addRow(self.tr("Siguiente número:"), self.next_number)
         self.heading = QComboBox()
         self.heading.setEditable(True)
+        self.heading.setCompleter(None)  # what is written is what counts
         self.heading.addItem("")
         for name in headings:
             if name and self.heading.findText(name) < 0:
