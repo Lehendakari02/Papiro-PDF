@@ -2,6 +2,7 @@
 
 import io
 import random
+import re
 
 import pymupdf
 import pytest
@@ -175,3 +176,26 @@ def test_sizes_as_people_say_them():
     assert size_text(300) == "1 KB"
     assert size_text(850 * 1024) == "850 KB"
     assert size_text(int(12.4 * 1024 * 1024)) == "12,4 MB"
+
+
+def test_the_number_of_the_file_may_be_written_with_brackets(tmp_path):
+    """Error resuelto (V.7): one protected copy in some hundreds came out with
+    its end cut short, because the number of the file, made by chance, had a
+    «]» in it. Other programs (and signing) could not read it."""
+    with pymupdf.open() as doc:
+        doc.new_page()
+        data = doc.tobytes(
+            encryption=pymupdf.PDF_ENCRYPT_AES_256, owner_pw="clave1", user_pw="", garbage=3
+        )
+    start = data.rfind(b"/ID")
+    first = data.index(b">", start) + 1  # the second one is the one made by chance
+    end = re.compile(rb"\s*\](?=\s*/Encrypt)").search(data, first).start()
+    path = tmp_path / "raro.pdf"
+    path.write_bytes(data[:first] + rb"(\\]ab(c)]\)]\3370]12345)" + data[end:])
+    assert protection_apart(path)
+    with open(path, "rb") as file:
+        reader = PdfFileReader(file)
+        assert len(reader.trailer["/ID"]) == 2
+        assert reader.root["/Type"] == "/Catalog"
+    with pymupdf.open(path) as doc:
+        assert not doc.is_repaired and doc.page_count == 1

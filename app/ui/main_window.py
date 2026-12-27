@@ -105,6 +105,7 @@ from app.core import (
     shortcuts,
     signature_check,
     split_pages,
+    split_size,
     stamps,
     symbols,
     tab_sleep,
@@ -229,6 +230,7 @@ from app.ui.margin_dialog import remember as remember_margin
 from app.ui.margin_dialog import remembered as remembered_margin
 from app.ui.my_data_dialog import MyDataDialog, datum_names, profile_title
 from app.ui.organize_dialogs import (
+    DEFAULT_PART_MB,
     EXCEL,
     IMAGES,
     INTERLEAVE,
@@ -310,6 +312,7 @@ EXPORT_SETTING = "exportar"  # what «Exportar» took out last time
 MANY_FILES_SETTING = "varios_archivos/opciones"  # what was chosen last time
 COMPRESS_SETTING = "comprimir/nivel"  # the level «Comprimir» used last time
 PREPARE_SETTING = "preparar_envio"  # what «Preparar para enviar» chose last time
+SPLIT_SIZE_SETTING = "dividir/megas"  # the size of the parts «Dividir» made last time
 CLEAN_SETTING = "copia_sin_anotaciones"  # what «Copia sin anotaciones» chose last time
 # «Apoyar» in the corner of the bar below: shown unless turned off in Ajustes (task R.5).
 SUPPORT_BUTTON_SETTING = "apoyar/boton"
@@ -686,11 +689,12 @@ class MainWindow(QMainWindow):
             linux_card.ask_pin = self._ask_card_pin
         self._sign_when_saved: DocumentPage | None = None
         # For the tests, Unir / Dividir / Extraer: whether to save first, the
-        # documents to join, how to cut (parts, titles, folder) and where the
-        # result goes (given the proposal).
+        # documents to join, how to cut (parts, titles, folder; or a function that
+        # fills the window in) and where the result goes (given the proposal).
         self.save_first_answer: bool | None = None
         self.merge_answer: list[Path] | None = None
         self.split_answer = None
+        self.split_prepared_answer: bool | None = None  # cut the copy that is too big?
         # For the tests, Insertar páginas: the files chosen and where they go.
         self.insert_files_answer: list[Path] | None = None
         self.insert_where_answer: int | None = None
@@ -2042,15 +2046,31 @@ class MainWindow(QMainWindow):
             sections = combine.outline_parts(source.path, source.password)
         except combine.CombineError:
             sections = []
-        if self.split_answer is not None:
+        if self.split_answer is not None and not callable(self.split_answer):
             parts, titles, folder = self.split_answer
         else:
+            remembered = self.settings.get(SPLIT_SIZE_SETTING)
             dialog = SplitDialog(
-                self, page.path.name, self.pdf_view.page_count, page.path.parent, sections
+                self,
+                page.path.name,
+                self.pdf_view.page_count,
+                page.path.parent,
+                sections,
+                weight=page.path.stat().st_size,
+                megabytes=remembered if isinstance(remembered, (int, float)) else DEFAULT_PART_MB,
             )
-            if dialog.exec() != SplitDialog.DialogCode.Accepted:
+            if self.split_answer is not None:
+                go_on = self.split_answer(dialog)
+            else:
+                go_on = dialog.exec() == SplitDialog.DialogCode.Accepted
+            parts, titles, folder, limit = dialog.parts, dialog.titles, dialog.folder, dialog.limit
+            megabytes = dialog.megabytes_box.value()
+            dialog.deleteLater()
+            if not go_on:
                 return False
-            parts, titles, folder = dialog.parts, dialog.titles, dialog.folder
+            if limit is not None:
+                self.settings.set(SPLIT_SIZE_SETTING, megabytes)
+                return self._split_by_size(source, limit, Path(folder))
         if not parts:
             return False
         names = combine.part_names(page.path.stem, len(parts), titles)
@@ -2062,25 +2082,87 @@ class MainWindow(QMainWindow):
             return False
         finally:
             QApplication.restoreOverrideCursor()
-        self.statusBar().showMessage(
-            self.tr("Dividido en {0} documentos, en «{1}».").format(len(made), Path(folder).name),
-            STATUS_MESSAGE_MS * 2,
+        self._tell_split(made, Path(folder))
+        return True
+
+    def _split_by_size(self, source: combine.Source, limit: int, folder: Path) -> bool:
+        """Cut in parts of ``limit`` bytes at most, in a process of its own,
+        with a window that counts the pages and can stop it."""
+        if self._file_work is not None and not self._file_work.finished:
+            return False
+        work = file_work.FileWork(
+            file_work.SPLIT_SIZE, source.path, source.password, folder, str(limit)
         )
+        self._file_work = work
+        progress = QProgressDialog(self.tr("Dividiendo…"), self.tr("Cancelar"), 0, 0, self)
+        progress.setWindowTitle(self.tr("Dividir"))
+        progress.setMinimumDuration(400)
+        progress.setWindowModality(Qt.WindowModality.WindowModal)
+        answer = work.answer()
+        while answer is None and not progress.wasCanceled():
+            QApplication.processEvents(QEventLoop.ProcessEventsFlag.AllEvents, 50)
+            time.sleep(0.02)
+            answer = work.answer()
+            if work.progress is not None:
+                done, count = work.progress
+                progress.setMaximum(count)
+                progress.setValue(min(done, count - 1))  # at the end it would close itself
+        work.stop()
+        progress.close()
+        progress.deleteLater()
+        if answer is None:
+            self.last_file_work = ("cancelled",)
+            self.statusBar().showMessage(
+                self.tr("Cancelado: no se ha dividido."), STATUS_MESSAGE_MS
+            )
+            return False
+        self.last_file_work = answer
+        if answer[0] != "split":
+            self._combine_failed(
+                combine.CombineError(answer[-1] if answer[0] == "failed" else "needs password"),
+                "dividir",
+            )
+            return False
+        parts = answer[1]
+        more = ""
+        if parts.too_big:
+            numbers = ", ".join(str(number + 1) for number in parts.too_big[:20])
+            if len(parts.too_big) > 20:
+                numbers += "…"
+            limit_text = split_size.megabytes_text(limit)
+            more = (
+                self.tr(
+                    "La página {0} pasa de {1} ella sola: va en un documento aparte. «Comprimir», "
+                    "con el nivel «Fuerte», puede hacer que quepa."
+                ).format(numbers, limit_text)
+                if len(parts.too_big) == 1
+                else self.tr(
+                    "Las páginas {0} pasan de {1} cada una: van en documentos aparte. "
+                    "«Comprimir», con el nivel «Fuerte», puede hacer que quepan."
+                ).format(numbers, limit_text)
+            )
+        self._tell_split(list(parts.files), folder, more)
+        return True
+
+    def _tell_split(self, made: list[Path], folder: Path, more: str = "") -> None:
+        """Say how «Dividir» went, with a way to the folder."""
+        message = self.tr("Dividido en {0} documentos, en «{1}».").format(len(made), folder.name)
+        self.statusBar().showMessage(f"{message} {more}".strip(), STATUS_MESSAGE_MS * 2)
         if self.show_problem_dialogs:
             box = QMessageBox(self)
-            box.setIcon(QMessageBox.Icon.Information)
+            box.setIcon(QMessageBox.Icon.Warning if more else QMessageBox.Icon.Information)
             box.setWindowTitle(self.tr("Dividir"))
             box.setText(
                 self.tr("Se han creado {0} documentos en {1}, empezando por «{2}».").format(
                     len(made), folder, made[0].name
                 )
             )
+            box.setInformativeText(more)
             show = box.addButton(self.tr("Abrir la carpeta"), QMessageBox.ButtonRole.ActionRole)
             box.addButton(self.tr("Cerrar"), QMessageBox.ButtonRole.RejectRole)
             box.exec()
             if box.clickedButton() is show:
                 QDesktopServices.openUrl(QUrl.fromLocalFile(str(folder)))
-        return True
 
     def resize_pages(self) -> bool:
         """«Cambiar el tamaño de las páginas»: every page (or this one) to one
@@ -3567,19 +3649,12 @@ class MainWindow(QMainWindow):
             ),
         )
 
-    def _prepared(self, report: prepare_send.Report) -> None:
+    def _prepared(self, report: prepare_send.Report, limit: int | None = None) -> None:
         """Say how «Preparar para enviar» went."""
         name = report.target.name
         size = compress.size_text(report.after)
         if report.over_limit:
-            self._show_problem(
-                self.tr("Preparar para enviar"),
-                self.tr(
-                    "Se ha creado «{0}», pero ocupa {1}: más de lo que pediste, aun con las "
-                    "fotos y los escaneados al mínimo que se lee bien. Divide el documento "
-                    "con «Dividir» y envíalo en partes, o pregunta en la sede si admite más."
-                ).format(name, size),
-            )
+            self._too_big_to_send(report, limit)
             return
         outcome = report.pdfa
         if outcome is not None and not outcome.done:
@@ -3603,6 +3678,37 @@ class MainWindow(QMainWindow):
                 report.pictures_at
             )
         self.statusBar().showMessage(message, STATUS_MESSAGE_MS)
+
+    def _too_big_to_send(self, report: prepare_send.Report, limit: int | None) -> None:
+        """The copy is over the size asked for: say it, and offer to cut it in
+        parts that are not."""
+        title = self.tr("Preparar para enviar")
+        text = self.tr(
+            "Se ha creado «{0}», pero ocupa {1}: más de lo que pediste, aun con las "
+            "fotos y los escaneados al mínimo que se lee bien."
+        ).format(report.target.name, compress.size_text(report.after))
+        with PdfDocument(report.target) as document:
+            several = document.page_count > 1
+        # The parts of a PDF/A are not PDF/A: there it is not offered.
+        if limit is None or not several or report.pdfa is not None:
+            text += " " + self.tr("Pregunta en la sede si admite más.")
+            self._show_problem(title, text)
+            return
+        text += " " + self.tr("Puedes dividirlo en partes de hasta {0} y enviarlas por separado.")
+        text = text.format(split_size.megabytes_text(limit))
+        self.statusBar().showMessage(f"{title}. {text}", STATUS_MESSAGE_MS)
+        cut = bool(self.split_prepared_answer)
+        if self.split_prepared_answer is None and self.show_problem_dialogs:
+            box = QMessageBox(self)
+            box.setIcon(QMessageBox.Icon.Warning)
+            box.setWindowTitle(title)
+            box.setText(text)
+            yes = box.addButton(self.tr("Dividir en partes"), QMessageBox.ButtonRole.AcceptRole)
+            box.addButton(self.tr("Dejarlo así"), QMessageBox.ButtonRole.RejectRole)
+            box.exec()
+            cut = box.clickedButton() is yes
+        if cut:
+            self._split_by_size(combine.Source(report.target), limit, report.target.parent)
 
     def change_password(self, password: str | None = None) -> bool:
         """«Contraseña»: a copy with a password, or without the one it has
@@ -3866,7 +3972,7 @@ class MainWindow(QMainWindow):
         progress.close()
         self.last_file_work = answer
         if answer[0] == "prepared":
-            self._prepared(answer[1])
+            self._prepared(answer[1], prepare_send.Options.from_text(extra).max_size)
             return True
         if answer[0] == "cleaned":
             self._cleaned(answer[1])

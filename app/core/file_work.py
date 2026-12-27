@@ -27,12 +27,16 @@ COMPARE = "compare"
 # «Rellenar en serie»: `target` is the folder, `extra` ``series.Plan.as_text()``.
 # Messages ("progress", done, total) come before the answer.
 SERIES = "series"
+# «Dividir» by size: `target` is the folder, `extra` the bytes of each part at
+# most. It also counts the pages as it goes.
+SPLIT_SIZE = "split_size"
 
 
 def run(what: str, path: str, password: str | None, target: str, extra: str | None, progress=None):
     """Do the work here, in this process. Returns the message the window gets:
     ("done", target, before, after), ("not_smaller", before, after),
-    ("prepared", Report), ("cleaned", clean_copy.Report), ("series", Report), ("dynamic_xfa",),
+    ("prepared", Report), ("cleaned", clean_copy.Report), ("series", Report),
+    ("split", split_size.Parts), ("dynamic_xfa",),
     ("needs_password",) or ("failed", description)."""
     from app.core.combine import CombineError, NeedsPassword, Source
     from app.core.compress import NotSmaller, compress
@@ -54,6 +58,10 @@ def run(what: str, path: str, password: str | None, target: str, extra: str | No
                 if "XFA" in str(error):
                     return ("dynamic_xfa",)
                 raise
+        if what == SPLIT_SIZE:
+            from app.core.split_size import split_by_size
+
+            return ("split", split_by_size(source, int(extra or 0), Path(target), progress))
         if what == CLEAN:
             from app.core.clean_copy import Options as CleanOptions
             from app.core.clean_copy import clean
@@ -177,7 +185,7 @@ class FileWork:
             self._connection.close()
         with contextlib.suppress(OSError):
             self._target.with_name(f".{self._target.name}.tmp").unlink(missing_ok=True)
-        if self._target.is_dir():  # «Rellenar en serie»: the copy it was writing
+        if self._target.is_dir():  # a folder: the copies it was writing
             for left in self._target.glob(".*.pdf.tmp"):
                 with contextlib.suppress(OSError):
                     left.unlink()
