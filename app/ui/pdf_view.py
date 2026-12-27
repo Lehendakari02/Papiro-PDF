@@ -191,6 +191,8 @@ WAITING_TEXT_COLOR = QColor("#767676")  # "Página 7" on a sheet not drawn yet
 MARK_COLOR = QColor(255, 213, 0, 110)
 CURRENT_MARK_COLOR = QColor(255, 120, 0, 150)
 SELECTION_COLOR = QColor(61, 79, 208, 80)
+SPOKEN_COLOR = QColor(150, 70, 200, 45)  # the sentence being read aloud
+SPOKEN_WORD_COLOR = QColor(150, 70, 200, 95)  # and its word, on top
 READING_CARET_COLOR = QColor(200, 30, 30)  # where the reading cursor is
 PAGE_TEXTS_KEPT = 40  # pages whose letters are kept ready for selecting
 END_OF_PAGE = 10**9  # a caret after the last letter, whatever the page has
@@ -403,6 +405,9 @@ class PdfView(QAbstractScrollArea):
     text_given = Signal(int, str)
     # «Traducir» in the right-click menu of the text selected.
     translation_wanted = Signal()
+    letters_ready = Signal(int, object)  # the letters of a page (``PageText``) have come
+    document_gone = Signal()  # the document of this view was closed
+    read_aloud_wanted = Signal(object)  # from (page, letter), or None: what is selected
     # Someone tried to select on a page that is only a picture (a scan).
     no_text_to_select = Signal()
     zone_marked = Signal()  # a marker was passed over a page with no text
@@ -671,6 +676,8 @@ class PdfView(QAbstractScrollArea):
         self.reader.page_changed.connect(self._reader_page_changed)
         self.reader.key_first = self._reader_key
         self._reading_caret: tuple[int, int] | None = None  # (page, letter)
+        self._spoken: tuple[tuple, tuple] = ((), ())  # read aloud: sentence and word
+        self._spoken_word: tuple[int, int, int] | None = None
         self.picked_bar.color_chosen.connect(self.recolor_picked)
         self.picked_bar.remove_wanted.connect(self.remove_picked)
         self.picked_changed.connect(self._place_picked_bar)
@@ -1293,7 +1300,9 @@ class PdfView(QAbstractScrollArea):
             self.history_changed.emit()
         if was_modified:
             self.modified_changed.emit(False)
+        had_document = self._document is not None
         self._document = None
+        self.clear_spoken()
         self._labels = ()
         self._sizes = []
         self.reader.page = -1
@@ -1338,6 +1347,8 @@ class PdfView(QAbstractScrollArea):
         self._autoscroll.stop()
         self.clear_selection()
         self._layout()
+        if had_document:
+            self.document_gone.emit()
 
     @property
     def outline(self) -> list[OutlineEntry]:
@@ -2415,6 +2426,7 @@ class PdfView(QAbstractScrollArea):
                     x0, y0, x1, y1 = self._shown_rect(page, rect)
                     mark = QRectF(x0 * zoom, y0 * zoom, (x1 - x0) * zoom, (y1 - y0) * zoom)
                     painter.fillRect(mark.translated(target.left(), target.top()), color)
+            self._paint_spoken(painter, page, target, zoom)
             for rect in self._selection_rects(page):
                 x0, y0, x1, y1 = self._shown_rect(page, rect)
                 mark = QRectF(x0 * zoom, y0 * zoom, (x1 - x0) * zoom, (y1 - y0) * zoom)
@@ -5106,8 +5118,86 @@ class PdfView(QAbstractScrollArea):
             self._texts.popitem(last=False)
         if self.reading_cursor:
             self.reader.text_came(page, text)
+        self.letters_ready.emit(page, text)
         if self.has_selection:
             self.viewport().update()
+
+    # ---- reading aloud (task V.4) ------------------------------------------
+
+    def want_letters(self, page: int) -> None:
+        """Ask for the letters of a page: they come in ``letters_ready`` (at
+        once if they are known)."""
+        text = self._texts.get(page)
+        if text is not None:
+            self.letters_ready.emit(page, text)
+        elif self._document is not None and 0 <= page < self.page_count:
+            self._want_text(page)
+
+    def set_spoken(self, sentence, word, follow: bool = True) -> None:
+        """Mark the sentence and the word being read aloud, each a list of
+        (page, first letter, one past the last). The page follows the voice
+        while the word before was in sight: who scrolls away to look at
+        something else is left there."""
+        was_seen = follow and (self._spoken_word is None or self._spoken_in_sight())
+        self._spoken = (tuple(sentence), tuple(word))
+        self._spoken_word = self._spoken[1][0] if word else self._spoken_word
+        if was_seen:
+            self.show_spoken()
+        self.viewport().update()
+
+    def clear_spoken(self) -> None:
+        self._spoken = ((), ())
+        self._spoken_word = None
+        self.viewport().update()
+
+    def _spoken_box(self):
+        """The page and the rectangle (as drawn) of the word being read."""
+        if self._spoken_word is None:
+            return None
+        page, start, stop = self._spoken_word
+        text = self._texts.get(page)
+        if text is None or page >= self.page_count:
+            return None
+        rects = selection_rects(text, start, stop)
+        return (page, self._shown_rect(page, rects[0])) if rects else None
+
+    def _spoken_in_sight(self) -> bool:
+        found = self._spoken_box()
+        if found is None:
+            return True  # not known where it is: it has not been left behind
+        page, box = found
+        zoom = self._render_zoom()
+        middle = self._tops[page] + (box[1] + box[3]) / 2 * zoom - self._scroll_y()
+        return 0 <= middle <= self._to_pixels(self.viewport().height())
+
+    def show_spoken(self) -> None:
+        """Bring the word being read aloud into sight."""
+        found = self._spoken_box()
+        if found is not None:
+            page, box = found
+            self._bring_into_view(page, box, box)
+
+    def _paint_spoken(self, painter: QPainter, page: int, target: QRect, zoom: float) -> None:
+        for spans, color in zip(self._spoken, (SPOKEN_COLOR, SPOKEN_WORD_COLOR), strict=True):
+            for its_page, start, stop in spans:
+                if its_page != page:
+                    continue
+                text = self._texts.get(page)
+                if text is None:
+                    self._want_text(page)
+                    return
+                for rect in selection_rects(text, start, stop):
+                    x0, y0, x1, y1 = self._shown_rect(page, rect)
+                    mark = QRectF(x0 * zoom, y0 * zoom, (x1 - x0) * zoom, (y1 - y0) * zoom)
+                    painter.fillRect(mark.translated(target.left(), target.top()), color)
+
+    def top_in_sight(self) -> tuple[int, float]:
+        """Where what is seen begins: the page and how far down it, in points
+        (0 if it is seen from its top, or if it is turned)."""
+        page = max(0, self.current_page)
+        if not self._tops or self._rotation:
+            return page, 0.0
+        return page, max(0.0, (self._scroll_y() - self._tops[page]) / self._render_zoom())
 
     def _selection_rects(self, page: int):
         chosen = self.selection()
@@ -5159,6 +5249,14 @@ class PdfView(QAbstractScrollArea):
             return None
         caret = caret_at(text, x, y)
         return None if caret is None else (page, caret)
+
+    def _letter_near(self, position: QPoint) -> tuple[int, int] | None:
+        """The page and the letter nearest to a place of the window. If its
+        letters are not known yet, the first one of the page."""
+        point = self._page_point(position)
+        if point is None:
+            return None
+        return self._caret_at(position) or (point[0], 0)
 
     def _is_picture_page(self, position: QPoint) -> bool:
         point = self._page_point(position)
@@ -5941,6 +6039,14 @@ class PdfView(QAbstractScrollArea):
         translate = menu.addAction(self.tr("Traducir"))
         translate.setEnabled(self.has_selection)
         translate.triggered.connect(lambda _checked=False: self.translation_wanted.emit())
+        aloud = menu.addAction(
+            self.tr("Leer en voz alta lo seleccionado")
+            if self.has_selection
+            else self.tr("Leer en voz alta desde aquí")
+        )
+        aloud.setEnabled(self.page_count > 0)
+        start = None if self.has_selection else self._letter_near(where)
+        aloud.triggered.connect(lambda _checked=False: self.read_aloud_wanted.emit(start))
         menu.addSeparator()
         undo = menu.addAction(self.tr("Deshacer"))
         undo.setEnabled(self.can_undo)

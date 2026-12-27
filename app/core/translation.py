@@ -352,25 +352,30 @@ MAX_SENTENCE = 400  # letters; a longer sentence is cut at a ; or a , to transla
 _SOFT_CUTS = re.compile(r"(?<=[;:])\s+|(?<=,)\s+")
 
 
-def split_sentences(paragraph: str) -> list[str]:
-    """The sentences of a paragraph, as written (no letter is lost)."""
-    text = " ".join(paragraph.split())
-    if not text:
-        return []
-    sentences: list[str] = []
+def sentence_ends(text: str) -> list[int]:
+    """Where each sentence of a paragraph ends (the last one, at the end of the
+    text, is not told)."""
+    ends: list[int] = []
     start = 0
     for match in _SENTENCE_END.finditer(text):
         before = text[start : match.start()].split()
         last = normalize_for_search(before[-1]) if before else ""
         if last in _ABBREVIATIONS or (len(last) == 1 and last.isalpha()):
             continue  # «art. 14», «J. Smith»
-        sentences.append(text[start : match.end()].strip())
+        ends.append(match.end())
         start = match.end()
-    if start < len(text):
-        sentences.append(text[start:].strip())
+    return ends
+
+
+def split_sentences(paragraph: str) -> list[str]:
+    """The sentences of a paragraph, as written (no letter is lost)."""
+    text = " ".join(paragraph.split())
+    if not text:
+        return []
+    ends = [0, *sentence_ends(text), len(text)]
     out: list[str] = []
-    for sentence in sentences:
-        out.extend(_cut_long(sentence))
+    for start, stop in zip(ends, ends[1:], strict=False):
+        out.extend(_cut_long(text[start:stop].strip()))
     return [sentence for sentence in out if sentence]
 
 

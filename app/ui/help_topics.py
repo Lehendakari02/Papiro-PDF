@@ -474,6 +474,29 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         "traducción traductor idioma inglés francés alemán italiano portugués catalán "
         "euskera gallego english translate lengua extranjera",
     ),
+    "read_aloud": (
+        (
+            "Pulsa «En voz alta»: la voz empieza por lo que se ve arriba en la página y se marcan "
+            "la frase y la palabra que está leyendo.",
+            "Para oír solo un trozo, selecciónalo antes. Para empezar en un punto, pulsa ahí con "
+            "el botón derecho y elige «Leer en voz alta desde aquí».",
+            "Abajo aparecen los mandos: pausar y seguir, párrafo anterior o siguiente, la "
+            "velocidad y la voz.",
+            "Para terminar, cierra los mandos o pulsa otra vez «En voz alta».",
+        ),
+        (
+            "No lee cabeceras, pies ni números de página, y en las páginas con columnas lee una "
+            "columna y después la otra.",
+            "La página sigue a la voz. Si te vas a mirar otra parte, te deja allí: para volver, "
+            "pulsa el número de página que hay en los mandos.",
+            "Puedes subrayar o tomar notas mientras escuchas, y mirar otro documento sin que pare.",
+            "La velocidad se recuerda, y la voz también: una para cada idioma.",
+            "Las voces son las de tu ordenador: el texto no sale de él y no hace falta internet.",
+            "Una página escaneada no tiene texto: usa antes «Reconocer texto».",
+        ),
+        "voz audio escuchar oír altavoz narrador audiolibro velocidad repasar leer en alto "
+        "text to speech tts",
+    ),
     "undo": (
         ("Pulsa «Deshacer» para quitar el último cambio; puedes ir hacia atrás sin límite.",),
         ("Cada documento tiene su propio deshacer.",),
@@ -1716,6 +1739,28 @@ _EXTRA: list[Topic] = [
         feature="ocr",
     ),
     Topic(
+        "read_aloud_voices",
+        Mode.READ.value,
+        "Añadir voces para leer en voz alta",
+        "Papiro lee con las voces de tu ordenador; se pueden añadir más, gratis, de otros idiomas.",
+        (
+            "En Windows: Configuración → Hora e idioma → Voz → «Agregar voces», y elige el idioma.",
+            "En Mac: Ajustes del Sistema → Accesibilidad → la parte del contenido leído en voz "
+            "alta → Voz del sistema → «Gestionar voces». Las «mejoradas» y «premium» suenan mejor.",
+            "En Linux: instala los paquetes «speech-dispatcher» y «espeak-ng» con el programa de "
+            "software de tu sistema. «RHVoice», si lo tiene, suena más natural.",
+            "Vuelve a pulsar «En voz alta»: la voz nueva sale en la lista «Voz» de los mandos.",
+        ),
+        (
+            "Si no hay voz en el idioma del documento, lee la de otro parecido y lo dice.",
+            "Las voces «naturales» del Narrador de Windows 11 solo las puede usar el Narrador.",
+            "Una vez añadida, la voz funciona sin internet.",
+        ),
+        "instalar voz descargar voces idioma catalán euskera gallego inglés hablar narrador "
+        "speech dispatcher espeak rhvoice",
+        feature="read_aloud",
+    ),
+    Topic(
         "xfa_forms",
         Mode.FILL_SIGN.value,
         "Formularios que solo rellena Adobe Reader",
@@ -2102,6 +2147,10 @@ TIPS: list[tuple[str, str]] = [
     (
         "«Traducir» enseña al lado la página en tu idioma, sin enviar el texto a internet.",
         "translate",
+    ),
+    (
+        "«En voz alta» te lee el documento mientras lo sigues con la vista, sin internet.",
+        "read_aloud",
     ),
     (
         "«Pasar tablas a Excel» saca las tablas de un PDF con sus números listos para sumar.",

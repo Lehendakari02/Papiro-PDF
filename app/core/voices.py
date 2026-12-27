@@ -26,6 +26,14 @@ class VoiceError(Exception):
     """The system could not speak. The message is for the error report."""
 
 
+class NotInstalled(VoiceError):
+    """The part of the system that speaks is not there (only on Linux)."""
+
+
+class NoSound(VoiceError):
+    """There are voices but nowhere to hear them: no speakers, or they are off."""
+
+
 @dataclass(frozen=True)
 class Voice:
     """One voice of the computer."""

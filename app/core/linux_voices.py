@@ -30,7 +30,7 @@ import time
 from html import escape
 from pathlib import Path
 
-from app.core.voices import DONE, SPEAKING, Progress, Voice, VoiceError
+from app.core.voices import DONE, SPEAKING, NotInstalled, Progress, Voice, VoiceError
 
 PROGRAM = "speech-dispatcher"
 ANSWER_WAIT_S = 10.0  # the first time, the service may be looking at its voices
@@ -105,7 +105,7 @@ class LinuxEngine:
         if found is None and path is None:
             program = shutil.which(PROGRAM)
             if program is None:
-                raise VoiceError(f"{PROGRAM} is not installed")
+                raise NotInstalled(f"{PROGRAM} is not installed")
             with contextlib.suppress(OSError, subprocess.SubprocessError):
                 subprocess.run(
                     [program, "--spawn"],

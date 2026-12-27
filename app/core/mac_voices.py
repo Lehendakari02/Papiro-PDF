@@ -105,9 +105,7 @@ class MacEngine:
             raise VoiceError("AVSpeechSynthesizer is missing")
         self._synthesizer = self._send(synthesizer_class, "new")
         self._listener = self._send(self._listener_class(), "new")
-        self._send(
-            self._synthesizer, "setDelegate:", self._listener, argtypes=(ctypes.c_void_p,)
-        )
+        self._send(self._synthesizer, "setDelegate:", self._listener, argtypes=(ctypes.c_void_p,))
         self.utterance: int | None = None
         self.place: tuple[int, int] | None = None
         self.finished = False
@@ -206,9 +204,7 @@ class MacEngine:
             self._forget_utterance()
             self.utterance = utterance
             self.place, self.finished, self._begun, self._waited = None, False, False, 0
-            self._send(
-                self._synthesizer, "speakUtterance:", utterance, argtypes=(ctypes.c_void_p,)
-            )
+            self._send(self._synthesizer, "speakUtterance:", utterance, argtypes=(ctypes.c_void_p,))
         finally:
             self._objc.objc_autoreleasePoolPop(pool)
 

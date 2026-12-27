@@ -22,7 +22,7 @@ import math
 import re
 import sys
 
-from app.core.voices import DONE, SPEAKING, Progress, Voice, VoiceError
+from app.core.voices import DONE, SPEAKING, NoSound, Progress, Voice, VoiceError
 from app.core.windows_spelling import _call, _guid, _release
 
 _CLSID_VOICE = "{96749377-3391-11D2-9EE3-00C04F797396}"
@@ -106,6 +106,21 @@ def short_name(description: str) -> str:
     name = description.split(" - ")[0].strip()
     name = re.sub(r"^Microsoft\s+(?=\S)", "", name)
     return re.sub(r"\s+(Desktop|Mobile)$", "", name)
+
+
+# What SAPI answers when there is nowhere to hear it: nothing found, the device
+# busy, not supported or not there; and every error of the sound of Windows
+# (0x8889…): unplugged, taken by another program…
+_NO_SOUND = {0x8004503A, 0x80045006, 0x80045007, 0x80070490}
+_SOUND_OF_WINDOWS = 0x8889
+
+
+def error_of(result: int) -> VoiceError:
+    """The error for what SAPI answered."""
+    code = result & 0xFFFFFFFF
+    if code in _NO_SOUND or code >> 16 == _SOUND_OF_WINDOWS:
+        return NoSound(f"SAPI said {code:08X}")
+    return VoiceError(f"SAPI said {code:08X}")
 
 
 class WindowsEngine:
@@ -260,7 +275,7 @@ class WindowsEngine:
             argtypes=(ctypes.c_wchar_p, ctypes.c_ulong, ctypes.c_void_p),
         )
         if result < 0:
-            raise VoiceError(f"SAPI said {result & 0xFFFFFFFF:08X}")
+            raise error_of(result)
         self._stream = stream.value
 
     def pause(self) -> None:
@@ -295,9 +310,9 @@ class WindowsEngine:
             argtypes=(ctypes.c_void_p, ctypes.c_void_p),
         )
         if result < 0:
-            raise VoiceError(f"SAPI said {result & 0xFFFFFFFF:08X}")
+            raise error_of(result)
         if status.last_result < 0:
-            raise VoiceError(f"SAPI said {status.last_result & 0xFFFFFFFF:08X}")
+            raise error_of(status.last_result)
         if status.running == _RUN_DONE:
             return Progress(DONE)
         if status.current_stream != self._stream or not status.word_length:
