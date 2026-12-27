@@ -816,6 +816,10 @@ msgstr "Behean ezkerrean"
 msgid "abajo a la izquierda"
 msgstr "behean ezkerrean"
 
+#: app/ui/help_topics.py
+msgid "Abajo aparecen los mandos: pausar y seguir, párrafo anterior o siguiente, la velocidad y la voz."
+msgstr "Behean aginteak agertzen dira: pausatu eta jarraitu, aurreko edo hurrengo paragrafoa, abiadura eta ahotsa."
+
 #: app/ui/page_marks_dialog.py
 msgid "Abajo, a la derecha"
 msgstr "Behean, eskuinean"
@@ -1480,6 +1484,10 @@ msgstr "Gutxi gorabeherakoa, eskaneatuentzat"
 msgid "Apúntala en un sitio seguro: si se olvida, nadie puede abrir la copia, tampoco este programa."
 msgstr "Idatzi leku seguru batean: ahazten bada, inork ezin du kopia ireki, ezta programa honek ere."
 
+#: app/ui/read_aloud.py
+msgid "Aquí no hay texto que leer: las páginas son imágenes (un documento escaneado). Con «Reconocer texto» se podrán leer."
+msgstr "Hemen ez dago irakurtzeko testurik: orrialdeak irudiak dira (eskaneatutako dokumentu bat). «Ezagutu testua» erabilita irakurri ahal izango dira."
+
 #: app/ui/sign_dialog.py
 msgid "Aquí se firma con un archivo de certificado (.p12 o .pfx). Si tu certificado está en Firefox o en Chrome, expórtalo desde allí como copia de seguridad. Para firmar con el DNIe u otra tarjeta, instala OpenSC (el paquete «opensc») y vuelve a abrir esta ventana."
 msgstr "Hemen ziurtagiri-fitxategi batekin sinatzen da (.p12 edo .pfx). Zure ziurtagiria Firefoxen edo Chromen badago, esportatu hortik babeskopia gisa. NANearekin edo beste txartel batekin sinatzeko, instalatu OpenSC («opensc» paketea) eta ireki berriro leiho hau."
@@ -1904,6 +1912,10 @@ msgstr "Gehitu &karpeta bat…"
 #: app/ui/help_topics.py
 msgid "Añadir una hoja en blanco, de rayas o cuadriculada"
 msgstr "Gehitu orri zuri bat, marraduna edo laukiduna"
+
+#: app/ui/help_topics.py
+msgid "Añadir voces para leer en voz alta"
+msgstr "Ahotsak gehitu ozen irakurtzeko"
 
 #: app/ui/spelling.py
 msgid "Añadir «{0}» al diccionario"
@@ -3482,6 +3494,10 @@ msgstr "komikia"
 msgid "Cómo"
 msgstr "Nola"
 
+#: app/ui/read_aloud.py
+msgid "Cómo añadir voces"
+msgstr "Nola gehitu ahotsak"
+
 #: app/ui/field_dialog.py
 msgid "Cómo es el campo"
 msgstr "Nolakoa den eremua"
@@ -3600,6 +3616,14 @@ msgstr "Utzi inprimakia sortzeari"
 #: app/ui/form_bar.py
 msgid "Dejar de crear y rellenar el formulario para probarlo"
 msgstr "Utzi sortzeari eta bete inprimakia probatzeko"
+
+#: app/ui/read_aloud.py
+msgid "Dejar de leer (Esc)"
+msgstr "Utzi irakurtzeari (Esc)"
+
+#: app/ui/read_aloud.py
+msgid "Dejar de leer en voz alta"
+msgstr "Utzi ozen irakurtzeari"
 
 #: app/ui/main_window.py
 msgid "Dejar de ver dos documentos"
@@ -4996,9 +5020,17 @@ msgstr "Linuxen, NANea eta beste txartelak OpenSCrekin irakurtzen dira («opensc
 msgid "En Linux, el programa se cambia solo si puedes cambiar su archivo .AppImage (por ejemplo, si está en tu carpeta personal)."
 msgstr "Linuxen, programa berez aldatzen da bere .AppImage fitxategia alda dezakezun bakarrik (adibidez, zure karpeta pertsonalean badago)."
 
+#: app/ui/help_topics.py
+msgid "En Linux: instala los paquetes «speech-dispatcher» y «espeak-ng» con el programa de software de tu sistema. «RHVoice», si lo tiene, suena más natural."
+msgstr "Linuxen: instalatu «speech-dispatcher» eta «espeak-ng» paketeak zure sistemako software-programarekin. «RHVoice», baldin badu, naturalago entzuten da."
+
 #: app/ui/main_window.py
 msgid "En lo seleccionado no hay texto que copiar."
 msgstr "Hautatutakoan ez dago kopiatzeko testurik."
+
+#: app/ui/help_topics.py
+msgid "En Mac: Ajustes del Sistema → Accesibilidad → la parte del contenido leído en voz alta → Voz del sistema → «Gestionar voces». Las «mejoradas» y «premium» suenan mejor."
+msgstr "Mac-en: Sistemaren ezarpenak → Irisgarritasuna → ozen irakurritako edukiaren atala → Sistemaren ahotsa → «Kudeatu ahotsak». «Hobetuak» eta «premium» direnak hobeto entzuten dira."
 
 #: app/ui/print_dialog.py
 msgid "En orden &inverso"
@@ -5071,6 +5103,14 @@ msgstr "Eskaneatutako orrialde batean ez dago kopiatzeko testurik: lehenik «Eza
 #: app/ui/help_topics.py
 msgid "En una página escaneada, pasa el rotulador por encima de los renglones: se marcan aunque no haya texto que seleccionar. Con Ctrl, también sobre una imagen dentro de un texto."
 msgstr "Orrialde eskaneatu batean, pasatu errotuladorea lerroen gainetik: markatu egiten dira, hautatzeko testurik ez egon arren. Ctrl teklarekin, testu baten barruko irudi baten gainean ere bai."
+
+#: app/ui/features.py
+msgid "En voz alta"
+msgstr "Ozen irakurri"
+
+#: app/ui/help_topics.py
+msgid "En Windows: Configuración → Hora e idioma → Voz → «Agregar voces», y elige el idioma."
+msgstr "Windowsen: Ezarpenak → Ordua eta hizkuntza → Ahotsa → «Gehitu ahotsak», eta aukeratu hizkuntza."
 
 #: app/ui/print_dialog.py
 msgid "En {0} hojas de papel."
@@ -5820,6 +5860,10 @@ msgstr "Mac honek ez du eskanerrak hemendik erabiltzen uzten. Eskaneatu «Irudi-
 msgid "Este ordenador no conoce la autoridad que emitió el certificado. No significa que sea falsa: compruébala en VALIDe."
 msgstr "Ordenagailu honek ez du ezagutzen ziurtagiria jaulki zuen agintaritza. Horrek ez du esan nahi faltsua denik: egiaztatu VALIDe-n."
 
+#: app/ui/read_aloud.py
+msgid "Este ordenador no tiene ninguna voz instalada."
+msgstr "Ordenagailu honek ez du ahotsik instalatuta."
+
 #: app/ui/attachments_banner.py
 msgid "Este PDF lleva un archivo adjunto: {0}."
 msgstr "PDF honek fitxategi erantsi bat du: {0}."
@@ -6034,6 +6078,10 @@ msgstr "1. errenkada"
 #: app/ui/main_window.py
 msgid "Fila {0} ({1})"
 msgstr "{0}. errenkada ({1})"
+
+#: app/ui/read_aloud.py
+msgid "Fin del documento."
+msgstr "Dokumentuaren amaiera."
 
 #: app/ui/main_window.py
 msgid "Fino"
@@ -7158,6 +7206,10 @@ msgstr "Txertatu orrialdeak ondoren…"
 msgid "Instalando. El programa se abrirá solo en un momento…"
 msgstr "Instalatzen. Programa berez irekiko da une batean…"
 
+#: app/ui/help_topics.py
+msgid "instalar voz descargar voces idioma catalán euskera gallego inglés hablar narrador speech dispatcher espeak rhvoice"
+msgstr "ahotsa instalatu ahotsak deskargatu hizkuntza katalana euskara galegoa ingelesa hitz egin narratzailea speech dispatcher espeak rhvoice"
+
 #: app/ui/page_marks_dialog.py
 msgid "Intensidad de la marca de agua"
 msgstr "Ur-markaren intentsitatea"
@@ -7197,6 +7249,10 @@ msgstr "Ikusezina: irakurgailuaren sinaduren panelean bakarrik ikusten da"
 #: app/ui/help_topics.py
 msgid "Ir a apartado"
 msgstr "Joan atalera"
+
+#: app/ui/read_aloud.py
+msgid "Ir a donde va la voz"
+msgstr "Joan ahotsa dagoen lekura"
 
 #: app/ui/updater.py
 msgid "Ir a la descarga"
@@ -7440,6 +7496,10 @@ msgstr "Orrialdea handiagoa egiten da idazteko zuriunearekin. Bertan dagoena ez 
 msgid "La página se sigue viendo igual: el texto va invisible encima."
 msgstr "Orrialdea berdin ikusten da: testua ikusezin doa gainean."
 
+#: app/ui/help_topics.py
+msgid "La página sigue a la voz. Si te vas a mirar otra parte, te deja allí: para volver, pulsa el número de página que hay en los mandos."
+msgstr "Orrialdeak ahotsari jarraitzen dio. Beste zati bat ikustera bazoaz, han uzten zaitu: itzultzeko, sakatu aginteetan dagoen orrialde-zenbakia."
+
 #: app/ui/pdf_view.py
 msgid "La página {0} está dañada y no se puede mostrar"
 msgstr "{0}. orrialdea hondatuta dago eta ezin da erakutsi"
@@ -7477,12 +7537,24 @@ msgid "La tarjeta no ha dejado firmar. Comprueba que está bien metida en el lec
 msgstr "Txartelak ez du sinatzen utzi. Egiaztatu irakurgailuan ondo sartuta dagoela eta saiatu berriro, edo sinatu ziurtagiriaren kopiarekin .p12 edo .pfx fitxategi batean."
 
 #: app/ui/help_topics.py
+msgid "La velocidad se recuerda, y la voz también: una para cada idioma."
+msgstr "Abiadura gogoratzen da, eta ahotsa ere bai: bat hizkuntza bakoitzeko."
+
+#: app/ui/help_topics.py
 msgid "La ventana dice lo que tiene: tus subrayados y notas, tus marcadores, los márgenes y hojas que añadiste y lo que pusieron otros programas."
 msgstr "Leihoak zer duen esaten du: zure azpimarrak eta oharrak, zure laster-markak, gehitu zenituen marjinak eta orriak, eta beste programek jarri zutena."
 
 #: app/ui/compare_window.py
 msgid "La versión anterior es la otra: compararlas al revés"
 msgstr "Aurreko bertsioa bestea da: konparatu alderantziz"
+
+#: app/ui/read_aloud.py
+msgid "La voz del ordenador no ha respondido. Pulsa «Seguir» para probar otra vez, o elige otra voz."
+msgstr "Ordenagailuaren ahotsak ez du erantzun. Sakatu «Jarraitu» berriro saiatzeko, edo aukeratu beste ahots bat."
+
+#: app/ui/read_aloud.py
+msgid "La voz que lee. Son las de tu ordenador; se recuerda una para cada idioma."
+msgstr "Irakurtzen duen ahotsa. Zure ordenagailukoak dira; bat gogoratzen da hizkuntza bakoitzeko."
 
 #: app/ui/help_topics.py
 msgid "La X de la barra del de la derecha deja de verlo al lado sin cerrarlo."
@@ -7636,6 +7708,14 @@ msgstr "Maiuskulazko siglak (BOE, NAN) eta zenbakiak dituena ez dira markatzen."
 msgid "Las teclas sin Ctrl ni Alt solo valen con el documento delante: en el buscador o escribiendo un texto, una letra sigue siendo una letra. Quien pulse teclas sin querer puede quitarlas aquí."
 msgstr "Ctrl edo Alt gabeko teklek dokumentua aurrean dagoenean bakarrik balio dute: bilatzailean edo testu bat idazten, letra bat letra izaten jarraitzen du. Nahi gabe teklak sakatzen dituenak hemen ken ditzake."
 
+#: app/ui/help_topics.py
+msgid "Las voces son las de tu ordenador: el texto no sale de él y no hace falta internet."
+msgstr "Ahotsak zure ordenagailukoak dira: testua ez da handik ateratzen eta ez da internetik behar."
+
+#: app/ui/help_topics.py
+msgid "Las voces «naturales» del Narrador de Windows 11 solo las puede usar el Narrador."
+msgstr "Windows 11ko Narratzailearen ahots «naturalak» Narratzaileak bakarrik erabil ditzake."
+
 #: app/ui/organize_dialogs.py
 msgid "Las {0} páginas elegidas en las miniaturas"
 msgstr "Koadro txikietan aukeratutako {0} orrialdeak"
@@ -7674,8 +7754,13 @@ msgstr "Irakurri, ohartu, bete eta sinatu zure PDFak. Dena zure ordenagailuan ge
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
+#: app/ui/read_aloud.py
 msgid "Leer"
 msgstr "Irakurri"
+
+#: app/ui/read_aloud.py
+msgid "Leer desde lo que se ve en la página"
+msgstr "Irakurri orrialdean ikusten denetik hasita"
 
 #: app/ui/pdf_view.py
 msgid "Leer el comentario y responder…"
@@ -7693,6 +7778,20 @@ msgstr "Irakurri orrialde eskaneatuen testua, itzuli ahal izateko"
 #: app/ui/pdf_view.py
 msgid "Leer el texto…"
 msgstr "Irakurri testua…"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+#: app/ui/read_aloud.py
+msgid "Leer en voz alta"
+msgstr "Ozen irakurri"
+
+#: app/ui/pdf_view.py
+msgid "Leer en voz alta desde aquí"
+msgstr "Ozen irakurri hemendik aurrera"
+
+#: app/ui/pdf_view.py
+msgid "Leer en voz alta lo seleccionado"
+msgstr "Ozen irakurri hautatutakoa"
 
 #: app/ui/everyday.py
 msgid "leer en voz alta; que me lo lea; escuchar pdf; pdf a voz"
@@ -7845,6 +7944,10 @@ msgstr "Bere kabuz asmatzen du, orrialdez orrialde"
 #: app/ui/help_topics.py
 msgid "Lo copiado sale como texto seguido: las líneas de un párrafo se unen y las palabras partidas con guion vuelven a estar enteras."
 msgstr "Kopiatutakoa testu jarraitu gisa ateratzen da: paragrafo bateko lerroak elkartzen dira eta marratxoz zatitutako hitzak osorik geratzen dira berriro."
+
+#: app/ui/read_aloud.py
+msgid "Lo deprisa que lee"
+msgstr "Zein azkar irakurtzen duen"
 
 #: app/ui/prepare_dialog.py
 msgid "Lo escrito en el formulario pasa a ser parte de la página: se ve igual en cualquier programa y nadie lo cambia sin querer."
@@ -8753,6 +8856,10 @@ msgstr "Ez dago orrialde zuririk."
 msgid "No hay ninguna tarjeta con certificado en el lector. Si usas el DNIe u otra tarjeta, métela en el lector y pulsa «Actualizar». También puedes firmar con un archivo de certificado (.p12 o .pfx)."
 msgstr "Ez dago ziurtagiria duen txartelik irakurgailuan. NANea edo beste txartel bat erabiltzen baduzu, sartu irakurgailuan eta sakatu «Eguneratu». Ziurtagiri-fitxategi batekin ere sina dezakezu (.p12 edo .pfx)."
 
+#: app/ui/read_aloud.py
+msgid "No hay ninguna voz en {0} en este ordenador: lee {1}, en {2}."
+msgstr "Ordenagailu honetan ez dago hizkuntza honetako ahotsik ({0}): {1} ari da irakurtzen ({2})."
+
 #: app/ui/sign_dialog.py
 msgid "No hay ningún certificado con clave en el Llavero del Mac. Para tenerlo ahí, abre con doble clic tu archivo de certificado (.p12 o .pfx) y pulsa «Actualizar». Si usas el DNIe u otra tarjeta, métela en el lector y pulsa «Actualizar». También puedes firmar directamente con el archivo."
 msgstr "Ez dago gakodun ziurtagiririk Mac-eko gako-sortan. Bertan izateko, ireki klik bikoitzarekin zure ziurtagiri-fitxategia (.p12 edo .pfx) eta sakatu «Eguneratu». DNIe-a edo beste txartel bat erabiltzen baduzu, sartu irakurgailuan eta sakatu «Eguneratu». Fitxategiarekin zuzenean ere sina dezakezu."
@@ -8769,6 +8876,10 @@ msgstr "Ez dago PDFrik karpeta honetan."
 msgid "No hay ningún salto al que volver en este documento."
 msgstr "Dokumentu honetan ez dago itzultzeko jauzirik."
 
+#: app/ui/read_aloud.py
+msgid "No hay por dónde oír la voz: conecta o enciende los altavoces o los auriculares y pulsa «Seguir»."
+msgstr "Ez dago ahotsa nondik entzun: konektatu edo piztu bozgorailuak edo entzungailuak eta sakatu «Jarraitu»."
+
 #: app/ui/help_topics.py
 msgid "No importan las mayúsculas ni las tildes: {direccion} es la columna «Dirección»."
 msgstr "Ez dute axola maiuskulek ez azentuek: {direccion} «Dirección» zutabea da."
@@ -8776,6 +8887,10 @@ msgstr "Ez dute axola maiuskulek ez azentuek: {direccion} «Dirección» zutabea
 #: app/ui/properties_dialog.py
 msgid "no incluida"
 msgstr "sartu gabe"
+
+#: app/ui/help_topics.py
+msgid "No lee cabeceras, pies ni números de página, y en las páginas con columnas lee una columna y después la otra."
+msgstr "Ez ditu goiburuak, oinak eta orrialde-zenbakiak irakurtzen, eta zutabeak dituzten orrialdeetan zutabe bat irakurtzen du eta gero bestea."
 
 #: app/ui/many_files_dialog.py
 msgid "no lleva ninguna imagen."
@@ -9552,6 +9667,11 @@ msgstr "Laneko edo ikastetxeko Outlook (Microsoft 365), nabigatzailean"
 msgid "Outlook.com o Hotmail, en el navegador"
 msgstr "Outlook.com edo Hotmail, nabigatzailean"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Oír el documento con una voz del ordenador, viendo por dónde va; empieza en lo seleccionado o en lo que se ve, y no necesita internet"
+msgstr "Entzun dokumentua ordenagailuaren ahots batekin, nondik doan ikusiz; hautatutakoan edo ikusten denean hasten da, eta ez du internetik behar"
+
 #: app/ui/library_window.py
 #: app/ui/search_panel.py
 msgid "Palabra completa"
@@ -9604,6 +9724,10 @@ msgstr "Tonu beroko papera (sepia) ordu askoz irakurtzeko; ez du fitxategia alda
 #: app/ui/help_topics.py
 msgid "papel impresora pares impares folleto libro varias por hoja inverso dos caras"
 msgstr "paper inprimagailu bikoitiak bakoitiak liburuxka liburu hainbat orriko alderantzizko bi alde"
+
+#: app/ui/help_topics.py
+msgid "Papiro lee con las voces de tu ordenador; se pueden añadir más, gratis, de otros idiomas."
+msgstr "Papirok zure ordenagailuko ahotsekin irakurtzen du; gehiago gehi daitezke, doan, beste hizkuntza batzuetakoak."
 
 #: app/ui/main_window.py
 msgid "Papiro PDF es gratis y lo seguirá siendo. Abre en el navegador cómo ayudar, si quieres: una donación, contarlo o avisar de un fallo"
@@ -9669,6 +9793,10 @@ msgstr "m² edo H₂O idazteko, hautatu 2a eta sakatu «x²» (goian) edo «x₂
 msgid "Para imprimir por las dos caras a mano: primero las impares, das la vuelta al papel y luego las pares"
 msgstr "Bi aldeetatik eskuz inprimatzeko: lehenik bakoitiak, paperari buelta ematen diozu eta gero bikoitiak"
 
+#: app/ui/read_aloud.py
+msgid "Para leer en voz alta, tu Linux necesita el programa de voces «Speech Dispatcher», que es gratis. Instala los paquetes «speech-dispatcher» y «espeak-ng» y pulsa «Seguir»."
+msgstr "Ozen irakurtzeko, zure Linuxek «Speech Dispatcher» ahots-programa behar du, doakoa dena. Instalatu «speech-dispatcher» eta «espeak-ng» paketeak eta sakatu «Jarraitu»."
+
 #: app/ui/help_topics.py
 msgid "Para leer página a página, elige «Ver página entera»: Av Pág, Re Pág y la barra espaciadora pasan a la página siguiente o a la anterior entera (o a las dos siguientes)."
 msgstr "Orrialdez orrialde irakurtzeko, aukeratu «Ikusi orrialde osoa»: Orri-aurrera, Orri-atzera eta zuriune-barra hurrengo edo aurreko orrialde osora pasatzen dira (edo hurrengo bietara)."
@@ -9696,6 +9824,10 @@ msgstr "Azala ez zenbakitzeko, aukeratu «2.etik» eta lehenak 1 zenbakia eraman
 #: app/ui/help_topics.py
 msgid "Para ordenarlos, arrástralos. Si sueltas uno encima de otro, queda dentro de él."
 msgstr "Ordenatzeko, arrastatu. Bat beste baten gainean askatzen baduzu, haren barruan geratzen da."
+
+#: app/ui/help_topics.py
+msgid "Para oír solo un trozo, selecciónalo antes. Para empezar en un punto, pulsa ahí con el botón derecho y elige «Leer en voz alta desde aquí»."
+msgstr "Zati bat bakarrik entzuteko, hautatu lehenik. Puntu batean hasteko, sakatu hor eskuineko botoiarekin eta aukeratu «Ozen irakurri hemendik aurrera»."
 
 #: app/ui/settings_dialog.py
 msgid "Para pantallas táctiles y lápices. No hace falta tocar nada: con dos dedos se mueve y se amplía la página, y el lápiz dibuja con la herramienta elegida."
@@ -9732,6 +9864,10 @@ msgstr "Izen bat edo helbide bat ere estaltzeko, idatzi goiko laukian."
 #: app/ui/help_topics.py
 msgid "Para tapar un dato y que nadie pueda leerlo, usa «Tapar datos»."
 msgstr "Datu bat estaltzeko eta inork irakurri ezin dezan, erabili «Estali datuak»."
+
+#: app/ui/help_topics.py
+msgid "Para terminar, cierra los mandos o pulsa otra vez «En voz alta»."
+msgstr "Amaitzeko, itxi aginteak edo sakatu berriro «Ozen irakurri»."
 
 #: app/ui/help_topics.py
 msgid "Para textos largos es más cómodo un programa de escribir: guárdalo desde allí en PDF o abre aquí el Word."
@@ -9805,6 +9941,10 @@ msgstr "Gelditzen…"
 #: app/ui/main_window.py
 msgid "Parar"
 msgstr "Gelditu"
+
+#: app/ui/main_window.py
+msgid "Parar un momento la lectura en voz alta, o seguir desde donde iba"
+msgstr "Gelditu une batez ozen irakurtzea, edo jarraitu zegoen lekutik"
 
 #: app/ui/data_panel.py
 msgid "Parece de la Seguridad Social, pero sus números no cuadran"
@@ -9883,6 +10023,18 @@ msgstr "pasatu mugitu beste dokumentu fitxa"
 #: app/ui/main_window.py
 msgid "Pasar tablas a Excel"
 msgstr "Taulak Excel-era pasatu"
+
+#: app/ui/read_aloud.py
+msgid "Pausar"
+msgstr "Pausatu"
+
+#: app/ui/read_aloud.py
+msgid "Pausar la lectura"
+msgstr "Pausatu irakurketa"
+
+#: app/ui/main_window.py
+msgid "Pausar o seguir le&yendo"
+msgstr "Pausatu edo jarraitu irak&urtzen"
 
 #: app/ui/everyday.py
 msgid "pdf a excel; pasar pdf a excel; convertir pdf a excel; copiar una tabla; sacar una tabla; extraer tablas; pasar una tabla a excel; extracto del banco a excel"
@@ -10431,6 +10583,10 @@ msgid "Puedes poner más o menos páginas de las que quitas."
 msgstr "Kentzen dituzunak baino orrialde gehiago edo gutxiago jar ditzakezu."
 
 #: app/ui/help_topics.py
+msgid "Puedes subrayar o tomar notas mientras escuchas, y mirar otro documento sin que pare."
+msgstr "Entzuten duzun bitartean azpimarratu edo oharrak har ditzakezu, eta beste dokumentu bat begiratu gelditu gabe."
+
+#: app/ui/help_topics.py
 msgid "Puedes unir varios PDF en uno, o dividir uno en partes."
 msgstr "Hainbat PDF bakarrean batu ditzakezu, edo bat zatitan zatitu."
 
@@ -10549,6 +10705,10 @@ msgstr "Sakatu «Editatu nire datuak» gordetako datuak aldatzeko."
 #: app/ui/help_topics.py
 msgid "Pulsa «Editar texto» (en Organizar, o con el botón derecho): cada párrafo del documento sale con un marco."
 msgstr "Sakatu «Editatu testua» (Antolatu atalean, edo eskuineko botoiarekin): dokumentuko paragrafo bakoitza marko batekin agertzen da."
+
+#: app/ui/help_topics.py
+msgid "Pulsa «En voz alta»: la voz empieza por lo que se ve arriba en la página y se marcan la frase y la palabra que está leyendo."
+msgstr "Sakatu «Ozen irakurri»: ahotsa orrialdearen goialdean ikusten denetik hasten da, eta irakurtzen ari den esaldia eta hitza markatzen dira."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Enviar por correo» (en Leer, junto a «Imprimir», o en el menú Archivo)."
@@ -10799,6 +10959,7 @@ msgstr "orrialde marrak laukitxoak"
 #: app/ui/main_window.py
 #: app/ui/page_marks_dialog.py
 #: app/ui/pdf_view.py
+#: app/ui/read_aloud.py
 #: app/ui/scan_dialog.py
 #: app/ui/side_panel.py
 msgid "Página {0}"
@@ -10915,6 +11076,10 @@ msgstr "{0}-{1} orrialdeak"
 msgid "Páginas:"
 msgstr "Orrialdeak:"
 
+#: app/ui/read_aloud.py
+msgid "Párrafo anterior"
+msgstr "Aurreko paragrafoa"
+
 #: app/ui/paragraph_editor.py
 msgid "Párrafo del documento"
 msgstr "Dokumentuko paragrafoa"
@@ -10927,6 +11092,10 @@ msgstr "Paragrafoa mugitu da. Desegin (Ctrl+Z) aukerak bere lekura itzultzen du.
 msgid "Párrafo quitado. Deshacer (Ctrl+Z) lo devuelve."
 msgstr "Paragrafoa kendu da. Desegin (Ctrl+Z) aukerak itzultzen du."
 
+#: app/ui/read_aloud.py
+msgid "Párrafo siguiente"
+msgstr "Hurrengo paragrafoa"
+
 #: app/ui/help_topics.py
 msgid "Pártelas antes de «Reconocer texto»: lee mejor cada página por separado."
 msgstr "Zatitu «Ezagutu testua» erabili aurretik: hobeto irakurtzen du orrialde bakoitza bereizita."
@@ -10934,6 +11103,10 @@ msgstr "Zatitu «Ezagutu testua» erabili aurretik: hobeto irakurtzen du orriald
 #: app/ui/side_panel.py
 msgid "Que lleve a donde estoy ahora"
 msgstr "Orain nagoen lekura eraman dezala"
+
+#: app/ui/everyday.py
+msgid "que me lo lea; escuchar pdf; oír el pdf; leer en alto; voz que lee; audiolibro; pasar a audio; narrador; texto a voz"
+msgstr "irakur diezadala; pdf-a entzun; ozen irakurri; irakurtzen duen ahotsa; audioliburua; audiora pasatu; narratzailea; testutik ahotsera"
 
 #: app/ui/prepare_dialog.py
 msgid "Que no ocupe más de"
@@ -11278,6 +11451,7 @@ msgstr "Ezagutu testurik gabeko eskaneatutako orrialdeak"
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/ocr_banner.py
+#: app/ui/read_aloud.py
 #: app/ui/translate_panel.py
 msgid "Reconocer texto"
 msgstr "Ezagutu testua"
@@ -11287,8 +11461,8 @@ msgid "Reconocer texto en otros idiomas"
 msgstr "Testua beste hizkuntza batzuetan ezagutu"
 
 #: app/ui/features.py
-msgid "Reconocer texto, ver al lado, poner una imagen, enlazar, carpeta de documentos, márgenes y hojas"
-msgstr "Testua ezagutu, alboan ikusi, irudi bat jarri, estekatu, dokumentuen karpeta, marjinak eta orriak"
+msgid "Reconocer texto, ver al lado, leer en voz alta, poner una imagen, enlazar, carpeta de documentos, márgenes y hojas"
+msgstr "Testua ezagutu, alboan ikusi, ozen irakurri, irudi bat jarri, estekatu, dokumentuen karpeta, marjinak eta orriak"
 
 #: app/ui/ocr_banner.py
 msgid "Reconociendo el texto: página {0} de {1}. Puedes seguir leyendo mientras tanto."
@@ -11748,6 +11922,10 @@ msgstr "Joan atal, kapitulu edo artikulu batera haren zenbakia idatzita («3.2»
 msgid "Saltar a un número de página"
 msgstr "Joan orrialde-zenbaki batera"
 
+#: app/ui/read_aloud.py
+msgid "Saltar al párrafo siguiente"
+msgstr "Jauzi hurrengo paragrafora"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "saltar número apartado capítulo título sección artículo disposición ley boe tema"
@@ -11889,6 +12067,10 @@ msgstr "«{0}» sortu da, baina {1} hartzen du: eskatu duzuna baino gehiago, arg
 msgid "Se ha guardado «{0}» sin tus anotaciones, pero {1} páginas siguen con el margen que les añadiste: se hizo con una versión anterior del programa, que no apuntaba cuánto era. Si molesta, quítalo en tu documento con Deshacer o «Recortar páginas» y vuelve a sacar la copia."
 msgstr "«{0}» zure oharrik gabe gorde da, baina {1} orrialdek gehitu zenien marjinarekin jarraitzen dute: programaren aurreko bertsio batekin egin zen, eta ez zuen zenbatekoa zen idazten. Gogaikarria bada, kendu zure dokumentuan Desegin edo «Moztu orrialdeak» aukerarekin eta atera berriro kopia."
 
+#: app/ui/read_aloud.py
+msgid "Se ha leído todo lo seleccionado."
+msgstr "Hautatutako guztia irakurri da."
+
 #: app/ui/scan_dialog.py
 msgid "Se ha quitado 1 cara en blanco."
 msgstr "Alde zuri 1 kendu da."
@@ -12014,8 +12196,13 @@ msgid "sede electronica registro administracion subir adjuntar aplanar fijar for
 msgstr "egoitza elektroniko erregistro administrazio igo erantsi lautu finkatu inprimaki metadatu egile garbitu tamaina maximo mega baztertu ez du onartzen pdf/a pdfa pdf-a artxibatu artxibo lexnet epaitegi prokuradore abokatu iso 19005"
 
 #: app/ui/link_dialog.py
+#: app/ui/read_aloud.py
 msgid "Seguir"
 msgstr "Jarraitu"
+
+#: app/ui/read_aloud.py
+msgid "Seguir leyendo desde donde iba"
+msgstr "Jarraitu irakurtzen zegoen lekutik"
 
 #: app/ui/properties_dialog.py
 msgid "Seguridad"
@@ -12304,6 +12491,10 @@ msgstr "Berriro idazten baduzu, zenbaki hori duen hurrengora eramango zaitu."
 #: app/ui/help_topics.py
 msgid "Si luego añades o quitas páginas, vuelve a ponerlos: los de antes se cambian por los nuevos, no se escriben encima."
 msgstr "Gero orrialdeak gehitzen edo kentzen badituzu, jarri berriro: lehengoak berriekin aldatzen dira, ez dira gainean idazten."
+
+#: app/ui/help_topics.py
+msgid "Si no hay voz en el idioma del documento, lee la de otro parecido y lo dice."
+msgstr "Dokumentuaren hizkuntzan ahotsik ez badago, antzeko beste hizkuntza batekoak irakurtzen du eta hala esaten du."
 
 #: app/ui/unsaved_dialog.py
 msgid "Si no los guardas, el PDF se queda como estaba. Los cambios se conservan {0} en Archivo → Recuperar cambios descartados."
@@ -13539,6 +13730,10 @@ msgstr "Orrialde eskaneatu batek ez du testurik: erabili lehenik «Ezagutu testu
 msgid "Una que se repite, como un logotipo, sale una sola vez. Los puntos y rayitas no salen."
 msgstr "Errepikatzen den bat, logotipo bat adibidez, behin bakarrik ateratzen da. Puntuak eta marratxoak ez dira ateratzen."
 
+#: app/ui/help_topics.py
+msgid "Una vez añadida, la voz funciona sin internet."
+msgstr "Behin gehituta, ahotsak internetik gabe funtzionatzen du."
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Unas palabras que llevan a una web, a un correo, a otra página o a otro documento"
@@ -13668,6 +13863,14 @@ msgstr "Joan «{0}» estekatu nahi duzun lekura eta sakatu «Estekatu hemen»."
 #: app/ui/help_topics.py
 msgid "Ve al sitio donde empieza un apartado, o selecciona su título, y pulsa «Añadir apartado…». Se coloca solo en el orden de las páginas."
 msgstr "Joan atal bat hasten den lekura, edo hautatu haren izenburua, eta sakatu «Gehitu atala…». Bere kabuz kokatzen da orrialdeen ordenan."
+
+#: app/ui/read_aloud.py
+msgid "Velocidad de la voz"
+msgstr "Ahotsaren abiadura"
+
+#: app/ui/read_aloud.py
+msgid "Velocidad:"
+msgstr "Abiadura:"
 
 #: app/ui/main_window.py
 msgid "Ver"
@@ -13966,6 +14169,10 @@ msgstr "Itzuli berriro aukeratutako hizkuntzekin"
 msgid "Volver a ver tus subrayados, notas y dibujos"
 msgstr "Ikusi berriro zure azpimarrak, oharrak eta marrazkiak"
 
+#: app/ui/read_aloud.py
+msgid "Volver al principio del párrafo; otra vez, al anterior"
+msgstr "Itzuli paragrafoaren hasierara; berriro, aurrekora"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Volver al tamaño con el que se abrió el documento (Ctrl+0)"
@@ -13975,9 +14182,30 @@ msgstr "Itzuli dokumentua ireki zeneko tamainara (Ctrl+0)"
 msgid "volver atrás; página anterior; volver al sitio"
 msgstr "atzera joan; aurreko orrialdea; lekura itzuli"
 
+#: app/ui/read_aloud.py
+msgid "Voz"
+msgstr "Ahotsa"
+
+#: app/ui/help_topics.py
+msgid "voz audio escuchar oír altavoz narrador audiolibro velocidad repasar leer en alto text to speech tts"
+msgstr "ahotsa audioa entzun bozgorailua narratzailea audioliburua abiadura errepasatu ozen irakurri text to speech tts"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "voz audio escuchar oír altavoz narrador lectura sonido hablar pronunciar repasar"
+msgstr "ahotsa audioa entzun bozgorailua narratzailea irakurketa soinua hitz egin ahoskatu errepasatu"
+
+#: app/ui/read_aloud.py
+msgid "Voz:"
+msgstr "Ahotsa:"
+
 #: app/ui/help_topics.py
 msgid "Vuelve a como estaba el PDF antes de guardarlo."
 msgstr "PDFa gorde aurretik zegoen bezala itzultzen da."
+
+#: app/ui/help_topics.py
+msgid "Vuelve a pulsar «En voz alta»: la voz nueva sale en la lista «Voz» de los mandos."
+msgstr "Sakatu berriro «Ozen irakurri»: ahots berria aginteetako «Ahotsa» zerrendan agertzen da."
 
 #: app/ui/help_topics.py
 msgid "Vuelve en la página donde estaba. Lo que no se guardó al cerrar está en Archivo → «Recuperar cambios descartados»."
@@ -14388,6 +14616,10 @@ msgstr "{0} · {1}"
 msgid "{0} → {1} ({2})"
 msgstr "{0} → {1} ({2})"
 
+#: app/ui/read_aloud.py
+msgid "{0}, página {1}"
+msgstr "{0}, {1}. orrialdea"
+
 #: app/ui/main_window.py
 msgid "{0}: selecciona texto y queda marcado. Esc para dejarlo."
 msgstr "{0}: hautatu testua eta markatuta geratzen da. Esc uzteko."
@@ -14459,6 +14691,10 @@ msgstr "«Editatu irudiak» aukerak PDFan lehendik zegoen argazki bat mugitu, al
 #: app/ui/help_topics.py
 msgid "«En orden inverso» saca la última primero, para impresoras que dejan las hojas boca arriba."
 msgstr "«Alderantzizko ordenan» aukerak azkena ateratzen du lehenik, orriak ahoz gora uzten dituzten inprimagailuetarako."
+
+#: app/ui/help_topics.py
+msgid "«En voz alta» te lee el documento mientras lo sigues con la vista, sin internet."
+msgstr "«Ozen irakurri» aukerak dokumentua irakurtzen dizu zuk begiekin jarraitzen duzun bitartean, internetik gabe."
 
 #: app/ui/help_topics.py
 msgid "«Enviar por correo» abre un correo nuevo con el PDF adjunto: solo escribes a quién."

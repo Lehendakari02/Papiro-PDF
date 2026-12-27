@@ -63,6 +63,8 @@ DEFAULTS: dict[str, tuple[str, ...]] = {
     "fit_comfortable": ("Ctrl+0",),
     "zoom_in": ("Ctrl++", "Ctrl+="),
     "zoom_out": ("Ctrl+-",),
+    "read_aloud": ("Ctrl+Shift+U",),  # as in Edge
+    "read_aloud_pause": ("Ctrl+Shift+Space",),
     "search": ("Ctrl+F",),
     "replace": ("Ctrl+H",),
     "finder": ("Ctrl+K",),

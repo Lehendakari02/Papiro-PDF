@@ -45,6 +45,11 @@ REQUESTS = {
     "translate": QT_TRANSLATE_NOOP(
         "Everyday", "traducir pdf; traducir al español; traducir del inglés; pasar a otro idioma"
     ),
+    "read_aloud": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "que me lo lea; escuchar pdf; oír el pdf; leer en alto; voz que lee; audiolibro; "
+        "pasar a audio; narrador; texto a voz",
+    ),
     "zoom_in": QT_TRANSLATE_NOOP(
         "Everyday", "ver más grande; letra más grande; hacer más grande; no veo bien; agrandar"
     ),

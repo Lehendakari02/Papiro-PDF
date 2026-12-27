@@ -3440,7 +3440,7 @@ en voz alta, medir y pasar a PowerPoint estaban descartados: los aprobó el 27/1
 | V.1 | «Editar texto»: superíndice, subíndice, tachado y separación entre letras | Escribo «m²» y «H₂O» en un párrafo y se ven bien en Edge |✅ en main; falta probarlo en el ordenador de Julen |
 | V.2 | «Editar texto»: viñetas, números automáticos y sangrías | Convierto tres párrafos en una lista numerada y la quito |✅ en main; falta probarlo en el ordenador de Julen |
 | V.3 | Pasar a PowerPoint | Un PDF de diapositivas sale en PowerPoint con sus textos editables y sus imágenes |✅ en main; falta probarlo en el ordenador de Julen |
-| V.4 | Leer en voz alta, con las voces del ordenador y sin internet | Pulso «Leer en voz alta», oigo la página y veo por dónde va | ⬜ |
+| V.4 | Leer en voz alta, con las voces del ordenador y sin internet | Pulso «Leer en voz alta», oigo la página y veo por dónde va |✅ en main; falta oírlo en el ordenador de Julen |
 | V.5 | Medir distancias, perímetros y superficies, con la escala del plano | Pongo la escala con una medida conocida y una pared sale en metros | ⬜ |
 | V.6 | Buscar y tapar por tipo de dato: DNI/NIE, teléfonos, correos, cuentas y tarjetas | Un clic encuentra todos los DNI de un documento, los reviso y los tapo |✅ en main; falta probarlo en el ordenador de Julen |
 | V.7 | Dividir por tamaño máximo | Un PDF de 40 MB sale en partes de menos de 10 MB | ⬜ |
@@ -3507,12 +3507,24 @@ Lo decidido de cada una:
   - En una página girada, algunas imágenes salían en blanco → se recortaba en las medidas de la
     página sin girar → se recorta como se ve (`_snapshot`).
   - El 2 de «H₂O» salía a la altura de las demás letras → ahora es un subíndice de Word.
-- **V.4**: voces del sistema, sin internet y sin dependencias nuevas. Windows, por COM con
-  `ctypes`, como `core/windows_spelling.py`; Mac, como `core/mac_spelling.py`; Linux, con
-  speech-dispatcher si está instalado y, si no, se dice. QtTextToSpeech no viene en
-  PySide6_Essentials. Se elige la voz y la velocidad, se marca lo que se lee, se pausa, se salta
-  y se puede empezar en lo seleccionado; no lee cabeceras ni números de página y sigue el orden
-  de las columnas. Si en Mac o Linux hiciera falta una dependencia, se pregunta a Julen.
+- **V.4** (hecho): las voces del sistema, sin internet ni dependencias. `core/voices.py` elige la
+  voz (la que se eligió para ese idioma, el idioma, el país, la calidad y, si no hay, el idioma
+  más parecido, diciéndolo) y cada sistema tiene su puente: `windows_voices.py` (SAPI por COM,
+  con las voces clásicas y las OneCore, que son las de casi todos los idiomas),
+  `mac_voices.py` (AVSpeechSynthesizer) y `linux_voices.py` (Speech Dispatcher por su socket;
+  si no está instalado, se dice qué paquetes poner). `core/speaking.py` es el hilo de la voz;
+  `core/reading_order.py`, los párrafos de una página como los lee una persona (columnas, sin
+  cabeceras, pies ni números; lo usa también V.15); `core/read_aloud.py`, qué se dice y desde
+  dónde; `ui/read_aloud.py`, los mandos de abajo, únicos para toda la ventana: siguen leyendo su
+  documento aunque se mire otro. Tecla Ctrl+Mayús+U, como en Edge, y Ctrl+Mayús+Espacio para
+  pausar. «Página entera» pasó al menú de «Ajustar al ancho» para hacerle sitio en Leer.
+  Lecciones: la pausa propia de Speech Dispatcher para donde quiere, así que pausar es callar y
+  seguir desde la palabra; en el Mac la voz solo avanza con el bucle de Qt en marcha (sin él, en
+  una prueba suelta, no arranca); la velocidad del Mac no es proporcional y va medida en
+  `RATES`; los ordenadores de GitHub no tienen altavoces: SAPI da `8004503A`, que ahora es el
+  aviso «No hay por dónde oír la voz». En GitHub se comprobó con voces de verdad que las tres
+  dicen las palabras y su sitio (en Windows, hablando a la memoria). Las voces «naturales» del
+  Narrador de Windows 11 no se dejan usar desde otros programas.
 - **V.5**: distancia, perímetro y superficie. La escala se pone midiendo algo conocido o
   escribiéndola (1:50), y se guarda en el PDF como manda el estándar (`/Measure` en la
   anotación y `/VP` en la página), para que otros programas la entiendan. Cada medida se puede

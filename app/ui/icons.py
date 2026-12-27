@@ -135,6 +135,14 @@ ICONS: dict[str, str] = {
         '<path d="M3 5h10M8 3v2M5 5c0 4 3 7 7 8M11 5c-1 4-4 7-8 8"/>'
         '<path d="M13 21l4-10 4 10M14.5 17h5"/>'
     ),
+    "read_aloud": (
+        '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/>'
+        '<path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/>'
+    ),
+    "play": '<path d="M8 5.5v13l10.5-6.5z"/>',
+    "pause": '<path d="M9 6v12M15 6v12"/>',
+    "previous_paragraph": '<path d="M18 6.5v11L9.5 12zM6 6.5v11"/>',
+    "next_paragraph": '<path d="M6 6.5v11l8.5-5.5zM18 6.5v11"/>',
     "email": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/>',
     # Anotar
     "undo": '<path d="M8 5L4 9l4 4"/><path d="M4 9h10a5 5 0 0 1 0 10h-3"/>',
