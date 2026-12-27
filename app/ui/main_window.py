@@ -92,6 +92,7 @@ from app.core import (
     pen,
     photo_scan,
     pictures,
+    pptx_export,
     prepare_send,
     protection,
     reading,
@@ -219,6 +220,7 @@ from app.ui.organize_dialogs import (
     IMAGES,
     INTERLEAVE,
     PICTURES,
+    POWERPOINT,
     WORD,
     AuthorPasswordDialog,
     CompressDialog,
@@ -835,6 +837,7 @@ class MainWindow(QMainWindow):
             "scan": lambda: self.scan_document(),
             "export": lambda: self.export_pages(),
             "to_word": lambda: self.export_pages(preset={"what": WORD}),
+            "to_powerpoint": lambda: self.export_pages(preset={"what": POWERPOINT}),
             "to_excel": lambda: self.export_pages(preset={"what": EXCEL}),
             "extract_images": lambda: self.export_pages(preset={"what": PICTURES}),
             "edit_text": self.edit_text,
@@ -2549,8 +2552,8 @@ class MainWindow(QMainWindow):
 
     def export_pages(self, choice: dict | None = None, preset: dict | None = None) -> bool:
         """«Exportar»: pages as pictures (PNG or JPG), the text as a text file
-        or a Word document to edit, or its tables as an Excel book («Pasar a
-        Word» and «Pasar tablas a Excel» come with ``preset`` choosing it).
+        a Word document or a PowerPoint presentation to edit, or its tables as
+        an Excel book («Pasar a Word» and the like come with ``preset`` choosing it).
         Uses the saved file: with changes, offers to save them first."""
         page = self.current_document
         view = self.pdf_view
@@ -2574,6 +2577,9 @@ class MainWindow(QMainWindow):
             )
             if choice is None and preset and preset.get("what") == WORD:
                 dialog.setWindowTitle(self.tr("Pasar a Word"))
+            elif preset and preset.get("what") == POWERPOINT:
+                dialog.setWindowTitle(self.tr("Pasar a PowerPoint"))
+                dialog.choose_all_pages()
             elif preset and preset.get("what") == EXCEL:
                 dialog.setWindowTitle(self.tr("Pasar tablas a Excel"))
             elif preset and preset.get("what") == PICTURES:
@@ -2600,6 +2606,7 @@ class MainWindow(QMainWindow):
         pictures_inside = choice["what"] == PICTURES
         word = choice["what"] == WORD
         excel = choice["what"] == EXCEL
+        slides = choice["what"] == POWERPOINT
         suffix = (
             "" if len(pages) in (1, view.page_count) else f" - {pages_text(pages, self.tr).lower()}"
         )
@@ -2614,6 +2621,17 @@ class MainWindow(QMainWindow):
                 return False
             if target.suffix.lower() != ".docx":
                 target = target.with_name(target.name + ".docx")
+        elif slides:
+            suggested = combine.free_name(page.path.with_name(f"{stem}{suffix}.pptx"))
+            target = self._export_target(
+                suggested,
+                self.tr("Guardar como presentación de PowerPoint"),
+                self.tr("Presentación de PowerPoint (*.pptx)"),
+            )
+            if target is None:
+                return False
+            if target.suffix.lower() != ".pptx":
+                target = target.with_name(target.name + ".pptx")
         elif excel:
             suggested = combine.free_name(page.path.with_name(f"{stem}{suffix}.xlsx"))
             target = self._export_target(
@@ -2656,13 +2674,15 @@ class MainWindow(QMainWindow):
         progress = QProgressDialog(self)
         progress.setWindowTitle(self.tr("Exportar"))
         progress.setCancelButtonText(self.tr("Cancelar"))
-        progress.setRange(0, len(pages) + (1 if word or excel else 0))
+        progress.setRange(0, len(pages) + (1 if word or excel or slides else 0))
         progress.setMinimumDuration(400)
         progress.setWindowModality(Qt.WindowModality.WindowModal)
 
         def step(done: int, total: int) -> bool:
             if word and done >= len(pages):
                 progress.setLabelText(self.tr("Escribiendo el documento de Word…"))
+            elif slides and done >= len(pages):
+                progress.setLabelText(self.tr("Escribiendo la presentación…"))
             elif excel and done >= len(pages):
                 progress.setLabelText(self.tr("Escribiendo el libro de Excel…"))
             else:
@@ -2700,6 +2720,11 @@ class MainWindow(QMainWindow):
             elif pictures_inside:
                 written = extract_images.extract_images(source, pages, target, step)
                 empty = []
+            elif slides:
+                slides_file, empty = pptx_export.export_powerpoint(
+                    source, pages, target, choice.get("slide_annotations", True), step
+                )
+                written = [slides_file]
             elif excel:
                 excel_file, tables, empty = excel_export.export_excel(
                     source, pages, target, progress=step
@@ -2742,7 +2767,7 @@ class MainWindow(QMainWindow):
                 if tables == 1
                 else self.tr("Lleva {0} tablas, cada una en su hoja.").format(tables)
             )
-        if empty and word:
+        if empty and (word or slides):
             message += " " + self.tr(
                 "{0} no tienen texto: van como imagen. Reconoce el texto antes para "
                 "poder editarlas."
@@ -2752,10 +2777,11 @@ class MainWindow(QMainWindow):
                 "{0} no tienen texto: son imágenes. Reconoce el texto antes de exportarlo."
             ).format(pages_text(empty, self.tr))
         self.statusBar().showMessage(message, STATUS_MESSAGE_MS)
-        if empty and word and self.open_exported:
-            # Word opens on top and hides the status bar: say it where it is seen.
-            QMessageBox.information(self, self.tr("Pasar a Word"), message)
-        if (word or excel) and self.open_exported:
+        if empty and (word or slides) and self.open_exported:
+            # The other program opens on top and hides the status bar: say it where it is seen.
+            title = self.tr("Pasar a Word") if word else self.tr("Pasar a PowerPoint")
+            QMessageBox.information(self, title, message)
+        if (word or excel or slides) and self.open_exported:
             QDesktopServices.openUrl(QUrl.fromLocalFile(str(written[0])))
         return True
 

@@ -60,6 +60,7 @@ class ManyFilesDialog(QDialog):
             (many_files.READ, self.tr("Reconocer el texto de los escaneados")),
             (many_files.TO_PDF, self.tr("Pasar a PDF (Word, Excel, fotos…)")),
             (many_files.TO_WORD, self.tr("Pasar a Word")),
+            (many_files.TO_POWERPOINT, self.tr("Pasar a PowerPoint")),
             (many_files.TO_EXCEL, self.tr("Pasar las tablas a Excel")),
             (many_files.TO_TEXT, self.tr("Pasar a texto")),
             (many_files.TO_IMAGES, self.tr("Pasar las páginas a imágenes")),
