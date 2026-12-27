@@ -1,7 +1,7 @@
 """Small pictures of the shapes, drawn the way the page will have them."""
 
 from PySide6.QtCore import QPointF, QRectF, Qt
-from PySide6.QtGui import QColor, QIcon, QPainter, QPen, QPixmap, QPolygonF
+from PySide6.QtGui import QColor, QIcon, QPainter, QPainterPath, QPen, QPixmap, QPolygonF
 
 from app.core import drawing
 from app.ui import theme
@@ -23,6 +23,29 @@ def _head(start: QPointF, end: QPointF) -> QPolygonF:
     )
 
 
+# The corners of the shapes that are drawn one by one.
+PATHS = {
+    drawing.POLYLINE: ((3, 17), (8, 7), (14, 16), (21, 6)),
+    drawing.POLYGON: ((4, 9), (12, 4), (20.5, 10), (17, 20), (6.5, 19)),
+}
+
+
+def _cloud(painter: QPainter) -> None:
+    """Seven puffs round, bigger than the ones of the page: it is very small."""
+    path = QPainterPath(QPointF(6.5, 18))
+    for control, end in (
+        ((1.5, 17), (3.5, 12.5)),
+        ((2, 7.5), (7.5, 7.5)),
+        ((9.5, 2.5), (14.5, 5.5)),
+        ((20, 5), (19.5, 10)),
+        ((23.5, 13.5), (19, 17)),
+        ((16.5, 21.5), (12.5, 18.5)),
+        ((9, 21), (6.5, 18)),
+    ):
+        path.quadTo(QPointF(*control), QPointF(*end))
+    painter.drawPath(path)
+
+
 def shape_icon(kind: str) -> QIcon:
     """The shape, in the colour of the text of the program."""
     icon = QIcon()
@@ -36,6 +59,16 @@ def shape_icon(kind: str) -> QIcon:
         pen.setCapStyle(Qt.PenCapStyle.RoundCap)
         pen.setJoinStyle(Qt.PenJoinStyle.RoundJoin)
         painter.setPen(pen)
+        if kind == drawing.CLOUD:
+            _cloud(painter)
+        elif kind in PATHS:
+            shown = QPolygonF([QPointF(x, y) for x, y in PATHS[kind]])
+            draw = painter.drawPolygon if kind == drawing.POLYGON else painter.drawPolyline
+            draw(shown)
+        if kind in drawing.PATH_SHAPES:
+            painter.end()
+            icon.addPixmap(pixmap)
+            continue
         if kind in drawing.FRAMED_SHAPES:
             start, end = (4.0, 5.0), (20.0, 19.0)
             if kind == drawing.BRACE:

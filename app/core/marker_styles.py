@@ -7,7 +7,7 @@ chosen, so nobody has to touch anything.
 
 from dataclasses import dataclass, field
 
-from app.core.commands import DEFAULT_COLORS, MARKUP_KINDS, Color
+from app.core.commands import DEFAULT_COLORS, MARKUP_KINDS, SQUIGGLY, UNDERLINE, Color
 from app.core.drawing import (
     DEFAULT_SHAPE,
     DEFAULT_WIDTH,
@@ -30,13 +30,16 @@ from app.core.notes import (
     TEXT_SIZE,
 )
 
+# The markers with a colour of their own. The wavy underline has none: it is the
+# underline drawn another way, and goes with the colour and opacity of that one.
+STYLED_MARKS = tuple(kind for kind in MARKUP_KINDS if kind != SQUIGGLY)
 # Every tool that has a colour of its own: the markers, the notes, the text,
 # the pen and the shapes.
-STYLED_KINDS = (*MARKUP_KINDS, NOTE, TEXT_BOX, DRAW, SHAPE_TOOL)
+STYLED_KINDS = (*STYLED_MARKS, NOTE, TEXT_BOX, DRAW, SHAPE_TOOL)
 # The ones that draw a line, with a thickness that can be chosen.
 LINE_KINDS = (DRAW, SHAPE_TOOL)
 # The ones whose opacity can be chosen (a note or a text has none).
-SEE_THROUGH_KINDS = (*MARKUP_KINDS, *LINE_KINDS)
+SEE_THROUGH_KINDS = (*STYLED_MARKS, *LINE_KINDS)
 START_COLORS: dict[str, Color] = {
     **DEFAULT_COLORS,
     NOTE: NOTE_COLOR,
@@ -139,7 +142,7 @@ class MarkerStyles:
     shape_dashed: bool = False
 
     def of(self, kind: str) -> MarkerStyle:
-        return self.styles[kind]
+        return self.styles[UNDERLINE if kind == SQUIGGLY else kind]
 
     def set_color(self, kind: str, color: Color) -> None:
         color = tuple(_unit(part) for part in color)

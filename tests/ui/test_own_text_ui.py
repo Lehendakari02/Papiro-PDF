@@ -8,7 +8,7 @@ from PySide6.QtCore import QPoint, Qt
 from PySide6.QtGui import QTextCursor
 from PySide6.QtTest import QTest
 
-from app.core.commands import HIGHLIGHT, STRIKEOUT, UNDERLINE
+from app.core.commands import HIGHLIGHT, SQUIGGLY, STRIKEOUT, UNDERLINE
 from app.core.notes import TEXT_BOX, BoxMark
 from app.ui.text_editor import TextEditor
 
@@ -94,7 +94,7 @@ def test_the_bar_of_the_text_marks_and_unmarks(window, opened, wait_until):
     settle(view, wait_until)
     editor = view.open_note(own_box(view))
     assert isinstance(editor, TextEditor)
-    assert set(editor.mark_buttons) == {HIGHLIGHT, UNDERLINE, STRIKEOUT}
+    assert set(editor.mark_buttons) == {HIGHLIGHT, UNDERLINE, SQUIGGLY, STRIKEOUT}
     cursor = editor.edit.textCursor()
     cursor.setPosition(5)
     cursor.setPosition(10, QTextCursor.MoveMode.KeepAnchor)

@@ -292,9 +292,23 @@ FEATURES: list[Feature] = [
     _f("redo", STUDY, "Rehacer", "Volver a poner el cambio deshecho (Ctrl+Y)", "adelante repetir"),
     _f("highlight", STUDY, "Resaltar", "Marcar texto con rotulador", "fosforito marcar color"),
     _f("underline", STUDY, "Subrayar", "Poner una línea debajo del texto", "línea marcar"),
+    _f(
+        "squiggly",
+        STUDY,
+        "Subrayado ondulado",
+        "Poner una línea ondulada, como la que señala una falta",
+        "línea ondas marcar falta error zigzag",
+    ),
     _f("strikeout", STUDY, "Tachar", "Tachar texto", "línea eliminar marcar"),
     _f("note", STUDY, "Nota", "Pegar una nota adhesiva en la página", "comentario apunte post-it"),
     _f("text_box", STUDY, "Cuadro de texto", "Escribir texto sobre la página", "escribir apunte"),
+    _f(
+        "callout",
+        STUDY,
+        "Globo con flecha",
+        "Un texto en un recuadro, con una flecha que señala lo que comenta",
+        "llamada callout bocadillo señalar indicar apuntar flecha texto comentario",
+    ),
     _f("draw", STUDY, "Dibujar", "Dibujar a mano alzada", "lápiz bolígrafo trazo"),
     _f(
         "shapes",
@@ -906,6 +920,8 @@ ALSO_IN_MENU = {
 }
 
 IN_MENU = {
+    "squiggly": "underline",
+    "callout": "text_box",
     "edit_images": "edit_text",
     "edit_shapes": "edit_text",
     "replace": "edit_text",

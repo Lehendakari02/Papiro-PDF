@@ -3445,7 +3445,7 @@ en voz alta, medir y pasar a PowerPoint estaban descartados: los aprobó el 27/1
 | V.6 | Buscar y tapar por tipo de dato: DNI/NIE, teléfonos, correos, cuentas y tarjetas | Un clic encuentra todos los DNI de un documento, los reviso y los tapo |✅ en main; falta probarlo en el ordenador de Julen |
 | V.7 | Dividir por tamaño máximo | Un PDF de 40 MB sale en partes de menos de 10 MB | ✅ en main; falta probarlo en el ordenador de Julen |
 | V.8 | Capas: verlas, ocultarlas e imprimir lo que se ve | En un plano apago la capa de electricidad | ⬜ |
-| V.9 | Anotar: globo con flecha, nube, polígono, línea de varios tramos y subrayado ondulado | Edge enseña cada una igual | ⬜ |
+| V.9 | Anotar: globo con flecha, nube, polígono, línea de varios tramos y subrayado ondulado | Edge enseña cada una igual | ✅ en main; falta probarlo en el ordenador de Julen |
 | V.10 | Formularios: vaciarlos, y sacar o meter sus datos | Saco los datos de un formulario, lo vacío y los vuelvo a meter | ⬜ |
 | V.11 | Imagen como marca de agua, color de fondo y numeración seguida entre varios documentos | Tres PDF de un expediente salen numerados del 000001 en adelante | ⬜ |
 | V.12 | Imprimir una página grande en varias hojas (póster) | Un A2 sale en cuatro A4 con solape para pegarlas | ⬜ |
@@ -3557,8 +3557,26 @@ Lo decidido de cada una:
     lo pide entero.
 - **V.8**: capas del propio PDF (`/OCProperties`). Lo que se apaga no cambia el archivo hasta
   que se pide, y se imprime y se exporta lo que se ve.
-- **V.9**: anotaciones estándar (`FreeText` con `/CL`, `/BE` de nube, `Polygon`, `PolyLine`,
-  `Squiggly`), que se mueven, se cambian por sus puntos y se vuelven a editar como las demás.
+- **V.9** (hecha): anotaciones estándar (`FreeText` con `/CL`, `/BE` de nube, `Polygon`,
+  `PolyLine`, `Squiggly`), que se mueven, se cambian por sus puntos y se vuelven a editar como
+  las demás.
+  - La línea de varios tramos, el polígono y la nube están en «Formas» (`drawing.AddPath`,
+    `ui/path_tool`): un clic por esquina y doble clic al final; Intro, el botón derecho o cambiar
+    de herramienta también la terminan, y Deshacer quita la última esquina. Ya puesta, cada
+    esquina se arrastra, el punto redondo del medio de un lado saca otra, y el botón derecho
+    añade y quita puntos. La nube arrastrada es un rectángulo que se estira por su marco.
+  - El borde de la nube se dibuja aquí (`cloud_outline`), el mismo en la pantalla y en el PDF: el
+    de MuPDF empieza con un trozo suelto, y otros visores no lo dibujan.
+  - El globo es el cuadro de texto con punta de flecha (`AddTextBox.tip`, `core/callouts`), en el
+    menú de «Texto»: así tiene ya negrita, símbolos, marcas y corrector. Al moverlo, la punta
+    se queda. A un texto ya puesto se le pone o quita la flecha con el botón derecho.
+  - El subrayado ondulado va en el menú de «Subrayar» y usa su color y su opacidad: así la barra
+    no crece y no hay un color más que elegir.
+  - Comprobado con los motores de MuPDF, Poppler y PDFium (el de Edge y Chrome): salen iguales,
+    también en páginas giradas y recortadas.
+  - Error resuelto: el globo caía fuera de su sitio en páginas giradas y recortadas →
+    `page.transformation_matrix` olvida el recorte (y el aspecto de un texto girado tiene sus
+    propios ejes) → se usa `page_marks._to_pdf` y la matriz del aspecto.
 - **V.10**: sacar y meter los datos en CSV y en los formatos estándar FDF/XFDF; vaciar se puede
   deshacer.
 - **V.11**: la numeración seguida entre documentos sirve para expedientes: principio, cifras,

@@ -30,7 +30,7 @@ from app.core.annotation_list import (
     colors_of,
     same_color,
 )
-from app.core.commands import HIGHLIGHT, STRIKEOUT, UNDERLINE
+from app.core.commands import HIGHLIGHT, SQUIGGLY, STRIKEOUT, UNDERLINE
 from app.core.drawing import INK, PICTURE, SHAPES
 from app.core.notes import NOTE, TEXT_BOX
 from app.ui import color_naming
@@ -213,6 +213,7 @@ class AnnotationPanel(QWidget):
         names = {
             HIGHLIGHT: self.tr("Resaltado"),
             UNDERLINE: self.tr("Subrayado"),
+            SQUIGGLY: self.tr("Subrayado ondulado"),
             STRIKEOUT: self.tr("Tachado"),
             NOTE: self.tr("Nota"),
             TEXT_BOX: self.tr("Texto"),
