@@ -3788,14 +3788,20 @@ class MainWindow(QMainWindow):
             dialog.deleteLater()
             if not go_on:
                 return False
+        # What the name of the document says of its password is no longer so:
+        # not «carta (con contraseña) (sin contraseña)».
+        said = [self.tr("{0} (con contraseña)"), self.tr("{0} (sin contraseña)")]
+        name = page.path.stem
+        for ending in (one.format("") for one in [*said, self.tr("{0} (protegido)")]):
+            name = name.removesuffix(ending) or name
         if forbidden:
-            stem = self.tr("{0} (protegido)").format(page.path.stem)
+            stem = self.tr("{0} (protegido)").format(name)
             title = self.tr("Guardar la copia protegida como")
         elif password:
-            stem = self.tr("{0} (con contraseña)").format(page.path.stem)
+            stem = self.tr("{0} (con contraseña)").format(name)
             title = self.tr("Guardar la copia con contraseña como")
         else:
-            stem = self.tr("{0} (sin contraseña)").format(page.path.stem)
+            stem = self.tr("{0} (sin contraseña)").format(name)
             title = self.tr("Guardar la copia sin contraseña como")
         target = self._organize_target(free_name_beside(page.path, stem), title)
         if target is None:
