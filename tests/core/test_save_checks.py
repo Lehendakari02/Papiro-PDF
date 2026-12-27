@@ -13,6 +13,7 @@ from app.core.save_checks import (
     TEMPORARY,
     changed_outside,
     in_temporary_folder,
+    is_closed,
     is_signed,
     stamp_of,
     warnings_for,
@@ -156,3 +157,33 @@ def test_a_long_document_with_a_form_is_looked_at_quickly(tmp_path):
     start = time.perf_counter()
     assert not is_signed(path)
     assert time.perf_counter() - start < 0.5
+
+
+def test_a_document_closed_by_its_signature_is_noticed(tmp_path):
+    import pymupdf
+
+    from app.core.signing import load_p12_signer, sign_pdf
+
+    signer = load_p12_signer(SAMPLES / "certificado-prueba.p12", "prueba")
+    path = sign_pdf(SAMPLES / "formulario.pdf", tmp_path / "c.pdf", signer, close=True)
+    assert is_closed(path) and is_signed(path)
+    assert not is_closed(SAMPLES / "firmado.pdf"), "signed, but not closed"
+    assert not is_closed(SAMPLES / "formulario.pdf")
+    assert not is_closed(tmp_path / "no-existe.pdf")
+    locked = sign_pdf(
+        SAMPLES / "contrasena-firmable.pdf",
+        tmp_path / "l.pdf",
+        signer,
+        password="lector",
+        close=True,
+    )
+    assert is_closed(locked, "lector") and not is_closed(locked)
+    # A certificate that lets fields be filled in (P 2, as most programs
+    # that certify leave it) does not close the document.
+    with pymupdf.open(path) as doc:
+        signature = int(doc.xref_get_key(doc.pdf_catalog(), "Perms/DocMDP")[1].split()[0])
+        text = doc.xref_object(signature)
+        assert "/P 1" in text
+        doc.update_object(signature, text.replace("/P 1", "/P 2"))
+        doc.save(tmp_path / "p2.pdf")
+    assert not is_closed(tmp_path / "p2.pdf")

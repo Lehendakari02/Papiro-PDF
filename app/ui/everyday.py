@@ -258,6 +258,11 @@ REQUESTS = {
         "firmar pdf; firma digital; firma electrónica; firmar con dni; firmar con dnie; "
         "firmar digitalmente; autofirma; firma con validez legal; certificado digital",
     ),
+    "sign_close": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "cerrar documento; bloquear pdf; que nadie lo cambie; que no se pueda modificar; "
+        "firmar y bloquear; última firma; proteger contra cambios",
+    ),
     "check_signatures": QT_TRANSLATE_NOOP(
         "Everyday", "ver firma; firma válida; saber si está firmado; quién firma; validar firma"
     ),

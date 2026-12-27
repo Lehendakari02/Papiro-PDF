@@ -7,10 +7,15 @@ import pytest
 
 from app.core.signature_check import (
     ANNOTATED,
+    ANYTHING_USUAL,
     CHANGED,
+    FILLING_IN,
+    FILLING_IN_AND_NOTES,
     FORM_FILLED,
     MORE_SIGNATURES,
+    NOTHING,
     UNCHANGED,
+    SignatureReport,
     check_signatures,
 )
 from app.core.signing import Visible, load_p12_signer, sign_pdf
@@ -142,3 +147,66 @@ def test_a_note_added_by_this_program_still_leaves_the_signature_good(signed, si
     save_to(doc, signed)
     (report,) = check_signatures(signed, roots=[signer.signing_cert])
     assert report.after == ANNOTATED and report.good
+
+
+@pytest.fixture
+def closed(sample, signer, tmp_path):
+    return sign_pdf(sample("formulario.pdf"), tmp_path / "cerrado.pdf", signer, close=True)
+
+
+def test_a_signature_that_closes_the_document_says_so(closed, signed, signer):
+    (report,) = check_signatures(closed, roots=[signer.signing_cert])
+    assert report.permits == NOTHING and report.after == UNCHANGED and report.good
+    (report,) = check_signatures(signed, roots=[signer.signing_cert])
+    assert report.permits == ANYTHING_USUAL
+
+
+def test_even_a_note_or_a_filled_field_breaks_a_closed_document(closed, signer, tmp_path):
+    from app.core.forms import FillField, page_fields
+    from app.core.notes import new_note
+    from app.core.saving import save_to
+
+    for name, seen in (("nota", ANNOTATED), ("campo", FORM_FILLED)):
+        with pymupdf.open("pdf", closed.read_bytes()) as doc:
+            if name == "nota":
+                new_note(0, (100, 100), "Una nota").apply(doc)
+            else:
+                field = next(f for f in page_fields(doc, 0) if f.kind == "text")
+                FillField(0, field.name, field.kind, "", "Otra cosa").apply(doc)
+            changed = tmp_path / f"{name}.pdf"
+            changed.write_bytes(closed.read_bytes())
+            save_to(doc, changed)
+        (report,) = check_signatures(changed, roots=[signer.signing_cert])
+        assert report.intact and report.after == seen, "what was signed is still there"
+        assert report.overstepped and not report.good
+
+
+@pytest.mark.parametrize(
+    ("permits", "good_after"),
+    [
+        (ANYTHING_USUAL, {UNCHANGED, MORE_SIGNATURES, FORM_FILLED, ANNOTATED}),
+        (NOTHING, {UNCHANGED, MORE_SIGNATURES}),
+        (FILLING_IN, {UNCHANGED, MORE_SIGNATURES, FORM_FILLED}),
+        (FILLING_IN_AND_NOTES, {UNCHANGED, MORE_SIGNATURES, FORM_FILLED, ANNOTATED}),
+    ],
+)
+def test_what_each_signature_permits(permits, good_after):
+    for after in (UNCHANGED, MORE_SIGNATURES, FORM_FILLED, ANNOTATED, CHANGED):
+        report = SignatureReport(
+            "Firma1", "ANA", "AC", None, False, True, True, after, permits=permits
+        )
+        assert report.good is (after in good_after), (permits, after)
+
+
+def test_signatures_of_protected_documents_can_be_read(sample, signer, tmp_path):
+    """They used to be told as damaged: nobody opened their encryption."""
+    only_limits = sign_pdf(sample("restringido.pdf"), tmp_path / "r.pdf", signer)
+    (report,) = check_signatures(only_limits, roots=[signer.signing_cert])
+    assert report.good
+    source, password = sample("contrasena-firmable.pdf"), "lector"
+    visible = Visible(0, (50, 50, 220, 110))
+    locked = sign_pdf(source, tmp_path / "c.pdf", signer, visible, password=password)
+    (report,) = check_signatures(locked, roots=[signer.signing_cert], password=password)
+    assert report.good and report.page == 0
+    with pytest.raises(ValueError):
+        check_signatures(locked, roots=[signer.signing_cert])

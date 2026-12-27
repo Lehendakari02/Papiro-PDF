@@ -5,11 +5,14 @@ import shutil
 import pytest
 from asn1crypto import x509 as asn1_x509
 from pyhanko.pdf_utils.reader import PdfFileReader
+from pyhanko.sign.fields import MDPPerm
 from pyhanko.sign.validation import validate_pdf_signature
 from pyhanko_certvalidator import ValidationContext
 
 from app.core import signing
 from app.core.signing import (
+    AlreadySigned,
+    DocumentClosed,
     PasswordProtected,
     SigningError,
     build_chain,
@@ -365,3 +368,40 @@ def test_the_visible_signature_is_a_white_card():
         pixmap = doc[0].get_pixmap(alpha=True)
     # A spot inside the box with no letters: white and not see-through.
     assert pixmap.pixel(pixmap.width - 8, pixmap.height - 6) == (255, 255, 255, 255)
+
+
+def test_a_closing_signature_allows_no_changes(sample, signer, tmp_path):
+    target = sign_pdf(sample("formulario.pdf"), tmp_path / "cerrado.pdf", signer, close=True)
+    ((signature, status),) = check_signatures(target, signer.signing_cert)
+    assert status.intact and status.valid and status.trusted
+    assert signature.docmdp_level == MDPPerm.NO_CHANGES
+    assert signature.sig_object["/SubFilter"] == "/ETSI.CAdES.detached", "still PAdES"
+    with target.open("rb") as handle:
+        assert "/DocMDP" in PdfFileReader(handle).root["/Perms"], "it certifies the document"
+    # A normal one says nothing about it.
+    normal = sign_pdf(sample("formulario.pdf"), tmp_path / "normal.pdf", signer)
+    ((signature, _status),) = check_signatures(normal, signer.signing_cert)
+    assert signature.docmdp_level is None
+
+
+def test_a_closed_document_is_not_signed_again(sample, signer, tmp_path):
+    closed = sign_pdf(sample("formulario.pdf"), tmp_path / "cerrado.pdf", signer, close=True)
+    for close in (False, True):
+        with pytest.raises(DocumentClosed):
+            sign_pdf(closed, tmp_path / "otra.pdf", signer, close=close)
+    assert not (tmp_path / "otra.pdf").exists()
+
+
+def test_only_the_first_signature_can_close_a_document(sample, signer, tmp_path):
+    with pytest.raises(AlreadySigned):
+        sign_pdf(sample("firmado.pdf"), tmp_path / "otra.pdf", signer, close=True)
+    assert not (tmp_path / "otra.pdf").exists()
+
+
+def test_a_closing_signature_with_a_timestamp(sample, signer, tmp_path, timestamp_server):
+    url, _asked = timestamp_server
+    source = sample("formulario.pdf")
+    target = sign_pdf(source, tmp_path / "f.pdf", signer, timestamp_server=url, close=True)
+    ((signature, status),) = check_signatures(target, signer.signing_cert)
+    assert signature.docmdp_level == MDPPerm.NO_CHANGES
+    assert status.intact and status.timestamp_validity is not None

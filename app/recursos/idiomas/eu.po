@@ -173,6 +173,14 @@ msgstr "&Aldatu tekla…"
 msgid "&Cambiarla por otra"
 msgstr "&Ordeztu beste batekin"
 
+#: app/ui/sign_dialog.py
+msgid "&Cerrar el documento a cambios con esta firma"
+msgstr "&Itxi dokumentua aldaketei sinadura honekin"
+
+#: app/ui/batch_sign_dialog.py
+msgid "&Cerrar los documentos a cambios con esta firma"
+msgstr "&Itxi dokumentuak aldaketei sinadura honekin"
+
 #: app/ui/main_window.py
 msgid "&Cerrar pestaña"
 msgstr "&Itxi fitxa"
@@ -2727,6 +2735,14 @@ msgstr "Zentratu"
 msgid "Cerrar"
 msgstr "Itxi"
 
+#: app/ui/help_topics.py
+msgid "cerrar bloquear certificar lacre definitivo última firma sin cambios docmdp"
+msgstr "itxi blokeatu ziurtatu zigilua behin betikoa azken sinadura aldaketarik gabe docmdp"
+
+#: app/ui/everyday.py
+msgid "cerrar documento; bloquear pdf; que nadie lo cambie; que no se pueda modificar; firmar y bloquear; última firma; proteger contra cambios"
+msgstr "itxi dokumentua; blokeatu pdf; inork ez aldatzeko; ezin aldatzeko moduan; sinatu eta blokeatu; azken sinadura; babestu aldaketetatik"
+
 #: app/ui/side_panel.py
 msgid "Cerrar el panel (F4)"
 msgstr "Itxi panela (F4)"
@@ -2746,6 +2762,10 @@ msgstr "Itxi eskuinekoak"
 #: app/ui/main_window.py
 msgid "Cerrar las demás"
 msgstr "Itxi besteak"
+
+#: app/ui/help_topics.py
+msgid "Cerrar no es poner una contraseña: el documento se sigue abriendo, imprimiendo y copiando igual."
+msgstr "Ixtea ez da pasahitza jartzea: dokumentua lehen bezala ireki, inprimatu eta kopiatzen da."
 
 #: app/ui/main_window.py
 msgid "Cerrar pestaña (Ctrl+W)"
@@ -2779,6 +2799,10 @@ msgstr "Windows-en instalatutako ziurtagiriak"
 msgid "ciego accesibilidad nvda jaws narrador voiceover orca leer en voz cursor"
 msgstr "itsu irisgarritasun nvda jaws narrador voiceover orca ozen irakurri kurtsore"
 
+#: app/ui/signatures_dialog.py
+msgid "Cierra el documento: no permite ningún cambio ni otra firma."
+msgstr "Dokumentua ixten du: ez du aldaketarik ez beste sinadurarik onartzen."
+
 #: app/ui/settings_dialog.py
 msgid "Cierra sin preguntar y sin tocar el PDF. Los cambios se conservan {0} en Archivo → Recuperar cambios descartados."
 msgstr "Galdetu gabe eta PDFa ukitu gabe ixten du. Aldaketak {0} gordetzen dira Fitxategia → Berreskuratu baztertutako aldaketak atalean."
@@ -2786,6 +2810,10 @@ msgstr "Galdetu gabe eta PDFa ukitu gabe ixten du. Aldaketak {0} gordetzen dira 
 #: app/ui/my_data_dialog.py
 msgid "CIF / NIF"
 msgstr "IFK / IFZ"
+
+#: app/ui/help_topics.py
+msgid "Ciérralo solo si no tiene que firmarlo nadie más. Solo puede hacerlo la primera firma del documento."
+msgstr "Itxi beste inork sinatu behar ez badu bakarrik. Dokumentuaren lehen sinadurak bakarrik egin dezake."
 
 #: app/ui/main_window.py
 #: app/ui/settings_dialog.py
@@ -2971,6 +2999,14 @@ msgid "Con contraseña"
 msgstr "Pasahitzarekin"
 
 #: app/ui/help_topics.py
+msgid "Con cualquier firma se nota si alguien cambia el documento. Al cerrarlo, además, queda dicho que no se permite ningún cambio: Papiro y los demás programas que comprueban firmas darán la tuya por no válida si alguien lo rellena, lo anota o lo firma después."
+msgstr "Edozein sinadurarekin nabaritzen da norbaitek dokumentua aldatzen badu. Ixtean, gainera, aldaketarik ez dela onartzen adierazita geratzen da: Papirok eta sinadurak egiaztatzen dituzten beste programek zurea baliogabetzat joko dute norbaitek gero betetzen, oharrak jartzen edo sinatzen badu."
+
+#: app/ui/sign_dialog.py
+msgid "Con cualquier firma se nota si alguien cambia el documento. Al cerrarlo, además, queda dicho que no se permite ningún cambio: si alguien lo rellena, lo anota o añade otra firma, la tuya saldrá como no válida. Ciérralo solo si no tiene que firmarlo nadie más. No se puede deshacer en el archivo cerrado."
+msgstr "Edozein sinadurarekin nabaritzen da norbaitek dokumentua aldatzen badu. Ixtean, gainera, aldaketarik ez dela onartzen adierazita geratzen da: norbaitek betetzen badu, oharrak jartzen baditu edo beste sinadura bat gehitzen badu, zurea baliogabe agertuko da. Itxi beste inork sinatu behar ez badu bakarrik. Itxitako fitxategian ezin da desegin."
+
+#: app/ui/help_topics.py
 msgid "Con DNIe en un Mac: instala OpenSC (de opensc-project.org) la primera vez; después mete la tarjeta en el lector y pulsa «Actualizar» en la ventana del certificado. El PIN lo pide el Mac."
 msgstr "NANearekin Mac batean: instalatu OpenSC (opensc-project.org gunetik) lehen aldian; gero sartu txartela irakurgailuan eta sakatu «Eguneratu» ziurtagiriaren leihoan. PINa Mac-ak eskatzen du."
 
@@ -3113,6 +3149,10 @@ msgstr "Enpresa-profil batekin, «Sozietatearen izena», «IFK» edo «Erakundea
 #: app/ui/help_topics.py
 msgid "Con varios perfiles, «Mis datos» ofrece rellenar con cada uno: eliges con cuáles se rellena el formulario."
 msgstr "Hainbat profilekin, «Nire datuak» aukerak bakoitzarekin betetzea eskaintzen du: inprimakia zeintzuekin betetzen den aukeratzen duzu."
+
+#: app/ui/help_topics.py
+msgid "Con «Cerrar los documentos a cambios con esta firma», ya no se permite cambiarlos ni que los firme nadie más."
+msgstr "«Itxi dokumentuak aldaketei sinadura honekin» aukerarekin, ez da gehiago onartzen haiek aldatzea ezta beste inork sinatzea ere."
 
 #: app/ui/help_topics.py
 msgid "Con «Con sus subcarpetas» entra también lo que hay dentro de las carpetas, y las copias se guardan en las mismas subcarpetas."
@@ -3956,8 +3996,16 @@ msgid "Después puedes «Reconocer texto» para buscar y subrayar en él."
 msgstr "Gero «Ezagutu testua» egin dezakezu bertan bilatu eta azpimarratzeko."
 
 #: app/ui/signatures_dialog.py
+msgid "Después se añadieron notas o marcas."
+msgstr "Gero oharrak edo markak gehitu ziren."
+
+#: app/ui/signatures_dialog.py
 msgid "Después se añadieron notas o marcas: no cambian lo firmado."
 msgstr "Gero oharrak edo markak gehitu ziren: ez dute sinatutakoa aldatzen."
+
+#: app/ui/signatures_dialog.py
+msgid "Después se rellenaron campos o se añadieron firmas."
+msgstr "Gero eremuak bete ziren edo sinadurak gehitu ziren."
 
 #: app/ui/signatures_dialog.py
 msgid "Después se rellenaron campos o se añadieron firmas: está permitido y no la anula."
@@ -4478,6 +4526,10 @@ msgid "El documento está firmado"
 msgstr "Dokumentua sinatuta dago"
 
 #: app/ui/main_window.py
+msgid "El documento está firmado y cerrado"
+msgstr "Dokumentua sinatuta eta itxita dago"
+
+#: app/ui/main_window.py
 msgid "El documento nuevo no puede ocupar el lugar de uno de los que se usan para hacerlo. Elige otro nombre. No se ha cambiado nada."
 msgstr "Dokumentu berriak ezin du hura egiteko erabiltzen den baten lekua hartu. Aukeratu beste izen bat. Ez da ezer aldatu."
 
@@ -4596,6 +4648,10 @@ msgstr "Ordenagailuak ez du inprimagailurik. Gehitu sistemaren ezarpenetan eta i
 #: app/ui/attachments_dialog.py
 msgid "El ordenador no tiene un programa para abrir «{0}». Guárdalo con «Guardar…» y ábrelo desde la carpeta."
 msgstr "Ordenagailuak ez du «{0}» irekitzeko programarik. Gorde «Gorde…» aukerarekin eta ireki karpetatik."
+
+#: app/ui/help_topics.py
+msgid "El original sin cerrar no se toca si guardas el firmado como copia."
+msgstr "Itxi gabeko jatorrizkoa ez da ukitzen sinatutakoa kopia gisa gordetzen baduzu."
 
 #: app/ui/help_topics.py
 msgid "El papel blanco se quita solo. Ponle un nombre y pulsa «Guardar»."
@@ -5988,6 +6044,10 @@ msgstr "Eremu hau ezin da aldatu."
 msgid "Este documento es un formulario: haz clic en un campo para rellenarlo (Tab pasa al siguiente)."
 msgstr "Dokumentu hau inprimaki bat da: egin klik eremu batean betetzeko (Tab-ek hurrengora pasatzen du)."
 
+#: app/ui/main_window.py
+msgid "Este documento está cerrado"
+msgstr "Dokumentu hau itxita dago"
+
 #: app/ui/ocr_banner.py
 msgid "Este documento está escaneado: sus páginas son imágenes, sin texto. Para buscar, subrayar o copiar, reconoce su texto."
 msgstr "Dokumentu hau eskaneatuta dago: bere orrialdeak irudiak dira, testurik gabe. Bilatzeko, azpimarratzeko edo kopiatzeko, ezagutu bere testua."
@@ -6015,6 +6075,10 @@ msgstr "Dokumentu hau ziurtagiriz sinatuta dago: kopian sinadurak ez dira balioz
 #: app/ui/series_dialog.py
 msgid "Este documento está firmado con certificado: en las copias las firmas ya no serán válidas. Firma después cada copia (con «Firmar varios documentos», de una vez)."
 msgstr "Dokumentu hau ziurtagiriz sinatuta dago: kopietan sinadurak ez dira baliozkoak izango. Sinatu gero kopia bakoitza («Sinatu hainbat dokumentu» aukerarekin, batera)."
+
+#: app/ui/main_window.py
+msgid "Este documento está firmado y cerrado: su firma no permite cambios. Para ver quién lo firmó: Rellenar y firmar → Comprobar firmas."
+msgstr "Dokumentu hau sinatuta eta itxita dago: bere sinadurak ez du aldaketarik onartzen. Nork sinatu duen ikusteko: Bete eta sinatu → Egiaztatu sinadurak."
 
 #: app/ui/properties_dialog.py
 msgid "Este documento no deja cambiar su descripción."
@@ -6145,6 +6209,10 @@ msgstr "ikasi; ikasgaia galdetu; buruz ikasi; azterketa prestatu"
 msgid "Está apagado cuando no hay nada pendiente."
 msgstr "Itzalita dago ezer zain ez dagoenean."
 
+#: app/ui/main_window.py
+msgid "Está cerrado: no se permiten cambios ni más firmas."
+msgstr "Itxita dago: ez da aldaketarik ez sinadura gehiagorik onartzen."
+
 #: app/ui/help_topics.py
 msgid "Está en la flecha del botón «Subrayar»."
 msgstr "«Azpimarratu» botoiaren gezian dago."
@@ -6172,6 +6240,10 @@ msgstr "Ziurtagiriarekin sinatuta dago; beraz, dagoen bezala doa: kopia arinago 
 #: app/ui/clean_dialog.py
 msgid "Está firmado con certificado: en la copia esa firma ya no valdrá, porque es otro archivo."
 msgstr "Ziurtagiriz sinatuta dago: kopian sinadura horrek ez du balioko, beste fitxategi bat delako."
+
+#: app/ui/main_window.py
+msgid "Están cerrados: no se permiten cambios ni más firmas."
+msgstr "Itxita daude: ez da aldaketarik ez sinadura gehiagorik onartzen."
 
 #: app/ui/main_window.py
 msgid "Están dañadas y no se han podido imprimir: {0}. Las demás ({1}) se han enviado a la impresora."
@@ -6437,6 +6509,11 @@ msgstr "Sinatu"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
+msgid "firmar cerrar bloquear certificar sellar lacre final definitivo cambios docmdp"
+msgstr "sinatu itxi blokeatu ziurtatu zigilatu lakrea amaiera behin betikoa aldaketak docmdp"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
 #: app/ui/main_window.py
 #: app/ui/sign_dialog.py
 msgid "Firmar con certificado"
@@ -6450,6 +6527,11 @@ msgstr "Sinatu ziurtagiriarekin dokumentu asko batera"
 #: app/ui/help_topics.py
 msgid "Firmar con certificado muchos documentos de una vez, poniendo el PIN una sola vez"
 msgstr "Sinatu ziurtagiriarekin dokumentu asko batera, PINa behin bakarrik jarriz"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Firmar con certificado y que no se permita ningún cambio después, ni otra firma"
+msgstr "Sinatu ziurtagiriarekin eta gero aldaketarik ez onartu, ezta beste sinadurarik ere"
 
 #: app/ui/sign_dialog.py
 msgid "Firmar con este"
@@ -6487,6 +6569,11 @@ msgstr "orrialde guztiak sinatu; orri guztiak sinatu; kontratua errubrikatu"
 #: app/ui/main_window.py
 msgid "Firmar varios documentos"
 msgstr "Sinatu hainbat dokumentu"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Firmar y cerrar"
+msgstr "Sinatu eta itxi"
 
 #: app/ui/batch_sign_dialog.py
 msgid "Firmar {0} documentos"
@@ -7135,6 +7222,10 @@ msgstr "Egin klik «{0}» jarri nahi duzun lekuan (Esc: utzi)."
 #: app/ui/main_window.py
 msgid "Haz clic donde quieras ponerlo; cada clic pone otro (Esc: dejarlo)."
 msgstr "Egin klik jarri nahi duzun lekuan; klik bakoitzak beste bat jartzen du (Esc: utzi)."
+
+#: app/ui/help_topics.py
+msgid "Haz clic donde quieres la firma y elige tu certificado, como siempre. La casilla «Cerrar el documento a cambios con esta firma» ya sale marcada."
+msgstr "Egin klik sinadura nahi duzun tokian eta aukeratu zure ziurtagiria, beti bezala. «Itxi dokumentua aldaketei sinadura honekin» laukia markatuta agertzen da."
 
 #: app/ui/form_designer.py
 msgid "Haz clic donde va el campo, o arrastra un recuadro del tamaño que quieras (Esc: dejarlo)."
@@ -9627,6 +9718,14 @@ msgid "No se puede abrir esa versión"
 msgstr "Ezin da bertsio hori ireki"
 
 #: app/ui/main_window.py
+msgid "No se puede cerrar"
+msgstr "Ezin da itxi"
+
+#: app/ui/main_window.py
+msgid "No se puede cerrar: ya tiene una firma, y solo la primera puede hacerlo."
+msgstr "Ezin da itxi: badu sinadura bat, eta lehenengoak bakarrik egin dezake."
+
+#: app/ui/main_window.py
 msgid "No se puede deshacer: ya se guardó sin eso. Está en Archivo → Versiones anteriores."
 msgstr "Ezin da desegin: hori gabe gorde zen jada. Fitxategia → Aurreko bertsioak atalean dago."
 
@@ -10000,6 +10099,10 @@ msgstr "Eskaini testua &ezagutzea eskaneatutako dokumentu bat irekitzean"
 #: app/ui/settings_dialog.py
 msgid "Ofrecer una copia más &ligera si el PDF ocupa más de 20 MB"
 msgstr "Eskaini kopia &arinago bat PDFak 20 MB baino gehiago baditu"
+
+#: app/ui/sign_dialog.py
+msgid "Ojo: le quedan huecos de firma sin firmar ({0}). Si los tienen que firmar otras personas, no lo cierres todavía."
+msgstr "Kontuz: sinatu gabeko sinadura-tokiak geratzen zaizkio ({0}). Beste pertsona batzuek sinatu behar badituzte, ez itxi oraindik."
 
 #: app/ui/spelling.py
 msgid "Omitir"
@@ -11164,6 +11267,10 @@ msgstr "Sakatu goiko «Funtzioak» botoia eta idatzi, adibidez, «sinatu», «ba
 msgid "Pulsa en lo que quieres señalar y arrastra hasta donde irá el texto. Con un clic, el texto se coloca solo al lado."
 msgstr "Sakatu seinalatu nahi duzunaren gainean eta arrastatu testua joango den lekuraino. Klik eginez gero, testua ondoan jartzen da berez."
 
+#: app/ui/help_topics.py
+msgid "Pulsa la flecha de «Firmar con certificado» y elige «Firmar y cerrar» (también en el menú Archivo)."
+msgstr "Sakatu «Sinatu ziurtagiriarekin» botoiaren gezia eta aukeratu «Sinatu eta itxi» (Fitxategia menuan ere badago)."
+
 #: app/ui/keys_tab.py
 msgid "Pulsa la tecla o la combinación (por ejemplo Ctrl+U)."
 msgstr "Sakatu tekla edo konbinazioa (adibidez Ctrl+U)."
@@ -11699,6 +11806,10 @@ msgstr "Pasahitzik gabe ireki dadila, baina ez dezala &utzi:"
 #: app/ui/help_topics.py
 msgid "Queda recto y sin sombras, como un escaneado."
 msgstr "Zuzen eta itzalik gabe geratzen da, eskaneatu bat bezala."
+
+#: app/ui/main_window.py
+msgid "Quien firmó «{0}» lo cerró: no permite ningún cambio, ni siquiera rellenar un campo o poner una nota. Si lo guardas con cambios, la firma deja de ser válida.\n\nLo normal es guardar una copia para tus cambios y dejar el original firmado como está."
+msgstr "«{0}» sinatu zuenak itxi egin zuen: ez du aldaketarik onartzen, ezta eremu bat betetzea edo ohar bat jartzea ere. Aldaketekin gordetzen baduzu, sinadurak baliozkoa izateari uzten dio.\n\nOhikoena zure aldaketetarako kopia bat gordetzea eta jatorrizko sinatua dagoen bezala uztea da."
 
 #: app/ui/organize_dialogs.py
 msgid "Quien hizo este documento lo protegió para que no se pueda imprimir, copiar o cambiar del todo. Si tienes su contraseña de autor, se crea una copia sin esa protección; el documento no cambia."
@@ -12670,6 +12781,14 @@ msgstr "Hemen gordetzen dira: {0}"
 msgid "Se ha atascado el papel. Sácalo con cuidado y vuelve a escanear."
 msgstr "Papera trabatu egin da. Atera kontu handiz eta eskaneatu berriro."
 
+#: app/ui/signatures_dialog.py
+msgid "Se ha cambiado algo que esta firma no permite"
+msgstr "Sinadura honek onartzen ez duen zerbait aldatu da"
+
+#: app/ui/signatures_dialog.py
+msgid "Se ha cambiado, y esta firma lo cerró a cualquier cambio"
+msgstr "Aldatu egin da, eta sinadura honek edozein aldaketari itxi zion"
+
 #: app/ui/main_window.py
 msgid "Se ha creado «{0}», pero no es PDF/A: el documento usa la fuente «{1}» sin llevarla dentro, y este ordenador no la tiene. Si la sede exige PDF/A, instala esa fuente y vuelve a prepararlo, o pide el documento a quien lo hizo con las fuentes incluidas (en Word: «Guardar como» → PDF → Opciones → «Compatible con ISO 19005-1 (PDF/A)»)."
 msgstr "«{0}» sortu da, baina ez da PDF/A: dokumentuak «{1}» letra-tipoa erabiltzen du barruan eraman gabe, eta ordenagailu honek ez du. Egoitzak PDF/A eskatzen badu, instalatu letra-tipo hori eta prestatu berriro, edo eskatu dokumentua egin zuenari letra-tipoak barne dituela (Word-en: «Gorde honela» → PDF → Aukerak → «ISO 19005-1 bateragarria (PDF/A)»)."
@@ -13237,6 +13356,10 @@ msgid "Si un formulario sale en blanco o solo dice «Please wait…», está hec
 msgstr "Inprimaki bat zuri ateratzen bada edo «Please wait…» bakarrik esaten badu, Adobe LiveCycle-rekin egina dago (XFA inprimakiak deitzen dira). Goiko marra batek abisatzen dizu."
 
 #: app/ui/help_topics.py
+msgid "Si una firma cierra el documento, también se dice."
+msgstr "Sinadura batek dokumentua ixten badu, hori ere esaten da."
+
+#: app/ui/help_topics.py
 msgid "Si una página corta sale en el idioma que no es, fija el idioma en los ajustes y usa «Volver a reconocer texto»."
 msgstr "Orrialde labur bat okerreko hizkuntzan irakurtzen bada, finkatu hizkuntza ezarpenetan eta erabili «Ezagutu testua berriro»."
 
@@ -13452,6 +13575,10 @@ msgstr "Bikoitiak bakarrik (2, 4, 6…)"
 #: app/ui/settings_dialog.py
 msgid "Solo mueve la página"
 msgstr "Orrialdea mugitzen du bakarrik"
+
+#: app/ui/signatures_dialog.py
+msgid "Solo permite rellenar campos y añadir firmas."
+msgstr "Eremuak betetzea eta sinadurak gehitzea bakarrik onartzen du."
 
 #: app/ui/form_data_work.py
 msgid "Son los datos de un formulario"
@@ -14400,6 +14527,10 @@ msgstr "Data bat zuk aukeratzen duzun bezala idazten eta ikusten da (2026/03/31�
 #: app/ui/pdf_view.py
 msgid "una fecha, por ejemplo {example}"
 msgstr "data bat, adibidez {example}"
+
+#: app/ui/main_window.py
+msgid "Una firma de «{0}» lo cerró: no permite cambios ni más firmas. Si lo firmaras, esa firma dejaría de ser válida.\n\nSi tiene que firmarlo alguien más, pide a quien lo cerró una copia sin cerrar."
+msgstr "«{0}» dokumentuaren sinadura batek itxi egin zuen: ez du aldaketarik ez sinadura gehiagorik onartzen. Sinatuko bazenu, sinadura horrek baliozkoa izateari utziko lioke.\n\nBeste norbaitek sinatu behar badu, eskatu itxi zuenari itxi gabeko kopia bat."
 
 #: app/ui/settings_dialog.py
 msgid "Una franja pequeña con algo que el programa sabe hacer y cómo se hace"
@@ -15768,6 +15899,10 @@ msgstr "«{0}» ez dago jada aurkibidean; haren orrialdeek hor jarraitzen dute. 
 msgid "«{0}» ya no tiene tecla."
 msgstr "«{0}» funtzioak ez du teklarik jada."
 
+#: app/ui/main_window.py
+msgid "«{0}» ya tiene una firma, y solo la primera puede cerrar un documento.\n\nPuedes firmarlo sin cerrarlo con «Firmar con certificado»: también se notará si alguien lo cambia después."
+msgstr "«{0}» dokumentuak badu sinadura bat, eta lehenengoak bakarrik itxi dezake dokumentu bat.\n\nItxi gabe sina dezakezu «Sinatu ziurtagiriarekin» erabiliz: gero norbaitek aldatzen badu ere nabarituko da."
+
 #: app/ui/form_data_work.py
 msgid "«{0}»: el formulario no deja cambiar este campo."
 msgstr "«{0}»: formularioak ez du eremu hau aldatzen uzten."
@@ -15789,6 +15924,10 @@ msgid "«{field}» se calcula solo con los demás campos."
 msgstr "«{field}» beste eremuekin kalkulatzen da berez."
 
 #: app/ui/main_window.py
+msgid "· «{0}»: está cerrado, no permite más firmas."
+msgstr "· «{0}»: itxita dago, ez du sinadura gehiagorik onartzen."
+
+#: app/ui/main_window.py
 msgid "· «{0}»: no se ha podido firmar (dañado o no es un PDF)."
 msgstr "· «{0}»: ezin izan da sinatu (hondatuta edo ez da PDF bat)."
 
@@ -15799,6 +15938,10 @@ msgstr "· «{0}»: bere egileak ez du sinatzen uzten."
 #: app/ui/main_window.py
 msgid "· «{0}»: tiene contraseña (ábrelo antes en el programa)."
 msgstr "· «{0}»: pasahitza du (ireki lehenago programan)."
+
+#: app/ui/main_window.py
+msgid "· «{0}»: ya tenía una firma, y solo la primera puede cerrar un documento. Fírmalo sin cerrarlo."
+msgstr "· «{0}»: bazuen sinadura bat, eta lehenengoak bakarrik itxi dezake dokumentu bat. Sinatu itxi gabe."
 
 #: app/ui/link_dialog.py
 msgid "¿A dónde lleva «{0}»?"

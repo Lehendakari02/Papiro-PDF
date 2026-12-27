@@ -8,7 +8,9 @@ from pyhanko.pdf_utils.reader import PdfFileReader
 
 from app.core import batch_signing, signing
 from app.core.batch_signing import (
+    ALREADY_SIGNED,
     BOTTOM_RIGHT,
+    CLOSED,
     FAILED,
     FIRST,
     LAST,
@@ -114,11 +116,11 @@ def test_stopping_or_cancelling_the_pin_stops_the_batch(documents, signer, monke
     real = signing.sign_pdf
     calls = []
 
-    def cancelled_on_the_third(source, target, *rest):
+    def cancelled_on_the_third(source, target, *rest, **more):
         calls.append(source)
         if len(calls) == 3:
             raise SigningCancelled("closed")
-        return real(source, target, *rest)
+        return real(source, target, *rest, **more)
 
     monkeypatch.setattr(batch_signing, "sign_pdf", cancelled_on_the_third)
     others = [path.with_name(f"otro {path.name}") for path in documents]
@@ -181,3 +183,21 @@ def test_a_certificate_of_windows_keeps_its_key_open_for_the_batch(documents, mo
     outcomes = sign_many(documents[:4], store_signer)
     assert [outcome.result for outcome in outcomes] == [SIGNED] * 4
     assert len(opened) == 1 and len(signed) == 4
+
+
+def test_several_documents_are_closed_and_the_signed_ones_told(sample, signer, tmp_path):
+    from app.core.save_checks import is_closed
+
+    new, signed = tmp_path / "nuevo.pdf", tmp_path / "con firma.pdf"
+    shutil.copy(sample("formulario.pdf"), new)
+    shutil.copy(sample("firmado.pdf"), signed)
+    first, second = sign_many([new, signed], signer, close=True)
+    assert first.result == SIGNED and is_closed(first.target)
+    assert second.result == ALREADY_SIGNED and second.target is None
+    (again,) = sign_many([first.target], signer)
+    assert again.result == CLOSED and again.target is None
+    assert sorted(path.name for path in tmp_path.iterdir()) == [
+        "con firma.pdf",
+        "nuevo-firmado.pdf",
+        "nuevo.pdf",
+    ]

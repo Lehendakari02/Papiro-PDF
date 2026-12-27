@@ -81,6 +81,40 @@ def is_signed(path: str | Path, password: str | None = None) -> bool:
         return False
 
 
+def is_closed(path: str | Path, password: str | None = None) -> bool:
+    """Whether a signature of the PDF allows no change after it («Firmar y
+    cerrar» and the same of other programs): then even a note or a filled
+    field, which other signatures allow, makes it invalid."""
+    import pymupdf
+
+    try:
+        with pymupdf.open(str(path), filetype="pdf") as doc:
+            if doc.needs_pass and not (password and doc.authenticate(password)):
+                return False
+            return allows_no_changes(doc) and has_signed_field(doc)
+    except Exception:  # PyMuPDF raises several unrelated error types
+        return False
+
+
+def allows_no_changes(doc) -> bool:
+    """The same, for a document already open (/Perms, ISO 32000-1, 12.8.4)."""
+    import pymupdf
+    from pymupdf import mupdf
+
+    def inside(holder, key: str):
+        return mupdf.pdf_dict_get(holder, mupdf.pdf_new_name(key))
+
+    trailer = mupdf.pdf_trailer(pymupdf._as_pdf_document(doc))
+    signature = inside(inside(inside(trailer, "Root"), "Perms"), "DocMDP")
+    references = inside(signature, "Reference")
+    for number in range(mupdf.pdf_array_len(references)):
+        reference = mupdf.pdf_array_get(references, number)
+        if mupdf.pdf_to_name(inside(reference, "TransformMethod")) == "DocMDP":
+            allowed = inside(inside(reference, "TransformParams"), "P")
+            return mupdf.pdf_to_int(allowed) == 1  # without it, 2: filling in and signing
+    return False
+
+
 def signatures_kept(path: str | Path, password: str | None = None) -> bool:
     """Whether saving the signed PDF at ``path`` adds the changes at the end
     and so keeps its signatures (see ``saving.keeps_signatures``)."""

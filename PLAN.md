@@ -3449,7 +3449,7 @@ en voz alta, medir y pasar a PowerPoint estaban descartados: los aprobó el 27/1
 | V.10 | Formularios: vaciarlos, y sacar o meter sus datos | Saco los datos de un formulario, lo vacío y los vuelvo a meter | ✅ en main; falta probarlo en el ordenador de Julen |
 | V.11 | Imagen como marca de agua, color de fondo y numeración seguida entre varios documentos | Tres PDF de un expediente salen numerados del 000001 en adelante | ⬜ |
 | V.12 | Imprimir una página grande en varias hojas (póster) | Un A2 sale en cuatro A4 con solape para pegarlas | ⬜ |
-| V.13 | Firmar con certificado y cerrar el documento a cambios | Los validadores dicen que no se permiten cambios | ⬜ |
+| V.13 | Firmar con certificado y cerrar el documento a cambios | Los validadores dicen que no se permiten cambios | ✅ en `main`; falta probarlo en el ordenador de Julen |
 | V.14 | Mover, borrar y cambiar de color las líneas y los recuadros del propio PDF | Quito una raya de un impreso y lo demás no se mueve | ✅ en main; falta probarlo en el ordenador de Julen |
 | V.15 | Vista de solo texto, desplazamiento automático y contar palabras | Leo un PDF de dos columnas con letra grande y en una sola |✅ en main; falta probarlo en el ordenador de Julen |
 | V.16 | Encadenar varias tareas en muchos archivos | Una carpeta se reconoce, se numera y se comprime de una vez | ⬜ |
@@ -3599,9 +3599,20 @@ Lo decidido de cada una:
 - **V.11**: la numeración seguida entre documentos sirve para expedientes: principio, cifras,
   texto delante y detrás. Va en «Números de página y marca de agua» y en «Muchos archivos».
 - **V.12**: en Imprimir; con solape, marcas para cortar y vista previa del reparto.
-- **V.13**: firma que certifica (DocMDP sin cambios permitidos), con pyHanko; solo si el PDF no
-  tiene ya otra firma. Decirlo con exactitud: una firma normal ya delata los cambios; esta
-  además declara que no se permite ninguno. Si costara mucho más de lo previsto, avisar a Julen.
+- **V.13** (hecho): «Firmar y cerrar», en la flecha de «Firmar con certificado» y en Archivo;
+  también una casilla en la ventana del certificado y en «Firmar varios documentos». Es la
+  firma que certifica del estándar (DocMDP con `P 1`, `signing.sign_pdf(close=True)`). Una firma
+  normal ya delata los cambios; esta, además, declara que no se permite ninguno, y así lo dicen
+  la ayuda y la casilla. Solo la primera firma de un documento puede hacerlo (norma ISO 32000).
+  La casilla nunca sale marcada sola ni se recuerda, y avisa si quedan huecos de firma para otros.
+  - Con un documento cerrado (por Papiro o por otro programa): se dice al abrirlo, no se deja
+    firmar otra vez, y guardar cambios avisa siempre, también con una nota o un campo relleno
+    (que en un PDF solo firmado se guardan sin romper nada).
+  - «Comprobar firmas» dice lo que cada firma permite, y da por no válida la que se ha
+    incumplido (también las que solo permiten rellenar, `P 2`).
+  - Fallo que ya estaba: «Comprobar firmas» decía que un PDF firmado y protegido (con
+    contraseña o solo contra cambios) estaba dañado → se leía sin abrir antes su cifrado → ahora
+    usa la contraseña con la que se abrió.
 - **V.14** (hecha): «Editar líneas y recuadros», en el menú de «Editar texto», al lado de editar
   imágenes. `core/page_shapes` lee los trazos del contenido de la página y `ui/shape_tool` los
   elige y los cambia.

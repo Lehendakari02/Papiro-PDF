@@ -15,8 +15,10 @@ from PySide6.QtWidgets import (
 from app.core.signature_check import (
     ANNOTATED,
     CHANGED,
+    FILLING_IN,
     FORM_FILLED,
     MORE_SIGNATURES,
+    NOTHING,
     UNCHANGED,
     SignatureReport,
 )
@@ -32,6 +34,10 @@ def verdict(report: SignatureReport, tr=str) -> tuple[str, str]:
         return BAD, tr("Firma rota: el documento firmado se ha cambiado")
     if report.after == CHANGED:
         return BAD, tr("El documento se ha cambiado después de esta firma")
+    if report.overstepped:
+        if report.permits == NOTHING:
+            return BAD, tr("Se ha cambiado, y esta firma lo cerró a cualquier cambio")
+        return BAD, tr("Se ha cambiado algo que esta firma no permite")
     if not report.trusted:
         return DOUBT, tr("Firma correcta, pero no se reconoce quién emitió el certificado")
     return GOOD, tr("Firma válida")
@@ -52,13 +58,21 @@ def details(report: SignatureReport, tr=str) -> list[str]:
             lines.append(tr("Fecha: {0} (la del ordenador que firmó)").format(when))
     if report.problem:
         return lines
+    if report.permits == NOTHING:
+        lines.append(tr("Cierra el documento: no permite ningún cambio ni otra firma."))
+    elif report.permits == FILLING_IN:
+        lines.append(tr("Solo permite rellenar campos y añadir firmas."))
     after = {
         UNCHANGED: tr("Nada se ha cambiado desde que se firmó."),
         MORE_SIGNATURES: tr("Después solo se añadieron otras firmas o datos de validación."),
-        FORM_FILLED: tr(
+        FORM_FILLED: tr("Después se rellenaron campos o se añadieron firmas.")
+        if report.overstepped
+        else tr(
             "Después se rellenaron campos o se añadieron firmas: está permitido y no la anula."
         ),
-        ANNOTATED: tr("Después se añadieron notas o marcas: no cambian lo firmado."),
+        ANNOTATED: tr("Después se añadieron notas o marcas.")
+        if report.overstepped
+        else tr("Después se añadieron notas o marcas: no cambian lo firmado."),
         CHANGED: tr("Después de firmar se cambió el contenido del documento."),
     }.get(report.after, "")
     if report.intact and after:

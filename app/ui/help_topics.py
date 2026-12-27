@@ -1167,6 +1167,26 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         ),
         "firma digital electrónica fnmt dnie certificado validez legal pades autofirma",
     ),
+    "sign_close": (
+        (
+            "Pulsa la flecha de «Firmar con certificado» y elige «Firmar y cerrar» (también "
+            "en el menú Archivo).",
+            "Haz clic donde quieres la firma y elige tu certificado, como siempre. La casilla "
+            "«Cerrar el documento a cambios con esta firma» ya sale marcada.",
+        ),
+        (
+            "Con cualquier firma se nota si alguien cambia el documento. Al cerrarlo, además, "
+            "queda dicho que no se permite ningún cambio: Papiro y los demás programas que "
+            "comprueban firmas darán la tuya por no válida si alguien lo rellena, lo anota o "
+            "lo firma después.",
+            "Ciérralo solo si no tiene que firmarlo nadie más. Solo puede hacerlo la primera "
+            "firma del documento.",
+            "Cerrar no es poner una contraseña: el documento se sigue abriendo, imprimiendo y "
+            "copiando igual.",
+            "El original sin cerrar no se toca si guardas el firmado como copia.",
+        ),
+        "cerrar bloquear certificar lacre definitivo última firma sin cambios docmdp",
+    ),
     "sign_many": (
         (
             "Pulsa «Firmar varios documentos» y añade los documentos.",
@@ -1174,6 +1194,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         ),
         (
             "Cada uno se guarda como «nombre-firmado.pdf»; los originales no se tocan.",
+            "Con «Cerrar los documentos a cambios con esta firma», ya no se permite cambiarlos "
+            "ni que los firme nadie más.",
             QT_TRANSLATE_NOOP(
                 "Help", "El Mac pide permiso la primera vez; con «Permitir siempre», ya no."
             )
@@ -1198,6 +1220,7 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         (
             "Se comprueba sin internet. Para la comprobación oficial, usa VALIDe.",
             "Al abrir un PDF firmado, la barra de abajo lo dice.",
+            "Si una firma cierra el documento, también se dice.",
         ),
         "validar verificar firma válida",
     ),

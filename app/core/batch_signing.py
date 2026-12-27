@@ -22,6 +22,8 @@ from typing import TYPE_CHECKING
 
 from app.core.signing_base import (
     BOX_SIZE,
+    AlreadySigned,
+    DocumentClosed,
     NotAllowed,
     PasswordProtected,
     SigningError,
@@ -47,6 +49,7 @@ MARGIN = 36.0  # points between the box and the edges of the page: half an inch
 
 # What went wrong with one document.
 SIGNED, PASSWORD, NOT_ALLOWED, FAILED = "firmado", "contraseña", "no permitido", "fallo"
+ALREADY_SIGNED, CLOSED = "ya firmado", "cerrado"
 
 
 @dataclass(frozen=True)
@@ -61,7 +64,7 @@ class Placement:
 class Outcome:
     source: Path
     target: Path | None
-    result: str  # SIGNED, PASSWORD, NOT_ALLOWED or FAILED
+    result: str  # SIGNED, PASSWORD, NOT_ALLOWED, ALREADY_SIGNED, CLOSED or FAILED
     details: str = ""
 
 
@@ -116,12 +119,14 @@ def sign_many(
     without_timestamp: Callable[[], bool] = lambda: False,
     progress: Callable[[int, Path], bool] = lambda _done, _path: True,
     passwords: dict[Path, str] | None = None,
+    close: bool = False,
 ) -> list[Outcome]:
     """Sign each document into its «-firmado» copy. ``placement`` None:
     invisible. If the timestamping server fails, ``without_timestamp()`` says
     whether to go on without it (once for the whole batch). ``progress(n,
     path)`` is told before each one and stops the batch by answering False.
     ``passwords``: those of the documents that have one (the open ones).
+    ``close``: no change is allowed in them afterwards (see ``sign_pdf``).
     Cancelling the PIN raises ``SigningCancelled``, and any other problem with
     the key its ``StoreError``, with the outcomes so far in ``outcomes``."""
     from app.core.windows_store import SigningCancelled, StoreError
@@ -138,17 +143,23 @@ def sign_many(
                     None if placement is None else visible_in(source, placement, png, password)
                 )
                 try:
-                    sign_pdf(source, target, signer, visible, timestamp_server, password)
+                    sign_pdf(
+                        source, target, signer, visible, timestamp_server, password, close=close
+                    )
                 except TimestampFailed:
                     if not without_timestamp():
                         raise
                     timestamp_server = ""
-                    sign_pdf(source, target, signer, visible, password=password)
+                    sign_pdf(source, target, signer, visible, password=password, close=close)
             except StoreError as stopped:  # SigningCancelled too
                 stopped.outcomes = outcomes
                 raise
             except PasswordProtected as error:
                 outcomes.append(Outcome(source, None, PASSWORD, str(error)))
+            except AlreadySigned as error:
+                outcomes.append(Outcome(source, None, ALREADY_SIGNED, str(error)))
+            except DocumentClosed as error:
+                outcomes.append(Outcome(source, None, CLOSED, str(error)))
             except NotAllowed as error:
                 outcomes.append(Outcome(source, None, NOT_ALLOWED, str(error)))
             except TimestampFailed as error:

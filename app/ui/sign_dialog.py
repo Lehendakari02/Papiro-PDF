@@ -5,6 +5,7 @@ from pathlib import Path
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
+    QCheckBox,
     QDialog,
     QDialogButtonBox,
     QFileDialog,
@@ -47,6 +48,16 @@ def describe_certificate(certificate: StoreCertificate, tr=str) -> str:
     return text
 
 
+def closing_explained(tr=str) -> str:
+    """What closing a document with the signature does, and when to do it."""
+    return tr(
+        "Con cualquier firma se nota si alguien cambia el documento. Al cerrarlo, además, "
+        "queda dicho que no se permite ningún cambio: si alguien lo rellena, lo anota o "
+        "añade otra firma, la tuya saldrá como no válida. Ciérralo solo si no tiene que "
+        "firmarlo nadie más. No se puede deshacer en el archivo cerrado."
+    )
+
+
 ON_A_MAC = sys.platform == "darwin"  # the Keychain instead of the store of Windows
 ON_LINUX = sys.platform.startswith("linux")  # the cards, with OpenSC (task 7.6)
 
@@ -64,6 +75,9 @@ class CertificateDialog(QDialog):
         preferred: str = "",
         last_file: str = "",
         lister=None,
+        close: bool | None = None,
+        cannot_close: str = "",
+        still_to_sign: int = 0,
     ) -> None:
         super().__init__(parent)
         self.setWindowTitle(self.tr("Firmar con certificado"))
@@ -72,6 +86,15 @@ class CertificateDialog(QDialog):
         self.problem = ""
         self.chosen = ""  # the thumbprint of the certificate of Windows chosen
         self.chosen_file = ""  # or the certificate file used
+        # ``close``: whether to propose closing the document with this
+        # signature (None: not offered here). ``cannot_close`` says why it is
+        # not possible; ``still_to_sign``, how many empty places it has left.
+        self.close_box = QCheckBox(self.tr("&Cerrar el documento a cambios con esta firma"))
+        self.close_box.setVisible(False)
+        self.close_note = QLabel()
+        self.close_note.setObjectName("dialogNote")
+        self.close_note.setWordWrap(True)
+        self._cannot_close, self._still_to_sign = cannot_close, still_to_sign
         # For the tests: the password the window would ask for (None: cancel).
         self.password_answer: str | None = None
         self.last_file = last_file if last_file and Path(last_file).is_file() else ""
@@ -122,10 +145,36 @@ class CertificateDialog(QDialog):
         layout = QVBoxLayout(self)
         layout.addWidget(self.explanation)
         layout.addWidget(self.list, 1)
+        layout.addWidget(self.close_box)
+        layout.addWidget(self.close_note)
         layout.addWidget(self.buttons)
+
+        self.close_box.setVisible(close is not None)
+        self.close_box.setEnabled(not cannot_close)
+        self.close_box.setChecked(bool(close) and not cannot_close)
+        self.close_box.toggled.connect(lambda _on: self._tell_closing())
+        self._tell_closing()
 
         self.preferred = preferred
         self._show(certificates if certificates is not None else self._read())
+
+    @property
+    def closing(self) -> bool:
+        """Whether the signature closes the document."""
+        return self.close_box.isChecked()
+
+    def _tell_closing(self) -> None:
+        """What closing means, once it is wanted (or why it cannot be)."""
+        text = self._cannot_close if not self.close_box.isHidden() else ""
+        if self.closing:
+            text = closing_explained(self.tr)
+            if self._still_to_sign:
+                text += " " + self.tr(
+                    "Ojo: le quedan huecos de firma sin firmar ({0}). Si los tienen que firmar "
+                    "otras personas, no lo cierres todavía."
+                ).format(self._still_to_sign)
+        self.close_note.setText(text)
+        self.close_note.setVisible(bool(text))
 
     def _read(self) -> list[StoreCertificate]:
         if self._lister is None:
