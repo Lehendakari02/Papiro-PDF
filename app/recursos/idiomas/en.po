@@ -335,6 +335,10 @@ msgstr "Sa&ve:"
 msgid "&Guardar…"
 msgstr "&Save…"
 
+#: app/ui/rotate_dialog.py
+msgid "&Hacia dónde:"
+msgstr "&Which way:"
+
 #: app/ui/main_window.py
 msgid "&Herramientas"
 msgstr "&Tools"
@@ -826,6 +830,7 @@ msgstr "There is no free room at that height on every page. Try another place on
 #: app/ui/field_dialog.py
 #: app/ui/margin_dialog.py
 #: app/ui/page_marks_dialog.py
+#: app/ui/rotate_dialog.py
 msgid "A la derecha"
 msgstr "On the right"
 
@@ -844,6 +849,7 @@ msgstr "On the right you see how each page will look. If the numbers fall on som
 #: app/ui/field_dialog.py
 #: app/ui/margin_dialog.py
 #: app/ui/page_marks_dialog.py
+#: app/ui/rotate_dialog.py
 msgid "A la izquierda"
 msgstr "On the left"
 
@@ -1321,8 +1327,8 @@ msgid "Ahí hay letras de otras líneas encima: no se ha cambiado nada para no e
 msgstr "There are letters of other lines over it there: nothing has been changed so as not to spoil them."
 
 #: app/ui/main_window.py
-msgid "Ahí no hay texto. Para escribir algo nuevo, usa «Cuadro de texto»."
-msgstr "There is no text there. To write something new, use “Text box”."
+msgid "Ahí no hay texto. Doble clic para escribir algo nuevo."
+msgstr "There is no text there. Double-click to write something new."
 
 #: app/ui/help_topics.py
 msgid "Ajusta el programa a tu vista y a tu pantalla."
@@ -1441,6 +1447,10 @@ msgstr "At the end it tells you how many it has done and shows one by one those 
 #: app/ui/help_topics.py
 msgid "Al terminar una palabra mal escrita, sale subrayada en rojo."
 msgstr "When you finish a misspelled word, it gets a red underline."
+
+#: app/ui/help_topics.py
+msgid "Al tirar de una esquina no se deforma; con Mayús, sí. Al arrastrarla con Mayús va recta. No se sale de la página: se para en el borde."
+msgstr "Pulling a corner does not distort it; with Shift, it does. Dragged with Shift, it goes straight. It does not leave the page: it stops at the edge."
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -2203,6 +2213,7 @@ msgid "Borrador"
 msgstr "Eraser"
 
 #: app/ui/conversation_panel.py
+#: app/ui/image_tool.py
 #: app/ui/measure_panel.py
 #: app/ui/note_panel.py
 #: app/ui/picked_bar.py
@@ -2475,6 +2486,7 @@ msgstr "Cop&ying its text and pictures"
 
 #: app/ui/crop_dialog.py
 #: app/ui/print_dialog.py
+#: app/ui/rotate_dialog.py
 msgid "C&uáles:"
 msgstr "W&hich:"
 
@@ -3719,6 +3731,7 @@ msgstr "Copy the annotation"
 msgid "Copiar la dirección"
 msgstr "Copy the address"
 
+#: app/ui/image_tool.py
 #: app/ui/pdf_view.py
 msgid "Copiar la imagen"
 msgstr "Copy the picture"
@@ -5233,10 +5246,6 @@ msgid "El texto completo de cada licencia"
 msgstr "The full text of each licence"
 
 #: app/ui/main_window.py
-msgid "El texto de esta página está girado: selecciona las palabras que quieras cambiar y pulsa «Editar texto»."
-msgstr "The text on this page is turned: select the words you want to change and press “Edit text”."
-
-#: app/ui/main_window.py
 msgid "El texto elegido ya no está ahí: vuelve a seleccionarlo."
 msgstr "The chosen text is no longer there: select it again."
 
@@ -5582,10 +5591,6 @@ msgid "Elige «Capas» (en la flecha de «Miniaturas», en Leer, o en el menú V
 msgstr "Choose “Layers” (in the arrow of “Thumbnails”, in Read, or in the View menu). The list opens on the left."
 
 #: app/ui/help_topics.py
-msgid "Elige «Editar imágenes»: cada imagen del documento sale con un marco."
-msgstr "Choose “Edit images”: each image of the document gets a frame."
-
-#: app/ui/help_topics.py
 msgid "Elige «Intercalar caras escaneadas» y pulsa «Ordenar»: quedan delante, detrás, delante, detrás…"
 msgstr "Choose “Interleave scanned sides” and press “Arrange”: they end up front, back, front, back…"
 
@@ -5736,8 +5741,8 @@ msgid "En esta página no hay líneas ni recuadros que se puedan cambiar. Los de
 msgstr "There are no lines or boxes to change on this page. The ones on a scanned page are part of the picture."
 
 #: app/ui/main_window.py
-msgid "En esta página no hay texto que editar. Para escribir algo nuevo, usa «Cuadro de texto»."
-msgstr "There is no text to edit on this page. To write something new, use “Text box”."
+msgid "En esta página no hay texto que editar. Doble clic para escribir algo nuevo."
+msgstr "There is no text to edit on this page. Double-click to write something new."
 
 #: app/ui/form_data_work.py
 msgid "En este formulario no hay campos para: {0}."
@@ -5808,6 +5813,10 @@ msgid "En las páginas escaneadas hay que reconocer antes el texto."
 msgstr "On scanned pages, the text has to be recognized first."
 
 #: app/ui/help_topics.py
+msgid "En las páginas giradas funciona igual. El texto que sube o baja por un lado de la página se escribe en un recuadro aparte; el inclinado, como una marca de agua en diagonal, no se puede editar."
+msgstr "It works the same on rotated pages. Text that goes up or down one side of the page is written in a separate box; slanted text, such as a diagonal watermark, cannot be edited."
+
+#: app/ui/help_topics.py
 msgid "En Linux, el DNIe y otras tarjetas se leen con OpenSC (el paquete «opensc»): mete la tarjeta y pulsa «Actualizar» en la ventana del certificado. Si tu certificado está en Firefox o en Chrome, expórtalo desde allí como copia de seguridad (.p12)."
 msgstr "On Linux, the DNIe and other cards are read with OpenSC (the “opensc” package): put the card in and press “Update” in the certificate window. If your certificate is in Firefox or Chrome, export it from there as a backup (.p12)."
 
@@ -5830,6 +5839,10 @@ msgstr "On a Mac: System Settings → Accessibility → the part about content r
 #: app/ui/print_dialog.py
 msgid "En orden &inverso"
 msgstr "In &reverse order"
+
+#: app/ui/help_topics.py
+msgid "En Organizar, abre el menú de «Editar texto» y elige «Editar imágenes»: cada imagen del documento sale con un marco."
+msgstr "In Organize, open the “Edit text” menu and choose “Edit images”: each picture of the document shows a frame."
 
 #: app/ui/help_topics.py
 msgid "En Organizar, abre el menú de «Editar texto» y elige «Editar líneas y recuadros»."
@@ -6565,8 +6578,8 @@ msgid "Ese PDF es una copia: para conservarlo con tus cambios, «Guardar» o «G
 msgstr "That PDF is a copy: to keep it with your changes, “Save” or “Save as” saves it next to the original, with the same name and “.pdf”."
 
 #: app/ui/main_window.py
-msgid "Ese texto está inclinado o en vertical: no se puede editar."
-msgstr "That text is slanted or vertical: it cannot be edited."
+msgid "Ese texto está inclinado: no se puede editar. Puedes taparlo y escribir encima."
+msgstr "That text is slanted: it cannot be edited. You can cover it and write over it."
 
 #: app/ui/main_window.py
 msgid "Ese texto no está en el documento: no se ha cambiado nada."
@@ -7372,8 +7385,8 @@ msgid "fosforito rotulador marcar amarillo comentar comentario opinar apuntar al
 msgstr "highlighter marker mark yellow comment remark annotate write beside"
 
 #: app/ui/help_topics.py
-msgid "foto logo mover quitar sustituir"
-msgstr "photo logo move remove replace"
+msgid "foto logo mover quitar sustituir girar voltear recortar delante detrás copiar guardar"
+msgstr "photo logo picture move remove replace rotate flip crop front back copy save"
 
 #: app/ui/photo_scan_dialog.py
 msgid "Foto sin retocar"
@@ -7415,6 +7428,11 @@ msgstr "Galician"
 msgid "General"
 msgstr "General"
 
+#: app/ui/pdf_view.py
+#: app/ui/rotate_dialog.py
+msgid "Girar"
+msgstr "Rotate"
+
 #: app/ui/main_window.py
 #: app/ui/side_panel.py
 msgid "Girar 180°"
@@ -7428,11 +7446,13 @@ msgstr "Rotate &right"
 msgid "Girar a la &izquierda"
 msgstr "Rotate &left"
 
+#: app/ui/image_tool.py
 #: app/ui/main_window.py
 #: app/ui/side_panel.py
 msgid "Girar a la derecha"
 msgstr "Rotate right"
 
+#: app/ui/image_tool.py
 #: app/ui/main_window.py
 #: app/ui/side_panel.py
 msgid "Girar a la izquierda"
@@ -7447,6 +7467,14 @@ msgstr "rotate turn over"
 msgid "Girar las páginas para leerlas del derecho (no cambia el archivo)"
 msgstr "Rotate the pages to read them the right way up (it does not change the file)"
 
+#: app/ui/rotate_dialog.py
+msgid "Girar otras páginas"
+msgstr "Rotate other pages"
+
+#: app/ui/main_window.py
+msgid "Girar otras páginas (un tramo, pares, impares)…"
+msgstr "Rotate other pages (a range, even, odd)…"
+
 #: app/ui/everyday.py
 msgid "girar página; girar pdf; poner en horizontal; poner en vertical; dar la vuelta"
 msgstr "turn page; rotate page; rotate pdf; make landscape; make portrait; turn around"
@@ -7459,6 +7487,10 @@ msgstr "Rotate pages"
 #: app/ui/main_window.py
 msgid "Girar todas las páginas a la derecha"
 msgstr "Rotate all pages right"
+
+#: app/ui/pdf_view.py
+msgid "Girar un cuarto de vuelta a la derecha"
+msgstr "Rotate a quarter turn to the right"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -7774,6 +7806,7 @@ msgstr "Save the copy without password as"
 msgid "Guardar la imagen"
 msgstr "Save the picture"
 
+#: app/ui/image_tool.py
 #: app/ui/pdf_view.py
 msgid "Guardar la imagen…"
 msgstr "Save the picture…"
@@ -8057,8 +8090,8 @@ msgid "Haz clic en una forma ya puesta y pulsa «Aspecto» para cambiarle el gro
 msgstr "Click a shape already placed and press “Look” to change its thickness, its fill or its line. “Make the next ones like this” leaves the tool set just like it."
 
 #: app/ui/main_window.py
-msgid "Haz clic en una imagen para elegirla: arrástrala, tira de una esquina, Supr la quita y el botón derecho la sustituye (Esc: dejarlo)."
-msgstr "Click an image to choose it: drag it, pull a corner, Delete removes it and the right button replaces it (Esc: leave it)."
+msgid "Haz clic en una imagen para elegirla: arrástrala, tira de una esquina o usa su barra para girarla, recortarla o sustituirla (Esc: dejarlo)."
+msgstr "Click a picture to pick it: drag it, pull a corner or use its bar to rotate, crop or replace it (Esc: leave)."
 
 #: app/ui/main_window.py
 msgid "Haz clic en una línea o un recuadro del documento. Doble clic: todo lo que está unido, como una tabla (Esc: dejarlo)."
@@ -8069,8 +8102,8 @@ msgid "Haz clic en una línea, un recuadro o un fondo de color del documento."
 msgstr "Click a line, a box or a coloured background of the document."
 
 #: app/ui/help_topics.py
-msgid "Haz clic en una para elegirla. Arrástrala para moverla, o tira de una esquina para hacerla más grande o más pequeña (con Mayús, sin guardar la proporción). No se sale de la página: se para en el borde."
-msgstr "Click one to choose it. Drag it to move it, or pull a corner to make it bigger or smaller (with Shift, without keeping the proportions). It does not go off the page: it stops at the edge."
+msgid "Haz clic en una para elegirla. Arrástrala para moverla, o tira de una esquina para hacerla más grande o más pequeña."
+msgstr "Click one to pick it. Drag it to move it, or pull a corner to make it bigger or smaller."
 
 #: app/ui/help_topics.py
 msgid "Haz clic en uno y escribe directamente en la página: cambia, añade o borra lo que quieras."
@@ -8595,6 +8628,10 @@ msgid "La barra espaciadora lo para y lo pone en marcha otra vez."
 msgstr "The space bar stops it and starts it again."
 
 #: app/ui/help_topics.py
+msgid "La barra que sale encima la sustituye por otra, la gira, le da la vuelta, la recorta, la pone delante o detrás de lo demás, la copia, la guarda en un archivo o la borra."
+msgstr "The bar that shows above it replaces it with another, rotates it, flips it, crops it, puts it in front of or behind the rest, copies it, saves it as a file or deletes it."
+
+#: app/ui/help_topics.py
 msgid "La caja se ajusta a las líneas: una letra tapada a medias se tapa entera, y una línea que la caja solo roza se queda como estaba."
 msgstr "The box fits the lines: a letter half covered is covered whole, and a line the box only brushes stays as it was."
 
@@ -8711,8 +8748,12 @@ msgid "La imagen de la marca de agua («{0}») ya no está donde estaba: pulsa �
 msgstr "The picture of the watermark (“{0}”) is no longer where it was: press “Choose…”."
 
 #: app/ui/help_topics.py
-msgid "La imagen sale en la página que ves: arrástrala a su sitio y tira de una esquina para cambiar el tamaño."
-msgstr "The picture appears on the page you are looking at: drag it into place and pull a corner to change its size."
+msgid "La imagen nueva se pone derecha y del mismo tamaño, sin deformarse."
+msgstr "The new picture is put upright and the same size, without distortion."
+
+#: app/ui/help_topics.py
+msgid "La imagen sale en la página que ves: arrástrala a su sitio y tira de una esquina para cambiar el tamaño. «Girar» le da un cuarto de vuelta."
+msgstr "The picture appears on the page you are viewing: drag it to its place and pull a corner to change its size. “Rotate” gives it a quarter turn."
 
 #: app/ui/page_marks_dialog.py
 msgid "la imagen «{0}»"
@@ -8945,8 +8986,8 @@ msgid "las fechas en que se creó y se cambió"
 msgstr "the dates it was created and changed"
 
 #: app/ui/help_topics.py
-msgid "Las flechas la mueven poco a poco (con Mayús, más). Esc o el botón otra vez dejan la herramienta."
-msgstr "The arrows move it little by little (with Shift, more). Esc or the button again leave the tool."
+msgid "Las flechas la mueven poco a poco (con Mayús, más) y Supr la quita. Esc o el botón otra vez dejan la herramienta. El botón derecho ofrece lo mismo que la barra."
+msgstr "The arrow keys move it little by little (with Shift, more) and Delete removes it. Esc or the button again leave the tool. The right button offers the same as the bar."
 
 #: app/ui/help_topics.py
 msgid "Las formas que añades tú en Anotar no son de aquí: se cambian con un clic en ellas. Las líneas de una página escaneada son parte de la foto."
@@ -9079,6 +9120,10 @@ msgstr "Abbreviations in capitals (BOE, DNI) and what has numbers are not marked
 #: app/ui/keys_tab.py
 msgid "Las teclas sin Ctrl ni Alt solo valen con el documento delante: en el buscador o escribiendo un texto, una letra sigue siendo una letra. Quien pulse teclas sin querer puede quitarlas aquí."
 msgstr "Keys without Ctrl or Alt only work with the document in front: in the finder or when typing a text, a letter is still a letter. Whoever presses keys by accident can remove them here."
+
+#: app/ui/help_topics.py
+msgid "Las viñetas y los números salen como listas de Word: al añadir una línea se numera sola. Un aviso en un recuadro de color o la columna de color de un currículum salen como una tabla sin líneas, con su texto para editar."
+msgstr "Bullets and numbers come out as Word lists: add a line and it numbers itself. A notice in a coloured box, or the coloured column of a CV, comes out as a table without lines, with its text ready to edit."
 
 #: app/ui/help_topics.py
 msgid "Las voces son las de tu ordenador: el texto no sale de él y no hace falta internet."
@@ -9396,6 +9441,10 @@ msgstr "It has 1 table."
 #: app/ui/main_window.py
 msgid "Lleva {0} tablas, cada una en su hoja."
 msgstr "It has {0} tables, each on its own sheet."
+
+#: app/ui/image_tool.py
+msgid "Llevar detrás de todo"
+msgstr "Send behind everything"
 
 #: app/ui/settings_dialog.py
 msgid "Lo averigua solo, página a página"
@@ -9834,6 +9883,10 @@ msgstr "Margin left around what is printed"
 msgid "Matemáticas"
 msgstr "Maths"
 
+#: app/ui/rotate_dialog.py
+msgid "Media vuelta (180°)"
+msgstr "Half a turn (180°)"
+
 #: app/ui/page_marks_dialog.py
 msgid "Mediana"
 msgstr "Medium"
@@ -9934,8 +9987,8 @@ msgid "Mete una hoja de rayas o cuadriculada entre páginas para hacer esquemas.
 msgstr "Put a lined or squared sheet between pages to make diagrams."
 
 #: app/ui/help_topics.py
-msgid "meter colocar pantallazo fotografía escudo plano mapa portapapeles"
-msgstr "place position screen capture snapshot crest plan map clipboard"
+msgid "meter colocar girar rotar pantallazo fotografía escudo plano mapa portapapeles"
+msgstr "insert place rotate turn screenshot photo crest plan map clipboard"
 
 #: app/ui/everyday.py
 msgid "meter datos en el formulario; importar datos; rellenar desde un archivo; rellenar con otro formulario; abrir fdf; abrir xfdf; importar fdf; importar xfdf"
@@ -10321,6 +10374,10 @@ msgstr "Company tax numbers (CIF)"
 #: app/ui/page_marks_dialog.py
 msgid "Ninguna"
 msgstr "None"
+
+#: app/ui/rotate_dialog.py
+msgid "Ninguna página cumple lo que has pedido."
+msgstr "No page matches what you asked for."
 
 #: app/ui/form_data_work.py
 msgid "Ningún dato es de este formulario"
@@ -11630,6 +11687,10 @@ msgid "Para enderezar fotos de papeles, usa antes «De foto a PDF»."
 msgstr "To straighten photos of papers, use “Photo to PDF” first."
 
 #: app/ui/help_topics.py
+msgid "Para escribir algo nuevo, doble clic donde no haya nada: también en una casilla vacía. Sale con la letra del texto de al lado."
+msgstr "To write something new, double-click where there is nothing: also in an empty cell. It comes out with the font of the text next to it."
+
+#: app/ui/help_topics.py
 msgid "Para escribir m² o H₂O, selecciona el 2 y pulsa «x²» (arriba) o «x₂» (abajo). Otra vez el mismo botón lo devuelve a su sitio."
 msgstr "To write m² or H₂O, select the 2 and press “x²” (above) or “x₂” (below). The same button again puts it back in its place."
 
@@ -11718,8 +11779,8 @@ msgid "Para quitar esa protección, pulsa «Contraseña» y escribe la del autor
 msgstr "To take that protection off, press “Password” and type the author's."
 
 #: app/ui/help_topics.py
-msgid "Para quitarla, pulsa Supr. Para poner otra en su lugar, clic derecho y «Sustituir la imagen…»: la nueva se pone derecha y del mismo tamaño, sin deformarse."
-msgstr "To remove it, press Delete. To put another one in its place, right-click and “Replace the image…”: the new one goes straight and the same size, without being distorted."
+msgid "Para recortarla, pulsa «Recortar», arrastra los puntos del marco hasta dejar dentro lo que quieres que se vea y pulsa Intro (Esc: dejarla como estaba)."
+msgstr "To crop it, press “Crop”, drag the points of the frame until it holds what you want to be seen and press Enter (Esc: leave it as it was)."
 
 #: app/ui/help_topics.py
 msgid "Para tapar también un nombre o una dirección, escríbelo en la casilla de arriba."
@@ -12219,6 +12280,10 @@ msgstr "Put an entry number (one more each time)"
 msgid "Poner o cambiar la escala: escribiéndola o midiendo algo conocido"
 msgstr "Set or change the scale: by writing it or by measuring something known"
 
+#: app/ui/image_tool.py
+msgid "Poner otra imagen en su lugar, sin deformarla"
+msgstr "Put another picture in its place, without distorting it"
+
 #: app/ui/everyday.py
 msgid "poner sello; poner tic; marcar casilla; poner visto bueno; sello de pagado"
 msgstr "add stamp; put a stamp; add tick; add check mark; approved stamp; paid stamp"
@@ -12514,6 +12579,10 @@ msgstr "Document properties"
 #: app/ui/features.py
 msgid "Prote&ger y enviar"
 msgstr "Protect an&d send"
+
+#: app/ui/features.py
+msgid "Proteger"
+msgstr "Protect"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -13109,6 +13178,10 @@ msgstr "Pages to recognize again"
 msgid "Páginas que se exportan"
 msgstr "Pages exported"
 
+#: app/ui/rotate_dialog.py
+msgid "Páginas que se giran: {0}"
+msgstr "Pages to rotate: {0}"
+
 #: app/ui/print_dialog.py
 msgid "Páginas que se imprimen"
 msgstr "Pages printed"
@@ -13396,14 +13469,14 @@ msgid "Quitar este párrafo"
 msgstr "Remove this paragraph"
 
 #: app/ui/everyday.py
-msgid "quitar imagen; borrar imagen; borrar foto; cambiar imagen; mover imagen; mover foto; quitar logo; editar pdf"
-msgstr "remove image; delete image; delete photo; change image; replace image; move image; move photo; remove logo; edit pdf"
+msgid "quitar imagen; borrar imagen; borrar foto; cambiar imagen; mover imagen; mover foto; quitar logo; girar imagen; voltear imagen; recortar imagen; recortar foto; traer al frente; enviar al fondo; editar pdf"
+msgstr "remove picture; delete image; delete photo; change picture; move image; move photo; remove logo; rotate image; flip image; crop image; crop photo; bring to front; send to back; edit pdf"
 
 #: app/ui/pdf_view.py
 msgid "Quitar la flecha y el recuadro"
 msgstr "Remove the arrow and the box"
 
-#: app/ui/pdf_view.py
+#: app/ui/image_tool.py
 msgid "Quitar la imagen"
 msgstr "Remove the image"
 
@@ -13492,6 +13565,10 @@ msgstr "Remove a stamp"
 #: app/ui/everyday.py
 msgid "quitar una línea; borrar una raya; borrar una línea; quitar un recuadro; borrar un cuadro; mover una línea; quitar una tabla; borrar los bordes; cambiar el color de una tabla; cambiar el color de fondo; hacer una línea más gruesa; alargar una línea"
 msgstr "remove a line; delete a rule; delete a line; remove a box; delete a box; move a line; remove a table; delete the borders; change the colour of a table; change the background colour; make a line thicker; make a line longer"
+
+#: app/ui/image_tool.py
+msgid "Quitarla de la página (Supr)"
+msgstr "Remove it from the page (Delete)"
 
 #: app/ui/conversation_panel.py
 msgid "Quitarla de la página, con sus respuestas"
@@ -13661,6 +13738,10 @@ msgstr "Cropping…"
 msgid "Recortar"
 msgstr "Crop"
 
+#: app/ui/image_tool.py
+msgid "Recortar la imagen"
+msgstr "Crop the picture"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "recortar márgenes bordes cortar cuadro escaneo blanco negro zona visible"
@@ -13671,6 +13752,10 @@ msgstr "crop margins edges cut box scan white black visible area"
 #: app/ui/help_topics.py
 msgid "Recortar páginas"
 msgstr "Crop pages"
+
+#: app/ui/image_tool.py
+msgid "Recortar: elegir qué parte de la imagen se ve"
+msgstr "Crop: choose which part of the picture is seen"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -15168,11 +15253,13 @@ msgstr "Only the backs"
 
 #: app/ui/crop_dialog.py
 #: app/ui/print_dialog.py
+#: app/ui/rotate_dialog.py
 msgid "Solo las impares (1, 3, 5…)"
 msgstr "Only the odd ones (1, 3, 5…)"
 
 #: app/ui/crop_dialog.py
 #: app/ui/print_dialog.py
+#: app/ui/rotate_dialog.py
 msgid "Solo las pares (2, 4, 6…)"
 msgstr "Only the even ones (2, 4, 6…)"
 
@@ -15292,7 +15379,7 @@ msgstr "Delete deletes it; Ctrl+C, Ctrl+V and Ctrl+D copy, paste and duplicate i
 msgid "Sustituir"
 msgstr "Replace"
 
-#: app/ui/pdf_view.py
+#: app/ui/image_tool.py
 msgid "Sustituir la imagen…"
 msgstr "Replace the image…"
 
@@ -15301,6 +15388,10 @@ msgstr "Replace the image…"
 #: app/ui/organize_dialogs.py
 msgid "Sustituir páginas"
 msgstr "Replace pages"
+
+#: app/ui/image_tool.py
+msgid "Sustituir…"
+msgstr "Replace…"
 
 #: app/ui/properties_dialog.py
 msgid "Sí"
@@ -15556,6 +15647,10 @@ msgstr "Redacting…"
 #: app/ui/main_window.py
 msgid "Tapar datos"
 msgstr "Redact"
+
+#: app/ui/features.py
+msgid "Tapar datos, poner contraseña y preparar el documento para enviarlo"
+msgstr "Cover data, set a password and prepare the document to send it"
 
 #: app/ui/everyday.py
 msgid "tapar dni; tachar dni; tachar datos; borrar datos; ocultar datos; ocultar texto; tapar texto; tapar nombre; poner negro; censurar pdf; típex; blanquear; anonimizar; protección de datos"
@@ -15821,6 +15916,7 @@ msgstr "Font"
 
 #: app/ui/crop_dialog.py
 #: app/ui/print_dialog.py
+#: app/ui/rotate_dialog.py
 msgid "Todas"
 msgstr "All"
 
@@ -15989,6 +16085,10 @@ msgstr "translate pdf; translate to english; translate from spanish; into anothe
 #: app/ui/help_topics.py
 msgid "Traer datos"
 msgstr "Bring in data"
+
+#: app/ui/image_tool.py
+msgid "Traer delante de todo"
+msgstr "Bring in front of everything"
 
 #: app/ui/help_topics.py
 msgid "Tras un apagón o un cierre inesperado"
@@ -16276,6 +16376,10 @@ msgstr "A plain sheet"
 #: app/ui/page_marks_dialog.py
 msgid "Una ima&gen (un logotipo)"
 msgstr "A pict&ure (a logo)"
+
+#: app/ui/help_topics.py
+msgid "Una imagen recortada no pierde lo que se tapa: pulsa «Recortar» otra vez y estira el marco. Si no debe verlo nadie, cúbrelo con «Tapar datos» antes de recortar."
+msgstr "A cropped picture does not lose what is hidden: press “Crop” again and stretch the frame. If nobody should see it, cover it with “Redact” before cropping."
 
 #: app/ui/form_bar.py
 msgid "Una lista a la vista para elegir"
@@ -16603,6 +16707,10 @@ msgstr "see signature; valid signature; is it signed; who signed; validate signa
 msgid "Ver la página o lo seleccionado en otro idioma, al lado; se traduce en tu ordenador, sin enviar el texto a internet"
 msgstr "See the page or the selection in another language, alongside; it is translated on your computer, without sending the text to the Internet"
 
+#: app/ui/main_window.py
+msgid "Ver las capas"
+msgstr "See the layers"
+
 #: app/ui/tool_strip.py
 msgid "Ver las herramientas de la izquierda"
 msgstr "See the tools on the left"
@@ -16799,6 +16907,14 @@ msgstr "Visible, on the last page"
 #: app/ui/settings_dialog.py
 msgid "Visible: un recuadro con el nombre y la fecha, donde hagas clic"
 msgstr "Visible: a box with the name and the date, where you click"
+
+#: app/ui/image_tool.py
+msgid "Voltear: lo de arriba, abajo"
+msgstr "Flip: top to bottom"
+
+#: app/ui/image_tool.py
+msgid "Voltear: lo de la izquierda, a la derecha"
+msgstr "Flip: left to right"
 
 #: app/ui/main_window.py
 msgid "Volver"
@@ -17510,6 +17626,10 @@ msgstr "“Scan” turns all the sheets in the feeder into a PDF that can be sea
 #: app/ui/help_topics.py
 msgid "«Folleto» pone dos páginas por cara en el orden justo: dobla las hojas por la mitad, grápalas y se leen como un libro. Se imprime por las dos caras; si tu impresora no puede, elige en «Cuáles» «Solo las caras de delante», da la vuelta al montón de hojas y luego «Solo las de detrás»."
 msgstr "“Booklet” puts two pages per side in the right order: fold the sheets in half, staple them and they read like a book. It is printed on both sides; if your printer cannot, choose “Only the fronts” in “Which”, turn the pile of sheets over and then “Only the backs”."
+
+#: app/ui/help_topics.py
+msgid "«Girar otras páginas» gira un tramo, o solo las pares o las impares: va bien para un montón escaneado por las dos caras."
+msgstr "“Rotate other pages” rotates a range, or only the even or the odd ones: handy for a pile scanned on both sides."
 
 #: app/ui/many_files_dialog.py
 msgid "«Guardar como PDF/A» tiene que ir después de los otros cambios: si no, lo que se hace luego lo estropea."

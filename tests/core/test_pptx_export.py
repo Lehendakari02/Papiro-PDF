@@ -191,6 +191,22 @@ def test_a_turned_page_is_a_slide_as_it_is_seen():
     assert reds == [True, False] or reds == [False, True], "the photo, not the paper beside it"
 
 
+def test_texts_close_to_each_other_in_two_cells_of_a_table():
+    doc = pymupdf.open()
+    page = doc.new_page()
+    xs, ys = [72, 104, 260], [100, 122, 144]
+    for x in xs:
+        page.draw_line((x, ys[0]), (x, ys[-1]))
+    for y in ys:
+        page.draw_line((xs[0], y), (xs[-1], y))
+    page.insert_text((75, 115), "Año  Curso", fontsize=12)
+    page.insert_text((75, 137), "2016  Grado superior", fontsize=12)
+    slide = read_slide(doc, 0, _Pictures())
+    (table,) = _of(slide, Table)
+    texts = [" ".join(para.text for para in cell.items) for cell in table.cells]
+    assert texts == ["Año", "Curso", "2016", "Grado superior"]
+
+
 def test_too_many_drawings_go_together_behind_the_text(tmp_path):
     doc = pymupdf.open()
     page = doc.new_page(width=960, height=540)

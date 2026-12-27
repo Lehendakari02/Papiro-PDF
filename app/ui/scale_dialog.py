@@ -89,6 +89,8 @@ class ScaleDialog(QDialog):
         row.addWidget(self.written_button)
         self.ratio_box = QComboBox()
         self.ratio_box.setEditable(True)
+        # Without it: Intro would choose the first one of the list, not what is written.
+        self.ratio_box.setCompleter(None)
         self.ratio_box.addItems(USUAL)
         self.ratio_box.setAccessibleName(self.tr("Escala, por ejemplo 1:50"))
         self.ratio_box.setMinimumWidth(120)

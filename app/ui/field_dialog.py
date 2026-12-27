@@ -69,6 +69,7 @@ class FieldDialog(QDialog):
 
         self.name_box = QComboBox()
         self.name_box.setEditable(True)
+        self.name_box.setCompleter(None)  # what is written is what counts
         self.name_box.setInsertPolicy(QComboBox.InsertPolicy.NoInsert)
         self.name_box.setAccessibleName(self.tr("Nombre del campo"))
         self.name_box.setEditText(spec.name)

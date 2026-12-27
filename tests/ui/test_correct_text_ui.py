@@ -88,7 +88,7 @@ def test_a_text_too_long_says_so_and_changes_nothing(window, opened, wait_until)
     assert not view.modified
 
 
-def test_turned_text_is_changed_in_the_window(window, tmp_path, wait_until):
+def test_turned_text_is_changed_in_the_panel(window, tmp_path, wait_until):
     path = tmp_path / "girado.pdf"
     with pymupdf.open() as doc:
         page = doc.new_page(width=400, height=300)
@@ -99,8 +99,11 @@ def test_turned_text_is_changed_in_the_window(window, tmp_path, wait_until):
     view = window.pdf_view
     wait_until(lambda: 0 in view._texts)
     select_word(view, "girado")
-    window.correct_text_answer = "vertical"
     window.feature_actions["edit_text"].trigger()
+    wait_until(lambda: view.note_panel is not None)
+    assert view.note_panel.edit.toPlainText() == "Un texto girado"
+    view.note_panel.edit.setPlainText("Un texto vertical")
+    view.note_panel.save()
     wait_until(lambda: view.modified)
     settle(view, wait_until)
     assert "Texto cambiado" in window.statusBar().currentMessage()

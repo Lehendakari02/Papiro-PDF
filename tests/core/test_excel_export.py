@@ -100,6 +100,7 @@ def test_what_is_a_number_or_a_date_is_written_as_such(text, habits, value, shap
     "text",
     [
         "0012",  # a code
+        "600 123 456",  # a phone
         "1.1.2",  # a section
         "12345678Z",
         "ES91 2100 0418 4502 0005 1332",
@@ -159,6 +160,27 @@ def test_a_table_with_lines(book):
     assert sheet["A1"].font.bold and sheet["A1"].fill.start_color.rgb.endswith("CCE5FF")
     assert sheet["C2"].number_format == '#,##0.00 "€"' and sheet["C2"].border.left.style == "thin"
     assert sheet.freeze_panes == "A2"
+
+
+def test_texts_close_to_each_other_in_two_cells(book):
+    """A web page writes them so close that they were one text in one cell,
+    and draws only the lines under the rows."""
+
+    def draw(doc):
+        page = doc[0]
+        xs, ys = [72, 141, 175, 254], [240, 260, 280, 300]
+        for y in ys:
+            for a, b in zip(xs, xs[1:], strict=False):
+                page.draw_rect((a, y - 0.5, b, y), color=None, fill=(0.7, 0.7, 0.7))
+        for y, text in zip(
+            ys, ("Partida      Antes   Ahora", "Suministros 1.100 1.420"), strict=False
+        ):
+            page.insert_text((76, y + 14), text, fontsize=12)
+        page.insert_text((76, 294), "Luz", fontsize=12)
+
+    ((_head, supplies, light),) = book(draw)
+    assert supplies == ["Suministros", 1100, 1420]
+    assert light == ["Luz", None, None]
 
 
 def test_cells_that_were_joined_are_joined(book):

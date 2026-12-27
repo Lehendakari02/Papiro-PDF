@@ -3454,7 +3454,7 @@ en voz alta, medir y pasar a PowerPoint estaban descartados: los aprobó el 27/1
 | V.15 | Vista de solo texto, desplazamiento automático y contar palabras | Leo un PDF de dos columnas con letra grande y en una sola |✅ en main; falta probarlo en el ordenador de Julen |
 | V.16 | Encadenar varias tareas en muchos archivos | Una carpeta se reconoce, se numera y se comprime de una vez | ✅ en main; falta probarlo en el ordenador de Julen |
 | V.17 | Editar el texto de una página escaneada, imitando su letra (Acrobat Pro y FineReader lo hacen). Julen dijo que sí si sale bien; si solo sale a medias, contárselo antes | Cambio una palabra en una página escaneada y no se nota el remiendo | ✅ en main; falta probarlo en el ordenador de Julen |
-| V.18 | Auditoría completa del programa, justo antes de la Release (pedida por Julen el 27/12/2026), en un hilo propio cuando estén hechas las de arriba. Mira que todo funcione bien y, además, la interfaz de cada modo: ninguna función escondida ni en un solo sitio, todo a la vista y cómodo. Si con tantas funciones hace falta cambiar la interfaz, se cambia. Y las **interacciones**, como lo haría una persona trabajando: escribir un texto, moverlo, seleccionarlo, volver a editarlo, deshacer, cambiar de herramienta, girar la página, guardar y volver a abrir, con cada cosa que se pone en un PDF. Lo que esté hecho de forma básica se mejora | Cada función se ha probado y se encuentra sin ayuda en su modo, y lo que ha salido está arreglado | ⬜ |
+| V.18 | Auditoría completa del programa, justo antes de la Release (pedida por Julen el 27/12/2026), en un hilo propio cuando estén hechas las de arriba. Mira que todo funcione bien y, además, la interfaz de cada modo: ninguna función escondida ni en un solo sitio, todo a la vista y cómodo. Si con tantas funciones hace falta cambiar la interfaz, se cambia. Y las **interacciones**, como lo haría una persona trabajando: escribir un texto, moverlo, seleccionarlo, volver a editarlo, deshacer, cambiar de herramienta, girar la página, guardar y volver a abrir, con cada cosa que se pone en un PDF. Lo que esté hecho de forma básica se mejora | Cada función se ha probado y se encuentra sin ayuda en su modo, y lo que ha salido está arreglado | 🔶 en marcha, repartida en cuatro hilos |
 
 Notas:
 - **Dónde va lo nuevo** (Julen, 27/12/2026): cada función, bien a la vista y no en un solo sitio:
@@ -3744,6 +3744,37 @@ Lo decidido de cada una:
     - Una palabra en rojo salía gris → la foto era de grises → pasa a color cuando hace falta.
     - Un garabato de firma se leía como letras → se compara cada palabra dudosa con su dibujo, y
       lo que no se parece se queda como dibujo.
+- **V.18, interfaz, Leer y Anotar** (hilo principal de la auditoría):
+  - **Interfaz.** Guardar, Deshacer y Rehacer están junto a «Menú» en los cuatro modos. «Menú →
+    Herramientas» tiene todas las funciones, por temas (`features.TOOL_MENUS`). «Rellenar y firmar»
+    tiene «Proteger» (tapar datos, contraseña, preparar para enviar). Los cuatro modos quedan a la
+    vista aunque falte sitio: antes ceden la caja de buscar y «Funciones» (`ui/mode_bar.py`). Un
+    aviso que no cabe abajo se lee entero encima (`ui/long_message.py`).
+  - **Comentarios** en lo resaltado, subrayado y dibujado: se guardan en `/Contents`, donde los
+    buscan los demás lectores. Un globito, solo en la pantalla, dice que hay uno.
+  - **«Aspecto»** de lo ya puesto (grosor, opacidad, línea, relleno, letra y tamaño) y «Hacer así
+    los siguientes» (`arrange.look_of`, `ui/picked_look.py`). Las imágenes puestas se giran.
+  - «Rotar → Girar otras páginas»: un tramo, o solo las pares o las impares
+    (`ui/rotate_dialog.py`). El aviso de que un documento tiene capas se pulsa para verlas
+    (`LongMessage.offer`).
+  - El botón derecho enseña solo lo que se puede usar. Esc conserva lo que se estaba escribiendo;
+    «Cancelar» lo descarta. Cambiar de modo suelta la herramienta que no está en la barra nueva.
+  - Errores resueltos (síntoma → causa → arreglo):
+    - Al pulsar Intro en la escala del plano, «1:50» pasaba a «1:20» y se medía mal → la ayuda de
+      Qt para completar elegía la primera de la lista → `setCompleter(None)` en las cajas donde
+      se escribe (escala, marca de agua, sello, nombre de campo).
+    - Un comentario puesto en Adobe sobre un subrayado nuestro no se veía, y se perdía al cambiarle
+      el color → solo se leía en las anotaciones ajenas → va en la orden (`comment`).
+    - Escribiendo un texto, al coger otra herramienta se perdía su primer gesto → ese clic solo
+      cerraba el texto → se cierra al coger la herramienta.
+    - Un texto al pie de la página perdía sus últimas líneas → seguía por debajo de la hoja → sube
+      lo justo (`arrange.raised`).
+    - La ventana no cabía en un portátil de 768 de alto → la página de bienvenida no se
+      desplazaba → va en una zona que se desplaza. La primera vez se abre maximizada.
+    - AvPág no hacía nada al abrir un documento desde fuera → el teclado estaba en los botones →
+      va a la página.
+    - Los títulos en negrita no se distinguían en «Ver solo el texto» → no se miraba si la línea
+      iba en negrita → `PageText.bold_lines`.
 - **V.18**, organizar, imprimir y exportar (hilo «Auditar organizar, imprimir y exportar»):
   - Organizar (primera PR). Decisiones: «Extraer», «Eliminar», «Cambiar el tamaño» y «Partir»
     preguntan qué páginas (las elegidas en las miniaturas, la que se lee, todas o las que se
@@ -3805,6 +3836,54 @@ Lo decidido de cada una:
       se hacen en el mismo, vaciado, que es la única forma de conservar su protección.
     - Una parte con contraseña salía en blanco (visto en las pruebas) → preguntar `needs_pass` a un
       documento ya abierto le cambia la clave al motor → se pregunta a otra copia del archivo.
+- **V.18, editar y convertir** (hilo propio, 27/12/2026). Usado con ratón y teclado de verdad:
+  - Al arrastrar una línea o un recuadro salía «Ha ocurrido un error» → el dibujo de lo que se
+    mueve se llamaba con datos de más, y las pruebas arrastraban sin pintar → arreglado, y la
+    prueba ahora pinta a mitad de camino. Regla: una prueba de arrastrar pinta la ventana.
+  - Ctrl+S no hacía nada mientras se escribía el primer cambio (párrafo, nota, texto o campo)
+    → «Guardar» solo se encendía con cambios ya hechos → también mientras se escribe
+    (`PdfView.has_draft`).
+    Cuenta también un cambio de letra, de lado o de sitio con las mismas palabras
+    (`TextEditor.changed`); abrir un párrafo sin tocarlo no enciende nada.
+  - Las pruebas de ventanas se cerraban de golpe alguna vez → una prueba que contesta «Cancelar»
+    destruía la ventana con su ayudante trabajando → `conftest.window` lo para siempre antes.
+  - Para escribir algo nuevo había que ir a otro modo → con «Editar texto», doble clic donde no
+    hay nada escribe ahí (también en una casilla vacía), con la letra del texto de al lado.
+  - Al mover una imagen de un PDF hecho con Word, LibreOffice o Chrome, desaparecía o salía
+    cortada → esos programas la dibujan dentro de una ventana (`re W n`) que no se movía con
+    ella → `page_images` la saca de las ventanas que la cortarían y respeta las que son un
+    recorte de verdad (`_Window`, `_drawn_again`).
+  - «Editar imágenes» solo tenía el botón derecho → una barra encima de la elegida
+    (`ui/image_tool.py`): sustituir, girar, voltear, recortar, delante, detrás, copiar,
+    guardar y borrar. Al arrastrar se ve la imagen, y sigue elegida después de cada cambio.
+    El recorte es una ventana del propio PDF: la imagen sigue entera en el archivo, se puede
+    volver a estirar y la ayuda lo avisa.
+  - En las páginas giradas (`/Rotate`: apaisadas, enderezadas, giradas en Organizar) no se podía
+    editar ni reemplazar, y el texto en vertical tampoco → `core/page_level.py` presta la página
+    puesta derecha para esas palabras y al acabar la deja como estaba (una sola vuelta, aunque se
+    cambie muchas veces). `PageParagraph.level` dice cuánto hay que girar la página y `turned`
+    cómo se ve; lo que no está derecho en pantalla se escribe en el panel. Lo inclinado sigue
+    sin poder editarse.
+  - Una línea del BOE, al moverla, desaparecía → la misma causa que las imágenes: cada una va
+    por una ventana de su tamaño → `page_shapes` la saca de esa ventana (`_cut_there`).
+  - «Editar texto» con Ctrl+A soltaba la herramienta sin decir nada → ahora sigue en la mano y
+    explica que hay que pulsar un párrafo. El tamaño «10,6» se leía «0,6» → casilla más ancha.
+  - «Pasar a Word» comparado página a página con el original (LibreOffice). `core/page_dress.py`
+    dice qué es cada dibujo para el texto: punto de una lista, subrayado o tachado, marcador,
+    recuadro de un aviso, columna de color de un currículum, línea bajo un título. Lo que no es
+    nada de eso sigue siendo un dibujo (un diagrama se queda como imagen).
+    - Las viñetas y los números son listas de Word (`numbering.xml`). Un número suelto se deja
+      escrito: puede no ser una lista.
+    - Los avisos y la columna lateral van como tablas sin líneas (`Table.layout`): sangrías y
+      sombreados de párrafo no aguantan listas dentro.
+    - Dos celdas con textos muy juntos salían como una (también en PowerPoint y Excel) → los
+      textos se partían por el hueco y no por la celda → las tablas se buscan antes que las líneas
+      y `_split_line` corta en el borde. También las tablas con línea solo bajo cada fila.
+    - Las columnas no se veían si solo estaban en parte de la página; ahora, y también tres o más.
+    - Las páginas giradas (`/Rotate` o escritas de lado) se enderezan con `levelled` antes de leer.
+    - Texto reconocido: cada línea salía de un tamaño → se calcula por su anchura y se iguala.
+    - Entre párrafos queda la separación del original, y la página más llena manda en el margen.
+  - Excel: un teléfono («600 123 456») salía como número → se deja como texto.
 - **V.18, rellenar, firmar y proteger** (hilo aparte de la auditoría):
   - Al escribir en un campo, la letra se ve ya como va a quedar (tamaño, tipo, color y lado), con
     una letra en cada casilla si el campo las tiene (`ui/field_editor.CellsBox`). Tab selecciona lo

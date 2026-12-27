@@ -724,9 +724,7 @@ class ShapeTool(QObject):
                 painter.drawRect(frame(one.edge, 1.0))
             box = page_shapes.around(chosen)
             if grab is not None and grab["moved"] and not grab["area"]:
-                self._paint_moving(
-                    painter, chosen, box, grab["box"], frame, view, page, target, zoom
-                )
+                self._paint_moving(painter, chosen, box, grab["box"], frame, zoom)
                 box = grab["box"]
             painter.setPen(QPen(accent, max(1.0, scale), Qt.PenStyle.DashLine))
             painter.setBrush(Qt.BrushStyle.NoBrush)

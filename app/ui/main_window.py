@@ -249,12 +249,14 @@ from app.ui.help_window import HelpWindow, TipBanner
 from app.ui.key_names import KeyCommand, key_hint
 from app.ui.library_window import LibraryWindow
 from app.ui.link_dialog import LinkDialog, LinkTarget
+from app.ui.long_message import LongMessage
 from app.ui.mail_dialog import MailChoiceDialog
 from app.ui.many_files_dialog import ManyFilesDialog, ManyFilesResult
 from app.ui.margin_dialog import MarginChoice, MarginDialog
 from app.ui.margin_dialog import remember as remember_margin
 from app.ui.margin_dialog import remembered as remembered_margin
 from app.ui.measure_tool import MAX_TIMES, MEASURE_TOOL, MIN_TIMES, Asked
+from app.ui.mode_bar import ModeBar
 from app.ui.my_data_dialog import MyDataDialog, datum_names, profile_title
 from app.ui.organize_dialogs import (
     DEFAULT_PART_MB,
@@ -302,6 +304,7 @@ from app.ui.properties_dialog import PropertiesDialog
 from app.ui.read_aloud import ReadAloudBar
 from app.ui.recognize_again_dialog import RecognizeAgainDialog
 from app.ui.recovery_dialog import RecoveryDialog
+from app.ui.rotate_dialog import RotateDialog
 from app.ui.scale_dialog import ScaleChoice, ScaleDialog
 from app.ui.scan_dialog import FOLDER_SETTING as SCAN_FOLDER_SETTING
 from app.ui.scan_dialog import ScanDialog
@@ -381,7 +384,7 @@ MODES_OF_TOOLS = {
     PARAGRAPH_TOOL: (Mode.ORGANIZE,),
     IMAGE_TOOL: (Mode.ORGANIZE,),
     RULES_TOOL: (Mode.ORGANIZE,),
-    REDACT_TOOL: (Mode.ORGANIZE,),
+    REDACT_TOOL: (Mode.FILL_SIGN, Mode.ORGANIZE),
 }
 WINDOW_SETTING = "ventana"  # size, place and maximized, as Qt keeps them
 
@@ -835,6 +838,7 @@ class MainWindow(QMainWindow):
         self.support_button.setAccessibleName(self.tr("Apoyar el proyecto"))
         self.support_button.setFocusPolicy(Qt.FocusPolicy.TabFocus)
         self.statusBar().addPermanentWidget(self.support_button)
+        self.long_message = LongMessage(self.statusBar(), self)
         self.show_support_button(self.settings.get(SUPPORT_BUTTON_SETTING, True) is not False)
 
         # Functions that already work. Every other one says it is not built yet.
@@ -1276,8 +1280,8 @@ class MainWindow(QMainWindow):
             button.setMinimumSize(BAR_BUTTON_HEIGHT, BAR_BUTTON_HEIGHT)
             self.quick_buttons[feature_id] = button
 
-        bar = QWidget()
-        layout = QHBoxLayout(bar)
+        bar = ModeBar(self.mode_tabs, self.search_box, self.finder_button)
+        layout = bar.row
         layout.setContentsMargins(4, 0, 4, 0)
         layout.setSpacing(6)
         layout.addWidget(self.menu_button)
@@ -1357,6 +1361,9 @@ class MainWindow(QMainWindow):
                 later.menu == feature.menu for later in in_mode[index + 1 :]
             ):
                 items.append(feature.menu)
+        hosts = {feature.menu for feature in FEATURES}
+        # The menus of functions that have their button in another mode.
+        items += [one.id for one in GROUPS.values() if one.mode is mode and one.id not in hosts]
         return items
 
     def _build_group_actions(self) -> None:
@@ -1502,6 +1509,9 @@ class MainWindow(QMainWindow):
         menu.addAction(self.tr("Girar todas las páginas a la derecha")).triggered.connect(
             lambda _checked=False: self.rotate_pages(90, every=True)
         )
+        menu.addAction(
+            self.tr("Girar otras páginas (un tramo, pares, impares)…")
+        ).triggered.connect(lambda _checked=False: self.rotate_some_pages())
         button = self.mode_toolbars[Mode.ORGANIZE].widgetForAction(self.feature_actions["rotate"])
         button.setMenu(menu)
         button.setPopupMode(QToolButton.ToolButtonPopupMode.MenuButtonPopup)
@@ -1646,8 +1656,15 @@ class MainWindow(QMainWindow):
         return True
 
     def _correct_words(self) -> None:
-        """Turned or slanted text: the words selected are changed in a window."""
-        self.pdf_view.set_markup_tool("")
+        """Slanted text: the words selected are changed in a window."""
+        view = self.pdf_view
+        if view.selected_line() is None:  # (all the page, for one): the tool stays in hand
+            page = view.selected_place()[0] if view.has_selection else view.current_page
+            view.clear_selection()
+            if not view.paragraph_tool.of(page):
+                self._no_paragraph_here(view.paragraph_tool.why_none(page))
+            return
+        view.set_markup_tool("")
         self._refresh_edit_actions()
         self.correct_text()
 
@@ -1682,15 +1699,13 @@ class MainWindow(QMainWindow):
             )
         elif why == text_edit.NOT_LEVEL:
             message = self.tr(
-                "El texto de esta página está girado: selecciona las palabras que quieras "
-                "cambiar y pulsa «Editar texto»."
+                "Ese texto está inclinado: no se puede editar. Puedes taparlo y escribir encima."
             )
         elif why == ELSEWHERE:
-            message = self.tr("Ahí no hay texto. Para escribir algo nuevo, usa «Cuadro de texto».")
+            message = self.tr("Ahí no hay texto. Doble clic para escribir algo nuevo.")
         else:
             message = self.tr(
-                "En esta página no hay texto que editar. Para escribir algo nuevo, usa "
-                "«Cuadro de texto»."
+                "En esta página no hay texto que editar. Doble clic para escribir algo nuevo."
             )
         self.statusBar().showMessage(message, STATUS_MESSAGE_MS * 2)
 
@@ -1808,12 +1823,28 @@ class MainWindow(QMainWindow):
             STATUS_MESSAGE_MS * 2,
         )
 
-    def rotate_pages(self, by: int, every: bool = False) -> bool:
+    def rotate_some_pages(self) -> bool:
+        """«Girar otras páginas»: a range, or only the odd or the even ones."""
+        if self.pdf_view.page_count == 0:
+            self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
+            return False
+        dialog = RotateDialog(
+            self,
+            self.pdf_view.page_count,
+            max(0, self.pdf_view.current_page),
+            self._pages_picked(),
+        )
+        if dialog.exec() != QDialog.DialogCode.Accepted:
+            return False
+        return self.rotate_pages(dialog.by, pages=dialog.pages)
+
+    def rotate_pages(self, by: int, every: bool = False, pages: list[int] | None = None) -> bool:
         """Turn the pages picked (or the one being read) ``by`` degrees."""
         if self.pdf_view.page_count == 0:
             self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
             return False
-        pages = list(range(self.pdf_view.page_count)) if every else self._pages_to_organize()
+        if pages is None:
+            pages = list(range(self.pdf_view.page_count)) if every else self._pages_to_organize()
         if not self.pdf_view.rotate_pages(pages, by):
             return False
         if self.side_dock.isVisible():
@@ -6168,8 +6199,8 @@ class MainWindow(QMainWindow):
         view.set_markup_tool(IMAGE_TOOL)
         self.statusBar().showMessage(
             self.tr(
-                "Haz clic en una imagen para elegirla: arrástrala, tira de una esquina, Supr "
-                "la quita y el botón derecho la sustituye (Esc: dejarlo)."
+                "Haz clic en una imagen para elegirla: arrástrala, tira de una esquina o usa "
+                "su barra para girarla, recortarla o sustituirla (Esc: dejarlo)."
             ),
             STATUS_MESSAGE_MS * 2,
         )
@@ -6218,7 +6249,7 @@ class MainWindow(QMainWindow):
         picked one is. A phone photo is put as it is seen (turned by its
         note, EXIF)."""
         view = self.pdf_view
-        if view.picked_image() is None:
+        if view.image_tool.picked() is None:
             return False
         if path is None:
             path = self.swap_image_answer
@@ -6239,7 +6270,7 @@ class MainWindow(QMainWindow):
                 self.tr("No se ha podido leer esa imagen."), STATUS_MESSAGE_MS
             )
             return False
-        if not view.swap_picked_image(picture):
+        if not view.image_tool.swap(picture):
             return False
         self.statusBar().showMessage(
             self.tr("Imagen sustituida. Deshacer (Ctrl+Z) la deja como estaba."),
@@ -6663,7 +6694,7 @@ class MainWindow(QMainWindow):
                 "taparlo o escribir encima."
             ),
             text_edit.NOT_LEVEL: self.tr(
-                "Ese texto está inclinado o en vertical: no se puede editar."
+                "Ese texto está inclinado: no se puede editar. Puedes taparlo y escribir encima."
             ),
             NO_ROOM: self.tr(
                 "No cabe en esta página, así que no se ha cambiado nada. Acórtalo, haz sitio "
@@ -7839,9 +7870,9 @@ class MainWindow(QMainWindow):
         view.cropped.connect(self._cropped)
         view.blank_pages_found.connect(lambda found, v=view: self._blank_pages_found(v, found))
         view.pages_copied.connect(lambda found, v=view: self._pages_copied(v, found))
-        view.image_swap_wanted.connect(lambda: self.swap_picked_image())
+        view.image_tool.swap_wanted.connect(lambda: self.swap_picked_image())
         view.picture_came.connect(self._picture_taken)
-        view.no_image_here.connect(self._no_image_here)
+        view.image_tool.nothing_here.connect(self._no_image_here)
         view.shape_tool.nothing_here.connect(self._no_shape_here)
         designer = view.form_designer
         designer.told.connect(
@@ -9573,6 +9604,11 @@ class MainWindow(QMainWindow):
                 self.tr("Este documento tiene capas (menú Ver)"),
                 STATUS_MESSAGE_MS,
             )
+            self.long_message.offer(self.tr("Ver las capas"), self.show_layers)
+
+    def show_layers(self) -> None:
+        if self.pdf_view.layers:
+            self.show_side_panel(Tab.LAYERS)
 
     def toggle_layers(self) -> None:
         """«Capas»: the list of layers in the side panel, if there are any."""

@@ -883,7 +883,7 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         (
             "Pulsa «Poner imagen» y elige la foto o el dibujo (o varios).",
             "La imagen sale en la página que ves: arrástrala a su sitio y tira de una esquina "
-            "para cambiar el tamaño.",
+            "para cambiar el tamaño. «Girar» le da un cuarto de vuelta.",
             "Guarda el documento.",
         ),
         (
@@ -896,7 +896,7 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "Se ve igual en Adobe y en los navegadores. «Preparar para enviar» puede dejarla "
             "fija, para que nadie la mueva.",
         ),
-        "meter colocar pantallazo fotografía escudo plano mapa portapapeles",
+        "meter colocar girar rotar pantallazo fotografía escudo plano mapa portapapeles",
     ),
     "link": (
         (
@@ -1338,6 +1338,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         (
             "Pulsa «Rotar»: gira las páginas elegidas en las miniaturas, o la que lees.",
             "La flecha ofrece otras direcciones y «todas las páginas».",
+            "«Girar otras páginas» gira un tramo, o solo las pares o las impares: va bien para "
+            "un montón escaneado por las dos caras.",
         ),
         ("Este giro sí cambia el archivo al guardar (al contrario que «Girar vista»).",),
         "girar dar la vuelta",
@@ -1595,6 +1597,9 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "los títulos como títulos de Word (se ven en el panel de navegación), las "
             "tablas como tablas, las dos columnas como columnas, las imágenes, los "
             "enlaces y el encabezado y el pie con el número de página.",
+            "Las viñetas y los números salen como listas de Word: al añadir una línea se "
+            "numera sola. Un aviso en un recuadro de color o la columna de color de un "
+            "currículum salen como una tabla sin líneas, con su texto para editar.",
             "Sin marcar «Cada página del PDF empieza una página de Word», el texto sigue "
             "de una página a otra y Word lo reparte al editarlo. Márcalo si quieres las "
             "mismas páginas que en el PDF.",
@@ -1714,23 +1719,29 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     ),
     "edit_images": (
         (
-            "Elige «Editar imágenes»: cada imagen del documento sale con un marco.",
+            "En Organizar, abre el menú de «Editar texto» y elige «Editar imágenes»: cada imagen "
+            "del documento sale con un marco.",
             "Haz clic en una para elegirla. Arrástrala para moverla, o tira de una esquina "
-            "para hacerla más grande o más pequeña (con Mayús, sin guardar la proporción). "
-            "No se sale de la página: se para en el borde.",
-            "Para quitarla, pulsa Supr. Para poner otra en su lugar, clic derecho y "
-            "«Sustituir la imagen…»: la nueva se pone derecha y del mismo tamaño, sin "
-            "deformarse.",
+            "para hacerla más grande o más pequeña.",
+            "La barra que sale encima la sustituye por otra, la gira, le da la vuelta, la recorta, "
+            "la pone delante o detrás de lo demás, la copia, la guarda en un archivo o la borra.",
+            "Para recortarla, pulsa «Recortar», arrastra los puntos del marco hasta dejar dentro "
+            "lo que quieres que se vea y pulsa Intro (Esc: dejarla como estaba).",
         ),
         (
-            "Las flechas la mueven poco a poco (con Mayús, más). Esc o el botón otra vez "
-            "dejan la herramienta.",
+            "Una imagen recortada no pierde lo que se tapa: pulsa «Recortar» otra vez y estira "
+            "el marco. Si no debe verlo nadie, cúbrelo con «Tapar datos» antes de recortar.",
+            "Al tirar de una esquina no se deforma; con Mayús, sí. Al arrastrarla con Mayús va "
+            "recta. No se sale de la página: se para en el borde.",
+            "Las flechas la mueven poco a poco (con Mayús, más) y Supr la quita. Esc o el botón "
+            "otra vez dejan la herramienta. El botón derecho ofrece lo mismo que la barra.",
+            "La imagen nueva se pone derecha y del mismo tamaño, sin deformarse.",
             "Lo que estaba encima de la imagen sigue encima, y el texto no se toca.",
             "Algunas imágenes forman parte de un dibujo y no se pueden elegir.",
             "Deshacer lo deja como estaba. Si el documento está firmado con certificado, al "
             "guardar la firma deja de valer.",
         ),
-        "foto logo mover quitar sustituir",
+        "foto logo mover quitar sustituir girar voltear recortar delante detrás copiar guardar",
     ),
     "edit_shapes": (
         (
@@ -1805,6 +1816,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "También funciona en las tablas (la fila crece si hace falta), en las listas y "
             "en los textos con fondo de color.",
             "Si tienes unas palabras seleccionadas, se abre su párrafo con ellas elegidas.",
+            "Para escribir algo nuevo, doble clic donde no haya nada: también en una casilla "
+            "vacía. Sale con la letra del texto de al lado.",
             QT_TRANSLATE_NOOP(
                 "Help",
                 "Si la letra del documento no tiene alguno de los caracteres, se usa la misma "
@@ -1824,6 +1837,9 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             ),
             "Cada página se edita por separado: si el texto ya no cabe en ella, te lo dice y "
             "no cambia nada. Para rehacer un documento entero, mejor «Pasar a Word».",
+            "En las páginas giradas funciona igual. El texto que sube o baja por un lado de la "
+            "página se escribe en un recuadro aparte; el inclinado, como una marca de agua en "
+            "diagonal, no se puede editar.",
             "En una página escaneada (una foto), haz clic en el texto: tarda unos segundos en "
             "leerlo y se cambia igual. Lo nuevo se escribe en la propia foto, con una letra y un "
             "tono como los suyos.",

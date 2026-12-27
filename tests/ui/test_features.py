@@ -141,3 +141,11 @@ def test_the_tools_menu_has_every_function_and_goes_to_its_mode(window):
     assert used == ["rotate"] and window.mode is Mode.ORGANIZE
     chosen["Leer en voz alta"].trigger()
     assert used[-1] == "read_aloud" and window.mode is Mode.ORGANIZE, "reading needs no other bar"
+
+
+def test_who_signs_can_also_protect_the_document(window):
+    """Audit V.18: covering data was only in «Organizar»."""
+    group = window.group_actions["protect"]
+    assert group in window.mode_toolbars[Mode.FILL_SIGN].actions()
+    names = ("redact", "find_data", "password", "prepare_send")
+    assert group.menu().actions() == [window.feature_actions[name] for name in names]
