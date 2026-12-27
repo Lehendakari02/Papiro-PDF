@@ -22,8 +22,16 @@ _NORMAL_RATE = 0.5  # AVSpeechUtteranceDefaultSpeechRate
 _IMMEDIATE = 0  # AVSpeechBoundaryImmediate
 
 # The rate of the Mac (0 to 1) is not a speed: these pairs (speed, rate) were
-# measured; what is between two of them is worked out.
-RATES = ((0.5, 0.25), (1.0, 0.5), (1.5, 0.55), (2.0, 0.6), (3.0, 0.7))
+# measured on macOS 15; what is between two of them is worked out.
+RATES = (
+    (0.5, 0.1),
+    (0.7, 0.25),
+    (1.0, 0.5),
+    (1.35, 0.55),
+    (1.65, 0.6),
+    (2.25, 0.7),
+    (3.0, 0.82),
+)
 
 
 def rate_for(speed: float) -> float:
