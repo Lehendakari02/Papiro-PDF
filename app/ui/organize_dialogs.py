@@ -11,6 +11,7 @@ from PySide6.QtWidgets import (
     QComboBox,
     QDialog,
     QDialogButtonBox,
+    QDoubleSpinBox,
     QFileDialog,
     QFormLayout,
     QGridLayout,
@@ -27,12 +28,14 @@ from PySide6.QtWidgets import (
 )
 
 from app.core import other_formats
-from app.core.combine import EVERY, OUTLINE, RANGES, every, parse_ranges
+from app.core.combine import EVERY, OUTLINE, RANGES, SIZE, every, parse_ranges
 from app.core.compress import NORMAL, STRONG
 from app.core.export import IMAGE_KINDS, JPEG, PNG, RESOLUTIONS
 from app.core.protection import CHANGE, COPY, FILL, MIN_LENGTH, PRINT
+from app.core.split_size import MEGABYTE, megabytes_text
 
 PATH_ROLE = Qt.ItemDataRole.UserRole
+DEFAULT_PART_MB = 10.0  # a usual limit of mail and e-government portals
 
 
 class _FileList(QListWidget):
@@ -214,7 +217,8 @@ class MergeDialog(QDialog):
 
 class SplitDialog(QDialog):
     """After ``exec()`` returns ``Accepted``: ``parts`` (lists of pages,
-    counting from 0), ``titles`` (section titles, or None) and ``folder``."""
+    counting from 0), ``titles`` (section titles, or None) and ``folder``; or
+    ``limit``, the bytes of each part at most, when it is cut by size."""
 
     def __init__(
         self,
@@ -224,6 +228,8 @@ class SplitDialog(QDialog):
         folder: Path,
         sections: list[tuple[str, list[int]]] | None = None,
         size: int = 1,
+        weight: int = 0,
+        megabytes: float = DEFAULT_PART_MB,
     ) -> None:
         super().__init__(parent)
         self.setWindowTitle(self.tr("Dividir «{0}»").format(name))
@@ -231,6 +237,7 @@ class SplitDialog(QDialog):
         self.count = count
         self.sections = sections or []
         self.folder = Path(folder)
+        self.weight = weight  # bytes of the whole document
 
         explanation = QLabel(
             self.tr(
@@ -257,10 +264,25 @@ class SplitDialog(QDialog):
             else self.tr("Por los apartados del índice (este documento no tiene)")
         )
         self.outline_button.setEnabled(bool(self.sections))
+        self.weight_button = QRadioButton(self.tr("Por tamaño, cada parte de hasta"))
+        self.weight_button.setToolTip(
+            self.tr(
+                "Para un correo o una web que no admite archivos más grandes. En cada parte "
+                "van todas las páginas que caben."
+            )
+        )
+        self.megabytes_box = QDoubleSpinBox()
+        self.megabytes_box.setDecimals(1)
+        self.megabytes_box.setRange(0.1, 2000)
+        self.megabytes_box.setStepType(QDoubleSpinBox.StepType.AdaptiveDecimalStepType)
+        self.megabytes_box.setSuffix(" MB")
+        self.megabytes_box.setValue(megabytes)
+        self.megabytes_box.setAccessibleName(self.tr("Tamaño máximo de cada parte, en megas"))
         for button, value in (
             (self.every_button, EVERY),
             (self.ranges_button, RANGES),
             (self.outline_button, OUTLINE),
+            (self.weight_button, SIZE),
         ):
             button.setProperty("way", value)
             self.way.addButton(button)
@@ -271,7 +293,9 @@ class SplitDialog(QDialog):
         grid.addWidget(self.size_box, 0, 1)
         grid.addWidget(self.ranges_button, 1, 0)
         grid.addWidget(self.ranges_edit, 1, 1)
-        grid.addWidget(self.outline_button, 2, 0, 1, 2)
+        grid.addWidget(self.weight_button, 2, 0)
+        grid.addWidget(self.megabytes_box, 2, 1)
+        grid.addWidget(self.outline_button, 3, 0, 1, 2)
         grid.setColumnStretch(1, 1)
 
         self.folder_label = QLabel()
@@ -304,6 +328,7 @@ class SplitDialog(QDialog):
         self.way.buttonClicked.connect(lambda _button: self._update())
         self.size_box.valueChanged.connect(lambda _value: self._choose(self.every_button))
         self.ranges_edit.textEdited.connect(lambda _text: self._choose(self.ranges_button))
+        self.megabytes_box.valueChanged.connect(lambda _value: self._choose(self.weight_button))
         self._show_folder()
         self._update()
 
@@ -316,8 +341,17 @@ class SplitDialog(QDialog):
         self._update()
 
     @property
+    def limit(self) -> int | None:
+        """The bytes of each part at most, or None if it is not cut by size."""
+        if self.chosen_way != SIZE:
+            return None
+        return round(self.megabytes_box.value() * MEGABYTE)
+
+    @property
     def parts(self) -> list[list[int]]:
         way = self.chosen_way
+        if way == SIZE:  # known once they are written
+            return []
         if way == OUTLINE:
             return [pages for _title, pages in self.sections]
         if way == RANGES:
@@ -344,6 +378,22 @@ class SplitDialog(QDialog):
 
     def _update(self) -> None:
         parts = self.parts
+        limit = self.limit
+        if limit is not None:
+            small = 0 < self.weight <= limit
+            text = (
+                self.tr("El documento entero ya ocupa menos: {0}. No hace falta dividirlo.").format(
+                    megabytes_text(self.weight)
+                )
+                if small
+                else self.tr(
+                    "El documento ocupa {0}. En cada parte van todas las páginas que caben."
+                ).format(megabytes_text(self.weight))
+            )
+            self.note.setText(text)
+            self.note.setVisible(True)
+            self.split_button.setEnabled(not small)
+            return
         if self.chosen_way == RANGES and self.ranges_edit.text().strip() and not parts:
             text = self.tr(
                 "No entiendo esas páginas. Escribe trozos separados por comas, por "

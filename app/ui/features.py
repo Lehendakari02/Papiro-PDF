@@ -639,7 +639,13 @@ FEATURES: list[Feature] = [
         "Juntar en un PDF varios documentos: PDF, Word, fotos…",
         "juntar combinar fusionar varios en uno",
     ),
-    _f("split", ORGANIZE, "Dividir", "Separar el documento en varios", "separar extraer partir"),
+    _f(
+        "split",
+        ORGANIZE,
+        "Dividir",
+        "Separar el documento en varios: por páginas, por tamaño o por el índice",
+        "separar extraer partir tamaño megas",
+    ),
     _f(
         "extract_pages",
         ORGANIZE,

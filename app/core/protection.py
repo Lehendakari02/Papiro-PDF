@@ -199,14 +199,15 @@ def protection_apart(path: str | Path, password: str | None = None) -> bool:
             return False
         number = doc.xref_length()
         trailer = doc.pdf_trailer()
+        # Asked for whole: it may be written as letters, with a «]» among them.
+        id_kind, identifier = doc.xref_get_key(-1, "ID")
     keys = []
     for key in ("Root", "Info"):
         reference = re.search(rf"/{key}\s+(\d+\s+\d+\s+R)", trailer)
         if reference:
             keys.append(f"/{key} {reference.group(1)}")
-    identifier = re.search(r"/ID\s*\[[^\]]*\]", trailer)
-    if identifier:
-        keys.append(identifier.group(0))
+    if id_kind == "array":
+        keys.append(f"/ID{identifier}")
     start = len(data) + 1  # after the new line below
     part = f"\n{number} 0 obj\n{protection}\nendobj\n".encode("latin-1")
     table = len(data) + len(part)

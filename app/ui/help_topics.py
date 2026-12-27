@@ -1299,10 +1299,16 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     "split": (
         (
             "Pulsa «Dividir» y elige cómo: cada cierto número de páginas, por páginas "
-            "(«1-3, 4-10, 11-») o por los apartados del índice.",
+            "(«1-3, 4-10, 11-»), por tamaño o por los apartados del índice.",
+            "Por tamaño: escribe los megas que admite el correo o la web. En cada parte van "
+            "todas las páginas que caben, sin pasarse.",
         ),
-        ("Se crean archivos nuevos; nunca pisa uno que ya exista.",),
-        "separar partir trocear",
+        (
+            "Se crean archivos nuevos; nunca pisa uno que ya exista.",
+            "Si una sola página ya pasa del tamaño, va aparte y te lo dice. Prueba antes con "
+            "«Comprimir».",
+        ),
+        "separar partir trocear tamaño megas MB grande pesa correo adjunto límite",
     ),
     "extract_pages": (
         (
