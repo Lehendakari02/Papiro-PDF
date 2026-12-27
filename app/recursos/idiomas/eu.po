@@ -723,6 +723,10 @@ msgid "A la derecha"
 msgstr "Eskuinean"
 
 #: app/ui/help_topics.py
+msgid "A la derecha salen los DNI y NIE, teléfonos, correos, cuentas, tarjetas, números de la Seguridad Social y NIF de empresas del documento. Haz clic en uno para verlo en su página."
+msgstr "Eskuinean dokumentuko NAN eta AIZ zenbakiak, telefonoak, helbide elektronikoak, kontuak, txartelak, Gizarte Segurantzako zenbakiak eta enpresen IFZak agertzen dira. Egin klik batean bere orrialdean ikusteko."
+
+#: app/ui/help_topics.py
 msgid "A la derecha ves cómo queda la primera página. Pulsa «Poner» y guarda."
 msgstr "Eskuinean ikusten duzu nola geratzen den lehen orrialdea. Sakatu «Jarri» eta gorde."
 
@@ -1937,6 +1941,10 @@ msgstr "zuri hutsak huts eskaneatze ezabatu borratu soberako orriak"
 msgid "Blanco y negro"
 msgstr "Zuri-beltza"
 
+#: app/ui/data_panel.py
+msgid "Borra de verdad lo marcado y deja una caja negra. Deshacer lo recupera."
+msgstr "Markatutakoa benetan ezabatzen du eta kutxa beltz bat uzten du. Desegin aukerak berreskuratzen du."
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Borrador"
@@ -2066,6 +2074,7 @@ msgstr "Orrialde zuriak bilatzen…"
 msgid "Buscando versiones nuevas…"
 msgstr "Bertsio berriak bilatzen…"
 
+#: app/ui/data_panel.py
 #: app/ui/search_panel.py
 msgid "Buscando…"
 msgstr "Bilatzen…"
@@ -2088,6 +2097,10 @@ msgstr "Bilatu &bertsio berriak…"
 #: app/ui/main_window.py
 msgid "Buscar cualquier función por su nombre"
 msgstr "Bilatu edozein funtzio bere izenaz"
+
+#: app/ui/everyday.py
+msgid "buscar dni; buscar y tapar; tapar todos los dni; tapar teléfonos; tapar correos; tapar emails; tapar cuentas; tapar iban; tapar tarjetas; ocultar datos personales; tapar datos personales; borrar datos personales; quitar datos personales; encontrar datos personales; tapar un nombre en todo el documento; tapar cif; anonimizar un documento; rgpd"
+msgstr "nan-ak bilatu; bilatu eta estali; nan guztiak estali; telefonoak estali; helbide elektronikoak estali; emailak estali; kontuak estali; iban-a estali; txartelak estali; datu pertsonalak ezkutatu; datu pertsonalak estali; datu pertsonalak ezabatu; datu pertsonalak kendu; datu pertsonalak aurkitu; izen bat dokumentu osoan estali; ifz-ak estali; dokumentu bat anonimizatu; dbeo"
 
 #: app/ui/main_window.py
 #: app/ui/search_panel.py
@@ -2149,6 +2162,10 @@ msgstr "bilatu ordeztu ordezkatu aldatu dena izena hitza leku guztiak editatu te
 msgid "buscar sustituir cambiar todos nombre contrato palabra repetida"
 msgstr "bilatu ordeztu aldatu denak izena kontratua errepikatutako hitza"
 
+#: app/ui/data_panel.py
+msgid "Buscar también un nombre, una dirección…"
+msgstr "Bilatu izen bat edo helbide bat ere…"
+
 #: app/ui/command_palette.py
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
@@ -2168,13 +2185,11 @@ msgstr "Bilatu funtzio bat…"
 msgid "Buscar y reemplazar"
 msgstr "Bilatu eta ordeztu"
 
-#: app/ui/main_window.py
-msgid "Buscar y tapar"
-msgstr "Bilatu eta estali"
-
-#: app/ui/main_window.py
-msgid "Buscar y tapar en todo el documento…"
-msgstr "Bilatu eta estali dokumentu osoan…"
+#: app/ui/data_panel.py
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Buscar y tapar datos"
+msgstr "Bilatu eta estali datuak"
 
 #: app/ui/command_palette.py
 msgid "Buscarlo en la ayuda"
@@ -2605,6 +2620,7 @@ msgstr "Zentratu"
 #: app/ui/attachments_dialog.py
 #: app/ui/compare_window.py
 #: app/ui/conversation_panel.py
+#: app/ui/data_panel.py
 #: app/ui/error_reporting.py
 #: app/ui/help_window.py
 #: app/ui/main_window.py
@@ -2643,6 +2659,10 @@ msgstr "Itxi besteak"
 #: app/ui/main_window.py
 msgid "Cerrar pestaña (Ctrl+W)"
 msgstr "Itxi fitxa (Ctrl+W)"
+
+#: app/ui/data_panel.py
+msgid "Cerrar sin tapar nada más (Esc)"
+msgstr "Itxi beste ezer estali gabe (Esc)"
 
 #: app/ui/signatures_dialog.py
 msgid "Certificado emitido por: {0}"
@@ -2834,6 +2854,10 @@ msgstr "Fitxategi askoren edo karpeta oso baten testua ezagutu, edo konprimitu e
 #: app/ui/help_topics.py
 msgid "Comprobar firmas"
 msgstr "Egiaztatu sinadurak"
+
+#: app/ui/help_topics.py
+msgid "Comprueba la letra de los DNI y los números de control de las cuentas y las tarjetas. Lo que se parece pero no cuadra sale en «Por comprobar», sin marcar: puede ser una errata o un número cualquiera."
+msgstr "NAN zenbakien letra eta kontuen eta txartelen kontrol-zenbakiak egiaztatzen ditu. Antza duena baina bat ez datorrena «Egiaztatzeko» atalean agertzen da, markatu gabe: akats bat edo edozein zenbaki izan daiteke."
 
 #: app/ui/field_dialog.py
 msgid "Con &borde"
@@ -3221,6 +3245,10 @@ msgstr "Dokumentuak bidaltzeko posta"
 msgid "Correo electrónico"
 msgstr "Helbide elektronikoa"
 
+#: app/ui/data_panel.py
+msgid "Correos electrónicos"
+msgstr "Helbide elektronikoak"
+
 #: app/ui/help_topics.py
 msgid "Corrige una nota, un dibujo o un subrayado sin hacerlo otra vez."
 msgstr "Zuzendu ohar bat, marrazki bat edo azpimarra bat berriro egin gabe."
@@ -3341,6 +3369,10 @@ msgstr "Bertsio berri bat dagoenean, goian marra bat ateratzen da «Eguneratu or
 msgid "Cuando se pasa de ahí, se borran las más antiguas la próxima vez que guardes."
 msgstr "Hortik pasatzen denean, zaharrenak ezabatzen dira gordetzen duzun hurrengo aldian."
 
+#: app/ui/data_panel.py
+msgid "Cuentas bancarias"
+msgstr "Banku-kontuak"
+
 #: app/ui/main_window.py
 msgid "Cuidado: es el último intento. Si el PIN no es correcto, la tarjeta se bloquea."
 msgstr "Kontuz: azken saiakera da. PINa zuzena ez bada, txartela blokeatu egiten da."
@@ -3456,6 +3488,10 @@ msgstr "buelta eman etzan alboz"
 #: app/ui/prepare_dialog.py
 msgid "datos de otros programas"
 msgstr "beste programetako datuak"
+
+#: app/ui/data_panel.py
+msgid "Datos encontrados"
+msgstr "Aurkitutako datuak"
 
 #: app/ui/help_topics.py
 msgid "Datos ocultos son lo que el PDF guarda sin que se vea: quién lo hizo, con qué programa, fechas y versiones anteriores del archivo guardadas dentro. Los adjuntos (como el XML de una factura electrónica) se quedan, salvo que pidas quitarlos."
@@ -3846,6 +3882,14 @@ msgstr "Ordezkariaren NANa"
 #: app/ui/help_topics.py
 msgid "dni nie dirección teléfono correo nombre empresa cif nif razón social iban cuenta domicilio fiscal representante perfil"
 msgstr "nan aiz helbide telefono posta izen enpresa ifk ifz sozietatearen izena iban kontu helbide fiskal ordezkari profil dni nie cif nif"
+
+#: app/ui/help_topics.py
+msgid "dni nif nie cif iban teléfono correo email cuenta tarjeta seguridad social datos personales anonimizar rgpd protección ocultar censurar"
+msgstr "nan ifz aiz ifk iban telefonoa helbide elektronikoa email kontua txartela gizarte segurantza datu pertsonalak anonimizatu dbeo babesa ezkutatu zentsuratu"
+
+#: app/ui/data_panel.py
+msgid "DNI y NIE"
+msgstr "NAN eta AIZ"
 
 #: app/ui/help_topics.py
 msgid "Doble clic abre un documento."
@@ -4387,6 +4431,10 @@ msgstr "Orrialde honetako testua biratuta dago: hautatu aldatu nahi dituzun hitz
 msgid "El texto elegido ya no está ahí: vuelve a seleccionarlo."
 msgstr "Aukeratutako testua ez dago hor jada: hautatu berriro."
 
+#: app/ui/data_panel.py
+msgid "El texto escrito arriba"
+msgstr "Goian idatzitako testua"
+
 #: app/core/replace_text.py
 msgid "El texto nuevo no cabe ahí."
 msgstr "Testu berria ez da hor sartzen."
@@ -4866,6 +4914,10 @@ msgid "En las miniaturas también está con el clic derecho. Deshacer quita la c
 msgstr "Koadro txikietan ere badago, eskuineko klikarekin. Desegin aukerak kopia kentzen du."
 
 #: app/ui/help_topics.py
+msgid "En las páginas escaneadas hay que reconocer antes el texto."
+msgstr "Eskaneatutako orrialdeetan, lehenik testua ezagutu behar da."
+
+#: app/ui/help_topics.py
 msgid "En Linux, el DNIe y otras tarjetas se leen con OpenSC (el paquete «opensc»): mete la tarjeta y pulsa «Actualizar» en la ventana del certificado. Si tu certificado está en Firefox o en Chrome, expórtalo desde allí como copia de seguridad (.p12)."
 msgstr "Linuxen, NANea eta beste txartelak OpenSCrekin irakurtzen dira («opensc» paketea): sartu txartela eta sakatu «Eguneratu» ziurtagiriaren leihoan. Zure ziurtagiria Firefoxen edo Chromen badago, esportatu hortik babeskopia gisa (.p12)."
 
@@ -4958,6 +5010,10 @@ msgid "En «Idioma» eliges el idioma del programa (español, inglés, catalán,
 msgstr "«Hizkuntza» atalean programaren hizkuntza aukeratzen duzu (gaztelania, ingelesa, katalana, euskara edo galegoa). Hasieran sistemarena da. Berrabiaraztean aldatzen da, eta zure fitxak berez itzultzen dira."
 
 #: app/ui/help_topics.py
+msgid "En «Organizar», en la flecha de «Tapar datos», elige «Buscar y tapar datos» (también está en el menú Editar)."
+msgstr "«Antolatu» atalean, «Estali datuak» aukeraren gezian, aukeratu «Bilatu eta estali datuak» (Editatu menuan ere badago)."
+
+#: app/ui/help_topics.py
 msgid "En «Organizar», pulsa «Números y marca de agua»."
 msgstr "«Antolatu» atalean, sakatu «Zenbakiak eta ur-marka»."
 
@@ -4996,6 +5052,19 @@ msgstr "«JASOTA» gainean:"
 #: app/ui/help_topics.py
 msgid "Encima sale una barra pequeña: letra más grande o más pequeña (A+, A−), negrita (N), cursiva (I), resaltar (ab), subrayar (S), tachar (T) y colores."
 msgstr "Gainean barra txiki bat ateratzen da: letra handiagoa edo txikiagoa (A+, A−), lodia (N), etzana (I), nabarmendu (ab), azpimarratu (S), marratu (T) eta koloreak."
+
+#: app/ui/data_panel.py
+msgid "Encontrados: {0}"
+msgstr "Aurkituta: {0}"
+
+#: app/ui/data_panel.py
+msgid "Encontrados: {0}. Marcados: {1}."
+msgstr "Aurkituta: {0}. Markatuta: {1}."
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Encontrar los DNI, teléfonos, correos, cuentas y tarjetas del documento, revisarlos y taparlos"
+msgstr "Dokumentuko NAN zenbakiak, telefonoak, helbide elektronikoak, kontuak eta txartelak aurkitu, berrikusi eta estali"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -5279,10 +5348,6 @@ msgstr "Idatzi zer egin nahi duzun eta funtziora eramango zaitu, dagoen tokian d
 #: app/ui/command_palette.py
 msgid "Escribe lo que quieres hacer: firmar, unir, rotar…"
 msgstr "Idatzi zer egin nahi duzun: sinatu, batu, biratu…"
-
-#: app/ui/main_window.py
-msgid "Escribe lo que quieres tapar en todo el documento (por ejemplo, tu DNI o tu número de cuenta):"
-msgstr "Idatzi dokumentu osoan estali nahi duzuna (adibidez, zure NANa edo kontu-zenbakia):"
 
 #: app/ui/print_dialog.py
 msgid "Escribe qué páginas quieres, por ejemplo: 1-5, 8, 12-"
@@ -6560,6 +6625,10 @@ msgstr "{1}(e)tik {0}. orrialdera iritsi zara"
 msgid "hasta la"
 msgstr "honaino:"
 
+#: app/ui/data_panel.py
+msgid "Hay 1 página escaneada: lo que pone en ella no se puede buscar todavía."
+msgstr "Eskaneatutako orrialde 1 dago: hor dioena ezin da oraindik bilatu."
+
 #: app/ui/organize_dialogs.py
 msgid "Hay documentos con cambios sin guardar: guárdalos antes si los quieres."
 msgstr "Gorde gabeko aldaketak dituzten dokumentuak daude: gorde lehenago nahi badituzu."
@@ -6576,6 +6645,10 @@ msgstr "Gorde gabeko aldaketak dituzten dokumentuak daude: gordeta dagoena erabi
 msgid "Hay formularios XFA que también traen campos normales. Esos se pueden rellenar aquí, pero en Adobe Reader, y para quien lo reciba, pueden salir vacíos. Si lo vas a enviar a la administración o a un banco, rellénalo en Adobe Reader."
 msgstr "Badaude eremu arruntak ere dituzten XFA inprimakiak. Horiek hemen bete daitezke, baina Adobe Readerren, eta jasotzen duenarentzat, hutsik atera daitezke. Administraziora edo banku batera bidali behar baduzu, bete Adobe Readerren."
 
+#: app/ui/data_panel.py
+msgid "Hay más: tapa estos y saldrán los demás."
+msgstr "Gehiago daude: estali hauek eta besteak agertuko dira."
+
 #: app/ui/updater.py
 msgid "Hay una versión nueva de Papiro PDF: la {0}."
 msgstr "Papiro PDFren bertsio berri bat dago: {0}."
@@ -6583,6 +6656,10 @@ msgstr "Papiro PDFren bertsio berri bat dago: {0}."
 #: app/ui/main_window.py
 msgid "Hay {0} en blanco: {1}.\n\n¿Las quito? Deshacer (Ctrl+Z) las devuelve."
 msgstr "{0} zuri daude: {1}.\n\nKendu egingo ditut? Desegin (Ctrl+Z) aukerak itzultzen ditu."
+
+#: app/ui/data_panel.py
+msgid "Hay {0} páginas escaneadas: lo que pone en ellas no se puede buscar todavía."
+msgstr "Eskaneatutako {0} orrialde daude: horietan dioena ezin da oraindik bilatu."
 
 #: app/ui/main_window.py
 msgid "Haz clic donde quieras escribir (Esc: dejarlo)."
@@ -7151,8 +7228,8 @@ msgid "La flecha ofrece otras direcciones y «todas las páginas»."
 msgstr "Geziak beste norabide batzuk eta «orrialde guztiak» eskaintzen ditu."
 
 #: app/ui/help_topics.py
-msgid "La flecha ofrece tapar el texto seleccionado o «Buscar y tapar en todo el documento…» (un DNI, una cuenta)."
-msgstr "Geziak hautatutako testua estaltzea edo «Bilatu eta estali dokumentu osoan…» eskaintzen du (NAN bat, kontu bat)."
+msgid "La flecha ofrece tapar el texto seleccionado o «Buscar y tapar datos», que encuentra solo los DNI, teléfonos, cuentas y demás."
+msgstr "Geziak hautatutako testua estaltzea edo «Bilatu eta estali datuak» eskaintzen du; azken horrek bere kabuz aurkitzen ditu NAN zenbakiak, telefonoak, kontuak eta gainerakoak."
 
 #: app/ui/help_topics.py
 msgid "La forma recién hecha queda elegida: puedes ajustarla con sus tiradores sin soltar la herramienta."
@@ -7448,6 +7525,10 @@ msgstr "Pantaila-irakurgailua (Orca)"
 msgid "Lector de pantalla (VoiceOver)"
 msgstr "Pantaila-irakurgailua (VoiceOver)"
 
+#: app/ui/data_panel.py
+msgid "Lee el texto de las páginas escaneadas, para poder buscar en ellas"
+msgstr "Eskaneatutako orrialdeen testua irakurtzen du, haietan bilatu ahal izateko"
+
 #: app/ui/help_topics.py
 msgid "Lee español, inglés, catalán, euskera y gallego: cada página en su idioma."
 msgstr "Gaztelania, ingelesa, katalana, euskara eta galegoa irakurtzen ditu: orrialde bakoitza bere hizkuntzan."
@@ -7674,6 +7755,10 @@ msgstr "Inprimakiak gordetzen duena markatuta dagoenean (letrak eta zenbakiak ba
 msgid "Lo que es cada archivo se mira por dentro, no por el nombre: un Word que alguien ha llamado «.pdf» se abre igual."
 msgstr "Fitxategi bakoitza zer den barrutik begiratzen da, ez izenagatik: norbaitek «.pdf» deitu dion Word bat berdin irekitzen da."
 
+#: app/ui/data_panel.py
+msgid "Lo que escribas aquí se busca en todo el documento y se puede tapar"
+msgstr "Hemen idazten duzuna dokumentu osoan bilatzen da eta estali daiteke"
+
 #: app/ui/help_topics.py
 msgid "Lo que estaba encima de la imagen sigue encima, y el texto no se toca."
 msgstr "Irudiaren gainean zegoena gainean jarraitzen du, eta testua ez da ukitzen."
@@ -7813,6 +7898,10 @@ msgstr "Zenbatekoak, ehunekoak eta datak Excel-eko zenbaki eta data gisa ateratz
 #: app/ui/crop_dialog.py
 msgid "Los márgenes &blancos (hasta lo impreso)"
 msgstr "Marjina &zuriak (inprimatutakoraino)"
+
+#: app/ui/help_topics.py
+msgid "Los nombres y las direcciones no se encuentran solos: repasa el documento antes de enviarlo."
+msgstr "Izenak eta helbideak ez dira berez aurkitzen: berrikusi dokumentua bidali aurretik."
 
 #: app/ui/help_topics.py
 msgid "Los números 1 a 9 cogen las favoritas en su orden."
@@ -8316,6 +8405,10 @@ msgstr "Sarrera-zk.: {0}"
 msgid "Nada se ha cambiado desde que se firmó."
 msgstr "Ez da ezer aldatu sinatu zenetik."
 
+#: app/ui/help_topics.py
+msgid "Nada se tapa hasta que lo pides, y Deshacer lo recupera mientras el documento esté abierto."
+msgstr "Ez da ezer estaltzen zuk eskatu arte, eta Desegin aukerak berreskuratzen du dokumentua irekita dagoen bitartean."
+
 #: app/ui/color_menu.py
 msgid "Naranja"
 msgstr "Laranja"
@@ -8337,6 +8430,10 @@ msgstr "Lodia (Ctrl+B)"
 #: app/ui/text_editor.py
 msgid "Negro"
 msgstr "Beltza"
+
+#: app/ui/data_panel.py
+msgid "NIF de empresas (CIF)"
+msgstr "Enpresen IFZ (IFK)"
 
 #: app/ui/scan_dialog.py
 msgid "Ningún escáner"
@@ -8601,6 +8698,10 @@ msgstr "Ez da dokumentu batean ere aurkitu."
 #: app/ui/many_files_dialog.py
 msgid "no se ha encontrado ninguna tabla."
 msgstr "ez da taularik aurkitu."
+
+#: app/ui/data_panel.py
+msgid "No se ha encontrado ningún dato de estos."
+msgstr "Ez da horrelako daturik aurkitu."
 
 #: app/ui/main_window.py
 msgid "No se ha encontrado «{0}»: ve tú al sitio."
@@ -9289,6 +9390,10 @@ msgstr "beste programa batek fitxategia aldatu du"
 msgid "Otro programa tiene abierto «{0}» (o se está sincronizando con la nube). Ciérralo en el otro programa y vuelve a guardar."
 msgstr "Beste programa batek «{0}» irekita du (edo hodeiarekin sinkronizatzen ari da). Itxi beste programan eta gorde berriro."
 
+#: app/ui/data_panel.py
+msgid "Otro texto que tapar"
+msgstr "Estali beharreko beste testu bat"
+
 #: app/ui/help_window.py
 msgid "Otro truco"
 msgstr "Beste trikimailu bat"
@@ -9471,6 +9576,10 @@ msgid "Para quitarla, pulsa Supr. Para poner otra en su lugar, clic derecho y «
 msgstr "Kentzeko, sakatu Supr. Haren ordez beste bat jartzeko, eskuineko klik eta «Ordeztu irudia…»: berria zuzen eta tamaina berean jartzen da, deformatu gabe."
 
 #: app/ui/help_topics.py
+msgid "Para tapar también un nombre o una dirección, escríbelo en la casilla de arriba."
+msgstr "Izen bat edo helbide bat ere estaltzeko, idatzi goiko laukian."
+
+#: app/ui/help_topics.py
 msgid "Para tapar un dato y que nadie pueda leerlo, usa «Tapar datos»."
 msgstr "Datu bat estaltzeko eta inork irakurri ezin dezan, erabili «Estali datuak»."
 
@@ -9546,6 +9655,30 @@ msgstr "Gelditzen…"
 #: app/ui/main_window.py
 msgid "Parar"
 msgstr "Gelditu"
+
+#: app/ui/data_panel.py
+msgid "Parece de la Seguridad Social, pero sus números no cuadran"
+msgstr "Gizarte Segurantzakoa dirudi, baina zenbakiak ez datoz bat"
+
+#: app/ui/data_panel.py
+msgid "Parece el NIF de una empresa, pero no cuadra"
+msgstr "Enpresa baten IFZ dirudi, baina ez dator bat"
+
+#: app/ui/data_panel.py
+msgid "Parece un DNI sin la letra"
+msgstr "Letrarik gabeko NAN bat dirudi"
+
+#: app/ui/data_panel.py
+msgid "Parece un DNI, pero la letra no cuadra"
+msgstr "NAN bat dirudi, baina letra ez dator bat"
+
+#: app/ui/data_panel.py
+msgid "Parece una cuenta, pero sus números no cuadran"
+msgstr "Kontu bat dirudi, baina zenbakiak ez datoz bat"
+
+#: app/ui/data_panel.py
+msgid "Parece una tarjeta, pero sus números no cuadran"
+msgstr "Txartel bat dirudi, baina zenbakiak ez datoz bat"
 
 #: app/ui/organize_dialogs.py
 msgid "Partir"
@@ -9676,6 +9809,11 @@ msgstr "profil enpresa gehitu kendu"
 #: app/ui/my_data_dialog.py
 msgid "Perfiles"
 msgstr "Profilak"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "personales nif nie cif iban seguridad social email ocultar censurar anonimizar protección"
+msgstr "pertsonalak ifz aiz ifk iban gizarte segurantza email ezkutatu zentsuratu anonimizatu babesa"
 
 #: app/ui/main_window.py
 msgid "Pestaña &siguiente"
@@ -9878,6 +10016,10 @@ msgstr "Jarri «Jasota» data, ordua eta sarrera-zenbakiarekin"
 msgid "Ponerle nombre a este color…"
 msgstr "Jarri izena kolore honi…"
 
+#: app/ui/data_panel.py
+msgid "Por comprobar"
+msgstr "Egiaztatzeko"
+
 #: app/ui/organize_dialogs.py
 msgid "por ejemplo 1-3, 7"
 msgstr "adibidez 1-3, 7"
@@ -10078,6 +10220,10 @@ msgstr "Saiatu beste izen batekin edo beste karpeta batean. ({0})"
 msgid "Puede que se haya movido o cambiado de nombre, o que este documento se haya compartido sin él. Lo subrayado y las notas se siguen viendo."
 msgstr "Agian mugitu edo izenez aldatu da, edo dokumentu hau hura gabe partekatu da. Azpimarratutakoa eta oharrak ikusten jarraitzen dute."
 
+#: app/ui/data_panel.py
+msgid "Puede ser un teléfono partido en dos líneas"
+msgstr "Bi lerrotan zatitutako telefono bat izan daiteke"
+
 #: app/ui/help_topics.py
 msgid "Puedes añadir margen a las páginas para escribir tus apuntes."
 msgstr "Orrialdeei marjina gehi diezaiekezu zure apunteak idazteko."
@@ -10109,10 +10255,6 @@ msgstr "Hainbat aldiz itsats ditzakezu. Desegin aukerak itsatsi zenituen dokumen
 #: app/ui/help_topics.py
 msgid "Puedes poner más o menos páginas de las que quitas."
 msgstr "Kentzen dituzunak baino orrialde gehiago edo gutxiago jar ditzakezu."
-
-#: app/ui/help_topics.py
-msgid "Puedes tapar un DNI de verdad antes de enviar un documento."
-msgstr "NAN bat benetan estal dezakezu dokumentu bat bidali aurretik."
 
 #: app/ui/help_topics.py
 msgid "Puedes unir varios PDF en uno, o dividir uno en partes."
@@ -10399,6 +10541,10 @@ msgid "Pulsa «Tapar datos» y arrastra un recuadro sobre lo que quieres borrar.
 msgstr "Sakatu «Estali datuak» eta arrastatu koadro bat ezabatu nahi duzunaren gainean."
 
 #: app/ui/help_topics.py
+msgid "Pulsa «Tapar lo marcado» y guarda."
+msgstr "Sakatu «Estali markatutakoa» eta gorde."
+
+#: app/ui/help_topics.py
 msgid "Pulsa «Terminar» y guarda: cualquiera puede rellenarlo en Adobe Reader, Edge, el navegador o este programa."
 msgstr "Sakatu «Amaitu» eta gorde: edonork bete dezake Adobe Readerren, Edgen, nabigatzailean edo programa honetan."
 
@@ -10440,6 +10586,7 @@ msgid "Pág. {0}"
 msgstr "{0}. or."
 
 #: app/ui/annotation_panel.py
+#: app/ui/data_panel.py
 msgid "Pág. {0} · {1}"
 msgstr "{0}. or. · {1}"
 
@@ -10650,6 +10797,14 @@ msgstr "Ukitzen duena osorik kentzen du (trazu bat, forma bat, azpimarra bat, oh
 #: app/ui/xfa_banner.py
 msgid "Quita este aviso"
 msgstr "Kendu abisu hau"
+
+#: app/ui/data_panel.py
+msgid "Quita la marca de lo que no quieras tapar. Haz clic en uno para verlo."
+msgstr "Kendu marka estali nahi ez duzunari. Egin klik batean ikusteko."
+
+#: app/ui/help_topics.py
+msgid "Quita la marca de lo que no quieras tapar: uno, un tipo entero o todos los sitios donde sale el mismo dato."
+msgstr "Kendu marka estali nahi ez duzunari: bat, mota oso bat edo datu bera agertzen den leku guztiak."
 
 #: app/ui/page_marks_dialog.py
 msgid "Quita los números, el encabezado, el pie y la marca de agua puestos con este programa."
@@ -10932,6 +11087,7 @@ msgstr "Eskaneatutakoen testua ezagutu"
 msgid "Reconocer las páginas escaneadas sin texto"
 msgstr "Ezagutu testurik gabeko eskaneatutako orrialdeak"
 
+#: app/ui/data_panel.py
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/ocr_banner.py
@@ -11605,6 +11761,10 @@ msgstr "Edozein marrazki bezala mugitzen eta tamainaz aldatzen da."
 msgid "Se mueve y se cambia de tamaño como tu firma. «Tamaño» elige lo grande que sale."
 msgstr "Zure sinadura bezala mugitzen eta tamainaz aldatzen da. «Tamaina» aukerak zein handi ateratzen den aukeratzen du."
 
+#: app/ui/data_panel.py
+msgid "Se parecen a un dato, pero no pasan la comprobación. Míralos."
+msgstr "Datu baten antza dute, baina ez dute egiaztapena gainditzen. Begiratu."
+
 #: app/ui/many_files_dialog.py
 msgid "Se paró antes de terminar; los demás no se han hecho."
 msgstr "Amaitu baino lehen gelditu da; gainerakoak ez dira egin."
@@ -11672,6 +11832,10 @@ msgstr "Jarraitu"
 #: app/ui/properties_dialog.py
 msgid "Seguridad"
 msgstr "Segurtasuna"
+
+#: app/ui/data_panel.py
+msgid "Seguridad Social"
+msgstr "Gizarte Segurantza"
 
 #: app/ui/help_topics.py
 msgid "Según el certificado, Windows pide el PIN una vez o en cada firma."
@@ -12508,6 +12672,18 @@ msgstr "Atal batera, orrialde batera, laster-marka batera edo bilaketa baten ema
 msgid "tampón cuño logo membrete"
 msgstr "tanpoia zigilua logoa goiburua"
 
+#: app/ui/data_panel.py
+msgid "Tapado 1 sitio. Guarda para que quede borrado en el archivo."
+msgstr "Leku 1 estalita. Gorde fitxategian ezabatuta gera dadin."
+
+#: app/ui/data_panel.py
+msgid "Tapados {0} sitios. Guarda para que queden borrados en el archivo."
+msgstr "{0} leku estalita. Gorde fitxategian ezabatuta gera daitezen."
+
+#: app/ui/data_panel.py
+msgid "Tapando…"
+msgstr "Estaltzen…"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
@@ -12522,6 +12698,14 @@ msgstr "nan-a estali; nan-a zirriborratu; datuak zirriborratu; datuak ezabatu; d
 msgid "Tapar el texto seleccionado"
 msgstr "Estali hautatutako testua"
 
+#: app/ui/data_panel.py
+msgid "Tapar lo marcado"
+msgstr "Estali markatutakoa"
+
+#: app/ui/data_panel.py
+msgid "Tapar lo marcado ({0})"
+msgstr "Estali markatutakoa ({0})"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Tapar lo resaltado y subrayado para intentar recordarlo; un clic lo destapa"
@@ -12530,6 +12714,10 @@ msgstr "Estali nabarmendutakoa eta azpimarratutakoa gogoratzen saiatzeko; klik b
 #: app/ui/main_window.py
 msgid "Tapar una zona (arrastrando)"
 msgstr "Estali eremu bat (arrastatuz)"
+
+#: app/ui/data_panel.py
+msgid "Tarjetas"
+msgstr "Txartelak"
 
 #: app/ui/help_topics.py
 msgid "Te dice cuánto ocupaba y cuánto ocupa ahora. Si apenas reduce, no crea la copia y te lo dice."
@@ -12590,6 +12778,10 @@ msgstr "Funtzio bakoitzaren teklak"
 #: app/ui/my_data_dialog.py
 msgid "Teléfono"
 msgstr "Telefonoa"
+
+#: app/ui/data_panel.py
+msgid "Teléfonos"
+msgstr "Telefonoak"
 
 #: app/ui/settings_dialog.py
 msgid "Tema"
@@ -13943,6 +14135,10 @@ msgstr "{0} leku aldatu dira."
 msgid "{0} sitios no tienen una columna con su nombre: elígela tú. Los que dejes así no se tocan."
 msgstr "{0} lekuk ez dute beren izena duen zutaberik: aukeratu zuk. Horrela uzten dituzunak ez dira ukitzen."
 
+#: app/ui/data_panel.py
+msgid "{0} sitios · pág. {1}"
+msgstr "{0} leku · {1}. or."
+
 #: app/ui/settings_dialog.py
 msgid "{0} versiones"
 msgstr "{0} bertsio"
@@ -14006,6 +14202,10 @@ msgstr "«Bilatu dokumentu guztietan» aukerak guztietan batera bilatzen du, bil
 #: app/ui/help_topics.py
 msgid "«Buscar y reemplazar» cambia una palabra en todo el documento de una vez."
 msgstr "«Bilatu eta ordeztu» aukerak hitz bat dokumentu osoan aldatzen du, behin batean."
+
+#: app/ui/help_topics.py
+msgid "«Buscar y tapar datos» encuentra solo los DNI, teléfonos y cuentas de un documento, para taparlos de verdad antes de enviarlo."
+msgstr "«Bilatu eta estali datuak» aukerak bere kabuz aurkitzen ditu dokumentu baten NAN zenbakiak, telefonoak eta kontuak, bidali aurretik benetan estaltzeko."
 
 #: app/ui/search_panel.py
 msgid "«casa» no encuentra «casas»"
@@ -14270,10 +14470,6 @@ msgstr "«{0}» lehen bezala dago. Agian beste programa batek irekita du."
 #: app/ui/main_window.py
 msgid "«{0}» sigue como estaba: otro programa lo tiene abierto. Ciérralo y vuelve a firmar, o firma una copia con otro nombre."
 msgstr "«{0}» lehen bezala dago: beste programa batek irekita du. Itxi eta sinatu berriro, edo sinatu kopia bat beste izen batekin."
-
-#: app/ui/main_window.py
-msgid "«{0}» tapado en todo el documento. Deshacer (Ctrl+Z) lo recupera."
-msgstr "«{0}» estali da dokumentu osoan. Desegin (Ctrl+Z) aukerak berreskuratzen du."
 
 #: app/ui/main_window.py
 msgid "«{0}» tiene cambios sin guardar. Para que entren en la firma, primero se guardan."

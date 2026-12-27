@@ -296,6 +296,7 @@ CLEAN_SETTING = "copia_sin_anotaciones"  # what «Copia sin anotaciones» chose 
 SUPPORT_BUTTON_SETTING = "apoyar/boton"
 SERIES_SETTING = "rellenar_en_serie"  # what «Rellenar en serie» chose last time
 SERIES_TABLE_SETTING = "rellenar_en_serie/carpeta_tabla"  # where the last table was
+DATA_KINDS_SETTING = "tapar/tipos_sin_marcar"  # kinds of data left unticked last time
 COVER_WARNING_SETTING = "tapar/avisar"  # whether «Tapar datos» explains itself first
 CERTIFICATE_SETTING = "firma/certificado"  # the certificate of Windows used last
 CERTIFICATE_FILE_SETTING = "firma/archivo"  # the certificate file used last
@@ -666,10 +667,8 @@ class MainWindow(QMainWindow):
         # Instead of the «Exportar» window: takes it and says whether to go on;
         # and instead of asking where: takes the proposal, gives the file or folder.
         self.export_answer = None
-        # Instead of asking: whether to go on after the «Tapar datos» warning,
-        # and the text «Buscar y tapar» covers.
+        # Instead of asking: whether to go on after the «Tapar datos» warning.
         self.cover_warning_answer: bool | None = None
-        self.cover_text_answer: str | None = None
         # For the tests: what «Corregir texto» writes, without asking.
         self.correct_text_answer: str | None = None
         self.export_target_answer = None
@@ -841,6 +840,7 @@ class MainWindow(QMainWindow):
             "replace": self.show_replace,
             "edit_images": self.take_image_tool,
             "redact": lambda: self.cover_data(),
+            "find_data": lambda: self.show_data_panel(),
             "snapshot": self.take_snapshot_tool,
             "prepare_send": lambda: self.prepare_to_send(),
             "compress": lambda: self.compress_document(),
@@ -1387,9 +1387,8 @@ class MainWindow(QMainWindow):
         menu.addAction(self.tr("Tapar el texto seleccionado")).triggered.connect(
             lambda _checked=False: self.cover_data(selection=True)
         )
-        menu.addAction(self.tr("Buscar y tapar en todo el documento…")).triggered.connect(
-            lambda _checked=False: self.cover_found_text()
-        )
+        menu.addAction(self.feature_actions["find_data"])
+        menu.setToolTipsVisible(True)
         action = self.feature_actions["redact"]
         button = self.mode_toolbars[Mode.ORGANIZE].widgetForAction(action)
         button.setMenu(menu)
@@ -1471,38 +1470,23 @@ class MainWindow(QMainWindow):
         self._refresh_edit_actions()
         return True
 
-    def cover_found_text(self, query: str | None = None) -> bool:
-        """«Buscar y tapar»: every place where a text is written (a DNI, a
-        bank account…) is covered at once."""
-        view = self.pdf_view
-        if view.page_count == 0:
+    def show_data_panel(self) -> bool:
+        """«Buscar y tapar datos»: the panel that finds the personal data of
+        the document, to look at them and cover the ticked ones."""
+        if self.pdf_view.page_count == 0:
             self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
             return False
-        if query is None:
-            query = self.cover_text_answer
-        if query is None:
-            query, ok = QInputDialog.getText(
-                self,
-                self.tr("Buscar y tapar"),
-                self.tr(
-                    "Escribe lo que quieres tapar en todo el documento "
-                    "(por ejemplo, tu DNI o tu número de cuenta):"
-                ),
-            )
-            if not ok:
-                return False
-        query = query.strip()
-        if not query or not self._cover_warned():
-            return False
-        if not view.cover_text(query):
-            return False
-        self.statusBar().showMessage(
-            self.tr("«{0}» tapado en todo el documento. Deshacer (Ctrl+Z) lo recupera.").format(
-                query
-            ),
-            STATUS_MESSAGE_MS,
-        )
+        panel = self.current_document.data_panel
+        hidden = self.settings.get(DATA_KINDS_SETTING, [])
+        panel.off_kinds = set(hidden) if isinstance(hidden, list) else set()
+        self.search_box.clear()
+        self.current_document.show_data_panel()
         return True
+
+    def _cover_data_found(self, page: DocumentPage, areas: list) -> None:
+        """«Tapar lo marcado», in the panel of that document."""
+        if self._cover_warned() and page.view.cover_areas(areas):
+            page.data_panel.covering()
 
     def edit_text(self, leave: bool = True) -> bool:
         """«Editar texto»: the paragraphs of the document get a frame; a click
@@ -4348,6 +4332,8 @@ class MainWindow(QMainWindow):
         self.select_all_action.setShortcut(QKeySequence(QKeySequence.StandardKey.SelectAll))
         self.select_all_action.triggered.connect(lambda _checked=False: self.pdf_view.select_all())
         edit_menu.addAction(self.select_all_action)
+        edit_menu.addSeparator()
+        edit_menu.addAction(self.feature_actions["find_data"])
 
         view_menu = self.menuBar().addMenu(self.tr("&Ver"))
         self.mode_actions: dict[Mode, QAction] = {}
@@ -6655,6 +6641,12 @@ class MainWindow(QMainWindow):
         view.version_not_kept.connect(lambda _number, p=page: self._version_failed(p))
         page.search_panel.closed.connect(self.close_search)
         page.search_panel.box.textChanged.connect(self._panel_search_typed)
+        page.data_panel.closed.connect(lambda p=page: p.view.setFocus())
+        page.data_panel.cover_wanted.connect(lambda areas, p=page: self._cover_data_found(p, areas))
+        page.data_panel.recognise_wanted.connect(lambda: self.recognize_text())
+        page.data_panel.kinds_changed.connect(
+            lambda off: self.settings.set(DATA_KINDS_SETTING, sorted(off))
+        )
         page.side_panel.closed.connect(self.close_side_panel)
         page.side_panel.tab_changed.connect(self._side_tab_changed)
         page.side_panel.outline.said.connect(
@@ -9313,7 +9305,8 @@ class MainWindow(QMainWindow):
             self.showNormal()
 
     def _hide_panels_for_full_screen(self) -> None:
-        for panel in (self.side_panel, self.search_panel, self.translate_panel):
+        data_panel = self.current_document.data_panel
+        for panel in (self.side_panel, self.search_panel, data_panel, self.translate_panel):
             if panel.isVisible():
                 self._docks_before.append(panel)
                 panel.hide()

@@ -7,10 +7,11 @@ draw the pages, so a document that gives trouble never disturbs the others.
 import time
 from pathlib import Path
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QEvent, Qt
 from PySide6.QtWidgets import QSplitter, QVBoxLayout, QWidget
 
 from app.ui.attachments_banner import AttachmentsBanner
+from app.ui.data_panel import DataPanel
 from app.ui.features import Mode
 from app.ui.form_bar import FormBar
 from app.ui.ocr_banner import OcrBanner
@@ -52,6 +53,9 @@ class DocumentPage(QWidget):
         self.view = PdfView()
         self.search_panel = SearchPanel(self.view)
         self.search_panel.setMinimumWidth(SEARCH_PANEL_WIDTH)
+        # «Buscar y tapar datos»: in the place of the search, one or the other.
+        self.data_panel = DataPanel(self.view)
+        self.data_panel.setMinimumWidth(SEARCH_PANEL_WIDTH)
         self.side_panel = SidePanel(self.view)
         self.side_panel.setMinimumWidth(SIDE_PANEL_WIDTH)
 
@@ -59,11 +63,18 @@ class DocumentPage(QWidget):
         self.splitter.setObjectName("documentSplitter")
         self.splitter.setChildrenCollapsible(False)
         self.splitter.setHandleWidth(1)
-        for widget, stretch in ((self.side_panel, 0), (self.view, 1), (self.search_panel, 0)):
+        for widget, stretch in (
+            (self.side_panel, 0),
+            (self.view, 1),
+            (self.search_panel, 0),
+            (self.data_panel, 0),
+        ):
             self.splitter.addWidget(widget)
             self.splitter.setStretchFactor(self.splitter.count() - 1, stretch)
         self.side_panel.hide()
         self.search_panel.hide()
+        self.data_panel.hide()
+        self.search_panel.installEventFilter(self)
         self._side_panel_sized = False
 
         # Offers to recognise the text when the document turns out to be scanned.
@@ -121,7 +132,19 @@ class DocumentPage(QWidget):
             self._side_panel_sized = True
             sizes = self.splitter.sizes()
             extra = sizes[0] - SIDE_PANEL_WIDTH
-            self.splitter.setSizes([SIDE_PANEL_WIDTH, sizes[1] + extra, sizes[2]])
+            self.splitter.setSizes([SIDE_PANEL_WIDTH, sizes[1] + extra, *sizes[2:]])
+
+    def eventFilter(self, watched, event) -> bool:  # noqa: N802 (Qt naming)
+        if watched is self.search_panel and event.type() == QEvent.Type.Show:
+            self.data_panel.hide()  # both mark what they find on the pages
+        return super().eventFilter(watched, event)
+
+    def show_data_panel(self) -> None:
+        """«Buscar y tapar datos», in the place of the search."""
+        self.search_panel.forget()
+        self.search_panel.hide()
+        self.data_panel.show()
+        self.data_panel.start()
 
     @property
     def asleep(self) -> bool:

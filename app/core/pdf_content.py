@@ -382,3 +382,35 @@ def splice(data: bytes, place: Place, text: bytes) -> bytes:
     middle = b"".join(parts)
     before, after = data[: place.at], data[place.at :]
     return before + b"\n" + middle + after
+
+
+def strings_apart(data: bytes) -> bytes:
+    """The same drawing with each string of a ``TJ`` shown on its own:
+    ``[(DNI )-20(123)] TJ`` becomes ``(DNI )Tj [-20]TJ (123)Tj``.
+
+    When MuPDF takes out letters from the middle of a string that is in an
+    array, it forgets the width of the first one, and what comes after moves
+    that much to the left. In a ``Tj`` it does not.
+    """
+    pieces, last = [], 0
+    array = None  # (where it is, what it says), if it is the operand just before
+    for start, end, kind, value in tokens(data):
+        if kind == "operand":
+            array = (start, value) if value.startswith(b"[") else None
+            continue
+        if value == b"TJ" and array is not None:
+            alone, numbers = [], []
+            for _start, _end, _kind, one in tokens(array[1][1:-1]):
+                if one[:1] in (b"(", b"<"):
+                    if numbers:
+                        alone.append(b"[" + b" ".join(numbers) + b"]TJ")
+                        numbers = []
+                    alone.append(one + b"Tj")
+                else:
+                    numbers.append(one)
+            if numbers:
+                alone.append(b"[" + b" ".join(numbers) + b"]TJ")
+            pieces += [data[last : array[0]], b" ".join(alone)]
+            last = end
+        array = None
+    return b"".join(pieces) + data[last:]

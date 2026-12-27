@@ -16,8 +16,10 @@ everything else the window sends; here they are turned back to the page's
 own coordinates.
 """
 
+from contextlib import suppress
 from dataclasses import dataclass, replace
 
+from app.core import pdf_content
 from app.core.commands import CommandError, register_reader
 from app.core.font_heights import real_heights
 from app.core.page_orders import (
@@ -85,6 +87,7 @@ class CoverData:
                 page = doc[number]
                 rects = [(pymupdf.Rect(box) * page.derotation_matrix).normalize() for box in boxes]
                 _take_away_what_touches(doc, page, rects)
+                page = _strings_apart(doc, page)
                 for rect in rects:
                     page.add_redact_annot(rect, fill=COVER, cross_out=False)
                 with real_heights(page):
@@ -135,6 +138,26 @@ def has_covered(doc) -> bool:
 def _big(box: Box) -> bool:
     x0, y0, x1, y1 = box
     return abs(x1 - x0) >= MIN_SIDE and abs(y1 - y0) >= MIN_SIDE
+
+
+def _strings_apart(doc, page):
+    """Get the content of the page ready so that what is left stays in its
+    place when letters go (see ``pdf_content.strings_apart``)."""
+    with suppress(pdf_content.ContentError):
+        data = page.read_contents()
+        apart = pdf_content.strings_apart(data)
+        if apart != data:
+            xref = doc.get_new_xref()
+            doc.update_object(xref, "<<>>")
+            doc.update_stream(xref, apart)
+            doc.xref_set_key(page.xref, "Contents", f"{xref} 0 R")
+    for xref in {found[0] for found in page.get_xobjects()}:
+        with suppress(pdf_content.ContentError):
+            data = doc.xref_stream(xref) or b""
+            apart = pdf_content.strings_apart(data)
+            if apart != data:
+                doc.update_stream(xref, apart)
+    return doc[page.number]
 
 
 def _take_away_what_touches(doc, page, rects) -> None:

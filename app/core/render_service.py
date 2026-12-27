@@ -52,6 +52,7 @@ from app.core.outline import OutlineEntry, read_outline
 from app.core.page_images import page_images
 from app.core.page_links import page_links
 from app.core.page_orders import kept_pages
+from app.core.personal_data import page_data
 from app.core.places import Place, PlaceSearch, Wanted
 from app.core.properties import read_properties
 from app.core.saving import FAILED as SAVE_FAILED
@@ -318,6 +319,7 @@ class _SearchJob:
     options: SearchOptions
     next_page: int = 0
     found: int = 0
+    data: bool = False  # personal data (``app.core.personal_data``) and ``query``
 
 
 def _page_text(doc, number: int, page_texts: dict[int, PageText]) -> PageText:
@@ -372,8 +374,15 @@ def _search_next_page(connection, token, doc, job: _SearchJob, page_texts) -> bo
     job.next_page += 1
     try:
         text = _page_text(doc, number, page_texts)
-        hits = find_in_page(text, job.query, job.options, number)
-        if number + 1 < doc.page_count:
+        if job.data:
+            following = (
+                _page_text(doc, number + 1, page_texts) if number + 1 < doc.page_count else None
+            )
+            before = _page_text(doc, number - 1, page_texts) if number else None
+            hits = page_data(job.query, text, number, following, before, doc[number])
+        else:
+            hits = find_in_page(text, job.query, job.options, number)
+        if not job.data and number + 1 < doc.page_count:
             # A phrase that goes on to the next page.
             following = _page_text(doc, number + 1, page_texts)
             before = _page_text(doc, number - 1, page_texts) if number else None
@@ -693,6 +702,11 @@ def _serve(connection: Connection) -> None:
                     search = _SearchJob(
                         search_id, query, SearchOptions(whole_word, exact, approximate)
                     )
+            elif kind == "find_data":
+                _, search_token, search_id, query = message
+                search = None
+                if search_token == token and doc is not None:
+                    search = _SearchJob(search_id, query, DEFAULT_OPTIONS, data=True)
             elif kind == "cancel_search":
                 search = None
             elif kind == "place":
@@ -1246,6 +1260,21 @@ class RenderService:
                     options.approximate,
                 )
             )
+            return self._search_id
+
+    def find_data(self, query: str = "") -> int:
+        """Look for the personal data of the whole document (DNI, telephones,
+        accounts…: ``app.core.personal_data``) and for ``query``. It is a
+        search like the others: it takes the place of the one running, and its
+        results (``DataHit``) arrive in the same way."""
+        with self._lock:
+            self._search_id += 1
+            if self._path is None:
+                return self._search_id
+            if self._ensure_started():
+                self._reopen()
+            self._searching = True
+            self._send(("find_data", self._token, self._search_id, query))
             return self._search_id
 
     def want_reading(self, page: int) -> None:
