@@ -201,7 +201,7 @@ QTabBar#modeTabs {{ background: transparent; }}
 QTabBar#modeTabs::tab {{
     background: transparent; color: {c.muted}; font-weight: 600;
     border: none; border-radius: 9px;
-    padding: 5px 14px 5px 10px; margin: 0 3px 0 0; min-height: 20px;
+    padding: 5px 14px 5px 10px; margin: 0 3px 0 0; min-height: 24px;
 }}
 QTabBar#modeTabs::tab:hover {{ background: {c.hover}; color: {c.text}; }}
 QTabBar#modeTabs::tab:selected {{ background: {c.accent}; color: {c.on_accent}; }}

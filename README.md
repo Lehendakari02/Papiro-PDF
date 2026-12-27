@@ -6,12 +6,12 @@ Editor de PDF **gratuito, sin anuncios y que funciona sin conexión** para Windo
 
 Pensado para el día a día:
 
-- 📖 **Leer** PDFs con comodidad: pestañas, modo oscuro, modo lectura.
+- 📖 **Leer** PDFs con comodidad: pestañas, modo oscuro, modo lectura, en voz alta.
 - ✏️ **Anotar y estudiar**: subrayar, resaltar, notas y dibujo, guardado dentro del propio PDF.
-- 🖊️ **Editar** el texto del PDF como en Word, y sus imágenes, enlaces e índice.
+- 🖊️ **Editar** el texto del PDF como en Word, también en páginas escaneadas, y sus imágenes, enlaces e índice.
 - 📝 **Rellenar** formularios y escribir sobre cualquier documento.
 - ✍️ **Firmar** con firma manuscrita o con **certificado digital** (FNMT, DNIe) con validez legal.
-- 📑 **Organizar** páginas: unir, dividir, reordenar, rotar, comprimir, comparar.
+- 📑 **Organizar** páginas: unir, dividir, reordenar, rotar, comprimir, comparar, y pasar a Word, Excel y PowerPoint.
 
 Tus documentos nunca salen de tu ordenador. Los PDFs que guarda son estándar y se abren en cualquier otro lector.
 
@@ -27,9 +27,11 @@ Versión 1.4: **leer, estudiar, editar, rellenar, firmar, organizar y el papeleo
 - **Leer**: pestañas que vuelven al abrir, buscador sin tildes ni mayúsculas (la ñ
   no es una n, encuentra palabras partidas con guion), índice, miniaturas, modo
   oscuro y papel sepia, leer en voz alta con las voces del ordenador, ver solo el
-  texto con la letra grande, desplazamiento automático, contar palabras, imprimir y actualización con un clic.
+  texto con la letra grande, desplazamiento automático, contar palabras, capas de
+  los planos, imprimir (también en póster) y actualización con un clic.
 - **Anotar**: subrayar, resaltar y tachar con cualquier color, notas, texto sobre
-  la página, dibujo con presión del lápiz, formas, herramientas favoritas, márgenes
+  la página, dibujo con presión del lápiz, formas, globos con flecha, comentarios,
+  medir planos a su escala, herramientas favoritas, márgenes
   para apuntes, hojas en blanco, marcadores, panel de anotaciones, resumen, modo
   repaso, saltar a un artículo, dos documentos lado a lado, carpeta de documentos
   (buscar en todos a la vez)
@@ -41,10 +43,11 @@ Versión 1.4: **leer, estudiar, editar, rellenar, firmar, organizar y el papeleo
   multifunción.
 - **Rellenar y firmar**: formularios, «Mis datos», sellos, firma manuscrita y firma
   con certificado digital (FNMT, archivo .p12/.pfx, DNIe), también de varios
-  documentos a la vez, y comprobar las firmas de un PDF.
+  documentos a la vez, cerrar un documento al firmarlo, comprobar las firmas de un
+  PDF, y vaciar un formulario o guardar y traer sus datos.
 - **Oficina**: formularios con cálculos, perfiles de empresa en «Mis datos», sello
   de empresa y «Recibido» numerado, «Preparar para enviar» a una sede (también
-  PDF/A), rellenar en serie desde Excel, números de página y marca de agua,
+  PDF/A), rellenar en serie desde Excel, números de página, logotipo y marca de agua,
   archivos adjuntos.
 - **Idiomas**: el programa, la ayuda y el instalador en español, inglés, catalán,
   euskera y gallego (por defecto, el de Windows).
@@ -52,7 +55,8 @@ Versión 1.4: **leer, estudiar, editar, rellenar, firmar, organizar y el papeleo
   RTF, libros electrónicos, texto e imágenes, aunque no tengas Office.
 - **Organizar**: ordenar, girar, eliminar e insertar páginas; unir, dividir y
   extraer; de foto a PDF; pasar a Word o a PowerPoint, las tablas a Excel; exportar
-  como imagen o texto y sacar las imágenes; muchos archivos a la vez; tapar datos de verdad;
+  como imagen o texto y sacar las imágenes; muchos archivos a la vez, con listas de
+  tareas seguidas; tapar datos de verdad y encontrar solos los DNI, teléfonos o cuentas;
   comprimir; poner o quitar la contraseña; comparar dos versiones de un documento;
   recortar, cambiar el tamaño, duplicar y sustituir páginas; quitar las páginas
   en blanco.
@@ -77,6 +81,10 @@ El avance está en [`PLAN.md`](PLAN.md).
 | Organizar | Editar el texto |
 | --- | --- |
 | ![El modo Organizar con las miniaturas de las páginas](docs/capturas/organizar.png) | ![Un párrafo abierto para escribir, con su barra de letra, tamaño, color y alineación](docs/capturas/editar-texto.png) |
+
+| Medir planos | Buscar y tapar datos |
+| --- | --- |
+| ![Un plano con las superficies y las distancias medidas y la lista con lo que suman](docs/capturas/medir.png) | ![Los DNI, teléfonos, correos y cuentas de un contrato, encontrados y marcados para taparlos](docs/capturas/tapar-datos.png) |
 
 Los documentos de las capturas son de ejemplo.
 
@@ -161,9 +169,10 @@ ayudar, cualquiera de estas cosas sirve:
 ## In English
 
 Papiro PDF is a free, ad-free and open-source PDF editor for Windows, Mac and
-Linux: read, highlight and annotate, edit the text as in Word, fill in forms, sign
-by hand or with a digital certificate, recognise the text of scanned documents (OCR) and merge,
-split or reorder pages. Everything works offline on your computer: no accounts,
+Linux: read (also aloud), highlight and annotate, edit the text as in Word, even on
+scanned pages, fill in forms, sign by hand or with a digital certificate, recognise the
+text of scanned documents (OCR), measure plans, find and black out personal data,
+convert to Word, Excel or PowerPoint, and merge, split or reorder pages. Everything works offline on your computer: no accounts,
 and your documents are never sent anywhere. The program speaks Spanish,
 English, Catalan, Basque and Galician (it follows the language of the system).
 [Download for Windows](https://github.com/Lehendakari02/Papiro-PDF/releases/latest/download/Instalar-Papiro-PDF.exe),
