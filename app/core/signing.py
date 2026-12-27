@@ -19,7 +19,6 @@ import io
 import os
 import tempfile
 import urllib.request
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -36,55 +35,22 @@ from pyhanko.sign.timestamps import TimeStamper
 from pyhanko_certvalidator.registry import SimpleCertificateStore
 
 from app.core import windows_store
+from app.core.signing_base import (  # noqa: F401 - kept here, where they were
+    BOX_SIZE,
+    DEFAULT_TIMESTAMP_SERVER,
+    CertificateExpired,
+    NotAllowed,
+    NotForSigning,
+    PasswordProtected,
+    SigningError,
+    TimestampFailed,
+    Visible,
+)
 from app.core.windows_store import StoreCertificate
 
 FIELD_PREFIX = "Firma"
 MAX_CHAIN_LENGTH = 10
-# A free timestamping service, trusted by Adobe Reader. It can be changed in the
-# settings (for example to a qualified Spanish one).
-DEFAULT_TIMESTAMP_SERVER = "http://timestamp.digicert.com"
 TIMESTAMP_TIMEOUT = 15  # seconds
-BOX_SIZE = (170.0, 56.0)  # a visible signature, as shown: 6 by 2 centimetres
-
-
-class SigningError(Exception):
-    """The document could not be signed. The original file is untouched."""
-
-
-class CertificateExpired(SigningError):
-    """The certificate is out of date (or not valid yet): validators refuse it."""
-
-
-class NotForSigning(SigningError):
-    """The certificate is meant for other uses (encrypting, logging in)."""
-
-
-class PasswordProtected(SigningError):
-    """The document asks for a password, and none (or a wrong one) was given."""
-
-
-class NotAllowed(SigningError):
-    """The author of the document does not allow filling it in or signing it."""
-
-
-class TimestampFailed(SigningError):
-    """The timestamping server could not be reached or gave a bad answer."""
-
-
-@dataclass(frozen=True)
-class Visible:
-    """Where a visible signature goes and what it shows.
-
-    ``rect`` is in the coordinates of the page as shown (turned pages too),
-    like everything the view hands over. ``png`` is the handwritten signature
-    to show at its left, if wanted. ``field``: the name of an empty signature
-    field of the document to sign in (``rect`` is then its box).
-    """
-
-    page: int
-    rect: tuple[float, float, float, float]
-    png: bytes | None = None
-    field: str = ""
 
 
 def empty_signature_fields(path: str | Path, password: str | None = None) -> list[tuple]:

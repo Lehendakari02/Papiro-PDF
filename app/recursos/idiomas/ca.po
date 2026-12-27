@@ -1422,6 +1422,10 @@ msgid "Antes de subir un formulario a una sede, «Preparar para enviar» lo deja
 msgstr "Abans de pujar un formulari a una seu, «Preparar per enviar» el deixa fix, net i de la mida que demanen."
 
 #: app/ui/help_topics.py
+msgid "Antes, elige las páginas en las miniaturas; si no, se extrae la que estás leyendo."
+msgstr "Abans, tria les pàgines a les miniatures; si no, s'extreu la que estàs llegint."
+
+#: app/ui/help_topics.py
 msgid "anverso reverso escáner"
 msgstr "anvers revers escàner"
 
@@ -3521,8 +3525,8 @@ msgid "Dejar de crear y rellenar el formulario para probarlo"
 msgstr "Deixar de crear i emplenar el formulari per provar-lo"
 
 #: app/ui/main_window.py
-msgid "Dejar de ver al lado"
-msgstr "Deixar de veure al costat"
+msgid "Dejar de ver dos documentos"
+msgstr "Deixar de veure dos documents"
 
 #: app/ui/main_window.py
 #: app/ui/side_by_side.py
@@ -4015,9 +4019,13 @@ msgid "dos documentos a la vez tema y ley comparar"
 msgstr "dos documents alhora tema i llei comparar"
 
 #: app/ui/features.py
+msgid "Dos documentos a la vez, o las páginas de dos en dos"
+msgstr "Dos documents alhora, o les pàgines de dues en dues"
+
+#: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "dos documentos lado a lado dividir pantalla comparar a la vez tema ley"
-msgstr "dos documents costat a costat dividir pantalla comparar alhora tema llei"
+msgid "dos pdf documentos lado a lado al lado izquierda derecha dividir partir pantalla comparar a la vez tema ley"
+msgstr "dos pdf documents costat a costat al costat esquerra dreta dividir partir pantalla comparar alhora tema llei"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -4620,10 +4628,6 @@ msgstr "Tria les pàgines a les miniatures (o llegeix la que vulguis) i prem «D
 #: app/ui/help_topics.py
 msgid "Elige las páginas en las miniaturas y pulsa «Copiar páginas» (o Ctrl+C en las miniaturas)."
 msgstr "Tria les pàgines a les miniatures i prem «Copiar pàgines» (o Ctrl+C a les miniatures)."
-
-#: app/ui/help_topics.py
-msgid "Elige las páginas en las miniaturas y, con el botón derecho, «Extraer páginas»."
-msgstr "Tria les pàgines a les miniatures i, amb el botó dret, «Extreure pàgines»."
 
 #: app/ui/help_topics.py
 msgid "Elige las páginas: la que lees, todas o unas concretas."
@@ -8057,8 +8061,8 @@ msgid "Mientras están ocultas, el mismo sitio dice «Mostrar anotaciones»: pú
 msgstr "Mentre estan amagades, el mateix lloc diu «Mostrar les anotacions»: prem-lo i tornen."
 
 #: app/ui/help_topics.py
-msgid "Mientras lo ves, el mismo sitio dice «Dejar de ver al lado»."
-msgstr "Mentre el veus, el mateix lloc diu «Deixar de veure al costat»."
+msgid "Mientras lo ves, el mismo sitio dice «Dejar de ver dos documentos»."
+msgstr "Mentre els veus, el mateix lloc diu «Deixar de veure dos documents»."
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -10081,10 +10085,6 @@ msgstr "Pots tapar un DNI de debò abans d'enviar un document."
 msgid "Puedes unir varios PDF en uno, o dividir uno en partes."
 msgstr "Pots unir diversos PDF en un, o dividir-ne un en parts."
 
-#: app/ui/help_topics.py
-msgid "Puedes ver dos documentos a la vez, uno al lado del otro."
-msgstr "Pots veure dos documents alhora, l'un al costat de l'altre."
-
 #: app/ui/main_window.py
 msgid "Puesto. Se guarda en el PDF al guardar; Deshacer lo quita."
 msgstr "Posat. Es desa al PDF en desar; Desfer el treu."
@@ -10378,8 +10378,8 @@ msgid "Pulsa «Unir» y añade los documentos, o arrástralos a la lista; ordén
 msgstr "Prem «Unir» i afegeix els documents, o arrossega’ls a la llista; ordena’ls pujant, baixant o arrossegant."
 
 #: app/ui/help_topics.py
-msgid "Pulsa «Ver al lado»: con dos documentos abiertos, el otro se pone a la derecha; con más, te pregunta cuál."
-msgstr "Prem «Veure al costat»: amb dos documents oberts, l'altre es posa a la dreta; amb més, et pregunta quin."
+msgid "Pulsa «Ver dos documentos»: con dos documentos abiertos, el otro se pone a la derecha; con más, te pregunta cuál."
+msgstr "Prem «Veure dos documents»: amb dos documents oberts, l'altre es posa a la dreta; amb més, et pregunta quin."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Ver página entera»: cabe la hoja completa en la pantalla."
@@ -12419,8 +12419,12 @@ msgid "También abre documentos de Word (.docx y el antiguo .doc), Excel (.xlsx,
 msgstr "També obre documents de Word (.docx i l'antic .doc), Excel (.xlsx, .xls), PowerPoint (.pptx, .ppt), LibreOffice (.odt), RTF, llibres electrònics (ePub, MOBI, FB2), XPS, text (.txt) i imatges: es converteixen en un PDF en obrir-los, amb el seu format (negretes, llistes, taules, imatges), i els pots subratllar i anotar com qualsevol altre. L'original no es toca."
 
 #: app/ui/help_topics.py
-msgid "También con el botón derecho sobre una pestaña → «Ver al lado»."
-msgstr "També amb el botó dret sobre una pestanya → «Veure al costat»."
+msgid "También con el botón derecho sobre las miniaturas → «Extraer a un documento nuevo…»."
+msgstr "També amb el botó dret sobre les miniatures → «Extreure a un document nou…»."
+
+#: app/ui/help_topics.py
+msgid "También está en Menú → Ver, en Anotar → «Más» y con el botón derecho sobre una pestaña («Ver al lado»)."
+msgstr "També és a Menú → Veure, a Anotar → «Més» i amb el botó dret sobre una pestanya («Veure al costat»)."
 
 #: app/ui/help_topics.py
 msgid "También funciona en la casilla de la página, abajo."
@@ -13199,8 +13203,6 @@ msgstr "Veure"
 msgid "Ver adjuntos"
 msgstr "Veure adjunts"
 
-#: app/ui/features.py
-#: app/ui/help_topics.py
 #: app/ui/main_window.py
 msgid "Ver al lado"
 msgstr "Veure al costat"
@@ -13212,6 +13214,15 @@ msgstr "Veure com ajudar el projecte, si vols"
 #: app/ui/help_window.py
 msgid "Ver cómo se hace"
 msgstr "Veure com es fa"
+
+#: app/ui/features.py
+msgid "Ver dos"
+msgstr "Veure dos"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Ver dos documentos"
+msgstr "Veure dos documents"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -13934,9 +13945,17 @@ msgstr "«Afegir apartat» en posa un de nou. Arrossega'ls per ordenar-los; amb 
 msgid "«Buscar en todos los documentos» busca a la vez en todos, con las reglas del buscador."
 msgstr "«Cercar a tots els documents» cerca alhora a tots, amb les regles del cercador."
 
+#: app/ui/help_topics.py
+msgid "«Buscar y reemplazar» cambia una palabra en todo el documento de una vez."
+msgstr "«Cercar i substituir» canvia una paraula a tot el document d'un sol cop."
+
 #: app/ui/search_panel.py
 msgid "«casa» no encuentra «casas»"
 msgstr "«casa» no troba «cases»"
+
+#: app/ui/help_topics.py
+msgid "«Comparar» te enseña qué ha cambiado entre dos versiones de un documento."
+msgstr "«Comparar» t'ensenya què ha canviat entre dues versions d'un document."
 
 #: app/ui/help_topics.py
 msgid "«Cuáles» imprime solo las impares o solo las pares: para las dos caras a mano, primero las impares, da la vuelta al papel y luego las pares."
@@ -13945,6 +13964,10 @@ msgstr "«Quines d'elles» imprimeix només les senars o només les parells: per
 #: app/ui/help_topics.py
 msgid "«Dar la vuelta al orden» pone la última página primero."
 msgstr "«Girar l'ordre» posa l'última pàgina primer."
+
+#: app/ui/help_topics.py
+msgid "«Editar imágenes» mueve, cambia o quita una foto que ya estaba en el PDF."
+msgstr "«Editar imatges» mou, canvia o treu una foto que ja era al PDF."
 
 #: app/ui/help_topics.py
 msgid "«En orden inverso» saca la última primero, para impresoras que dejan las hojas boca arriba."
@@ -13977,6 +14000,10 @@ msgstr "«Res: tornar a veure la pàgina sencera» treu el retall, també un de 
 #: app/ui/help_topics.py
 msgid "«Normal (200 ppp)» basta para casi todo; «Alta (300 ppp)» es para la letra muy pequeña y ocupa más."
 msgstr "«Normal (200 ppp)» n'hi ha prou per a gairebé tot; «Alta (300 ppp)» és per a la lletra molt petita i ocupa més."
+
+#: app/ui/help_topics.py
+msgid "«Nuevo PDF en blanco» te da una hoja lisa, de rayas o cuadriculada para tomar notas."
+msgstr "«PDF nou en blanc» et dona un full llis, ratllat o quadriculat per prendre notes."
 
 #: app/ui/help_topics.py
 msgid "«Nuevo sello con imagen…» guarda el sello de tinta o el logotipo de tu empresa."
@@ -14023,8 +14050,8 @@ msgid "«Recibido» pone la fecha, la hora y el número de entrada, uno más cad
 msgstr "«Rebut» posa la data, l'hora i el número d'entrada, un més cada vegada."
 
 #: app/ui/help_topics.py
-msgid "«Reconocer texto» lee también los escaneados en inglés."
-msgstr "«Reconèixer el text» també llegeix els escanejats en anglès."
+msgid "«Reconocer texto» lee escaneados en español, inglés, catalán, euskera y gallego."
+msgstr "«Reconèixer el text» llegeix escanejats en espanyol, anglès, català, basc i gallec."
 
 #: app/ui/help_topics.py
 msgid "«Reemplazar todo» lo cambia en todo el documento y dice cuántos sitios son."
@@ -14037,6 +14064,10 @@ msgstr "«Substituir» canvia només el resultat marcat i passa al següent; la 
 #: app/ui/help_topics.py
 msgid "«Restablecer todas» vuelve a las de siempre."
 msgstr "«Restablir-les totes» torna a les de sempre."
+
+#: app/ui/help_topics.py
+msgid "«Sacar las imágenes» guarda las fotos de un PDF con su calidad original."
+msgstr "«Treure les imatges» desa les fotos d'un PDF amb la qualitat original."
 
 #: app/ui/help_topics.py
 msgid "«Seguridad» dice qué deja hacer el autor; «Letras», si van dentro del archivo."
@@ -14053,6 +14084,10 @@ msgstr "«Traduir» mostra al costat la pàgina en el teu idioma, sense enviar e
 #: app/ui/help_topics.py
 msgid "«Varios archivos a la vez» comprime o convierte una carpeta entera de una vez."
 msgstr "«Diversos fitxers alhora» comprimeix o converteix una carpeta sencera d'un cop."
+
+#: app/ui/help_topics.py
+msgid "«Ver dos», en Leer, pone dos documentos a la vez, uno al lado del otro."
+msgstr "«Veure dos», a Llegir, posa dos documents alhora, l'un al costat de l'altre."
 
 #: app/ui/help_topics.py
 msgid "«Versiones anteriores» te deja volver a como estaba un PDF esta mañana."
@@ -14305,6 +14340,10 @@ msgstr "Sabies que…? {0}"
 #: app/ui/help_topics.py
 msgid "¿Un impreso en papel o en PDF sin campos? «Crear formulario» le pone cajas, casillas y listas para que otros lo rellenen en cualquier lector."
 msgstr "Un imprès en paper o un PDF sense camps? «Crear formulari» hi posa caixes, caselles i llistes perquè altres l'emplenin en qualsevol lector."
+
+#: app/ui/help_topics.py
+msgid "¿Un libro escaneado abierto? «Partir páginas dobles» deja cada página en su hoja."
+msgstr "Un llibre escanejat obert? «Partir pàgines dobles» deixa cada pàgina al seu full."
 
 #: app/ui/help_topics.py
 msgid "¿Un PDF largo sin índice? Selecciona cada título, pulsa «Añadir apartado» y le haces uno."

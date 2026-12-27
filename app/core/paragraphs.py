@@ -275,6 +275,8 @@ class _Rule:
 class _Page:
     """What a page says and draws, gathered for editing it."""
 
+    starts: list[float] = []  # where the lines seen so far start, in order
+
     def __init__(self, page) -> None:
         self.page = page
         self.spans, self.glyphs = text_edit._read_trace(page)
@@ -282,10 +284,12 @@ class _Page:
             self.spans[g.span].kind == INVISIBLE and not g.space for g in self.glyphs if g.letter
         )
         self.across, self.upright, self.frames, self.thin = _rules(page)
-        letters = self._letters()
-        self.lines = [
-            line for row in self._rows(letters) for line in self._pieces(row) if line.letters
-        ]
+        rows = self._rows(self._letters())
+        self.lines = [line for row in rows for line in self._pieces(row) if line.letters]
+        # Cells side by side without a line between them, closer than usual:
+        # the other rows of the table say where each column starts.
+        self.starts = sorted(line.left for line in self.lines)
+        self.lines = [line for row in rows for line in self._pieces(row) if line.letters]
         self.lines.sort(key=lambda line: (line.y, line.left))
         self.paragraphs = self._gather()
 
@@ -413,10 +417,14 @@ class _Page:
         if not even and len(gaps) >= 4:
             limit = min(limit, max(3.2 * median(gaps), 0.9 * height))
         pieces, piece = [], [row[0]]
+        wide = max(1.6 * (median(gaps) if len(gaps) >= 3 else 0.28 * height), 0.45 * height)
         for before, after in zip(row, row[1:], strict=False):
             gap = after.x - max(one.end for one in piece[-3:])
-            if gap > limit or (
-                gap > -0.2 * height and self._wall(before.end, after.x, after.y, height)
+            column = gap > wide and self._starting_at(after.x) >= 3
+            if (
+                column
+                or gap > limit
+                or (gap > -0.2 * height and self._wall(before.end, after.x, after.y, height))
             ):
                 pieces.append(piece)
                 piece = []
@@ -438,6 +446,9 @@ class _Page:
                 joined.pop()
             joined.append(line)
         return joined
+
+    def _starting_at(self, x: float) -> int:
+        return bisect_left(self.starts, x + 0.6) - bisect_left(self.starts, x - 0.6)
 
     def _line(self, letters: list[_Letter]) -> _Line:
         sizes = [letter.height for letter in letters]
@@ -483,11 +494,13 @@ class _Page:
             at += 1
         return False
 
-    def _edges(self) -> dict[int, float]:
-        """For each line, how far right the ones that start as it does go."""
+    def _edges(self) -> tuple[dict[int, float], dict[int, bool]]:
+        """For each line, how far right the ones that start as it does go,
+        and whether there is something beside it."""
         starts = sorted(range(len(self.lines)), key=lambda at: self.lines[at].left)
         lefts = [self.lines[at].left for at in starts]
-        found = {}
+        found: dict[int, float] = {}
+        besides: dict[int, bool] = {}
         for number, line in enumerate(self.lines):
             low = bisect_left(lefts, line.left - 2)
             high = bisect_left(lefts, line.left + 2)
@@ -508,7 +521,44 @@ class _Page:
                 beside = min(beside, rule.x0 + 0.3 * line.size)
             # Another column, or the side of its cell, is where its own ends.
             found[number] = max(line.right, min(max(alike), beside - 0.5 * line.size))
-        return found
+            besides[number] = beside < 1e9
+        return found, besides
+
+    def _full(self, edges: dict[int, float], besides: dict[int, bool]) -> dict[int, float]:
+        """How far right a line goes when no other word fits in it."""
+        # A narrow column with others beside it ends where its lines do: the
+        # blank between columns is not room for one more word.
+        full = dict(edges)
+        run: list[int] = []
+        for at in [*sorted(range(len(self.lines)), key=self._place), None]:
+            line = self.lines[at] if at is not None else None
+            last = self.lines[run[-1]] if run else None
+            if last is not None and not (
+                line is not None
+                and abs(line.left - last.left) <= 2
+                and 0.7 * last.size <= line.y - last.y <= 1.8 * last.size
+                and abs(line.size - last.size) <= 0.12 * last.size
+            ):
+                self._narrow(run, besides, full)
+                run = []
+            if at is not None:
+                run.append(at)
+        return full
+
+    def _place(self, at: int) -> tuple[int, float]:
+        line = self.lines[at]
+        return round(line.left / 3), line.y
+
+    def _narrow(self, run: list[int], besides: dict[int, bool], full: dict[int, float]) -> None:
+        """The lines of a run end where the longest does, if two of them do."""
+        lines = [self.lines[at] for at in run]
+        if len(lines) < 4 or not any(besides[at] for at in run):
+            return
+        size = lines[0].size
+        rights = sorted((line.right for line in lines), reverse=True)
+        if rights[0] - lines[0].left >= 12 * size and rights[2] >= rights[0] - 2.5 * size:
+            for at in run:
+                full[at] = min(full[at], rights[0])
 
     def _walls_right(self, line: _Line):
         middle = line.y - 0.3 * line.size
@@ -529,9 +579,11 @@ class _Page:
             at += 1
 
     def _gather(self) -> list[_Paragraph]:
-        edges = self._edges()
+        edges, besides = self._edges()
+        full = self._full(edges, besides)
         done: list[_Paragraph] = []
         limits: list[float] = []
+        fulls: list[float] = []
         open_: list[int] = []
         for number, line in enumerate(self.lines):
             open_ = [
@@ -539,16 +591,18 @@ class _Page:
             ]
             chosen = None
             for at in reversed(open_):
-                if self._goes_on(done[at], line, max(limits[at], edges[number])):
+                if self._goes_on(done[at], line, max(fulls[at], full[number])):
                     chosen = at
                     break
             if chosen is None:
                 done.append(_Paragraph([line]))
                 limits.append(edges[number])
+                fulls.append(full[number])
                 open_.append(len(done) - 1)
             else:
                 done[chosen].lines.append(line)
                 limits[chosen] = max(limits[chosen], edges[number])
+                fulls[chosen] = max(fulls[chosen], full[number])
         for paragraph, limit in zip(done, limits, strict=True):
             self._finish(paragraph, limit)
         steps = [(one.size, one.step) for one in done if len(one.lines) > 1]
@@ -581,7 +635,11 @@ class _Page:
         if (
             self._all_bold(last) != self._all_bold(line)
             and all(self._all_bold(one) == self._all_bold(last) for one in paragraph.lines)
-            and (self._all_bold(last) or len(paragraph.lines) > 1)
+            and (
+                self._all_bold(last)
+                or len(paragraph.lines) > 1
+                or last.letters[-1].text in ".:;!?…"
+            )
         ):
             return False  # a title and its text
         first_word = _words_of(line.letters)[0]
@@ -761,7 +819,10 @@ class _Page:
         right = max(one.right for one in self.lines)
         middle = (left + right) / 2 if right - left > 0.5 * width else width / 2
         far = line.left > max(0.15 * width, left + 0.08 * width)
-        return far and min(abs(line.middle - width / 2), abs(line.middle - middle)) <= 2.5
+        off = min(abs(line.middle - width / 2), abs(line.middle - middle))
+        # A title almost as wide as the page: nothing else starts where it does.
+        alone = all(one is line or abs(one.left - line.left) > 1.5 for one in self.lines)
+        return (far and off <= 2.5) or (alone and len(self.lines) > 3 and off <= 1.0)
 
     def _stretched(self, line: _Line) -> bool:
         words = _words_of(line.letters)
@@ -769,7 +830,14 @@ class _Page:
             after[0].x - max(one.end for one in before)
             for before, after in zip(words, words[1:], strict=False)
         ]
-        return bool(gaps) and not 0.2 * line.size <= median(gaps) <= 0.3 * line.size
+        # Letters written apart leave their own room at both sides of a space.
+        inside = [
+            after.x - before.end
+            for word in words
+            for before, after in zip(word, word[1:], strict=False)
+        ]
+        apart = min(max(median(inside), 0.0), 0.3 * line.size) if len(inside) >= 6 else 0.0
+        return bool(gaps) and not (0.2 * line.size <= median(gaps) - 2 * apart <= 0.3 * line.size)
 
     def _margin(self) -> float:
         """The left margin of the page (the right one is taken to be the same)."""
@@ -1109,6 +1177,7 @@ class _NewWord:
     word: _Word | None = None  # the word of the page it is, untouched
     scale: float = 1.0  # how many times bigger it was made
     blank: float = 0.0  # how wide its font has the space, if it was given another
+    broken: bool = False  # it goes on in the next line: it is wider than one
 
     @property
     def width(self) -> float:
@@ -1200,16 +1269,20 @@ class _Fonts:
             if look.font is not None:  # nor is it like the one it was
                 flags &= ~(MONO | text_edit.SERIF)
             flags |= (BOLD if wanted[1] else 0) | (ITALIC if wanted[2] else 0)
-            written, _look, borrowed = text_edit._new_letters(
-                text,
-                like if like is not None and like.style else None,
-                replace(span, font_name=name, flags=flags, size=size),
-                self.fonts,
-                0.0,
-            )
-            # (Which font it is is not told: another look was asked for.)
-            self.borrowed.update(borrowed)
-            letters = [(one, style[0], one.width) for one, style in written]
+            try:
+                written, _look, borrowed = text_edit._new_letters(
+                    text,
+                    like if like is not None and like.style else None,
+                    replace(span, font_name=name, flags=flags, size=size),
+                    self.fonts,
+                    0.0,
+                )
+            except CommandError:
+                pass  # a sign of its own that no other font has: it stays as it is
+            else:
+                # (Which font it is is not told: another look was asked for.)
+                self.borrowed.update(borrowed)
+                letters = [(one, style[0], one.width) for one, style in written]
         if look.color is not None:
             space, color = 3, look.color
             stroke = stroke if kind == text_edit.STROKE else 0.0
@@ -1502,6 +1575,25 @@ def _space_of(fonts: _Fonts, paragraph: _Paragraph) -> float:
     return 0.25 * size
 
 
+def _broken(words: list, room: float) -> list:
+    """A word wider than the line (in a narrow cell) goes on in the next one,
+    instead of over what is beside it."""
+    out: list = []
+    for word in words:
+        if word == "\n" or word.width <= room:
+            out.append(word)
+            continue
+        part: list[_Piece] = []
+        start = 0.0
+        for piece in word.pieces:
+            if part and piece.text and piece.end - start > room:
+                out.append(replace(word, pieces=part, word=None, broken=True))
+                part, start = [], piece.dx
+            part.append(replace(piece, dx=piece.dx - start, end=piece.end - start))
+        out.append(replace(word, pieces=part, word=None))
+    return out
+
+
 def _wrapped(words: list, paragraph: _Paragraph, shape: _Shape, reshape: bool) -> list[_NewLine]:
     """The words in lines. A line that would say the same as one of the page
     is that line, untouched."""
@@ -1582,7 +1674,7 @@ def _wrapped(words: list, paragraph: _Paragraph, shape: _Shape, reshape: bool) -
         chosen = [words[at]]
         wide = words[at].width
         at += 1
-        while at < len(words) and words[at] != "\n":
+        while at < len(words) and words[at] != "\n" and not chosen[-1].broken:
             more = shape.between(chosen[-1], words[at]) + words[at].width
             if wide + more > room + 0.3:
                 break
@@ -1877,6 +1969,7 @@ class _Change:
         if order.formats:
             self.fonts.plain = self.read.spans[self.letters[0].glyph.span]
             words = _with_looks(self.fonts, words, order.text, order.formats)
+        words = _broken(words, right - max(first, body) + 0.45 * paragraph.size)
         lines = _wrapped(words, paragraph, shape, bool(order.width or order.align))
         step = order.leading * paragraph.size if order.leading else paragraph.step
         if order.leading:
@@ -2422,6 +2515,34 @@ class _Change:
                 (other.left for other in order[low:high] if other.left > run.left + 0.5),
                 default=1e9,
             )
+        # And no further than its own letters go: the last ones of a column
+        # do not reach the next one, where the lines are at other heights.
+        starts: dict[tuple[int, int], list[int]] = {}
+        glyphs = self.read.glyphs
+        for at, glyph in enumerate(glyphs):
+            if not glyph.rider:
+                starts.setdefault((round(glyph.x), round(glyph.y)), []).append(at)
+        firsts, past = [], -1
+        for run in runs:
+            near = [
+                at
+                for dx in (0, -1, 1)
+                for dy in (0, -1, 1)
+                for at in starts.get((round(run.left) + dx, round(run.y) + dy), ())
+                if at > past
+                and abs(glyphs[at].x - run.left) <= 0.3
+                and abs(glyphs[at].y - run.y) <= 0.3
+            ]
+            if near:
+                past = min(near)
+                firsts.append((past, run))
+        for (first, run), (after, _next) in zip(
+            firsts, [*firsts[1:], (len(glyphs), None)], strict=True
+        ):
+            own = glyphs[first:after]
+            if len(own) <= 2000:
+                end = max(g.box[2] for g in own if abs(g.y - run.y) <= 1.0)
+                run.right = min(run.right, end)
         return runs
 
     def _matched(self, flow: list) -> tuple[list, dict[int, float]]:
@@ -2694,6 +2815,10 @@ class _Change:
         """Every letter that was to stay is there, and the ones that move
         have moved exactly as much as they had to."""
         _spans, after = text_edit._read_trace(page)
+        unknown = [sum(g.letter == "\ufffd" for g in some) for some in (self.read.glyphs, after)]
+        if unknown[1] > unknown[0] + self.order.text.count("\ufffd"):
+            # (A font that lacks it leaves a hole where the letter was.)
+            raise CommandError(f"{text_edit.NO_LETTER}: a letter was not written")
         places: dict[tuple, list] = {}
         for glyph in after:
             if glyph.letter.strip():

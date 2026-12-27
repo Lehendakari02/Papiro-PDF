@@ -1979,7 +1979,7 @@ Notas de la Fase 5:
 | 6.1b | Arreglos de la revisión del código de las Fases 5 y 6 | «Buscar y tapar» tapa todas las apariciones; una foto del móvil se inserta derecha | 🔶 hecho; falta tu prueba (`docs/pruebas-pendientes.md`, «Revisión de las Fases 5 y 6») |
 | 6.2 | Editar texto por párrafos, como en Word (pedido por Julen el 24/12/2026: a un familiar suyo le faltaba editar, borrar y mover el texto) | Hago clic en un párrafo, escribo en la página, y lo de debajo se recoloca; lo arrastro y se mueve; lo borro y se cierra el hueco | ✅ probado en Windows con un contrato con tabla, y visto en Edge, 25/12/2026 |
 | 6.3 | Formato en «Editar texto»: negrita, cursiva, tamaño y color | Selecciono un título, lo pongo más grande y en negrita, y lo de debajo se recoloca | ✅ probado en Windows con un contrato con tabla, y visto en Edge, 25/12/2026 |
-| 6.4 | «Editar texto» completo para la versión final (pedido por Julen el 25/12/2026): tipo de letra, tamaño exacto, subrayado, cualquier color, alineación y espacio entre líneas | Pongo un párrafo en Arial 14, centrado y con más espacio, y se ve igual en Edge | ✅ fusionado (PR 223, 25/12/2026) y probado a mano en Windows el 26/12/2026: tres fallos encontrados y arreglados en el PR 221 |
+| 6.4 | «Editar texto» completo para la versión final (pedido por Julen el 25/12/2026): tipo de letra, tamaño exacto, subrayado, cualquier color, alineación y espacio entre líneas | Pongo un párrafo en Arial 14, centrado y con más espacio, y se ve igual en Edge | ✅ fusionado (PR 223, 25/12/2026) y probado a mano en Windows el 26/12/2026: tres fallos encontrados y arreglados en el PR 221 (unido) |
 
 Notas de la Fase 6:
 - **6.2 Editar texto (24/12/2026)** (`core/paragraphs.py`, `core/page_flow.py`,
@@ -2031,6 +2031,26 @@ Notas de la Fase 6:
     lo mismo, y el subrayado de una línea larga sobre una corta parecía una raya de
     separación → `_goes_on` y `_fence` lo distinguen. Los 1.684 párrafos de los PDF de
     muestra se leen igual que antes.
+  - **Comparado con Adobe (26/12/2026):** unos 1.500 cambios al azar (palabras, frases,
+    borrar, negrita, letra, tamaño, alinear, partir) en 21 PDF nuevos hechos con el
+    navegador, LibreOffice y ReportLab: contratos, revistas, tablas, listas, currículos y
+    facturas. Fallos encontrados y arreglados, con su prueba (`navegador.pdf`):
+    1) con las letras separadas desaparecían letras → la negrita parecía la letra buena,
+    porque es más ancha, y no tenía esas letras → se descuenta la separación y no vale una
+    fuente que no tiene esas letras (`text_edit._width_agreement`); además, si una letra no
+    sale, el cambio se deshace y se dice. 2) En páginas a dos columnas no dejaba cambiar
+    nada («otras letras cambiarían») → la última letra de cada renglón se movía con la otra
+    columna → se mira hasta dónde llega de verdad cada texto (`_Change._runs`). 3) Los PDF
+    impresos desde el navegador con fuentes modernas (Inter…) perdían su letra → el
+    navegador las guarda como dibujos (Type3), y no se sabía escribir con ellas → ya sí
+    (`_load_drawn_font`). 4) Una columna estrecha con otras al lado se leía en trozos, y las
+    celdas muy juntas sin rayas se leían como una sola frase → el ancho lo dicen los
+    renglones, y dónde empieza cada columna, las demás filas (`_full`, `_starting_at`).
+    5) Una palabra más ancha que su celda se escribía encima de la de al lado → sigue en el
+    renglón de abajo (`_broken`).
+  - **Lo que tiene Adobe y aquí no:** superíndice y subíndice nuevos (los que hay se
+    respetan), separación entre letras, y viñetas o números automáticos (se escriben a mano).
+    Que el texto pase solo a la página siguiente tampoco lo hace Adobe.
   - **Seguro:** se hace en el proceso ayudante, se comprueba que ninguna otra letra ha
     cambiado y, si algo falla, la página se queda como estaba y lo escrito vuelve al
     editor para no teclearlo otra vez.
@@ -3037,6 +3057,12 @@ Notas de R.5 «Preparar la publicación» (15/12/2026):
   numeradas tiene que volver a taparlos. Orden: Release `v1.4.0` (la crea Julen) → winget,
   AlternativeTo y Uptodown. Capturas rehechas con esta versión, a doble tamaño, y una nueva
   de «Editar texto».
+- **Encontrar las funciones con el ratón (26/12/2026):** Julen no encontraba cómo ver dos PDF
+  a la vez → «Ver al lado» solo estaba en Anotar → «Más» → ahora se llama «Ver dos
+  documentos» y está en Leer («Ver dos»), en Menú → Ver y en Anotar → «Más». Una prueba
+  (`test_every_function_is_found_without_the_finder`) falla si una función nueva se queda
+  sin botón ni menú. «Extraer páginas» tampoco lo tenía: está en Organizar, con las de
+  copiar y pegar páginas. Consejos nuevos para lo añadido en la 1.4.0.
 - Cuando winget acepte el paquete, añadir al README `winget install PapiroPDF.PapiroPDF`
   y, cuando salgan, los enlaces de AlternativeTo y Uptodown.
 
@@ -3408,7 +3434,7 @@ Tareas que se harán cuando estén terminadas R.5 (publicación) y la Fase 7.
 
 | # | Tarea | Terminado cuando… | Estado |
 |---|-------|-------------------|--------|
-| P.1 | Medir el rendimiento con PDFs reales (decidido por Julen el 17/12/2026): con documentos de verdad (un PDF largo de apuntes como el «Tema 6», un BOE, un escaneado), medir cuánto tarda en abrirse el programa, cuánto en abrir cada PDF, cómo van los saltos de página y el dibujado al desplazarse, y cuánta memoria usa con PDFs muy grandes. Se arregla solo lo que se note de verdad al usarlo | Hay una tabla con las medidas y, si algo se notaba, el arreglo con las medidas de antes y después; si no sale nada notable, se apunta así y la tarea se cierra sin cambios | ⬜ |
+| P.1 | Medir el rendimiento con PDFs reales (decidido por Julen el 17/12/2026): con documentos de verdad (un PDF largo de apuntes como el «Tema 6», un BOE, un escaneado), medir cuánto tarda en abrirse el programa, cuánto en abrir cada PDF, cómo van los saltos de página y el dibujado al desplazarse, y cuánta memoria usa con PDFs muy grandes. Se arregla solo lo que se note de verdad al usarlo | Hay una tabla con las medidas y, si algo se notaba, el arreglo con las medidas de antes y después; si no sale nada notable, se apunta así y la tarea se cierra sin cambios | 🔶 en el pull request: medido con PDF muy pesados en un ordenador limitado a la velocidad de uno viejo, y arreglado lo que se notaba (26/12/2026, antes de la Release por decisión de Julen). Falta medir en un portátil viejo de verdad |
 | P.2 | Arreglos de la auditoría de Windows, Mac y Linux (pedida por Julen el 24/12/2026; diez fallos, todos con su prueba, en `tests/core/test_undo_after_saving.py`, `test_answers_travel.py`, `test_signature_check.py`, `test_journal.py`, `test_saving.py` y `tests/ui/test_changes_on_their_way.py`) | Quito una imagen de una página, guardo y pulso Deshacer: la página vuelve entera. Tapo un dato en una página numerada, guardo y no queda en el archivo | ✅ fusionado (PR 202 y 203, 24/12/2026). Va en la versión 1.4.0 (la 1.3.2 no se publicó aparte, decidido por Julen el 25/12/2026) |
 
 Notas de P.1:
@@ -3420,6 +3446,27 @@ Notas de P.1:
   `tests/ejemplos/` para que cualquiera pueda repetir las medidas. Ningún
   documento de nadie se sube al repositorio.
 - Si no sale nada notable, se queda como está (decisión de Julen).
+- **Cambio de idea (26/12/2026):** Julen avisa de que su ordenador es muy potente y mucha
+  gente usará portátiles viejos y PDF más pesados. Se midió en Linux dejando al programa
+  0,6 de un núcleo, con PDF inventados (no están en el repositorio por su tamaño):
+
+  | Qué | Antes | Después |
+  |---|---|---|
+  | Abrir el programa | 1,64 s | 1,30 s |
+  | Abrir un formulario de 2.400 campos | 2,22 s | 0,60 s |
+  | Abrir un libro de 3.000 páginas | 0,89 s | igual |
+  | Saltar a otra página del libro | 0,2 s o menos | igual |
+  | Buscar en las 3.000 páginas (el primer resultado sale al momento) | 11,5 s | igual; la segunda vez, 0,7 s |
+  | Abrir un escaneado de 443 MB / saltar de página | 1,1 s / 0,5 s | igual |
+  | Saltar a un plano de 120.000 líneas por página | 5,3 s | 4,15 s |
+
+- **Qué se cambió:** la firma con certificado se carga al usarla y no al abrir el programa
+  (`core/signing_base.py`); los campos de los formularios se leen página a página después
+  de dibujar; una página muy cargada se dibuja a tiras y se deja a medias si ya no se mira
+  (`render_service.render_in_strips`); la memoria que se usa para ir más rápido depende de
+  la que tenga el ordenador (`core/computer.py`).
+- **Lo que no baja:** una página con más de cien mil líneas tarda unos 2 s en ese ordenador;
+  es lo que tarda el motor.
 
 Notas de P.2 (síntoma → causa → arreglo):
 - **Página en blanco** al deshacer un cambio de imagen ya guardado → la orden solo

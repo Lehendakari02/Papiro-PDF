@@ -20,6 +20,7 @@ PDFs que usan las pruebas automáticas. Todo el contenido es inventado, salvo
 | `escaneado.pdf` | 3 páginas que son solo una imagen torcida y con ruido | Reconocer texto (OCR) |
 | `escaneado-ingles.pdf` | Un conocimiento de embarque (*bill of lading*) inventado, en inglés, escaneado torcido y con ruido | Reconocer texto en inglés |
 | `ocr-malo.pdf` | Escaneado con texto oculto lleno de fallos ("Articu1o", "ano") | Rehacer el OCR, búsqueda aproximada |
+| `navegador.pdf` | Página inventada impresa por un navegador (`navegador.html`): letras separadas, columnas estrechas y una fuente guardada como dibujos (Type3) | Editar texto |
 | `firmado.pdf` | Firmado con el certificado de prueba | Ver y comprobar firmas |
 | `certificado-prueba.p12` | Certificado inventado. La contraseña es `prueba` | Firmar en las pruebas |
 | `office/apuntes.doc` | Word 97-2003 inventado: título, negrita, color, lista numerada, viñeta, enlace, nota al pie, imagen, tabla con fila unida y salto de página | Abrir Word antiguo sin Office |
@@ -35,6 +36,9 @@ falta ejecutarlo para cambiarlos. `texto-dificil.pdf` se crea aparte, con la fun
 protegidos para firmar se crean con `python tests/ejemplos/generar_protegidos.py`,
 que necesita pikepdf (`pip install pikepdf`, solo para crearlos: el programa no lo
 usa), porque PyMuPDF guarda la protección de otra forma.
+
+`navegador.pdf` es `navegador.html` impresa a PDF con Chromium (necesita las fuentes Liberation Sans
+e Inter).
 
 Los tres de `office/` se hicieron una vez guardando con LibreOffice documentos escritos a
 mano (el Word con `tests/core/word_maker.py`, el Excel con openpyxl); no hace falta rehacerlos.

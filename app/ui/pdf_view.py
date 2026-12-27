@@ -59,6 +59,7 @@ from app.core import (
     arrange,
     attachments,
     bookmarks,
+    computer,
     conversations,
     crop,
     doc_links,
@@ -114,7 +115,7 @@ from app.core.render_service import (
 )
 from app.core.search import PageText, SearchHit
 from app.core.selection import caret_at, is_on_text, selected_text, selection_rects, word_at
-from app.core.signing import BOX_SIZE
+from app.core.signing_base import BOX_SIZE
 from app.core.stamps import (
     MARKS,
     PICTURE,
@@ -173,7 +174,7 @@ class Fit(Enum):
 
 PAGES_AHEAD = 3
 PAGES_BEHIND = 1
-CACHE_BYTES = 400 * 1024 * 1024
+CACHE_BYTES = computer.at_most(400 * 1024 * 1024)
 # Very close, a page is not drawn whole: only the pieces ("tiles") in sight are
 # drawn sharp, over a lighter picture of the whole page, like Adobe Reader or a
 # map. A page bigger than this, in pixels, goes by pieces.

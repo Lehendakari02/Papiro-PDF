@@ -69,3 +69,50 @@ def test_old_names_still_find_the_new_ones():
 def test_a_name_typed_as_it_is_comes_first():
     assert search_features("pdf en blanco")[0].id == "new_document"
     assert search_features("páginas en blanco")[0].id == "remove_blank_pages"
+
+
+# What has its place in the window and no button of the bars nor menu: the box
+# to search, the zoom control below, and the menus that «Sellos», «Firmar» and
+# «Mis datos» open when pressed.
+ELSEWHERE = {
+    "search",
+    "zoom_in",
+    "zoom_out",
+    "company_stamp",
+    "received",
+    "initials_everywhere",
+    "my_signature",
+    "my_data_edit",
+}
+
+
+def test_every_function_is_found_without_the_finder(window):
+    """Julen (26/12/2026) could not find how to see two PDFs at once."""
+    found, texts = set(), set()
+
+    def walk(menu):
+        menu.aboutToShow.emit()
+        for action in menu.actions():
+            found.add(action)
+            texts.add(action.text().replace("&", "").rstrip("…"))
+            if action.menu():
+                walk(action.menu())
+
+    for action in window.menuBar().actions():
+        walk(action.menu())
+    for bar in window.mode_toolbars.values():
+        for action in bar.actions():
+            found.add(action)
+            button = bar.widgetForAction(action)
+            menu = action.menu() or (button.menu() if hasattr(button, "menu") else None)
+            if menu:
+                walk(menu)
+    lost = {
+        feature.id
+        for feature in FEATURES
+        if window.feature_actions[feature.id] not in found and feature.name not in texts
+    }
+    assert lost == ELSEWHERE
+    beside = window.feature_actions["beside"]
+    assert beside in window.group_actions["two_views"].menu().actions(), "in Leer"
+    assert beside in window.group_actions["more_study"].menu().actions(), "in Anotar too"

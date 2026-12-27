@@ -11,7 +11,7 @@ from PySide6.QtGui import QColor, QIcon, QPainter, QPixmap
 from PySide6.QtWidgets import (
     QButtonGroup,
     QComboBox,
-    QHBoxLayout,
+    QGridLayout,
     QLabel,
     QListWidget,
     QListWidgetItem,
@@ -38,6 +38,7 @@ from app.ui.color_menu import ColorMenu, Swatch
 
 REFRESH_MS = 400  # after a change, the list is read again once things are quiet
 CHIP = 30
+COLORS_A_LINE = 6
 DOT = 14
 SHOWN_TEXT = 140  # letters of what an entry says shown in its row
 
@@ -64,7 +65,7 @@ class AnnotationPanel(QWidget):
         self._color = None  # the colour kept, or None for all
         self._wanted = False  # the list is old and is read again when seen
 
-        self.colors_row = QHBoxLayout()
+        self.colors_row = QGridLayout()
         self.colors_row.setSpacing(2)
         self.color_group = QButtonGroup(self)
         self.color_group.setExclusive(True)
@@ -170,18 +171,20 @@ class AnnotationPanel(QWidget):
         self.color_buttons = []
         while self.colors_row.count():
             self.colors_row.takeAt(0)
-        self.colors_row.addWidget(self.all_button)
-        for color in colors_of(self.entries):
+        self.colors_row.addWidget(self.all_button, 0, 0)
+        for number, color in enumerate(colors_of(self.entries)):
             button = Swatch(color, ColorMenu.swatch_name(self, color) or self.tr("Otro color"))
             button.setFixedSize(QSize(CHIP, CHIP))
             button.setToolTip(self.tr("Ver solo este color"))
             button.clicked.connect(lambda _checked=False, c=color: self.keep_color(c))
             self.color_group.addButton(button)
-            self.colors_row.addWidget(button)
+            # (In one line, many colours cut the word of the button.)
+            line, place = divmod(number, COLORS_A_LINE)
+            self.colors_row.addWidget(button, line, 1 + place)
             self.color_buttons.append(button)
             button.setChecked(self._color is not None and same_color(color, self._color))
         self.all_button.setChecked(self._color is None)
-        self.colors_row.addStretch(1)
+        self.colors_row.setColumnStretch(1 + COLORS_A_LINE, 1)
 
     def keep_color(self, color) -> None:
         """Show only the annotations of one colour, or all with None."""

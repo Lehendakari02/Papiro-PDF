@@ -653,3 +653,98 @@ def test_a_typewriter_font_has_its_own_spaces(monkeypatch, family):
     letters = [c for s in doc[0].get_texttrace() for c in s["chars"] if chr(c[0]).strip()]
     first, following = letters[1][2][0], letters[2][2][0]  # «La duración»
     assert following - first == pytest.approx(2 * (first - letters[0][2][0]), abs=0.2)
+
+
+# ---- pages printed by a browser ------------------------------------------------
+
+
+def test_letters_written_apart_keep_their_own_font(sample):
+    """The bold font was taken for theirs, and the letters it lacks vanished."""
+    with pymupdf.open(sample("navegador.pdf")) as doc:
+        text = found(doc, "previsto").text
+        change(doc, "previsto", "Bien " + text)
+        assert found(doc, "Bien previsto").text == "Bien " + text
+        assert {font for _page, _at, font in fonts_of(doc, 0, "vigente")} == {"LiberationSans"}
+
+
+def fonts_of(doc, page, word):
+    for span in doc[page].get_texttrace():
+        text = "".join(chr(char[0]) for char in span["chars"])
+        if word in text:
+            yield page, text.find(word), span["font"]
+
+
+def test_a_letter_that_was_not_written_is_an_error(sample, monkeypatch):
+    with pymupdf.open(sample("navegador.pdf")) as doc:
+        order = edit_paragraph(found(doc, "El texto normal"), "El texto normal ahora").prepared(doc)
+        before = doc[0].get_text()
+        monkeypatch.setattr(text_edit._Font, "code_for_new", lambda self, letter: b"\x01\x23")
+        with pytest.raises(CommandError, match=text_edit.NO_LETTER):
+            order.apply(doc)
+        assert doc[0].get_text() == before, "the page stays as it was"
+
+
+def test_the_first_of_three_narrow_columns_is_read_whole(sample):
+    with pymupdf.open(sample("navegador.pdf")) as doc:
+        one = found(doc, "Quien suscribe")
+        assert one.text.endswith("siguientes y, en lo no"), "it goes on in the next one"
+
+
+def test_a_font_drawn_by_the_document_is_written_with(sample):
+    """The fonts of today are kept by browsers as drawings (Type3)."""
+    with pymupdf.open(sample("navegador.pdf")) as doc:
+        one = found(doc, "Una carta", page=1)
+        assert one.font == "Inter" and not one.bold
+        assert found(doc, "Título", page=1).bold
+        fonts = len(doc[1].get_fonts())
+        order = change(doc, "Una carta", one.text.replace("ahora", "antes de ahora"), page=1)
+        assert order.look in ("", text_edit.LOOK_SAME)
+        assert len(doc[1].get_fonts()) == fonts, "nothing is borrowed"
+        assert "de las de antes de ahora, que" in " ".join(doc[1].get_text().split())
+
+
+def test_the_end_of_a_column_does_not_move_with_the_next_one(sample):
+    with pymupdf.open(sample("navegador.pdf")) as doc:
+        before = texts(doc, 2)
+        change(doc, "Aviso", "", page=2)
+        assert sorted(texts(doc, 2)) == sorted(text for text in before if text != "Aviso")
+
+
+def test_cells_close_together_do_not_mix():
+    """A table without lines, with little room between its columns."""
+    doc = pymupdf.open()
+    page = doc.new_page(width=400, height=300)
+    names = ["Uno", "Dos", "Partida 10", "Tres"]
+    for at, name in enumerate(names):
+        page.insert_text((50, 60 + 30 * at), name, fontsize=11)
+        page.insert_text((112, 60 + 30 * at), "La jornada será de lunes a viernes", fontsize=11)
+    assert "Partida 10" in texts(doc)
+    assert texts(doc).count("La jornada será de lunes a viernes") == 4
+
+
+def test_a_word_wider_than_its_cell_goes_on_below(sample):
+    doc = pymupdf.open()
+    page = doc.new_page(width=400, height=300)
+    for x in (45, 95, 350):
+        page.draw_line((x, 40), (x, 160))
+    for y in (40, 100, 160):
+        page.draw_line((45, y), (350, y))
+    page.insert_text((50, 60), "Uno", fontsize=11)
+    page.insert_text((100, 60), "La jornada será de lunes a viernes", fontsize=11)
+    change(doc, "Uno", "Modificaciones")
+    letters = [w for w in doc[0].get_text("words") if w[0] < 95]
+    assert "".join(word[4] for word in letters) == "Modificaciones" and len(letters) == 2
+    assert max(word[2] for word in letters) < 95
+
+
+def test_letters_written_apart_are_not_a_stretched_line(sample):
+    with pymupdf.open(sample("navegador.pdf")) as doc:
+        assert found(doc, "La persona").align == LEFT
+        assert found(doc, "previsto").align == LEFT
+        assert found(doc, "Ambas partes", page=2).align == JUSTIFIED
+
+
+def test_a_wide_title_in_the_middle_is_centred():
+    title = "Un título centrado casi tan ancho como el texto"
+    doc = new_doc((title, 40, CENTRED), (LONG, 80, JUSTIFIED), (LONG, 200, JUSTIFIED))
+    assert found(doc, "Un título").align == CENTRED

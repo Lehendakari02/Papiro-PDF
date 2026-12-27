@@ -19,12 +19,12 @@ from PySide6.QtWidgets import (
 )
 
 from app.core import windows_store
-from app.core.signing import (
+from app.core.signing_base import (
     CertificateExpired,
     NotForSigning,
     SigningError,
-    WindowsStoreSigner,
     load_p12_signer,
+    store_signer,
 )
 from app.core.windows_store import StoreCertificate, StoreError
 
@@ -239,7 +239,7 @@ class CertificateDialog(QDialog):
         if certificate is None:
             return
         try:
-            self.signer = WindowsStoreSigner(certificate, window_handle=int(self.winId()))
+            self.signer = store_signer(certificate, window_handle=int(self.winId()))
             self.chosen = certificate.thumbprint
         except Exception as error:
             self.problem = str(error)
