@@ -245,6 +245,7 @@ from app.ui.margin_dialog import MarginChoice, MarginDialog
 from app.ui.margin_dialog import remember as remember_margin
 from app.ui.margin_dialog import remembered as remembered_margin
 from app.ui.measure_tool import MAX_TIMES, MEASURE_TOOL, MIN_TIMES, Asked
+from app.ui.mode_bar import ModeBar
 from app.ui.my_data_dialog import MyDataDialog, datum_names, profile_title
 from app.ui.organize_dialogs import (
     DEFAULT_PART_MB,
@@ -1263,8 +1264,8 @@ class MainWindow(QMainWindow):
             button.setMinimumSize(BAR_BUTTON_HEIGHT, BAR_BUTTON_HEIGHT)
             self.quick_buttons[feature_id] = button
 
-        bar = QWidget()
-        layout = QHBoxLayout(bar)
+        bar = ModeBar(self.mode_tabs, self.search_box, self.finder_button)
+        layout = bar.row
         layout.setContentsMargins(4, 0, 4, 0)
         layout.setSpacing(6)
         layout.addWidget(self.menu_button)
