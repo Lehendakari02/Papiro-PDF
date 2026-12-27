@@ -317,6 +317,14 @@ FEATURES: list[Feature] = [
         "Añadir flechas, líneas, recuadros y óvalos",
         "rectángulo círculo",
     ),
+    _f(
+        "measure",
+        STUDY,
+        "Medir",
+        "Medir distancias, perímetros y superficies de un plano, a su escala",
+        "escala metros distancia longitud perímetro superficie área metros cuadrados cota "
+        "acotar regla plano obra reforma arquitecto",
+    ),
     _f("eraser", STUDY, "Borrador", "Borrar dibujos y anotaciones", "goma eliminar quitar"),
     _f(
         "hide_annotations",
@@ -915,7 +923,8 @@ GROUPS = {
             QT_TRANSLATE_NOOP(
                 "Features",
                 "Reconocer texto, ver al lado, ver solo el texto, leer en voz alta, contar "
-                "palabras, poner una imagen, enlazar, carpeta de documentos, márgenes y hojas",
+                "palabras, medir, poner una imagen, enlazar, carpeta de documentos, márgenes "
+                "y hojas",
             ),
             "more_tools",
         ),
@@ -941,17 +950,19 @@ GROUPS = {
 
 # Functions wanted in the middle of other work: in that menu too.
 # (Studying with two documents, with big letters, or listening to go over it;
-# and how long what one is reading is.)
+# how long what one is reading is; and how much what a plan shows measures.)
 ALSO_IN_MENU = {
     "beside": "more_study",
     "only_text": "more_study",
     "read_aloud": "more_study",
     "word_count": "more_study",
+    "measure": "more_study",
 }
 
 IN_MENU = {
     "squiggly": "underline",
     "callout": "text_box",
+    "measure": "shapes",
     "edit_images": "edit_text",
     "edit_shapes": "edit_text",
     "replace": "edit_text",

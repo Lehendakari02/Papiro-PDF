@@ -68,6 +68,8 @@ class PathTool(QObject):
 
     def move(self, position: QPoint, modifiers=Qt.KeyboardModifier.NoModifier) -> bool:
         if self._pressed is None and not self.active:
+            if self.view.path_kind() in drawing.MEASURES:
+                self._look_for_a_place(position, modifiers)
             return False
         self.hover = self._place(position, modifiers)
         self.view.viewport().update()
@@ -81,7 +83,7 @@ class PathTool(QObject):
         self.hover = place
         if not self.active:
             if not self._apart(pressed, place, DRAG):
-                item = self.view.item_under(position, marks=False)
+                item = self.view.item_to_pick(position)
                 if item is not None:  # a click on something drawn picks it
                     self._forget()
                     self.view.pick(item)
@@ -94,6 +96,8 @@ class PathTool(QObject):
             else:
                 self.points = [pressed, place]
         elif self._ends_at(place):
+            if self._comes_back(place):
+                self.points.append(self.points[0])
             self.finish()
             return
         elif self._apart(place, self.points[-1], NEAR / 2):
@@ -109,8 +113,25 @@ class PathTool(QObject):
         first one of one that closes."""
         if not self.enough():
             return False
-        ends = [self.points[-1]] + ([self.points[0]] if self.closed else [])
+        back = self.closed or self._comes_back(place)
+        ends = [self.points[-1]] + ([self.points[0]] if back else [])
         return any(not self._apart(place, end, NEAR) for end in ends)
+
+    def _comes_back(self, place) -> bool:
+        """Whether a perimeter goes all the way round, to where it started."""
+        if self.kind != drawing.PERIMETER or len(self.points) < 3:
+            return False
+        return not self._apart(place, self.points[0], NEAR)
+
+    def _look_for_a_place(self, position: QPoint, modifiers) -> None:
+        """Before the first click of a measure: show where it would start."""
+        place = self.view.point_under(position)
+        tool = self.view.measure_tool
+        if place is None or modifiers & Qt.KeyboardModifier.ControlModifier:
+            tool.aim = None
+            return
+        page, *point = place
+        tool.aim_at(page, point, tool.snapped(page, tuple(point)))
 
     def _apart(self, one, other, reach: float) -> bool:
         return math.dist(one, other) * self.view.zoom_of_points() > reach
@@ -121,6 +142,15 @@ class PathTool(QObject):
         if last is not None and modifiers & Qt.KeyboardModifier.ShiftModifier:
             straight = drawing.LINE if self.points or self.kind != drawing.CLOUD else drawing.BOX
             x, y = drawing.straightened(straight, last, (x, y))
+            self.view.measure_tool.aim = None
+        elif self.kind in drawing.MEASURES:
+            # It sticks to the lines of the plan, unless Ctrl is held.
+            tool = self.view.measure_tool
+            free = modifiers & Qt.KeyboardModifier.ControlModifier
+            stuck = tool.snapped(self.page, (x, y)) if not free else None
+            tool.aim_at(self.page, (x, y), stuck)
+            if stuck is not None:
+                x, y = stuck[0]
         width, height = self.view._page_size(self.page)
         return (max(0.0, min(width, x)), max(0.0, min(height, y)))
 
@@ -180,7 +210,10 @@ class PathTool(QObject):
 
     def fill_menu(self, menu: QMenu) -> None:
         """What the right button offers in the middle of it."""
-        end = menu.addAction(self.tr("Terminar la forma"))
+        measuring = self.kind in drawing.MEASURES
+        end = menu.addAction(
+            self.tr("Terminar la medida") if measuring else self.tr("Terminar la forma")
+        )
         end.setEnabled(self.enough())
         end.triggered.connect(lambda _checked=False: self.finish())
         menu.addAction(self.tr("Quitar el último punto")).triggered.connect(
