@@ -3,6 +3,7 @@ taken away, and what lies under them makes room."""
 
 import json
 import struct
+from pathlib import Path
 
 import pymupdf
 import pytest
@@ -26,6 +27,7 @@ from app.core.paragraphs import (
     page_paragraphs,
 )
 
+EJEMPLOS = Path(__file__).parents[1] / "ejemplos"
 LONG = (
     "La duración del contrato será de cinco años desde la fecha de la firma. Llegado el "
     "vencimiento, el contrato se prorrogará por plazos anuales hasta un máximo de tres años."
@@ -919,3 +921,37 @@ def test_it_goes_further_in_and_out_with_its_bullet():
     assert found(doc, "La duración").left == pytest.approx(was.left, abs=0.5)
     again = command_from_dict(json.loads(json.dumps(order.to_dict())))
     assert again.indent == -18 and again.mark is None
+
+
+def test_a_justified_paragraph_made_a_list_item_is_still_one_paragraph() -> None:
+    """Its words are as far apart as the number is from the first one."""
+    with pymupdf.open(EJEMPLOS / "firmado.pdf") as doc:
+        paragraph = next(
+            one for one in page_paragraphs(doc, 0)[0] if one.text.startswith("La Administración")
+        )
+        order = paragraphs.EditParagraph(
+            0, paragraph.box, paragraph.text, paragraph.text, mark="1."
+        )
+        order.prepared(doc).apply(doc)
+        again = next(one for one in page_paragraphs(doc, 0)[0] if one.marker)
+        assert again.marker == "1."
+        assert again.text == paragraph.text
+
+
+@pytest.mark.parametrize("where", [(0, 9), (10, 19), (37, 41)])
+@pytest.mark.parametrize("way", [RAISED, LOWERED])
+def test_several_raised_letters_stay_in_their_paragraph(where, way) -> None:
+    with pymupdf.open(EJEMPLOS / "no-se-firma.pdf") as doc:
+        paragraph = next(
+            one for one in page_paragraphs(doc, 0)[0] if one.text.startswith("Texto inventado")
+        )
+        look = Format(*where, raised=way)
+        order = paragraphs.EditParagraph(
+            0, paragraph.box, paragraph.text, paragraph.text, formats=(look,)
+        )
+        order.prepared(doc).apply(doc)
+        again = next(
+            one for one in page_paragraphs(doc, 0)[0] if one.text.startswith("Texto inventado")
+        )
+        assert again.text == paragraph.text
+        assert again.raised == ((*where, way),)

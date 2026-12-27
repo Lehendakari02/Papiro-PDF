@@ -429,6 +429,7 @@ class _Page:
         self.starts = sorted(line.left for line in self.lines)
         self.lines = [line for row in rows for line in self._pieces(row) if line.letters]
         self.lines.sort(key=lambda line: (line.y, line.left))
+        self._hanging()
         self.paragraphs = self._gather()
 
     # -- letters
@@ -518,15 +519,10 @@ class _Page:
                 away = abs(other[0] - row[0])
                 if other is row or row[1] >= 0.85 * other[1] or away > 0.6 * other[1]:
                     continue
-                stay = []
+                stay: list[_Letter] = []
+                joined = _touching(row[2], other[2], away)
                 for letter in row[2]:
-                    beside = any(
-                        letter.height < 0.85 * one.height
-                        and away <= 0.6 * one.height
-                        and -0.15 * one.height <= letter.x - one.end <= 1.2 * one.height
-                        for one in other[2]
-                    )
-                    (other[2] if beside else stay).append(letter)
+                    (other[2] if id(letter) in joined else stay).append(letter)
                 row[2] = stay
         whole = [row for row in rows if row[2]]
         return [sorted(row[2], key=lambda one: one.x) for row in whole]
@@ -584,6 +580,32 @@ class _Page:
                 joined.pop()
             joined.append(line)
         return joined
+
+    def _hanging(self) -> None:
+        """The numbers of a justified list, as far from their text as any word
+        from the next: the line below starts where that text does."""
+        for at, line in enumerate(self.lines):
+            if line.marker:
+                continue
+            words = _words_of(line.letters[:12])
+            if len(words) < 2 or not _is_marker("".join(one.text for one in words[0]), far=True):
+                continue
+            start = words[1][0].x
+            if start - line.left < 0.8 * line.size:
+                continue
+            for below in self.lines[at + 1 : at + 8]:
+                down = below.y - line.y
+                if down > 2.2 * line.size:
+                    break
+                if (
+                    down > 0.8 * line.size
+                    and abs(below.left - start) < 0.08 * line.size
+                    and abs(below.size - line.size) < 0.1 * line.size
+                ):
+                    whole = line.letters
+                    fresh = _Line(whole[len(words[0]) :], line.y, line.size, words[0])
+                    self.lines[at] = fresh  # (a line remembers where it started)
+                    break
 
     def _starting_at(self, x: float) -> int:
         return bisect_left(self.starts, x + 0.6) - bisect_left(self.starts, x - 0.6)
@@ -1029,6 +1051,34 @@ class _Page:
                 ):
                     start = max(start, line.right + 0.5 * size)
             paragraph.start = min(start, paragraph.left)
+
+
+def _touching(small: list[_Letter], big: list[_Letter], away: float) -> set[int]:
+    """Which of the ``small`` letters, on a baseline ``away`` from the one of
+    the ``big`` ones, are raised or lowered beside them: the ones that touch a
+    big one and the ones that follow those."""
+    found: set[int] = set()
+    small = sorted(small, key=lambda one: one.x)
+    for way in (1, -1):
+        before = None
+        for letter in small[::way]:
+            beside = any(
+                letter.height < 0.85 * one.height
+                and away <= 0.6 * one.height
+                and (
+                    -0.15 * one.height <= letter.x - one.end <= 1.2 * one.height
+                    if way > 0
+                    else -0.15 * one.height <= one.x - letter.end <= 0.35 * one.height
+                )
+                for one in big
+            )
+            if not beside and before is not None:
+                gap = letter.x - before.end if way > 0 else before.x - letter.end
+                beside = gap <= 0.6 * letter.height
+            before = letter if beside else None
+            if beside:
+                found.add(id(letter))
+    return found
 
 
 def _accented(letter: _Letter, glyph, room: float) -> str:
