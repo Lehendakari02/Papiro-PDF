@@ -2921,8 +2921,8 @@ msgid "Cifras del número"
 msgstr "Zenbakiaren zifrak"
 
 #: app/ui/help_topics.py
-msgid "Ciérralo solo si no tiene que firmarlo nadie más. Solo puede hacerlo la primera firma del documento."
-msgstr "Itxi beste inork sinatu behar ez badu bakarrik. Dokumentuaren lehen sinadurak bakarrik egin dezake."
+msgid "Ciérralo solo si no tiene que firmarlo nadie más."
+msgstr "Itxi beste inork sinatu behar ez badu bakarrik."
 
 #: app/ui/main_window.py
 #: app/ui/settings_dialog.py
@@ -3132,8 +3132,8 @@ msgid "Con cualquier firma se nota si alguien cambia el documento. Al cerrarlo, 
 msgstr "Edozein sinadurarekin nabaritzen da norbaitek dokumentua aldatzen badu. Ixtean, gainera, aldaketarik ez dela onartzen adierazita geratzen da: Papirok eta sinadurak egiaztatzen dituzten beste programek zurea baliogabetzat joko dute norbaitek gero betetzen, oharrak jartzen edo sinatzen badu."
 
 #: app/ui/sign_dialog.py
-msgid "Con cualquier firma se nota si alguien cambia el documento. Al cerrarlo, además, queda dicho que no se permite ningún cambio: si alguien lo rellena, lo anota o añade otra firma, la tuya saldrá como no válida. Ciérralo solo si no tiene que firmarlo nadie más. No se puede deshacer en el archivo cerrado."
-msgstr "Edozein sinadurarekin nabaritzen da norbaitek dokumentua aldatzen badu. Ixtean, gainera, aldaketarik ez dela onartzen adierazita geratzen da: norbaitek betetzen badu, oharrak jartzen baditu edo beste sinadura bat gehitzen badu, zurea baliogabe agertuko da. Itxi beste inork sinatu behar ez badu bakarrik. Itxitako fitxategian ezin da desegin."
+msgid "Con cualquier firma se nota si alguien cambia el documento. Al cerrarlo, además, queda dicho que no se permite ningún cambio: si alguien lo rellena, lo anota o añade otra firma, la tuya saldrá como no válida. Las firmas que ya tenga siguen valiendo. Ciérralo solo si no tiene que firmarlo nadie más. No se puede deshacer en el archivo cerrado."
+msgstr "Edozein sinadurarekin nabaritzen da norbaitek dokumentua aldatzen badu. Ixtean, gainera, aldaketarik ez dela onartzen adierazita geratzen da: norbaitek betetzen badu, oharrak jartzen baditu edo beste sinadura bat gehitzen badu, zurea baliogabe agertuko da. Lehendik dituen sinadurek balio izaten jarraitzen dute. Itxi beste inork sinatu behar ez badu bakarrik. Itxitako fitxategian ezin da desegin."
 
 #: app/ui/help_topics.py
 msgid "Con DNIe en un Mac: instala OpenSC (de opensc-project.org) la primera vez; después mete la tarjeta en el lector y pulsa «Actualizar» en la ventana del certificado. El PIN lo pide el Mac."
@@ -10185,14 +10185,6 @@ msgid "No se puede abrir esa versión"
 msgstr "Ezin da bertsio hori ireki"
 
 #: app/ui/main_window.py
-msgid "No se puede cerrar"
-msgstr "Ezin da itxi"
-
-#: app/ui/main_window.py
-msgid "No se puede cerrar: ya tiene una firma, y solo la primera puede hacerlo."
-msgstr "Ezin da itxi: badu sinadura bat, eta lehenengoak bakarrik egin dezake."
-
-#: app/ui/main_window.py
 msgid "No se puede deshacer: ya se guardó sin eso. Está en Archivo → Versiones anteriores."
 msgstr "Ezin da desegin: hori gabe gorde zen jada. Fitxategia → Aurreko bertsioak atalean dago."
 
@@ -13880,6 +13872,10 @@ msgid "Si lo escribes otra vez, te lleva al siguiente con ese número."
 msgstr "Berriro idazten baduzu, zenbaki hori duen hurrengora eramango zaitu."
 
 #: app/ui/help_topics.py
+msgid "Si lo firman varias personas, lo cierra la última: las firmas de antes siguen valiendo."
+msgstr "Hainbat pertsonak sinatzen badute, azkenak ixten du: aurreko sinadurek balio izaten jarraitzen dute."
+
+#: app/ui/help_topics.py
 msgid "Si luego añades o quitas páginas, vuelve a ponerlos: los de antes se cambian por los nuevos, no se escriben encima."
 msgstr "Gero orrialdeak gehitzen edo kentzen badituzu, jarri berriro: lehengoak berriekin aldatzen dira, ez dira gainean idazten."
 
@@ -16688,10 +16684,6 @@ msgstr "«{0}» ez dago jada aurkibidean; haren orrialdeek hor jarraitzen dute. 
 msgid "«{0}» ya no tiene tecla."
 msgstr "«{0}» funtzioak ez du teklarik jada."
 
-#: app/ui/main_window.py
-msgid "«{0}» ya tiene una firma, y solo la primera puede cerrar un documento.\n\nPuedes firmarlo sin cerrarlo con «Firmar con certificado»: también se notará si alguien lo cambia después."
-msgstr "«{0}» dokumentuak badu sinadura bat, eta lehenengoak bakarrik itxi dezake dokumentu bat.\n\nItxi gabe sina dezakezu «Sinatu ziurtagiriarekin» erabiliz: gero norbaitek aldatzen badu ere nabarituko da."
-
 #: app/ui/form_data_work.py
 msgid "«{0}»: el formulario no deja cambiar este campo."
 msgstr "«{0}»: formularioak ez du eremu hau aldatzen uzten."
@@ -16735,10 +16727,6 @@ msgstr "· «{0}»: bere egileak ez du sinatzen uzten."
 #: app/ui/main_window.py
 msgid "· «{0}»: tiene contraseña (ábrelo antes en el programa)."
 msgstr "· «{0}»: pasahitza du (ireki lehenago programan)."
-
-#: app/ui/main_window.py
-msgid "· «{0}»: ya tenía una firma, y solo la primera puede cerrar un documento. Fírmalo sin cerrarlo."
-msgstr "· «{0}»: bazuen sinadura bat, eta lehenengoak bakarrik itxi dezake dokumentu bat. Sinatu itxi gabe."
 
 #: app/ui/link_dialog.py
 msgid "¿A dónde lleva «{0}»?"

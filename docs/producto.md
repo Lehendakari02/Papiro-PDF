@@ -222,8 +222,9 @@ que el OCR es una pieza central y se hace antes de las herramientas de estudio.
 - Firma visible (recuadro con nombre, fecha y la firma manuscrita si se quiere) o invisible.
 - **Firmar varios documentos de una vez** (misma posición o firma invisible), pidiendo
   el PIN una sola vez si el certificado lo permite.
-- **Firmar y cerrar** (tarea V.13): la primera firma de un documento puede declarar que no se
-  permite ningún cambio después, ni otra firma (certificación PDF, DocMDP nivel 1). Se dice con
+- **Firmar y cerrar** (tarea V.13): quien firma el último, o el único, puede declarar que no se
+  permite ningún cambio después, ni otra firma. La primera firma lo hace certificando el PDF
+  (DocMDP nivel 1); una posterior, bloqueándolo (FieldMDP con `/P 1`), y las de antes siguen valiendo. Se dice con
   exactitud: una firma normal ya delata los cambios; esta, además, no los permite. Nunca sale
   marcada sola ni se recuerda de una vez para otra.
 - Ver y comprobar las firmas que ya tiene un PDF.

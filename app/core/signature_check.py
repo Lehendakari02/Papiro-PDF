@@ -13,6 +13,7 @@ It does not ask whether the certificate was revoked: that needs the internet.
 For the official check there is VALIDe, and the window says so.
 """
 
+import contextlib
 import re
 from dataclasses import dataclass
 from datetime import datetime
@@ -25,7 +26,7 @@ FORM_FILLED = "campos"  # fields filled in or more signatures added afterwards (
 ANNOTATED = "anotaciones"  # annotations were added (usually allowed)
 CHANGED = "cambiado"  # the document was really changed after signing
 
-# What a signature that sets it lets be done after it (DocMDP, "certified").
+# What a signature that sets it lets be done after it (it certifies or locks).
 ANYTHING_USUAL = 0  # it says nothing: filling in, signing and notes are accepted
 NOTHING = 1  # the document is closed
 FILLING_IN = 2  # filling in fields and signing
@@ -114,13 +115,21 @@ def _name(name) -> str:
     return name.human_friendly
 
 
-def _permits(signature) -> int:
-    """What the signature lets be done after it, if it says it."""
-    try:
-        level = signature.docmdp_level
-    except Exception:
-        return ANYTHING_USUAL
-    return level.value if level is not None else ANYTHING_USUAL
+def permitted_by(signature) -> int:
+    """What the signature (as pyHanko reads it) lets be done after it, if it
+    says it: certifying the document (DocMDP), in the lock of its field, or
+    inside the signature itself, where Acrobat and this program write it
+    (FieldMDP). The strictest counts."""
+    found = []
+    with contextlib.suppress(Exception):  # a damaged one says nothing
+        if signature.docmdp_level is not None:
+            found.append(signature.docmdp_level.value)
+    with contextlib.suppress(Exception):
+        for reference in signature.sig_object.get("/Reference", ()):
+            allowed = reference.get_object()["/TransformParams"].get("/P")
+            if allowed in (NOTHING, FILLING_IN, FILLING_IN_AND_NOTES):
+                found.append(int(allowed))
+    return min(found, default=ANYTHING_USUAL)
 
 
 def _after(status) -> str:
@@ -386,7 +395,7 @@ def check_signatures(
                     trusted=bool(status.trusted),
                     after=after,
                     page=pages.get(field),
-                    permits=_permits(signature),
+                    permits=permitted_by(signature),
                 )
             )
     return reports

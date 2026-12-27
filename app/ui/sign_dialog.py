@@ -53,8 +53,9 @@ def closing_explained(tr=str) -> str:
     return tr(
         "Con cualquier firma se nota si alguien cambia el documento. Al cerrarlo, además, "
         "queda dicho que no se permite ningún cambio: si alguien lo rellena, lo anota o "
-        "añade otra firma, la tuya saldrá como no válida. Ciérralo solo si no tiene que "
-        "firmarlo nadie más. No se puede deshacer en el archivo cerrado."
+        "añade otra firma, la tuya saldrá como no válida. Las firmas que ya tenga siguen "
+        "valiendo. Ciérralo solo si no tiene que firmarlo nadie más. No se puede deshacer en "
+        "el archivo cerrado."
     )
 
 
@@ -76,7 +77,6 @@ class CertificateDialog(QDialog):
         last_file: str = "",
         lister=None,
         close: bool | None = None,
-        cannot_close: str = "",
         still_to_sign: int = 0,
     ) -> None:
         super().__init__(parent)
@@ -87,14 +87,14 @@ class CertificateDialog(QDialog):
         self.chosen = ""  # the thumbprint of the certificate of Windows chosen
         self.chosen_file = ""  # or the certificate file used
         # ``close``: whether to propose closing the document with this
-        # signature (None: not offered here). ``cannot_close`` says why it is
-        # not possible; ``still_to_sign``, how many empty places it has left.
+        # signature (None: not offered here). ``still_to_sign``: how many
+        # empty places for a signature it has left.
         self.close_box = QCheckBox(self.tr("&Cerrar el documento a cambios con esta firma"))
         self.close_box.setVisible(False)
         self.close_note = QLabel()
         self.close_note.setObjectName("dialogNote")
         self.close_note.setWordWrap(True)
-        self._cannot_close, self._still_to_sign = cannot_close, still_to_sign
+        self._still_to_sign = still_to_sign
         # For the tests: the password the window would ask for (None: cancel).
         self.password_answer: str | None = None
         self.last_file = last_file if last_file and Path(last_file).is_file() else ""
@@ -150,8 +150,7 @@ class CertificateDialog(QDialog):
         layout.addWidget(self.buttons)
 
         self.close_box.setVisible(close is not None)
-        self.close_box.setEnabled(not cannot_close)
-        self.close_box.setChecked(bool(close) and not cannot_close)
+        self.close_box.setChecked(bool(close))
         self.close_box.toggled.connect(lambda _on: self._tell_closing())
         self._tell_closing()
 
@@ -164,8 +163,8 @@ class CertificateDialog(QDialog):
         return self.close_box.isChecked()
 
     def _tell_closing(self) -> None:
-        """What closing means, once it is wanted (or why it cannot be)."""
-        text = self._cannot_close if not self.close_box.isHidden() else ""
+        """What closing means, once it is wanted."""
+        text = ""
         if self.closing:
             text = closing_explained(self.tr)
             if self._still_to_sign:

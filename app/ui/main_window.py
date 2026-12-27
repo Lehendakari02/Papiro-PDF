@@ -184,7 +184,6 @@ from app.core.scan_read import LYING, UNREAD
 from app.core.search import SearchHit
 from app.core.settings import Settings
 from app.core.signing_base import (
-    AlreadySigned,
     DocumentClosed,
     NotAllowed,
     PasswordProtected,
@@ -9343,7 +9342,7 @@ class MainWindow(QMainWindow):
         if view.saving:
             return False
         self._closing = close
-        if self._cannot_sign(page, close):
+        if self._cannot_sign(page):
             return False
         if view.unsaved:
             if not self._save_before_signing(page):
@@ -9385,16 +9384,13 @@ class MainWindow(QMainWindow):
         field = page.view.placed_field  # an empty signature field, if it was clicked
         return self._sign_at(page, Visible(number, tuple(rect), png, field))
 
-    def _cannot_sign(self, page: DocumentPage, close: bool) -> bool:
+    def _cannot_sign(self, page: DocumentPage) -> bool:
         """Say so at once, before asking for anything, when the document
-        cannot be signed (it is closed) or cannot be closed (signed already)."""
+        cannot be signed because a signature closed it."""
         document = page.view._document
         password = document.password if document is not None else None
         if save_checks.is_closed(page.path, password):
             self._say_closed(page.path.name)
-            return True
-        if close and save_checks.is_signed(page.path, password):
-            self._say_signed_already(page.path.name)
             return True
         return False
 
@@ -9405,16 +9401,6 @@ class MainWindow(QMainWindow):
                 "Una firma de «{0}» lo cerró: no permite cambios ni más firmas. Si lo "
                 "firmaras, esa firma dejaría de ser válida.\n\nSi tiene que firmarlo alguien "
                 "más, pide a quien lo cerró una copia sin cerrar."
-            ).format(name),
-        )
-
-    def _say_signed_already(self, name: str) -> None:
-        self._show_problem(
-            self.tr("No se puede cerrar"),
-            self.tr(
-                "«{0}» ya tiene una firma, y solo la primera puede cerrar un documento.\n\n"
-                "Puedes firmarlo sin cerrarlo con «Firmar con certificado»: también se notará "
-                "si alguien lo cambia después."
             ).format(name),
         )
 
@@ -9679,13 +9665,6 @@ class MainWindow(QMainWindow):
                         outcome.source.name
                     )
                 )
-            elif outcome.result == batch_signing.ALREADY_SIGNED:
-                lines.append(
-                    self.tr(
-                        "· «{0}»: ya tenía una firma, y solo la primera puede cerrar un "
-                        "documento. Fírmalo sin cerrarlo."
-                    ).format(outcome.source.name)
-                )
             elif outcome.result == batch_signing.CLOSED:
                 lines.append(
                     self.tr("· «{0}»: está cerrado, no permite más firmas.").format(
@@ -9754,11 +9733,6 @@ class MainWindow(QMainWindow):
         """What the window of the certificate says about closing the document."""
         document = page.view._document
         password = document.password if document is not None else None
-        if save_checks.is_signed(page.path, password):
-            why = self.tr(
-                "No se puede cerrar: ya tiene una firma, y solo la primera puede hacerlo."
-            )
-            return {"close": False, "cannot_close": why}
         signed_here = visible is not None and bool(visible.field)
         places = len(empty_signature_fields(page.path, password)) - signed_here
         return {"close": self._closing, "still_to_sign": max(0, places)}
@@ -9925,10 +9899,6 @@ class MainWindow(QMainWindow):
         except DocumentClosed:
             self._forget_file(written if in_place else None)
             self._say_closed(source.name)
-            return False
-        except AlreadySigned:
-            self._forget_file(written if in_place else None)
-            self._say_signed_already(source.name)
             return False
         except NotAllowed:
             self._forget_file(written if in_place else None)

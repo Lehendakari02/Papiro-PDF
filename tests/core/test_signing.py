@@ -11,7 +11,6 @@ from pyhanko_certvalidator import ValidationContext
 
 from app.core import signing
 from app.core.signing import (
-    AlreadySigned,
     DocumentClosed,
     PasswordProtected,
     SigningError,
@@ -392,10 +391,87 @@ def test_a_closed_document_is_not_signed_again(sample, signer, tmp_path):
     assert not (tmp_path / "otra.pdf").exists()
 
 
-def test_only_the_first_signature_can_close_a_document(sample, signer, tmp_path):
-    with pytest.raises(AlreadySigned):
-        sign_pdf(sample("firmado.pdf"), tmp_path / "otra.pdf", signer, close=True)
-    assert not (tmp_path / "otra.pdf").exists()
+def two_places(path):
+    """A document with two empty places for a signature, as a contract brings."""
+    from pyhanko.pdf_utils.incremental_writer import IncrementalPdfFileWriter
+    from pyhanko.sign import fields
+
+    with path.open("rb") as handle:
+        writer = IncrementalPdfFileWriter(handle)
+        for number, name in enumerate(("Trabajador", "Empresa")):
+            box = (60 + 220 * number, 60, 230 + 220 * number, 116)
+            fields.append_signature_field(writer, fields.SigFieldSpec(name, on_page=0, box=box))
+        target = path.with_name("huecos.pdf")
+        with target.open("wb") as out:
+            writer.write(out)
+    return target
+
+
+@pytest.mark.parametrize("where", ["invisible", "new place", "place of the document"])
+@pytest.mark.parametrize("password", [None, "lector"])
+def test_who_signs_last_closes_it_and_the_first_signature_stays_good(
+    sample, signer, tmp_path, where, password
+):
+    from app.core.save_checks import is_closed
+
+    source = tmp_path / "contrato.pdf"
+    shutil.copy(sample("contrasena-firmable.pdf" if password else "formulario.pdf"), source)
+    boxes = {"invisible": (None, None)}
+    boxes["new place"] = tuple(
+        signing.Visible(0, (60 + 220 * n, 700, 230 + 220 * n, 756)) for n in range(2)
+    )
+    if where == "place of the document":
+        if password:
+            pytest.skip("the places are added to a document without a password")
+        source = two_places(source)
+        boxes[where] = tuple(
+            signing.Visible(page, box, None, name)
+            for name, page, box in signing.empty_signature_fields(source)
+        )
+    first, last = boxes[where]
+    one = sign_pdf(source, tmp_path / "uno.pdf", signer, first, password=password)
+    assert not is_closed(one, password)
+    both = sign_pdf(one, tmp_path / "dos.pdf", signer, last, password=password, close=True)
+    assert is_closed(both, password), "it is noticed on opening and on saving"
+    assert both.read_bytes().startswith(one.read_bytes()), "what was signed before is there"
+
+    with both.open("rb") as handle:
+        reader = PdfFileReader(handle, strict=False)
+        if password:
+            reader.decrypt(password)
+        assert "/Perms" not in reader.root, "only a first signature can certify"
+        context = ValidationContext(trust_roots=[signer.signing_cert])
+        for signature in reader.embedded_signatures:
+            status = validate_pdf_signature(signature, context)
+            # The library that checks is the strictest there is about changes.
+            assert status.bottom_line, signature.field_name
+        assert signing.permitted_by(signature) == signing.NOTHING
+        # Where the standard looks for it, unless the field was already there:
+        # adding it would be a change after the first signature.
+        assert ("/Lock" in signature.sig_field) is (where != "place of the document")
+
+    for close in (False, True):
+        with pytest.raises(DocumentClosed):
+            sign_pdf(both, tmp_path / "tres.pdf", signer, password=password, close=close)
+    assert not (tmp_path / "tres.pdf").exists()
+
+
+def test_the_last_signature_closes_what_the_first_only_let_fill_in(sample, signer, tmp_path):
+    """Signed first with a program that certifies letting others sign (P 2)."""
+    from pyhanko.pdf_utils.incremental_writer import IncrementalPdfFileWriter
+    from pyhanko.sign import signers
+
+    from app.core.save_checks import is_closed
+
+    one = tmp_path / "uno.pdf"
+    metadata = signers.PdfSignatureMetadata(field_name="Firma1", certify=True)
+    with sample("formulario.pdf").open("rb") as handle, one.open("wb") as out:
+        signers.sign_pdf(IncrementalPdfFileWriter(handle), metadata, signer, output=out)
+    assert not is_closed(one)
+    both = sign_pdf(one, tmp_path / "dos.pdf", signer, close=True)
+    assert is_closed(both)
+    for _signature, status in check_signatures(both, signer.signing_cert):
+        assert status.bottom_line
 
 
 def test_a_closing_signature_with_a_timestamp(sample, signer, tmp_path, timestamp_server):

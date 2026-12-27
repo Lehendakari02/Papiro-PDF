@@ -149,14 +149,18 @@ def test_a_note_added_by_this_program_still_leaves_the_signature_good(signed, si
     assert report.after == ANNOTATED and report.good
 
 
-@pytest.fixture
-def closed(sample, signer, tmp_path):
-    return sign_pdf(sample("formulario.pdf"), tmp_path / "cerrado.pdf", signer, close=True)
+@pytest.fixture(params=["only signature", "last of two"])
+def closed(request, sample, signer, tmp_path):
+    source = sample("formulario.pdf")
+    if request.param == "last of two":
+        source = sign_pdf(source, tmp_path / "uno.pdf", signer)
+    return sign_pdf(source, tmp_path / "cerrado.pdf", signer, close=True)
 
 
 def test_a_signature_that_closes_the_document_says_so(closed, signed, signer):
-    (report,) = check_signatures(closed, roots=[signer.signing_cert])
+    *before, report = check_signatures(closed, roots=[signer.signing_cert])
     assert report.permits == NOTHING and report.after == UNCHANGED and report.good
+    assert all(other.permits == ANYTHING_USUAL and other.good for other in before)
     (report,) = check_signatures(signed, roots=[signer.signing_cert])
     assert report.permits == ANYTHING_USUAL
 
@@ -176,7 +180,8 @@ def test_even_a_note_or_a_filled_field_breaks_a_closed_document(closed, signer, 
             changed = tmp_path / f"{name}.pdf"
             changed.write_bytes(closed.read_bytes())
             save_to(doc, changed)
-        (report,) = check_signatures(changed, roots=[signer.signing_cert])
+        *before, report = check_signatures(changed, roots=[signer.signing_cert])
+        assert all(other.good for other in before), "they did not close anything"
         assert report.intact and report.after == seen, "what was signed is still there"
         assert report.overstepped and not report.good
 

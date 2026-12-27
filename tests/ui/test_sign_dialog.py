@@ -575,17 +575,29 @@ def test_a_normal_signature_after_closing_another_does_not_close(window, form_op
     assert not is_closed(tmp_path / "contrato-firmado.pdf")
 
 
-def test_a_signed_document_cannot_be_closed(window, sample, tmp_path):
+def test_who_signs_last_can_close_the_document(window, sample, tmp_path, wait_until):
+    """A contract the other party has signed already: the usual case."""
+    from app.core.save_checks import is_closed
+    from app.core.signature_check import check_signatures
+
     window.show_problem_dialogs = False
-    copy = tmp_path / "dos.pdf"
+    signer = window.signer_answer = load_p12_signer(sample("certificado-prueba.p12"), "prueba")
+    window.sign_target_answer = str
+    copy = tmp_path / "contrato.pdf"
     copy.write_bytes(sample("firmado.pdf").read_bytes())
+    before = [r.after for r in check_signatures(copy, roots=[signer.signing_cert])]
     assert window.open_document(copy)
-    assert not window.sign_and_close()
-    assert "No se puede cerrar" in window.statusBar().currentMessage()
+    wait_until(lambda: 0 in window.pdf_view._notes)
     choices = window._closing_choices(window.current_document, None)
-    dialog = CertificateDialog(None, certificates=[], **choices)
-    assert not dialog.close_box.isEnabled() and not dialog.closing
-    assert "solo la primera" in dialog.close_note.text()
+    assert not CertificateDialog(None, certificates=[], **choices).close_box.isHidden()
+    window.feature_actions["sign_close"].trigger()
+    assert window.pdf_view.put_certificate_place(0, 200, 300)
+    target = tmp_path / "contrato-firmado.pdf"
+    assert is_closed(target) and not is_closed(copy)
+    assert "Está cerrado" in window.statusBar().currentMessage()
+    reports = check_signatures(target, roots=[signer.signing_cert])
+    assert len(reports) == len(before) + 1
+    assert all(report.intact and not report.overstepped for report in reports)
 
 
 def test_the_box_to_close_is_explained_and_warns_of_other_signers(qt_app, store):
@@ -595,6 +607,7 @@ def test_the_box_to_close_is_explained_and_warns_of_other_signers(qt_app, store)
     assert not dialog.close_box.isHidden() and dialog.close_note.isHidden()
     dialog.close_box.setChecked(True)
     assert dialog.closing and "no se permite ningún cambio" in dialog.close_note.text()
+    assert "Las firmas que ya tenga siguen valiendo" in dialog.close_note.text()
     assert "sin firmar (2)" in dialog.close_note.text()
     assert CertificateDialog(None, certificates=store, close=True).closing
 
@@ -610,8 +623,9 @@ def test_several_documents_are_closed_at_once(window, sample, tmp_path):
     window.sign_many_answer = (paths, None, True)
     assert window.sign_many()
     assert is_closed(tmp_path / "uno-firmado.pdf")
+    assert is_closed(tmp_path / "dos-firmado.pdf"), "also the one somebody had signed"
     assert "Están cerrados" in window.batch_summary
-    assert "«dos.pdf»: ya tenía una firma" in window.batch_summary
+    assert "Firmados 2 de 2" in window.batch_summary
 
 
 def test_what_a_signature_permits_is_told_in_plain_words(qt_app):

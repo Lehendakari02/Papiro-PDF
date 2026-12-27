@@ -3647,7 +3647,13 @@ Lo decidido de cada una:
   también una casilla en la ventana del certificado y en «Firmar varios documentos». Es la
   firma que certifica del estándar (DocMDP con `P 1`, `signing.sign_pdf(close=True)`). Una firma
   normal ya delata los cambios; esta, además, declara que no se permite ninguno, y así lo dicen
-  la ayuda y la casilla. Solo la primera firma de un documento puede hacerlo (norma ISO 32000).
+  la ayuda y la casilla.
+  - Lo puede hacer cualquier firma, no solo la primera (pensado para quien firma el último: la
+    empresa, el casero). Certificar solo se le permite a la primera (ISO 32000), así que las demás
+    bloquean el documento (`signing._LockingSigner`: FieldMDP de todo con `/P 1`), como «Bloquear el
+    documento tras firmar» de Acrobat. Las firmas anteriores no se tocan.
+  - En un hueco que ya tenía el documento, el bloqueo va solo dentro de la firma: ponerle `/Lock` al
+    campo es un cambio que los comprobadores estrictos cargan a quien firmó antes.
   La casilla nunca sale marcada sola ni se recuerda, y avisa si quedan huecos de firma para otros.
   - Con un documento cerrado (por Papiro o por otro programa): se dice al abrirlo, no se deja
     firmar otra vez, y guardar cambios avisa siempre, también con una nota o un campo relleno

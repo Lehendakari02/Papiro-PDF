@@ -2921,8 +2921,8 @@ msgid "Cifras del número"
 msgstr "Cifras do número"
 
 #: app/ui/help_topics.py
-msgid "Ciérralo solo si no tiene que firmarlo nadie más. Solo puede hacerlo la primera firma del documento."
-msgstr "Péchao só se non o ten que asinar ninguén máis. Só pode facelo a primeira sinatura do documento."
+msgid "Ciérralo solo si no tiene que firmarlo nadie más."
+msgstr "Péchao só se non o ten que asinar ninguén máis."
 
 #: app/ui/main_window.py
 #: app/ui/settings_dialog.py
@@ -3132,8 +3132,8 @@ msgid "Con cualquier firma se nota si alguien cambia el documento. Al cerrarlo, 
 msgstr "Con calquera sinatura nótase se alguén cambia o documento. Ao pechalo, ademais, queda dito que non se permite ningún cambio: Papiro e os demais programas que comproban sinaturas darán a túa por non válida se alguén o enche, o anota ou o asina despois."
 
 #: app/ui/sign_dialog.py
-msgid "Con cualquier firma se nota si alguien cambia el documento. Al cerrarlo, además, queda dicho que no se permite ningún cambio: si alguien lo rellena, lo anota o añade otra firma, la tuya saldrá como no válida. Ciérralo solo si no tiene que firmarlo nadie más. No se puede deshacer en el archivo cerrado."
-msgstr "Con calquera sinatura nótase se alguén cambia o documento. Ao pechalo, ademais, queda dito que non se permite ningún cambio: se alguén o enche, o anota ou engade outra sinatura, a túa sairá como non válida. Péchao só se non o ten que asinar ninguén máis. Non se pode desfacer no ficheiro pechado."
+msgid "Con cualquier firma se nota si alguien cambia el documento. Al cerrarlo, además, queda dicho que no se permite ningún cambio: si alguien lo rellena, lo anota o añade otra firma, la tuya saldrá como no válida. Las firmas que ya tenga siguen valiendo. Ciérralo solo si no tiene que firmarlo nadie más. No se puede deshacer en el archivo cerrado."
+msgstr "Con calquera sinatura nótase se alguén cambia o documento. Ao pechalo, ademais, queda dito que non se permite ningún cambio: se alguén o enche, o anota ou engade outra sinatura, a túa sairá como non válida. As sinaturas que xa teña seguen valendo. Péchao só se non o ten que asinar ninguén máis. Non se pode desfacer no ficheiro pechado."
 
 #: app/ui/help_topics.py
 msgid "Con DNIe en un Mac: instala OpenSC (de opensc-project.org) la primera vez; después mete la tarjeta en el lector y pulsa «Actualizar» en la ventana del certificado. El PIN lo pide el Mac."
@@ -10185,14 +10185,6 @@ msgid "No se puede abrir esa versión"
 msgstr "Non se pode abrir esa versión"
 
 #: app/ui/main_window.py
-msgid "No se puede cerrar"
-msgstr "Non se pode pechar"
-
-#: app/ui/main_window.py
-msgid "No se puede cerrar: ya tiene una firma, y solo la primera puede hacerlo."
-msgstr "Non se pode pechar: xa ten unha sinatura, e só a primeira pode facelo."
-
-#: app/ui/main_window.py
 msgid "No se puede deshacer: ya se guardó sin eso. Está en Archivo → Versiones anteriores."
 msgstr "Non se pode desfacer: xa se gardou sen iso. Está en Arquivo → Versións anteriores."
 
@@ -13880,6 +13872,10 @@ msgid "Si lo escribes otra vez, te lleva al siguiente con ese número."
 msgstr "Se o escribes outra vez, lévate ao seguinte con ese número."
 
 #: app/ui/help_topics.py
+msgid "Si lo firman varias personas, lo cierra la última: las firmas de antes siguen valiendo."
+msgstr "Se o asinan varias persoas, péchao a última: as sinaturas de antes seguen valendo."
+
+#: app/ui/help_topics.py
 msgid "Si luego añades o quitas páginas, vuelve a ponerlos: los de antes se cambian por los nuevos, no se escriben encima."
 msgstr "Se logo engades ou quitas páxinas, volve poñelos: os de antes cámbianse polos novos, non se escriben enriba."
 
@@ -16688,10 +16684,6 @@ msgstr "«{0}» xa non está no índice; as súas páxinas seguen. Desfacer dev�
 msgid "«{0}» ya no tiene tecla."
 msgstr "«{0}» xa non ten tecla."
 
-#: app/ui/main_window.py
-msgid "«{0}» ya tiene una firma, y solo la primera puede cerrar un documento.\n\nPuedes firmarlo sin cerrarlo con «Firmar con certificado»: también se notará si alguien lo cambia después."
-msgstr "«{0}» xa ten unha sinatura, e só a primeira pode pechar un documento.\n\nPodes asinalo sen pechalo con «Asinar con certificado»: tamén se notará se alguén o cambia despois."
-
 #: app/ui/form_data_work.py
 msgid "«{0}»: el formulario no deja cambiar este campo."
 msgstr "«{0}»: o formulario non deixa cambiar este campo."
@@ -16735,10 +16727,6 @@ msgstr "· «{0}»: o seu autor non permite asinalo."
 #: app/ui/main_window.py
 msgid "· «{0}»: tiene contraseña (ábrelo antes en el programa)."
 msgstr "· «{0}»: ten contrasinal (ábreo antes no programa)."
-
-#: app/ui/main_window.py
-msgid "· «{0}»: ya tenía una firma, y solo la primera puede cerrar un documento. Fírmalo sin cerrarlo."
-msgstr "· «{0}»: xa tiña unha sinatura, e só a primeira pode pechar un documento. Asínao sen pechalo."
 
 #: app/ui/link_dialog.py
 msgid "¿A dónde lleva «{0}»?"

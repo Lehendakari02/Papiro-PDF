@@ -1228,8 +1228,9 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "queda dicho que no se permite ningún cambio: Papiro y los demás programas que "
             "comprueban firmas darán la tuya por no válida si alguien lo rellena, lo anota o "
             "lo firma después.",
-            "Ciérralo solo si no tiene que firmarlo nadie más. Solo puede hacerlo la primera "
-            "firma del documento.",
+            "Ciérralo solo si no tiene que firmarlo nadie más.",
+            "Si lo firman varias personas, lo cierra la última: las firmas de antes siguen "
+            "valiendo.",
             "Cerrar no es poner una contraseña: el documento se sigue abriendo, imprimiendo y "
             "copiando igual.",
             "El original sin cerrar no se toca si guardas el firmado como copia.",

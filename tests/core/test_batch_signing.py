@@ -8,7 +8,6 @@ from pyhanko.pdf_utils.reader import PdfFileReader
 
 from app.core import batch_signing, signing
 from app.core.batch_signing import (
-    ALREADY_SIGNED,
     BOTTOM_RIGHT,
     CLOSED,
     FAILED,
@@ -185,7 +184,7 @@ def test_a_certificate_of_windows_keeps_its_key_open_for_the_batch(documents, mo
     assert len(opened) == 1 and len(signed) == 4
 
 
-def test_several_documents_are_closed_and_the_signed_ones_told(sample, signer, tmp_path):
+def test_several_documents_are_closed_also_the_ones_signed_before(sample, signer, tmp_path):
     from app.core.save_checks import is_closed
 
     new, signed = tmp_path / "nuevo.pdf", tmp_path / "con firma.pdf"
@@ -193,10 +192,11 @@ def test_several_documents_are_closed_and_the_signed_ones_told(sample, signer, t
     shutil.copy(sample("firmado.pdf"), signed)
     first, second = sign_many([new, signed], signer, close=True)
     assert first.result == SIGNED and is_closed(first.target)
-    assert second.result == ALREADY_SIGNED and second.target is None
+    assert second.result == SIGNED and is_closed(second.target)
     (again,) = sign_many([first.target], signer)
     assert again.result == CLOSED and again.target is None
     assert sorted(path.name for path in tmp_path.iterdir()) == [
+        "con firma-firmado.pdf",
         "con firma.pdf",
         "nuevo-firmado.pdf",
         "nuevo.pdf",
