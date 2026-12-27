@@ -876,7 +876,7 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         (
             "Pulsa «Poner imagen» y elige la foto o el dibujo (o varios).",
             "La imagen sale en la página que ves: arrástrala a su sitio y tira de una esquina "
-            "para cambiar el tamaño.",
+            "para cambiar el tamaño. «Girar» le da un cuarto de vuelta.",
             "Guarda el documento.",
         ),
         (
@@ -889,7 +889,7 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "Se ve igual en Adobe y en los navegadores. «Preparar para enviar» puede dejarla "
             "fija, para que nadie la mueva.",
         ),
-        "meter colocar pantallazo fotografía escudo plano mapa portapapeles",
+        "meter colocar girar rotar pantallazo fotografía escudo plano mapa portapapeles",
     ),
     "link": (
         (

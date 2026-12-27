@@ -584,3 +584,25 @@ def test_a_comment_is_written_on_a_mark_and_opened_from_its_balloon(
     window.undo()
     settle(view, wait_until)
     assert view.drawings_of(0)[0].comment == "Preguntar el lunes"
+
+
+def test_a_picture_is_turned_from_its_bar(window, opened, wait_until):
+    view, _ = opened()
+    pixmap = pymupdf.Pixmap(pymupdf.csRGB, pymupdf.IRect(0, 0, 200, 100), False)
+    pixmap.clear_with(200)
+    assert view.put_image(pixmap.tobytes("png"))
+    settle(view, wait_until)
+    (before,) = view.drawings_of(0)
+    view.pick(before)
+    button = view.picked_bar.words_button
+    assert button.isVisible() and button.text() == "Girar"
+    button.click()
+    settle(view, wait_until)
+    (after,) = view.drawings_of(0)
+    wide, high = (after.rect[2] - after.rect[0], after.rect[3] - after.rect[1])
+    assert high == pytest.approx(2 * wide, abs=1), "standing now"
+    middle = (before.rect[0] + before.rect[2]) / 2
+    assert (after.rect[0] + after.rect[2]) / 2 == pytest.approx(middle, abs=1)
+    window.undo()
+    settle(view, wait_until)
+    assert near(view.drawings_of(0)[0].rect, before.rect)

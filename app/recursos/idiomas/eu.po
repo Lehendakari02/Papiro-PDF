@@ -7211,6 +7211,10 @@ msgstr "Galiziera"
 msgid "General"
 msgstr "Orokorra"
 
+#: app/ui/pdf_view.py
+msgid "Girar"
+msgstr "Biratu"
+
 #: app/ui/main_window.py
 #: app/ui/side_panel.py
 msgid "Girar 180°"
@@ -7255,6 +7259,10 @@ msgstr "Biratu orrialdeak"
 #: app/ui/main_window.py
 msgid "Girar todas las páginas a la derecha"
 msgstr "Biratu orrialde guztiak eskuinera"
+
+#: app/ui/pdf_view.py
+msgid "Girar un cuarto de vuelta a la derecha"
+msgstr "Biratu bira-laurden bat eskuinera"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -8483,8 +8491,8 @@ msgid "La imagen de la marca de agua («{0}») ya no está donde estaba: pulsa �
 msgstr "Ur-markaren irudia («{0}») ez dago jada zegoen tokian: sakatu «Aukeratu…»."
 
 #: app/ui/help_topics.py
-msgid "La imagen sale en la página que ves: arrástrala a su sitio y tira de una esquina para cambiar el tamaño."
-msgstr "Irudia ikusten ari zaren orrialdean agertzen da: arrastatu bere lekura eta tira izkina batetik tamaina aldatzeko."
+msgid "La imagen sale en la página que ves: arrástrala a su sitio y tira de una esquina para cambiar el tamaño. «Girar» le da un cuarto de vuelta."
+msgstr "Irudia ikusten ari zaren orrian agertzen da: arrastatu bere lekura eta tiratu izkina batetik tamaina aldatzeko. «Biratu» botoiak bira-laurden bat ematen dio."
 
 #: app/ui/page_marks_dialog.py
 msgid "la imagen «{0}»"
@@ -9646,8 +9654,8 @@ msgid "Mete una hoja de rayas o cuadriculada entre páginas para hacer esquemas.
 msgstr "Sartu orri marradun edo laukidun bat orrialdeen artean eskemak egiteko."
 
 #: app/ui/help_topics.py
-msgid "meter colocar pantallazo fotografía escudo plano mapa portapapeles"
-msgstr "sartu kokatu pantaila-kaptura argazkia armarria planoa mapa arbela"
+msgid "meter colocar girar rotar pantallazo fotografía escudo plano mapa portapapeles"
+msgstr "sartu jarri biratu pantaila-argazkia argazkia armarria planoa mapa arbela"
 
 #: app/ui/everyday.py
 msgid "meter datos en el formulario; importar datos; rellenar desde un archivo; rellenar con otro formulario; abrir fdf; abrir xfdf; importar fdf; importar xfdf"

@@ -533,3 +533,17 @@ def test_a_long_day_measuring(window, open_plan, wait_until):
     click(view, *middle(view, before))
     assert view.picked_item() == before
     shot(window, "measure_picked_again")
+
+
+def test_intro_keeps_the_scale_that_is_written(qt_app):
+    """The helper of the list chose its first scale instead (audit V.18)."""
+    for written in ("1:50", "1:5", "1:75"):
+        dialog = ScaleDialog((842, 1191), 3, 100.0)
+        dialog.show()
+        dialog.ratio_box.setFocus()
+        dialog.ratio_box.lineEdit().selectAll()
+        QTest.keyClicks(dialog.ratio_box.lineEdit(), written)
+        QTest.keyClick(dialog.ratio_box.lineEdit(), Qt.Key.Key_Return)
+        assert dialog.ratio_box.currentText() == written
+        assert dialog.choice is not None, "and the window is accepted"
+        dialog.deleteLater()

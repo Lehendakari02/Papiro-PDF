@@ -383,6 +383,7 @@ class PageMarksDialog(QDialog):
 
         self.word = QComboBox()
         self.word.setEditable(True)
+        self.word.setCompleter(None)  # what is written is what counts
         self.word.addItems(WATERMARK_WORDS)
         self.word.setCurrentText(str(remembered.get("texto_marca", WATERMARK_WORDS[0])))
         self.word.setAccessibleName(self.tr("Texto de la marca de agua"))

@@ -7211,6 +7211,10 @@ msgstr "Galician"
 msgid "General"
 msgstr "General"
 
+#: app/ui/pdf_view.py
+msgid "Girar"
+msgstr "Rotate"
+
 #: app/ui/main_window.py
 #: app/ui/side_panel.py
 msgid "Girar 180°"
@@ -7255,6 +7259,10 @@ msgstr "Rotate pages"
 #: app/ui/main_window.py
 msgid "Girar todas las páginas a la derecha"
 msgstr "Rotate all pages right"
+
+#: app/ui/pdf_view.py
+msgid "Girar un cuarto de vuelta a la derecha"
+msgstr "Rotate a quarter turn to the right"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -8483,8 +8491,8 @@ msgid "La imagen de la marca de agua («{0}») ya no está donde estaba: pulsa �
 msgstr "The picture of the watermark (“{0}”) is no longer where it was: press “Choose…”."
 
 #: app/ui/help_topics.py
-msgid "La imagen sale en la página que ves: arrástrala a su sitio y tira de una esquina para cambiar el tamaño."
-msgstr "The picture appears on the page you are looking at: drag it into place and pull a corner to change its size."
+msgid "La imagen sale en la página que ves: arrástrala a su sitio y tira de una esquina para cambiar el tamaño. «Girar» le da un cuarto de vuelta."
+msgstr "The picture appears on the page you are viewing: drag it to its place and pull a corner to change its size. “Rotate” gives it a quarter turn."
 
 #: app/ui/page_marks_dialog.py
 msgid "la imagen «{0}»"
@@ -9646,8 +9654,8 @@ msgid "Mete una hoja de rayas o cuadriculada entre páginas para hacer esquemas.
 msgstr "Put a lined or squared sheet between pages to make diagrams."
 
 #: app/ui/help_topics.py
-msgid "meter colocar pantallazo fotografía escudo plano mapa portapapeles"
-msgstr "place position screen capture snapshot crest plan map clipboard"
+msgid "meter colocar girar rotar pantallazo fotografía escudo plano mapa portapapeles"
+msgstr "insert place rotate turn screenshot photo crest plan map clipboard"
 
 #: app/ui/everyday.py
 msgid "meter datos en el formulario; importar datos; rellenar desde un archivo; rellenar con otro formulario; abrir fdf; abrir xfdf; importar fdf; importar xfdf"

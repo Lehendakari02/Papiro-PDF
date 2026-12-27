@@ -7211,6 +7211,10 @@ msgstr "Gallec"
 msgid "General"
 msgstr "General"
 
+#: app/ui/pdf_view.py
+msgid "Girar"
+msgstr "Girar"
+
 #: app/ui/main_window.py
 #: app/ui/side_panel.py
 msgid "Girar 180°"
@@ -7255,6 +7259,10 @@ msgstr "Girar pàgines"
 #: app/ui/main_window.py
 msgid "Girar todas las páginas a la derecha"
 msgstr "Girar totes les pàgines a la dreta"
+
+#: app/ui/pdf_view.py
+msgid "Girar un cuarto de vuelta a la derecha"
+msgstr "Girar un quart de volta a la dreta"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -8483,8 +8491,8 @@ msgid "La imagen de la marca de agua («{0}») ya no está donde estaba: pulsa �
 msgstr "La imatge de la marca d'aigua («{0}») ja no és on era: prem «Triar…»."
 
 #: app/ui/help_topics.py
-msgid "La imagen sale en la página que ves: arrástrala a su sitio y tira de una esquina para cambiar el tamaño."
-msgstr "La imatge surt a la pàgina que veus: arrossega-la al seu lloc i estira d'una cantonada per canviar la mida."
+msgid "La imagen sale en la página que ves: arrástrala a su sitio y tira de una esquina para cambiar el tamaño. «Girar» le da un cuarto de vuelta."
+msgstr "La imatge surt a la pàgina que veus: arrossega-la al seu lloc i estira una cantonada per canviar-ne la mida. «Girar» li fa donar un quart de volta."
 
 #: app/ui/page_marks_dialog.py
 msgid "la imagen «{0}»"
@@ -9646,8 +9654,8 @@ msgid "Mete una hoja de rayas o cuadriculada entre páginas para hacer esquemas.
 msgstr "Posa un full de ratlles o quadriculat entre pàgines per fer esquemes."
 
 #: app/ui/help_topics.py
-msgid "meter colocar pantallazo fotografía escudo plano mapa portapapeles"
-msgstr "ficar col·locar captura fotografia escut plànol mapa porta-retalls"
+msgid "meter colocar girar rotar pantallazo fotografía escudo plano mapa portapapeles"
+msgstr "ficar col·locar girar rotar captura de pantalla fotografia escut plànol mapa porta-retalls"
 
 #: app/ui/everyday.py
 msgid "meter datos en el formulario; importar datos; rellenar desde un archivo; rellenar con otro formulario; abrir fdf; abrir xfdf; importar fdf; importar xfdf"
