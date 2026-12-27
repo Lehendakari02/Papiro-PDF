@@ -3,9 +3,11 @@
 It is the writer of the text boxes (``app.ui.text_editor``) put over the
 paragraph: same letter, size, colour and place, as near as the screen can. Its
 bar has two rows. The first is for the letters (of what is selected, or of all
-of it if nothing is): font, size, bold, italics, underline and colour. The
-second is for the paragraph: against which side its lines go, how far apart,
-whether what lies under it makes room, taking it away, and «Hecho». Words in
+of it if nothing is): font, size, bold, italics, underlined or crossed out,
+above or under the line, how far apart, and colour. The second is for the
+paragraph: against which side its lines go, how far apart, bullets and numbers,
+further in or out, whether what lies under it makes room, taking it away, and
+«Hecho». Words in
 bold, italics or another colour are seen so, and stay so where they are not
 touched.
 """
@@ -22,6 +24,7 @@ from PySide6.QtGui import (
     QPainter,
     QPen,
     QPixmap,
+    QTextBlockFormat,
     QTextCharFormat,
     QTextCursor,
     QTextFormat,
@@ -38,15 +41,25 @@ from PySide6.QtWidgets import (
 
 from app.core.marker_styles import TEXT_SIZES, same_color
 from app.core.paragraphs import (
+    BULLET,
     CENTRED,
+    DASH,
+    FIRST_NUMBER,
+    HANG,
+    INDENT,
     JUSTIFIED,
     LEFT,
+    LEVEL,
+    LOWERED,
+    RAISED,
     RIGHT,
     SMALLEST_WIDTH,
     Format,
     PageParagraph,
     clean,
     cleaned,
+    counted,
+    next_marker,
 )
 from app.core.text_edit import _family
 from app.ui import theme
@@ -63,7 +76,10 @@ COLOR = QTextFormat.Property.UserProperty + 13
 SCALE = QTextFormat.Property.UserProperty + 14
 FONT = QTextFormat.Property.UserProperty + 15
 LINE = QTextFormat.Property.UserProperty + 16  # a line under it
-GIVEN = (BOLD, ITALIC, COLOR, SCALE, FONT, LINE)
+STRIKE = QTextFormat.Property.UserProperty + 17  # a line through it
+RAISE = QTextFormat.Property.UserProperty + 18  # above or under the line
+APART = QTextFormat.Property.UserProperty + 19  # room between its letters
+GIVEN = (BOLD, ITALIC, COLOR, SCALE, FONT, LINE, STRIKE, RAISE, APART)
 
 SIZES = (8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 36, 48, 72)
 SMALLEST, BIGGEST = 4.0, 200.0
@@ -71,11 +87,19 @@ SMALLEST, BIGGEST = 4.0, 200.0
 # lines measures against its letter.
 SPACINGS = (1.0, 1.15, 1.5, 2.0, 2.5, 3.0)
 ONE_LINE = 1.2
+# Room between the letters, in sizes of them.
+APARTS = (-0.05, -0.025, 0.0, 0.03, 0.06, 0.1)
+BULLETS = (BULLET, "▪", DASH)
+NUMBERS = (FIRST_NUMBER, "1)", "a)", "A.", "i.")
 SIDES = {
     LEFT: Qt.AlignmentFlag.AlignLeft,
     CENTRED: Qt.AlignmentFlag.AlignHCenter,
     RIGHT: Qt.AlignmentFlag.AlignRight,
     JUSTIFIED: Qt.AlignmentFlag.AlignJustify,
+}
+ABOVE = {
+    RAISED: QTextCharFormat.VerticalAlignment.AlignSuperScript,
+    LOWERED: QTextCharFormat.VerticalAlignment.AlignSubScript,
 }
 
 
@@ -106,10 +130,57 @@ def _side_icon(side: str) -> QIcon:
     return QIcon(picture)
 
 
+def _list_icon(numbers: bool) -> QIcon:
+    """Three little lines with a point, or a number, before each."""
+    picture = QPixmap(32, 32)
+    picture.setDevicePixelRatio(2)
+    picture.fill(Qt.GlobalColor.transparent)
+    painter = QPainter(picture)
+    painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+    tone = QColor(theme.colours().text)
+    painter.setPen(QPen(tone, 1.5))
+    font = QFont(painter.font())
+    font.setPixelSize(6)
+    font.setBold(True)
+    painter.setFont(font)
+    for row in range(3):
+        y = 3.0 + 5.0 * row
+        painter.drawLine(QPointF(7, y), QPointF(15, y))
+        if numbers:
+            painter.drawText(QPointF(1, y + 2.2), str(row + 1))
+        else:
+            painter.setBrush(tone)
+            painter.drawEllipse(QPointF(2.6, y), 0.9, 0.9)
+    painter.end()
+    return QIcon(picture)
+
+
+def _indent_icon(inwards: bool) -> QIcon:
+    """Four little lines and an arrow that pushes them, or lets them out."""
+    picture = QPixmap(32, 32)
+    picture.setDevicePixelRatio(2)
+    picture.fill(Qt.GlobalColor.transparent)
+    painter = QPainter(picture)
+    painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+    painter.setPen(QPen(QColor(theme.colours().text), 1.5))
+    painter.drawLine(QPointF(2, 2.5), QPointF(15, 2.5))
+    painter.drawLine(QPointF(9, 6.2), QPointF(15, 6.2))
+    painter.drawLine(QPointF(9, 9.8), QPointF(15, 9.8))
+    painter.drawLine(QPointF(2, 13.5), QPointF(15, 13.5))
+    tip, tail = (6.0, 2.0) if inwards else (2.0, 6.0)
+    painter.drawLine(QPointF(2, 8), QPointF(6, 8))
+    painter.drawLine(QPointF(tip, 8), QPointF((tip + tail) / 2, 6))
+    painter.drawLine(QPointF(tip, 8), QPointF((tip + tail) / 2, 10))
+    painter.end()
+    return QIcon(picture)
+
+
 class ParagraphEditor(TextEditor):
     """Write in, move or take away one paragraph of the document."""
 
     flow_changed = Signal(bool)
+    marks_changed = Signal()  # its bullets or numbers, or where it is seen
+    indented = Signal(float)  # so many points to the right of where it was
     keeps_look = True  # its look is the paragraph's: the text tool does not change it
 
     def __init__(self, paragraph: PageParagraph, paper: QColor, flow: bool, parent) -> None:
@@ -123,6 +194,9 @@ class ParagraphEditor(TextEditor):
         self._tallest = 1.0  # its biggest letters, against the ones of the document
         self._drawn_zoom = 0.0
         self._ready = False
+        self._mark: str | None = None  # the bullet or number given here ("": none)
+        self._indent = 0.0
+        self.number_here = FIRST_NUMBER  # the one that goes after the list above it
         super().__init__(
             paragraph.text,
             existing=True,
@@ -142,6 +216,7 @@ class ParagraphEditor(TextEditor):
         self.italic_button.setText("K")
         self._letters_row()
         self._paragraph_row(flow)
+        self.edit.paint_more = self._paint_marks
         self.edit.cursorPositionChanged.connect(self._show_bar)
         self.edit.selectionChanged.connect(self._show_bar)
         self.remove_button.setToolTip(self.tr("Quitar el párrafo de la página"))
@@ -181,6 +256,48 @@ class ParagraphEditor(TextEditor):
         self.underline_button.setObjectName("textEditorUnderline")
         row.insertWidget(row.indexOf(self.italic_button) + 1, self.underline_button)
         self._shortcut("Ctrl+U", self.set_underline)
+        self.strike_button = self._button("T", self.tr("Tachado"), self.set_strike)
+        self.strike_button.setObjectName("textEditorStrike")
+        self.raise_button = self._button(
+            "x²",
+            self.tr("Superíndice: letra pequeña arriba, como en m² (Ctrl++)"),
+            lambda: self.set_raised(RAISED),
+        )
+        self.lower_button = self._button(
+            "x₂",
+            self.tr("Subíndice: letra pequeña abajo, como en H₂O (Ctrl+-)"),
+            lambda: self.set_raised(LOWERED),
+        )
+        at = row.indexOf(self.underline_button)
+        for button in (self.strike_button, self.raise_button, self.lower_button):
+            button.setCheckable(True)
+            at += 1
+            row.insertWidget(at, button)
+        self._shortcut("Ctrl++", lambda: self.set_raised(RAISED))
+        self._shortcut("Ctrl+-", lambda: self.set_raised(LOWERED))
+        self.apart_button = self._button("A↔A", self.tr("Separación entre letras"), None)
+        self.apart_button.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+        menu = QMenu(self.apart_button)
+        group = QActionGroup(menu)
+        self.apart_actions = {}
+        names = (
+            self.tr("Muy juntas"),
+            self.tr("Un poco juntas"),
+            self.tr("Normal"),
+            self.tr("Un poco separadas"),
+            self.tr("Separadas"),
+            self.tr("Muy separadas"),
+        )
+        for apart, name in zip(APARTS, names, strict=True):
+            action = menu.addAction(name)
+            action.setCheckable(True)
+            action.triggered.connect(lambda _checked=False, n=apart: self.set_apart(n))
+            group.addAction(action)
+            self.apart_actions[apart] = action
+        group.setExclusionPolicy(QActionGroup.ExclusionPolicy.ExclusiveOptional)
+        menu.aboutToShow.connect(self._show_apart)
+        self.apart_button.setMenu(menu)
+        row.insertWidget(at + 1, self.apart_button)
         self.more_colors_button = self._button("…", self.tr("Otro color"), self.pick_color)
         row.insertWidget(row.indexOf(self.ink_buttons[-1]) + 1, self.more_colors_button)
         self.ask_color = self._ask_with_dialog  # replaced in the tests
@@ -219,6 +336,23 @@ class ParagraphEditor(TextEditor):
         menu.aboutToShow.connect(self._show_spacing)
         self.spacing_button.setMenu(menu)
         row.addWidget(self.spacing_button)
+        self.bullets_button = self._list_button(
+            _list_icon(False), self.tr("Lista con puntos"), BULLETS, self.toggle_bullets
+        )
+        self.numbers_button = self._list_button(
+            _list_icon(True), self.tr("Lista con números"), NUMBERS, self.toggle_numbers
+        )
+        self.out_button = self._button(
+            "", self.tr("Menos sangría: hacia la izquierda"), lambda: self.set_indent(-INDENT)
+        )
+        self.in_button = self._button(
+            "", self.tr("Más sangría: hacia la derecha"), lambda: self.set_indent(INDENT)
+        )
+        for button, inwards in ((self.out_button, False), (self.in_button, True)):
+            button.setIcon(_indent_icon(inwards))
+            button.setIconSize(QSize(16, 16))
+        for button in (self.bullets_button, self.numbers_button, self.out_button, self.in_button):
+            row.addWidget(button)
         row.addSpacing(8)
         self.flow_box = QCheckBox(self.tr("Mover lo de debajo"), self.bar)
         self.flow_box.setToolTip(
@@ -232,6 +366,127 @@ class ParagraphEditor(TextEditor):
         for button in (self.remove_button, self.save_button):
             self.bar_row.removeWidget(button)
             row.addWidget(button)
+
+    def _list_button(self, icon: QIcon, tip: str, kinds: tuple, action) -> QToolButton:
+        """A button that puts a list or takes it away, with its other kinds."""
+        button = self._button("", tip, action)
+        button.setIcon(icon)
+        button.setIconSize(QSize(16, 16))
+        button.setCheckable(True)
+        button.setPopupMode(QToolButton.ToolButtonPopupMode.MenuButtonPopup)
+        menu = QMenu(button)
+        for kind in kinds:
+            shown = (
+                kind if kind in BULLETS else f"{kind}  {next_marker(kind)}  {next_marker(kind, 2)}"
+            )
+            menu.addAction(shown).triggered.connect(lambda _checked=False, k=kind: self.set_mark(k))
+        button.setMenu(menu)
+        return button
+
+    # ---- its bullets and numbers --------------------------------------------------
+
+    @property
+    def mark(self) -> str | None:
+        """What is to be put before it (None: what it has, if anything)."""
+        return None if self._mark == self.paragraph.marker else self._mark
+
+    @property
+    def marker(self) -> str:
+        """What its first line starts with, as it is now."""
+        return self.paragraph.marker if self._mark is None else self._mark
+
+    @property
+    def indent(self) -> float:
+        return self._indent
+
+    def set_mark(self, mark: str) -> None:
+        """A bullet or a number before it, and before each line broken on
+        purpose; "" takes them away."""
+        self._mark = mark
+        if mark and self._side in (CENTRED, RIGHT):
+            self._side = LEFT
+            self._lines_against(LEFT)
+        self._hang()
+        self._show_bar()
+        self.edit.setFocus()
+        self.marks_changed.emit()
+
+    def toggle_bullets(self, _on: bool = False) -> None:
+        now = self.marker
+        self.set_mark("" if now and not counted(now) else BULLET)
+
+    def toggle_numbers(self, _on: bool = False) -> None:
+        self.set_mark("" if counted(self.marker) else self.number_here)
+
+    def set_indent(self, by: float) -> None:
+        """Its left side goes ``by`` points further in (its right one stays)."""
+        most = self.paragraph.width - 2 * SMALLEST_WIDTH
+        least = 4.0 - min(self.paragraph.marker_left or 1e9, self.paragraph.left)
+        now = max(min(self._indent + by, most), min(least, 0.0))
+        by, self._indent = now - self._indent, now
+        if by:
+            self.indented.emit(by)
+            self._arrange()
+            self.marks_changed.emit()
+        self.edit.setFocus()
+
+    def _hang(self) -> None:
+        """Its text starts after the bullet, or where that was."""
+        room = 0.0
+        if self.marker and not self.paragraph.marker:
+            room = HANG * self.size * self._zoom
+        document = self.edit.document()
+        if abs(document.begin().blockFormat().leftMargin() - room) > 0.5:
+            cursor = QTextCursor(document)
+            cursor.joinPreviousEditBlock()
+            cursor.select(QTextCursor.SelectionType.Document)
+            look = QTextBlockFormat()
+            look.setLeftMargin(room)
+            cursor.mergeBlockFormat(look)
+            cursor.endEditBlock()
+
+    def shown_marks(self) -> list[tuple[str, QPointF, QFont]]:
+        """The bullets and numbers to draw, each with where its line starts (a
+        place of the parent) and its letter. What the page already draws well
+        is not among them."""
+        first = self.marker
+        paragraph = self.paragraph
+        if not first:
+            return []
+        points = []
+        origin = self.edit.viewport().mapTo(self.parentWidget(), QPoint(0, 0))
+        start = 0.0
+        if paragraph.marker:
+            start = (paragraph.marker_left - paragraph.left) * self._zoom
+        block = self.edit.document().begin()
+        at = 0
+        while block.isValid():
+            line = block.layout().lineAt(0) if block.layout().lineCount() else None
+            if (
+                line is not None
+                and line.isValid()
+                and (block.text().strip() or block.blockNumber())
+            ):
+                place = block.layout().position()
+                y = place.y() + line.y() + line.ascent()
+                if at or self._mark is not None or self._indent:
+                    points.append(
+                        (next_marker(first, at), QPointF(origin.x() + start, origin.y() + y))
+                    )
+                at += 1
+            block = block.next()
+        font = self._screen_font()
+        return [(text, place, font) for text, place in points]
+
+    def _paint_marks(self, painter: QPainter) -> None:
+        """Its new bullets, before the text (the ones it had are outside)."""
+        if self.paragraph.marker:
+            return
+        painter.setPen(on_paper(self.color))
+        for text, place, font in self.shown_marks():
+            painter.setFont(font)
+            inside = self.edit.viewport().mapFrom(self.parentWidget(), place.toPoint())
+            painter.drawText(inside, text)
 
     # ---- the lines ------------------------------------------------------------
 
@@ -252,6 +507,10 @@ class ParagraphEditor(TextEditor):
         self.edit.document().setDefaultTextOption(option)
 
     def set_side(self, side: str) -> None:
+        if side in (CENTRED, RIGHT) and self.marker:
+            self._mark = ""  # a list goes against the left
+            self._hang()
+            self.marks_changed.emit()
         self._side = side
         self._lines_against(side)
         self._show_bar()
@@ -272,12 +531,18 @@ class ParagraphEditor(TextEditor):
         for lines, action in self.spacing_actions.items():
             action.setChecked(abs(self._usual_step / ONE_LINE - lines) < 0.04)
 
-    def show_lines(self, align: str, leading: float) -> None:
+    def show_lines(
+        self, align: str, leading: float, mark: str | None = None, indent: float = 0.0
+    ) -> None:
         """Put back what was chosen before (after a change that failed)."""
         if align:
             self.set_side(align)
         if leading:
             self._space_lines(leading)
+        if mark is not None:
+            self.set_mark(mark)
+        if indent:
+            self.set_indent(indent)
 
     # ---- the fonts --------------------------------------------------------------
 
@@ -311,6 +576,21 @@ class ParagraphEditor(TextEditor):
 
     def set_underline(self, _under: bool = False) -> None:
         self._give(LINE, not self._now(LINE))
+
+    def set_strike(self, _through: bool = False) -> None:
+        self._give(STRIKE, not self._now(STRIKE))
+
+    def set_raised(self, where: str) -> None:
+        """Small, above or under the line; again, back to it."""
+        self._give(RAISE, LEVEL if self._now(RAISE) == where else where)
+
+    def set_apart(self, apart: float) -> None:
+        self._give(APART, float(apart))
+
+    def _show_apart(self) -> None:
+        now = self._now(APART)
+        for apart, action in self.apart_actions.items():
+            action.setChecked(abs(now - apart) < 0.012)
 
     def pick_color(self) -> None:
         chosen = self.ask_color(self._now(COLOR))
@@ -354,6 +634,19 @@ class ParagraphEditor(TextEditor):
             look = QTextCharFormat()
             look.setFontUnderline(True)
             cursor.mergeCharFormat(look)
+        for start, end, where in (
+            *((start, end, "") for start, end in self.paragraph.struck),
+            *self.paragraph.raised,
+        ):
+            cursor = QTextCursor(self.edit.document())
+            cursor.setPosition(min(start, length))
+            cursor.setPosition(min(end, length), QTextCursor.MoveMode.KeepAnchor)
+            look = QTextCharFormat()
+            if where:
+                look.setVerticalAlignment(ABOVE[where])
+            else:
+                look.setFontStrikeOut(True)
+            cursor.mergeCharFormat(look)
 
     def _stretch(self) -> QTextCursor:
         """What a button changes: what is selected or, if nothing is, all."""
@@ -376,6 +669,14 @@ class ParagraphEditor(TextEditor):
             return look.property(FONT) or self._real_font
         if what == LINE:
             return look.fontUnderline()
+        if what == STRIKE:
+            return look.fontStrikeOut()
+        if what == RAISE:
+            now = look.verticalAlignment()
+            return next((where for where, one in ABOVE.items() if one == now), LEVEL)
+        if what == APART:
+            given = look.property(APART)
+            return self.paragraph.apart if given is None else given
         if what == BOLD:
             if look.hasProperty(QTextFormat.Property.FontWeight):
                 return look.fontWeight() >= QFont.Weight.DemiBold
@@ -404,6 +705,15 @@ class ParagraphEditor(TextEditor):
             look.setForeground(on_paper((value.redF(), value.greenF(), value.blueF())))
         elif what == LINE:
             look.setFontUnderline(value)
+        elif what == STRIKE:
+            look.setFontStrikeOut(value)
+        elif what == RAISE:
+            usual = QTextCharFormat.VerticalAlignment.AlignNormal
+            look.setVerticalAlignment(ABOVE.get(value, usual))
+        elif what == APART:
+            look.setFontLetterSpacingType(QFont.SpacingType.AbsoluteSpacing)
+            size = self.size * self._now(SCALE) * self._zoom
+            look.setFontLetterSpacing((value - self.paragraph.apart) * size)
         elif what == FONT:
             look.setFontFamilies([value, *SCREEN_FAMILIES[self.font_name]])
             look.setFontLetterSpacingType(QFont.SpacingType.PercentageSpacing)
@@ -453,6 +763,16 @@ class ParagraphEditor(TextEditor):
         self.bold_button.setChecked(bool(self._now(BOLD)))
         self.italic_button.setChecked(bool(self._now(ITALIC)))
         self.underline_button.setChecked(bool(self._now(LINE)))
+        self.strike_button.setChecked(bool(self._now(STRIKE)))
+        where = self._now(RAISE)
+        self.raise_button.setChecked(where == RAISED)
+        self.lower_button.setChecked(where == LOWERED)
+        numbered = bool(counted(self.marker))
+        self.numbers_button.setChecked(numbered)
+        self.bullets_button.setChecked(bool(self.marker) and not numbered)
+        aside = self._side in (CENTRED, RIGHT)
+        self.in_button.setEnabled(not aside)
+        self.out_button.setEnabled(not aside)
         self.size_box.setEditText(self.locale().toString(float(number), "g", 4))
         at = self.font_box.findText(self._now(FONT))
         self.font_box.setCurrentIndex(max(at, 0))
@@ -501,6 +821,9 @@ class ParagraphEditor(TextEditor):
                 scale,
                 font if font != self._real_font else None,
                 look.property(LINE),
+                look.property(STRIKE),
+                look.property(RAISE),
+                look.property(APART),
             )
             if not one.empty:
                 found.append(one)
@@ -519,14 +842,18 @@ class ParagraphEditor(TextEditor):
                 (SCALE, one.scale),
                 (FONT, one.font),
                 (LINE, one.underline),
+                (STRIKE, one.strike),
+                (RAISE, one.raised),
+                (APART, one.apart),
             ):
                 if value is not None:
                     self.edit.setTextCursor(cursor)
                     self._give(what, value)
 
     def _look(self) -> tuple:
-        lines = (self.align, self.leading)
-        return (*super()._look()[:-1], self.formats + (lines if any(lines) else ()))
+        lines = (self.align, self.leading, self.mark, self.indent)
+        given = lines if any(lines) or self.mark is not None else ()
+        return (*super()._look()[:-1], self.formats + given)
 
     @property
     def text(self) -> str:
@@ -556,7 +883,7 @@ class ParagraphEditor(TextEditor):
     # ---- its place ------------------------------------------------------------
 
     def _shown_width(self, metrics: QFontMetricsF, step: float) -> int:
-        wide = self.width_chosen or self.paragraph.width
+        wide = max(self.width_chosen or self.paragraph.width - self._indent, SMALLEST_WIDTH)
         # A little more than the page: its letters are not exactly as wide.
         return max(24, round(wide * self._zoom) + 2)
 
@@ -583,7 +910,9 @@ class ParagraphEditor(TextEditor):
             return
         if abs(self._drawn_zoom - self._zoom) > 1e-6:
             self._size_letters()
+            self._hang()
         super()._arrange()
+        self.marks_changed.emit()
 
     def _size_letters(self) -> None:
         """The letters made bigger or smaller, at the zoom of the page."""

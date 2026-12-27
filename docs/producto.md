@@ -271,7 +271,7 @@ escaneados, más idiomas al reconocer) y la oficina (Excel, muchos archivos a la
 notas de otros programas, que ya no serán solo de borrar).
 
 ### Huecos frente a los programas de pago (decidido el 27/12/2026)
-Todo lo que ofrecen los programas de pago y encaje con los principios. Tareas V.1 a V.17 de
+Todo lo que ofrecen los programas de pago y encaje con los principios. Tareas V.1 a V.16 de
 `PLAN.md`: entre otras, pasar a PowerPoint, **leer en voz alta** (con las voces del ordenador,
 sin internet) y **medir** en planos, que antes estaban descartadas.
 

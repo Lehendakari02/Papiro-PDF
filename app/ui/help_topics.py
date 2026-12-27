@@ -1396,10 +1396,16 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "debajo baja o sube para dejar el hueco justo. Si prefieres que no se mueva, "
             "quita la marca de «Mover lo de debajo».",
             "La primera fila de la barra cambia el tipo de letra, el tamaño, la negrita, la "
-            "cursiva, el subrayado y el color: de lo que tengas seleccionado o, si no hay nada, "
-            "de todo el párrafo.",
+            "cursiva, el subrayado, el tachado, la separación entre letras y el color: de lo que "
+            "tengas seleccionado o, si no hay nada, de todo el párrafo.",
+            "Para escribir m² o H₂O, selecciona el 2 y pulsa «x²» (arriba) o «x₂» (abajo). Otra "
+            "vez el mismo botón lo devuelve a su sitio.",
             "La segunda fila es para el párrafo entero: alinearlo a la izquierda, al centro o a "
-            "la derecha, justificarlo y separar o juntar sus líneas.",
+            "la derecha, justificarlo, separar o juntar sus líneas, hacer una lista y moverlo "
+            "hacia dentro o hacia fuera (sangría).",
+            "Listas: el botón de puntos o el de números pone uno delante de cada línea que "
+            "separes con Intro. En una lista que ya está, Intro añade otro punto y los números "
+            "de debajo se corrigen solos, también al quitar uno.",
             "Para mover un párrafo, arrástralo. Para quitarlo, haz clic en él y pulsa "
             "«Borrar». Con el punto de la derecha lo haces más ancho o más estrecho.",
             "También funciona en las tablas (la fila crece si hace falta), en las listas y "

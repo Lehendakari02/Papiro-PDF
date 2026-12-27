@@ -3453,13 +3453,13 @@ en voz alta, medir y pasar a PowerPoint estaban descartados: los aprobó el 27/1
 | V.14 | Mover, borrar y cambiar de color las líneas y los recuadros del propio PDF | Quito una raya de un impreso y lo demás no se mueve | ⬜ |
 | V.15 | Vista de solo texto, desplazamiento automático y contar palabras | Leo un PDF de dos columnas con letra grande y en una sola | ⬜ |
 | V.16 | Encadenar varias tareas en muchos archivos | Una carpeta se reconoce, se numera y se comprime de una vez | ⬜ |
-| V.17 | Revisar la accesibilidad de un PDF y arreglar lo sencillo (título, idioma, descripción de imágenes) | La lista dice qué falla y un botón arregla lo que se puede | ⬜ |
-| V.18 | Auditoría completa del programa, justo antes de la Release (pedida por Julen el 27/12/2026), en un hilo propio cuando estén hechas las de arriba. Mira que todo funcione bien y, además, la interfaz de cada modo: ninguna función escondida ni en un solo sitio, todo a la vista y cómodo. Si con tantas funciones hace falta cambiar la interfaz, se cambia | Cada función se ha probado y se encuentra sin ayuda en su modo, y lo que ha salido está arreglado | ⬜ |
+| V.17 | Auditoría completa del programa, justo antes de la Release (pedida por Julen el 27/12/2026), en un hilo propio cuando estén hechas las de arriba. Mira que todo funcione bien y, además, la interfaz de cada modo: ninguna función escondida ni en un solo sitio, todo a la vista y cómodo. Si con tantas funciones hace falta cambiar la interfaz, se cambia | Cada función se ha probado y se encuentra sin ayuda en su modo, y lo que ha salido está arreglado | ⬜ |
 
 Notas:
 - **Dónde va lo nuevo** (Julen, 27/12/2026): cada función, bien a la vista y no en un solo sitio:
   en la barra o el menú de su modo y también en el menú general o con el botón derecho.
-- **Fuera:** lo que va en línea o con IA, la impresora virtual (Windows ya trae «Microsoft Print
+- **Fuera** (decidido con Julen el 27/12/2026): revisar la accesibilidad de un PDF, lo que va en
+  línea o con IA, la impresora virtual (Windows ya trae «Microsoft Print
   to PDF», decidido por Julen el 27/12/2026), el 3D y el vídeo dentro del PDF, las carteras de
   Adobe y la preparación para imprenta.
 

@@ -15,6 +15,8 @@ from PySide6.QtGui import (
     QFontDatabase,
     QFontMetricsF,
     QKeySequence,
+    QPainter,
+    QPen,
     QRegion,
     QShortcut,
     QTextBlockFormat,
@@ -170,8 +172,6 @@ class _Mover(QWidget):
             self.released.emit()
 
     def paintEvent(self, event) -> None:  # noqa: N802
-        from PySide6.QtGui import QPainter, QPen
-
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         accent = QColor(theme.colours().accent)
@@ -196,6 +196,14 @@ class _Edit(QTextEdit):
 
     shown_font: QFont | None = None
     window_under: QWidget | None = None  # who gets the wheel
+    paint_more = None  # called with the painter after the text is drawn
+
+    def paintEvent(self, event) -> None:  # noqa: N802
+        super().paintEvent(event)
+        if self.paint_more is not None:
+            painter = QPainter(self.viewport())
+            self.paint_more(painter)
+            painter.end()
 
     def changeEvent(self, event) -> None:  # noqa: N802
         super().changeEvent(event)
