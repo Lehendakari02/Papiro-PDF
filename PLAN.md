@@ -3439,7 +3439,7 @@ en voz alta, medir y pasar a PowerPoint estaban descartados: los aprobó el 27/1
 |---|-------|-------------------|--------|
 | V.1 | «Editar texto»: superíndice, subíndice, tachado y separación entre letras | Escribo «m²» y «H₂O» en un párrafo y se ven bien en Edge |✅ en main; falta probarlo en el ordenador de Julen |
 | V.2 | «Editar texto»: viñetas, números automáticos y sangrías | Convierto tres párrafos en una lista numerada y la quito |✅ en main; falta probarlo en el ordenador de Julen |
-| V.3 | Pasar a PowerPoint | Un PDF de diapositivas sale en PowerPoint con sus textos editables y sus imágenes | ⬜ |
+| V.3 | Pasar a PowerPoint | Un PDF de diapositivas sale en PowerPoint con sus textos editables y sus imágenes |✅ en main; falta probarlo en el ordenador de Julen |
 | V.4 | Leer en voz alta, con las voces del ordenador y sin internet | Pulso «Leer en voz alta», oigo la página y veo por dónde va |✅ en main; falta oírlo en el ordenador de Julen |
 | V.5 | Medir distancias, perímetros y superficies, con la escala del plano | Pongo la escala con una medida conocida y una pared sale en metros | ⬜ |
 | V.6 | Buscar y tapar por tipo de dato: DNI/NIE, teléfonos, correos, cuentas y tarjetas | Un clic encuentra todos los DNI de un documento, los reviso y los tapo | ⬜ |
@@ -3496,8 +3496,17 @@ Lo decidido de cada una:
   `EditParagraph.mark`, `indent`) y sus botones en `ui/paragraph_editor.py`. Un párrafo sabe la
   viñeta o el número que lleva delante (`PageParagraph.marker`) y al añadir o quitar uno se
   corrigen los de debajo.
-- **V.3** (en marcha): `core/pptx_export.py`, escrito a mano como el de Word, sin dependencias.
-  Se elige en Exportar, en «Convertir» y en «Muchos archivos a la vez».
+- **V.3** (hecho): `core/pptx_export.py`, escrito a mano como el de Word y con sus piezas, sin
+  dependencias. Una página es una diapositiva de su tamaño: cuadros de texto, imágenes, tablas,
+  líneas y formas sueltas, y la letra más grande de arriba como título. Con más de 300 dibujos o
+  con degradados, todo lo dibujado va en una imagen detrás de los textos. Se elige en Exportar,
+  en «Convertir» y en «Varios archivos a la vez». Comparado página a página con LibreOffice;
+  falta verlo en PowerPoint. Fallos que salieron y también tenía «Pasar a Word», ya arreglados:
+  - Lo escrito en un formulario salía dos veces → el texto de los campos ya viene con el de la
+    página → cada cosa se pone una vez (`_with_written`).
+  - En una página girada, algunas imágenes salían en blanco → se recortaba en las medidas de la
+    página sin girar → se recorta como se ve (`_snapshot`).
+  - El 2 de «H₂O» salía a la altura de las demás letras → ahora es un subíndice de Word.
 - **V.4** (hecho): las voces del sistema, sin internet ni dependencias. `core/voices.py` elige la
   voz (la que se eligió para ese idioma, el idioma, el país, la calidad y, si no hay, el idioma
   más parecido, diciéndolo) y cada sistema tiene su puente: `windows_voices.py` (SAPI por COM,

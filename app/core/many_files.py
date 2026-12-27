@@ -32,10 +32,11 @@ READ = "reconocer"
 TO_PDF = "a-pdf"
 TO_WORD = "a-word"
 TO_EXCEL = "a-excel"
+TO_POWERPOINT = "a-powerpoint"
 TO_TEXT = "a-texto"
 TO_IMAGES = "a-imagenes"
 PICTURES = "sacar-imagenes"
-WORKS = (COMPRESS, READ, TO_PDF, TO_WORD, TO_EXCEL, TO_TEXT, TO_IMAGES, PICTURES)
+WORKS = (COMPRESS, READ, TO_PDF, TO_WORD, TO_POWERPOINT, TO_EXCEL, TO_TEXT, TO_IMAGES, PICTURES)
 
 # How it went with one document.
 DONE = "hecho"
@@ -278,6 +279,10 @@ def _do(
         from app.core.word_export import export_word
 
         made, empty = export_word(source, pages, target(f"{stem}.docx"), progress=step)
+    elif options.work == TO_POWERPOINT:
+        from app.core.pptx_export import export_powerpoint
+
+        made, empty = export_powerpoint(source, pages, target(f"{stem}.pptx"), progress=step)
     elif options.work == TO_EXCEL:
         from app.core.excel_export import NoTables, export_excel
 

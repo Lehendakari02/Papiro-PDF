@@ -343,6 +343,10 @@ ICONS: dict[str, str] = {
     "export": (
         '<path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>'
     ),
+    "to_powerpoint": (
+        '<rect x="3.5" y="4.5" width="17" height="12" rx="1.5"/><path d="M12 16.5V20M8 20h8"/>'
+        '<path d="M10 13.5v-6h2.4a1.9 1.9 0 0 1 0 3.8H10"/>'
+    ),
     "to_excel": (
         '<rect x="4" y="4.5" width="16" height="15" rx="2"/>'
         '<path d="M4 9.5h16M4 14.5h16M10 4.5v15"/>'

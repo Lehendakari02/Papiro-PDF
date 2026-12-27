@@ -49,7 +49,7 @@ Versión 1.4: **leer, estudiar, editar, rellenar, firmar, organizar y el papeleo
 - **Otros formatos**: abre Word (.docx y .doc), Excel, PowerPoint, LibreOffice,
   RTF, libros electrónicos, texto e imágenes, aunque no tengas Office.
 - **Organizar**: ordenar, girar, eliminar e insertar páginas; unir, dividir y
-  extraer; de foto a PDF; pasar a Word, las tablas a Excel; exportar
+  extraer; de foto a PDF; pasar a Word o a PowerPoint, las tablas a Excel; exportar
   como imagen o texto y sacar las imágenes; muchos archivos a la vez; tapar datos de verdad;
   comprimir; poner o quitar la contraseña; comparar dos versiones de un documento;
   recortar, cambiar el tamaño, duplicar y sustituir páginas; quitar las páginas

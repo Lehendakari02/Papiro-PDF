@@ -1283,7 +1283,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     "export": (
         (
             "Pulsa «Exportar» y elige: las páginas como imagen (PNG o JPG), el texto "
-            "en un archivo .txt, un documento de Word para editarlo o sus tablas en Excel.",
+            "en un archivo .txt, un documento de Word o una presentación de PowerPoint para "
+            "editarlos, o sus tablas en Excel.",
             "Elige qué páginas: la que lees, las elegidas, todas o las que escribas.",
         ),
         ("Las imágenes pueden salir con o sin tus anotaciones.",),
@@ -1309,6 +1310,26 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "El PDF no cambia, y nada sale del ordenador.",
         ),
         "word docx convertir editar editable office documento cambiar texto libreoffice",
+    ),
+    "to_powerpoint": (
+        (
+            "Abre el PDF y elige «Pasar a PowerPoint» (en Organizar, en «Convertir»).",
+            "Elige qué páginas y pulsa «Exportar». La presentación se abre en PowerPoint (o en el "
+            "programa que abra los .pptx) para editarla.",
+        ),
+        (
+            "Cada página es una diapositiva de su mismo tamaño. Los textos salen en cuadros que "
+            "se pueden escribir, con su letra, colores, listas y enlaces; las imágenes, las "
+            "tablas, las líneas y los recuadros salen sueltos, para moverlos o cambiarlos.",
+            "Una página con muchísimos dibujos o con colores degradados lleva todo eso junto en "
+            "una imagen de fondo, con los textos encima.",
+            "Tus subrayados, textos y dibujos pueden ir o no.",
+            "Si te falta en el ordenador la letra del PDF, PowerPoint pone otra parecida y "
+            "alguna línea puede cambiar un poco de largo.",
+            "Las páginas escaneadas van como imagen: reconoce antes el texto para poder editarlas.",
+            "El PDF no cambia, y nada sale del ordenador.",
+        ),
+        "powerpoint ppt pptx presentación diapositivas convertir editar office impress",
     ),
     "to_excel": (
         (
@@ -1350,7 +1371,7 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         (
             "Elige «Varios archivos a la vez» (en Archivo, o en Organizar, en «Convertir»).",
             "Di qué hacer: comprimir, reconocer el texto de los escaneados, o pasar a PDF, Word, "
-            "Excel, texto o imágenes.",
+            "PowerPoint, Excel, texto o imágenes.",
             "Pulsa «Añadir una carpeta…» o «Añadir archivos…», o arrástralos a la lista.",
             "Elige si las copias van junto a cada original o todas en una carpeta, y pulsa "
             "«Empezar».",
@@ -1365,7 +1386,7 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "«Parar» deja lo que ya está hecho.",
         ),
         "lote masivo muchos carpeta entera todos comprimir convertir reconocer ocr word excel "
-        "imagenes texto",
+        "powerpoint imagenes texto",
     ),
     "edit_images": (
         (
@@ -2151,6 +2172,11 @@ TIPS: list[tuple[str, str]] = [
     (
         "«En voz alta» te lee el documento mientras lo sigues con la vista, sin internet.",
         "read_aloud",
+    ),
+    (
+        "«Pasar a PowerPoint» convierte un PDF en diapositivas con los textos y las imágenes "
+        "sueltos, para cambiarlos.",
+        "to_powerpoint",
     ),
     (
         "«Pasar tablas a Excel» saca las tablas de un PDF con sus números listos para sumar.",

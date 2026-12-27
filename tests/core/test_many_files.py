@@ -121,7 +121,11 @@ def test_a_photo_with_letters_becomes_a_pdf_with_text(folder):
 
 def test_to_other_formats(folder):
     boe = Task(folder / "boe.pdf")
-    for work, name in ((TO_WORD, "boe.docx"), (TO_TEXT, "boe.txt")):
+    for work, name in (
+        (TO_WORD, "boe.docx"),
+        (many_files.TO_POWERPOINT, "boe.pptx"),
+        (TO_TEXT, "boe.txt"),
+    ):
         outcome = do_one(boe, Options(work))
         assert outcome.result == DONE and outcome.targets == (folder / name,)
         assert outcome.targets[0].stat().st_size
