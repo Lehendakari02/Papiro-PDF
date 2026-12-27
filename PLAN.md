@@ -3747,6 +3747,26 @@ Lo decidido de cada una:
 - **V.18**, visto al hacer las otras y sin arreglar todavía:
   - Las partes que salen al dividir un PDF con contraseña no llevan contraseña, y no se dice.
   - El cuadro de imprimir no deja elegir el tamaño del papel: usa el de la impresora.
+- **V.18, rellenar, firmar y proteger** (hilo aparte de la auditoría):
+  - Al escribir en un campo, la letra se ve ya como va a quedar (tamaño, tipo, color y lado), con
+    una letra en cada casilla si el campo las tiene (`ui/field_editor.CellsBox`). Tab selecciona lo
+    que había; un clic pone el cursor donde se pulsa. Los desplegables enseñan su flecha y se
+    abren con las teclas de flecha; en los que dejan escribir, el clic enseña todas las opciones.
+  - Un campo sin nombre de verdad («Texto1», «undefined_2») se llama como lo que pone impreso al
+    lado: así «Mis datos», «Rellenar en serie» y «Guardar los datos» lo entienden
+    (`forms.says_nothing`, `form_detect.printed_label`).
+  - «Crear formulario»: «Una casilla para cada letra» para el DNI, el código postal o una cuenta.
+  - Errores resueltos (síntoma → causa → arreglo):
+    - Lo escrito en un campo salía pequeño mientras se escribía → el estilo general de los cuadros
+      de texto ganaba al tamaño pedido → el campo lleva su propio estilo.
+    - Un importe que va a la derecha se iba a la izquierda al rellenarlo → el motor solo mira el
+      lado (`/Q`) en la casilla, no en el campo de encima ni en el formulario → se copia antes.
+    - Al rellenar deprisa, un campo recién escrito se veía vacío un momento → llegaba después una
+      lectura hecha antes → lo recién escrito manda hasta que acaba el cambio (`PdfView._filled`).
+    - Tab saltaba de lado a lado en una fila → dos campos de la misma fila nunca están a la misma
+      altura exacta → las filas se forman por lo que se solapan.
+    - Un hueco de firma sin firmar salía con una bandera naranja «SIGN», también al imprimir → la
+      pinta el motor, no está en el PDF → `forms.without_sign_flags` al dibujar.
 
 ## Después de la publicación y de la Fase 7
 Tareas que se harán cuando estén terminadas R.5 (publicación) y la Fase 7.

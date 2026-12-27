@@ -11265,6 +11265,10 @@ msgstr "{0} → {1} itzultzeko, behin bakarrik deskargatu behar da ({2}). Gero i
 msgid "Para un correo o una web que no admite archivos más grandes. En cada parte van todas las páginas que caben."
 msgstr "Fitxategi handiagoak onartzen ez dituen posta edo webgune baterako. Zati bakoitzean sartzen diren orrialde guztiak doaz."
 
+#: app/ui/help_topics.py
+msgid "Para un DNI, un código postal o una cuenta, marca «Una casilla para cada letra» en los datos del campo y di cuántas son."
+msgstr "NAN, posta-kode edo kontu baterako, markatu «Laukitxo bat letra bakoitzeko» eremuaren datuetan eta esan zenbat diren."
+
 #: app/ui/organize_dialogs.py
 msgid "Para un escáner que solo lee una cara: escanea las de delante, da la vuelta al montón y escanea las de detrás en el mismo documento."
 msgstr "Alde bakarra irakurtzen duen eskaner baterako: eskaneatu aurrekoak, eman buelta pilari eta eskaneatu atzekoak dokumentu berean."
@@ -15548,6 +15552,10 @@ msgstr "Te&stu bat"
 #: app/ui/help_topics.py
 msgid "Un texto en un recuadro, con una flecha que señala lo que comenta"
 msgstr "Testu bat lauki batean, iruzkintzen duena seinalatzen duen gezi batekin"
+
+#: app/ui/field_dialog.py
+msgid "Una &casilla para cada letra (DNI, código postal…)"
+msgstr "&Laukitxo bat letra bakoitzeko (NAN, posta-kodea…)"
 
 #: app/ui/form_bar.py
 msgid "Una caja para escribir"

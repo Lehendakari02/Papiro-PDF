@@ -20,6 +20,7 @@ running the scripts of the PDF (see ``app.core.form_calc``).
 
 from __future__ import annotations
 
+import contextlib
 import re
 import unicodedata
 from dataclasses import dataclass
@@ -44,6 +45,7 @@ PASSWORD = 1 << 13
 EDIT = 1 << 18  # a drop-down list where one can also write
 MULTI_SELECT = 1 << 21
 COMB = 1 << 24
+_WIDGET = 21  # the kind of annotation fields are (pymupdf.PDF_ANNOT_WIDGET)
 # Annotation flags (PDF 1.7, 12.5.3): not shown on the screen.
 _HIDDEN = (1 << 1) | (1 << 5)
 
@@ -623,3 +625,40 @@ class FillFields:
 
 
 register_reader("fill_fields", FillFields.from_dict)
+
+
+# ---- places to sign ------------------------------------------------------------
+
+
+def unsigned_places(doc, page) -> list[int]:
+    """The widgets of a page that are signatures nobody has made yet."""
+    found = []
+    for entry in page.annot_xrefs():
+        if entry[1] != _WIDGET or _inherited(doc, entry[0], "FT")[1] != "/Sig":
+            continue
+        if _inherited(doc, entry[0], "V")[0] == "null":
+            found.append(entry[0])
+    return found
+
+
+@contextlib.contextmanager
+def without_sign_flags(doc, page):
+    """While drawing a page: the engine puts an orange «SIGN» flag of its own
+    over every signature not made yet, which is not in the PDF. For a moment
+    they pass for buttons, that it draws as the document says. Nothing of the
+    document changes: each one gets back what it had."""
+    from pymupdf import mupdf
+
+    kept = []
+    for xref in unsigned_places(doc, page):
+        kept.append((xref, doc.xref_get_key(xref, "FT")))
+        doc.xref_set_key(xref, "FT", "/Btn")
+    try:
+        yield
+    finally:
+        for xref, (kind, value) in kept:
+            if kind == "name":
+                doc.xref_set_key(xref, "FT", value)
+            else:  # it was said by the field above
+                own = mupdf.pdf_load_object(mupdf.pdf_document_from_fz_document(doc.this), xref)
+                mupdf.pdf_dict_dels(own, "FT")
