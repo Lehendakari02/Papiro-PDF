@@ -20,7 +20,6 @@ from app.core.voices import DONE, SPEAKING, Progress, Voice, VoiceError
 
 _NORMAL_RATE = 0.5  # AVSpeechUtteranceDefaultSpeechRate
 _IMMEDIATE = 0  # AVSpeechBoundaryImmediate
-_ENHANCED, _PREMIUM = 2, 3  # AVSpeechSynthesisVoiceQuality
 
 # The rate of the Mac (0 to 1) is not a speed: these pairs (speed, rate) were
 # measured; what is between two of them is worked out.
@@ -35,6 +34,19 @@ def rate_for(speed: float) -> float:
         if speed <= fast:
             return low + (high - low) * (speed - slow) / (fast - slow)
     return RATES[-1][1]
+
+
+def quality_of(name: str, quality: int) -> int | None:
+    """How good a voice is, by its identifier and the quality the Mac says (1 to
+    3). The Mac also lists robotic voices for screen readers («eloquence»),
+    offered after the others, and joke voices (Bells, Bubbles…): None."""
+    if name.startswith("com.apple.speech.synthesis.voice."):
+        return None
+    if ".eloquence." in name:
+        return -2
+    if ".siri_" in name:
+        return -1
+    return max(0, quality - 1)
 
 
 # What the Mac calls at each word: (self, selector, synthesizer, place, length,
@@ -144,13 +156,16 @@ class MacEngine:
             found = []
             for index in range(count):
                 item = self._send(listed, "objectAtIndex:", index, argtypes=(ctypes.c_ulong,))
-                quality = self._send(item, "quality", restype=ctypes.c_long)
+                name = self._runtime.python_text(self._send(item, "identifier"))
+                quality = quality_of(name, self._send(item, "quality", restype=ctypes.c_long))
+                if quality is None:
+                    continue
                 found.append(
                     Voice(
-                        self._runtime.python_text(self._send(item, "identifier")),
+                        name,
                         self._runtime.python_text(self._send(item, "name")),
                         self._runtime.python_text(self._send(item, "language")),
-                        quality=max(0, quality - 1),
+                        quality=quality,
                     )
                 )
             return found
