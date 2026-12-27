@@ -288,7 +288,9 @@ REQUESTS = {
     "page_marks": QT_TRANSLATE_NOOP(
         "Everyday",
         "numerar páginas; poner número de página; poner encabezado; poner pie de página; "
-        "poner marca de agua; quitar marca de agua",
+        "poner marca de agua; quitar marca de agua; poner mi logo en todas las páginas; "
+        "papel con membrete; cambiar el color del fondo; foliar un expediente; "
+        "numerar varios documentos seguidos",
     ),
     "attachments": QT_TRANSLATE_NOOP(
         "Everyday", "adjuntar archivo; ver adjuntos; meter un archivo dentro; sacar adjunto"
@@ -346,7 +348,7 @@ REQUESTS = {
         "Everyday",
         "comprimir varios pdf; comprimir muchos pdf; convertir varios archivos; "
         "convertir una carpeta; pasar muchos word a pdf; varias fotos a la vez; "
-        "hacer lo mismo con todos; reconocer varios pdf; por lotes",
+        "hacer lo mismo con todos; reconocer varios pdf; por lotes; numerar varios pdf",
     ),
     "to_word": QT_TRANSLATE_NOOP(
         "Everyday",

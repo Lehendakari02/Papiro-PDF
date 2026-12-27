@@ -69,6 +69,18 @@ class _FileList(QListWidget):
         else:
             super().dropEvent(event)
 
+    def move_selected(self, step: int) -> None:
+        """The picked ones, one place up (-1) or down (1)."""
+        rows = sorted(self.row(item) for item in self.selectedItems())
+        if not rows or (step < 0 and rows[0] == 0):
+            return
+        if step > 0 and rows[-1] == self.count() - 1:
+            return
+        for row in rows if step < 0 else reversed(rows):
+            item = self.takeItem(row)
+            self.insertItem(row + step, item)
+            item.setSelected(True)
+
 
 class MergeDialog(QDialog):
     """After ``exec()`` returns ``Accepted``: ``paths``, in the order chosen."""
@@ -178,15 +190,7 @@ class MergeDialog(QDialog):
         self.add(chosen)
 
     def move_selected(self, step: int) -> None:
-        rows = sorted(self.list.row(item) for item in self.list.selectedItems())
-        if not rows or (step < 0 and rows[0] == 0):
-            return
-        if step > 0 and rows[-1] == self.list.count() - 1:
-            return
-        for row in rows if step < 0 else reversed(rows):
-            item = self.list.takeItem(row)
-            self.list.insertItem(row + step, item)
-            item.setSelected(True)
+        self.list.move_selected(step)
         self._update_buttons()
 
     def remove_selected(self) -> None:

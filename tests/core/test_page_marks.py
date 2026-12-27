@@ -12,6 +12,7 @@ from app.core.page_marks import (
     TOP_LEFT,
     TOP_RIGHT,
     TOTAL,
+    WHOLE_PAGE,
     PageMarks,
     Watermark,
     filled,
@@ -267,3 +268,127 @@ def test_preview_does_not_change_the_file(sample, tmp_path):
     assert path.read_bytes() == before
     picture = pymupdf.Pixmap(png)
     assert picture.width == 300
+
+
+# ---- a picture, a colour for the paper and numbers that go on (task V.11) ----
+
+
+def logo(color=(200, 0, 0), size=(60, 30), see_through=False):
+    pixmap = pymupdf.Pixmap(pymupdf.csRGB, pymupdf.IRect(0, 0, *size), see_through)
+    pixmap.set_rect(pixmap.irect, (*color, 255) if see_through else color)
+    if see_through:
+        pixmap.set_rect(pymupdf.IRect(0, 0, size[0] // 2, size[1]), (0, 0, 0, 0))
+    return pixmap.tobytes("png")
+
+
+def color_at(page, x, y):
+    picture = page.get_pixmap()
+    return picture.pixel(int(x), int(y))
+
+
+def scanned(count=1):
+    """Pages that are a picture with a black band."""
+    band = pymupdf.Pixmap(pymupdf.csRGB, pymupdf.IRect(0, 0, 100, 140), False)
+    band.set_rect(band.irect, (255, 255, 255))
+    band.set_rect(pymupdf.IRect(0, 68, 100, 72), (0, 0, 0))
+    doc = pymupdf.open()
+    for _number in range(count):
+        page = doc.new_page()
+        page.insert_image(page.rect, pixmap=band, keep_proportion=False)
+    return doc
+
+
+@pytest.mark.parametrize("rotation", [0, 90, 180, 270])
+def test_a_logo_in_a_corner_upright_on_turned_pages(rotation):
+    doc = make(1)
+    doc[0].set_rotation(rotation)
+    half = Watermark("", opacity=1.0, picture=logo(see_through=True), place=TOP_RIGHT, size=1.0)
+    PageMarks(watermark=half, count=1).apply(doc)
+    page = doc[0]
+    found = [info["bbox"] for info in page.get_image_info()]
+    shown = pymupdf.Rect(found[0]) * page.rotation_matrix
+    assert shown.x1 == pytest.approx(page.rect.width - 28.35, abs=1) and shown.y0 < 40
+    middle = (shown.y0 + shown.y1) / 2
+    assert color_at(page, shown.x1 - 10, middle) == (200, 0, 0)
+    assert color_at(page, shown.x0 + 10, middle) == (255, 255, 255), "see-through on its left"
+
+
+def test_the_picture_is_kept_once_and_goes_with_undo():
+    doc = make(5)
+    noise = pymupdf.Pixmap(pymupdf.csRGB, 100, 100, bytes(range(250)) * 120, False)
+    mark = Watermark("", picture=noise.tobytes("png"))
+    order = PageMarks(watermark=mark, last=4, count=5)
+    order.apply(doc)
+    assert len({page.get_images()[0][0] for page in doc}) == 1
+    assert not order.empty and PageMarks(watermark=Watermark(" "), count=5).empty
+    order.undo(doc)
+    assert not has_marks(doc) and not doc[0].get_image_info()
+
+
+def test_a_letterhead_fills_the_whole_page():
+    doc = make(1)
+    paper = logo((0, 0, 250), (595, 842))
+    PageMarks(
+        watermark=Watermark("", opacity=1, picture=paper, place=WHOLE_PAGE, behind=True), count=1
+    ).apply(doc)
+    page = doc[0]
+    assert color_at(page, 2, 2) == color_at(page, 590, 838) == (0, 0, 250)
+    letters = page.get_pixmap(clip=pymupdf.Rect(70, 90, 130, 104))
+    assert min(letters.samples[2::3]) < 100, "the text is over it"
+
+
+def test_a_colour_of_paper_goes_behind_and_on_a_scan_too():
+    cream = (1.0, 0.95, 0.8)
+    for doc in (make(1), scanned()):
+        order = PageMarks(background=cream, count=1)
+        order.apply(doc)
+        assert color_at(doc[0], 300, 700)[2] == pytest.approx(204, abs=2)
+        order.undo(doc)
+        assert color_at(doc[0], 300, 700) == (255, 255, 255)
+    order.apply(doc)
+    assert color_at(doc[0], 300, 420) == (0, 0, 0), "the ink of the scan stays black"
+    from app.core.page_shapes import page_shapes
+
+    text = make(1)
+    order.apply(text)
+    assert page_shapes(text, 0) == [], "the paper is not one more box to move"
+
+
+def test_a_watermark_behind_leaves_the_ink_as_it_was():
+    doc = scanned()
+    mark = Watermark("COPIA", (1, 0, 0), 1.0, diagonal=False, size=1.0, behind=True)
+    PageMarks(watermark=mark, count=1).apply(doc)
+    picture = doc[0].get_pixmap()
+    band = {picture.pixel(x, 421) for x in range(0, 590, 3)}
+    assert band == {(0, 0, 0)}, "black over the letters"
+    reds = {picture.pixel(x, 445) for x in range(0, 590)}
+    assert (255, 0, 0) in reds and (255, 255, 255) in reds
+
+
+def test_numbers_with_figures_and_a_total_of_several_documents():
+    assert filled(f"EXP-{PAGE}/26 de {TOTAL}", 12, 300, 6) == "EXP-000012/26 de 300"
+    doc = make(2)
+    order = numbers(2, start=41, digits=6, pages_in_all=300)
+    order.apply(doc)
+    assert words(doc[1])[-4:] == ["Página", "000042", "de", "300"]
+    assert command_from_dict(order.to_dict()) == order
+
+
+def test_round_trip_with_a_picture():
+    mark = Watermark("", picture=logo(), place=TOP_LEFT, behind=True)
+    order = PageMarks(watermark=mark, background=(1, 0.9, 0.8), count=1)
+    assert command_from_dict(order.to_dict()) == order
+
+
+def test_they_are_taken_away_after_editing_the_text():
+    """«Editar texto» writes the whole page again in one piece."""
+    doc = make(1)
+    numbers(1, watermark=Watermark("COPIA"), background=(1, 1, 0.8)).apply(doc)
+    page = doc[0]
+    whole = doc.get_new_xref()
+    doc.update_object(whole, "<<>>")
+    doc.update_stream(whole, page.read_contents())
+    doc.xref_set_key(page.xref, "Contents", f"{whole} 0 R")
+    numbers(1, start=9).apply(doc)
+    assert words(doc[0]) == ["cuerpo", "0", "Página", "9", "de", "9"]
+    assert color_at(doc[0], 300, 500) == (255, 255, 255)

@@ -125,6 +125,7 @@ msgstr "&Engadir documentos…"
 msgid "&Añadir fotos…"
 msgstr "&Engadir fotos…"
 
+#: app/ui/many_files_dialog.py
 #: app/ui/organize_dialogs.py
 msgid "&Bajar"
 msgstr "&Baixar"
@@ -216,6 +217,10 @@ msgstr "&Onde:"
 #: app/ui/main_window.py
 msgid "&Editar"
 msgstr "&Editar"
+
+#: app/ui/many_files_dialog.py
+msgid "&Elegir…"
+msgstr "&Escoller…"
 
 #: app/ui/settings_dialog.py
 msgid "&Enseñar el botón «Apoyar» abajo a la derecha"
@@ -387,6 +392,10 @@ msgstr "&Nome:"
 #: app/ui/organize_dialogs.py
 msgid "&Normal: todo se ve exactamente igual"
 msgstr "&Normal: todo se ve exactamente igual"
+
+#: app/ui/page_marks_dialog.py
+msgid "&Numeración seguida: cada documento sigue donde acaba el anterior"
+msgstr "&Numeración seguida: cada documento segue onde acaba o anterior"
 
 #: app/ui/page_marks_dialog.py
 msgid "&Numerar las páginas"
@@ -1087,6 +1096,7 @@ msgstr "Accesibilidade"
 msgid "Accesible (etiquetado):"
 msgstr "Accesible (etiquetado):"
 
+#: app/ui/page_marks_dialog.py
 #: app/ui/stamp_dialogs.py
 msgid "Aceptar"
 msgstr "Aceptar"
@@ -1407,6 +1417,10 @@ msgstr "Alta, para imprimir (300 ppp)"
 #: app/ui/shape_tool.py
 msgid "Amarillo"
 msgstr "Amarelo"
+
+#: app/ui/page_marks_dialog.py
+msgid "Amarillo claro"
+msgstr "Amarelo claro"
 
 #: app/ui/margin_dialog.py
 msgid "Ancho (8 cm)"
@@ -1818,6 +1832,7 @@ msgid "Azul"
 msgstr "Azul"
 
 #: app/ui/color_menu.py
+#: app/ui/page_marks_dialog.py
 msgid "Azul claro"
 msgstr "Azul claro"
 
@@ -2795,6 +2810,10 @@ msgstr "Certificados do Chaveiro"
 msgid "Certificados instalados en Windows"
 msgstr "Certificados instalados en Windows"
 
+#: app/ui/page_marks_dialog.py
+msgid "Ci&fras:"
+msgstr "Ci&fras:"
+
 #: app/ui/help_topics.py
 msgid "ciego accesibilidad nvda jaws narrador voiceover orca leer en voz cursor"
 msgstr "cego accesibilidade nvda jaws narrador voiceover orca ler en voz cursor"
@@ -2810,6 +2829,10 @@ msgstr "Pecha sen preguntar e sen tocar o PDF. Os cambios consérvanse {0} en Ar
 #: app/ui/my_data_dialog.py
 msgid "CIF / NIF"
 msgstr "CIF / NIF"
+
+#: app/ui/page_marks_dialog.py
+msgid "Cifras del número"
+msgstr "Cifras do número"
 
 #: app/ui/help_topics.py
 msgid "Ciérralo solo si no tiene que firmarlo nadie más. Solo puede hacerlo la primera firma del documento."
@@ -2835,6 +2858,18 @@ msgstr "Coincidencia exacta"
 #: app/ui/shape_tool.py
 msgid "Color de dentro"
 msgstr "Cor de dentro"
+
+#: app/ui/page_marks_dialog.py
+msgid "Color de fondo"
+msgstr "Cor de fondo"
+
+#: app/ui/page_marks_dialog.py
+msgid "color de fondo"
+msgstr "cor de fondo"
+
+#: app/ui/page_marks_dialog.py
+msgid "Color de la letra"
+msgstr "Cor da letra"
 
 #: app/ui/shape_tool.py
 msgid "Color de la línea"
@@ -2918,6 +2953,10 @@ msgstr "Como en Edge: un documento que levas un tempo sen mirar deixa de gastar 
 msgid "Como estaba {0}  ·  {1}"
 msgstr "Como estaba {0}  ·  {1}"
 
+#: app/ui/page_marks_dialog.py
+msgid "Como si el papel fuera de ese color. Vale también en las páginas escaneadas: el blanco toma el color y las letras no cambian. Se imprime. Si solo quieres leer más cómodo en la pantalla, usa «Modo lectura»."
+msgstr "Coma se o papel fose desa cor. Vale tamén nas páxinas escaneadas: o branco colle a cor e as letras non cambian. Imprímese. Se só queres ler máis cómodo na pantalla, usa «Modo lectura»."
+
 #: app/ui/settings_dialog.py
 msgid "Como Windows ({0})"
 msgstr "Como Windows ({0})"
@@ -2969,8 +3008,8 @@ msgid "comprimir pdf; reducir pdf; reducir tamaño; reducir peso; bajar peso; pe
 msgstr "comprimir pdf; reducir pdf; reducir tamaño; reducir peso; baixar peso; pesa moito; ocupa moito; demasiado grande; facer que pese menos; que ocupe menos; non me deixa anexar"
 
 #: app/ui/everyday.py
-msgid "comprimir varios pdf; comprimir muchos pdf; convertir varios archivos; convertir una carpeta; pasar muchos word a pdf; varias fotos a la vez; hacer lo mismo con todos; reconocer varios pdf; por lotes"
-msgstr "comprimir varios pdf; comprimir moitos pdf; converter varios ficheiros; converter un cartafol; pasar moitos word a pdf; varias fotos á vez; facer o mesmo con todos; recoñecer varios pdf; por lotes"
+msgid "comprimir varios pdf; comprimir muchos pdf; convertir varios archivos; convertir una carpeta; pasar muchos word a pdf; varias fotos a la vez; hacer lo mismo con todos; reconocer varios pdf; por lotes; numerar varios pdf"
+msgstr "comprimir varios pdf; comprimir moitos pdf; converter varios ficheiros; converter un cartafol; pasar moitos word a pdf; varias fotos á vez; facer o mesmo con todos; recoñecer varios pdf; por lotes; numerar varios pdf"
 
 #: app/ui/main_window.py
 msgid "Comprimir, convertir o reconocer el texto de muchos archivos de una vez"
@@ -3145,6 +3184,10 @@ msgstr "Cun lapis que nota a presión, o trazo é máis groso onde apertas."
 #: app/ui/help_topics.py
 msgid "Con un perfil de empresa, «Razón social», «CIF» o «NIF de la entidad» reciben los de la empresa, y «Nombre del representante» o «DNI del representante», los de quien la representa (al principio, tú)."
 msgstr "Cun perfil de empresa, «Razón social», «CIF» ou «NIF da entidade» reciben os da empresa, e «Nome do representante» ou «DNI do representante», os de quen a representa (ao principio, ti)."
+
+#: app/ui/page_marks_dialog.py
+msgid "Con un texto delante o detrás"
+msgstr "Cun texto diante ou detrás"
 
 #: app/ui/help_topics.py
 msgid "Con varios perfiles, «Mis datos» ofrece rellenar con cada uno: eliges con cuáles se rellena el formulario."
@@ -3357,6 +3400,10 @@ msgstr "Copiar o enderezo"
 msgid "Copiar la imagen"
 msgstr "Copiar a imaxe"
 
+#: app/ui/many_files_dialog.py
+msgid "Copiar la numeración"
+msgstr "Copiar a numeración"
+
 #: app/ui/main_window.py
 msgid "Copiar la ruta del archivo"
 msgstr "Copiar a ruta do ficheiro"
@@ -3503,6 +3550,10 @@ msgstr "Crear {0} PDF"
 #: app/ui/everyday.py
 msgid "crear índice; hacer un índice; poner índice; añadir índice; añadir capítulo; editar índice; cambiar nombre de un capítulo; quitar índice; borrar índice; crear tabla de contenidos; crear sumario"
 msgstr "crear índice; facer un índice; poñer índice; engadir índice; engadir capítulo; editar índice; cambiar o nome dun capítulo; quitar índice; borrar índice; crear táboa de contidos; crear sumario"
+
+#: app/ui/page_marks_dialog.py
+msgid "Crema"
+msgstr "Crema"
 
 #: app/ui/scan_dialog.py
 msgid "Cristal (una hoja cada vez)"
@@ -3714,6 +3765,10 @@ msgstr "dd/mm/aaaa"
 msgid "De cada &documento se conservan:"
 msgstr "De cada &documento consérvanse:"
 
+#: app/ui/page_marks_dialog.py
+msgid "de cada documento"
+msgstr "de cada documento"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
@@ -3744,6 +3799,10 @@ msgstr "de {0}"
 #: app/ui/page_marks_dialog.py
 msgid "De&sde la"
 msgstr "De&sde a"
+
+#: app/ui/page_marks_dialog.py
+msgid "De&trás del texto de la página"
+msgstr "De&trás do texto da páxina"
 
 #: app/ui/translate_panel.py
 msgid "De:"
@@ -3835,6 +3894,10 @@ msgstr "Deixalo así"
 #: app/ui/path_tool.py
 msgid "Dejarlo sin poner"
 msgstr "Deixalo sen poñer"
+
+#: app/ui/page_marks_dialog.py
+msgid "Delante: EXP-"
+msgstr "Diante: EXP-"
 
 #: app/ui/settings_dialog.py
 msgid "Demuestra ante cualquiera la hora exacta de la firma. Se pide a un servidor de sellos de tiempo, al que solo se envía una huella del documento, nunca el documento. Sin él la firma vale igual."
@@ -4034,6 +4097,10 @@ msgstr "Detectar o idioma"
 #: app/ui/translate_panel.py
 msgid "Detener"
 msgstr "Deter"
+
+#: app/ui/page_marks_dialog.py
+msgid "Detrás: /2026"
+msgstr "Detrás: /2026"
 
 #: app/ui/help_topics.py
 msgid "Di qué hacer: comprimir, reconocer el texto de los escaneados, o pasar a PDF, Word, PowerPoint, Excel, texto o imágenes."
@@ -4802,6 +4869,7 @@ msgstr "Escoller o documento"
 msgid "Elegir el PDF con las páginas nuevas"
 msgstr "Escoller o PDF coas páxinas novas"
 
+#: app/ui/page_marks_dialog.py
 #: app/ui/stamp_dialogs.py
 msgid "Elegir imagen…"
 msgstr "Escoller imaxe…"
@@ -4813,6 +4881,10 @@ msgstr "Elixir o cartafol…"
 #: app/ui/signature_dialog.py
 msgid "Elegir la imagen de la firma"
 msgstr "Escoller a imaxe da sinatura"
+
+#: app/ui/page_marks_dialog.py
+msgid "Elegir la imagen de la marca de agua"
+msgstr "Escoller a imaxe da marca de auga"
 
 #: app/ui/stamp_dialogs.py
 msgid "Elegir la imagen del sello"
@@ -4858,6 +4930,7 @@ msgstr "Escoller tamén o que toca, como unha táboa enteira (dobre clic)"
 msgid "Elegir todo lo unido"
 msgstr "Escoller todo o unido"
 
+#: app/ui/color_box.py
 #: app/ui/paragraph_editor.py
 #: app/ui/picked_bar.py
 #: app/ui/shape_tool.py
@@ -5136,9 +5209,17 @@ msgstr "Empezar un documento baleiro, cunha folla lisa, de raias ou cuadriculada
 msgid "Empieza en una página y acaba en la siguiente."
 msgstr "Comeza nunha páxina e acaba na seguinte."
 
+#: app/ui/page_marks_dialog.py
+msgid "Empieza en:"
+msgstr "Comeza en:"
+
 #: app/ui/print_dialog.py
 msgid "En &blanco y negro"
 msgstr "En &branco e negro"
+
+#: app/ui/page_marks_dialog.py
+msgid "En &varios documentos…"
+msgstr "En &varios documentos…"
 
 #: app/ui/print_dialog.py
 msgid "En 1 hoja de papel."
@@ -5167,6 +5248,10 @@ msgstr "En dia&gonal"
 #: app/ui/page_marks_dialog.py
 msgid "En el centro"
 msgstr "No centro"
+
+#: app/ui/page_marks_dialog.py
+msgid "En el centro de la página"
+msgstr "No centro da páxina"
 
 #: app/ui/series_dialog.py
 msgid "En el documento"
@@ -5300,6 +5385,14 @@ msgstr "En orde &inversa"
 msgid "En Organizar, abre el menú de «Editar texto» y elige «Editar líneas y recuadros»."
 msgstr "En Organizar, abre o menú de «Editar texto» e escolle «Editar liñas e recadros»."
 
+#: app/ui/page_marks_dialog.py
+msgid "En qué páginas"
+msgstr "En que páxinas"
+
+#: app/ui/page_marks_dialog.py
+msgid "En toda la página (papel con membrete)"
+msgstr "En toda a páxina (papel con membrete)"
+
 #: app/ui/form_bar.py
 msgid "En todo el documento"
 msgstr "En todo o documento"
@@ -5389,6 +5482,10 @@ msgid "En «Barra de herramientas» puedes dejar solo los iconos para ganar siti
 msgstr "En «Barra de ferramentas» podes deixar só as iconas para gañar sitio."
 
 #: app/ui/help_topics.py
+msgid "En «Color de fondo» eliges el color del papel. Vale también en las páginas escaneadas."
+msgstr "En «Cor de fondo» escolles a cor do papel. Vale tamén nas páxinas escaneadas."
+
+#: app/ui/help_topics.py
 msgid "En «Descripción» cambia el título, el autor, el asunto o las palabras clave y pulsa «Aplicar»; el archivo cambia al guardar."
 msgstr "En «Descrición» cambia o título, o autor, o asunto ou as palabras clave e preme «Aplicar»; o ficheiro cambia ao gardar."
 
@@ -5455,6 +5552,10 @@ msgstr "En «{field}» vai {wanted}. Deixouse como estaba."
 #: app/ui/scan_dialog.py
 msgid "En&derezar las hojas torcidas"
 msgstr "En&dereitar as follas tortas"
+
+#: app/ui/page_marks_dialog.py
+msgid "encabezado o pie"
+msgstr "cabeceira ou pé"
 
 #: app/ui/page_marks_dialog.py
 msgid "Encabezado y pie"
@@ -5635,6 +5736,10 @@ msgstr "ES00 0000 0000 0000 0000 0000"
 #: app/ui/password_dialog.py
 msgid "Esa contraseña no es correcta. Prueba otra vez."
 msgstr "Ese contrasinal non é correcto. Proba outra vez."
+
+#: app/ui/page_marks_dialog.py
+msgid "Esa imagen no se puede leer."
+msgstr "Esa imaxe non se pode ler."
 
 #: app/ui/organize_dialogs.py
 msgid "Esa no es la contraseña de autor de este documento."
@@ -6808,6 +6913,7 @@ msgstr "Grande"
 msgid "Gris"
 msgstr "Gris"
 
+#: app/ui/page_marks_dialog.py
 #: app/ui/shape_tool.py
 msgid "Gris claro"
 msgstr "Gris claro"
@@ -7460,6 +7566,10 @@ msgstr "Imaxe posta: arrástraa ao seu sitio e tira dunha esquina para cambiar o
 msgid "Imagen sustituida. Deshacer (Ctrl+Z) la deja como estaba."
 msgstr "Imaxe substituída. Desfacer (Ctrl+Z) déixaa como estaba."
 
+#: app/ui/page_marks_dialog.py
+msgid "Imagen:"
+msgstr "Imaxe:"
+
 #: app/ui/main_window.py
 msgid "Impresión cancelada."
 msgstr "Impresión cancelada."
@@ -7500,6 +7610,7 @@ msgstr "imprimir pdf; imprimir folleto; imprimir a dobre cara; imprimir polas d�
 msgid "Imprimir:"
 msgstr "Imprimir:"
 
+#: app/ui/page_marks_dialog.py
 #: app/ui/signature_dialog.py
 #: app/ui/stamp_dialogs.py
 msgid "Imágenes (*.png *.jpg *.jpeg *.bmp *.gif *.tif *.tiff *.webp)"
@@ -7713,6 +7824,10 @@ msgstr "Xunto a cada orixinal"
 msgid "Justificar"
 msgstr "Xustificar"
 
+#: app/ui/page_marks_dialog.py
+msgid "L&etra:"
+msgstr "L&etra:"
+
 #: app/ui/help_topics.py
 msgid "La abren Adobe, Edge, Chrome y cualquier lector, y después se puede firmar con certificado."
 msgstr "Ábreno Adobe, Edge, Chrome e calquera lector, e despois pódese asinar con certificado."
@@ -7833,6 +7948,10 @@ msgstr "A goma do lapis, ou o seu botón, borran."
 msgid "La imagen sale en la página que ves: arrástrala a su sitio y tira de una esquina para cambiar el tamaño."
 msgstr "A imaxe sae na páxina que ves: arrástraa ao seu sitio e tira dunha esquina para cambiar o tamaño."
 
+#: app/ui/page_marks_dialog.py
+msgid "la imagen «{0}»"
+msgstr "a imaxe «{0}»"
+
 #: app/ui/main_window.py
 msgid "La impresora «{0}» no responde. Comprueba que está encendida."
 msgstr "A impresora «{0}» non responde. Comproba que está acesa."
@@ -7840,6 +7959,10 @@ msgstr "A impresora «{0}» non responde. Comproba que está acesa."
 #: app/ui/help_topics.py
 msgid "La línea de varios tramos y el polígono se dibujan con un clic en cada esquina y doble clic en la última. La nube, igual o arrastrando para rodear una zona."
 msgstr "A liña de varios tramos e o polígono debúxanse cun clic en cada esquina e dobre clic na última. A nube, igual ou arrastrando para rodear unha zona."
+
+#: app/ui/page_marks_dialog.py
+msgid "la marca de agua «{0}»"
+msgstr "a marca de auga «{0}»"
 
 #: app/ui/help_topics.py
 msgid "La misma tabla, con una fila más por cada persona, sirve para «Rellenar en serie»."
@@ -7852,10 +7975,6 @@ msgstr "A lapela leva o nome do orixinal («Informe.doc», «Informe.docx»), pa
 #: app/ui/help_topics.py
 msgid "La primera fila de la barra cambia el tipo de letra, el tamaño, la negrita, la cursiva, el subrayado, el tachado, la separación entre letras y el color: de lo que tengas seleccionado o, si no hay nada, de todo el párrafo."
 msgstr "A primeira fila da barra cambia o tipo de letra, o tamaño, a negra, a cursiva, o subliñado, o riscado, a separación entre letras e a cor: do que teñas seleccionado ou, se non hai nada, de todo o parágrafo."
-
-#: app/ui/page_marks_dialog.py
-msgid "La primera lleva el &número:"
-msgstr "A primeira leva o &número:"
 
 #: app/ui/help_topics.py
 msgid "La primera vez con cada idioma, pulsa «Descargar»: se descarga una sola vez y después se traduce sin internet."
@@ -8645,8 +8764,8 @@ msgid "Los totales y los importes de las facturas se calculan y se ponen con su 
 msgstr "Os totais e os importes das facturas calcúlanse e póñense co seu formato, como ao encher a man."
 
 #: app/ui/help_topics.py
-msgid "lote masivo muchos carpeta entera todos comprimir convertir reconocer ocr word excel powerpoint imagenes texto"
-msgstr "lote masivo moitos cartafol enteiro todos comprimir converter recoñecer ocr word excel powerpoint imaxes texto"
+msgid "lote masivo muchos carpeta entera todos comprimir convertir reconocer ocr word excel powerpoint imagenes texto numerar expediente marca de agua"
+msgstr "lote masivo moitos cartafol enteiro todos comprimir converter recoñecer ocr word excel powerpoint imaxes texto numerar expediente marca de auga"
 
 #: app/ui/help_topics.py
 msgid "lote muchos a la vez"
@@ -9209,6 +9328,10 @@ msgstr "Negro"
 msgid "NIF de empresas (CIF)"
 msgstr "NIF de empresas (CIF)"
 
+#: app/ui/page_marks_dialog.py
+msgid "Ninguna"
+msgstr "Ningunha"
+
 #: app/ui/form_data_work.py
 msgid "Ningún dato es de este formulario"
 msgstr "Ningún dato é deste formulario"
@@ -9420,6 +9543,10 @@ msgstr "non incluída"
 #: app/ui/help_topics.py
 msgid "No lee cabeceras, pies ni números de página, y en las páginas con columnas lee una columna y después la otra."
 msgstr "Non le cabeceiras, pés nin números de páxina, e nas páxinas con columnas le unha columna e despois a outra."
+
+#: app/ui/many_files_dialog.py
+msgid "no llega a la página en la que empieza: la copia va sin nada puesto."
+msgstr "non chega á páxina na que comeza: a copia vai sen nada posto."
 
 #: app/ui/many_files_dialog.py
 msgid "no lleva ninguna imagen."
@@ -9965,23 +10092,27 @@ msgstr "Selo novo con imaxe (selo de empresa, logotipo)…"
 msgid "Nuevo sello…"
 msgstr "Selo novo…"
 
-#: app/ui/features.py
-#: app/ui/help_topics.py
-msgid "Numerar las páginas, poner encabezado y pie, o una marca de agua como «COPIA»"
-msgstr "Numerar as páxinas, poñer cabeceira e pé, ou unha marca de auga como «COPIA»"
-
-#: app/ui/help_topics.py
-msgid "numerar numero pagina paginar encabezado pie cabecera marca de agua copia borrador confidencial original anulado fondo diagonal"
-msgstr "numerar numero paxina paxinar cabeceira pe marca de auga copia borrador confidencial orixinal anulado fondo diagonal"
+#: app/ui/many_files_dialog.py
+msgid "Numerar las páginas o poner una marca de agua"
+msgstr "Numerar as páxinas ou poñer unha marca de auga"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "numerar número de página paginar encabezado pie de página cabecera marca de agua copia borrador confidencial original anulado sello fondo"
-msgstr "numerar número de páxina paxinar cabeceira pé de páxina marca de auga copia borrador confidencial orixinal anulado selo fondo"
+msgid "Numerar las páginas, poner encabezado y pie, una marca de agua como «COPIA» o tu logotipo, o un color de fondo"
+msgstr "Numerar as páxinas, poñer cabeceira e pé, unha marca de auga como «COPIA» ou o teu logotipo, ou unha cor de fondo"
+
+#: app/ui/help_topics.py
+msgid "numerar numero pagina paginar encabezado pie cabecera marca de agua copia borrador confidencial original anulado fondo diagonal logotipo logo imagen membrete color papel expediente foliar folios cifras ceros bates"
+msgstr "numerar numero paxina paxinar cabeceira pe marca de auga copia borrador confidencial orixinal anulado fondo diagonal logotipo logo imaxe membrete cor papel expediente foliar folios cifras ceros bates"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "numerar número de página paginar encabezado pie de página cabecera marca de agua copia borrador confidencial original anulado sello fondo logotipo imagen membrete color expediente foliar"
+msgstr "numerar número de páxina paxinar cabeceira pé de páxina marca de auga copia borrador confidencial orixinal anulado selo fondo logotipo imaxe membrete cor expediente foliar"
 
 #: app/ui/everyday.py
-msgid "numerar páginas; poner número de página; poner encabezado; poner pie de página; poner marca de agua; quitar marca de agua"
-msgstr "numerar páxinas; poñer número de páxina; poñer cabeceira; poñer pé de páxina; poñer marca de auga; quitar marca de auga"
+msgid "numerar páginas; poner número de página; poner encabezado; poner pie de página; poner marca de agua; quitar marca de agua; poner mi logo en todas las páginas; papel con membrete; cambiar el color del fondo; foliar un expediente; numerar varios documentos seguidos"
+msgstr "numerar páxinas; poñer número de páxina; poñer cabeceira; poñer pé de páxina; poñer marca de auga; quitar marca de auga; poñer o meu logo en todas as páxinas; papel con membrete; cambiar a cor do fondo; foliar un expediente; numerar varios documentos seguidos"
 
 #: app/ui/help_topics.py
 msgid "Nunca se actualiza sin que lo pidas."
@@ -10032,6 +10163,10 @@ msgid "Números"
 msgstr "Números"
 
 #: app/ui/page_marks_dialog.py
+msgid "números («{0}»)"
+msgstr "números («{0}»)"
+
+#: app/ui/page_marks_dialog.py
 msgid "Números de página"
 msgstr "Números de páxina"
 
@@ -10039,10 +10174,18 @@ msgstr "Números de páxina"
 msgid "Números de página y marca de agua"
 msgstr "Números de páxina e marca de auga"
 
+#: app/ui/page_marks_dialog.py
+msgid "números seguidos desde «{0}»"
+msgstr "números seguidos desde «{0}»"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Números y marca de agua"
 msgstr "Números e marca de auga"
+
+#: app/ui/page_marks_dialog.py
+msgid "Números y textos"
+msgstr "Números e textos"
 
 #: app/ui/main_window.py
 msgid "o arrastra un PDF hasta esta ventana"
@@ -10217,6 +10360,10 @@ msgstr "Outro ficheiro…"
 #: app/ui/paragraph_editor.py
 msgid "Otro color"
 msgstr "Outra cor"
+
+#: app/ui/color_box.py
+msgid "Otro color…"
+msgstr "Outra cor…"
 
 #: app/ui/scan_dialog.py
 msgid "Otro programa está usando el escáner. Ciérralo y vuelve a probar."
@@ -10424,6 +10571,14 @@ msgstr "Para non numerar a portada, escolle «Desde a 2» e que a primeira leve 
 #: app/ui/help_topics.py
 msgid "Para no perder los datos, usa antes «Guardar los datos»."
 msgstr "Para non perder os datos, usa antes «Gardar os datos»."
+
+#: app/ui/help_topics.py
+msgid "Para numerar un expediente, elige «Con un texto delante o detrás» y cuántas cifras: sale «EXP-000001». Con «En varios documentos…» la numeración sigue de uno a otro."
+msgstr "Para numerar un expediente, escolle «Cun texto diante ou detrás» e cantas cifras: sae «EXP-000001». Con «En varios documentos…» a numeración segue dun a outro."
+
+#: app/ui/help_topics.py
+msgid "Para numerar un expediente, pon los documentos en orden: el segundo sigue donde acaba el primero. Al terminar te dice qué páginas tiene cada uno."
+msgstr "Para numerar un expediente, pon os documentos en orde: o segundo segue onde acaba o primeiro. Ao rematar diche que páxinas ten cada un."
 
 #: app/ui/help_topics.py
 msgid "Para ordenarlos, arrástralos. Si sueltas uno encima de otro, queda dentro de él."
@@ -10930,6 +11085,10 @@ msgid "Poner un campo en cada línea, recuadro o casilla vacía del documento"
 msgstr "Poñer un campo en cada liña, recadro ou caixa baleira do documento"
 
 #: app/ui/page_marks_dialog.py
+msgid "Poner un color de &fondo en las páginas"
+msgstr "Poñer unha cor de &fondo nas páxinas"
+
+#: app/ui/page_marks_dialog.py
 msgid "Poner una &marca de agua"
 msgstr "Poñer unha &marca de auga"
 
@@ -10965,6 +11124,10 @@ msgstr "Poñerlle nome a esta cor…"
 #: app/ui/pdf_view.py
 msgid "Ponerle una flecha"
 msgstr "Poñerlle unha frecha"
+
+#: app/ui/page_marks_dialog.py
+msgid "Ponerlo en muchos archivos a la vez, con la numeración seguida de uno a otro si quieres (por ejemplo, un expediente)."
+msgstr "Poñelo en moitos ficheiros á vez, coa numeración seguida dun a outro se queres (por exemplo, un expediente)."
 
 #: app/ui/data_panel.py
 msgid "Por comprobar"
@@ -11734,10 +11897,6 @@ msgstr "Páxinas substituídas. Desfacer (Ctrl+Z) devolve as de antes."
 msgid "páginas vista"
 msgstr "páxinas vista"
 
-#: app/ui/page_marks_dialog.py
-msgid "Páginas y letra"
-msgstr "Páxinas e letra"
-
 #: app/ui/main_window.py
 msgid "Páginas {0}"
 msgstr "Páxinas {0}"
@@ -11841,8 +12000,8 @@ msgid "Quita la marca de lo que no quieras tapar: uno, un tipo entero o todos lo
 msgstr "Quita a marca do que non queiras tapar: un, un tipo enteiro ou todos os sitios onde sae o mesmo dato."
 
 #: app/ui/page_marks_dialog.py
-msgid "Quita los números, el encabezado, el pie y la marca de agua puestos con este programa."
-msgstr "Quita os números, a cabeceira, o pé e a marca de auga postos con este programa."
+msgid "Quita los números, el encabezado, el pie, la marca de agua y el color de fondo puestos con este programa."
+msgstr "Quita os números, a cabeceira, o pé, a marca de auga e a cor de fondo postos con este programa."
 
 #: app/ui/main_window.py
 msgid "Quitadas las páginas en blanco ({0}). Deshacer (Ctrl+Z) las devuelve."
@@ -11927,6 +12086,10 @@ msgstr "Quitar o fondo (o papel)"
 #: app/ui/stamp_dialogs.py
 msgid "Quitar el fondo blanco"
 msgstr "Quitar o fondo branco"
+
+#: app/ui/page_marks_dialog.py
+msgid "Quitar el fondo blanco de la imagen"
+msgstr "Quitar o fondo branco da imaxe"
 
 #: app/ui/paragraph_editor.py
 msgid "Quitar el párrafo de la página"
@@ -12074,6 +12237,15 @@ msgstr "Que fago"
 #: app/ui/everyday.py
 msgid "qué letra usa; qué fuente usa; cuántas páginas tiene; cuánto ocupa; quién lo hizo; cambiar autor; cambiar título"
 msgstr "que letra usa; que fonte usa; cantas páxinas ten; canto ocupa; quen o fixo; cambiar autor; cambiar título"
+
+#: app/ui/many_files_dialog.py
+msgid "Qué números tiene cada documento, para pegarlo en un índice."
+msgstr "Que números ten cada documento, para pegalo nun índice."
+
+#: app/ui/many_files_dialog.py
+#: app/ui/page_marks_dialog.py
+msgid "Qué poner:"
+msgstr "Que poñer:"
 
 #: app/ui/command_palette.py
 msgid "Qué quieres hacer"
@@ -12513,6 +12685,10 @@ msgstr "Rombo"
 msgid "Rosa"
 msgstr "Rosa"
 
+#: app/ui/page_marks_dialog.py
+msgid "Rosa claro"
+msgstr "Rosa claro"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Rotar"
@@ -12530,6 +12706,10 @@ msgstr "Rotulador gardado."
 #: app/ui/help_topics.py
 msgid "rubricar rúbrica"
 msgstr "rubricar rúbrica"
+
+#: app/ui/many_files_dialog.py
+msgid "S&ubir"
+msgstr "S&ubir"
 
 #: app/ui/help_topics.py
 msgid "sacar copiar páginas"
@@ -12865,6 +13045,10 @@ msgstr "Móvese e cámbiase de tamaño como calquera debuxo."
 msgid "Se mueve y se cambia de tamaño como tu firma. «Tamaño» elige lo grande que sale."
 msgstr "Móvese e cámbiase de tamaño como a túa sinatura. «Tamaño» escolle o grande que sae."
 
+#: app/ui/many_files_dialog.py
+msgid "Se numeran en este orden: arrástralos para cambiarlo."
+msgstr "Numéranse nesta orde: arrástraos para cambiala."
+
 #: app/ui/data_panel.py
 msgid "Se parecen a un dato, pero no pasan la comprobación. Míralos."
 msgstr "Parécense a un dato, pero non pasan a comprobación. Míraos."
@@ -12876,6 +13060,10 @@ msgstr "Parouse antes de rematar; os demais non se fixeron."
 #: app/ui/main_window.py
 msgid "Se paró antes de terminar; los demás no se han tocado."
 msgstr "Parou antes de rematar; os demais non se tocaron."
+
+#: app/ui/page_marks_dialog.py
+msgid "Se pone lo mismo en todos los documentos, cada uno en su copia. Se ve igual en cualquier programa, también al imprimir."
+msgstr "Ponse o mesmo en todos os documentos, cada un na súa copia. Vese igual en calquera programa, tamén ao imprimir."
 
 #: app/ui/field_dialog.py
 msgid "Se puede &escribir otra cosa"
@@ -13754,11 +13942,8 @@ msgstr "Tamaño da &interface:"
 msgid "Tamaño de la interfaz"
 msgstr "Tamaño da interface"
 
-#: app/ui/page_marks_dialog.py
-msgid "Tamaño de la l&etra:"
-msgstr "Tamaño da l&etra:"
-
 #: app/ui/field_dialog.py
+#: app/ui/page_marks_dialog.py
 #: app/ui/paragraph_editor.py
 msgid "Tamaño de la letra"
 msgstr "Tamaño da letra"
@@ -13853,8 +14038,16 @@ msgid "También funciona en las tablas (la fila crece si hace falta), en las lis
 msgstr "Tamén funciona nas táboas (a fila crece se fai falta), nas listas e nos textos con fondo de cor."
 
 #: app/ui/help_topics.py
+msgid "También puede ser una imagen, como tu logotipo: en el centro, en una esquina o en toda la página, como un papel con membrete."
+msgstr "Tamén pode ser unha imaxe, como o teu logotipo: no centro, nunha esquina ou en toda a páxina, como un papel con membrete."
+
+#: app/ui/help_topics.py
 msgid "También puedes arrastrar uno o varios PDF a la ventana: cada uno se abre en su pestaña."
 msgstr "Tamén podes arrastrar un ou varios PDF á xanela: cada un ábrese na súa lapela."
+
+#: app/ui/help_topics.py
+msgid "También puedes numerar las páginas de todos o ponerles una marca de agua: con «Elegir…» dices qué poner."
+msgstr "Tamén podes numerar as páxinas de todos ou poñerlles unha marca de auga: con «Escoller…» dis que poñer."
 
 #: app/ui/help_topics.py
 msgid "También puedes pegar una captura de pantalla o una foto copiada (botón derecho → «Pegar aquí»), o arrastrar el archivo hasta la página."
@@ -14048,6 +14241,14 @@ msgstr "Texto da marca de auga"
 #: app/ui/text_only.py
 msgid "Texto del documento"
 msgstr "Texto do documento"
+
+#: app/ui/page_marks_dialog.py
+msgid "Texto delante del número"
+msgstr "Texto diante do número"
+
+#: app/ui/page_marks_dialog.py
+msgid "Texto detrás del número"
+msgstr "Texto detrás do número"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -14476,6 +14677,10 @@ msgstr "Un pouco separadas"
 msgid "un porcentaje, por ejemplo {example}"
 msgstr "unha porcentaxe, por exemplo {example}"
 
+#: app/ui/page_marks_dialog.py
+msgid "Un te&xto"
+msgstr "Un te&xto"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Un texto en un recuadro, con una flecha que señala lo que comenta"
@@ -14543,6 +14748,10 @@ msgstr "Unha folla cun pouco de po ou o gran do papel conta como en branco; unha
 #: app/ui/main_window.py
 msgid "Una hoja lisa"
 msgstr "Unha folla lisa"
+
+#: app/ui/page_marks_dialog.py
+msgid "Una ima&gen (un logotipo)"
+msgstr "Unha ima&xe (un logotipo)"
 
 #: app/ui/form_bar.py
 msgid "Una lista a la vista para elegir"
@@ -14927,6 +15136,10 @@ msgstr "Ver, abrir e gardar os ficheiros que van dentro do PDF, ou engadir outro
 msgid "Verde"
 msgstr "Verde"
 
+#: app/ui/page_marks_dialog.py
+msgid "Verde claro"
+msgstr "Verde claro"
+
 #: app/ui/color_menu.py
 msgid "Verde oscuro"
 msgstr "Verde escuro"
@@ -15275,12 +15488,20 @@ msgid "{0} (con contraseña)"
 msgstr "{0} (con contrasinal)"
 
 #: app/core/many_files.py
+msgid "{0} (con marca)"
+msgstr "{0} (con marca)"
+
+#: app/core/many_files.py
 msgid "{0} (con texto)"
 msgstr "{0} (con texto)"
 
 #: app/ui/properties_dialog.py
 msgid "{0} (no todas iguales)"
 msgstr "{0} (non todas iguais)"
+
+#: app/core/many_files.py
+msgid "{0} (numerado)"
+msgstr "{0} (numerado)"
 
 #: app/ui/main_window.py
 msgid "{0} (protegido)"
@@ -15907,6 +16128,14 @@ msgstr "«{0}» xa ten unha sinatura, e só a primeira pode pechar un documento.
 msgid "«{0}»: el formulario no deja cambiar este campo."
 msgstr "«{0}»: o formulario non deixa cambiar este campo."
 
+#: app/ui/many_files_dialog.py
+msgid "«{0}»: página {1}"
+msgstr "«{0}»: páxina {1}"
+
+#: app/ui/many_files_dialog.py
+msgid "«{0}»: páginas {1} a {2}"
+msgstr "«{0}»: páxinas {1} a {2}"
+
 #: app/ui/form_data_work.py
 msgid "«{0}»: «{1}» no cabe en el campo."
 msgstr "«{0}»: «{1}» non cabe no campo."
@@ -16026,6 +16255,10 @@ msgstr "Sobra unha liña ou o bordo dunha táboa? «Editar liñas e recadros» q
 #: app/ui/help_topics.py
 msgid "¿Un documento escaneado con un dato mal? «Editar texto» también cambia las palabras de una foto, con una letra como la suya."
 msgstr "Un documento escaneado cun dato mal? «Editar texto» tamén cambia as palabras dunha foto, cunha letra coma a súa."
+
+#: app/ui/help_topics.py
+msgid "¿Un expediente con varios PDF? «Números y marca de agua» → «En varios documentos…» sigue la numeración de uno a otro."
+msgstr "Un expediente con varios PDF? «Números e marca de auga» → «En varios documentos…» segue a numeración dun a outro."
 
 #: app/ui/help_topics.py
 msgid "¿Un impreso en papel o en PDF sin campos? «Crear formulario» le pone cajas, casillas y listas para que otros lo rellenen en cualquier lector."

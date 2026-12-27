@@ -2,10 +2,13 @@
 
 import shutil
 
+import pymupdf
+
 from app.core import many_files
 from app.core.document import PdfDocument
 from app.ui.main_window import MANY_FILES_SETTING
 from app.ui.many_files_dialog import FOLDER, ManyFilesDialog
+from app.ui.page_marks_dialog import OWN_STYLE
 
 
 def choose(box, value) -> None:
@@ -80,3 +83,44 @@ def test_what_each_work_shows(qt_app, tmp_path):
     dialog.list.selectAll()
     dialog.remove_button.click()
     assert not dialog.tasks and not dialog.start_button.isEnabled()
+
+
+def test_a_file_of_several_documents_numbered_in_order(window, tmp_path):
+    window.show_problem_dialogs = False
+    for name, count in (("a.pdf", 2), ("b.pdf", 3)):
+        with pymupdf.open() as doc:
+            for _number in range(count):
+                doc.new_page()
+            doc.save(tmp_path / name)
+    assert window.open_document(tmp_path / "a.pdf")
+
+    def several(dialog):
+        dialog.before.setText("EXP-")
+        dialog.several_button.click()
+        return False
+
+    def answer(dialog):
+        assert dialog.work == many_files.MARKS
+        assert [task.path.name for task in dialog.tasks] == ["a.pdf"], "the open one is there"
+        dialog.marks_answer = choose_numbers
+        dialog.marks_button.click()
+        assert "EXP-000001" in dialog.marks_label.text()
+        dialog.add([tmp_path / "b.pdf"])
+        dialog.list.setCurrentRow(1)
+        dialog.up_button.click()
+        assert [task.path.name for task in dialog.tasks] == ["b.pdf", "a.pdf"]
+        return True
+
+    def choose_numbers(dialog):
+        assert dialog.before.text() == "EXP-", "what was written in the other window"
+        choose(dialog.number_style, OWN_STYLE)
+        choose(dialog.digits, 6)
+        return True
+
+    window.page_marks_answer = several
+    window.many_files_answer = answer
+    assert window.put_page_marks()
+    assert "«b.pdf»: páginas 000001 a 000003" in window.many_files_summary
+    assert "«a.pdf»: páginas 000004 a 000005" in window.many_files_summary
+    with pymupdf.open(tmp_path / "a (numerado).pdf") as doc:
+        assert "EXP-000005" in doc[1].get_text()

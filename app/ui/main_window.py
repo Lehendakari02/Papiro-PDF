@@ -5790,9 +5790,13 @@ class MainWindow(QMainWindow):
         else:
             go_on = dialog.exec() == QDialog.DialogCode.Accepted
         order = dialog.order()
+        choice, several = dialog.remembered_choice(), dialog.several_wanted
         if go_on and not dialog.removing:
-            self.settings.set(PAGE_MARKS_SETTING, dialog.remembered_choice())
+            self.settings.set(PAGE_MARKS_SETTING, choice)
         dialog.deleteLater()
+        if several:  # «En varios documentos…»: the same, with this one in the list
+            here = page.converted_from or page.path
+            return self.do_many_files(many_files.MARKS, [here] if here else [], choice)
         if not go_on:
             return False
         if not view.put_page_marks(order):
@@ -9362,9 +9366,18 @@ class MainWindow(QMainWindow):
         self._tell_batch(outcomes, len(paths), cancelled, closing)
         return any(outcome.result == batch_signing.SIGNED for outcome in outcomes)
 
-    def do_many_files(self) -> bool:
-        """«Varios archivos a la vez»: compress, convert or recognise the text
-        of many documents, each one into a copy."""
+    def do_many_files(
+        self, work: str | None = None, first: list[Path] | None = None, marks: dict | None = None
+    ) -> bool:
+        """«Varios archivos a la vez»: compress, convert, number or recognise
+        the text of many documents, each one into a copy. ``work`` is what is
+        chosen at first, with the ``first`` documents and the ``marks`` to put."""
+        remembered = self.settings.get(MANY_FILES_SETTING)
+        remembered = dict(remembered) if isinstance(remembered, dict) else {}
+        if work is not None:
+            remembered["work"] = work
+        if marks is not None:
+            remembered["marcas"] = marks
         title = self.tr("Varios archivos a la vez")
         dialog = ManyFilesDialog(
             self,
@@ -9373,7 +9386,8 @@ class MainWindow(QMainWindow):
                 for page in self.documents
                 if page.path is not None
             ],
-            self.settings.get(MANY_FILES_SETTING),
+            remembered,
+            first,
         )
         if self.many_files_answer is not None:
             go_on = self.many_files_answer(dialog)
@@ -9425,7 +9439,9 @@ class MainWindow(QMainWindow):
                 self.reporter.log.record(type(error), error, None, "varios archivos")
         result = ManyFilesResult(self, options, work.outcomes, len(tasks), work.stopped)
         # The tests read what it says.
-        self.many_files_summary = "\n".join([result.summary, *result.failures, *result.warnings])
+        self.many_files_summary = "\n".join(
+            [result.summary, *result.failures, *result.warnings, *result.numbers]
+        )
         self.statusBar().showMessage(result.summary.replace("\n", " "), STATUS_MESSAGE_MS)
         if self.show_problem_dialogs:
             result.exec()
