@@ -113,7 +113,7 @@ def test_cancelling_or_writing_nothing_puts_no_note(window, opened, wait_until):
     window.use_writing_tool(NOTE)
     click(view, place(view, 0, 300, 200))
     view.note_panel.edit.setPlainText("me arrepiento")
-    QTest.keyClick(view.note_panel.edit, Qt.Key.Key_Escape)
+    view.note_panel.cancel_button.click()
     assert view.note_panel is None
     click(view, place(view, 0, 300, 200))
     view.note_panel.edit.setPlainText("   ")

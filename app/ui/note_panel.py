@@ -112,7 +112,7 @@ class NotePanel(QFrame):
             shortcut.activated.connect(self.save)
         escape = QShortcut(QKeySequence(Qt.Key.Key_Escape), self)
         escape.setContext(Qt.ShortcutContext.WidgetWithChildrenShortcut)
-        escape.activated.connect(self.cancel)
+        escape.activated.connect(self.save)  # «Cancelar» is the one that throws it away
 
     def show_text_style(self, font: str, size: float, color: tuple[float, float, float]) -> None:
         """Write in the panel with the look the text will have on the page."""

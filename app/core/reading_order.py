@@ -48,7 +48,8 @@ class Passage:
     letters: array = field(default_factory=lambda: array("I"))
     size: float = 0.0  # about the size of its letters, in points
     lines: int = 1
-    heading: int = 0  # 1 and 2: a title, by its size; 0: usual text
+    bold: bool = False  # all of it
+    heading: int = 0  # 1 and 2: a title, by its size; 3: by being in bold; 0: usual text
 
     def place(self, offset: int) -> tuple[int, int]:
         """The page, and the letter of it, of a character."""
@@ -82,7 +83,7 @@ class Passage:
         «…»: in another width that row would go over several lines."""
         if not _LEADERS.search(self.text):
             return self
-        made = Passage(size=self.size, lines=self.lines, heading=self.heading)
+        made = Passage(size=self.size, lines=self.lines, bold=self.bold, heading=self.heading)
         done = 0
         for run in _LEADERS.finditer(self.text):
             made._copy(self, done, run.start())
@@ -113,10 +114,11 @@ class Passage:
 class _Line:
     """One line as it is seen, made of one or more lines of the PDF."""
 
-    bold = False  # not known here
-
-    def __init__(self, text: PageText, spans: list[tuple[int, int]], block: int) -> None:
+    def __init__(
+        self, text: PageText, spans: list[tuple[int, int]], block: int, bold: bool = False
+    ) -> None:
         self.spans = spans
+        self.bold = bold
         self.block = block
         boxes = [box for start, stop in spans for box in _inked(text, start, stop)]
         self.x0 = min(box[0] for box in boxes)
@@ -340,13 +342,19 @@ def _in_order(text: PageText, lines: list[_Line]) -> list[_Line]:
                     out.append(pieces[0])
                 else:
                     spans = [span for piece in pieces for span in piece.spans]
-                    out.append(_Line(text, spans, pieces[0].block))
+                    out.append(
+                        _Line(text, spans, pieces[0].block, all(piece.bold for piece in pieces))
+                    )
     return out
 
 
 def _passage(text: PageText, page: int, lines: list[_Line]) -> Passage:
     """The lines of a paragraph as running text."""
-    made = Passage(size=statistics.median(line.size for line in lines), lines=len(lines))
+    made = Passage(
+        size=statistics.median(line.size for line in lines),
+        lines=len(lines),
+        bold=all(line.bold for line in lines),
+    )
     spans = [span for line in lines for span in line.spans]
     chars: list[str] = []
     places = made.letters
@@ -416,6 +424,8 @@ def _unfinished(first: str, second: str) -> bool:
 
 def goes_on(first: Passage, second: Passage) -> bool:
     """Whether ``second`` is the rest of ``first`` (cut by a column or a page)."""
+    if second.bold and not first.bold:
+        return False  # a title
     return _alike(first.size, second.size) and _unfinished(first.text, second.text)
 
 
@@ -429,6 +439,7 @@ def join(first: Passage, second: Passage) -> None:
     first.pages.extend(second.pages)
     first.letters.extend(second.letters)
     first.lines += second.lines
+    first.bold = first.bold and second.bold
 
 
 def passages(
@@ -455,7 +466,10 @@ def passages(
     known = text.line_blocks
     parts = [(known[n] if n < len(known) else -1 - n, span) for n, span in spans]
     running = _running(text, height, others or {}, parts)
-    lines = [_Line(text, [span], block) for block, span in parts if span not in running]
+    bold = {span for number, span in spans if number in text.bold_lines}
+    lines = [
+        _Line(text, [span], block, span in bold) for block, span in parts if span not in running
+    ]
     found: list[Passage] = []
     for area, right in _areas(lines):
         groups: list[list[tuple[_Line, tuple]]] = []
@@ -496,12 +510,17 @@ def last_of_text(found: list[Passage]) -> int:
 
 
 def mark_headings(found: list[Passage]) -> None:
-    """Which paragraphs are titles, by the size of their letters."""
+    """Which paragraphs are titles, by the size of their letters or by being
+    short and in bold among text that is not (the articles of a law)."""
     usual = usual_size(found)
+    in_bold = sum(len(passage.text) for passage in found if passage.bold)
+    stands_out = in_bold * 2 < sum(len(passage.text) for passage in found)
     for passage in found:
         short = len(passage.text) <= 160 and passage.lines <= 3
         letters = any(char.isalpha() for char in passage.text)
         if short and letters and passage.size >= usual * 1.12:
             passage.heading = 1 if passage.size >= usual * 1.45 else 2
+        elif short and letters and passage.bold and stands_out:
+            passage.heading = 3
         else:
             passage.heading = 0

@@ -653,7 +653,7 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     "note": (
         (
             "Pulsa «Nota» y haz clic en la página donde quieres dejarla.",
-            "Escribe y pulsa Guardar (o Ctrl+Intro). Esc la descarta.",
+            "Escribe y pulsa Guardar (o Ctrl+Intro, Esc o un clic fuera). «Cancelar» la descarta.",
         ),
         (
             "Un clic en una nota la abre para leerla, cambiarla o borrarla. Al pasar el "
@@ -672,7 +672,7 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "la propia página.",
             "Encima sale una barra pequeña: letra más grande o más pequeña (A+, A−), "
             "negrita (N), cursiva (I), resaltar (ab), subrayar (S), tachar (T) y colores.",
-            "Ctrl+Intro, «Hecho» o un clic fuera lo dejan puesto. Esc lo deja todo como estaba.",
+            "Ctrl+Intro, Esc, «Hecho» o un clic fuera lo dejan puesto. Deshacer (Ctrl+Z) lo quita.",
         ),
         (
             "Al escribir -> sale →, y => sale ⇒. El botón «→ ✓» tiene muchos más símbolos.",

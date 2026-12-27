@@ -352,3 +352,14 @@ def test_the_first_time_on_a_laptop_the_window_fills_the_screen(window, settings
     settings.set(WINDOW_SETTING, "")
     window.fit_the_first_time()
     assert window.isMaximized()
+
+
+def test_the_window_fits_on_a_small_laptop(window, sample):
+    """Audit V.18: the least height of the window was over 800, more with the
+    panels open: at 1366 × 768 the bar with the page and the zoom was never seen."""
+    assert window.minimumSizeHint().height() <= 640
+    window.open_document(sample("boe.pdf"))
+    window.toggle_side_panel()
+    window.show_search()
+    window.read_aloud_bar.show()
+    assert window.minimumSizeHint().height() <= 700

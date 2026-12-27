@@ -114,14 +114,18 @@ def test_a_click_elsewhere_with_nothing_written_leaves_nothing(window, opened, w
     assert view.notes_of(0) == [] and not view.modified
 
 
-def test_esc_leaves_everything_as_it_was(window, opened, wait_until):
+def test_esc_keeps_what_was_written_and_undo_takes_it_away(window, opened, wait_until):
     view, _ = opened()
     editor = start(window, view)
     editor.edit.setPlainText("me arrepiento")
     QTest.keyClick(editor.edit, Qt.Key.Key_Escape)
     settle(view, wait_until)
-    assert view.note_panel is None and view.notes_of(0) == [] and not view.modified
+    # Audit V.18: Esc threw the text away, with no way to get it back.
+    assert view.note_panel is None and [box.text for box in view.notes_of(0)] == ["me arrepiento"]
     assert view.markup_tool == TEXT_BOX, "the tool stays in hand"
+    window.undo()
+    settle(view, wait_until)
+    assert view.notes_of(0) == []
 
 
 def test_a_note_is_still_written_in_its_panel(window, opened):

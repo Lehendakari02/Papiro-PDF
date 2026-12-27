@@ -58,6 +58,7 @@ from PySide6.QtWidgets import (
     QMessageBox,
     QProgressDialog,
     QPushButton,
+    QScrollArea,
     QSizePolicy,
     QSplitter,
     QStackedWidget,
@@ -5107,7 +5108,16 @@ class MainWindow(QMainWindow):
         layout.addSpacing(6)
         layout.addWidget(details, 0, centre)
         layout.addStretch(4)
-        return central
+        # It scrolls when it does not fit: its height was the least the window
+        # could have, and on a laptop the bottom of it fell outside the screen.
+        scroll = QScrollArea()
+        scroll.setObjectName("welcomeScroll")
+        scroll.setFrameShape(QFrame.Shape.NoFrame)
+        scroll.setWidgetResizable(True)
+        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        scroll.setWidget(central)
+        scroll.setMinimumWidth(central.minimumSizeHint().width())
+        return scroll
 
     # ---- behaviour ----------------------------------------------------
 

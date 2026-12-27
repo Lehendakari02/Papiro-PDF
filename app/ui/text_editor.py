@@ -403,7 +403,9 @@ class TextEditor(QWidget):
 
         for keys in ("Ctrl+Return", "Ctrl+Enter"):
             self._shortcut(keys, self.save)
-        self._shortcut("Esc", self.cancel)
+        # As in Acrobat, Word or PowerPoint: Esc ends the writing, and what was
+        # written stays (Deshacer takes it away). It used to be lost.
+        self._shortcut("Esc", self.save)
         self._shortcut("Ctrl+B", lambda: self.set_bold(not self.bold))
         self._shortcut("Ctrl+I", lambda: self.set_italic(not self.italic))
         self._show_style()

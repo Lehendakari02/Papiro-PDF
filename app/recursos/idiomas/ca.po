@@ -3763,8 +3763,8 @@ msgid "Ctrl+Intro o un clic fuera lo dejan puesto. Después se puede mover."
 msgstr "Ctrl+Retorn o un clic fora el deixen posat. Després es pot moure."
 
 #: app/ui/help_topics.py
-msgid "Ctrl+Intro, «Hecho» o un clic fuera lo dejan puesto. Esc lo deja todo como estaba."
-msgstr "Ctrl+Retorn, «Fet» o un clic fora el deixen posat. Esc ho deixa tot com estava."
+msgid "Ctrl+Intro, Esc, «Hecho» o un clic fuera lo dejan puesto. Deshacer (Ctrl+Z) lo quita."
+msgstr "Ctrl+Retorn, Esc, «Fet» o un clic fora el deixen posat. Desfer (Ctrl+Z) el treu."
 
 #: app/ui/help_topics.py
 msgid "Ctrl+Tab pasa a la siguiente; la X, Ctrl+W o un clic con la rueda la cierran."
@@ -6234,8 +6234,8 @@ msgid "Escribe y dibuja en una tableta o un Surface como en papel."
 msgstr "Escriu i dibuixa en una tauleta o un Surface com en paper."
 
 #: app/ui/help_topics.py
-msgid "Escribe y pulsa Guardar (o Ctrl+Intro). Esc la descarta."
-msgstr "Escriu i prem Desar (o Ctrl+Retorn). Esc la descarta."
+msgid "Escribe y pulsa Guardar (o Ctrl+Intro, Esc o un clic fuera). «Cancelar» la descarta."
+msgstr "Escriu i prem Desar (o Ctrl+Retorn, Esc o un clic fora). «Cancel·lar» la descarta."
 
 #: app/ui/main_window.py
 msgid "Escribe y pulsa Tab para pasar al siguiente campo; Esc para terminar."

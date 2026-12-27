@@ -85,6 +85,8 @@ class PageText:
     # The lines of the text boxes this program wrote, after those of the page:
     # (first letter, one past the last, name of the box, where in its text).
     own: list = field(default_factory=list)
+    # The lines in bold from end to end, by line number (the titles of a law).
+    bold_lines: set[int] = field(default_factory=set)
     _streams: dict = field(default_factory=dict, repr=False)
     _line_spans: list | None = field(default=None, repr=False)
     _line_keys: list | None = field(default=None, repr=False)
@@ -121,6 +123,7 @@ class PageText:
             set(self.split_hyphens),
             self.line_blocks,
             list(self.own),
+            set(self.bold_lines),
         )
 
     @property
@@ -194,6 +197,10 @@ TALL_FONT = 1.6  # ascender to descender, in font sizes: more is a font with wro
 ASCENT, DESCENT = 0.9, 0.25  # of a usual font, in font sizes, for those
 
 
+def _is_bold(span: dict) -> bool:
+    return bool(span.get("flags", 0) & 16) or "bold" in span.get("font", "").lower()
+
+
 def read_page_text(page, own: bool = True) -> PageText:
     """Collect the letters of a PyMuPDF page with their position.
 
@@ -242,6 +249,7 @@ def read_page_text(page, own: bool = True) -> PageText:
     flags = pymupdf.TEXT_PRESERVE_WHITESPACE
     line_number = 0
     line_blocks = array("I")
+    bold_lines: set[int] = set()
     for block_number, block in enumerate(page.get_text("rawdict", flags=flags)["blocks"]):
         for line in block.get("lines", ()):
             before = len(chars)
@@ -275,6 +283,11 @@ def read_page_text(page, own: bool = True) -> PageText:
                     boxes.extend(box)
                     lines.append(line_number)
             if len(chars) > before:
+                inked = [
+                    span for span in line["spans"] if any(c["c"].strip() for c in span["chars"])
+                ]
+                if inked and all(_is_bold(span) for span in inked):
+                    bold_lines.add(line_number)
                 line_number += 1
                 line_blocks.append(block_number)
     own_lines = []
@@ -290,7 +303,14 @@ def read_page_text(page, own: bool = True) -> PageText:
             # Each box is a paragraph of its own, after those of the page.
             line_blocks.append(blocks_seen.setdefault(name, 1_000_000 + len(blocks_seen)))
             own_lines.append((first, len(chars), name, start))
-    text = PageText("".join(chars), boxes, lines, line_blocks=line_blocks, own=own_lines)
+    text = PageText(
+        "".join(chars),
+        boxes,
+        lines,
+        line_blocks=line_blocks,
+        own=own_lines,
+        bold_lines=bold_lines,
+    )
     _mark_split_hyphens(text)
     return text
 
