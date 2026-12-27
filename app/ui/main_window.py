@@ -297,7 +297,7 @@ from app.ui.side_panel import SidePanel, Tab
 from app.ui.sign_dialog import CertificateDialog
 from app.ui.signature_dialog import SignatureDialog
 from app.ui.signatures_dialog import SignaturesDialog
-from app.ui.stamp_dialogs import PictureStampDialog, ReceivedDialog
+from app.ui.stamp_dialogs import PictureStampDialog, ReceivedDialog, WordsStampDialog
 from app.ui.steps_box import step_name
 from app.ui.text_recognition import TextRecognition
 from app.ui.theme import PAPER_SETTING, THEME_SETTING, Paper, Theme, apply_theme
@@ -767,7 +767,7 @@ class MainWindow(QMainWindow):
         self._file_work: file_work.FileWork | None = None
         self._then_when_saved = None  # (page, what to do) once it is saved
         self.save_as_answer = None
-        self.new_stamp_answer: str | None = None  # the tests answer without asking
+        self.new_stamp_answer: Stamp | None = None  # the tests answer without asking
         # The files of «Poner imagen», for the tests.
         self.add_image_answer: list[str] | None = None
         # (name, picture) of a new stamp made of a picture, and the settings of
@@ -8360,11 +8360,21 @@ class MainWindow(QMainWindow):
             self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
             self._refresh_edit_actions()
             return None
-        if view.markup_tool == "stamp":
-            view.use_stamp(None)  # pressed again: leave it
-            self._refresh_edit_actions()
-            return None
         menu = QMenu(self)
+        in_hand = view.stamp if view.markup_tool == "stamp" else None
+        if in_hand is not None:  # pressed again: another one, or leave it
+            menu.addAction(self.tr("Dejar de poner sellos")).triggered.connect(
+                lambda _checked=False: self.leave_stamps()
+            )
+            menu.addSeparator()
+
+        def offer(where: QMenu, stamp: Stamp, name: str):
+            action = where.addAction(name)
+            action.setCheckable(stamp == in_hand)
+            action.setChecked(stamp == in_hand)
+            action.triggered.connect(lambda _checked=False, s=stamp: self.use_stamp(s))
+            return action
+
         today = Stamp(stamps.TODAY).text()
         for stamp, name in (
             (Stamp(stamps.CHECK), self.tr("✓  Marca")),
@@ -8373,16 +8383,25 @@ class MainWindow(QMainWindow):
             (Stamp(stamps.TODAY), self.tr("Fecha de hoy ({0})").format(today)),
             (Stamp(stamps.RECEIVED, self.tr("Recibido")), self._received_label()),
         ):
-            menu.addAction(name).triggered.connect(
-                lambda _checked=False, s=stamp: self.use_stamp(s)
-            )
+            offer(menu, stamp, name)
+        ready = menu.addMenu(self.tr("Pagado, copia, aprobado…"))
+        for words, color in (
+            (self.tr("PAGADO"), stamps.GREEN),
+            (self.tr("APROBADO"), stamps.GREEN),
+            (self.tr("CONFORME"), stamps.GREEN),
+            (self.tr("REVISADO"), stamps.GREEN),
+            (self.tr("COPIA"), stamps.BLUE),
+            (self.tr("BORRADOR"), stamps.BLUE),
+            (self.tr("URGENTE"), stamps.RED),
+            (self.tr("CONFIDENCIAL"), stamps.RED),
+            (self.tr("ANULADO"), stamps.RED),
+        ):
+            offer(ready, stamps.own_stamp(words, color), words)
         own = stamps.own_stamps(self.settings.get(stamps.OWN_SETTING))
         if own:
             menu.addSeparator()
-            for words in own:
-                menu.addAction(words).triggered.connect(
-                    lambda _checked=False, w=words: self.use_stamp(Stamp(stamps.OWN, w))
-                )
+            for stamp in own:
+                offer(menu, stamp, stamp.name)
         with_picture = self.picture_stamps
         if with_picture:
             menu.addSeparator()
@@ -8390,15 +8409,9 @@ class MainWindow(QMainWindow):
                 png = stamps.load_picture(self.stamps_folder, file)
                 if png is None:
                     continue
-                action = menu.addAction(name)
                 picture = QPixmap()
                 picture.loadFromData(png, "PNG")
-                action.setIcon(QIcon(picture))
-                action.triggered.connect(
-                    lambda _checked=False, n=name, p=png: self.use_stamp(
-                        Stamp(stamps.PICTURE, n, p)
-                    )
-                )
+                offer(menu, Stamp(stamps.PICTURE, name, png), name).setIcon(QIcon(picture))
         menu.addSeparator()
         menu.addAction(self.tr("Nuevo sello…")).triggered.connect(
             lambda _checked=False: self.new_stamp()
@@ -8411,9 +8424,9 @@ class MainWindow(QMainWindow):
         )
         if own or with_picture:
             forget = menu.addMenu(self.tr("Quitar un sello"))
-            for words in own:
-                forget.addAction(words).triggered.connect(
-                    lambda _checked=False, w=words: self.forget_stamp(w)
+            for stamp in own:
+                forget.addAction(stamp.name).triggered.connect(
+                    lambda _checked=False, s=stamp: self.forget_stamp(s)
                 )
             for name, file in with_picture:
                 forget.addAction(name).triggered.connect(
@@ -8428,17 +8441,26 @@ class MainWindow(QMainWindow):
             action = sizes.addAction(name)
             action.setCheckable(True)
             action.setChecked(size == self.stamp_size)
-            action.triggered.connect(
-                lambda _checked=False, s=size: self.settings.set(stamps.SIZE_SETTING, s)
-            )
+            action.triggered.connect(lambda _checked=False, s=size: self.set_stamp_size(s))
         self.stamps_menu = menu  # the tests pick from it
+        self._refresh_edit_actions()  # the button says whether one is in hand
         menu.popup(QCursor.pos())
         return menu
+
+    def set_stamp_size(self, size: float) -> None:
+        """How big they are put, also the one in hand."""
+        self.settings.set(stamps.SIZE_SETTING, size)
+        self.pdf_view.stamp_size = self.stamp_size
+
+    def leave_stamps(self) -> None:
+        self.pdf_view.use_stamp(None)
+        self._refresh_edit_actions()
 
     def use_stamp(self, stamp: Stamp) -> None:
         view = self.pdf_view
         view.stamp_size = self.stamp_size
         view.received_maker = self.make_received
+        view.received_look = lambda: self.make_received(give_number=False)
         view.use_stamp(stamp)
         self.statusBar().showMessage(
             self.tr("Haz clic donde quieras ponerlo; cada clic pone otro (Esc: dejarlo)."),
@@ -8448,28 +8470,27 @@ class MainWindow(QMainWindow):
 
     def new_stamp(self) -> bool:
         """A stamp with words of one's own («Pagado», «Copia»…), kept for next time."""
-        words = self.new_stamp_answer
-        if words is None:
-            words, ok = QInputDialog.getText(
-                self,
-                self.tr("Nuevo sello"),
-                self.tr("Lo que dirá el sello (por ejemplo, «Pagado» o «Copia»):"),
-            )
-            if not ok:
+        stamp = self.new_stamp_answer
+        if stamp is None:
+            dialog = WordsStampDialog(self)
+            if not dialog.exec():
                 return False
-        words = " ".join(words.split())[:60]
-        if not words:
+            stamp = dialog.stamp()
+        if not stamp.words:
             return False
         own = stamps.own_stamps(self.settings.get(stamps.OWN_SETTING))
-        if words not in own:
-            self.settings.set(stamps.OWN_SETTING, [*own, words][-stamps.MOST_OWN :])
+        if stamp not in own:
+            self._keep_own_stamps([*own, stamp][-stamps.MOST_OWN :])
         if self.pdf_view.page_count:
-            self.use_stamp(Stamp(stamps.OWN, words))
+            self.use_stamp(stamp)
         return True
 
-    def forget_stamp(self, words: str) -> None:
+    def forget_stamp(self, stamp: Stamp) -> None:
         own = stamps.own_stamps(self.settings.get(stamps.OWN_SETTING))
-        self.settings.set(stamps.OWN_SETTING, [kept for kept in own if kept != words])
+        self._keep_own_stamps([kept for kept in own if kept != stamp])
+
+    def _keep_own_stamps(self, own: list[Stamp]) -> None:
+        self.settings.set(stamps.OWN_SETTING, [stamp.to_setting() for stamp in own])
 
     # ---- stamps made of a picture (company seal, logo) and «Recibido» -----------
 
@@ -8560,9 +8581,9 @@ class MainWindow(QMainWindow):
         self.settings.set(stamps.RECEIVED_SETTING, chosen.to_setting())
         return True
 
-    def make_received(self) -> tuple[bytes, str] | None:
+    def make_received(self, give_number: bool = True) -> tuple[bytes, str] | None:
         """The picture of the next «Recibido» and its words; its number is
-        given (the next one will be one more)."""
+        given (the next one will be one more), unless it is only to see it."""
         received = self.received
         now = datetime.now()
         lines = stamps.received_lines(received, now, self.tr("RECIBIDO"))
@@ -8570,7 +8591,7 @@ class MainWindow(QMainWindow):
             png = stamps.received_picture(lines, 1 if received.heading else 0)
         except Exception:
             return None
-        if received.numbered:
+        if received.numbered and give_number:
             self.settings.set(stamps.RECEIVED_SETTING, received.given(now).to_setting())
         return png, " ".join(lines)
 

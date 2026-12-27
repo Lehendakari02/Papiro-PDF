@@ -31,7 +31,25 @@ def test_the_words_of_a_stamp():
     assert Stamp(TODAY).text(date(2026, 11, 22)) == "22/11/2026"
     assert Stamp(OWN, "Pagado").text() == "Pagado"
     assert Stamp(CHECK).text() == ""
-    assert own_stamps(["Pagado", " Pagado ", "", 3, "Copia"]) == ["Pagado", "Copia"]
+    kept = own_stamps(["Pagado", " Pagado ", "", 3, "Copia", {"texto": 3}, {"color": "azul"}])
+    assert [stamp.words for stamp in kept] == ["Pagado", "Copia"], "also the ones of before"
+    blue = stamps.own_stamp("Conforme\n\n  Ana   Ruiz", stamps.BLUE, dated=True)
+    assert own_stamps([blue.to_setting()]) == [blue] and blue.name == "Conforme Ana Ruiz"
+    assert own_stamps([{"texto": "A", "color": "fucsia"}])[0].color == stamps.RED
+
+
+def test_a_stamp_with_words_is_a_framed_picture_in_its_colour():
+    blue = stamps.own_stamp("COPIA", stamps.BLUE, dated=True)
+    png, words = stamps.own_picture(blue, date(2026, 12, 27))
+    assert words == "COPIA 27/12/2026"
+    picture = pymupdf.Pixmap(png)
+    red, _green, blue_ink, alpha = picture.pixel(picture.width // 2, round(1.2 * 8))
+    assert alpha == 255 and blue_ink > red, "the frame, in blue"
+    taller = pymupdf.Pixmap(stamps.own_picture(stamps.own_stamp("COPIA"))[0])
+    assert taller.height < picture.height, "without the date it is shorter"
+
+
+def test_nothing_kept_gives_no_stamps():
     assert own_stamps(None) == []
 
 

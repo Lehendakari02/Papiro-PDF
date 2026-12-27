@@ -119,6 +119,7 @@ from app.core.forms import (
     choices_in,
 )
 from app.core.my_data import choice_for
+from app.core.my_signature import with_date
 from app.core.notes import CALLOUT, NOTE, TEXT_BOX, PageNote
 from app.core.outline import OutlineEntry
 from app.core.page_links import PageLink
@@ -133,12 +134,15 @@ from app.core.selection import caret_at, is_on_text, selected_text, selection_re
 from app.core.signing_base import BOX_SIZE
 from app.core.stamps import (
     MARKS,
+    OWN,
     PICTURE,
     PICTURE_WIDTH,
     RECEIVED,
     RECEIVED_ZOOM,
     Stamp,
     mark_order,
+    own_picture,
+    quick_picture,
     scale,
     stamp_width,
     text_look,
@@ -261,7 +265,6 @@ TOOLS = (
     FORM_TOOL,
 )
 WRITING = (TEXT_BOX, CALLOUT)  # the tools that write on the page itself
-DATE_SIZE = 10.0  # points: the date put under a signature
 ERASER_REACH = 5.0  # screen units around the pointer that the eraser takes
 PICK_REACH = 4.0  # screen units around the pointer that count as on a drawing
 HANDLE_SIZE = 9.0  # side of the little squares that resize, in screen units
@@ -862,7 +865,9 @@ class PdfView(QAbstractScrollArea):
         # What the signing tool puts: the picture, how it is called and how
         # wide it goes, and the date written under it ("" for none).
         self.picture_in_hand: tuple[bytes, str, float] | None = None
-        self.date_under = ""
+        self.received_look = None  # -> its picture and words, without giving its number
+        self._ghost = None  # (page, box): where what is in hand would go
+        self._ghost_look: tuple[object, QPixmap, bytes, float] | None = None
         # Saving what was just signed asks once about a copy "-firmado".
         self._signing_asked = False
         self.on_every_page = False  # the picture in hand goes on every page
@@ -2663,6 +2668,7 @@ class PdfView(QAbstractScrollArea):
                     painter.setPen(QPen(PLACE_COLOR, max(1.0, 2 * scale)))
                     painter.setBrush(PLACE_FILL)
                     painter.drawRect(box.translated(target.left(), target.top()))
+            self._paint_ghost(painter, page, target, zoom)
             if self._place_hover is not None and self._place_hover[0] == page:
                 x0, y0, x1, y1 = self._shown_rect(page, self._place_hover[1])
                 box = QRectF(x0 * zoom, y0 * zoom, (x1 - x0) * zoom, (y1 - y0) * zoom)
@@ -4788,10 +4794,12 @@ class PdfView(QAbstractScrollArea):
         every_page: bool = False,
     ) -> None:
         """Take one's signature or initials in hand (None: leave it): the next
-        click puts it, with ``date`` written under it. With ``every_page`` it
-        goes on every page, in the same place (see ``put_picture``)."""
+        click puts it, with ``date`` under it, all in one piece. With
+        ``every_page`` it goes on every page, in the same place (see
+        ``put_picture``)."""
+        if png and date:
+            png, description = with_date(png, date, width), f"{description}, {date}"
         self.picture_in_hand = (png, description, width) if png else None
-        self.date_under = date if png else ""
         self.on_every_page = bool(png) and every_page
         self.clear_selection()
         self.set_markup_tool(SIGN_TOOL if png else "")
@@ -4857,19 +4865,14 @@ class PdfView(QAbstractScrollArea):
 
     def put_picture(self, page: int, x: float, y: float) -> bool:
         """The picture in hand, centred at a point of the page as shown (kept
-        inside the page), and the date under it if wanted. One change."""
+        inside the page). One change."""
         if self.picture_in_hand is None or not 0 <= page < self.page_count:
             return False
         png, description, width = self.picture_in_hand
         size = self._sizes[page]
-        width = min(width, size.width)
-        try:
-            x0, y0, x1, y1 = pictures.fitted(png, x, y, width)
-        except Exception:
+        rect = self._place_for(page, x, y, png, width)
+        if rect is None:
             return False
-        dx = max(-x0, min(size.width - x1, 0.0))
-        dy = max(-y0, min(size.height - y1, 0.0))
-        rect = (x0 + dx, y0 + dy, x1 + dx, y1 + dy)
         if self.on_every_page:
             order = pictures.AddPictures(
                 png,
@@ -4884,26 +4887,75 @@ class PdfView(QAbstractScrollArea):
             self.signed_by_hand = True
             return True
         order = pictures.AddPicture(page, rect, png, new_name(), description)
-        if self.date_under:
-            line = DATE_SIZE * 1.4
-            top = rect[3] + 2
-            if top + line > size.height:
-                top = rect[1] - 2 - line  # no room under it: over it
-            date = notes.new_text_box(
-                page,
-                (max(0.0, rect[0]), max(0.0, min(size.height - line, top))),
-                self.date_under,
-                notes.SANS,
-                DATE_SIZE,
-                (0.1, 0.1, 0.1),
-                0.0,
-                False,
-            )
-            order = Together((order, date))
         if not self._do(order):
             return False
         self.signed_by_hand = True
         return True
+
+    def _place_for(self, page: int, x: float, y: float, png: bytes, width: float):
+        """Where a picture ``width`` points wide goes, centred on a point of
+        the page as shown but all of it inside the page; None if it is not one."""
+        size = self._sizes[page]
+        try:
+            x0, y0, x1, y1 = pictures.fitted(png, x, y, min(width, size.width))
+        except Exception:
+            return None
+        dx = max(-x0, min(size.width - x1, 0.0))
+        dy = max(-y0, min(size.height - y1, 0.0))
+        return (x0 + dx, y0 + dy, x1 + dx, y1 + dy)
+
+    def _in_hand(self) -> tuple[object, bytes, float] | None:
+        """What a click would put now: a key, its picture and its width."""
+        if self._markup_tool == SIGN_TOOL and self.picture_in_hand is not None:
+            png, _description, width = self.picture_in_hand
+            return png, png, width
+        stamp, size = self.stamp, self.stamp_size
+        if self._markup_tool != STAMP_TOOL or stamp is None:
+            return None
+        key = (stamp, size)
+        if self._ghost_look is not None and self._ghost_look[0] == key:
+            return key, self._ghost_look[2], self._ghost_look[3]
+        if stamp.kind == PICTURE:
+            return key, stamp.picture, PICTURE_WIDTH * scale(size)
+        if stamp.kind in (OWN, RECEIVED):
+            made = own_picture(stamp) if stamp.kind == OWN else self.received_look()
+            wide = pictures.size_of_picture(made[0])[0] / RECEIVED_ZOOM
+            return key, made[0], wide * scale(size)
+        return key, *quick_picture(stamp, size)
+
+    def _show_ghost(self, position: QPoint | None) -> None:
+        """What is in hand is seen under the mouse, where a click would put it."""
+        point = self._point_on_page(position) if position is not None else None
+        ghost = None
+        if point is not None:
+            try:
+                held = self._in_hand()
+            except Exception:  # only a help: the click still puts it
+                held = None
+            if held is not None:
+                key, png, width = held
+                if self._ghost_look is None or self._ghost_look[0] != key:
+                    picture = QPixmap()
+                    picture.loadFromData(png, "PNG")
+                    self._ghost_look = (key, picture, png, width)
+                rect = self._place_for(*point, png, width)
+                ghost = (point[0], rect) if rect is not None else None
+        if ghost != self._ghost:
+            self._ghost = ghost
+            self.viewport().update()
+
+    def _paint_ghost(self, painter: QPainter, page: int, target: QRect, zoom: float) -> None:
+        if self._ghost is None or self._ghost[0] != page or self._ghost_look is None:
+            return
+        x0, y0, x1, y1 = self._shown_rect(page, self._ghost[1])
+        box = QRectF(x0 * zoom, y0 * zoom, (x1 - x0) * zoom, (y1 - y0) * zoom)
+        picture = self._ghost_look[1]
+        painter.save()
+        painter.setOpacity(0.55)
+        painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform, True)
+        box.translate(target.left(), target.top())
+        painter.drawPixmap(box, picture, QRectF(picture.rect()))
+        painter.restore()
 
     def put_stamp(self, stamp: Stamp, page: int, x: float, y: float) -> bool:
         """A mark or a stamp centred at a point of the page as shown."""
@@ -4918,14 +4970,12 @@ class PdfView(QAbstractScrollArea):
             )
         if stamp.kind == RECEIVED and self.received_maker is not None:
             made = self.received_maker()
+            self._ghost_look = None  # the next one has another number
             if not made:
                 return False
-            png, words = made
-            try:
-                natural = pictures.size_of_picture(png)[0] / RECEIVED_ZOOM
-            except Exception:
-                return False
-            return self._put_stamp_picture(page, x, y, png, natural * scale(size), words)
+            return self._put_words_picture(page, x, y, *made)
+        if stamp.kind == OWN and stamp.words:
+            return self._put_words_picture(page, x, y, *own_picture(stamp))
         text = stamp.text()
         if not text:
             return False
@@ -4970,19 +5020,23 @@ class PdfView(QAbstractScrollArea):
             )
         )
 
+    def _put_words_picture(self, page: int, x: float, y: float, png: bytes, words: str) -> bool:
+        """A rubber stamp with words, at the size chosen for the stamps."""
+        try:
+            natural = pictures.size_of_picture(png)[0] / RECEIVED_ZOOM
+        except Exception:
+            return False
+        width = natural * scale(self.stamp_size)
+        return self._put_stamp_picture(page, x, y, png, width, words)
+
     def _put_stamp_picture(
         self, page: int, x: float, y: float, png: bytes, width: float, words: str
     ) -> bool:
         """A stamp made of a picture centred at a point of the page as shown,
         all of it inside the page. It is a stamp, not a signature."""
-        size = self._sizes[page]
-        try:
-            x0, y0, x1, y1 = pictures.fitted(png, x, y, min(width, size.width))
-        except Exception:
+        rect = self._place_for(page, x, y, png, width)
+        if rect is None:
             return False
-        dx = max(-x0, min(size.width - x1, 0.0))
-        dy = max(-y0, min(size.height - y1, 0.0))
-        rect = (x0 + dx, y0 + dy, x1 + dx, y1 + dy)
         return self._do(pictures.AddPicture(page, rect, png, new_name(), words, signs=False))
 
     def draw_shape(self, kind: str, page: int, start, end) -> bool:
@@ -5897,6 +5951,7 @@ class PdfView(QAbstractScrollArea):
             if point is not None and self.stamp is not None:
                 self.clear_selection()
                 self.put_stamp(self.stamp, *point)
+                self._show_ghost(None)  # until the mouse moves, only what was put
             return
         if self._markup_tool == PLACE_TOOL:
             point = self._point_on_page(position)
@@ -6111,6 +6166,8 @@ class PdfView(QAbstractScrollArea):
 
     def viewportEvent(self, event) -> bool:  # noqa: N802
         kind = event.type()
+        if kind == QEvent.Type.Leave and self._ghost is not None:
+            self._show_ghost(None)
         if kind in _TABLET:
             self._pen_event(event)
             event.accept()
@@ -6420,6 +6477,8 @@ class PdfView(QAbstractScrollArea):
         if self._markup_tool == FORM_TOOL:
             self.viewport().setCursor(self.form_designer.cursor(position))
             return
+        if self._ghost is not None or self._markup_tool in (STAMP_TOOL, SIGN_TOOL):
+            self._show_ghost(position)
         if self._markup_tool in (STAMP_TOOL, SIGN_TOOL, PLACE_TOOL):
             on_page = self._point_on_page(position) is not None
             shape = Qt.CursorShape.CrossCursor if on_page else Qt.CursorShape.ArrowCursor

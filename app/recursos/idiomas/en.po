@@ -1526,6 +1526,10 @@ msgstr "Before uploading a form to a government website, “Prepare to send” m
 msgid "Antes, elige las páginas en las miniaturas; si no, se extrae la que estás leyendo."
 msgstr "First, choose the pages in the thumbnails; if not, the one you are reading is extracted."
 
+#: app/ui/main_window.py
+msgid "ANULADO"
+msgstr ""
+
 #: app/ui/help_topics.py
 msgid "anverso reverso escáner"
 msgstr "front back scanner both sides"
@@ -1564,6 +1568,10 @@ msgstr "Support"
 msgid "Apoyar el proyecto"
 msgstr "Support the project"
 
+#: app/ui/main_window.py
+msgid "APROBADO"
+msgstr ""
+
 #: app/ui/search_panel.py
 msgid "Aproximada, para escaneados"
 msgstr "Approximate, for scanned documents"
@@ -1579,6 +1587,10 @@ msgstr "There is no text to read here: the pages are pictures (a scanned documen
 #: app/ui/sign_dialog.py
 msgid "Aquí se firma con un archivo de certificado (.p12 o .pfx). Si tu certificado está en Firefox o en Chrome, expórtalo desde allí como copia de seguridad. Para firmar con el DNIe u otra tarjeta, instala OpenSC (el paquete «opensc») y vuelve a abrir esta ventana."
 msgstr "Here you sign with a certificate file (.p12 or .pfx). If your certificate is in Firefox or Chrome, export it from there as a backup. To sign with the DNIe or another card, install OpenSC (the “opensc” package) and open this window again."
+
+#: app/ui/stamp_dialogs.py
+msgid "Aquí verás cómo queda."
+msgstr ""
 
 #: app/ui/attachments_dialog.py
 #: app/ui/main_window.py
@@ -1880,6 +1892,7 @@ msgstr "Help: what the program can do and how"
 #: app/ui/page_marks_dialog.py
 #: app/ui/shape_tool.py
 #: app/ui/signature_dialog.py
+#: app/ui/stamp_dialogs.py
 #: app/ui/text_editor.py
 msgid "Azul"
 msgstr "Blue"
@@ -2098,6 +2111,10 @@ msgstr "Black and white"
 #: app/ui/data_panel.py
 msgid "Borra de verdad lo marcado y deja una caja negra. Deshacer lo recupera."
 msgstr "Really deletes what is ticked and leaves a black box. Undo brings it back."
+
+#: app/ui/main_window.py
+msgid "BORRADOR"
+msgstr ""
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -3013,6 +3030,10 @@ msgstr "Paper colour: {0}"
 msgid "Color {0}"
 msgstr "Colour {0}"
 
+#: app/ui/stamp_dialogs.py
+msgid "Color:"
+msgstr ""
+
 #: app/ui/series_dialog.py
 msgid "Columna de la tabla"
 msgstr "Column of the table"
@@ -3368,9 +3389,17 @@ msgstr "With “Select”, click a field to move it, pull a corner to change its
 msgid "Con «Traducir cada página al pasar», al cambiar de página se traduce la nueva."
 msgstr "With “Translate each page as you go”, the new page is translated when you turn the page."
 
+#: app/ui/main_window.py
+msgid "CONFIDENCIAL"
+msgstr ""
+
 #: app/ui/command_palette.py
 msgid "configuración preferencias opciones idioma tema oscuro claro teclas atajos guardado tamaño letra"
 msgstr "settings preferences options configuration language theme dark light keys shortcuts saving size font"
+
+#: app/ui/main_window.py
+msgid "CONFORME"
+msgstr ""
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -3461,6 +3490,10 @@ msgstr "Turn a PDF into a form that can be filled in: boxes to write in, check b
 #: app/ui/main_window.py
 msgid "Convirtiendo «{0}»…"
 msgstr "Converting “{0}”…"
+
+#: app/ui/main_window.py
+msgid "COPIA"
+msgstr ""
 
 #: app/ui/command_palette.py
 msgid "copia antigua restaurar historial atrás"
@@ -4022,6 +4055,10 @@ msgstr "Stop reading (Esc)"
 #: app/ui/read_aloud.py
 msgid "Dejar de leer en voz alta"
 msgstr "Stop reading aloud"
+
+#: app/ui/main_window.py
+msgid "Dejar de poner sellos"
+msgstr ""
 
 #: app/ui/main_window.py
 msgid "Dejar de ver dos documentos"
@@ -9079,9 +9116,13 @@ msgstr "What each sheet repeats of the one beside it, to glue one on top of the 
 msgid "Lo que dejas sin guardar al cerrar sigue en Archivo → Recuperar cambios descartados durante este tiempo."
 msgstr "What you leave unsaved when closing stays in File → Recover discarded changes for this time."
 
-#: app/ui/main_window.py
-msgid "Lo que dirá el sello (por ejemplo, «Pagado» o «Copia»):"
-msgstr "What the stamp will say (for example, “Paid” or “Copy”):"
+#: app/ui/stamp_dialogs.py
+msgid "Lo que dirá el sello"
+msgstr ""
+
+#: app/ui/stamp_dialogs.py
+msgid "Lo que dirá el sello. La primera línea sale más grande:"
+msgstr ""
 
 #: app/ui/field_dialog.py
 msgid "Lo que el formulario guarda cuando está marcada (solo letras y números)"
@@ -9381,8 +9422,8 @@ msgid "marca casilla sello empresa recibido"
 msgstr "mark checkbox stamp company received"
 
 #: app/ui/help_topics.py
-msgid "marca casilla visto bueno cruz fecha"
-msgstr "mark checkbox tick cross date"
+msgid "marca casilla visto bueno cruz fecha pagado copia aprobado borrador urgente anulado"
+msgstr ""
 
 #: app/ui/page_marks_dialog.py
 msgid "Marca de agua"
@@ -9908,6 +9949,7 @@ msgstr "Bold (Ctrl+B)"
 #: app/ui/color_menu.py
 #: app/ui/page_marks_dialog.py
 #: app/ui/shape_tool.py
+#: app/ui/stamp_dialogs.py
 #: app/ui/text_editor.py
 msgid "Negro"
 msgstr "Black"
@@ -10686,6 +10728,7 @@ msgid "Nuevo PDF en blanco"
 msgstr "New blank PDF"
 
 #: app/ui/main_window.py
+#: app/ui/stamp_dialogs.py
 msgid "Nuevo sello"
 msgstr "New stamp"
 
@@ -11042,6 +11085,14 @@ msgstr "Outlook.com or Hotmail, in the browser"
 #: app/ui/help_topics.py
 msgid "Oír el documento con una voz del ordenador, viendo por dónde va; empieza en lo seleccionado o en lo que se ve, y no necesita internet"
 msgstr "Hear the document read by a voice of the computer, seeing where it is; it starts at the selection or at what is seen, and needs no internet"
+
+#: app/ui/main_window.py
+msgid "PAGADO"
+msgstr ""
+
+#: app/ui/main_window.py
+msgid "Pagado, copia, aprobado…"
+msgstr ""
 
 #: app/ui/library_window.py
 #: app/ui/search_panel.py
@@ -11686,6 +11737,10 @@ msgstr "add comment; put a comment; add note; put a note; comment; write a note;
 msgid "poner contraseña; quitar contraseña; que no se pueda imprimir; que no se pueda copiar; que no se pueda modificar; proteger pdf; proteger con contraseña; bloquear pdf; desbloquear pdf; desproteger pdf; quitar permisos; quitar restricciones; quitar protección; pdf protegido; no me deja imprimir; no me deja copiar"
 msgstr "add password; remove password; prevent printing; prevent copying; prevent editing; no printing allowed; protect pdf; protect with password; lock pdf; unlock pdf; unprotect pdf; remove permissions; remove restrictions; remove protection; protected pdf; cannot print; not allowed to copy; encrypt pdf"
 
+#: app/ui/stamp_dialogs.py
+msgid "Poner debajo la fecha del día en que se pone"
+msgstr ""
+
 #: app/ui/everyday.py
 msgid "poner enlace; añadir enlace; insertar enlace; crear enlace; enlace a una web; enlace a una página; quitar enlace; cambiar enlace; poner un link; hipervínculo"
 msgstr "add link; insert link; create link; make link; link to a website; link to a page; remove link; change link; edit link; hyperlink"
@@ -11869,6 +11924,10 @@ msgstr "For example: 1-5, 8, 12-"
 #: app/ui/page_marks_dialog.py
 msgid "Por ejemplo: Contrato de alquiler"
 msgstr "For example: Rental contract"
+
+#: app/ui/stamp_dialogs.py
+msgid "Por ejemplo: REGISTRADO"
+msgstr ""
 
 #: app/ui/series_dialog.py
 msgid "Por ejemplo: «{0}»"
@@ -12391,8 +12450,12 @@ msgid "Pulsa «Rotar»: gira las páginas elegidas en las miniaturas, o la que l
 msgstr "Press “Rotate”: it rotates the pages chosen in the thumbnails, or the one you are reading."
 
 #: app/ui/help_topics.py
-msgid "Pulsa «Sellos» y elige uno: ✓, ✗, ●, la fecha de hoy, «Recibido» o uno tuyo."
-msgstr "Press “Stamps” and choose one: ✓, ✗, ●, today's date, “Received” or one of yours."
+msgid "Pulsa «Sellos» otra vez para cambiar de sello sin soltar el que llevas."
+msgstr ""
+
+#: app/ui/help_topics.py
+msgid "Pulsa «Sellos» y elige uno: ✓, ✗, ●, la fecha de hoy, «Recibido», PAGADO, COPIA… o uno tuyo. Lo ves debajo del ratón antes de ponerlo."
+msgstr ""
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Sellos» → «Nuevo sello con imagen (sello de empresa, logotipo)…» y elige la imagen."
@@ -13463,9 +13526,14 @@ msgstr "Check the rows"
 msgid "Revisa qué columna va en cada campo o marca: las que se llaman igual ya vienen elegidas. Abajo eliges cómo se llama cada archivo y en qué carpeta se guardan."
 msgstr "Check which column goes in each field or mark: those with the same name are already chosen. Below you choose what each file is called and in which folder they are saved."
 
+#: app/ui/main_window.py
+msgid "REVISADO"
+msgstr ""
+
 #: app/ui/color_menu.py
 #: app/ui/page_marks_dialog.py
 #: app/ui/shape_tool.py
+#: app/ui/stamp_dialogs.py
 #: app/ui/text_editor.py
 msgid "Rojo"
 msgstr "Red"
@@ -15759,6 +15827,10 @@ msgstr "Join documents"
 msgid "Unir {0} documentos"
 msgstr "Join {0} documents"
 
+#: app/ui/main_window.py
+msgid "URGENTE"
+msgstr ""
+
 #: app/ui/help_topics.py
 msgid "Usa el corrector de Windows, el mismo de Word, sin internet."
 msgstr "It uses the Windows spelling checker, the same as Word's, without internet."
@@ -16102,6 +16174,7 @@ msgstr "See, open and save the files that go inside the PDF, or add others"
 
 #: app/ui/color_menu.py
 #: app/ui/shape_tool.py
+#: app/ui/stamp_dialogs.py
 #: app/ui/text_editor.py
 msgid "Verde"
 msgstr "Green"
@@ -16904,8 +16977,8 @@ msgid "«Nuevo sello con imagen…» guarda el sello de tinta o el logotipo de t
 msgstr "“New stamp with image…” keeps your company's ink stamp or logo."
 
 #: app/ui/help_topics.py
-msgid "«Nuevo sello…» guarda un sello con tus palabras. «Tamaño» elige lo grande que sale."
-msgstr "“New stamp…” keeps a stamp with your words. “Size” chooses how big it comes out."
+msgid "«Nuevo sello…» guarda un sello con tus palabras, en rojo, azul, verde o negro, y con la fecha debajo si quieres. «Tamaño» elige lo grande que sale."
+msgstr ""
 
 #: app/ui/help_topics.py
 msgid "«Ocultar anotaciones» solo cambia lo que ves: lo que guardas sigue llevándolas. Para pasar el documento limpio, usa esta función."

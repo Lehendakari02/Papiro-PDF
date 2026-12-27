@@ -158,19 +158,20 @@ def test_a_click_signs_with_the_date_under_and_saving_proposes_a_copy(
     assert view.markup_tool == SIGN_TOOL and window.feature_actions["sign_drawn"].isChecked()
     QTest.mouseClick(view.viewport(), LEFT, NO_KEYS, place(view, 0, 300, 600))
     wait_until(lambda: any(item.kind == PICTURE for item in view.drawings_of(0)))
-    wait_until(lambda: view.notes_of(0))
     assert view.markup_tool == "", "one signature per click on Firmar"
     (signed,) = [item for item in view.drawings_of(0) if item.kind == PICTURE]
     x0, y0, x1, y1 = signed.rect
     assert abs((x0 + x1) / 2 - 300) < 1 and abs((y0 + y1) / 2 - 600) < 1
     assert x1 - x0 == pytest.approx(140, abs=1)
-    (date,) = view.notes_of(0)
-    assert date.text == datetime.date.today().strftime("%d/%m/%Y") and date.rect[1] > y1
+    assert signed.description == f"Firma, {datetime.date.today():%d/%m/%Y}"
+    wide, high = my_signature.size_of(png)
+    assert y1 - y0 > 140 * high / wide + 10, "the date goes under it, in the same piece"
+    assert not view.notes_of(0), "they move together"
 
     view.undo()
-    wait_until(lambda: not view.drawings_of(0) and not view.notes_of(0))
+    wait_until(lambda: not view.drawings_of(0))
     view.redo()
-    wait_until(lambda: view.drawings_of(0) and view.notes_of(0))
+    wait_until(lambda: view.drawings_of(0))
 
     # It moves and grows like any drawing, keeping its shape.
     spots = [place(view, 0, 300, 600), place(view, 0, 320, 640)]
@@ -205,7 +206,7 @@ def test_a_click_signs_with_the_date_under_and_saving_proposes_a_copy(
     assert [p.name for p in asked] == ["contrato-firmado.pdf"]
     assert window.current_document.path.name == "contrato-firmado.pdf"
     with pymupdf.open(tmp_path / "contrato-firmado.pdf") as doc:
-        assert sorted(a.type[1] for a in doc[0].annots()) == ["FreeText", "Stamp"]
+        assert sorted(a.type[1] for a in doc[0].annots()) == ["Stamp"]
     with pymupdf.open(path) as doc:
         assert not list(doc[0].annots()), "the original stays as it was"
 

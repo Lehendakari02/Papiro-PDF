@@ -1113,14 +1113,17 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     ),
     "stamps": (
         (
-            "Pulsa «Sellos» y elige uno: ✓, ✗, ●, la fecha de hoy, «Recibido» o uno tuyo.",
+            "Pulsa «Sellos» y elige uno: ✓, ✗, ●, la fecha de hoy, «Recibido», PAGADO, COPIA… "
+            "o uno tuyo. Lo ves debajo del ratón antes de ponerlo.",
             "Haz clic donde va. Sigue en la mano para poner más, hasta que pulses Esc.",
         ),
         (
-            "«Nuevo sello…» guarda un sello con tus palabras. «Tamaño» elige lo grande que sale.",
+            "«Nuevo sello…» guarda un sello con tus palabras, en rojo, azul, verde o negro, y "
+            "con la fecha debajo si quieres. «Tamaño» elige lo grande que sale.",
+            "Pulsa «Sellos» otra vez para cambiar de sello sin soltar el que llevas.",
             "«Nuevo sello con imagen…» guarda el sello de tinta o el logotipo de tu empresa.",
         ),
-        "marca casilla visto bueno cruz fecha",
+        "marca casilla visto bueno cruz fecha pagado copia aprobado borrador urgente anulado",
     ),
     "company_stamp": (
         (
