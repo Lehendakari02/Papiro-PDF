@@ -497,6 +497,57 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         "voz audio escuchar oír altavoz narrador audiolibro velocidad repasar leer en alto "
         "text to speech tts",
     ),
+    "only_text": (
+        (
+            "En «Leer», abre la flecha de «Modo lectura» y elige «Ver solo el texto»: el documento "
+            "sale con la letra grande y en una sola columna.",
+            "Arriba tienes los mandos: letra más pequeña o más grande, «Letra de libro» y el "
+            "color del papel (blanco, sepia o noche).",
+            "Para volver, pulsa «Volver a las páginas»: sigues en el mismo sitio.",
+        ),
+        (
+            "Las columnas se leen una detrás de otra, y no salen las cabeceras, los pies ni los "
+            "números de página.",
+            "Puedes seleccionar, copiar, subrayar, buscar, traducir y leer en voz alta igual que "
+            "en la página: lo que subrayes aquí queda subrayado en el PDF.",
+            "Las imágenes no se ven, y en las tablas salen las palabras seguidas: para eso, vuelve "
+            "a las páginas.",
+            "Una página escaneada no tiene texto: usa antes «Reconocer texto».",
+            "Solo cambia lo que ves; el archivo no cambia. El tamaño y la letra se recuerdan.",
+        ),
+        "letra grande columna móvil libro electrónico vista cansada baja visión reflow lector "
+        "inmersivo",
+    ),
+    "auto_scroll": (
+        (
+            "En «Leer», abre la flecha de «Modo lectura» y elige «Desplazamiento automático»: el "
+            "documento empieza a bajar solo.",
+            "Abajo eliges la velocidad, más despacio o más deprisa, sin que se pare.",
+            "La barra espaciadora lo para y lo pone en marcha otra vez.",
+            "Para terminar, cierra los mandos o pulsa Escape.",
+        ),
+        (
+            "Puedes subir o bajar tú con la rueda del ratón: sigue desde donde lo dejes.",
+            "Funciona también viendo solo el texto y a pantalla completa.",
+            "La velocidad se recuerda. Al llegar al final, se para.",
+        ),
+        "bajar solo scroll velocidad teleprompter partitura manos libres",
+    ),
+    "word_count": (
+        (
+            "En «Leer», abre la flecha de «Modo lectura» y elige «Contar palabras».",
+            "Sale una tabla con las palabras, los caracteres, los párrafos y el tiempo de lectura "
+            "de lo seleccionado, de la página y de todo el documento.",
+            "Deja la ventana abierta y selecciona otro trozo, o cambia de página: se cuenta solo.",
+        ),
+        (
+            "También está al pulsar el botón derecho sobre la página.",
+            "Cuenta todo lo escrito, también cabeceras, pies y números de página.",
+            "El tiempo de lectura es aproximado: unas 230 palabras por minuto.",
+            "Las páginas escaneadas sin texto no se cuentan: usa antes «Reconocer texto».",
+        ),
+        "número palabras caracteres letras extensión límite trabajo tiempo de lectura",
+    ),
     "undo": (
         ("Pulsa «Deshacer» para quitar el último cambio; puedes ir hacia atrás sin límite.",),
         ("Cada documento tiene su propio deshacer.",),
@@ -2202,6 +2253,10 @@ TIPS: list[tuple[str, str]] = [
     (
         "«En voz alta» te lee el documento mientras lo sigues con la vista, sin internet.",
         "read_aloud",
+    ),
+    (
+        "«Ver solo el texto» enseña el documento con la letra grande y en una sola columna.",
+        "only_text",
     ),
     (
         "«Pasar a PowerPoint» convierte un PDF en diapositivas con los textos y las imágenes "

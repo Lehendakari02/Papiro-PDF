@@ -3451,7 +3451,7 @@ en voz alta, medir y pasar a PowerPoint estaban descartados: los aprobó el 27/1
 | V.12 | Imprimir una página grande en varias hojas (póster) | Un A2 sale en cuatro A4 con solape para pegarlas | ⬜ |
 | V.13 | Firmar con certificado y cerrar el documento a cambios | Los validadores dicen que no se permiten cambios | ⬜ |
 | V.14 | Mover, borrar y cambiar de color las líneas y los recuadros del propio PDF | Quito una raya de un impreso y lo demás no se mueve | ✅ en main; falta probarlo en el ordenador de Julen |
-| V.15 | Vista de solo texto, desplazamiento automático y contar palabras | Leo un PDF de dos columnas con letra grande y en una sola | ⬜ |
+| V.15 | Vista de solo texto, desplazamiento automático y contar palabras | Leo un PDF de dos columnas con letra grande y en una sola |✅ en main; falta probarlo en el ordenador de Julen |
 | V.16 | Encadenar varias tareas en muchos archivos | Una carpeta se reconoce, se numera y se comprime de una vez | ⬜ |
 | V.17 | Editar el texto de una página escaneada, imitando su letra (Acrobat Pro y FineReader lo hacen). Julen dijo que sí si sale bien; si solo sale a medias, contárselo antes | Cambio una palabra en una página escaneada y no se nota el remiendo | ✅ en main; falta probarlo en el ordenador de Julen |
 | V.18 | Auditoría completa del programa, justo antes de la Release (pedida por Julen el 27/12/2026), en un hilo propio cuando estén hechas las de arriba. Mira que todo funcione bien y, además, la interfaz de cada modo: ninguna función escondida ni en un solo sitio, todo a la vista y cómodo. Si con tantas funciones hace falta cambiar la interfaz, se cambia. Y las **interacciones**, como lo haría una persona trabajando: escribir un texto, moverlo, seleccionarlo, volver a editarlo, deshacer, cambiar de herramienta, girar la página, guardar y volver a abrir, con cada cosa que se pone en un PDF. Lo que esté hecho de forma básica se mejora | Cada función se ha probado y se encuentra sin ayuda en su modo, y lo que ha salido está arreglado | ⬜ |
@@ -3558,8 +3558,23 @@ Lo decidido de cada una:
     dice que es demasiado.
   - Error resuelto: al borrar una línea, las siguientes perdían su color → PyMuPDF escribe el
     color en medio del trazo → esas órdenes se guardan delante.
-- **V.15**: letra grande en una sola columna, con los colores de lectura; el desplazamiento
-  automático con velocidad y pausa; las palabras, de lo seleccionado, la página y el documento.
+- **V.15** (hecho): las tres están en la flecha de «Modo lectura» (Leer), en Menú → Ver y, las dos
+  que sirven para estudiar, en «Más» de Anotar. Teclas F9 (como Edge), Ctrl+Mayús+H (como
+  Acrobat) y Ctrl+Mayús+G (como Word).
+  - «Ver solo el texto» (`ui/text_only.py`) va encima de las páginas, que siguen debajo en el
+    mismo sitio: por eso el índice, «Volver», la búsqueda, la voz, copiar, traducir y subrayar
+    funcionan igual y lo subrayado queda en el PDF. Los párrafos son los de V.4
+    (`core/reading_order.py`). Escribe solo las páginas de alrededor (80 como mucho), así que un
+    documento muy largo se abre igual de rápido. Coger una herramienta que trabaja sobre la
+    página, o ir a Rellenar u Organizar, vuelve a las páginas. No enseña imágenes, y las tablas
+    salen seguidas; se dice en la ayuda.
+  - «Desplazamiento automático» (`ui/auto_scroll.py`): mandos abajo, velocidad de 1 a 20 que se
+    recuerda, Espacio para y sigue, Escape lo quita. No va a la vez que la voz, que ya mueve la
+    página.
+  - «Contar palabras» (`core/word_count.py`): la ventana se queda abierta y cuenta otra vez al
+    seleccionar o al cambiar de página.
+  - Fallo que salió y también tenía V.4: «Tema 1», «Tema 2»… arriba de cada página se tomaba por
+    cabecera y se callaba → con la letra más grande que la del texto, es un título.
 - **V.16**: una lista de pasos que se guarda con nombre y se vuelve a usar. En pantalla se llama
   por lo que hace («Varias tareas seguidas»), no «encadenar».
 - **V.17** (hecha): `core/scan_read` lee la foto y `core/scan_edit` escribe en ella.

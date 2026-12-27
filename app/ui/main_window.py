@@ -181,11 +181,12 @@ from app.core.versions import FOLDER_NAME as VERSIONS_FOLDER
 from app.core.versions import Version, VersionError, Versions
 from app.core.windows_store import CardBlocked, NoCard, SigningCancelled, StoreError, WrongPin
 from app.core.xfa import XfaKind
-from app.ui import color_naming, help_topics, icons, paragraph_tool, picture_input
+from app.ui import color_naming, help_topics, icons, paragraph_tool, picture_input, text_only
 from app.ui import spelling as spell_marks
 from app.ui import theme as theme_module
 from app.ui.about_dialog import AboutDialog
 from app.ui.attachments_dialog import AttachmentsDialog
+from app.ui.auto_scroll import AutoScrollBar
 from app.ui.batch_sign_dialog import BatchSignDialog
 from app.ui.clean_dialog import CleanDialog
 from app.ui.color_menu import ColorMenu
@@ -279,6 +280,7 @@ from app.ui.unsaved_dialog import CANCEL, DISCARD, SAVE, UnsavedDialog
 from app.ui.updater import UpdateBanner, Updater
 from app.ui.versions_dialog import RESTORE, VIEW, VersionsDialog
 from app.ui.when import when_text
+from app.ui.word_count_dialog import WordCountDialog
 from app.ui.zoom_control import ZoomControl
 
 
@@ -565,6 +567,17 @@ class MainWindow(QMainWindow):
             lambda error: self.reporter.log.record(type(error), error, None, "leer en voz alta")
         )
         central_layout.addWidget(self.read_aloud_bar)
+        # «Desplazamiento automático» (task V.15), in the same place.
+        self.auto_scroll_bar = AutoScrollBar(self.settings)
+        self.auto_scroll_bar.closed.connect(lambda: self.pdf_view.setFocus())
+        self.auto_scroll_bar.closed.connect(self._refresh_toggles)
+        self.auto_scroll_bar.ended.connect(
+            lambda: self.statusBar().showMessage(
+                self.tr("Has llegado al final del documento."), STATUS_MESSAGE_MS
+            )
+        )
+        central_layout.addWidget(self.auto_scroll_bar)
+        self.word_count_dialog = None
         self.setCentralWidget(central)
         # A click in one half makes the tools act on its document.
         QApplication.instance().focusChanged.connect(self._focus_moved)
@@ -794,6 +807,9 @@ class MainWindow(QMainWindow):
             "email": lambda: self.send_by_mail(),
             "translate": lambda: self.toggle_translation(),
             "read_aloud": lambda: self.toggle_read_aloud(),
+            "only_text": lambda: self.toggle_only_text(),
+            "auto_scroll": lambda: self.toggle_auto_scroll(),
+            "word_count": lambda: self.count_words(),
             "highlight": lambda: self.use_marker(HIGHLIGHT),
             "underline": lambda: self.use_marker(UNDERLINE),
             "strikeout": lambda: self.use_marker(STRIKEOUT),
@@ -3141,6 +3157,7 @@ class MainWindow(QMainWindow):
         if view.page_count == 0:
             self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
             return False
+        self.auto_scroll_bar.close_bar()  # the page follows the voice
         self.read_aloud_bar.read(view, start)
         return True
 
@@ -3150,6 +3167,78 @@ class MainWindow(QMainWindow):
             self.read_aloud_bar.play_or_pause()
         else:
             self.read_aloud()
+
+    # ---- ways of reading (task V.15) -------------------------------------------
+
+    def _nothing_open(self) -> bool:
+        """Whether there is no document to work with; it is said."""
+        if self.pdf_view.page_count:
+            return False
+        self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
+        return True
+
+    def toggle_only_text(self) -> bool:
+        """«Ver solo el texto»: big letters in one column, or the pages again."""
+        view = self.pdf_view
+        if view.text_only is not None:
+            view.close_text_only()
+            return False
+        if self._nothing_open():
+            self._refresh_toggles()
+            return False
+        if self._mode not in (Mode.READ, Mode.STUDY):
+            self.set_mode(Mode.READ)  # the others work on the pages
+        if view.markup_tool not in MARKUP_KINDS:
+            view.set_markup_tool("")
+        scale = self.settings.get(text_only.SCALE_SETTING, text_only.DEFAULT_SCALE)
+        if not isinstance(scale, (int, float)) or isinstance(scale, bool):
+            scale = text_only.DEFAULT_SCALE
+        view.open_text_only(scale, self.settings.get(text_only.FONT_SETTING, text_only.SANS))
+        text = view.text_only
+        text.closed.connect(view.close_text_only)
+        text.paper_wanted.connect(self.set_paper)
+        text.count_wanted.connect(self.count_words)
+        text.look_changed.connect(lambda: self._remember_text_look(text))
+        return True
+
+    def _remember_text_look(self, text) -> None:
+        self.settings.set(text_only.SCALE_SETTING, round(text.scale, 3))
+        self.settings.set(text_only.FONT_SETTING, text.font_kind)
+
+    def toggle_auto_scroll(self) -> bool:
+        """«Desplazamiento automático»: the document goes down by itself."""
+        if self.auto_scroll_bar.is_open:
+            self.auto_scroll_bar.close_bar()
+            return False
+        if self._nothing_open():
+            self._refresh_toggles()
+            return False
+        self.read_aloud_bar.close_bar()  # its voice moves the page too
+        self.auto_scroll_bar.start(self.pdf_view)
+        self.pdf_view.setFocus()  # Space and Esc answer at once
+        self._refresh_toggles()
+        return True
+
+    def count_words(self) -> bool:
+        """«Contar palabras»: a window with the counts, beside the document."""
+        if self._nothing_open():
+            return False
+        dialog = self.word_count_dialog
+        if dialog is not None and dialog.view is not self.pdf_view:
+            dialog.close()
+            dialog = None
+        if dialog is None:
+            dialog = WordCountDialog(self.pdf_view, self)
+            dialog.finished.connect(lambda _how, d=dialog: self._word_count_closed(d))
+            self.word_count_dialog = dialog
+        dialog.show()
+        dialog.raise_()
+        dialog.activateWindow()
+        return True
+
+    def _word_count_closed(self, dialog) -> None:
+        if self.word_count_dialog is dialog:
+            self.word_count_dialog = None
 
     def _bring_view(self, view: PdfView) -> None:
         """Show the document of ``view``, if it is behind another one."""
@@ -4547,6 +4636,9 @@ class MainWindow(QMainWindow):
         )
         self.addAction(self.read_aloud_pause_action)
         view_menu.addAction(self.read_aloud_pause_action)
+        view_menu.addAction(self.feature_actions["only_text"])
+        view_menu.addAction(self.feature_actions["auto_scroll"])
+        view_menu.addAction(self.feature_actions["word_count"])
         view_menu.addSeparator()
         view_menu.addAction(self.feature_actions["translate"])
         view_menu.addSeparator()
@@ -4792,6 +4884,8 @@ class MainWindow(QMainWindow):
         self._mode = mode
         if self.documents:
             self.current_document.mode = mode
+            if mode not in (Mode.READ, Mode.STUDY):
+                self.pdf_view.close_text_only()  # filling and arranging are done on the pages
         for other, toolbar in self.mode_toolbars.items():
             toolbar.setVisible(other is mode and not self._full_screen)
         self.tools_bar.setVisible(not self._full_screen)
@@ -4826,6 +4920,8 @@ class MainWindow(QMainWindow):
         self.paper_actions[paper].setChecked(True)
         for page in [*self.documents, self._spare]:
             page.view.viewport().update()
+            if page.view.text_only is not None:
+                page.view.text_only.refresh_paper()
         if remember:
             self.settings.set(PAPER_SETTING, paper.value)
         self._refresh_toggles()
@@ -5165,7 +5261,7 @@ class MainWindow(QMainWindow):
         («Ocultar anotaciones») changes its name to the way it goes now
         («Mostrar anotaciones»).
         """
-        if not hasattr(self, "_paper") or not hasattr(self, "read_aloud_bar"):
+        if not hasattr(self, "_paper") or not hasattr(self, "auto_scroll_bar"):
             return  # still being built
         view = self.pdf_view
         opened = bool(self.documents) and view.page_count > 0
@@ -5177,6 +5273,8 @@ class MainWindow(QMainWindow):
             "reading_mode": self._paper is Paper.SEPIA,
             "translate": opened and not self.translate_panel.isHidden(),
             "read_aloud": opened and self.read_aloud_bar.is_open,
+            "only_text": opened and view.text_only is not None,
+            "auto_scroll": opened and self.auto_scroll_bar.is_open,
             "fullscreen": self._full_screen,
         }
         for feature_id, on in pressed.items():
@@ -6897,6 +6995,8 @@ class MainWindow(QMainWindow):
         view.paragraph_tool.scan_read.connect(self._scan_is_read)
         view.translation_wanted.connect(lambda: self.translate_selection())
         view.read_aloud_wanted.connect(lambda start, v=view: self.read_aloud(v, start))
+        view.count_wanted.connect(lambda: self.count_words())
+        view.text_only_changed.connect(lambda _on: self._refresh_toggles())
         view.text_corrected.connect(self._text_corrected)
         view.doc_link_clicked.connect(lambda link, p=page: self.follow_doc_link(p, link))
         view.address_clicked.connect(self.follow_address)
@@ -7531,6 +7631,9 @@ class MainWindow(QMainWindow):
         self._refresh_places()
         self.translate_panel.set_view(page.view if self.documents else None)
         self.read_aloud_bar.front_changed(page.view)
+        self.auto_scroll_bar.front_changed(page.view)
+        if self.word_count_dialog is not None and self.word_count_dialog.view is not page.view:
+            self.word_count_dialog.close()
         # The box at the top shows what is being searched in this document.
         searching = page.search_panel.isVisible()
         self.search_box.setText(page.search_panel.box.text() if searching else "")

@@ -35,6 +35,10 @@ _PAGE_NUMBER = re.compile(
 )
 
 
+# The dots that lead to the page number in an index.
+_LEADERS = re.compile(r"(?:[.·…]\s?){6,}")
+
+
 @dataclass
 class Passage:
     """A paragraph, and where each of its characters is in the document."""
@@ -72,6 +76,27 @@ class Passage:
             elif not (found and found[-1][0] == page and found[-1][1] <= letter < found[-1][2]):
                 found.append([page, letter, letter + 1])
         return [tuple(span) for span in found]
+
+    def without_leaders(self) -> Passage:
+        """The same with the row of dots of an index («Title ........ 12») as
+        «…»: in another width that row would go over several lines."""
+        if not _LEADERS.search(self.text):
+            return self
+        made = Passage(size=self.size, lines=self.lines, heading=self.heading)
+        done = 0
+        for run in _LEADERS.finditer(self.text):
+            made._copy(self, done, run.start())
+            words = " … " if run.start() and not self.text[run.start() - 1].isspace() else "… "
+            for char in words if run.end() < len(self.text) else words.rstrip():
+                made._put(char, *self.place(run.start()))
+            done = run.end()
+        made._copy(self, done, len(self.text))
+        return made
+
+    def _copy(self, other: Passage, start: int, stop: int) -> None:
+        self.text += other.text[start:stop]
+        self.pages.extend(other.pages[start:stop])
+        self.letters.extend(other.letters[start:stop])
 
     def _put(self, char: str, page: int, letter: int) -> None:
         self.text += char
@@ -132,9 +157,10 @@ def _running(
     A line is a header or a footer when one of them has the same words at the
     same height, with the same numbers or numbers that count pages (as
     ``search`` does to join a phrase over two pages); and a page number alone
-    is never read.
+    is never read. In big letters, words with a number that counts («Tema 1»,
+    «Tema 2», one on each page) are a title.
     """
-    if not height:
+    if not height or not spans:
         return set()
     top, bottom = height * MARGIN_SHARE, height * (1 - MARGIN_SHARE)
     known = []
@@ -150,6 +176,8 @@ def _running(
         in_margin[span] = (
             max(box[3] for box in boxes) < top or min(box[1] for box in boxes) > bottom
         )
+    tall = {span: statistics.median(b[3] - b[1] for b in _inked(text, *span)) for _n, span in spans}
+    usual = statistics.median(tall[span] for _n, span in spans for _ in range(*span))
     of_text = {block for block, span in spans if not in_margin[span]}
     found = set()
     for block, span in spans:
@@ -160,11 +188,15 @@ def _running(
             found.add(span)
             continue
         key, here, numbers = keys[span]
+        title = tall[span] >= usual * 1.3
         for distance, places in known:
             if any(
                 abs(here - there) <= _SAME_HEIGHT_POINTS
                 and len(numbers) == len(theirs)
-                and all(b - a in (0, distance) for a, b in zip(numbers, theirs, strict=True))
+                and all(
+                    b == a or (b - a == distance and not title)
+                    for a, b in zip(numbers, theirs, strict=True)
+                )
                 for there, theirs in places.get(key, ())
             ):
                 found.add(span)
