@@ -68,6 +68,7 @@ from app.core import (
     extract_images,
     form_calc,
     form_design,
+    layers,
     link_orders,
     margins,
     measures,
@@ -561,6 +562,8 @@ class PdfView(QAbstractScrollArea):
     attachments_exported = Signal(int, object, str)
     attachments_changed = Signal()  # a file was attached or taken away (or undone)
     _attachments_ready = Signal(int, object)
+    layers_changed = Signal()  # the layers there are, or which are seen
+    _layers_ready = Signal(object, bool)
     _properties_ready = Signal(int, object)
     _crop_ready = Signal(int, object)
     _blank_ready = Signal(int, object)
@@ -684,6 +687,7 @@ class PdfView(QAbstractScrollArea):
             on_annotations=self._annotations_ready.emit,
             on_place=self._place_ready.emit,
             on_attachments=self._attachments_ready.emit,
+            on_layers=self._layers_ready.emit,
             on_properties=self._properties_ready.emit,
             on_crop_boxes=self._crop_ready.emit,
             on_blank_pages=self._blank_ready.emit,
@@ -701,6 +705,8 @@ class PdfView(QAbstractScrollArea):
         )
         self._attachments_id = 0
         self._attachments_ready.connect(self._attachments_came)
+        self.layers: tuple[layers.Layer, ...] = ()  # of the document, as they are seen
+        self._layers_ready.connect(self._layers_came)
         self._properties_ready.connect(self._properties_came)
         self._crop_ready.connect(self._crop_came)
         self._blank_ready.connect(self._blank_came)
@@ -1058,6 +1064,42 @@ class PdfView(QAbstractScrollArea):
         self.viewport().update()
         self.annotations_shown_changed.emit(shown)
 
+    def show_layers(self, wished: layers.Shown) -> None:
+        """See or hide some layers of the document. Only what is seen changes
+        (and what is printed and exported): the document stays as it is."""
+        if self._document is not None and wished:
+            self.service.show_layers(wished)
+
+    def layers_seen(self) -> layers.Shown:
+        """How the layers are seen, if it is not the way the document opens."""
+        ours = [layer for layer in self.layers if layer.kind != layers.GROUP]
+        if all(layer.on == layer.opens for layer in ours):
+            return ()
+        return tuple((layer.key, layer.on) for layer in ours)
+
+    def open_with_these_layers(self) -> bool:
+        """«Que se abra así»: a change of the document, that can be undone."""
+        wished = self.layers_seen()
+        return bool(wished) and self._do(layers.SetLayers(wished))
+
+    def _layers_came(self, found: object, turned: bool) -> None:
+        if self._document is None or not (found or self.layers):
+            return
+        self.layers = tuple(found)
+        if turned:
+            self.close_note_panel(keep=True)
+            self._let_go()
+            self.clear_selection()
+            # As after a change of every page: other things are seen now.
+            pages = range(self.page_count)
+            self._texts.clear()
+            self._asked_texts.clear()
+            self._mark_stale(pages)
+            self._request_pages()
+            self.pages_changed.emit(list(pages))
+            self.text_changed.emit(list(pages))
+        self.layers_changed.emit()
+
     def undo(self) -> bool:
         """Take back the last change. False if there is nothing to take back.
         In the middle of a shape drawn corner by corner, its last corner."""
@@ -1399,6 +1441,9 @@ class PdfView(QAbstractScrollArea):
         if not self._annotations_shown:  # the next document opens with everything in sight
             self._annotations_shown = True
             self.annotations_shown_changed.emit(True)
+        if self.layers:
+            self.layers = ()
+            self.layers_changed.emit()
         self.set_review(False)
         self._changes = self._saved_changes = self._breaking_change = 0
         self._depth = 0
@@ -6802,6 +6847,7 @@ def _breaks_signatures(order) -> bool:
             margins.AddMargin,
             attachments.AddAttachment,
             attachments.RemoveAttachment,
+            layers.SetLayers,
             page_marks.PageMarks,
             sheets.InsertSheet,
             AddTextLayer,

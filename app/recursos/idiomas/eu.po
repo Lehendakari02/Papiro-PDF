@@ -2700,6 +2700,25 @@ msgstr "Ezeztatuta: ez da zatitu."
 msgid "Cancelar"
 msgstr "Utzi"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "capa ocultar mostrar activar desactivar plano mapa autocad cad nivel ocg"
+msgstr "geruza ezkutatu erakutsi piztu itzali planoa mapa autocad cad maila ocg"
+
+#: app/ui/help_topics.py
+msgid "capa plano mapa autocad cad instalaciones muebles cotas ocultar mostrar activar desactivar niveles"
+msgstr "geruza planoa mapa autocad cad instalazioak altzariak kotak ezkutatu erakutsi piztu itzali mailak"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+#: app/ui/side_panel.py
+msgid "Capas"
+msgstr "Geruzak"
+
+#: app/ui/layer_panel.py
+msgid "Capas del documento"
+msgstr "Dokumentuaren geruzak"
+
 #: app/ui/everyday.py
 msgid "captura de pantalla; hacer captura; copiar imagen; copiar tabla; copiar un trozo de página; recortar un trozo"
 msgstr "pantaila-argazkia; pantaila-argazkia egin; irudia kopiatu; taula kopiatu; orriaren zati bat kopiatu; zati bat moztu"
@@ -3042,6 +3061,10 @@ msgstr "Edge-n bezala: denbora batez begiratu ez duzun dokumentu batek memoria g
 #: app/ui/versions_dialog.py
 msgid "Como estaba {0}  ·  {1}"
 msgstr "{0} zegoen bezala  ·  {1}"
+
+#: app/ui/layer_panel.py
+msgid "Como estaban"
+msgstr "Zeuden bezala"
 
 #: app/ui/page_marks_dialog.py
 msgid "Como si el papel fuera de ese color. Vale también en las páginas escaneadas: el blanco toma el color y las letras no cambian. Se imprime. Si solo quieres leer más cómodo en la pantalla, usa «Modo lectura»."
@@ -3887,6 +3910,10 @@ msgstr "&Dokumentu bakoitzetik gordetzen dira:"
 msgid "de cada documento"
 msgstr "dokumentu bakoitzean"
 
+#: app/ui/layer_panel.py
+msgid "De estas capas se ve una cada vez"
+msgstr "Geruza hauetatik bat ikusten da aldiro"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
@@ -4726,6 +4753,10 @@ msgstr "Dokumentua sinatuta dago"
 msgid "El documento está firmado y cerrado"
 msgstr "Dokumentua sinatuta eta itxita dago"
 
+#: app/ui/layer_panel.py
+msgid "El documento no deja cambiar esta capa"
+msgstr "Dokumentuak ez du geruza hau aldatzen uzten"
+
 #: app/ui/main_window.py
 msgid "El documento nuevo no puede ocupar el lugar de uno de los que se usan para hacerlo. Elige otro nombre. No se ha cambiado nada."
 msgstr "Dokumentu berriak ezin du hura egiteko erabiltzen den baten lekua hartu. Aukeratu beste izen bat. Ez da ezer aldatu."
@@ -5290,6 +5321,10 @@ msgstr "Aukeratu zerrendako desberdintasun bat: bi bertsioetan markatzen da eta 
 #: app/ui/stamp_dialogs.py
 msgid "Elige una foto o un escaneado del sello de tinta de tu empresa, o su logotipo. El papel blanco se quita solo y el sello queda guardado en este ordenador para ponerlo con un clic."
 msgstr "Aukeratu zure enpresaren tinta-zigiluaren argazki edo eskaneatu bat, edo bere logotipoa. Paper zuria berez kentzen da eta zigilua ordenagailu honetan gordetzen da klik batez jartzeko."
+
+#: app/ui/help_topics.py
+msgid "Elige «Capas» (en la flecha de «Miniaturas», en Leer, o en el menú Ver). Se abre la lista a la izquierda."
+msgstr "Aukeratu «Geruzak» («Koadro txikiak» botoiaren gezian, Irakurri moduan, edo Ikusi menuan). Zerrenda ezkerrean irekitzen da."
 
 #: app/ui/help_topics.py
 msgid "Elige «Editar imágenes»: cada imagen del documento sale con un marco."
@@ -6385,6 +6420,10 @@ msgstr "Dokumentu honek ez du inprimaki-eremurik."
 msgid "Este documento no tiene campos que rellenar ni marcas como {Nombre} en el texto. Escribe las marcas donde van los datos (con «Escribir» o en Word antes de pasarlo a PDF), con el nombre de la columna entre llaves, y vuelve a probar."
 msgstr "Dokumentu honek ez du betetzeko eremurik ez {Izena} bezalako markarik testuan. Idatzi markak datuak doazen lekuan («Idatzi» aukerarekin edo Word-en PDF bihurtu aurretik), zutabearen izena giltzen artean, eta saiatu berriro."
 
+#: app/ui/main_window.py
+msgid "Este documento no tiene capas. Las tienen algunos planos y mapas."
+msgstr "Dokumentu honek ez du geruzarik. Plano eta mapa batzuek izaten dituzte."
+
 #: app/ui/signatures_dialog.py
 msgid "Este documento no tiene firmas con certificado."
 msgstr "Dokumentu honek ez du ziurtagiri bidezko sinadurarik."
@@ -6408,6 +6447,10 @@ msgstr "Dokumentu honek ez du aurkibiderik.\n\nKoadro txikiekin edo orrialde-zen
 #: app/ui/organize_dialogs.py
 msgid "Este documento pide contraseña al abrirlo. Se crea una copia con lo que elijas; el documento no cambia."
 msgstr "Dokumentu honek pasahitza eskatzen du irekitzean. Aukeratzen duzunarekin kopia bat sortzen da; dokumentua ez da aldatzen."
+
+#: app/ui/main_window.py
+msgid "Este documento tiene capas (menú Ver)"
+msgstr "Dokumentu honek geruzak ditu (Ikusi menua)"
 
 #: app/ui/main_window.py
 msgid "Este documento ya ocupa casi lo mínimo ({0}): comprimido apenas cambiaría, así que no se ha creado la copia."
@@ -7297,6 +7340,10 @@ msgstr "Gorde irakurtzen ari zaren lekua klik batez itzultzeko; Aurkibidean ater
 #: app/ui/main_window.py
 msgid "Guardar el texto como"
 msgstr "Gorde testua honela"
+
+#: app/ui/layer_panel.py
+msgid "Guardar en el documento qué capas se ven al abrirlo, también en otros programas. Se puede deshacer"
+msgstr "Gorde dokumentuan zein geruza ikusten diren irekitzean, baita beste programetan ere. Desegin daiteke"
 
 #: app/ui/main_window.py
 msgid "Guardar en el mismo"
@@ -8878,6 +8925,10 @@ msgstr "Benetan neurtzen duena"
 #: app/ui/help_topics.py
 msgid "Lo que no se puede cambiar (una foto que se lee mal, una casilla sin sitio) se queda como estaba, y te dice en qué página está."
 msgstr "Aldatu ezin dena (gaizki irakurtzen den argazki bat, lekurik gabeko lauki bat) zegoen bezala geratzen da, eta zein orritan dagoen esaten dizu."
+
+#: app/ui/layer_panel.py
+msgid "Lo que ocultas no se borra. Se imprime y se exporta lo que ves."
+msgstr "Ezkutatzen duzuna ez da ezabatzen. Ikusten duzuna inprimatzen eta esportatzen da."
 
 #: app/ui/poster_box.py
 msgid "Lo que quepa en estas hojas"
@@ -10571,10 +10622,26 @@ msgstr "Ezkutatu oharrak"
 msgid "ocultar censurar"
 msgstr "ezkutatu zentsuratu"
 
+#: app/ui/layer_panel.py
+msgid "Ocultar esta capa"
+msgstr "Ezkutatu geruza hau"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Ocultar o mostrar anotaciones"
 msgstr "Ezkutatu edo erakutsi oharrak"
+
+#: app/ui/layer_panel.py
+msgid "Ocultar todas"
+msgstr "Ezkutatu denak"
+
+#: app/ui/layer_panel.py
+msgid "Ocultar todas las capas: se ve solo lo que no está en ninguna"
+msgstr "Ezkutatu geruza guztiak: inongo geruzatan ez dagoena bakarrik ikusten da"
+
+#: app/ui/help_topics.py
+msgid "Ocultar una capa no la borra ni cambia el archivo. Al imprimir, al exportar y al extraer o dividir páginas sale lo que estás viendo."
+msgstr "Geruza bat ezkutatzeak ez du ezabatzen, ezta fitxategia aldatzen ere. Inprimatzean, esportatzean eta orrialdeak ateratzean edo zatitzean ikusten ari zarena ateratzen da."
 
 #: app/ui/settings_dialog.py
 msgid "Ocupan {0} en total."
@@ -11032,6 +11099,10 @@ msgstr "Egoitza elektroniko baterako edo bidali aurretik ezkutuko datuak kentzek
 #: app/ui/help_topics.py
 msgid "Para una sola: clic derecho encima de la imagen y «Guardar la imagen…» o «Copiar la imagen»."
 msgstr "Bakarra ateratzeko: egin eskuineko klik irudiaren gainean eta «Irudia gorde…» edo «Irudia kopiatu»."
+
+#: app/ui/help_topics.py
+msgid "Para ver una sola, haz clic derecho en ella y elige «Ver solo esta capa»."
+msgstr "Bakarra ikusteko, egin klik eskuineko botoiarekin haren gainean eta aukeratu «Ikusi geruza hau bakarrik»."
 
 #: app/ui/help_topics.py
 msgid "Para ver uno, elígelo y pulsa «Abrir» (o haz doble clic): se abre con su programa, por ejemplo el XML de una factura con el Bloc de notas o el navegador. Un PDF adjunto se abre aquí mismo, en otra pestaña."
@@ -12366,6 +12437,10 @@ msgstr "Ez dezala hartu hau baino gehiago:"
 msgid "Que pida la contraseña para &abrirla"
 msgstr "Pasahitza eska dezala &irekitzeko"
 
+#: app/ui/layer_panel.py
+msgid "Que se abra así"
+msgstr "Horrela ireki dadila"
+
 #: app/ui/organize_dialogs.py
 msgid "Que se abra sin contraseña, pero no &deje:"
 msgstr "Pasahitzik gabe ireki dadila, baina ez dezala &utzi:"
@@ -12387,6 +12462,10 @@ msgid "Quien hizo este PDF lo protegió para que no se pueda rellenar ni firmar.
 msgstr "PDF hau egin zuenak babestu egin zuen, bete edo sinatu ezin izateko."
 
 #: app/ui/help_topics.py
+msgid "Quien reciba el archivo puede volver a ver las capas ocultas. Lo que nadie deba ver, déjalo a la vista y bórralo con «Tapar datos»."
+msgstr "Fitxategia jasotzen duenak ezkutuko geruzak berriro ikus ditzake. Inork ikusi behar ez duena, utzi bistan eta ezabatu «Estali datuak» aukerarekin."
+
+#: app/ui/help_topics.py
 msgid "Quita de una vez todos los cambios de esta sesión."
 msgstr "Saio honetako aldaketa guztiak batera kentzen ditu."
 
@@ -12406,6 +12485,10 @@ msgstr "Kendu marka estali nahi ez duzunari. Egin klik batean ikusteko."
 #: app/ui/help_topics.py
 msgid "Quita la marca de lo que no quieras tapar: uno, un tipo entero o todos los sitios donde sale el mismo dato."
 msgstr "Kendu marka estali nahi ez duzunari: bat, mota oso bat edo datu bera agertzen den leku guztiak."
+
+#: app/ui/help_topics.py
+msgid "Quita la marca de lo que no quieras ver y vuelve a ponerla para verlo otra vez. Un título marca o quita todo lo que tiene debajo."
+msgstr "Kendu ikusi nahi ez duzunaren marka eta jarri berriro ikusteko. Izenburu batek azpian duen guztia markatzen edo kentzen du."
 
 #: app/ui/page_marks_dialog.py
 msgid "Quita los números, el encabezado, el pie, la marca de agua y el color de fondo puestos con este programa."
@@ -12442,6 +12525,10 @@ msgstr "Kendu atala"
 #: app/ui/side_panel.py
 msgid "Quitar apartado, con los de dentro"
 msgstr "Kendu atala, barrukoekin"
+
+#: app/ui/everyday.py
+msgid "quitar cosas de un plano; ver solo una parte del plano; ocultar los muebles; ocultar las cotas; ver las instalaciones; activar y desactivar capas"
+msgstr "plano batetik gauzak kendu; planoaren zati bat bakarrik ikusi; altzariak ezkutatu; kotak ezkutatu; instalazioak ikusi; geruzak piztu eta itzali"
 
 #: app/ui/organize_dialogs.py
 msgid "Quitar de este documento las páginas"
@@ -14068,6 +14155,7 @@ msgid "Sin nada seleccionado, se queda en la mano hasta que pulses Esc."
 msgstr "Ezer hautatu gabe, eskuan geratzen da Esc sakatu arte."
 
 #: app/ui/conversation_panel.py
+#: app/ui/layer_panel.py
 msgid "Sin nombre"
 msgstr "Izenik gabe"
 
@@ -14215,6 +14303,10 @@ msgstr "Orrialdea mugitzen du bakarrik"
 #: app/ui/signatures_dialog.py
 msgid "Solo permite rellenar campos y añadir firmas."
 msgstr "Eremuak betetzea eta sinadurak gehitzea bakarrik onartzen du."
+
+#: app/ui/help_topics.py
+msgid "Solo tienen capas algunos documentos, sobre todo planos y mapas hechos con programas de dibujo. En los demás la pestaña «Capas» no sale."
+msgstr "Dokumentu batzuek bakarrik dituzte geruzak, batez ere marrazketa-programekin egindako plano eta mapek. Besteetan «Geruzak» fitxa ez da agertzen."
 
 #: app/ui/form_data_work.py
 msgid "Son los datos de un formulario"
@@ -15555,6 +15647,10 @@ msgstr "Ikusi dokumentua handiago"
 msgid "Ver el documento más pequeño"
 msgstr "Ikusi dokumentua txikiago"
 
+#: app/ui/layer_panel.py
+msgid "Ver esta capa"
+msgstr "Ikusi geruza hau"
+
 #: app/ui/everyday.py
 msgid "ver firma; firma válida; saber si está firmado; quién firma; validar firma"
 msgstr "sinadura ikusi; baliozko sinadura; sinatuta dagoen jakin; nork sinatu du; sinadura balioztatu"
@@ -15636,9 +15732,21 @@ msgstr "Ikusi dokumentua bakarrik (F11)"
 msgid "Ver solo el texto"
 msgstr "Ikusi testua bakarrik"
 
+#: app/ui/layer_panel.py
+msgid "Ver solo esta capa"
+msgstr "Ikusi geruza hau bakarrik"
+
 #: app/ui/annotation_panel.py
 msgid "Ver solo este color"
 msgstr "Ikusi kolore hau bakarrik"
+
+#: app/ui/layer_panel.py
+msgid "Ver todas"
+msgstr "Ikusi denak"
+
+#: app/ui/layer_panel.py
+msgid "Ver todas las capas"
+msgstr "Ikusi geruza guztiak"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -15648,6 +15756,11 @@ msgstr "Ikusi orrialde guztiak txikian"
 #: app/ui/annotation_panel.py
 msgid "Ver todos los colores"
 msgstr "Ikusi kolore guztiak"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Ver u ocultar las capas de un plano o un mapa (instalaciones, muebles, cotas…)"
+msgstr "Ikusi edo ezkutatu plano edo mapa baten geruzak (instalazioak, altzariak, kotak…)"
 
 #: app/ui/everyday.py
 msgid "ver índice; tabla de contenidos; sumario; ir a un capítulo; ver capítulos"
@@ -15803,6 +15916,10 @@ msgstr "Ezagutu testua berriro"
 #: app/ui/translate_panel.py
 msgid "Volver a traducir con los idiomas elegidos"
 msgstr "Itzuli berriro aukeratutako hizkuntzekin"
+
+#: app/ui/layer_panel.py
+msgid "Volver a ver las capas con las que se abre el documento"
+msgstr "Ikusi berriro dokumentua irekitzean agertzen diren geruzak"
 
 #: app/ui/main_window.py
 msgid "Volver a ver tus subrayados, notas y dibujos"
@@ -16361,6 +16478,10 @@ msgid "«casa» no encuentra «casas»"
 msgstr "«etxe» bilatuta ez da «etxeak» aurkitzen"
 
 #: app/ui/help_topics.py
+msgid "«Como estaban» vuelve a lo que se ve al abrir el documento."
+msgstr "«Zeuden bezala» aukerak dokumentua irekitzean ikusten denera itzultzen du."
+
+#: app/ui/help_topics.py
 msgid "«Comparar» te enseña qué ha cambiado entre dos versiones de un documento."
 msgstr "«Konparatu» aukerak dokumentu baten bi bertsioen artean zer aldatu den erakusten dizu."
 
@@ -16776,6 +16897,10 @@ msgstr "PDF baten testua Word bat balitz bezala aldatu nahi duzu? «Editatu test
 msgid "¿Quieres guardar los cambios de «{0}»?"
 msgstr "«{0}» dokumentuaren aldaketak gorde nahi dituzu?"
 
+#: app/ui/help_topics.py
+msgid "¿Quieres que el documento se abra siempre así, también en otros programas? Pulsa «Que se abra así» y guarda."
+msgstr "Dokumentua beti horrela irekitzea nahi duzu, baita beste programetan ere? Sakatu «Horrela ireki dadila» eta gorde."
+
 #: app/ui/main_window.py
 msgid "¿Quitar tu firma guardada? Los documentos ya firmados no cambian."
 msgstr "Gordetako sinadura kendu? Dagoeneko sinatutako dokumentuak ez dira aldatzen."
@@ -16827,6 +16952,10 @@ msgstr "Liburu bat irekita eskaneatuta? «Zatitu orrialde bikoitzak» aukerak or
 #: app/ui/help_topics.py
 msgid "¿Un PDF largo sin índice? Selecciona cada título, pulsa «Añadir apartado» y le haces uno."
 msgstr "Aurkibiderik gabeko PDF luze bat? Hautatu izenburu bakoitza, sakatu «Gehitu atala» eta egin aurkibidea."
+
+#: app/ui/help_topics.py
+msgid "¿Un plano con demasiadas cosas a la vez? En «Capas» puedes ocultar las que no necesites, sin cambiar el archivo."
+msgstr "Gauza gehiegi dituen planoa? «Geruzak» atalean behar ez dituzunak ezkuta ditzakezu, fitxategia aldatu gabe."
 
 #: app/ui/help_topics.py
 msgid "¿Un plano o un cartel y solo tienes impresora de A4? «Imprimir en póster» lo saca en varias hojas para pegarlas."

@@ -275,6 +275,7 @@ def command_from_dict(data: dict) -> Command:
     import app.core.foreign  # noqa: F401
     import app.core.form_design  # noqa: F401
     import app.core.forms  # noqa: F401
+    import app.core.layers  # noqa: F401
     import app.core.margins  # noqa: F401
     import app.core.measures  # noqa: F401
     import app.core.notes  # noqa: F401

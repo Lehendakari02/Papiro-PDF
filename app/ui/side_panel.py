@@ -29,6 +29,7 @@ from app.core.outline import OutlineEntry
 from app.core.render_service import RenderedPage
 from app.ui import icons
 from app.ui.annotation_panel import AnnotationPanel
+from app.ui.layer_panel import LayerPanel
 from app.ui.measure_panel import MeasurePanel
 from app.ui.measure_tool import MEASURE_TOOL
 from app.ui.pdf_view import PdfView
@@ -47,6 +48,7 @@ class Tab(Enum):
     OUTLINE = "indice"
     ANNOTATIONS = "anotaciones"
     MEASURES = "medidas"
+    LAYERS = "capas"  # only in documents that have them
 
     @classmethod
     def from_setting(cls, value: object) -> "Tab | None":
@@ -733,6 +735,7 @@ class SidePanel(QWidget):
         self.outline = OutlineTree(view)
         self.annotations = AnnotationPanel(view)
         self.measures = MeasurePanel(view)
+        self.layers = LayerPanel(view)
         self.no_outline = QLabel(
             self.tr(
                 "Este documento no trae índice.\n\n"
@@ -755,6 +758,7 @@ class SidePanel(QWidget):
             Tab.OUTLINE: self.tr("Índice"),
             Tab.ANNOTATIONS: self.tr("Anotaciones"),
             Tab.MEASURES: self.tr("Medidas"),
+            Tab.LAYERS: self.tr("Capas"),
         }
         for tab, name in names.items():
             button = QToolButton()
@@ -763,7 +767,6 @@ class SidePanel(QWidget):
             button.setCheckable(True)
             button.setMinimumHeight(36)
             button.clicked.connect(lambda _checked=False, t=tab: self.set_tab(t))
-            button.setMinimumWidth(button.sizeHint().width())  # never cut short
             group.addButton(button)
             self._tab_rows[0].addWidget(button)
             self.tab_buttons[tab] = button
@@ -785,6 +788,7 @@ class SidePanel(QWidget):
         self.stack.addWidget(self.no_outline)
         self.stack.addWidget(self.annotations)
         self.stack.addWidget(self.measures)
+        self.stack.addWidget(self.layers)
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(8, 10, 8, 0)
@@ -815,6 +819,8 @@ class SidePanel(QWidget):
         view.markup_tool_changed.connect(lambda _tool: self._show_measures_tab())
         view.annotations_listed.connect(lambda _entries: self._show_measures_tab())
         view.notes_changed.connect(lambda _page: self._show_measures_tab())
+        view.layers_changed.connect(self._layers_changed)
+        self._layers_changed()
         self.set_tab(Tab.THUMBNAILS)
 
     @property
@@ -831,6 +837,8 @@ class SidePanel(QWidget):
             self.stack.setCurrentWidget(self.annotations)
         elif tab is Tab.MEASURES:
             self.stack.setCurrentWidget(self.measures)
+        elif tab is Tab.LAYERS:
+            self.stack.setCurrentWidget(self.layers)
         else:
             has_outline = self.outline.topLevelItemCount() > 0
             self.stack.setCurrentWidget(self.outline if has_outline else self.no_outline)
@@ -859,7 +867,7 @@ class SidePanel(QWidget):
         if two_rows == self._two_rows:
             return
         self._two_rows = two_rows
-        for place, tab in enumerate((Tab.ANNOTATIONS, Tab.MEASURES)):
+        for place, tab in enumerate((Tab.ANNOTATIONS, Tab.MEASURES, Tab.LAYERS)):
             button = self.tab_buttons[tab]
             self._tab_rows[0 if two_rows else 1].removeWidget(button)
             if two_rows:
@@ -878,6 +886,25 @@ class SidePanel(QWidget):
         self.annotations.document_changed()
         self.measures.document_changed()
         self._show_measures_tab()
+
+    def showEvent(self, event) -> None:  # noqa: N802 (Qt name)
+        super().showEvent(event)
+        self._fit_tabs()
+
+    def _fit_tabs(self) -> None:
+        """No name cut short: those that do not fit go in a second row."""
+        for button in self.tab_buttons.values():
+            button.ensurePolished()  # as wide as with its own letter
+            button.setMinimumWidth(button.sizeHint().width())
+        self._share_out_tabs()
+
+    def _layers_changed(self) -> None:
+        """«Capas» is there only for the documents with layers."""
+        some = bool(self.view.layers)
+        self.tab_buttons[Tab.LAYERS].setVisible(some)
+        self._fit_tabs()
+        if not some and self._tab is Tab.LAYERS:
+            self.set_tab(Tab.THUMBNAILS)
 
     def _outline_changed(self, fresh: bool = False) -> None:
         self.outline.rebuild(self.view.outline, fresh)

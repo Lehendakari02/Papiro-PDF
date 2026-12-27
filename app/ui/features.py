@@ -265,6 +265,13 @@ FEATURES: list[Feature] = [
     _f("outline", READ, "Índice", "Ver los apartados del documento y saltar a ellos", "esquema"),
     _f("thumbnails", READ, "Miniaturas", "Ver todas las páginas en pequeño", "páginas vista"),
     _f(
+        "layers",
+        READ,
+        "Capas",
+        "Ver u ocultar las capas de un plano o un mapa (instalaciones, muebles, cotas…)",
+        "capa ocultar mostrar activar desactivar plano mapa autocad cad nivel ocg",
+    ),
+    _f(
         "save",
         READ,
         "Guardar",
@@ -971,6 +978,7 @@ IN_MENU = {
     "squiggly": "underline",
     "callout": "text_box",
     "measure": "shapes",
+    "layers": "thumbnails",
     "print_poster": "print",
     "edit_images": "edit_text",
     "edit_shapes": "edit_text",

@@ -32,7 +32,15 @@ SERIES = "series"
 SPLIT_SIZE = "split_size"
 
 
-def run(what: str, path: str, password: str | None, target: str, extra: str | None, progress=None):
+def run(
+    what: str,
+    path: str,
+    password: str | None,
+    target: str,
+    extra: str | None,
+    progress=None,
+    layers: tuple = (),
+):
     """Do the work here, in this process. Returns the message the window gets:
     ("done", target, before, after), ("not_smaller", before, after),
     ("prepared", Report), ("cleaned", clean_copy.Report), ("series", Report),
@@ -43,7 +51,7 @@ def run(what: str, path: str, password: str | None, target: str, extra: str | No
     from app.core.prepare_send import DynamicXfa, Options, prepare
     from app.core.protection import protect, restrict, unprotect
 
-    source = Source(Path(path), password)
+    source = Source(Path(path), password, layers)
     if what == COMPARE:
         return _compare(source, Source(Path(target), extra))
     before = Path(path).stat().st_size if Path(path).exists() else 0
@@ -112,13 +120,13 @@ def _compare(old, new) -> tuple:
         return ("failed", f"{type(error).__name__}: {error}")
 
 
-def _main(connection, what, path, password, target, extra) -> None:
+def _main(connection, what, path, password, target, extra, layers=()) -> None:
     try:
 
         def progress(done: int, total: int) -> None:
             connection.send(("progress", done, total))
 
-        connection.send(run(what, path, password, target, extra, progress))
+        connection.send(run(what, path, password, target, extra, progress, layers))
     except (BrokenPipeError, EOFError, OSError):
         pass  # stopped from the other side
     finally:
@@ -136,12 +144,13 @@ class FileWork:
         password: str | None,
         target: Path,
         extra: str | None = None,
+        layers: tuple = (),
     ) -> None:
         context = multiprocessing.get_context("spawn")
         self._connection, sender = context.Pipe(duplex=False)
         self._process = context.Process(
             target=_main,
-            args=(sender, what, str(path), password, str(target), extra),
+            args=(sender, what, str(path), password, str(target), extra, tuple(layers)),
             daemon=True,
         )
         self._process.start()

@@ -50,6 +50,7 @@ class DocumentPage(QWidget):
         self.slowest_page = 0.0  # seconds, for the drawing figure of test builds
         self.mode = Mode.READ  # the work mode this document is used in
         self.last_seen = time.monotonic()  # when it was last on screen (sleeping tabs)
+        self.has_layers = False  # said when it was opened
         self.view = PdfView()
         self.search_panel = SearchPanel(self.view)
         self.search_panel.setMinimumWidth(SEARCH_PANEL_WIDTH)

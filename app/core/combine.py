@@ -16,6 +16,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from app.core.i18n import tr
+from app.core.layers import open_as
 from app.core.page_orders import copy_pages
 
 EVERY = "cada"  # cut every so many pages
@@ -47,6 +48,9 @@ class OverASource(CombineError):
 class Source:
     path: Path
     password: str | None = None
+    # The layers as they are being seen, if not as the document opens
+    # (``app.core.layers``): what comes out has what is seen.
+    layers: tuple = ()
 
 
 def _open(source: Source):
@@ -65,6 +69,9 @@ def _open(source: Source):
     if doc.page_count == 0:
         doc.close()
         raise CombineError(f"{source.path.name} has no pages")
+    if source.layers:
+        with suppress(Exception):  # never worth failing
+            open_as(doc, source.layers)
     return doc
 
 
