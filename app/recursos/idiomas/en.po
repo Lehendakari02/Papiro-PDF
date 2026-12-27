@@ -12153,6 +12153,10 @@ msgid "Prote&ger y enviar"
 msgstr "Protect an&d send"
 
 #: app/ui/features.py
+msgid "Proteger"
+msgstr "Protect"
+
+#: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "proteger clave cifrar quitar cambiar impedir imprimir copiar permisos restringir"
 msgstr "protect key encrypt remove change prevent print copy permissions restrict"
@@ -15067,6 +15071,10 @@ msgstr "Redacting…"
 #: app/ui/main_window.py
 msgid "Tapar datos"
 msgstr "Redact"
+
+#: app/ui/features.py
+msgid "Tapar datos, poner contraseña y preparar el documento para enviarlo"
+msgstr "Cover data, set a password and prepare the document to send it"
 
 #: app/ui/everyday.py
 msgid "tapar dni; tachar dni; tachar datos; borrar datos; ocultar datos; ocultar texto; tapar texto; tapar nombre; poner negro; censurar pdf; típex; blanquear; anonimizar; protección de datos"

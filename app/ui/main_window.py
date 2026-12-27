@@ -370,7 +370,7 @@ MODES_OF_TOOLS = {
     PARAGRAPH_TOOL: (Mode.ORGANIZE,),
     IMAGE_TOOL: (Mode.ORGANIZE,),
     RULES_TOOL: (Mode.ORGANIZE,),
-    REDACT_TOOL: (Mode.ORGANIZE,),
+    REDACT_TOOL: (Mode.FILL_SIGN, Mode.ORGANIZE),
 }
 WINDOW_SETTING = "ventana"  # size, place and maximized, as Qt keeps them
 
@@ -1345,6 +1345,9 @@ class MainWindow(QMainWindow):
                 later.menu == feature.menu for later in in_mode[index + 1 :]
             ):
                 items.append(feature.menu)
+        hosts = {feature.menu for feature in FEATURES}
+        # The menus of functions that have their button in another mode.
+        items += [one.id for one in GROUPS.values() if one.mode is mode and one.id not in hosts]
         return items
 
     def _build_group_actions(self) -> None:

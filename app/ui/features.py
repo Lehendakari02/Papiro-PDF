@@ -953,6 +953,15 @@ GROUPS = {
             "more_tools",
         ),
         Group(
+            "protect",
+            FILL,
+            QT_TRANSLATE_NOOP("Features", "Proteger"),
+            QT_TRANSLATE_NOOP(
+                "Features", "Tapar datos, poner contraseña y preparar el documento para enviarlo"
+            ),
+            "password",
+        ),
+        Group(
             "convert",
             ORGANIZE,
             QT_TRANSLATE_NOOP("Features", "Convertir"),
@@ -982,6 +991,11 @@ ALSO_IN_MENU = {
     "word_count": "more_study",
     "measure": "more_study",
     "ocr": "convert",
+    # Whoever fills and signs a document is often about to send it.
+    "redact": "protect",
+    "find_data": "protect",
+    "password": "protect",
+    "prepare_send": "protect",
 }
 
 # Always in sight, in every mode, at the side of «Menú» (audit V.18): whoever

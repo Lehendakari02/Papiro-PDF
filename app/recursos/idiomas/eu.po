@@ -12153,6 +12153,10 @@ msgid "Prote&ger y enviar"
 msgstr "Ba&bestu eta bidali"
 
 #: app/ui/features.py
+msgid "Proteger"
+msgstr "Babestu"
+
+#: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "proteger clave cifrar quitar cambiar impedir imprimir copiar permisos restringir"
 msgstr "babestu gako zifratu kendu aldatu eragotzi inprimatu kopiatu baimenak mugatu"
@@ -15067,6 +15071,10 @@ msgstr "Estaltzen…"
 #: app/ui/main_window.py
 msgid "Tapar datos"
 msgstr "Estali datuak"
+
+#: app/ui/features.py
+msgid "Tapar datos, poner contraseña y preparar el documento para enviarlo"
+msgstr "Datuak estali, pasahitza jarri eta dokumentua bidaltzeko prestatu"
 
 #: app/ui/everyday.py
 msgid "tapar dni; tachar dni; tachar datos; borrar datos; ocultar datos; ocultar texto; tapar texto; tapar nombre; poner negro; censurar pdf; típex; blanquear; anonimizar; protección de datos"
