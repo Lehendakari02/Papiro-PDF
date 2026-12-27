@@ -3,13 +3,14 @@
 The four modes are always in sight. When there is no room for everything (a
 small window, a large interface, a language with long words) the rest gives
 way first: the search box, the words of the finder of functions and, last,
-the drawings of the modes.
+the drawings of the modes and more of the search box.
 """
 
 from PySide6.QtCore import QSize
 from PySide6.QtWidgets import QHBoxLayout, QLineEdit, QPushButton, QTabBar, QWidget
 
 FEWEST = 120  # what the modes can be left with: then they slide with arrows
+NARROWEST_SEARCH = 56  # its magnifying glass and a few letters
 
 
 class ModeBar(QWidget):
@@ -18,14 +19,14 @@ class ModeBar(QWidget):
         self._tabs, self._search, self._finder = tabs, search, finder
         self._words = finder.text()
         self._icons = tabs.iconSize()
-        self._level = 0
+        self._search_width = search.minimumWidth()
         self.row = QHBoxLayout(self)
 
     def _show(self, level: int) -> None:
-        self._level = level
         name = self._words.split("   ")[0]  # without its keys
-        self._finder.setText((self._words, name, "", "")[level])
-        self._tabs.setIconSize(QSize(0, 0) if level == 3 else self._icons)
+        self._finder.setText((self._words, name, "", "", "")[level])
+        self._tabs.setIconSize(QSize(0, 0) if level >= 3 else self._icons)
+        self._search.setMinimumWidth(NARROWEST_SEARCH if level == 4 else self._search_width)
 
     def _needed(self) -> int:
         """The width with the search box at its smallest and everything else whole."""
@@ -42,7 +43,7 @@ class ModeBar(QWidget):
 
     def arrange(self) -> None:
         self._tabs.setMinimumWidth(0)
-        for level in range(4):
+        for level in range(5):
             self._show(level)
             if self._needed() <= self.width():
                 self._tabs.setMinimumWidth(self._tabs.sizeHint().width())
