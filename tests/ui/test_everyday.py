@@ -51,7 +51,7 @@ def test_the_first_answer_is_the_right_one(query, wanted):
     assert help_topics.search_topics(query)[0].id == wanted
 
 
-@pytest.mark.parametrize("query", ["medir", "código qr", "¿?", "firmar zzz"])
+@pytest.mark.parametrize("query", ["código qr", "¿?", "firmar zzz"])
 def test_what_the_program_does_not_do_finds_nothing(query):
     assert found(query) == []
 

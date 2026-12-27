@@ -31,7 +31,7 @@ from app.core.annotation_list import (
     same_color,
 )
 from app.core.commands import HIGHLIGHT, SQUIGGLY, STRIKEOUT, UNDERLINE
-from app.core.drawing import INK, PICTURE, SHAPES
+from app.core.drawing import INK, MEASURES, PICTURE, SHAPES
 from app.core.notes import NOTE, TEXT_BOX
 from app.ui import color_naming
 from app.ui.color_menu import ColorMenu, Swatch
@@ -223,6 +223,8 @@ class AnnotationPanel(QWidget):
         }
         if kind in names:
             return names[kind]
+        if kind in MEASURES:
+            return self.tr("Medida")
         return self.tr("Forma") if kind in SHAPES else self.tr("Anotación")
 
     def _fill(self) -> None:

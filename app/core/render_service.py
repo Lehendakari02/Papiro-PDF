@@ -46,6 +46,7 @@ from app.core.doc_links import page_doc_links
 from app.core.drawing import PageDrawing, page_drawings
 from app.core.forms import page_fields
 from app.core.journal import write_seal
+from app.core.measures import page_scales
 from app.core.notes import PageNote, box_marks_for_selection, page_notes
 from app.core.ocr import looks_recognised, looks_scanned, page_picture
 from app.core.outline import OutlineEntry, read_outline
@@ -55,6 +56,7 @@ from app.core.page_orders import kept_pages
 from app.core.page_shapes import page_shapes
 from app.core.personal_data import page_data
 from app.core.places import Place, PlaceSearch, Wanted
+from app.core.plan_lines import PlanLines, plan_lines
 from app.core.properties import read_properties
 from app.core.saving import FAILED as SAVE_FAILED
 from app.core.saving import SaveError, put_in_place, write_copy
@@ -741,7 +743,13 @@ def _serve(connection: Connection) -> None:
                         fields = page_fields(doc, page_index)
                     except Exception:
                         fields = []
-                    connection.send(("notes", token, page_index, found, drawn, linked, fields))
+                    try:
+                        scales = page_scales(doc, page_index)
+                    except Exception:
+                        scales = []
+                    connection.send(
+                        ("notes", token, page_index, found, drawn, linked, fields, scales)
+                    )
             elif kind == "fields":
                 _, fields_token = message
                 if fields_token == token and doc is not None:
@@ -776,6 +784,14 @@ def _serve(connection: Connection) -> None:
                     except Exception:
                         found = []
                     connection.send(("page_images", token, ask_id, (number, found)))
+            elif kind == "plan_lines":
+                _, ask_token, number = message
+                if ask_token == token and doc is not None:
+                    try:
+                        lines = plan_lines(doc, number)
+                    except Exception:
+                        lines = PlanLines()
+                    connection.send(("plan_lines", token, number, lines))
             elif kind == "page_shapes":
                 _, ask_token, ask_id, number = message
                 if ask_token == token and doc is not None:
@@ -1111,6 +1127,8 @@ class RenderService:
         on_form_data: Callable[[int, object], None] | None = None,
         on_page_images: Callable[[int, object], None] | None = None,
         on_page_shapes: Callable[[int, object], None] | None = None,
+        on_plan_lines: Callable[[int, object], None] | None = None,
+        on_scales: Callable[[int, object], None] | None = None,
         on_form_design: Callable[[int, object], None] | None = None,
         on_page_paragraphs: Callable[[int, object], None] | None = None,
         on_font_families: Callable[[object], None] | None = None,
@@ -1123,6 +1141,8 @@ class RenderService:
         self._picture_id = 0
         self._on_page_images = on_page_images or (lambda ask_id, found: None)
         self._on_page_shapes = on_page_shapes or (lambda ask_id, found: None)
+        self._on_plan_lines = on_plan_lines or (lambda page, found: None)
+        self._on_scales = on_scales or (lambda page, found: None)
         self._images_id = 0
         self._shapes_id = 0
         self._on_page_paragraphs = on_page_paragraphs or (lambda ask_id, found: None)
@@ -1434,6 +1454,16 @@ class RenderService:
                 self._reopen()
             self._send(("page_images", self._token, self._images_id, int(page)))
             return self._images_id
+
+    def ask_plan_lines(self, page: int) -> None:
+        """Ask for the lines of a page, to measure along them
+        (``app.core.plan_lines``): they arrive in ``on_plan_lines``."""
+        with self._lock:
+            if self._path is None:
+                return
+            if self._ensure_started():
+                self._reopen()
+            self._send(("plan_lines", self._token, int(page)))
 
     def ask_page_shapes(self, page: int) -> int:
         """Ask for the lines and boxes a page draws (``app.core.page_shapes``):
@@ -1911,6 +1941,8 @@ class RenderService:
                 self._tell(self._on_page_copy, message[2], message[3])
             elif kind == "page_images":
                 self._tell(self._on_page_images, message[2], message[3])
+            elif kind == "plan_lines":
+                self._tell(self._on_plan_lines, message[2], message[3])
             elif kind == "page_shapes":
                 self._tell(self._on_page_shapes, message[2], message[3])
             elif kind == "page_paragraphs":
@@ -1932,6 +1964,8 @@ class RenderService:
                     self._tell(self._on_links, message[2], message[5])
                 if len(message) > 6:
                     self._tell(self._on_fields, message[2], message[6])
+                if len(message) > 7:
+                    self._tell(self._on_scales, message[2], message[7])
                 self._tell(self._on_drawings, message[2], message[4])
                 self._tell(self._on_notes, message[2], message[3])
             elif kind == "page_failed":

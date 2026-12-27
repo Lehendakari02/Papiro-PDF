@@ -15,10 +15,11 @@ before, written as the PDF wrote it, so Deshacer puts back exactly that.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from app.core.commands import CommandError, register_reader
 from app.core.crop import shown_box
+from app.core.measures import grow_page, page_scales, viewports_written
 
 SLACK = 3.0  # points: a page this close to the size asked is left as it is
 PAGE_KEYS = ("Contents", "MediaBox", "CropBox", "TrimBox", "BleedBox", "ArtBox")
@@ -110,6 +111,7 @@ def planned(doc, pages: list[int], size: tuple[float, float]) -> list[PageBefore
         if abs(shown[0] - wanted[0]) <= SLACK and abs(shown[1] - wanted[1]) <= SLACK:
             continue
         keys = tuple((key, _key_before(doc, page, key)) for key in PAGE_KEYS)
+        keys += (("VP", viewports_written(doc, page)),)  # the scale of a plan
         change = _scale_for(shown_box(doc, page), page.rotation, wanted)[:3]
         annots = []
         for annot_xref in _annot_xrefs(doc, page):
@@ -119,6 +121,14 @@ def planned(doc, pages: list[int], size: tuple[float, float]) -> list[PageBefore
                     annots.append((annot_xref, key, value))
         found.append(PageBefore(number, keys, tuple(annots), shown, wanted, change))
     return found
+
+
+def _resized_rect(rect, before: tuple[float, float], after: tuple[float, float]):
+    """Where a part of a page is once the page is another size, as shown."""
+    grown = min(after[0] / before[0], after[1] / before[1])
+    left, top = (after[0] - before[0] * grown) / 2, (after[1] - before[1] * grown) / 2
+    x0, y0, x1, y1 = rect
+    return (x0 * grown + left, y0 * grown + top, x1 * grown + left, y1 * grown + top)
 
 
 def _alike(one: str, other: str) -> bool:
@@ -193,6 +203,7 @@ class ResizePages:
     def _resize(self, doc, before: PageBefore) -> None:
         page = doc[before.page]
         box = shown_box(doc, page)
+        scales = page_scales(doc, before.page)
         scale, shift_x, shift_y, width, height = _scale_for(box, page.rotation, before.shown_after)
         parts = [f"{xref} 0 R" for xref in page.get_contents()]
         # Only what was shown (the crop box) is drawn, smaller or bigger.
@@ -215,6 +226,11 @@ class ResizePages:
                 kind, raw = doc.xref_get_key(annot_xref, key)
                 if kind != "null":
                     doc.xref_set_key(annot_xref, key, _moved(raw, key, scale, shift_x, shift_y))
+        turned = [
+            replace(one, rect=_resized_rect(one.rect, before.shown_before, before.shown_after))
+            for one in scales
+        ]
+        grow_page(doc, doc[before.page], scale, turned)
 
     def undo(self, doc) -> list[int]:
         for before in self.befores:
@@ -256,6 +272,8 @@ class ResizePages:
                 if raw is None or not _alike(_moved(raw, key, *before.change), now):
                     raw = _moved_back(now, key, before.change)
                 doc.xref_set_key(xref, key, raw)
+        viewports = dict(before.keys).get("VP", "null")
+        grow_page(doc, doc[before.page], 1 / before.change[0], (), viewports)
 
     def to_dict(self) -> dict:
         return {

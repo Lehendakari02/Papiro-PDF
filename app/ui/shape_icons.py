@@ -27,6 +27,10 @@ def _head(start: QPointF, end: QPointF) -> QPolygonF:
 PATHS = {
     drawing.POLYLINE: ((3, 17), (8, 7), (14, 16), (21, 6)),
     drawing.POLYGON: ((4, 9), (12, 4), (20.5, 10), (17, 20), (6.5, 19)),
+    # What is measured on a plan: a line with its ends, the walls, the floor.
+    drawing.DISTANCE: ((3, 12), (21, 12)),
+    drawing.PERIMETER: ((4, 18), (4, 5), (20, 5), (20, 18), (12, 18)),
+    drawing.AREA: ((4, 5), (20, 5), (20, 19), (11, 19), (11, 12), (4, 12)),
 }
 
 
@@ -63,9 +67,16 @@ def shape_icon(kind: str) -> QIcon:
             _cloud(painter)
         elif kind in PATHS:
             shown = QPolygonF([QPointF(x, y) for x, y in PATHS[kind]])
-            draw = painter.drawPolygon if kind == drawing.POLYGON else painter.drawPolyline
+            draw = painter.drawPolygon if kind in drawing.CLOSED_PATHS else painter.drawPolyline
+            if kind == drawing.AREA:
+                tint = QColor(theme.colours().text)
+                tint.setAlpha(60)
+                painter.setBrush(tint)
+            elif kind == drawing.DISTANCE:
+                for x in (3, 21):
+                    painter.drawLine(QPointF(x, 7), QPointF(x, 17))
             draw(shown)
-        if kind in drawing.PATH_SHAPES:
+        if kind in (*drawing.PATH_SHAPES, *drawing.MEASURES):
             painter.end()
             icon.addPixmap(pixmap)
             continue

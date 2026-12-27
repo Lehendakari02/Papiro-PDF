@@ -142,6 +142,11 @@ REQUESTS = {
         "poner recuadro; hacer una línea; dibujar una nube; rodear con una nube; "
         "dibujar un polígono; línea con esquinas",
     ),
+    "measure": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "cuánto mide una pared; medir un plano; calcular metros cuadrados; medir una habitación; "
+        "poner la escala; sacar los metros de una obra; medir un terreno; sumar superficies",
+    ),
     "eraser": QT_TRANSLATE_NOOP(
         "Everyday",
         "borrar subrayado; quitar subrayado; quitar resaltado; borrar nota; borrar anotaciones; "

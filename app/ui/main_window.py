@@ -115,6 +115,7 @@ from app.core import (
     word_export,
     xfa,
 )
+from app.core.annotation_list import Entry
 from app.core.commands import (
     HIGHLIGHT,
     MARKUP_KINDS,
@@ -122,6 +123,7 @@ from app.core.commands import (
     STRIKEOUT,
     UNDERLINE,
     CommandError,
+    Together,
 )
 from app.core.compare import Comparison
 from app.core.conversations import AUTHOR_SETTING
@@ -132,11 +134,13 @@ from app.core.drawing import (
     BOX,
     BRACE,
     CLOUD,
+    DISTANCE,
     DOUBLE_ARROW,
     DRAW,
     ELBOW,
     ERASER,
     LINE,
+    MEASURES,
     OVAL,
     PATH_SHAPES,
     POLYGON,
@@ -162,9 +166,12 @@ from app.core.marker_styles import (
     STYLED_KINDS,
     TEXT_SIZES,
     MarkerStyles,
+    from_hex,
+    to_hex,
 )
+from app.core.measures import MEASURE_COLOR, AddMeasure, tidy_title
 from app.core.my_data import MyData, Profiles, choice_for
-from app.core.notes import CALLOUT, MONO, NOTE, SANS, SERIF, TEXT_BOX
+from app.core.notes import CALLOUT, MONO, NOTE, SANS, SERIF, TEXT_BOX, Remove, Replace
 from app.core.ocr import OcrError
 from app.core.ocr_cache import FOLDER_NAME as OCR_CACHE_FOLDER
 from app.core.ocr_cache import OcrCache
@@ -230,6 +237,7 @@ from app.ui.many_files_dialog import ManyFilesDialog, ManyFilesResult
 from app.ui.margin_dialog import MarginChoice, MarginDialog
 from app.ui.margin_dialog import remember as remember_margin
 from app.ui.margin_dialog import remembered as remembered_margin
+from app.ui.measure_tool import MAX_TIMES, MEASURE_TOOL, MIN_TIMES, Asked
 from app.ui.my_data_dialog import MyDataDialog, datum_names, profile_title
 from app.ui.organize_dialogs import (
     DEFAULT_PART_MB,
@@ -274,6 +282,7 @@ from app.ui.properties_dialog import PropertiesDialog
 from app.ui.read_aloud import ReadAloudBar
 from app.ui.recognize_again_dialog import RecognizeAgainDialog
 from app.ui.recovery_dialog import RecoveryDialog
+from app.ui.scale_dialog import ScaleChoice, ScaleDialog
 from app.ui.scan_dialog import FOLDER_SETTING as SCAN_FOLDER_SETTING
 from app.ui.scan_dialog import ScanDialog
 from app.ui.search_panel import SearchPanel
@@ -366,6 +375,8 @@ TOP_SEARCH_MIN_WIDTH = 200  # in a narrow window it gives up some width first
 SIDE_PANEL_SETTING = "panel_lateral"  # "", "miniaturas", "indice" or "anotaciones"
 SUMMARY_FORMAT_SETTING = "resumen/formato"  # "pdf" or "docx": the last one chosen
 TWO_PAGES_SETTING = "vista/dos_paginas"  # {"on", "cover"}: how the last change left it
+MEASURE_SCALE_SETTING = "medir/escala"  # what the scale dialog offers: the last one given
+MEASURE_SETTING = "medir/como"  # what was measured last, and how: kind, colour, scale…
 SHEET_SETTING = "hoja_nueva"  # the kind of sheet Insertar hoja puts: the last one chosen
 
 
@@ -840,6 +851,7 @@ class MainWindow(QMainWindow):
             "create_form": self.create_form,
             "draw": lambda: self.use_writing_tool(DRAW),
             "shapes": lambda: self.use_writing_tool(SHAPE_TOOL),
+            "measure": lambda: self.measure(),
             "eraser": lambda: self.use_writing_tool(ERASER),
             "hide_annotations": self.toggle_annotations,
             "two_pages": self.toggle_two_pages,
@@ -4105,6 +4117,8 @@ class MainWindow(QMainWindow):
         self.favourites = Favourites.from_setting(self.settings.get(FAVOURITES_SETTING))
         # For the tests: what the question for a name answers (None: cancelled).
         self.ask_favourite_name = self._ask_favourite_name
+        self.ask_measure_name = self._ask_measure_name
+        self.run_scale_dialog = self._run_scale_dialog
         # For the tests: whether to take pages away, without showing the question.
         self.ask_delete_pages = self._ask_delete_pages
         bar = self.favourites_bar = FavouritesBar(self)
@@ -5222,6 +5236,146 @@ class MainWindow(QMainWindow):
             self.statusBar().showMessage(hints[kind], STATUS_MESSAGE_MS)
         self._refresh_edit_actions()
 
+    # ---- measuring on a plan ----------------------------------------------
+
+    def measure(self, kind: str = "") -> None:
+        """«Medir»: distances, perimeters and areas at the scale of the plan.
+
+        The panel «Medidas» opens beside it, with what to measure, the scale
+        and the list. Pressed again (with no kind said), it is put down.
+        """
+        view = self.pdf_view
+        if view.page_count == 0:
+            self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
+            self._refresh_edit_actions()
+            return
+        tool = view.measure_tool
+        again = view.markup_tool == MEASURE_TOOL and not tool.calibrating
+        if again and kind in ("", tool.kind):
+            view.set_markup_tool("")
+            self._refresh_edit_actions()
+            return
+        if kind:
+            tool.choose(kind)
+        view.clear_selection()
+        view.set_annotations_shown(True)
+        view.set_markup_tool(MEASURE_TOOL)
+        self.show_side_panel(Tab.MEASURES, remember=False)
+        view.setFocus()
+        self.statusBar().showMessage(self._measure_hint(), STATUS_MESSAGE_MS * 2)
+        self._refresh_edit_actions()
+
+    def _measure_hint(self) -> str:
+        tool = self.pdf_view.measure_tool
+        if tool.calibrating:
+            return self.tr("Un clic en cada extremo de algo que sepas cuánto mide (Esc: dejarlo).")
+        if tool.kind == DISTANCE:
+            return self.tr(
+                "Un clic en cada extremo (Mayús: recto; Ctrl: sin ajustarse a las líneas)."
+            )
+        return self.tr(
+            "Un clic en cada esquina y doble clic en la última (Mayús: recto; Esc: dejarlo)."
+        )
+
+    def ask_scale(self, asked: Asked | None = None) -> bool:
+        """Ask for the scale of the page: when it is needed to know what was
+        just measured (``asked``), or to change it. Returns whether it was given."""
+        view = self.pdf_view
+        if view.page_count == 0:
+            return False
+        page = asked.page if asked is not None else view.current_page
+        if not 0 <= page < view.page_count:
+            return False
+        tool = view.measure_tool
+        dialog = ScaleDialog(
+            view.page_size_of(page),
+            view.page_count,
+            asked.length if asked is not None else 0.0,
+            tool.scale_at(page),
+            self.settings.get(MEASURE_SCALE_SETTING),
+            has_measures=bool(self.side_panel.measures.entries),
+            known_first=asked is not None and not asked.keep,
+            parent=self,
+        )
+        choice = self.run_scale_dialog(dialog)
+        if choice is None:
+            if dialog.wants_to_measure:
+                tool.calibrate()
+                view.set_markup_tool(MEASURE_TOOL)
+                self.statusBar().showMessage(self._measure_hint(), STATUS_MESSAGE_MS * 3)
+                self._refresh_edit_actions()
+            return False
+        self.settings.set(MEASURE_SCALE_SETTING, dialog.to_setting())
+        pages = range(view.page_count) if choice.every_page else (page,)
+        tool.answer(asked, choice.scale, pages, choice.remeasure)
+        return True
+
+    @staticmethod
+    def _run_scale_dialog(dialog: ScaleDialog) -> ScaleChoice | None:
+        dialog.exec()
+        return dialog.choice
+
+    def name_measure(self, item) -> bool:
+        """Say what a measure is («Salón»): it is written with its number.
+        ``item``: the one on the page, or its entry in the list."""
+        order = item.order if isinstance(item, Entry) else self.pdf_view._order_of(item)
+        if not isinstance(order, AddMeasure):
+            self.statusBar().showMessage(
+                self.tr("Esa medida es de otro programa: aquí no se le puede cambiar el nombre."),
+                STATUS_MESSAGE_MS,
+            )
+            return False
+        title = self.ask_measure_name(order.title)
+        if title is None or tidy_title(title) == order.title:
+            return False
+        return self.pdf_view.do(Replace(order, replace(order, title=tidy_title(title))))
+
+    def _ask_measure_name(self, current: str) -> str | None:
+        name, accepted = QInputDialog.getText(
+            self,
+            self.tr("Nombre de la medida"),
+            self.tr("Qué es, por ejemplo «Salón» (vacío: sin nombre):"),
+            text=current,
+        )
+        return name if accepted else None
+
+    def _remove_measures(self, entries) -> None:
+        orders = tuple(Remove(entry.order) for entry in entries)
+        if orders:
+            self.pdf_view.do(orders[0] if len(orders) == 1 else Together(orders))
+
+    def _measuring_changed(self, view: PdfView) -> None:
+        """What is measured, its colour or its size was changed: the same in
+        every document, and the next time."""
+        tool = view.measure_tool
+        look = {
+            "kind": tool.kind,
+            "color": to_hex(tool.color),
+            "times": round(tool.times, 3),
+            "snap": tool.snapping,
+        }
+        usual = {"kind": DISTANCE, "color": to_hex(MEASURE_COLOR), "times": 1.0, "snap": True}
+        if self.settings.get(MEASURE_SETTING, usual) == look:
+            return
+        self.settings.set(MEASURE_SETTING, look)
+        for page in self.documents:
+            if page.view is not view:
+                self._give_measuring(page.view)
+
+    def _give_measuring(self, view: PdfView) -> None:
+        look = self.settings.get(MEASURE_SETTING)
+        if not isinstance(look, dict):
+            return
+        tool = view.measure_tool
+        if look.get("kind") in MEASURES:
+            tool.kind = look["kind"]
+        tool.color = from_hex(look.get("color")) or tool.color
+        times = look.get("times")
+        if isinstance(times, int | float) and not isinstance(times, bool):
+            tool.times = max(MIN_TIMES, min(MAX_TIMES, float(times)))
+        tool.snapping = look.get("snap") is not False
+        tool.changed.emit()
+
     def copy(self) -> None:
         """Copy the annotation that is picked or, without one, the selected text."""
         view = self.pdf_view
@@ -5418,6 +5572,7 @@ class MainWindow(QMainWindow):
             "thumbnails": panel_open and self.side_panel.tab is Tab.THUMBNAILS,
             "outline": panel_open and self.side_panel.tab is Tab.OUTLINE,
             "annotations": panel_open and self.side_panel.tab is Tab.ANNOTATIONS,
+            "measure": opened and view.markup_tool == MEASURE_TOOL,
             "reading_mode": self._paper is Paper.SEPIA,
             "translate": opened and not self.translate_panel.isHidden(),
             "read_aloud": opened and self.read_aloud_bar.is_open,
@@ -7071,6 +7226,20 @@ class MainWindow(QMainWindow):
             lambda off: self.settings.set(DATA_KINDS_SETTING, sorted(off))
         )
         page.side_panel.closed.connect(self.close_side_panel)
+        self._give_measuring(view)
+        view.measure_tool.scale_wanted.connect(self.ask_scale)
+        view.measure_tool.title_wanted.connect(self.name_measure)
+        view.measure_tool.told.connect(
+            lambda text: self.statusBar().showMessage(text, STATUS_MESSAGE_MS * 2)
+        )
+        view.measure_tool.changed.connect(lambda v=view: self._measuring_changed(v))
+        measured = page.side_panel.measures
+        measured.kind_wanted.connect(self.measure)
+        measured.scale_wanted.connect(lambda: self.ask_scale())
+        measured.title_wanted.connect(self.name_measure)
+        measured.remove_wanted.connect(self._remove_measures)
+        measured.snapping_wanted.connect(view.measure_tool.set_snapping)
+        measured.said.connect(lambda text: self.statusBar().showMessage(text, STATUS_MESSAGE_MS))
         page.side_panel.tab_changed.connect(self._side_tab_changed)
         page.side_panel.outline.said.connect(
             lambda text: self.statusBar().showMessage(text, STATUS_MESSAGE_MS)

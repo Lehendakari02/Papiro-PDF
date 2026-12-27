@@ -30,6 +30,10 @@ msgstr " (cannot be changed)"
 msgid " de {0}"
 msgstr " of {0}"
 
+#: app/ui/scale_dialog.py
+msgid " decimales"
+msgstr " decimals"
+
 #: app/ui/organize_dialogs.py
 msgid " páginas"
 msgstr " pages"
@@ -178,6 +182,10 @@ msgstr "&Replace it with another"
 msgid "&Cerrar pestaña"
 msgstr "&Close tab"
 
+#: app/ui/scale_dialog.py
+msgid "&con"
+msgstr "&with"
+
 #: app/ui/main_window.py
 msgid "&Copiar"
 msgstr "&Copy"
@@ -193,6 +201,10 @@ msgstr "&Create PDF"
 #: app/ui/page_marks_dialog.py
 msgid "&Cómo:"
 msgstr "&How:"
+
+#: app/ui/scale_dialog.py
+msgid "&Dar las medidas en"
+msgstr "&Give the measurements in"
 
 #: app/ui/main_window.py
 msgid "&Deshacer"
@@ -514,6 +526,10 @@ msgstr "Select &all"
 msgid "&Siguiente"
 msgstr "&Next"
 
+#: app/ui/scale_dialog.py
+msgid "&Sin escala: medir el papel, en centímetros"
+msgstr "&No scale: measure the paper, in centimetres"
+
 #: app/ui/organize_dialogs.py
 msgid "&Subir"
 msgstr "Move &up"
@@ -651,6 +667,10 @@ msgstr "1 changed"
 #: app/ui/recovery_dialog.py
 msgid "1 cambio"
 msgstr "1 change"
+
+#: app/ui/scale_dialog.py
+msgid "1 cm del papel son {0} {1}."
+msgstr "1 cm on paper is {0} {1}."
 
 #: app/ui/compare_window.py
 msgid "1 diferencia."
@@ -1230,6 +1250,10 @@ msgstr "Fit to width"
 msgid "Ajustar al papel (se ve la página entera)"
 msgstr "Fit to paper (the whole page is seen)"
 
+#: app/ui/measure_panel.py
+msgid "Ajustarse a las líneas del plano"
+msgstr "Stick to the lines of the plan"
+
 #: app/ui/settings_dialog.py
 msgid "Ajustes"
 msgstr "Settings"
@@ -1265,6 +1289,10 @@ msgstr "When you open a signed PDF, the bar at the bottom says so."
 #: app/ui/translate_panel.py
 msgid "Al cambiar de página, se traduce la nueva sin pulsar nada"
 msgstr "When you turn the page, the new one is translated without pressing anything"
+
+#: app/ui/help_topics.py
+msgid "Al cambiar la escala con «Escala…», las medidas ya puestas cambian con ella, y se puede poner la misma en todas las páginas."
+msgstr "When you change the scale with “Scale…”, the measurements already placed change with it, and you can set the same one on every page."
 
 #: app/ui/settings_dialog.py
 msgid "Al cerrar con cambios sin guardar"
@@ -1978,6 +2006,10 @@ msgstr "Add, rename, order and remove sections of the PDF's contents, or make th
 msgid "Aún no has copiado páginas: elige «Copiar páginas» en el documento del que las quieres coger."
 msgstr "You have not copied pages yet: choose “Copy pages” in the document you want to take them from."
 
+#: app/ui/measure_panel.py
+msgid "Aún no has medido nada.\n\nElige qué medir y haz clic en el plano, de esquina a esquina. La primera vez te pide la escala. Aquí saldrá cada medida, y lo que suman."
+msgstr "You have not measured anything yet.\n\nChoose what to measure and click on the plan, from corner to corner. The first time it asks you for the scale. Each measurement will appear here, and their total."
+
 #: app/ui/annotation_panel.py
 msgid "Aún no hay nada subrayado ni anotado en este documento.\n\nLo que subrayes, escribas o dibujes aparecerá aquí, en orden."
 msgstr "Nothing is underlined or annotated in this document yet.\n\nWhat you underline, write or draw will appear here, in order."
@@ -2032,6 +2064,7 @@ msgid "Borrador"
 msgstr "Eraser"
 
 #: app/ui/conversation_panel.py
+#: app/ui/measure_panel.py
 #: app/ui/note_panel.py
 #: app/ui/picked_bar.py
 #: app/ui/shape_tool.py
@@ -2077,6 +2110,10 @@ msgstr "Delete the picture"
 #: app/ui/pdf_view.py
 msgid "Borrar la marca"
 msgstr "Delete the mark"
+
+#: app/ui/pdf_view.py
+msgid "Borrar la medida"
+msgstr "Delete the measurement"
 
 #: app/ui/conversation_panel.py
 #: app/ui/pdf_view.py
@@ -2322,8 +2359,16 @@ msgid "Cada imagen es una hoja A4 con la foto entera."
 msgstr "Each image is an A4 sheet with the whole photo."
 
 #: app/ui/help_topics.py
+msgid "Cada medida queda en la página con su número, y en el panel con lo que suman todas."
+msgstr "Each measurement stays on the page with its number, and in the panel with the total of them all."
+
+#: app/ui/help_topics.py
 msgid "Cada PDF se abre en su pestaña. Un clic en una pestaña la pone delante."
 msgstr "Each PDF opens in its tab. A click on a tab brings it to the front."
+
+#: app/ui/measure_panel.py
+msgid "Cada punto va solo a la esquina o a la línea más cercana. Con Ctrl pulsado, no"
+msgstr "Each point goes by itself to the nearest corner or line. Not while Ctrl is held down"
 
 #: app/ui/organize_dialogs.py
 msgid "Cada página del PDF &empieza una página de Word"
@@ -2518,6 +2563,10 @@ msgstr "Rename…"
 #: app/ui/everyday.py
 msgid "cambiar tamaño de página; pasar a a4; a3 a a4; cambiar tamaño del papel"
 msgstr "change page size; make it a4; a3 to a4; change paper size; letter to a4"
+
+#: app/ui/scale_dialog.py
+msgid "Cambiar también las medidas &ya puestas"
+msgstr "Also change the measurements &already placed"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -2722,6 +2771,10 @@ msgstr "Centred"
 msgid "Centrar"
 msgstr "Centre"
 
+#: app/ui/scale_dialog.py
+msgid "centímetros (cm)"
+msgstr "centimetres (cm)"
+
 #: app/ui/about_dialog.py
 #: app/ui/attachments_dialog.py
 #: app/ui/compare_window.py
@@ -2818,6 +2871,10 @@ msgstr "Light"
 #: app/ui/help_topics.py
 msgid "Clic derecho en una pestaña: cerrar las demás o las de la derecha, abrir su carpeta o copiar la ruta del archivo."
 msgstr "Right-click a tab: close the others or those to its right, open its folder or copy the path of the file."
+
+#: app/ui/measure_panel.py
+msgid "Clic: ir a ella. Doble clic: ponerle nombre"
+msgstr "Click: go to it. Double click: give it a name"
 
 #: app/ui/page_marks_dialog.py
 msgid "Co&lor:"
@@ -3208,6 +3265,14 @@ msgstr "Count words"
 msgid "Contar palabras…"
 msgstr "Count words…"
 
+#: app/ui/measure_panel.py
+msgid "Contorno"
+msgstr "Outline"
+
+#: app/ui/measure_panel.py
+msgid "contorno {0}"
+msgstr "outline {0}"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
@@ -3359,6 +3424,10 @@ msgstr "Copy the address"
 #: app/ui/pdf_view.py
 msgid "Copiar la imagen"
 msgstr "Copy the picture"
+
+#: app/ui/measure_panel.py
+msgid "Copiar la lista"
+msgstr "Copy the list"
 
 #: app/ui/many_files_dialog.py
 msgid "Copiar la numeración"
@@ -3609,6 +3678,10 @@ msgstr "How many are kept is chosen in Settings → Saving."
 msgid "Cuánto comprimir"
 msgstr "How much to compress"
 
+#: app/ui/everyday.py
+msgid "cuánto mide una pared; medir un plano; calcular metros cuadrados; medir una habitación; poner la escala; sacar los metros de una obra; medir un terreno; sumar superficies"
+msgstr "how long is a wall; measure a plan; work out square metres; measure a room; set the scale; measure a building job; measure a plot of land; add up areas"
+
 #: app/ui/color_menu.py
 msgid "Cuánto tapa el color: a la izquierda, más transparente"
 msgstr "How much the colour covers: to the left, more transparent"
@@ -3771,6 +3844,10 @@ msgstr "From:"
 #: app/ui/help_topics.py
 msgid "Debajo se pone la fecha de hoy (se puede quitar en el menú de Firmar)."
 msgstr "Today's date goes below (it can be removed in the Sign menu)."
+
+#: app/ui/scale_dialog.py
+msgid "Decimales"
+msgstr "Decimals"
 
 #: app/ui/main_window.py
 msgid "Deja esta herramienta, tal como está ahora, en la barra de favoritas"
@@ -4122,9 +4199,17 @@ msgstr "Address:"
 msgid "discontinua"
 msgstr "dashed"
 
+#: app/ui/measure_panel.py
+msgid "Distancia"
+msgstr "Distance"
+
 #: app/ui/page_marks_dialog.py
 msgid "Distancia al b&orde:"
 msgstr "Distance from the e&dge:"
+
+#: app/ui/measure_panel.py
+msgid "Distancias: {0}"
+msgstr "Distances: {0}"
 
 #: app/ui/main_window.py
 msgid "Dividido en {0} documentos, en «{1}»."
@@ -4732,6 +4817,10 @@ msgstr "The program never sends anything by itself: the email goes when you pres
 msgid "El programa se cerró sin que diera tiempo a guardar. Estos documentos tenían cambios sin guardar:"
 msgstr "The program closed before it could save. These documents had unsaved changes:"
 
+#: app/ui/help_topics.py
+msgid "El puntero se pega solo a las esquinas y a las líneas del plano. Con Ctrl va libre, y se apaga del todo en «Ajustarse a las líneas del plano». Con Mayús sale recto."
+msgstr "The pointer sticks by itself to the corners and lines of the plan. With Ctrl it goes free, and you can switch it off altogether in “Stick to the lines of the plan”. With Shift it comes out straight."
+
 #: app/ui/main_window.py
 msgid "El resumen no puede ocupar el lugar del documento."
 msgstr "The summary cannot take the place of the document."
@@ -5221,6 +5310,10 @@ msgstr "In the menu are “Light fill” and “Dashed line”."
 msgid "En el menú Ver, pulsa «Girar vista»: las páginas se giran solo en la pantalla."
 msgstr "In the View menu, press “Rotate view”: the pages are turned on the screen only."
 
+#: app/ui/help_topics.py
+msgid "En el panel, elige varias para ver lo que suman esas. «Copiar la lista» la deja preparada para pegarla en Excel."
+msgstr "In the panel, choose several to see what those add up to. “Copy the list” leaves it ready to paste into Excel."
+
 #: app/ui/main_window.py
 msgid "En esas páginas no hay ninguna tabla que el programa sepa leer. No se ha creado ningún archivo."
 msgstr "There is no table on those pages that the program can read. No file has been created."
@@ -5685,6 +5778,10 @@ msgstr "That password is not correct. Try again."
 msgid "Esa imagen no se puede leer."
 msgstr "That picture cannot be read."
 
+#: app/ui/main_window.py
+msgid "Esa medida es de otro programa: aquí no se le puede cambiar el nombre."
+msgstr "That measurement comes from another program: its name cannot be changed here."
+
 #: app/ui/organize_dialogs.py
 msgid "Esa no es la contraseña de autor de este documento."
 msgstr "That is not the author's password of this document."
@@ -5724,6 +5821,27 @@ msgstr "Esc or the same button ends the review."
 #: app/ui/help_topics.py
 msgid "Esc vuelve a la ventana normal."
 msgstr "Esc goes back to the normal window."
+
+#: app/ui/scale_dialog.py
+msgid "Escala del plano"
+msgstr "Scale of the plan"
+
+#: app/ui/help_topics.py
+msgid "escala metros cuadrados plano obra reforma habitación pared cota terreno arquitecto área"
+msgstr "scale square metres plan building work renovation room wall dimension land architect area"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "escala metros distancia longitud perímetro superficie área metros cuadrados cota acotar regla plano obra reforma arquitecto"
+msgstr "scale metres distance length perimeter surface area square metres dimension ruler plan building work renovation architect"
+
+#: app/ui/scale_dialog.py
+msgid "Escala, por ejemplo 1:50"
+msgstr "Scale, for example 1:50"
+
+#: app/ui/measure_panel.py
+msgid "Escala…"
+msgstr "Scale…"
 
 #: app/ui/main_window.py
 msgid "Escaneado"
@@ -5765,6 +5883,10 @@ msgstr "scan pdf; scan document; scan to pdf; use the scanner"
 msgid "Escribe al menos una opción, una por línea."
 msgstr "Write at least one option, one per line."
 
+#: app/ui/scale_dialog.py
+msgid "Escribe cuánto mide en realidad lo que acabas de medir."
+msgstr "Write how long what you have just measured really is."
+
 #: app/ui/main_window.py
 msgid "Escribe cómo debe decir. Se escribe con la misma letra del documento y el resto de la línea se ajusta solo."
 msgstr "Type what it should say. It is written with the same font as the document and the rest of the line adjusts by itself."
@@ -5784,6 +5906,10 @@ msgstr "Type in the “Search” box at the top."
 #: app/ui/link_dialog.py
 msgid "Escribe la dirección de una web o de un correo."
 msgstr "Type the address of a website or an e-mail."
+
+#: app/ui/scale_dialog.py
+msgid "Escribe la escala como en el plano: 1:50, 1:100…"
+msgstr "Write the scale as on the plan: 1:50, 1:100…"
 
 #: app/ui/note_panel.py
 msgid "Escribe la nota…"
@@ -6249,6 +6375,10 @@ msgstr "study; quiz me; learn by heart; memorize; prepare exam"
 #: app/ui/help_topics.py
 msgid "Está apagado cuando no hay nada pendiente."
 msgstr "It is off when there is nothing pending."
+
+#: app/ui/help_topics.py
+msgid "Está en la flecha del botón «Formas» y en «Más». Se abre un panel con «Distancia», «Perímetro» y «Superficie»: elige una."
+msgstr "It is in the arrow of the “Shapes” button and in “More”. A panel opens with “Distance”, “Perimeter” and “Area”: choose one."
 
 #: app/ui/help_topics.py
 msgid "Está en la flecha del botón «Subrayar»."
@@ -7266,6 +7396,14 @@ msgstr "Click where they go on this page: they are put in the same place on all 
 msgid "Haz clic donde van: se ponen en el mismo sitio de todas las hojas."
 msgstr "Click where they go: they are put in the same place on all the sheets."
 
+#: app/ui/help_topics.py
+msgid "Haz clic en cada esquina del plano. La distancia acaba en el segundo clic; las otras, con doble clic en la última esquina."
+msgstr "Click on each corner of the plan. The distance ends at the second click; the others, with a double click on the last corner."
+
+#: app/ui/help_topics.py
+msgid "Haz clic en el número de una medida para elegirla: arrastra sus esquinas y se vuelve a medir sola. Con doble clic le pones nombre, como «Salón»."
+msgstr "Click on the number of a measurement to choose it: drag its corners and it measures itself again. With a double click you give it a name, like “Living room”."
+
 #: app/ui/main_window.py
 msgid "Haz clic en la página donde quieres la firma (Intro: abajo a la derecha). Esc para cancelar. (Firma invisible: en Ajustes → Firma.)"
 msgstr "Click on the page where you want the signature (Enter: bottom right). Esc to cancel. (Invisible signature: in Settings → Signature.)"
@@ -7733,6 +7871,10 @@ msgstr "Beside each original"
 msgid "Justificar"
 msgstr "Justify"
 
+#: app/ui/scale_dialog.py
+msgid "kilómetros (km)"
+msgstr "kilometres (km)"
+
 #: app/ui/page_marks_dialog.py
 msgid "L&etra:"
 msgstr "Fon&t:"
@@ -7792,6 +7934,10 @@ msgstr "The previous difference"
 #: app/ui/compare_window.py
 msgid "La diferencia siguiente"
 msgstr "The next difference"
+
+#: app/ui/scale_dialog.py
+msgid "La escala sale {0}."
+msgstr "The scale comes to {0}."
 
 #: app/ui/settings_dialog.py
 msgid "La firma guardada en «Mi firma e iniciales». Si no hay ninguna, solo va el texto."
@@ -7873,6 +8019,10 @@ msgstr "The line with several stretches and the polygon are drawn with a click o
 msgid "la marca de agua «{0}»"
 msgstr "the watermark “{0}”"
 
+#: app/ui/scale_dialog.py
+msgid "La misma escala en &todas las páginas"
+msgstr "The same scale on &every page"
+
 #: app/ui/help_topics.py
 msgid "La misma tabla, con una fila más por cada persona, sirve para «Rellenar en serie»."
 msgstr "The same table, with one more row for each person, works for “Fill in bulk”."
@@ -7900,6 +8050,10 @@ msgstr "If there is no email program, the first time it asks which email you use
 #: app/ui/help_topics.py
 msgid "La primera vez te pide crear tu firma."
 msgstr "The first time it asks you to create your signature."
+
+#: app/ui/help_topics.py
+msgid "La primera vez te pide la escala: escríbela como la pone el plano (1:50) o pulsa «Medir algo que sé cuánto mide…», mide una pared o una cota y di lo que mide."
+msgstr "The first time it asks for the scale: write it as it is on the plan (1:50), or press “Measure something I know the size of…”, measure a wall or a dimension and say how long it is."
 
 #: app/ui/organize_dialogs.py
 msgid "La protección de verdad: sin la contraseña no se puede leer. Quien la sepa puede hacer de todo con la copia."
@@ -7947,9 +8101,17 @@ msgstr "Page {0} has no text: it is an image (scanned). “Recognize text”, in
 msgid "La página {0} pasa de {1} ella sola: va en un documento aparte. «Comprimir», con el nivel «Fuerte», puede hacer que quepa."
 msgstr "Page {0} is over {1} all by itself: it goes in a document of its own. “Compress”, at the “Strong” level, may make it fit."
 
+#: app/ui/scale_dialog.py
+msgid "La que pone en el &plano:"
+msgstr "The one written on the &plan:"
+
 #: app/ui/help_topics.py
 msgid "La raya del medio se puede mover."
 msgstr "The line in the middle can be moved."
+
+#: app/ui/scale_dialog.py
+msgid "La saco &midiendo algo conocido:"
+msgstr "I work it out by &measuring something known:"
 
 #: app/ui/help_topics.py
 msgid "La segunda fila es para el párrafo entero: alinearlo a la izquierda, al centro o a la derecha, justificarlo, separar o juntar sus líneas, hacer una lista y moverlo hacia dentro o hacia fuera (sangría)."
@@ -8090,6 +8252,10 @@ msgstr "Letters not embedded are taken from the computer that opens the PDF: on 
 #: app/ui/help_topics.py
 msgid "Las líneas se rehacen solas, con la misma letra, tamaño y color, y lo que hay debajo baja o sube para dejar el hueco justo. Si prefieres que no se mueva, quita la marca de «Mover lo de debajo»."
 msgstr "The lines are made again on their own, with the same font, size and colour, and what is below moves down or up to leave just the right gap. If you would rather it did not move, untick “Move what is below”."
+
+#: app/ui/help_topics.py
+msgid "Las medidas y la escala se guardan en el PDF como las de otros programas de planos."
+msgstr "The measurements and the scale are saved in the PDF like those of other programs for plans."
 
 #: app/ui/organize_dialogs.py
 msgid "Las notas y subrayados de las páginas quitadas se van con ellas. Deshacer (Ctrl+Z) las devuelve."
@@ -8405,6 +8571,10 @@ msgstr "Numbered list"
 msgid "Lista con puntos"
 msgstr "Bulleted list"
 
+#: app/ui/measure_panel.py
+msgid "Lista copiada: pégala en Excel o en un documento."
+msgstr "List copied: paste it into Excel or a document."
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Lista de todos tus subrayados, notas y dibujos; por colores, y salta a cada uno"
@@ -8475,6 +8645,10 @@ msgstr "Courts (LexNET) and some government websites ask for it; if the website 
 msgid "Lo que abres es una copia: si la cambias, el PDF no cambia. Para cambiar un adjunto, guárdalo, cámbialo y vuelve a añadirlo. Esas copias se borran solas al día siguiente, al abrir el programa."
 msgstr "What you open is a copy: if you change it, the PDF does not change. To change an attachment, save it, change it and add it again. Those copies are deleted by themselves the next day, when the program opens."
 
+#: app/ui/scale_dialog.py
+msgid "Lo que acabas de medir: {0} {1}."
+msgstr "What you have just measured: {0} {1}."
+
 #: app/ui/settings_dialog.py
 msgid "Lo que dejas sin guardar al cerrar sigue en Archivo → Recuperar cambios descartados durante este tiempo."
 msgstr "What you leave unsaved when closing stays in File → Recover discarded changes for this time."
@@ -8502,6 +8676,14 @@ msgstr "What was over the image is still over it, and the text is not touched."
 #: app/ui/paragraph_editor.py
 msgid "Lo que hay debajo baja o sube para dejar el hueco justo, como en Word"
 msgstr "What is below moves down or up to leave just the right gap, as in Word"
+
+#: app/ui/scale_dialog.py
+msgid "Lo que he medido &mide:"
+msgstr "What I measured &is:"
+
+#: app/ui/scale_dialog.py
+msgid "Lo que mide en realidad"
+msgstr "How long it really is"
 
 #: app/ui/help_topics.py
 msgid "Lo que no se puede cambiar (una foto que se lee mal, una casilla sin sitio) se queda como estaba, y te dice en qué página está."
@@ -8639,6 +8821,10 @@ msgstr "Downloaded languages can be deleted in Settings → General → Translat
 #: app/ui/help_topics.py
 msgid "Los importes, porcentajes y fechas salen como números y fechas de Excel, listos para sumar y ordenar. Los códigos con ceros delante y los números de cuenta se quedan como texto, para que no pierdan nada."
 msgstr "Amounts, percentages and dates come out as Excel numbers and dates, ready to add up and sort. Codes with zeros in front and account numbers stay as text, so that they lose nothing."
+
+#: app/ui/measure_tool.py
+msgid "Los lados se cruzan: así la superficie no es fiable. Mueve sus esquinas."
+msgstr "The sides cross: the area is not reliable like this. Move its corners."
 
 #: app/ui/crop_dialog.py
 msgid "Los márgenes &blancos (hasta lo impreso)"
@@ -8815,6 +9001,37 @@ msgstr "Maths"
 msgid "Mediana"
 msgstr "Medium"
 
+#: app/ui/annotation_panel.py
+#: app/ui/measure_panel.py
+msgid "Medida"
+msgstr "Measurement"
+
+#: app/ui/measure_tool.py
+msgid "Medida: {0}"
+msgstr "Measurement: {0}"
+
+#: app/ui/side_panel.py
+msgid "Medidas"
+msgstr "Measurements"
+
+#: app/ui/measure_panel.py
+msgid "Medidas del documento"
+msgstr "Measurements of the document"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Medir"
+msgstr "Measure"
+
+#: app/ui/scale_dialog.py
+msgid "Medir algo que sé cuánto mide…"
+msgstr "Measure something I know the size of…"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Medir distancias, perímetros y superficies de un plano, a su escala"
+msgstr "Measure distances, perimeters and areas on a plan, to its scale"
+
 #: app/ui/settings_dialog.py
 msgid "Memoria"
 msgstr "Memory"
@@ -8900,6 +9117,10 @@ msgstr "put import load data form excel csv fdf xfdf fill another pdf"
 msgid "meter importar cargar poner datos campos formulario excel csv fdf xfdf pdf relleno"
 msgstr "put import load data fields form excel csv fdf xfdf pdf filled"
 
+#: app/ui/scale_dialog.py
+msgid "metros (m)"
+msgstr "metres (m)"
+
 #: app/ui/my_data_dialog.py
 msgid "Mi empresa"
 msgstr "My company"
@@ -8949,6 +9170,14 @@ msgstr "While you draw it, “Undo” removes the last corner, and you can move 
 #: app/ui/help_topics.py
 msgid "Mientras lo ves, el mismo sitio dice «Dejar de ver dos documentos»."
 msgstr "While you see them, the same place says “Stop seeing two documents”."
+
+#: app/ui/scale_dialog.py
+msgid "millas (mi)"
+msgstr "miles (mi)"
+
+#: app/ui/scale_dialog.py
+msgid "milímetros (mm)"
+msgstr "millimetres (mm)"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -9866,6 +10095,7 @@ msgstr "Night"
 msgid "Noche (papel oscuro y letra clara)"
 msgstr "Night (dark paper and light letters)"
 
+#: app/ui/measure_panel.py
 #: app/ui/my_data_dialog.py
 msgid "Nombre"
 msgstr "Name"
@@ -9881,6 +10111,10 @@ msgstr "Name of each file:"
 #: app/ui/main_window.py
 msgid "Nombre de la favorita"
 msgstr "Name of the favourite"
+
+#: app/ui/main_window.py
+msgid "Nombre de la medida"
+msgstr "Name of the measurement"
 
 #: app/ui/field_dialog.py
 msgid "Nombre del campo"
@@ -10039,6 +10273,14 @@ msgstr "Page number"
 #: app/ui/page_marks_dialog.py
 msgid "Número de páginas en total"
 msgstr "Total number of pages"
+
+#: app/ui/pdf_view.py
+msgid "Número más grande"
+msgstr "Bigger number"
+
+#: app/ui/pdf_view.py
+msgid "Número más pequeño"
+msgstr "Smaller number"
 
 #: app/ui/help_topics.py
 msgid "número palabras caracteres letras extensión límite trabajo tiempo de lectura"
@@ -10493,6 +10735,10 @@ msgstr "For touch screens and pens. There is no need to touch anything: two fing
 msgid "Para pasar a alguien el documento sin tus anotaciones, usa «Copia sin anotaciones»: ocultarlas no las quita del archivo."
 msgstr "To give someone the document without your annotations, use “Copy without annotations”: hiding them does not remove them from the file."
 
+#: app/ui/measure_panel.py
+msgid "Para pegarla en Excel o en un documento"
+msgstr "To paste it into Excel or a document"
+
 #: app/ui/help_topics.py
 msgid "Para poner otro, elige en la barra qué es (Texto, Casilla, Opción, Desplegable, Lista, Fecha o Firma) y haz clic donde va, o arrastra un recuadro del tamaño que quieras."
 msgstr "To put another, choose in the bar what it is (Text, Check box, Option, Drop-down, List, Date or Signature) and click where it goes, or drag a box of the size you want."
@@ -10800,6 +11046,14 @@ msgstr "Profiles"
 msgid "personales nif nie cif iban seguridad social email ocultar censurar anonimizar protección"
 msgstr "personal id nif nie cif iban social security email hide censor anonymize protection privacy"
 
+#: app/ui/measure_panel.py
+msgid "Perímetro"
+msgstr "Perimeter"
+
+#: app/ui/measure_panel.py
+msgid "Perímetros: {0}"
+msgstr "Perimeters: {0}"
+
 #: app/ui/main_window.py
 msgid "Pestaña &siguiente"
 msgstr "&Next tab"
@@ -10815,6 +11069,10 @@ msgstr "closed tab recover reopen"
 #: app/ui/help_topics.py
 msgid "Pestañas"
 msgstr "Tabs"
+
+#: app/ui/scale_dialog.py
+msgid "pies (ft)"
+msgstr "feet (ft)"
 
 #: app/ui/main_window.py
 msgid "PIN de la tarjeta"
@@ -10954,6 +11212,10 @@ msgstr "Give your colours names"
 msgid "Poner número de entrada (uno más cada vez)"
 msgstr "Put an entry number (one more each time)"
 
+#: app/ui/measure_panel.py
+msgid "Poner o cambiar la escala: escribiéndola o midiendo algo conocido"
+msgstr "Set or change the scale: by writing it or by measuring something known"
+
 #: app/ui/everyday.py
 msgid "poner sello; poner tic; marcar casilla; poner visto bueno; sello de pagado"
 msgstr "add stamp; put a stamp; add tick; add check mark; approved stamp; paid stamp"
@@ -11017,6 +11279,11 @@ msgstr "Put “Received” with the date, the time and the entry number"
 #: app/ui/color_menu.py
 msgid "Ponerle nombre a este color…"
 msgstr "Give this colour a name…"
+
+#: app/ui/measure_panel.py
+#: app/ui/pdf_view.py
+msgid "Ponerle nombre…"
+msgstr "Give it a name…"
 
 #: app/ui/pdf_view.py
 msgid "Ponerle una flecha"
@@ -11314,6 +11581,10 @@ msgstr "You can join several PDFs into one, or split one into parts."
 #: app/ui/main_window.py
 msgid "Puesto. Se guarda en el PDF al guardar; Deshacer lo quita."
 msgstr "Put. It goes into the PDF when you save; Undo removes it."
+
+#: app/ui/scale_dialog.py
+msgid "pulgadas (in)"
+msgstr "inches (in)"
 
 #: app/ui/help_topics.py
 msgid "Pulsa el botón de las dos hojas, abajo a la derecha junto al tamaño, o Menú → Ver → Dos páginas."
@@ -11646,6 +11917,7 @@ msgstr "P. {0}"
 
 #: app/ui/annotation_panel.py
 #: app/ui/data_panel.py
+#: app/ui/measure_panel.py
 msgid "Pág. {0} · {1}"
 msgstr "P. {0} · {1}"
 
@@ -11654,6 +11926,7 @@ msgid "Pág. {0}:  {1}[{2}]{3}"
 msgstr "P. {0}:  {1}[{2}]{3}"
 
 #: app/ui/main_window.py
+#: app/ui/measure_panel.py
 #: app/ui/page_box.py
 msgid "Página"
 msgstr "Page"
@@ -11708,6 +11981,18 @@ msgstr "Page {0} of {1}…"
 #: app/ui/text_only.py
 msgid "Página {0}: es una imagen, no tiene texto"
 msgstr "Page {0}: it is a picture, it has no text"
+
+#: app/ui/measure_panel.py
+msgid "Página {0}: escala {1}"
+msgstr "Page {0}: scale {1}"
+
+#: app/ui/measure_panel.py
+msgid "Página {0}: medidas del papel"
+msgstr "Page {0}: measurements of the paper"
+
+#: app/ui/measure_panel.py
+msgid "Página {0}: sin escala aún"
+msgstr "Page {0}: no scale yet"
 
 #: app/ui/translate_panel.py
 msgid "Página {0}: {1}{2} → {3}."
@@ -12111,6 +12396,14 @@ msgstr "Remove it from the page (Delete)"
 msgid "Qué anotaciones ver"
 msgstr "Which annotations to see"
 
+#: app/ui/measure_panel.py
+msgid "Qué es"
+msgstr "What it is"
+
+#: app/ui/main_window.py
+msgid "Qué es, por ejemplo «Salón» (vacío: sin nombre):"
+msgstr "What it is, for example “Living room” (empty: no name):"
+
 #: app/ui/main_window.py
 msgid "Qué hace el programa y cómo se usa cada función"
 msgstr "What the program does and how each function is used"
@@ -12221,8 +12514,8 @@ msgid "Reconocer texto en otros idiomas"
 msgstr "Recognize text in other languages"
 
 #: app/ui/features.py
-msgid "Reconocer texto, ver al lado, ver solo el texto, leer en voz alta, contar palabras, poner una imagen, enlazar, carpeta de documentos, márgenes y hojas"
-msgstr "Recognize text, see side by side, see only the text, read aloud, count words, add a picture, link, document folder, margins and sheets"
+msgid "Reconocer texto, ver al lado, ver solo el texto, leer en voz alta, contar palabras, medir, poner una imagen, enlazar, carpeta de documentos, márgenes y hojas"
+msgstr "Recognize text, see side by side, see only the text, read aloud, count words, measure, add a picture, link, document folder, margins and sheets"
 
 #: app/ui/ocr_banner.py
 msgid "Reconociendo el texto: página {0} de {1}. Puedes seguir leyendo mientras tanto."
@@ -13256,6 +13549,10 @@ msgstr "If the PDF has a password, the copy does not ask for it: websites do not
 msgid "Si el PDF tiene contraseña, la pide. La contraseña nunca se guarda."
 msgstr "If the PDF has a password, it asks for it. The password is never kept."
 
+#: app/ui/help_topics.py
+msgid "Si el plano se imprimió o se escaneó a otro tamaño, la escala que pone ya no vale: mide algo conocido."
+msgstr "If the plan was printed or scanned at another size, the scale written on it no longer holds: measure something known."
+
 #: app/ui/recovery_dialog.py
 msgid "Si eliges «Ahora no», se conservan {0} en Archivo → Recuperar cambios descartados."
 msgstr "If you choose “Not now”, they are kept for {0} in File → Recover discarded changes."
@@ -13705,6 +14002,26 @@ msgstr "Underline the selection"
 msgid "Subíndice: letra pequeña abajo, como en H₂O (Ctrl+-)"
 msgstr "Subscript: small letter below, as in H₂O (Ctrl+-)"
 
+#: app/ui/scale_dialog.py
+msgid "Suele estar en una esquina. Sirve si esta página ({0}) es del tamaño del plano original; si se redujo o se amplió, mide algo conocido."
+msgstr "It is usually in a corner. It works if this page ({0}) is the size of the original plan; if it was made smaller or bigger, measure something known."
+
+#: app/ui/measure_panel.py
+msgid "Suman las {0} elegidas:"
+msgstr "The {0} chosen add up to:"
+
+#: app/ui/measure_panel.py
+msgid "Suman todas:"
+msgstr "All of them add up to:"
+
+#: app/ui/measure_panel.py
+msgid "Superficie"
+msgstr "Area"
+
+#: app/ui/measure_panel.py
+msgid "Superficies: {0}"
+msgstr "Areas: {0}"
+
 #: app/ui/paragraph_editor.py
 msgid "Superíndice: letra pequeña arriba, como en m² (Ctrl++)"
 msgstr "Superscript: small letter above, as in m² (Ctrl++)"
@@ -14072,6 +14389,10 @@ msgstr "Done"
 #: app/ui/path_tool.py
 msgid "Terminar la forma"
 msgstr "Finish the shape"
+
+#: app/ui/path_tool.py
+msgid "Terminar la medida"
+msgstr "Finish the measurement"
 
 #: app/ui/annotation_panel.py
 #: app/ui/features.py
@@ -14460,9 +14781,33 @@ msgstr "A small button for anyone who wants to help the project. It stays in Men
 msgid "Un campo que el propio formulario trae ya puesto, como el país, vuelve a ese valor."
 msgstr "A field that the form itself already brings filled in, such as the country, goes back to that value."
 
+#: app/ui/measure_panel.py
+msgid "Un clic en cada esquina y doble clic en la última"
+msgstr "A click on each corner and a double click on the last one"
+
 #: app/ui/main_window.py
 msgid "Un clic en cada esquina y doble clic en la última (Esc: dejarlo)."
 msgstr "A click on each corner and a double click on the last one (Esc: stop)."
+
+#: app/ui/main_window.py
+msgid "Un clic en cada esquina y doble clic en la última (Mayús: recto; Esc: dejarlo)."
+msgstr "A click on each corner and a double click on the last one (Shift: straight; Esc: leave it)."
+
+#: app/ui/measure_panel.py
+msgid "Un clic en cada extremo"
+msgstr "A click on each end"
+
+#: app/ui/main_window.py
+msgid "Un clic en cada extremo (Mayús: recto; Ctrl: sin ajustarse a las líneas)."
+msgstr "A click on each end (Shift: straight; Ctrl: without sticking to the lines)."
+
+#: app/ui/main_window.py
+msgid "Un clic en cada extremo de algo que sepas cuánto mide (Esc: dejarlo)."
+msgstr "A click on each end of something you know the size of (Esc: leave it)."
+
+#: app/ui/scale_dialog.py
+msgid "Un clic en cada extremo de una pared, una puerta o una cota del plano"
+msgstr "A click on each end of a wall, a door or a dimension on the plan"
 
 #: app/ui/help_topics.py
 msgid "Un clic en el enlace abre la web en el navegador, va a la página, o abre el otro documento al lado, en ese sitio."
@@ -14686,6 +15031,14 @@ msgstr "Once added, the voice works without internet."
 #: app/ui/help_topics.py
 msgid "Unas palabras que llevan a una web, a un correo, a otra página o a otro documento"
 msgstr "Some words that lead to a website, an e-mail, another page or another document"
+
+#: app/ui/measure_panel.py
+msgid "Unidad"
+msgstr "Unit"
+
+#: app/ui/scale_dialog.py
+msgid "Unidad de lo que mide en realidad"
+msgstr "Unit of how long it really is"
 
 #: app/ui/main_window.py
 msgid "Unido"
@@ -15281,6 +15634,10 @@ msgstr "A pen has already been used on this computer: a finger only moves the pa
 msgid "Yahoo Mail, en el navegador"
 msgstr "Yahoo Mail, in the browser"
 
+#: app/ui/scale_dialog.py
+msgid "yardas (yd)"
+msgstr "yards (yd)"
+
 #: app/ui/my_data_dialog.py
 msgid "Yo"
 msgstr "Me"
@@ -15613,6 +15970,10 @@ msgstr "{0} · p. {1}"
 msgid "{0} · {1}"
 msgstr "{0} · {1}"
 
+#: app/ui/scale_dialog.py
+msgid "{0} × {1} cm"
+msgstr "{0} × {1} cm"
+
 #: app/ui/settings_dialog.py
 msgid "{0} → {1} ({2})"
 msgstr "{0} → {1} ({2})"
@@ -15716,6 +16077,10 @@ msgstr "“Save by itself while I work” saves after a while without editing."
 #: app/ui/help_topics.py
 msgid "«Libro de Excel» es lo más cómodo: una fila con los nombres de los campos y otra con lo que hay en cada uno. Los ceros de delante de un código postal no se pierden, como pasa al abrir un CSV en Excel."
 msgstr "“Excel workbook” is the handiest: a row with the names of the fields and another with what is in each one. The zeros at the start of a postcode are not lost, as happens when opening a CSV in Excel."
+
+#: app/ui/help_topics.py
+msgid "«Medir» te dice cuánto mide una pared o una habitación en un plano, a su escala."
+msgstr "“Measure” tells you how long a wall or how big a room is on a plan, to its scale."
 
 #: app/ui/help_topics.py
 msgid "«Mis datos» guarda también los de tu empresa (CIF, IBAN, representante)."

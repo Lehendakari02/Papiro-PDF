@@ -473,6 +473,7 @@ def _own_keys() -> tuple[str, ...]:
         text_layer.ID_KEY,
         scan_read.RECORD_KEY,
         split_pages.HALF_KEY,
+        "VP",  # the scale of a plan
         "Group",  # how the page mixes its transparent parts
     )
 
@@ -612,13 +613,18 @@ def copy_pages(source, target, pages=None, at: int = -1) -> None:
     pages = list(range(source.page_count)) if pages is None else list(pages)
     if not pages:
         return
+    from app.core.measures import viewports_written
+
     first = target.page_count if at < 0 else at
+    scales = [viewports_written(source, source[page]) for page in pages]  # of a plan
     with contextlib.ExitStack() as stack:
         for page in pages:
             stack.enter_context(_answers_packed(source, page))
         target.insert_pdf(source, from_page=pages[0], to_page=pages[-1], start_at=at)
     for place in range(first, first + len(pages)):
         _unpack_answers(target, place)
+        if scales[place - first] != "null":
+            target.xref_set_key(target.page_xref(place), "VP", scales[place - first])
 
 
 def _outline_keys(doc) -> tuple[dict, ...]:

@@ -496,6 +496,8 @@ QFrame#updateBanner, QFrame#ocrBanner, QFrame#tipBanner, QFrame#formBar {{
 }}
 QFrame#readAloudBar {{ background: {c.accent_soft}; border-top: 1px solid {c.border}; }}
 QFrame#readAloudBar QPushButton {{ padding: 4px 10px; }}
+QLabel#hintLabel {{ color: {c.muted}; }}
+QLabel#measureTotals, QLabel#scalePreview {{ font-weight: 600; }}
 QLabel#readAloudNote {{ color: {c.text}; font-weight: 600; }}
 QFrame#formBar QPushButton, QFrame#formBar QToolButton {{ padding: 4px 10px; }}
 QFrame#formBar QPushButton:checked {{

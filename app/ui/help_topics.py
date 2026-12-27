@@ -687,6 +687,31 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         ),
         "nube polígono varios tramos quebrada plano revisión esquema flecha recuadro círculo llave",
     ),
+    "measure": (
+        (
+            "Está en la flecha del botón «Formas» y en «Más». Se abre un panel con «Distancia», "
+            "«Perímetro» y «Superficie»: elige una.",
+            "Haz clic en cada esquina del plano. La distancia acaba en el segundo clic; las "
+            "otras, con doble clic en la última esquina.",
+            "La primera vez te pide la escala: escríbela como la pone el plano (1:50) o pulsa "
+            "«Medir algo que sé cuánto mide…», mide una pared o una cota y di lo que mide.",
+            "Cada medida queda en la página con su número, y en el panel con lo que suman todas.",
+        ),
+        (
+            "El puntero se pega solo a las esquinas y a las líneas del plano. Con Ctrl va libre, "
+            "y se apaga del todo en «Ajustarse a las líneas del plano». Con Mayús sale recto.",
+            "Si el plano se imprimió o se escaneó a otro tamaño, la escala que pone ya no vale: "
+            "mide algo conocido.",
+            "Haz clic en el número de una medida para elegirla: arrastra sus esquinas y se vuelve "
+            "a medir sola. Con doble clic le pones nombre, como «Salón».",
+            "Al cambiar la escala con «Escala…», las medidas ya puestas cambian con ella, y se "
+            "puede poner la misma en todas las páginas.",
+            "En el panel, elige varias para ver lo que suman esas. «Copiar la lista» la deja "
+            "preparada para pegarla en Excel.",
+            "Las medidas y la escala se guardan en el PDF como las de otros programas de planos.",
+        ),
+        "escala metros cuadrados plano obra reforma habitación pared cota terreno arquitecto área",
+    ),
     "eraser": (
         ("Pulsa «Borrador» y toca lo que quieras quitar, o pasa por encima de varias cosas.",),
         (
@@ -2516,6 +2541,7 @@ TIPS: list[tuple[str, str]] = [
     ("Haz clic en un subrayado para cambiarle el color sin hacerlo otra vez.", "pick_and_move"),
     ("Con «Globo con flecha» escribes un comentario que señala justo lo que dices.", "callout"),
     ("En «Formas» hay una nube para rodear lo que hay que revisar en un plano.", "shapes"),
+    ("«Medir» te dice cuánto mide una pared o una habitación en un plano, a su escala.", "measure"),
     ("Puedes unir varios PDF en uno, o dividir uno en partes.", "merge"),
     (
         "En las facturas con campos, el total y el IVA se calculan solos al rellenar.",

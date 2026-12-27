@@ -30,6 +30,10 @@ msgstr " (ezin da aldatu)"
 msgid " de {0}"
 msgstr " / {0}"
 
+#: app/ui/scale_dialog.py
+msgid " decimales"
+msgstr " dezimal"
+
 #: app/ui/organize_dialogs.py
 msgid " páginas"
 msgstr " orrialde"
@@ -178,6 +182,10 @@ msgstr "&Ordeztu beste batekin"
 msgid "&Cerrar pestaña"
 msgstr "&Itxi fitxa"
 
+#: app/ui/scale_dialog.py
+msgid "&con"
+msgstr "&honekin:"
+
 #: app/ui/main_window.py
 msgid "&Copiar"
 msgstr "&Kopiatu"
@@ -193,6 +201,10 @@ msgstr "&Sortu PDFa"
 #: app/ui/page_marks_dialog.py
 msgid "&Cómo:"
 msgstr "&Nola:"
+
+#: app/ui/scale_dialog.py
+msgid "&Dar las medidas en"
+msgstr "&Eman neurriak unitate honetan:"
 
 #: app/ui/main_window.py
 msgid "&Deshacer"
@@ -514,6 +526,10 @@ msgstr "&Hautatu dena"
 msgid "&Siguiente"
 msgstr "&Hurrengoa"
 
+#: app/ui/scale_dialog.py
+msgid "&Sin escala: medir el papel, en centímetros"
+msgstr "E&skalarik gabe: papera neurtu, zentimetrotan"
+
 #: app/ui/organize_dialogs.py
 msgid "&Subir"
 msgstr "&Igo"
@@ -651,6 +667,10 @@ msgstr "1 aldatuta"
 #: app/ui/recovery_dialog.py
 msgid "1 cambio"
 msgstr "aldaketa 1"
+
+#: app/ui/scale_dialog.py
+msgid "1 cm del papel son {0} {1}."
+msgstr "Paperaren 1 cm {0} {1} da."
 
 #: app/ui/compare_window.py
 msgid "1 diferencia."
@@ -1230,6 +1250,10 @@ msgstr "Doitu zabalerara"
 msgid "Ajustar al papel (se ve la página entera)"
 msgstr "Doitu paperera (orrialde osoa ikusten da)"
 
+#: app/ui/measure_panel.py
+msgid "Ajustarse a las líneas del plano"
+msgstr "Planoaren lerroetara doitu"
+
 #: app/ui/settings_dialog.py
 msgid "Ajustes"
 msgstr "Ezarpenak"
@@ -1265,6 +1289,10 @@ msgstr "Sinatutako PDF bat irekitzean, beheko barrak esaten du."
 #: app/ui/translate_panel.py
 msgid "Al cambiar de página, se traduce la nueva sin pulsar nada"
 msgstr "Orrialdez aldatzean, berria itzultzen da ezer sakatu gabe"
+
+#: app/ui/help_topics.py
+msgid "Al cambiar la escala con «Escala…», las medidas ya puestas cambian con ella, y se puede poner la misma en todas las páginas."
+msgstr "Eskala «Eskala…» botoiarekin aldatzean, jada jarritako neurriak harekin aldatzen dira, eta orri guztietan bera jar daiteke."
 
 #: app/ui/settings_dialog.py
 msgid "Al cerrar con cambios sin guardar"
@@ -1978,6 +2006,10 @@ msgstr "PDFaren aurkibideko atalak gehitu, izenez aldatu, ordenatu eta kendu, ed
 msgid "Aún no has copiado páginas: elige «Copiar páginas» en el documento del que las quieres coger."
 msgstr "Oraindik ez duzu orrialderik kopiatu: aukeratu «Kopiatu orrialdeak» haiek hartu nahi dituzun dokumentuan."
 
+#: app/ui/measure_panel.py
+msgid "Aún no has medido nada.\n\nElige qué medir y haz clic en el plano, de esquina a esquina. La primera vez te pide la escala. Aquí saldrá cada medida, y lo que suman."
+msgstr "Oraindik ez duzu ezer neurtu.\n\nAukeratu zer neurtu eta egin klik planoan, izkinaz izkina. Lehen aldian eskala eskatzen dizu. Hemen agertuko dira neurri bakoitza eta haien batura."
+
 #: app/ui/annotation_panel.py
 msgid "Aún no hay nada subrayado ni anotado en este documento.\n\nLo que subrayes, escribas o dibujes aparecerá aquí, en orden."
 msgstr "Oraindik ez dago ezer azpimarratuta edo oharrekin dokumentu honetan.\n\nAzpimarratzen, idazten edo marrazten duzuna hemen agertuko da, ordenan."
@@ -2032,6 +2064,7 @@ msgid "Borrador"
 msgstr "Borragoma"
 
 #: app/ui/conversation_panel.py
+#: app/ui/measure_panel.py
 #: app/ui/note_panel.py
 #: app/ui/picked_bar.py
 #: app/ui/shape_tool.py
@@ -2077,6 +2110,10 @@ msgstr "Ezabatu irudia"
 #: app/ui/pdf_view.py
 msgid "Borrar la marca"
 msgstr "Ezabatu marka"
+
+#: app/ui/pdf_view.py
+msgid "Borrar la medida"
+msgstr "Neurria ezabatu"
 
 #: app/ui/conversation_panel.py
 #: app/ui/pdf_view.py
@@ -2322,8 +2359,16 @@ msgid "Cada imagen es una hoja A4 con la foto entera."
 msgstr "Irudi bakoitza A4 orri bat da argazki osoarekin."
 
 #: app/ui/help_topics.py
+msgid "Cada medida queda en la página con su número, y en el panel con lo que suman todas."
+msgstr "Neurri bakoitza orrian geratzen da bere zenbakiarekin, eta panelean guztien baturarekin."
+
+#: app/ui/help_topics.py
 msgid "Cada PDF se abre en su pestaña. Un clic en una pestaña la pone delante."
 msgstr "PDF bakoitza bere fitxan irekitzen da. Fitxa batean klik eginez aurrean jartzen da."
+
+#: app/ui/measure_panel.py
+msgid "Cada punto va solo a la esquina o a la línea más cercana. Con Ctrl pulsado, no"
+msgstr "Puntu bakoitza bakarrik doa izkina edo lerro hurbilenera. Ctrl sakatuta, ez"
 
 #: app/ui/organize_dialogs.py
 msgid "Cada página del PDF &empieza una página de Word"
@@ -2518,6 +2563,10 @@ msgstr "Aldatu izena…"
 #: app/ui/everyday.py
 msgid "cambiar tamaño de página; pasar a a4; a3 a a4; cambiar tamaño del papel"
 msgstr "orrialdearen tamaina aldatu; a4-ra pasatu; a3 a4-ra; paperaren tamaina aldatu"
+
+#: app/ui/scale_dialog.py
+msgid "Cambiar también las medidas &ya puestas"
+msgstr "&Jada jarritako neurriak ere aldatu"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -2722,6 +2771,10 @@ msgstr "Erdian"
 msgid "Centrar"
 msgstr "Zentratu"
 
+#: app/ui/scale_dialog.py
+msgid "centímetros (cm)"
+msgstr "zentimetro (cm)"
+
 #: app/ui/about_dialog.py
 #: app/ui/attachments_dialog.py
 #: app/ui/compare_window.py
@@ -2818,6 +2871,10 @@ msgstr "Argia"
 #: app/ui/help_topics.py
 msgid "Clic derecho en una pestaña: cerrar las demás o las de la derecha, abrir su carpeta o copiar la ruta del archivo."
 msgstr "Eskuineko klik fitxa batean: itxi besteak edo eskuinekoak, ireki bere karpeta edo kopiatu fitxategiaren bidea."
+
+#: app/ui/measure_panel.py
+msgid "Clic: ir a ella. Doble clic: ponerle nombre"
+msgstr "Klik: hara joan. Klik bikoitza: izena jarri"
 
 #: app/ui/page_marks_dialog.py
 msgid "Co&lor:"
@@ -3208,6 +3265,14 @@ msgstr "Zenbatu hitzak"
 msgid "Contar palabras…"
 msgstr "Zenbatu hitzak…"
 
+#: app/ui/measure_panel.py
+msgid "Contorno"
+msgstr "Ingurua"
+
+#: app/ui/measure_panel.py
+msgid "contorno {0}"
+msgstr "ingurua {0}"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
@@ -3359,6 +3424,10 @@ msgstr "Kopiatu helbidea"
 #: app/ui/pdf_view.py
 msgid "Copiar la imagen"
 msgstr "Irudia kopiatu"
+
+#: app/ui/measure_panel.py
+msgid "Copiar la lista"
+msgstr "Zerrenda kopiatu"
 
 #: app/ui/many_files_dialog.py
 msgid "Copiar la numeración"
@@ -3609,6 +3678,10 @@ msgstr "Zenbat gordetzen diren Ezarpenak → Gordetzea atalean aukeratzen da."
 msgid "Cuánto comprimir"
 msgstr "Zenbat konprimitu"
 
+#: app/ui/everyday.py
+msgid "cuánto mide una pared; medir un plano; calcular metros cuadrados; medir una habitación; poner la escala; sacar los metros de una obra; medir un terreno; sumar superficies"
+msgstr "zenbat neurtzen du horma batek; plano bat neurtu; metro karratuak kalkulatu; gela bat neurtu; eskala jarri; obra baten metroak atera; lursail bat neurtu; azalerak batu"
+
 #: app/ui/color_menu.py
 msgid "Cuánto tapa el color: a la izquierda, más transparente"
 msgstr "Zenbat estaltzen duen koloreak: ezkerrean, gardenago"
@@ -3771,6 +3844,10 @@ msgstr "Nondik:"
 #: app/ui/help_topics.py
 msgid "Debajo se pone la fecha de hoy (se puede quitar en el menú de Firmar)."
 msgstr "Azpian gaurko data jartzen da (Sinatu menuan ken daiteke)."
+
+#: app/ui/scale_dialog.py
+msgid "Decimales"
+msgstr "Dezimalak"
 
 #: app/ui/main_window.py
 msgid "Deja esta herramienta, tal como está ahora, en la barra de favoritas"
@@ -4122,9 +4199,17 @@ msgstr "Helbidea:"
 msgid "discontinua"
 msgstr "etena"
 
+#: app/ui/measure_panel.py
+msgid "Distancia"
+msgstr "Distantzia"
+
 #: app/ui/page_marks_dialog.py
 msgid "Distancia al b&orde:"
 msgstr "Ertzerako &distantzia:"
+
+#: app/ui/measure_panel.py
+msgid "Distancias: {0}"
+msgstr "Distantziak: {0}"
 
 #: app/ui/main_window.py
 msgid "Dividido en {0} documentos, en «{1}»."
@@ -4732,6 +4817,10 @@ msgstr "Programak ez du ezer bidaltzen bere kabuz: mezua «Bidali» sakatzen duz
 msgid "El programa se cerró sin que diera tiempo a guardar. Estos documentos tenían cambios sin guardar:"
 msgstr "Programa gordetzeko astirik gabe itxi zen. Dokumentu hauek gorde gabeko aldaketak zituzten:"
 
+#: app/ui/help_topics.py
+msgid "El puntero se pega solo a las esquinas y a las líneas del plano. Con Ctrl va libre, y se apaga del todo en «Ajustarse a las líneas del plano». Con Mayús sale recto."
+msgstr "Erakuslea bakarrik itsasten zaie planoaren izkinei eta lerroei. Ctrl teklarekin aske doa, eta «Planoaren lerroetara doitu» aukeran erabat itzaltzen da. Maius teklarekin zuzen ateratzen da."
+
 #: app/ui/main_window.py
 msgid "El resumen no puede ocupar el lugar del documento."
 msgstr "Laburpenak ezin du dokumentuaren lekua hartu."
@@ -5221,6 +5310,10 @@ msgstr "Menuan daude «Betegarri argia» eta «Lerro etena»."
 msgid "En el menú Ver, pulsa «Girar vista»: las páginas se giran solo en la pantalla."
 msgstr "Ikusi menuan, sakatu «Biratu ikuspegia»: orrialdeak pantailan bakarrik biratzen dira."
 
+#: app/ui/help_topics.py
+msgid "En el panel, elige varias para ver lo que suman esas. «Copiar la lista» la deja preparada para pegarla en Excel."
+msgstr "Panelean, aukeratu bat baino gehiago haien batura ikusteko. «Zerrenda kopiatu» aukerak Excelen itsasteko prest uzten du."
+
 #: app/ui/main_window.py
 msgid "En esas páginas no hay ninguna tabla que el programa sepa leer. No se ha creado ningún archivo."
 msgstr "Orrialde horietan ez dago programak irakurtzen dakien taularik. Ez da fitxategirik sortu."
@@ -5685,6 +5778,10 @@ msgstr "Pasahitz hori ez da zuzena. Saiatu berriro."
 msgid "Esa imagen no se puede leer."
 msgstr "Irudi hori ezin da irakurri."
 
+#: app/ui/main_window.py
+msgid "Esa medida es de otro programa: aquí no se le puede cambiar el nombre."
+msgstr "Neurri hori beste programa batena da: hemen ezin zaio izena aldatu."
+
 #: app/ui/organize_dialogs.py
 msgid "Esa no es la contraseña de autor de este documento."
 msgstr "Hori ez da dokumentu honen egilearen pasahitza."
@@ -5724,6 +5821,27 @@ msgstr "Esc-ek edo botoi berak errepasoa amaitzen dute."
 #: app/ui/help_topics.py
 msgid "Esc vuelve a la ventana normal."
 msgstr "Esc-ek leiho arruntera itzultzen du."
+
+#: app/ui/scale_dialog.py
+msgid "Escala del plano"
+msgstr "Planoaren eskala"
+
+#: app/ui/help_topics.py
+msgid "escala metros cuadrados plano obra reforma habitación pared cota terreno arquitecto área"
+msgstr "eskala metro karratuak planoa obra erreforma gela horma kota lursaila arkitektoa azalera"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "escala metros distancia longitud perímetro superficie área metros cuadrados cota acotar regla plano obra reforma arquitecto"
+msgstr "eskala metroak distantzia luzera perimetroa azalera metro karratuak kota erregela planoa obra erreforma arkitektoa"
+
+#: app/ui/scale_dialog.py
+msgid "Escala, por ejemplo 1:50"
+msgstr "Eskala, adibidez 1:50"
+
+#: app/ui/measure_panel.py
+msgid "Escala…"
+msgstr "Eskala…"
 
 #: app/ui/main_window.py
 msgid "Escaneado"
@@ -5765,6 +5883,10 @@ msgstr "pdf-a eskaneatu; dokumentua eskaneatu; pdf-ra eskaneatu; eskanerra erabi
 msgid "Escribe al menos una opción, una por línea."
 msgstr "Idatzi aukera bat gutxienez, bat lerro bakoitzeko."
 
+#: app/ui/scale_dialog.py
+msgid "Escribe cuánto mide en realidad lo que acabas de medir."
+msgstr "Idatzi zenbat neurtzen duen benetan neurtu berri duzunak."
+
 #: app/ui/main_window.py
 msgid "Escribe cómo debe decir. Se escribe con la misma letra del documento y el resto de la línea se ajusta solo."
 msgstr "Idatzi nola esan behar duen. Dokumentuaren letra berarekin idazten da eta lerroaren gainerakoa berez doitzen da."
@@ -5784,6 +5906,10 @@ msgstr "Idatzi goiko «Bilatu» laukian."
 #: app/ui/link_dialog.py
 msgid "Escribe la dirección de una web o de un correo."
 msgstr "Idatzi webgune baten edo posta baten helbidea."
+
+#: app/ui/scale_dialog.py
+msgid "Escribe la escala como en el plano: 1:50, 1:100…"
+msgstr "Idatzi eskala planoan bezala: 1:50, 1:100…"
 
 #: app/ui/note_panel.py
 msgid "Escribe la nota…"
@@ -6249,6 +6375,10 @@ msgstr "ikasi; ikasgaia galdetu; buruz ikasi; azterketa prestatu"
 #: app/ui/help_topics.py
 msgid "Está apagado cuando no hay nada pendiente."
 msgstr "Itzalita dago ezer zain ez dagoenean."
+
+#: app/ui/help_topics.py
+msgid "Está en la flecha del botón «Formas» y en «Más». Se abre un panel con «Distancia», «Perímetro» y «Superficie»: elige una."
+msgstr "«Formak» botoiaren gezian eta «Gehiago» menuan dago. Panel bat irekitzen da «Distantzia», «Perimetroa» eta «Azalera» aukerekin: hautatu bat."
 
 #: app/ui/help_topics.py
 msgid "Está en la flecha del botón «Subrayar»."
@@ -7266,6 +7396,14 @@ msgstr "Egin klik orrialde honetan doazen lekuan: guztien leku berean jartzen di
 msgid "Haz clic donde van: se ponen en el mismo sitio de todas las hojas."
 msgstr "Egin klik doazen lekuan: orri guztien leku berean jartzen dira."
 
+#: app/ui/help_topics.py
+msgid "Haz clic en cada esquina del plano. La distancia acaba en el segundo clic; las otras, con doble clic en la última esquina."
+msgstr "Egin klik planoaren izkina bakoitzean. Distantzia bigarren klikean amaitzen da; besteak, azken izkinan klik bikoitza eginda."
+
+#: app/ui/help_topics.py
+msgid "Haz clic en el número de una medida para elegirla: arrastra sus esquinas y se vuelve a medir sola. Con doble clic le pones nombre, como «Salón»."
+msgstr "Egin klik neurri baten zenbakian hautatzeko: arrastatu haren izkinak eta bakarrik neurtzen da berriro. Klik bikoitzarekin izena jartzen diozu, «Egongela» adibidez."
+
 #: app/ui/main_window.py
 msgid "Haz clic en la página donde quieres la firma (Intro: abajo a la derecha). Esc para cancelar. (Firma invisible: en Ajustes → Firma.)"
 msgstr "Egin klik sinadura nahi duzun orrialdeko lekuan (Sartu: behean eskuinean). Esc bertan behera uzteko. (Sinadura ikusezina: Ezarpenak → Sinadura atalean.)"
@@ -7733,6 +7871,10 @@ msgstr "Jatorrizko bakoitzaren ondoan"
 msgid "Justificar"
 msgstr "Justifikatu"
 
+#: app/ui/scale_dialog.py
+msgid "kilómetros (km)"
+msgstr "kilometro (km)"
+
 #: app/ui/page_marks_dialog.py
 msgid "L&etra:"
 msgstr "L&etra:"
@@ -7792,6 +7934,10 @@ msgstr "Aurreko desberdintasuna"
 #: app/ui/compare_window.py
 msgid "La diferencia siguiente"
 msgstr "Hurrengo desberdintasuna"
+
+#: app/ui/scale_dialog.py
+msgid "La escala sale {0}."
+msgstr "Eskala {0} da."
 
 #: app/ui/settings_dialog.py
 msgid "La firma guardada en «Mi firma e iniciales». Si no hay ninguna, solo va el texto."
@@ -7873,6 +8019,10 @@ msgstr "Hainbat zatiko lerroa eta poligonoa izkina bakoitzean klik eginez eta az
 msgid "la marca de agua «{0}»"
 msgstr "«{0}» ur-marka"
 
+#: app/ui/scale_dialog.py
+msgid "La misma escala en &todas las páginas"
+msgstr "Eskala bera &orri guztietan"
+
 #: app/ui/help_topics.py
 msgid "La misma tabla, con una fila más por cada persona, sirve para «Rellenar en serie»."
 msgstr "Taula bera, pertsona bakoitzeko errenkada bat gehiagorekin, «Bete seriean» aukerarako balio du."
@@ -7900,6 +8050,10 @@ msgstr "Posta-programarik ez badago, lehen aldian galdetzen du zein postarekin i
 #: app/ui/help_topics.py
 msgid "La primera vez te pide crear tu firma."
 msgstr "Lehen aldian zure sinadura sortzeko eskatzen dizu."
+
+#: app/ui/help_topics.py
+msgid "La primera vez te pide la escala: escríbela como la pone el plano (1:50) o pulsa «Medir algo que sé cuánto mide…», mide una pared o una cota y di lo que mide."
+msgstr "Lehen aldian eskala eskatzen dizu: idatzi planoak dakarren bezala (1:50) edo sakatu «Badakidan zerbait neurtu…», neurtu horma edo kota bat eta esan zenbat neurtzen duen."
 
 #: app/ui/organize_dialogs.py
 msgid "La protección de verdad: sin la contraseña no se puede leer. Quien la sepa puede hacer de todo con la copia."
@@ -7947,9 +8101,17 @@ msgstr "{0}. orrialdeak ez du testurik: irudi bat da (eskaneatua). «Ezagutu tes
 msgid "La página {0} pasa de {1} ella sola: va en un documento aparte. «Comprimir», con el nivel «Fuerte», puede hacer que quepa."
 msgstr "{0}. orrialdeak bakarrik {1} baino gehiago hartzen du: aparteko dokumentu batean doa. «Konprimitu» aukerak, «Indartsua» mailarekin, sartzea lor dezake."
 
+#: app/ui/scale_dialog.py
+msgid "La que pone en el &plano:"
+msgstr "&Planoan jartzen duena:"
+
 #: app/ui/help_topics.py
 msgid "La raya del medio se puede mover."
 msgstr "Erdiko marra mugi daiteke."
+
+#: app/ui/scale_dialog.py
+msgid "La saco &midiendo algo conocido:"
+msgstr "Ezaguna den zerbait &neurtuta ateratzen dut:"
 
 #: app/ui/help_topics.py
 msgid "La segunda fila es para el párrafo entero: alinearlo a la izquierda, al centro o a la derecha, justificarlo, separar o juntar sus líneas, hacer una lista y moverlo hacia dentro o hacia fuera (sangría)."
@@ -8090,6 +8252,10 @@ msgstr "Sartu gabeko letrak PDFa irekitzen duen ordenagailutik hartzen dira: bes
 #: app/ui/help_topics.py
 msgid "Las líneas se rehacen solas, con la misma letra, tamaño y color, y lo que hay debajo baja o sube para dejar el hueco justo. Si prefieres que no se mueva, quita la marca de «Mover lo de debajo»."
 msgstr "Lerroak bakarrik berregiten dira, letra, tamaina eta kolore berekin, eta azpian dagoena jaitsi edo igo egiten da tarte egokia uzteko. Mugitzea nahi ez baduzu, kendu marka «Mugitu azpikoa» aukerari."
+
+#: app/ui/help_topics.py
+msgid "Las medidas y la escala se guardan en el PDF como las de otros programas de planos."
+msgstr "Neurriak eta eskala PDFan gordetzen dira, planoetarako beste programetakoak bezala."
 
 #: app/ui/organize_dialogs.py
 msgid "Las notas y subrayados de las páginas quitadas se van con ellas. Deshacer (Ctrl+Z) las devuelve."
@@ -8405,6 +8571,10 @@ msgstr "Zerrenda zenbakiekin"
 msgid "Lista con puntos"
 msgstr "Zerrenda puntuekin"
 
+#: app/ui/measure_panel.py
+msgid "Lista copiada: pégala en Excel o en un documento."
+msgstr "Zerrenda kopiatuta: itsatsi Excelen edo dokumentu batean."
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Lista de todos tus subrayados, notas y dibujos; por colores, y salta a cada uno"
@@ -8475,6 +8645,10 @@ msgstr "Epaitegiek (LexNET) eta egoitza batzuek eskatzen dute; egoitzak esaten e
 msgid "Lo que abres es una copia: si la cambias, el PDF no cambia. Para cambiar un adjunto, guárdalo, cámbialo y vuelve a añadirlo. Esas copias se borran solas al día siguiente, al abrir el programa."
 msgstr "Irekitzen duzuna kopia bat da: aldatzen baduzu, PDFa ez da aldatzen. Eranskin bat aldatzeko, gorde, aldatu eta gehitu berriro. Kopia horiek berez ezabatzen dira hurrengo egunean, programa irekitzean."
 
+#: app/ui/scale_dialog.py
+msgid "Lo que acabas de medir: {0} {1}."
+msgstr "Neurtu berri duzuna: {0} {1}."
+
 #: app/ui/settings_dialog.py
 msgid "Lo que dejas sin guardar al cerrar sigue en Archivo → Recuperar cambios descartados durante este tiempo."
 msgstr "Ixtean gorde gabe uzten duzuna Fitxategia → Berreskuratu baztertutako aldaketak atalean dago denbora honetan."
@@ -8502,6 +8676,14 @@ msgstr "Irudiaren gainean zegoena gainean jarraitzen du, eta testua ez da ukitze
 #: app/ui/paragraph_editor.py
 msgid "Lo que hay debajo baja o sube para dejar el hueco justo, como en Word"
 msgstr "Azpian dagoena jaitsi edo igo egiten da tarte egokia uzteko, Word-en bezala"
+
+#: app/ui/scale_dialog.py
+msgid "Lo que he medido &mide:"
+msgstr "&Neurtu dudanak neurtzen du:"
+
+#: app/ui/scale_dialog.py
+msgid "Lo que mide en realidad"
+msgstr "Benetan neurtzen duena"
 
 #: app/ui/help_topics.py
 msgid "Lo que no se puede cambiar (una foto que se lee mal, una casilla sin sitio) se queda como estaba, y te dice en qué página está."
@@ -8639,6 +8821,10 @@ msgstr "Deskargatutako hizkuntzak Ezarpenak → Orokorra → Itzuli atalean ezab
 #: app/ui/help_topics.py
 msgid "Los importes, porcentajes y fechas salen como números y fechas de Excel, listos para sumar y ordenar. Los códigos con ceros delante y los números de cuenta se quedan como texto, para que no pierdan nada."
 msgstr "Zenbatekoak, ehunekoak eta datak Excel-eko zenbaki eta data gisa ateratzen dira, batzeko eta ordenatzeko prest. Aurrean zeroak dituzten kodeak eta kontu-zenbakiak testu gisa geratzen dira, ezer gal ez dezaten."
+
+#: app/ui/measure_tool.py
+msgid "Los lados se cruzan: así la superficie no es fiable. Mueve sus esquinas."
+msgstr "Aldeak gurutzatzen dira: horrela azalera ez da fidagarria. Mugitu haren izkinak."
 
 #: app/ui/crop_dialog.py
 msgid "Los márgenes &blancos (hasta lo impreso)"
@@ -8815,6 +9001,37 @@ msgstr "Matematika"
 msgid "Mediana"
 msgstr "Ertainekoa"
 
+#: app/ui/annotation_panel.py
+#: app/ui/measure_panel.py
+msgid "Medida"
+msgstr "Neurria"
+
+#: app/ui/measure_tool.py
+msgid "Medida: {0}"
+msgstr "Neurria: {0}"
+
+#: app/ui/side_panel.py
+msgid "Medidas"
+msgstr "Neurriak"
+
+#: app/ui/measure_panel.py
+msgid "Medidas del documento"
+msgstr "Dokumentuaren neurriak"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Medir"
+msgstr "Neurtu"
+
+#: app/ui/scale_dialog.py
+msgid "Medir algo que sé cuánto mide…"
+msgstr "Badakidan zerbait neurtu…"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Medir distancias, perímetros y superficies de un plano, a su escala"
+msgstr "Plano baten distantziak, perimetroak eta azalerak neurtu, bere eskalan"
+
 #: app/ui/settings_dialog.py
 msgid "Memoria"
 msgstr "Memoria"
@@ -8900,6 +9117,10 @@ msgstr "sartu inportatu kargatu datuak formularioa excel csv fdf xfdf bete beste
 msgid "meter importar cargar poner datos campos formulario excel csv fdf xfdf pdf relleno"
 msgstr "sartu inportatu kargatu jarri datuak eremuak formularioa excel csv fdf xfdf pdf beteta"
 
+#: app/ui/scale_dialog.py
+msgid "metros (m)"
+msgstr "metro (m)"
+
 #: app/ui/my_data_dialog.py
 msgid "Mi empresa"
 msgstr "Nire enpresa"
@@ -8949,6 +9170,14 @@ msgstr "Marrazten duzun bitartean, «Desegin» botoiak azken izkina kentzen du, 
 #: app/ui/help_topics.py
 msgid "Mientras lo ves, el mismo sitio dice «Dejar de ver dos documentos»."
 msgstr "Ikusten dituzun bitartean, leku berean «Utzi bi dokumentu ikusteari» jartzen du."
+
+#: app/ui/scale_dialog.py
+msgid "millas (mi)"
+msgstr "milia (mi)"
+
+#: app/ui/scale_dialog.py
+msgid "milímetros (mm)"
+msgstr "milimetro (mm)"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -9866,6 +10095,7 @@ msgstr "Gaua"
 msgid "Noche (papel oscuro y letra clara)"
 msgstr "Gaua (paper iluna eta letra argia)"
 
+#: app/ui/measure_panel.py
 #: app/ui/my_data_dialog.py
 msgid "Nombre"
 msgstr "Izena"
@@ -9881,6 +10111,10 @@ msgstr "Fitxategi bakoitzaren izena:"
 #: app/ui/main_window.py
 msgid "Nombre de la favorita"
 msgstr "Gogokoaren izena"
+
+#: app/ui/main_window.py
+msgid "Nombre de la medida"
+msgstr "Neurriaren izena"
 
 #: app/ui/field_dialog.py
 msgid "Nombre del campo"
@@ -10039,6 +10273,14 @@ msgstr "Orrialde-zenbakia"
 #: app/ui/page_marks_dialog.py
 msgid "Número de páginas en total"
 msgstr "Orrialde-kopurua guztira"
+
+#: app/ui/pdf_view.py
+msgid "Número más grande"
+msgstr "Zenbaki handiagoa"
+
+#: app/ui/pdf_view.py
+msgid "Número más pequeño"
+msgstr "Zenbaki txikiagoa"
 
 #: app/ui/help_topics.py
 msgid "número palabras caracteres letras extensión límite trabajo tiempo de lectura"
@@ -10493,6 +10735,10 @@ msgstr "Ukipen-pantailetarako eta arkatzetarako. Ez da ezer ukitu behar: bi hatz
 msgid "Para pasar a alguien el documento sin tus anotaciones, usa «Copia sin anotaciones»: ocultarlas no las quita del archivo."
 msgstr "Dokumentua zure oharrik gabe norbaiti pasatzeko, erabili «Oharrik gabeko kopia»: ezkutatzeak ez ditu fitxategitik kentzen."
 
+#: app/ui/measure_panel.py
+msgid "Para pegarla en Excel o en un documento"
+msgstr "Excelen edo dokumentu batean itsasteko"
+
 #: app/ui/help_topics.py
 msgid "Para poner otro, elige en la barra qué es (Texto, Casilla, Opción, Desplegable, Lista, Fecha o Firma) y haz clic donde va, o arrastra un recuadro del tamaño que quieras."
 msgstr "Beste bat jartzeko, aukeratu barran zer den (Testua, Laukitxoa, Aukera, Zabalgarria, Zerrenda, Data edo Sinadura) eta egin klik doan lekuan, edo arrastatu nahi duzun tamainako lauki bat."
@@ -10800,6 +11046,14 @@ msgstr "Profilak"
 msgid "personales nif nie cif iban seguridad social email ocultar censurar anonimizar protección"
 msgstr "pertsonalak ifz aiz ifk iban gizarte segurantza email ezkutatu zentsuratu anonimizatu babesa"
 
+#: app/ui/measure_panel.py
+msgid "Perímetro"
+msgstr "Perimetroa"
+
+#: app/ui/measure_panel.py
+msgid "Perímetros: {0}"
+msgstr "Perimetroak: {0}"
+
 #: app/ui/main_window.py
 msgid "Pestaña &siguiente"
 msgstr "&Hurrengo fitxa"
@@ -10815,6 +11069,10 @@ msgstr "fitxa itxia berreskuratu berriro ireki"
 #: app/ui/help_topics.py
 msgid "Pestañas"
 msgstr "Fitxak"
+
+#: app/ui/scale_dialog.py
+msgid "pies (ft)"
+msgstr "oin (ft)"
 
 #: app/ui/main_window.py
 msgid "PIN de la tarjeta"
@@ -10954,6 +11212,10 @@ msgstr "Jarri izena zure koloreei"
 msgid "Poner número de entrada (uno más cada vez)"
 msgstr "Jarri sarrera-zenbakia (bat gehiago aldi bakoitzean)"
 
+#: app/ui/measure_panel.py
+msgid "Poner o cambiar la escala: escribiéndola o midiendo algo conocido"
+msgstr "Eskala jarri edo aldatu: idatzita edo ezaguna den zerbait neurtuta"
+
 #: app/ui/everyday.py
 msgid "poner sello; poner tic; marcar casilla; poner visto bueno; sello de pagado"
 msgstr "zigilua jarri; tik bat jarri; laukia markatu; oniritzia jarri; ordaindutako zigilua"
@@ -11017,6 +11279,11 @@ msgstr "Jarri «Jasota» data, ordua eta sarrera-zenbakiarekin"
 #: app/ui/color_menu.py
 msgid "Ponerle nombre a este color…"
 msgstr "Jarri izena kolore honi…"
+
+#: app/ui/measure_panel.py
+#: app/ui/pdf_view.py
+msgid "Ponerle nombre…"
+msgstr "Izena jarri…"
 
 #: app/ui/pdf_view.py
 msgid "Ponerle una flecha"
@@ -11314,6 +11581,10 @@ msgstr "Hainbat PDF bakarrean batu ditzakezu, edo bat zatitan zatitu."
 #: app/ui/main_window.py
 msgid "Puesto. Se guarda en el PDF al guardar; Deshacer lo quita."
 msgstr "Jarrita. Gordetzean PDFan gordetzen da; Desegin aukerak kentzen du."
+
+#: app/ui/scale_dialog.py
+msgid "pulgadas (in)"
+msgstr "hazbete (in)"
 
 #: app/ui/help_topics.py
 msgid "Pulsa el botón de las dos hojas, abajo a la derecha junto al tamaño, o Menú → Ver → Dos páginas."
@@ -11646,6 +11917,7 @@ msgstr "{0}. or."
 
 #: app/ui/annotation_panel.py
 #: app/ui/data_panel.py
+#: app/ui/measure_panel.py
 msgid "Pág. {0} · {1}"
 msgstr "{0}. or. · {1}"
 
@@ -11654,6 +11926,7 @@ msgid "Pág. {0}:  {1}[{2}]{3}"
 msgstr "{0}. or.:  {1}[{2}]{3}"
 
 #: app/ui/main_window.py
+#: app/ui/measure_panel.py
 #: app/ui/page_box.py
 msgid "Página"
 msgstr "Orrialdea"
@@ -11708,6 +11981,18 @@ msgstr "{0}/{1}. orrialdea…"
 #: app/ui/text_only.py
 msgid "Página {0}: es una imagen, no tiene texto"
 msgstr "{0}. orrialdea: irudi bat da, ez du testurik"
+
+#: app/ui/measure_panel.py
+msgid "Página {0}: escala {1}"
+msgstr "{0}. orria: {1} eskala"
+
+#: app/ui/measure_panel.py
+msgid "Página {0}: medidas del papel"
+msgstr "{0}. orria: paperaren neurriak"
+
+#: app/ui/measure_panel.py
+msgid "Página {0}: sin escala aún"
+msgstr "{0}. orria: oraindik eskalarik gabe"
 
 #: app/ui/translate_panel.py
 msgid "Página {0}: {1}{2} → {3}."
@@ -12111,6 +12396,14 @@ msgstr "Kendu orrialdetik (Supr)"
 msgid "Qué anotaciones ver"
 msgstr "Zein ohar ikusi"
 
+#: app/ui/measure_panel.py
+msgid "Qué es"
+msgstr "Zer den"
+
+#: app/ui/main_window.py
+msgid "Qué es, por ejemplo «Salón» (vacío: sin nombre):"
+msgstr "Zer den, adibidez «Egongela» (hutsik: izenik gabe):"
+
 #: app/ui/main_window.py
 msgid "Qué hace el programa y cómo se usa cada función"
 msgstr "Zer egiten duen programak eta nola erabiltzen den funtzio bakoitza"
@@ -12221,8 +12514,8 @@ msgid "Reconocer texto en otros idiomas"
 msgstr "Testua beste hizkuntza batzuetan ezagutu"
 
 #: app/ui/features.py
-msgid "Reconocer texto, ver al lado, ver solo el texto, leer en voz alta, contar palabras, poner una imagen, enlazar, carpeta de documentos, márgenes y hojas"
-msgstr "Ezagutu testua, ikusi alboan, ikusi testua bakarrik, irakurri ozen, zenbatu hitzak, jarri irudi bat, estekatu, dokumentuen karpeta, marjinak eta orriak"
+msgid "Reconocer texto, ver al lado, ver solo el texto, leer en voz alta, contar palabras, medir, poner una imagen, enlazar, carpeta de documentos, márgenes y hojas"
+msgstr "Ezagutu testua, ikusi alboan, ikusi testua bakarrik, irakurri ozen, zenbatu hitzak, neurtu, jarri irudi bat, estekatu, dokumentuen karpeta, marjinak eta orriak"
 
 #: app/ui/ocr_banner.py
 msgid "Reconociendo el texto: página {0} de {1}. Puedes seguir leyendo mientras tanto."
@@ -13256,6 +13549,10 @@ msgstr "PDFak pasahitza badu, kopiak ez du eskatzen: egoitzek ez dituzte babestu
 msgid "Si el PDF tiene contraseña, la pide. La contraseña nunca se guarda."
 msgstr "PDFak pasahitza badu, eskatzen du. Pasahitza ez da inoiz gordetzen."
 
+#: app/ui/help_topics.py
+msgid "Si el plano se imprimió o se escaneó a otro tamaño, la escala que pone ya no vale: mide algo conocido."
+msgstr "Planoa beste tamaina batean inprimatu edo eskaneatu bazen, jartzen duen eskalak ez du balio: neurtu ezaguna den zerbait."
+
 #: app/ui/recovery_dialog.py
 msgid "Si eliges «Ahora no», se conservan {0} en Archivo → Recuperar cambios descartados."
 msgstr "«Orain ez» aukeratzen baduzu, {0} gordetzen dira Fitxategia → Berreskuratu baztertutako aldaketak atalean."
@@ -13705,6 +14002,26 @@ msgstr "Azpimarratu hautatutakoa"
 msgid "Subíndice: letra pequeña abajo, como en H₂O (Ctrl+-)"
 msgstr "Azpiindizea: letra txikia behean, H₂O-n bezala (Ctrl+-)"
 
+#: app/ui/scale_dialog.py
+msgid "Suele estar en una esquina. Sirve si esta página ({0}) es del tamaño del plano original; si se redujo o se amplió, mide algo conocido."
+msgstr "Izkina batean egon ohi da. Orri hau ({0}) jatorrizko planoaren tamainakoa bada balio du; txikitu edo handitu bazen, neurtu ezaguna den zerbait."
+
+#: app/ui/measure_panel.py
+msgid "Suman las {0} elegidas:"
+msgstr "Hautatutako {0} neurrien batura:"
+
+#: app/ui/measure_panel.py
+msgid "Suman todas:"
+msgstr "Guztien batura:"
+
+#: app/ui/measure_panel.py
+msgid "Superficie"
+msgstr "Azalera"
+
+#: app/ui/measure_panel.py
+msgid "Superficies: {0}"
+msgstr "Azalerak: {0}"
+
 #: app/ui/paragraph_editor.py
 msgid "Superíndice: letra pequeña arriba, como en m² (Ctrl++)"
 msgstr "Goi-indizea: letra txikia goian, m²-n bezala (Ctrl++)"
@@ -14072,6 +14389,10 @@ msgstr "Amaitu"
 #: app/ui/path_tool.py
 msgid "Terminar la forma"
 msgstr "Amaitu forma"
+
+#: app/ui/path_tool.py
+msgid "Terminar la medida"
+msgstr "Neurria amaitu"
 
 #: app/ui/annotation_panel.py
 #: app/ui/features.py
@@ -14460,9 +14781,33 @@ msgstr "Botoi txiki bat proiektuari lagundu nahi dionarentzat. Menua → Laguntz
 msgid "Un campo que el propio formulario trae ya puesto, como el país, vuelve a ese valor."
 msgstr "Formularioak berak beteta dakarren eremu bat, herrialdea adibidez, balio horretara itzultzen da."
 
+#: app/ui/measure_panel.py
+msgid "Un clic en cada esquina y doble clic en la última"
+msgstr "Klik bat izkina bakoitzean eta klik bikoitza azkenean"
+
 #: app/ui/main_window.py
 msgid "Un clic en cada esquina y doble clic en la última (Esc: dejarlo)."
 msgstr "Klik izkina bakoitzean eta klik bikoitza azkenean (Esc: utzi)."
+
+#: app/ui/main_window.py
+msgid "Un clic en cada esquina y doble clic en la última (Mayús: recto; Esc: dejarlo)."
+msgstr "Klik bat izkina bakoitzean eta klik bikoitza azkenean (Maius: zuzen; Esc: utzi)."
+
+#: app/ui/measure_panel.py
+msgid "Un clic en cada extremo"
+msgstr "Klik bat mutur bakoitzean"
+
+#: app/ui/main_window.py
+msgid "Un clic en cada extremo (Mayús: recto; Ctrl: sin ajustarse a las líneas)."
+msgstr "Klik bat mutur bakoitzean (Maius: zuzen; Ctrl: lerroetara doitu gabe)."
+
+#: app/ui/main_window.py
+msgid "Un clic en cada extremo de algo que sepas cuánto mide (Esc: dejarlo)."
+msgstr "Klik bat zenbat neurtzen duen dakizun zerbaiten mutur bakoitzean (Esc: utzi)."
+
+#: app/ui/scale_dialog.py
+msgid "Un clic en cada extremo de una pared, una puerta o una cota del plano"
+msgstr "Klik bat planoko horma, ate edo kota baten mutur bakoitzean"
 
 #: app/ui/help_topics.py
 msgid "Un clic en el enlace abre la web en el navegador, va a la página, o abre el otro documento al lado, en ese sitio."
@@ -14686,6 +15031,14 @@ msgstr "Behin gehituta, ahotsak internetik gabe funtzionatzen du."
 #: app/ui/help_topics.py
 msgid "Unas palabras que llevan a una web, a un correo, a otra página o a otro documento"
 msgstr "Webgune batera, posta batera, beste orrialde batera edo beste dokumentu batera daramaten hitzak"
+
+#: app/ui/measure_panel.py
+msgid "Unidad"
+msgstr "Unitatea"
+
+#: app/ui/scale_dialog.py
+msgid "Unidad de lo que mide en realidad"
+msgstr "Benetan neurtzen duenaren unitatea"
 
 #: app/ui/main_window.py
 msgid "Unido"
@@ -15281,6 +15634,10 @@ msgstr "Ordenagailu honetan arkatz bat erabili da jada: hatzak orrialdea bakarri
 msgid "Yahoo Mail, en el navegador"
 msgstr "Yahoo Mail, nabigatzailean"
 
+#: app/ui/scale_dialog.py
+msgid "yardas (yd)"
+msgstr "yarda (yd)"
+
 #: app/ui/my_data_dialog.py
 msgid "Yo"
 msgstr "Ni"
@@ -15613,6 +15970,10 @@ msgstr "{0} · {1}. or."
 msgid "{0} · {1}"
 msgstr "{0} · {1}"
 
+#: app/ui/scale_dialog.py
+msgid "{0} × {1} cm"
+msgstr "{0} × {1} cm"
+
 #: app/ui/settings_dialog.py
 msgid "{0} → {1} ({2})"
 msgstr "{0} → {1} ({2})"
@@ -15716,6 +16077,10 @@ msgstr "«Gorde berez lanean ari naizen bitartean» aukerak editatu gabeko denbo
 #: app/ui/help_topics.py
 msgid "«Libro de Excel» es lo más cómodo: una fila con los nombres de los campos y otra con lo que hay en cada uno. Los ceros de delante de un código postal no se pierden, como pasa al abrir un CSV en Excel."
 msgstr "«Excel liburua» da erosoena: errenkada bat eremuen izenekin eta beste bat bakoitzean dagoenarekin. Posta-kode baten aurreko zeroak ez dira galtzen, CSV bat Excelen irekitzean gertatzen den bezala."
+
+#: app/ui/help_topics.py
+msgid "«Medir» te dice cuánto mide una pared o una habitación en un plano, a su escala."
+msgstr "«Neurtu» aukerak plano bateko horma edo gela batek zenbat neurtzen duen esaten dizu, bere eskalan."
 
 #: app/ui/help_topics.py
 msgid "«Mis datos» guarda también los de tu empresa (CIF, IBAN, representante)."
