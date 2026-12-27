@@ -3452,7 +3452,7 @@ en voz alta, medir y pasar a PowerPoint estaban descartados: los aprobó el 27/1
 | V.13 | Firmar con certificado y cerrar el documento a cambios | Los validadores dicen que no se permiten cambios | ✅ en `main`; falta probarlo en el ordenador de Julen |
 | V.14 | Mover, borrar y cambiar de color las líneas y los recuadros del propio PDF | Quito una raya de un impreso y lo demás no se mueve | ✅ en main; falta probarlo en el ordenador de Julen |
 | V.15 | Vista de solo texto, desplazamiento automático y contar palabras | Leo un PDF de dos columnas con letra grande y en una sola |✅ en main; falta probarlo en el ordenador de Julen |
-| V.16 | Encadenar varias tareas en muchos archivos | Una carpeta se reconoce, se numera y se comprime de una vez | ⬜ |
+| V.16 | Encadenar varias tareas en muchos archivos | Una carpeta se reconoce, se numera y se comprime de una vez | ✅ en main; falta probarlo en el ordenador de Julen |
 | V.17 | Editar el texto de una página escaneada, imitando su letra (Acrobat Pro y FineReader lo hacen). Julen dijo que sí si sale bien; si solo sale a medias, contárselo antes | Cambio una palabra en una página escaneada y no se nota el remiendo | ✅ en main; falta probarlo en el ordenador de Julen |
 | V.18 | Auditoría completa del programa, justo antes de la Release (pedida por Julen el 27/12/2026), en un hilo propio cuando estén hechas las de arriba. Mira que todo funcione bien y, además, la interfaz de cada modo: ninguna función escondida ni en un solo sitio, todo a la vista y cómodo. Si con tantas funciones hace falta cambiar la interfaz, se cambia. Y las **interacciones**, como lo haría una persona trabajando: escribir un texto, moverlo, seleccionarlo, volver a editarlo, deshacer, cambiar de herramienta, girar la página, guardar y volver a abrir, con cada cosa que se pone en un PDF. Lo que esté hecho de forma básica se mejora | Cada función se ha probado y se encuentra sin ayuda en su modo, y lo que ha salido está arreglado | ⬜ |
 
@@ -3703,8 +3703,18 @@ Lo decidido de cada una:
     seleccionar o al cambiar de página.
   - Fallo que salió y también tenía V.4: «Tema 1», «Tema 2»… arriba de cada página se tomaba por
     cabecera y se callaba → con la letra más grande que la del texto, es un título.
-- **V.16**: una lista de pasos que se guarda con nombre y se vuelve a usar. En pantalla se llama
-  por lo que hace («Varias tareas seguidas»), no «encadenar».
+- **V.16** (hecha): «Varias tareas seguidas», dentro de «Varios archivos a la vez»
+  (`core/many_files.STEPS`, `ui/steps_box.py`), y también en el menú Archivo y en «Convertir».
+  Las listas se guardan con nombre en los ajustes y hay cuatro ya hechas.
+  - Decidido: de cada documento sale una copia con todo hecho («… (listo)»). Los pasos se hacen
+    en una carpeta temporal: si uno falla no queda nada a medias y se dice cuál fue.
+  - Decidido: pasar a Word, a imágenes… saca otro archivo como está el documento en ese punto y
+    no cambia el PDF, que se guarda también si no se dice lo contrario.
+  - Cada paso nuevo se coloca donde mejor queda. PDF/A y contraseña van después de los otros
+    cambios (uno de los dos), porque lo que viniera detrás los estropearía; se avisa.
+  - La contraseña no se guarda nunca con la lista.
+  - Nuevas también sueltas en «Varios archivos a la vez»: quitar las hojas en blanco, fijar lo
+    rellenado, quitar los datos ocultos, PDF/A y poner contraseña.
 - **V.17** (hecha): `core/scan_read` lee la foto y `core/scan_edit` escribe en ella.
   - Cómo va: la foto enderezada se lee como palabras con su letra (se elige comparando el
     dibujo de cada fuente con la foto), su tamaño, su negrita y su color. Con eso se hace una

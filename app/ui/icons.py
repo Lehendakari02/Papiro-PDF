@@ -143,6 +143,11 @@ ICONS: dict[str, str] = {
         '<path d="M12 3.5l9 4.8-9 4.8-9-4.8z"/><path d="M4.5 12.2L12 16.2l7.5-4"/>'
         '<path d="M4.5 16L12 20l7.5-4"/>'
     ),
+    "task_list": (
+        '<path d="M10 6h10"/><path d="M10 12h10"/><path d="M10 18h10"/>'
+        '<path d="M3.5 6l1.5 1.5L7.5 5"/><path d="M3.5 12l1.5 1.5L7.5 11"/>'
+        '<path d="M3.5 18l1.5 1.5L7.5 17"/>'
+    ),
     "print_poster": (
         '<path d="M4 3h16v18H4z"/><path d="M12 3v18M4 12h16"/>'
         '<path d="M7 17.5l3.5-4 3.5 4.5 2-2 2 2"/>'

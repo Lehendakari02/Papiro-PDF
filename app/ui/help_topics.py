@@ -1615,7 +1615,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "Di qué hacer: comprimir, reconocer el texto de los escaneados, o pasar a PDF, Word, "
             "PowerPoint, Excel, texto o imágenes.",
             "También puedes numerar las páginas de todos o ponerles una marca de agua: con "
-            "«Elegir…» dices qué poner.",
+            "«Elegir…» dices qué poner. O quitar las hojas en blanco y los datos ocultos, fijar "
+            "lo rellenado, hacer un PDF/A o poner una contraseña.",
             "Pulsa «Añadir una carpeta…» o «Añadir archivos…», o arrástralos a la lista.",
             "Elige si las copias van junto a cada original o todas en una carpeta, y pulsa "
             "«Empezar».",
@@ -1630,9 +1631,35 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "Para numerar un expediente, pon los documentos en orden: el segundo sigue donde "
             "acaba el primero. Al terminar te dice qué páginas tiene cada uno.",
             "«Parar» deja lo que ya está hecho.",
+            "¿Varias de estas cosas con los mismos archivos? Elige «Varias tareas seguidas».",
         ),
         "lote masivo muchos carpeta entera todos comprimir convertir reconocer ocr word excel "
         "powerpoint imagenes texto numerar expediente marca de agua",
+    ),
+    "task_list": (
+        (
+            "Elige «Varias tareas seguidas» (en Archivo, o en Organizar, en «Convertir»).",
+            "Escoge una lista ya hecha, o ponle tú los pasos con «Añadir un paso». Cada uno se "
+            "coloca donde mejor queda; con «Antes» y «Después», o arrastrándolo, lo cambias.",
+            "Debajo de los pasos di cómo se hace cada uno: cuánto comprimir, qué números poner…",
+            "Añade los archivos o una carpeta entera, elige dónde se guardan las copias y pulsa "
+            "«Empezar».",
+            "¿Lo vas a repetir? «Guardar la lista…» la guarda con el nombre que quieras y otro "
+            "día la eliges arriba.",
+        ),
+        (
+            "Los originales no se tocan nunca. De cada uno sale una copia con todo hecho, no una "
+            "por cada paso.",
+            "Pasar a Word, Excel, imágenes… saca otro archivo tal como está el documento en ese "
+            "momento. Si no quieres además el PDF, quita «Guardar también el PDF».",
+            "Si un paso no se puede hacer con un documento, no se guarda nada de ese a medias; al "
+            "final se dice cuál fue y los demás siguen.",
+            "La contraseña no se guarda con la lista: se escribe cada vez.",
+            "Si en la carpeta hay también Word o fotos, añade el paso «Pasar a PDF lo que no lo "
+            "sea».",
+        ),
+        "lista pasos macro acción automatizar repetir lote carpeta reconocer numerar comprimir "
+        "contraseña pdf/a word hojas en blanco datos ocultos",
     ),
     "edit_images": (
         (
@@ -2541,6 +2568,11 @@ TIPS: list[tuple[str, str]] = [
         "¿Una copia para entregar? «Números y marca de agua» numera las páginas y le pone "
         "«COPIA» en diagonal.",
         "page_marks",
+    ),
+    (
+        "¿Haces siempre lo mismo con lo que escaneas? En «Varias tareas seguidas» guardas los "
+        "pasos en una lista y los haces todos de una vez.",
+        "task_list",
     ),
     (
         "¿Un plano con demasiadas cosas a la vez? En «Capas» puedes ocultar las que no "

@@ -381,6 +381,7 @@ msgstr "&As miñas palabras…"
 msgid "&Mostrar la contraseña"
 msgstr "&Amosar o contrasinal"
 
+#: app/ui/many_files_dialog.py
 #: app/ui/organize_dialogs.py
 msgid "&Mostrar lo que escribo"
 msgstr "&Amosar o que escribo"
@@ -1513,6 +1514,10 @@ msgstr "Anterior"
 msgid "Anterior: «{0}»\nNueva: «{1}»"
 msgstr "Anterior: «{0}»\nNova: «{1}»"
 
+#: app/ui/steps_box.py
+msgid "Antes"
+msgstr "Antes"
+
 #: app/ui/help_topics.py
 msgid "Antes de subir un formulario a una sede, «Preparar para enviar» lo deja fijo, limpio y del tamaño que piden."
 msgstr "Antes de subir un formulario a unha sede, «Preparar para enviar» déixao fixo, limpo e do tamaño que piden."
@@ -1892,6 +1897,10 @@ msgstr "Enga&dir…"
 msgid "Añade al menos dos documentos."
 msgstr "Engade polo menos dous documentos."
 
+#: app/ui/help_topics.py
+msgid "Añade los archivos o una carpeta entera, elige dónde se guardan las copias y pulsa «Empezar»."
+msgstr "Engade os ficheiros ou un cartafol enteiro, escolle onde se gardan as copias e preme «Comezar»."
+
 #: app/ui/attachments_dialog.py
 msgid "Añadido. Se guarda dentro del PDF al guardar; Deshacer lo quita."
 msgstr "Engadido. Gárdase dentro do PDF ao gardar; Desfacer quítao."
@@ -1999,6 +2008,10 @@ msgstr "Engadir páxinas doutro PDF ou imaxes"
 #: app/ui/everyday.py
 msgid "añadir texto; poner texto; insertar texto; meter texto; escribir en el pdf; escribir encima; cambiar letra; cambiar fuente; negrita; color de letra; tamaño de letra; poner fecha"
 msgstr "engadir texto; poñer texto; inserir texto; meter texto; escribir no pdf; escribir enriba; cambiar letra; cambiar fonte; negra; color de letra; cor de letra; tamaño de letra; poñer data"
+
+#: app/ui/steps_box.py
+msgid "Añadir un &paso"
+msgstr "Engadir un &paso"
 
 #: app/ui/settings_dialog.py
 msgid "Añadir un &sello de tiempo (necesita internet)"
@@ -2134,6 +2147,10 @@ msgstr "Borrar a forma"
 #: app/ui/pdf_view.py
 msgid "Borrar la imagen"
 msgstr "Borrar a imaxe"
+
+#: app/ui/steps_box.py
+msgid "Borrar la lista"
+msgstr "Borrar a lista"
 
 #: app/ui/pdf_view.py
 msgid "Borrar la marca"
@@ -3113,6 +3130,7 @@ msgid "Comprimir"
 msgstr "Comprimir"
 
 #: app/ui/many_files_dialog.py
+#: app/ui/steps_box.py
 msgid "Comprimir (que ocupen menos)"
 msgstr "Comprimir (que ocupen menos)"
 
@@ -3407,6 +3425,14 @@ msgstr "Contrasinal do documento"
 #: app/ui/organize_dialogs.py
 msgid "Contraseña nueva"
 msgstr "Contrasinal novo"
+
+#: app/ui/many_files_dialog.py
+msgid "Contraseña para las copias"
+msgstr "Contrasinal para as copias"
+
+#: app/ui/many_files_dialog.py
+msgid "Contraseña:"
+msgstr "Contrasinal:"
 
 #: app/ui/features.py
 msgid "Convertir"
@@ -3954,6 +3980,10 @@ msgid "De:"
 msgstr "De:"
 
 #: app/ui/help_topics.py
+msgid "Debajo de los pasos di cómo se hace cada uno: cuánto comprimir, qué números poner…"
+msgstr "Debaixo dos pasos di como se fai cada un: canto comprimir, que números poñer…"
+
+#: app/ui/help_topics.py
 msgid "Debajo se pone la fecha de hoy (se puede quitar en el menú de Firmar)."
 msgstr "Debaixo ponse a data de hoxe (pódese quitar no menú de Asinar)."
 
@@ -4177,6 +4207,10 @@ msgstr "Desprazamento automático"
 #: app/ui/form_designer.py
 msgid "Desplegable"
 msgstr "Despregable"
+
+#: app/ui/steps_box.py
+msgid "Después"
+msgstr "Despois"
 
 #: app/ui/help_topics.py
 msgid "Después busca, subraya y copia como en cualquier documento."
@@ -5322,6 +5356,14 @@ msgstr "Escolle unha diferenza da lista: márcase nas dúas versións e as dúas
 msgid "Elige una foto o un escaneado del sello de tinta de tu empresa, o su logotipo. El papel blanco se quita solo y el sello queda guardado en este ordenador para ponerlo con un clic."
 msgstr "Escolle unha foto ou un escaneado do selo de tinta da túa empresa, ou o seu logotipo. O papel branco quítase só e o selo queda gardado neste ordenador para poñelo cun clic."
 
+#: app/ui/steps_box.py
+msgid "Elige una lista ya hecha o añade los pasos"
+msgstr "Escolle unha lista xa feita ou engade os pasos"
+
+#: app/ui/many_files_dialog.py
+msgid "Elige una lista ya hecha o añade los pasos con «Añadir un paso»."
+msgstr "Escolle unha lista xa feita ou engade os pasos con «Engadir un paso»."
+
 #: app/ui/help_topics.py
 msgid "Elige «Capas» (en la flecha de «Miniaturas», en Leer, o en el menú Ver). Se abre la lista a la izquierda."
 msgstr "Escolle «Capas» (na frecha de «Miniaturas», en Ler, ou no menú Ver). Ábrese a lista á esquerda."
@@ -5337,6 +5379,10 @@ msgstr "Escolle «Intercalar caras escaneadas» e preme «Ordenar»: quedan dian
 #: app/ui/help_topics.py
 msgid "Elige «Los márgenes blancos» para que quede solo lo impreso, con 6 mm de papel alrededor (cámbialo en «Dejar alrededor»; 0 lo deja pegado al texto), o pon cuántos milímetros quitar de cada lado (para el borde negro de un escaneo). La próxima vez recuerda lo que elegiste."
 msgstr "Escolle «As marxes brancas» para que quede só o impreso, con 6 mm de papel arredor (cámbiao en «Deixar arredor»; 0 déixao pegado ao texto), ou pon cantos milímetros quitar de cada lado (para o bordo negro dun escaneo). A próxima vez lembra o que escolliches."
+
+#: app/ui/help_topics.py
+msgid "Elige «Varias tareas seguidas» (en Archivo, o en Organizar, en «Convertir»)."
+msgstr "Escolle «Varias tarefas seguidas» (en Ficheiro, ou en Organizar, en «Converter»)."
 
 #: app/ui/help_topics.py
 msgid "Elige «Varios archivos a la vez» (en Archivo, o en Organizar, en «Convertir»)."
@@ -5731,6 +5777,10 @@ msgid "En «{0}» has quitado algo hecho con otro programa que es demasiado gran
 msgstr "En «{0}» quitaches algo feito con outro programa que é demasiado grande para gardar unha copia. Se gardas, Desfacer xa non poderá devolvelo (seguirá en Arquivo → Versións anteriores).\n\nSe non estás seguro, garda unha copia."
 
 #: app/ui/many_files_dialog.py
+msgid "En «{0}» hay además {1} archivos que no son PDF. Para incluirlos, añade el paso «Pasar a PDF lo que no lo sea» y vuelve a añadir la carpeta."
+msgstr "En «{0}» hai ademais {1} ficheiros que non son PDF. Para incluílos, engade o paso «Pasar a PDF o que non o sexa» e volve engadir o cartafol."
+
+#: app/ui/many_files_dialog.py
 msgid "En «{0}» no hay archivos para esto."
 msgstr "En «{0}» non hai ficheiros para isto."
 
@@ -5902,6 +5952,10 @@ msgstr "É un formulario de Adobe (XFA): na copia, tamén Adobe amosará o que v
 msgid "Es un formulario de Adobe (XFA): en las copias, también Adobe mostrará lo que se ve aquí."
 msgstr "É un formulario de Adobe (XFA): nas copias, tamén Adobe amosará o que se ve aquí."
 
+#: app/ui/many_files_dialog.py
+msgid "es un formulario que solo abre Adobe Reader."
+msgstr "é un formulario que só abre Adobe Reader."
+
 #: app/core/replace_text.py
 msgid "Es una foto y ahí no se lee bien: cámbialo a mano con «Editar texto»."
 msgstr "É unha foto e aí non se le ben: cámbiao á man con «Editar texto»."
@@ -5999,6 +6053,14 @@ msgstr "Escala…"
 msgid "Escaneado"
 msgstr "Escaneado"
 
+#: app/ui/steps_box.py
+msgid "Escaneados a Word"
+msgstr "Escaneados a Word"
+
+#: app/ui/steps_box.py
+msgid "Escaneados para guardar"
+msgstr "Escaneados para gardar"
+
 #: app/ui/scan_dialog.py
 msgid "Escaneando…"
 msgstr "Escaneando…"
@@ -6031,6 +6093,10 @@ msgstr "Escanear follas desde o escáner ou a impresora multifunción a un PDF"
 msgid "escanear pdf; escanear documento; escanear a pdf; usar el escáner"
 msgstr "escanear pdf; escanear documento; escanear a pdf; usar o escáner"
 
+#: app/ui/help_topics.py
+msgid "Escoge una lista ya hecha, o ponle tú los pasos con «Añadir un paso». Cada uno se coloca donde mejor queda; con «Antes» y «Después», o arrastrándolo, lo cambias."
+msgstr "Escolle unha lista xa feita, ou ponlle ti os pasos con «Engadir un paso». Cada un colócase onde mellor queda; con «Antes» e «Despois», ou arrastrándoo, cámbialo."
+
 #: app/ui/field_dialog.py
 msgid "Escribe al menos una opción, una por línea."
 msgstr "Escribe polo menos unha opción, unha por liña."
@@ -6054,6 +6120,10 @@ msgstr "Escribe o texto que irá sobre a páxina…"
 #: app/ui/help_topics.py
 msgid "Escribe en la casilla «Buscar» de arriba."
 msgstr "Escribe na caixa «Buscar» de arriba."
+
+#: app/ui/many_files_dialog.py
+msgid "Escribe la contraseña: al menos {0} letras o números."
+msgstr "Escribe o contrasinal: polo menos {0} letras ou números."
 
 #: app/ui/link_dialog.py
 msgid "Escribe la dirección de una web o de un correo."
@@ -6605,6 +6675,10 @@ msgstr "excel xlsx táboa folla cálculo números extracto banco csv calc"
 msgid "excel xlsx tabla tablas hoja de cálculo números sumar columnas filas extracto banco libreoffice calc csv"
 msgstr "excel xlsx táboa táboas folla de cálculo números sumar columnas filas extracto banco libreoffice calc csv"
 
+#: app/ui/steps_box.py
+msgid "Expediente numerado"
+msgstr "Expediente numerado"
+
 #: app/ui/xfa_banner.py
 msgid "Explica qué formularios son estos y cómo rellenarlos"
 msgstr "Explica que formularios son estes e como enchelos"
@@ -6730,6 +6804,14 @@ msgstr "Data: {0} (a do ordenador que asinou)"
 #: app/ui/prepare_dialog.py
 msgid "Fijar lo &rellenado en la página ({0} campos): ya no se podrá cambiar"
 msgstr "Fixar o &enchido na páxina ({0} campos): xa non se poderá cambiar"
+
+#: app/ui/steps_box.py
+msgid "Fijar lo rellenado y las notas"
+msgstr "Fixar o enchido e as notas"
+
+#: app/ui/many_files_dialog.py
+msgid "Fijar lo rellenado y las notas en la página"
+msgstr "Fixar o enchido e as notas na páxina"
 
 #: app/ui/prepare_dialog.py
 msgid "Fijar también las &notas, marcas, firmas y sellos ({0})"
@@ -7283,6 +7365,11 @@ msgstr "Gardar como &PDF/A (para arquivar)"
 msgid "Guardar como documento de Word"
 msgstr "Gardar como documento de Word"
 
+#: app/ui/many_files_dialog.py
+#: app/ui/steps_box.py
+msgid "Guardar como PDF/A (para archivar)"
+msgstr "Gardar como PDF/A (para arquivar)"
+
 #: app/ui/main_window.py
 msgid "Guardar como presentación de PowerPoint"
 msgstr "Gardar como presentación de PowerPoint"
@@ -7358,6 +7445,14 @@ msgstr "Gardar en favoritas"
 msgid "Guardar en una carpeta las fotos e imágenes que lleva el documento, con su calidad"
 msgstr "Gardar nun cartafol as fotos e imaxes que leva o documento, coa súa calidade"
 
+#: app/ui/steps_box.py
+msgid "Guardar estos pasos con un nombre, para usarlos otro día"
+msgstr "Gardar estes pasos cun nome, para usalos outro día"
+
+#: app/ui/steps_box.py
+msgid "Guardar la &lista…"
+msgstr "Gardar a &lista…"
+
 #: app/ui/clean_dialog.py
 msgid "Guardar la copia"
 msgstr "Gardar a copia"
@@ -7393,6 +7488,10 @@ msgstr "Gardar a imaxe"
 #: app/ui/pdf_view.py
 msgid "Guardar la imagen…"
 msgstr "Gardar a imaxe…"
+
+#: app/ui/steps_box.py
+msgid "Guardar la lista"
+msgstr "Gardar a lista"
 
 #: app/ui/main_window.py
 msgid "Guardar la página como imagen"
@@ -7445,6 +7544,10 @@ msgstr "Gardar só mentres traballo"
 msgid "Guardar solo y qué hacer al cerrar"
 msgstr "Gardar só e que facer ao pechar"
 
+#: app/ui/steps_box.py
+msgid "Guardar también el PDF"
+msgstr "Gardar tamén o PDF"
+
 #: app/ui/attachments_dialog.py
 msgid "Guardar todos los archivos en una carpeta"
 msgstr "Gardar todos os ficheiros nun cartafol"
@@ -7491,6 +7594,14 @@ msgstr "Cambiou da anterior á nova"
 msgid "Ha ocurrido un error"
 msgstr "Produciuse un erro"
 
+#: app/ui/steps_box.py
+msgid "Hacer este paso antes"
+msgstr "Facer este paso antes"
+
+#: app/ui/steps_box.py
+msgid "Hacer este paso después"
+msgstr "Facer este paso despois"
+
 #: app/ui/everyday.py
 msgid "hacer formulario; pdf rellenable; hacer pdf rellenable; poner casillas; campo para escribir; formulario editable"
 msgstr "facer formulario; pdf cubrible; facer pdf cubrible; poñer cadros; campo para escribir; formulario editable"
@@ -7498,6 +7609,15 @@ msgstr "facer formulario; pdf cubrible; facer pdf cubrible; poñer cadros; campo
 #: app/ui/everyday.py
 msgid "hacer resumen; sacar lo subrayado; copiar lo subrayado; imprimir solo lo subrayado; exportar notas"
 msgstr "facer resumo; sacar o subliñado; copiar o subliñado; imprimir só o subliñado; exportar notas"
+
+#: app/ui/everyday.py
+msgid "hacer varias cosas a la vez; hacer siempre lo mismo; reconocer y comprimir una carpeta; automatizar tareas; guardar una lista de tareas; hacer todo de una vez"
+msgstr "facer varias cousas á vez; facer sempre o mesmo; recoñecer e comprimir un cartafol; automatizar tarefas; gardar unha lista de tarefas; facer todo dunha vez"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Hacer varias cosas de una vez con un archivo o con una carpeta entera: reconocer, numerar, comprimir…"
+msgstr "Facer varias cousas dunha vez cun ficheiro ou cun cartafol enteiro: recoñecer, numerar, comprimir…"
 
 #: app/ui/library_window.py
 msgid "Has llegado a la página {0} de {1}"
@@ -7683,6 +7803,22 @@ msgstr "feito, pero algunha páxina escaneada quedou sen texto."
 msgid "hecho, pero en la copia su firma con certificado ya no vale."
 msgstr "feito, pero na copia a súa sinatura con certificado xa non vale."
 
+#: app/ui/many_files_dialog.py
+msgid "hecho, pero en lo escaneado no se han encontrado letras."
+msgstr "feito, pero no escaneado non se atoparon letras."
+
+#: app/ui/many_files_dialog.py
+msgid "hecho, pero no lleva ninguna imagen que sacar."
+msgstr "feito, pero non leva ningunha imaxe que sacar."
+
+#: app/ui/many_files_dialog.py
+msgid "hecho, pero sin Excel: no tiene ninguna tabla."
+msgstr "feito, pero sen Excel: non ten ningunha táboa."
+
+#: app/ui/many_files_dialog.py
+msgid "hecho, pero sin pasarlo a otro formato: es un escaneado sin texto."
+msgstr "feito, pero sen pasalo a outro formato: é un escaneado sen texto."
+
 #: app/ui/settings_dialog.py
 msgid "Hecho. Ahora, clic derecho en un PDF → Abrir con → Elegir otra aplicación → Papiro PDF → Siempre."
 msgstr "Feito. Agora, clic dereito nun PDF → Abrir con → Escoller outra aplicación → Papiro PDF → Sempre."
@@ -7702,6 +7838,10 @@ msgstr "Feito. Pon a folla seguinte e preme «Escanear outra folla», ou «Crear
 #: app/ui/scan_dialog.py
 msgid "Hecho: {0} páginas."
 msgstr "Feito: {0} páxinas."
+
+#: app/ui/many_files_dialog.py
+msgid "hecho; la copia ya no pide contraseña."
+msgstr "feito; a copia xa non pide contrasinal."
 
 #: app/ui/many_files_dialog.py
 msgid "Hechos {0} de {1} archivos."
@@ -8132,6 +8272,10 @@ msgstr "A caixa «Coas anotacións» decide se saen os teus subliñados e notas.
 msgid "La comprobación se hace en este ordenador, sin internet, y no mira si el certificado se ha anulado. Para la comprobación oficial, sube el documento a VALIDe (valide.redsara.es)."
 msgstr "A comprobación faise neste ordenador, sen internet, e non mira se o certificado se anulou. Para a comprobación oficial, sube o documento a VALIDe (valide.redsara.es)."
 
+#: app/ui/help_topics.py
+msgid "La contraseña no se guarda con la lista: se escribe cada vez."
+msgstr "O contrasinal non se garda coa lista: escríbese cada vez."
+
 #: app/ui/password_dialog.py
 msgid "La contraseña no se guarda: se pedirá cada vez que lo abras."
 msgstr "O contrasinal non se garda: pedirase cada vez que o abras."
@@ -8227,6 +8371,10 @@ msgstr "A goma do lapis, ou o seu botón, borran sen cambiar de ferramenta."
 #: app/ui/help_topics.py
 msgid "La goma del lápiz, o su botón, borran."
 msgstr "A goma do lapis, ou o seu botón, borran."
+
+#: app/ui/many_files_dialog.py
+msgid "La imagen de la marca de agua («{0}») ya no está donde estaba: pulsa «Elegir…»."
+msgstr "A imaxe da marca de auga («{0}») xa non está onde estaba: preme «Escoller…»."
 
 #: app/ui/help_topics.py
 msgid "La imagen sale en la página que ves: arrástrala a su sitio y tira de una esquina para cambiar el tamaño."
@@ -8810,8 +8958,21 @@ msgid "Lista de todos tus subrayados, notas y dibujos; por colores, y salta a ca
 msgstr "Lista de todos os teus subliñados, notas e debuxos; por cores, e salta a cada un"
 
 #: app/ui/help_topics.py
+msgid "lista pasos macro acción automatizar repetir lote carpeta reconocer numerar comprimir contraseña pdf/a word hojas en blanco datos ocultos"
+msgstr "lista pasos macro acción automatizar repetir lote cartafol recoñecer numerar comprimir contrasinal pdf/a word follas en branco datos ocultos"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "lista pasos tareas seguidas automatizar automático repetir macro acción carpeta lote reconocer numerar comprimir contraseña word"
+msgstr "lista pasos tarefas seguidas automatizar automático repetir macro acción cartafol lote recoñecer numerar comprimir contrasinal word"
+
+#: app/ui/help_topics.py
 msgid "lista subrayados notas filtrar color"
 msgstr "lista subliñados notas filtrar cor"
+
+#: app/ui/steps_box.py
+msgid "Listas de tareas"
+msgstr "Listas de tarefas"
 
 #: app/ui/help_topics.py
 msgid "Listas: el botón de puntos o el de números pone uno delante de cada línea que separes con Intro. En una lista que ya está, Intro añade otro punto y los números de debajo se corrigen solos, también al quitar uno."
@@ -8820,6 +8981,10 @@ msgstr "Listas: o botón de puntos ou o de números pon un diante de cada liña 
 #: app/ui/main_window.py
 msgid "Listo para enviar: «{0}» ({1})."
 msgstr "Listo para enviar: «{0}» ({1})."
+
+#: app/ui/steps_box.py
+msgid "Listos para enviar"
+msgstr "Listos para enviar"
 
 #: app/ui/help_topics.py
 msgid "llamada bocadillo señalar indicar apuntar flecha comentario recuadro globo"
@@ -9090,6 +9255,10 @@ msgstr "Os números 1 a 9 collen as favoritas na súa orde."
 #: app/ui/help_topics.py
 msgid "Los números empiezan otra vez en el 1 cada año, salvo que quites esa marca."
 msgstr "Os números empezan outra vez no 1 cada ano, agás que quites esa marca."
+
+#: app/ui/help_topics.py
+msgid "Los originales no se tocan nunca. De cada uno sale una copia con todo hecho, no una por cada paso."
+msgstr "Os orixinais non se tocan nunca. De cada un sae unha copia con todo feito, non unha por cada paso."
 
 #: app/ui/help_topics.py
 msgid "Los originales no se tocan nunca. Si un nombre ya existe, la copia lleva un «(2)»."
@@ -9815,6 +9984,14 @@ msgstr "non gardar perdido sen querer descartados"
 msgid "no guardar sin querer perdido"
 msgstr "non gardar sen querer perdido"
 
+#: app/ui/many_files_dialog.py
+msgid "no había nada que cambiar: no se ha hecho copia."
+msgstr "non había nada que cambiar: non se fixo copia."
+
+#: app/ui/many_files_dialog.py
+msgid "no había nada que cambiar: se ha copiado tal cual."
+msgstr "non había nada que cambiar: copiouse tal cal."
+
 #: app/ui/search_panel.py
 msgid "No hace falta poner tildes ni mayúsculas. Intro o flecha abajo: siguiente resultado. Flecha arriba: el anterior."
 msgstr "Non fai falta poñer tiles nin maiúsculas. Intro ou frecha abaixo: seguinte resultado. Frecha arriba: o anterior."
@@ -9958,6 +10135,14 @@ msgstr "Non perdes o que estabas facendo."
 #: app/ui/ocr_banner.py
 msgid "No preguntar más en este documento"
 msgstr "Non preguntar máis neste documento"
+
+#: app/ui/many_files_dialog.py
+msgid "no puede ser PDF/A: su autor lo protegió contra cambios."
+msgstr "non pode ser PDF/A: o seu autor protexeuno contra cambios."
+
+#: app/ui/many_files_dialog.py
+msgid "no puede ser PDF/A: usa un tipo de letra que no lleva dentro."
+msgstr "non pode ser PDF/A: usa un tipo de letra que non leva dentro."
 
 #: app/ui/form_data_work.py
 msgid "No queda sitio en el disco para guardar «{0}»."
@@ -10324,6 +10509,10 @@ msgid "No tiene anotaciones tuyas: la copia saldrá igual que el documento."
 msgstr "Non ten anotacións túas: a copia sairá igual que o documento."
 
 #: app/ui/many_files_dialog.py
+msgid "no tiene hojas en blanco."
+msgstr "non ten follas en branco."
+
+#: app/ui/many_files_dialog.py
 msgid "no tiene páginas escaneadas sin texto."
 msgstr "non ten páxinas escaneadas sen texto."
 
@@ -10364,6 +10553,10 @@ msgstr "Nome de cada ficheiro:"
 #: app/ui/main_window.py
 msgid "Nombre de la favorita"
 msgstr "Nome da favorita"
+
+#: app/ui/steps_box.py
+msgid "Nombre de la lista:"
+msgstr "Nome da lista:"
 
 #: app/ui/main_window.py
 msgid "Nombre de la medida"
@@ -10497,6 +10690,10 @@ msgstr "numerar numero paxina paxinar cabeceira pe marca de auga copia borrador 
 #: app/ui/help_topics.py
 msgid "numerar número de página paginar encabezado pie de página cabecera marca de agua copia borrador confidencial original anulado sello fondo logotipo imagen membrete color expediente foliar"
 msgstr "numerar número de páxina paxinar cabeceira pé de páxina marca de auga copia borrador confidencial orixinal anulado selo fondo logotipo imaxe membrete cor expediente foliar"
+
+#: app/ui/steps_box.py
+msgid "Numerar o poner una marca de agua"
+msgstr "Numerar ou poñer unha marca de auga"
 
 #: app/ui/everyday.py
 msgid "numerar páginas; poner número de página; poner encabezado; poner pie de página; poner marca de agua; quitar marca de agua; poner mi logo en todas las páginas; papel con membrete; cambiar el color del fondo; foliar un expediente; numerar varios documentos seguidos"
@@ -11187,14 +11384,20 @@ msgstr "Pasa por enriba dun debuxo, unha marca ou unha nota para borralo (Esc: d
 msgid "Pasar a PDF (Word, Excel, fotos…)"
 msgstr "Pasar a PDF (Word, Excel, fotos…)"
 
+#: app/ui/steps_box.py
+msgid "Pasar a PDF lo que no lo sea"
+msgstr "Pasar a PDF o que non o sexa"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
 #: app/ui/many_files_dialog.py
+#: app/ui/steps_box.py
 msgid "Pasar a PowerPoint"
 msgstr "Pasar a PowerPoint"
 
 #: app/ui/many_files_dialog.py
+#: app/ui/steps_box.py
 msgid "Pasar a texto"
 msgstr "Pasar a texto"
 
@@ -11202,14 +11405,21 @@ msgstr "Pasar a texto"
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
 #: app/ui/many_files_dialog.py
+#: app/ui/steps_box.py
 msgid "Pasar a Word"
 msgstr "Pasar a Word"
 
+#: app/ui/help_topics.py
+msgid "Pasar a Word, Excel, imágenes… saca otro archivo tal como está el documento en ese momento. Si no quieres además el PDF, quita «Guardar también el PDF»."
+msgstr "Pasar a Word, Excel, imaxes… saca outro ficheiro tal como está o documento nese momento. Se non queres ademais o PDF, quita «Gardar tamén o PDF»."
+
 #: app/ui/many_files_dialog.py
+#: app/ui/steps_box.py
 msgid "Pasar las páginas a imágenes"
 msgstr "Pasar as páxinas a imaxes"
 
 #: app/ui/many_files_dialog.py
+#: app/ui/steps_box.py
 msgid "Pasar las tablas a Excel"
 msgstr "Pasar as táboas a Excel"
 
@@ -11222,6 +11432,18 @@ msgstr "pasar mover outro documento lapela"
 #: app/ui/main_window.py
 msgid "Pasar tablas a Excel"
 msgstr "Pasar táboas a Excel"
+
+#: app/ui/main_window.py
+msgid "Paso {0} de {1}: {2}"
+msgstr "Paso {0} de {1}: {2}"
+
+#: app/ui/steps_box.py
+msgid "Pasos, en orden"
+msgstr "Pasos, en orde"
+
+#: app/ui/many_files_dialog.py
+msgid "Pasos:"
+msgstr "Pasos:"
 
 #: app/ui/read_aloud.py
 msgid "Pausar"
@@ -11531,6 +11753,11 @@ msgstr "Poñer unha cor de &fondo nas páxinas"
 #: app/ui/page_marks_dialog.py
 msgid "Poner una &marca de agua"
 msgstr "Poñer unha &marca de auga"
+
+#: app/ui/many_files_dialog.py
+#: app/ui/steps_box.py
+msgid "Poner una contraseña"
+msgstr "Poñer un contrasinal"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -12586,6 +12813,10 @@ msgstr "Quitar o fondo branco"
 msgid "Quitar el fondo blanco de la imagen"
 msgstr "Quitar o fondo branco da imaxe"
 
+#: app/ui/steps_box.py
+msgid "Quitar el paso"
+msgstr "Quitar o paso"
+
 #: app/ui/paragraph_editor.py
 msgid "Quitar el párrafo de la página"
 msgstr "Quitar o parágrafo da páxina"
@@ -12632,9 +12863,19 @@ msgstr "Quitar a nota da páxina"
 msgid "Quitar las caras en bla&nco"
 msgstr "Quitar as caras en bra&nco"
 
+#: app/ui/many_files_dialog.py
+#: app/ui/steps_box.py
+msgid "Quitar las hojas en blanco"
+msgstr "Quitar as follas en branco"
+
 #: app/ui/prepare_dialog.py
 msgid "Quitar los &datos ocultos"
 msgstr "Quitar os &datos ocultos"
+
+#: app/ui/many_files_dialog.py
+#: app/ui/steps_box.py
+msgid "Quitar los datos ocultos (autor, fechas…)"
+msgstr "Quitar os datos ocultos (autor, datas…)"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -12814,6 +13055,7 @@ msgid "Reconocer de nuevo"
 msgstr "Recoñecer de novo"
 
 #: app/ui/many_files_dialog.py
+#: app/ui/steps_box.py
 msgid "Reconocer el texto de los escaneados"
 msgstr "Recoñecer o texto dos escaneados"
 
@@ -13262,6 +13504,7 @@ msgid "sacar fotos de un pdf; sacar las fotos; extraer imágenes; guardar una fo
 msgstr "sacar fotos dun pdf; sacar as fotos; extraer imaxes; gardar unha foto do pdf; gardar as imaxes; copiar unha foto do pdf; recuperar fotos"
 
 #: app/ui/many_files_dialog.py
+#: app/ui/steps_box.py
 msgid "Sacar las fotos e imágenes que llevan dentro"
 msgstr "Sacar as fotos e imaxes que levan dentro"
 
@@ -13911,6 +14154,10 @@ msgid "Si eliges «Ahora no», se conservan {0} en Archivo → Recuperar cambios
 msgstr "Se escolles «Agora non», consérvanse {0} en Arquivo → Recuperar cambios descartados."
 
 #: app/ui/help_topics.py
+msgid "Si en la carpeta hay también Word o fotos, añade el paso «Pasar a PDF lo que no lo sea»."
+msgstr "Se no cartafol hai tamén Word ou fotos, engade o paso «Pasar a PDF o que non o sexa»."
+
+#: app/ui/help_topics.py
 msgid "Si escribes algo que no es una cantidad o una fecha, el campo se queda como estaba y abajo se explica qué va en él."
 msgstr "Se escribes algo que non é unha cantidade ou unha data, o campo queda como estaba e abaixo explícase que vai nel."
 
@@ -14077,6 +14324,10 @@ msgstr "Se un escaneado trae un texto malo doutro programa, usa «Volver recoñe
 #: app/ui/help_topics.py
 msgid "Si un formulario sale en blanco o solo dice «Please wait…», está hecho con Adobe LiveCycle (se llaman formularios XFA). Te lo avisa una franja arriba."
 msgstr "Se un formulario sae en branco ou só di «Please wait…», está feito con Adobe LiveCycle (chámanse formularios XFA). Avísacho unha franxa arriba."
+
+#: app/ui/help_topics.py
+msgid "Si un paso no se puede hacer con un documento, no se guarda nada de ese a medias; al final se dice cuál fue y los demás siguen."
+msgstr "Se un paso non se pode facer cun documento, non se garda nada del a medias; ao final dise cal foi e os demais seguen."
 
 #: app/ui/help_topics.py
 msgid "Si una firma cierra el documento, también se dice."
@@ -14614,8 +14865,8 @@ msgid "También puedes arrastrar uno o varios PDF a la ventana: cada uno se abre
 msgstr "Tamén podes arrastrar un ou varios PDF á xanela: cada un ábrese na súa lapela."
 
 #: app/ui/help_topics.py
-msgid "También puedes numerar las páginas de todos o ponerles una marca de agua: con «Elegir…» dices qué poner."
-msgstr "Tamén podes numerar as páxinas de todos ou poñerlles unha marca de auga: con «Escoller…» dis que poñer."
+msgid "También puedes numerar las páginas de todos o ponerles una marca de agua: con «Elegir…» dices qué poner. O quitar las hojas en blanco y los datos ocultos, fijar lo rellenado, hacer un PDF/A o poner una contraseña."
+msgstr "Tamén podes numerar as páxinas de todos ou poñerlles unha marca de auga: con «Escoller…» dis que poñer. Ou quitar as follas en branco e os datos ocultos, fixar o enchido, facer un PDF/A ou poñer un contrasinal."
 
 #: app/ui/help_topics.py
 msgid "También puedes pegar una captura de pantalla o una foto copiada (botón derecho → «Pegar aquí»), o arrastrar el archivo hasta la página."
@@ -15269,6 +15520,10 @@ msgstr "Un PDF enchido por cada fila dunha táboa de Excel: cartas, formularios,
 msgid "Un PDF/A no puede llevar archivos adjuntos."
 msgstr "Un PDF/A non pode levar ficheiros anexos."
 
+#: app/ui/many_files_dialog.py
+msgid "Un PDF/A no puede llevar contraseña: quita uno de los dos pasos."
+msgstr "Un PDF/A non pode levar contrasinal: quita un dos dous pasos."
+
 #: app/ui/help_topics.py
 msgid "Un plano A2 sale en cuatro hojas A4 un poco más pequeño, por los márgenes de la impresora. Para medir sobre el papel, elige «El tamaño real del documento»."
 msgstr "Un plano A2 sae en catro follas A4 un pouco máis pequeno, polas marxes da impresora. Para medir sobre o papel, escolle «O tamaño real do documento»."
@@ -15549,6 +15804,16 @@ msgstr "Valor ao marcala"
 #: app/ui/print_dialog.py
 msgid "Varias páginas en cada cara del papel, más pequeñas. «Folleto» pone dos por cara en el orden justo para doblar las hojas como un libro. «Póster» hace lo contrario: reparte una página grande en varias hojas para pegarlas"
 msgstr "Varias páxinas en cada cara do papel, máis pequenas. «Folleto» pon dúas por cara na orde xusta para dobrar as follas coma un libro. «Póster» fai o contrario: reparte unha páxina grande en varias follas para pegalas"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+#: app/ui/steps_box.py
+msgid "Varias tareas seguidas"
+msgstr "Varias tarefas seguidas"
+
+#: app/ui/many_files_dialog.py
+msgid "Varias tareas seguidas (una lista de pasos)"
+msgstr "Varias tarefas seguidas (unha lista de pasos)"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -16041,6 +16306,10 @@ msgstr "Xa estaba en favoritas: {0}."
 msgid "Ya hay otro campo que se llama «{name}». Elige otro nombre."
 msgstr "Xa hai outro campo que se chama «{name}». Escolle outro nome."
 
+#: app/ui/steps_box.py
+msgid "Ya hay una lista que se llama «{0}». ¿Cambiarla por esta?"
+msgstr "Xa hai unha lista que se chama «{0}». Cambiala por esta?"
+
 #: app/ui/many_files_dialog.py
 msgid "ya ocupa casi lo mínimo: no se ha hecho copia."
 msgstr "xa ocupa case o mínimo: non se fixo copia."
@@ -16132,6 +16401,7 @@ msgstr "{0} (ao lado)"
 msgid "{0} (comprimido)"
 msgstr "{0} (comprimido)"
 
+#: app/core/many_files.py
 #: app/ui/main_window.py
 msgid "{0} (con contraseña)"
 msgstr "{0} (con contrasinal)"
@@ -16144,6 +16414,14 @@ msgstr "{0} (con marca)"
 msgid "{0} (con texto)"
 msgstr "{0} (con texto)"
 
+#: app/core/many_files.py
+msgid "{0} (fijado)"
+msgstr "{0} (fixado)"
+
+#: app/core/many_files.py
+msgid "{0} (listo)"
+msgstr "{0} (listo)"
+
 #: app/ui/properties_dialog.py
 msgid "{0} (no todas iguales)"
 msgstr "{0} (non todas iguais)"
@@ -16151,6 +16429,10 @@ msgstr "{0} (non todas iguais)"
 #: app/core/many_files.py
 msgid "{0} (numerado)"
 msgstr "{0} (numerado)"
+
+#: app/core/many_files.py
+msgid "{0} (PDF-A)"
+msgstr "{0} (PDF-A)"
 
 #: app/ui/main_window.py
 msgid "{0} (protegido)"
@@ -16163,6 +16445,14 @@ msgstr "{0} (páxina {1})"
 #: app/ui/main_window.py
 msgid "{0} (sin contraseña)"
 msgstr "{0} (sen contrasinal)"
+
+#: app/core/many_files.py
+msgid "{0} (sin datos ocultos)"
+msgstr "{0} (sen datos ocultos)"
+
+#: app/core/many_files.py
+msgid "{0} (sin hojas en blanco)"
+msgstr "{0} (sen follas en branco)"
 
 #: app/ui/main_window.py
 msgid "{0} (todavía no disponible)"
@@ -16517,6 +16807,10 @@ msgstr "«Escanear» pasa todas as follas do alimentador a un PDF no que se pode
 msgid "«Folleto» pone dos páginas por cara en el orden justo: dobla las hojas por la mitad, grápalas y se leen como un libro. Se imprime por las dos caras; si tu impresora no puede, elige en «Cuáles» «Solo las caras de delante», da la vuelta al montón de hojas y luego «Solo las de detrás»."
 msgstr "«Folleto» pon dúas páxinas por cara na orde xusta: dobra as follas pola metade, grámpaas e lense coma un libro. Imprímese polas dúas caras; se a túa impresora non pode, escolle en «Cales delas» «Só as caras de diante», dálle a volta ao monte de follas e logo «Só as de detrás»."
 
+#: app/ui/many_files_dialog.py
+msgid "«Guardar como PDF/A» tiene que ir después de los otros cambios: si no, lo que se hace luego lo estropea."
+msgstr "«Gardar como PDF/A» ten que ir despois dos outros cambios: se non, o que se fai logo estrágao."
+
 #: app/ui/help_topics.py
 msgid "«Guardar solo mientras trabajo» guarda tras un rato sin editar."
 msgstr "«Gardar só mentres traballo» garda tras un intre sen editar."
@@ -16572,6 +16866,10 @@ msgstr "«Pasar a Word» converte un PDF nun documento de Word para cambialo ao 
 #: app/ui/help_topics.py
 msgid "«Pasar tablas a Excel» saca las tablas de un PDF con sus números listos para sumar."
 msgstr "«Pasar táboas a Excel» saca as táboas dun PDF cos seus números listos para sumar."
+
+#: app/ui/many_files_dialog.py
+msgid "«Poner una contraseña» tiene que ir después de los otros cambios."
+msgstr "«Poñer un contrasinal» ten que ir despois dos outros cambios."
 
 #: app/ui/help_topics.py
 msgid "«Probar» deja de crear y te deja rellenarlo para ver cómo queda; vuelve con «Crear formulario»."
@@ -16810,6 +17108,10 @@ msgid "«{0}»: el formulario no deja cambiar este campo."
 msgstr "«{0}»: o formulario non deixa cambiar este campo."
 
 #: app/ui/many_files_dialog.py
+msgid "«{0}»: no se ha podido hacer el paso «{1}»."
+msgstr "«{0}»: non se puido facer o paso «{1}»."
+
+#: app/ui/many_files_dialog.py
 msgid "«{0}»: página {1}"
 msgstr "«{0}»: páxina {1}"
 
@@ -16853,6 +17155,10 @@ msgstr "· «{0}»: ten contrasinal (ábreo antes no programa)."
 msgid "¿A dónde lleva «{0}»?"
 msgstr "A onde leva «{0}»?"
 
+#: app/ui/steps_box.py
+msgid "¿Borrar la lista «{0}»?"
+msgstr "Borrar a lista «{0}»?"
+
 #: app/ui/mail_dialog.py
 msgid "¿Con qué correo escribes?"
 msgstr "Con que correo escribes?"
@@ -16884,6 +17190,14 @@ msgstr "O mesmo formulario para 20 clientes? «Encher en serie» saca un PDF por
 #: app/ui/main_window.py
 msgid "¿Eliminar {0} de «{1}»?\n\nEl archivo no cambia hasta que guardes, y Deshacer (Ctrl+Z) lo deja como estaba, incluso después de guardar."
 msgstr "Eliminar {0} de «{1}»?\n\nO ficheiro non cambia ata que gardes, e Desfacer (Ctrl+Z) déixao como estaba, mesmo despois de gardar."
+
+#: app/ui/help_topics.py
+msgid "¿Haces siempre lo mismo con lo que escaneas? En «Varias tareas seguidas» guardas los pasos en una lista y los haces todos de una vez."
+msgstr "Fas sempre o mesmo co que escaneas? En «Varias tarefas seguidas» gardas os pasos nunha lista e failos todos dunha vez."
+
+#: app/ui/help_topics.py
+msgid "¿Lo vas a repetir? «Guardar la lista…» la guarda con el nombre que quieras y otro día la eliges arriba."
+msgstr "Vas repetilo? «Gardar a lista…» gárdaa co nome que queiras e outro día escólela arriba."
 
 #: app/ui/help_topics.py
 msgid "¿Papeles de una empresa? En «Editar mis datos» pulsa «Añadir empresa» y escribe la razón social, el CIF, el domicilio fiscal, el IBAN y el representante. Puedes tener varias: la tuya y otra que gestiones."
@@ -16968,6 +17282,10 @@ msgstr "Unha copia para entregar? «Números e marca de auga» numera as páxina
 #: app/ui/help_topics.py
 msgid "¿Una factura electrónica en PDF? «Adjuntos» te enseña el XML que lleva dentro y lo guarda en una carpeta."
 msgstr "Unha factura electrónica en PDF? «Anexos» amósache o XML que leva dentro e gárdao nun cartafol."
+
+#: app/ui/help_topics.py
+msgid "¿Varias de estas cosas con los mismos archivos? Elige «Varias tareas seguidas»."
+msgstr "Varias destas cousas cos mesmos ficheiros? Escolle «Varias tarefas seguidas»."
 
 #: app/ui/help_topics.py
 msgid "¿Vas a pasar un documento? «Copia sin anotaciones» lo guarda limpio, sin tus subrayados ni notas, y el tuyo no cambia."
