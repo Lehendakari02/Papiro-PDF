@@ -641,8 +641,8 @@ FEATURES: list[Feature] = [
         "export",
         ORGANIZE,
         "Exportar",
-        "Guardar páginas como imagen, como texto, como Word o sus tablas en Excel",
-        "imagen png jpg texto txt word",
+        "Guardar páginas como imagen, como texto, como Word, como PowerPoint o sus tablas en Excel",
+        "imagen png jpg texto txt word powerpoint",
     ),
     _f(
         "edit_text",
@@ -667,6 +667,14 @@ FEATURES: list[Feature] = [
         "Convertir el PDF en un documento de Word que se puede editar",
         "word docx convertir editar editable office documento cambiar texto exportar "
         "libreoffice writer",
+    ),
+    _f(
+        "to_powerpoint",
+        ORGANIZE,
+        "Pasar a PowerPoint",
+        "Convertir el PDF en una presentación de PowerPoint que se puede editar",
+        "powerpoint ppt pptx presentación diapositivas transparencias convertir editar editable "
+        "office exportar libreoffice impress",
     ),
     _f(
         "to_excel",
@@ -825,7 +833,8 @@ GROUPS = {
             QT_TRANSLATE_NOOP("Features", "Convertir"),
             QT_TRANSLATE_NOOP(
                 "Features",
-                "PDF en blanco, de foto a PDF, escanear, exportar y pasar a Word o a Excel",
+                "PDF en blanco, de foto a PDF, escanear, exportar y pasar a Word, PowerPoint "
+                "o Excel",
             ),
         ),
         Group(
@@ -871,6 +880,7 @@ IN_MENU = {
     "scan": "convert",
     "export": "convert",
     "to_word": "convert",
+    "to_powerpoint": "convert",
     "to_excel": "convert",
     "extract_images": "convert",
     "many_files": "convert",

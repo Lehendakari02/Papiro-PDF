@@ -897,6 +897,10 @@ msgid "Abre el PDF que quieres convertir en formulario (también uno escaneado) 
 msgstr "Obre el PDF que vols convertir en formulari (també un d'escanejat) i prem «Crear formulari». A dalt surt la seva barra."
 
 #: app/ui/help_topics.py
+msgid "Abre el PDF y elige «Pasar a PowerPoint» (en Organizar, en «Convertir»)."
+msgstr "Obre el PDF i tria «Passar a PowerPoint» (a Organitzar, a «Convertir»)."
+
+#: app/ui/help_topics.py
 msgid "Abre el PDF y elige «Pasar a Word» (en Organizar, en «Convertir»)."
 msgstr "Obre el PDF i tria «Passar a Word» (a Organitzar, a «Convertir»)."
 
@@ -2243,6 +2247,14 @@ msgstr "Cada PDF s'obre a la seva pestanya. Un clic en una pestanya la posa al d
 msgid "Cada página del PDF &empieza una página de Word"
 msgstr "Cada pàgina del PDF &comença una pàgina de Word"
 
+#: app/ui/organize_dialogs.py
+msgid "Cada página en una diapositiva, con sus textos, imágenes, tablas y dibujos sueltos, para cambiarlos o moverlos."
+msgstr "Cada pàgina en una diapositiva, amb els textos, les imatges, les taules i els dibuixos solts, per canviar-los o moure'ls."
+
+#: app/ui/help_topics.py
+msgid "Cada página es una diapositiva de su mismo tamaño. Los textos salen en cuadros que se pueden escribir, con su letra, colores, listas y enlaces; las imágenes, las tablas, las líneas y los recuadros salen sueltos, para moverlos o cambiarlos."
+msgstr "Cada pàgina és una diapositiva de la seva mateixa mida. Els textos surten en quadres on es pot escriure, amb la seva lletra, colors, llistes i enllaços; les imatges, les taules, les línies i els requadres surten solts, per moure'ls o canviar-los."
+
 #: app/ui/help_topics.py
 msgid "Cada página se edita por separado: si el texto ya no cabe en ella, te lo dice y no cambia nada. Para rehacer un documento entero, mejor «Pasar a Word»."
 msgstr "Cada pàgina s'edita per separat: si el text ja no hi cap, t'ho diu i no canvia res. Per refer un document sencer, millor «Passar a Word»."
@@ -2955,6 +2967,10 @@ msgstr "Amb les meves &anotacions (subratllats, notes, dibuixos)"
 msgid "Con mis &subrayados y mis textos escritos en la página"
 msgstr "Amb els meus &subratllats i els meus textos escrits a la pàgina"
 
+#: app/ui/organize_dialogs.py
+msgid "Con mis subrayados, textos y di&bujos de la página"
+msgstr "Amb els meus subratllats, textos i di&buixos de la pàgina"
+
 #: app/ui/help_topics.py
 msgid "Con mucho zoom solo se dibuja lo que se ve, así que sigue yendo fluido."
 msgstr "Amb molt de zoom només es dibuixa el que es veu, així que continua anant fluid."
@@ -3082,6 +3098,11 @@ msgstr "Convertir"
 #: app/ui/help_topics.py
 msgid "Convertir el PDF en un documento de Word que se puede editar"
 msgstr "Convertir el PDF en un document de Word que es pot editar"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Convertir el PDF en una presentación de PowerPoint que se puede editar"
+msgstr "Convertir el PDF en una presentació de PowerPoint que es pot editar"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -3776,8 +3797,8 @@ msgid "Detener"
 msgstr "Aturar"
 
 #: app/ui/help_topics.py
-msgid "Di qué hacer: comprimir, reconocer el texto de los escaneados, o pasar a PDF, Word, Excel, texto o imágenes."
-msgstr "Digues què cal fer: comprimir, reconèixer el text dels escanejats, o passar a PDF, Word, Excel, text o imatges."
+msgid "Di qué hacer: comprimir, reconocer el texto de los escaneados, o pasar a PDF, Word, PowerPoint, Excel, texto o imágenes."
+msgstr "Digues què cal fer: comprimir, reconèixer el text dels escanejats, o passar a PDF, Word, PowerPoint, Excel, text o imatges."
 
 #: app/ui/help_topics.py
 msgid "Di qué páginas de tu documento se quitan y cuáles del otro se ponen en su lugar, y pulsa «Sustituir»."
@@ -4690,6 +4711,10 @@ msgid "Elige qué páginas y pulsa «Exportar». El libro se abre en Excel (o en
 msgstr "Tria quines pàgines i prem «Exportar». El llibre s’obre a Excel (o al programa que obri els .xlsx)."
 
 #: app/ui/help_topics.py
+msgid "Elige qué páginas y pulsa «Exportar». La presentación se abre en PowerPoint (o en el programa que abra los .pptx) para editarla."
+msgstr "Tria quines pàgines i prem «Exportar». La presentació s'obre al PowerPoint (o al programa que obri els .pptx) per editar-la."
+
+#: app/ui/help_topics.py
 msgid "Elige qué páginas: la que lees, las elegidas, todas o las que escribas."
 msgstr "Tria quines pàgines: la que llegeixes, les triades, totes o les que escriguis."
 
@@ -5404,6 +5429,10 @@ msgstr "S'està escrivint el document de Word…"
 #: app/ui/main_window.py
 msgid "Escribiendo el libro de Excel…"
 msgstr "S’està escrivint el llibre d’Excel…"
+
+#: app/ui/main_window.py
+msgid "Escribiendo la presentación…"
+msgstr "S'està escrivint la presentació…"
 
 #: app/ui/keys_tab.py
 msgid "Escribiendo sobre la página: -> o --> da →, <- da ←, <-> da ↔, => da ⇒ y <=> da ⇔. Ctrl+Z justo después lo deja como se tecleó."
@@ -6419,6 +6448,10 @@ msgid "Guardar como documento de Word"
 msgstr "Desa com a document de Word"
 
 #: app/ui/main_window.py
+msgid "Guardar como presentación de PowerPoint"
+msgstr "Desar com a presentació de PowerPoint"
+
+#: app/ui/main_window.py
 msgid "Guardar como «-firmado»"
 msgstr "Desar com a «-signat»"
 
@@ -6548,8 +6581,8 @@ msgstr "desar pdf; guardar pdf; desar canvis; guardar canvis"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "Guardar páginas como imagen, como texto, como Word o sus tablas en Excel"
-msgstr "Desar pàgines com a imatge, com a text, com a Word o les seves taules a Excel"
+msgid "Guardar páginas como imagen, como texto, como Word, como PowerPoint o sus tablas en Excel"
+msgstr "Desar pàgines com a imatge, com a text, com a Word, com a PowerPoint o les seves taules a Excel"
 
 #: app/ui/settings_dialog.py
 msgid "Guardar siempre, sin preguntar"
@@ -6883,8 +6916,8 @@ msgstr "imatge imatges foto logotip logo moure treure esborrar substituir reempl
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "imagen png jpg texto txt word"
-msgstr "imatge png jpg text txt word"
+msgid "imagen png jpg texto txt word powerpoint"
+msgstr "imatge png jpg text txt word powerpoint"
 
 #: app/ui/help_topics.py
 msgid "imagen png jpg txt texto convertir word"
@@ -7924,8 +7957,8 @@ msgid "Los totales y los importes de las facturas se calculan y se ponen con su 
 msgstr "Els totals i els imports de les factures es calculen i es posen amb el seu format, com en emplenar a mà."
 
 #: app/ui/help_topics.py
-msgid "lote masivo muchos carpeta entera todos comprimir convertir reconocer ocr word excel imagenes texto"
-msgstr "lot massiu molts carpeta sencera tots comprimir convertir reconeixer ocr word excel imatges text"
+msgid "lote masivo muchos carpeta entera todos comprimir convertir reconocer ocr word excel powerpoint imagenes texto"
+msgstr "lot massiu molts carpeta sencera tots comprimir convertir reconèixer ocr word excel powerpoint imatges text"
 
 #: app/ui/help_topics.py
 msgid "lote muchos a la vez"
@@ -9698,6 +9731,13 @@ msgstr "Passa per sobre d'un dibuix, una marca o una nota per esborrar-lo (Esc: 
 msgid "Pasar a PDF (Word, Excel, fotos…)"
 msgstr "Passar a PDF (Word, Excel, fotos…)"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+#: app/ui/main_window.py
+#: app/ui/many_files_dialog.py
+msgid "Pasar a PowerPoint"
+msgstr "Passar a PowerPoint"
+
 #: app/ui/many_files_dialog.py
 msgid "Pasar a texto"
 msgstr "Passar a text"
@@ -9736,6 +9776,10 @@ msgid "pdf a jpg; pasar pdf a jpg; convertir pdf a jpg; pdf a imagen; pdf a png;
 msgstr "pdf a jpg; passar pdf a jpg; convertir pdf a jpg; pdf a imatge; pdf a png; pdf a foto; convertir pdf a imatge; desar com a imatge; pdf a text; pdf a txt; convertir pdf"
 
 #: app/ui/everyday.py
+msgid "pdf a powerpoint; pasar pdf a powerpoint; convertir pdf a powerpoint; pdf a ppt; pdf a pptx; pdf a presentación; pdf a diapositivas; editar una presentación en pdf"
+msgstr "pdf a powerpoint; passar pdf a powerpoint; convertir pdf a powerpoint; pdf a ppt; pdf a pptx; pdf a presentació; pdf a diapositives; editar una presentació en pdf"
+
+#: app/ui/everyday.py
 msgid "pdf a word; pasar pdf a word; convertir pdf a word; convertir a word; convertir pdf; abrir en word; editar en word; editar pdf"
 msgstr "pdf a word; passar pdf a word; convertir pdf a word; convertir a word; convertir pdf; obrir en word; editar en word; editar pdf"
 
@@ -9752,8 +9796,8 @@ msgid "PDF e imágenes (*.pdf {0});;PDF (*.pdf);;Imágenes ({0})"
 msgstr "PDF i imatges (*.pdf {0});;PDF (*.pdf);;Imatges ({0})"
 
 #: app/ui/features.py
-msgid "PDF en blanco, de foto a PDF, escanear, exportar y pasar a Word o a Excel"
-msgstr "PDF en blanc, de foto a PDF, escanejar, exportar i passar a Word o a Excel"
+msgid "PDF en blanco, de foto a PDF, escanear, exportar y pasar a Word, PowerPoint o Excel"
+msgstr "PDF en blanc, de foto a PDF, escanejar, exportar i passar a Word, PowerPoint o Excel"
 
 #: app/ui/main_window.py
 msgid "PDF escaneado con 1 página: «{0}»."
@@ -10089,6 +10133,15 @@ msgstr "Portada a &part"
 msgid "Portugués"
 msgstr "Portuguès"
 
+#: app/ui/help_topics.py
+msgid "powerpoint ppt pptx presentación diapositivas convertir editar office impress"
+msgstr "powerpoint ppt pptx presentació diapositives convertir editar office impress"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "powerpoint ppt pptx presentación diapositivas transparencias convertir editar editable office exportar libreoffice impress"
+msgstr "powerpoint ppt pptx presentació diapositives transparències convertir editar editable office exportar libreoffice impress"
+
 #: app/ui/settings_dialog.py
 msgid "Preguntar la primera vez"
 msgstr "Preguntar la primera vegada"
@@ -10143,6 +10196,10 @@ msgstr "presentació a pantalla completa; projectar; mode presentació; presenta
 #: app/core/other_formats.py
 msgid "presentación de PowerPoint"
 msgstr "presentació del PowerPoint"
+
+#: app/ui/main_window.py
+msgid "Presentación de PowerPoint (*.pptx)"
+msgstr "Presentació de PowerPoint (*.pptx)"
 
 #: app/ui/page_marks_dialog.py
 msgid "Primera página"
@@ -10397,8 +10454,8 @@ msgid "Pulsa «Exportar» y elige dónde guardarlo. El documento se abre en Word
 msgstr "Prem «Exportar» i tria on desar-lo. El document s'obre al Word (o al programa que obri els .docx) per editar-lo."
 
 #: app/ui/help_topics.py
-msgid "Pulsa «Exportar» y elige: las páginas como imagen (PNG o JPG), el texto en un archivo .txt, un documento de Word para editarlo o sus tablas en Excel."
-msgstr "Prem «Exportar» i tria: les pàgines com a imatge (PNG o JPG), el text en un fitxer .txt, un document de Word per editar-lo o les seves taules a Excel."
+msgid "Pulsa «Exportar» y elige: las páginas como imagen (PNG o JPG), el texto en un archivo .txt, un documento de Word o una presentación de PowerPoint para editarlos, o sus tablas en Excel."
+msgstr "Prem «Exportar» i tria: les pàgines com a imatge (PNG o JPG), el text en un fitxer .txt, un document de Word o una presentació de PowerPoint per editar-los, o les seves taules a Excel."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Firmar con certificado» y haz clic donde quieres el recuadro de la firma (si el documento trae un hueco de firma, haz clic dentro)."
@@ -12166,6 +12223,10 @@ msgid "Si sigues otro enlace, se empieza desde ahí."
 msgstr "Si segueixes un altre enllaç, es comença des d'allà."
 
 #: app/ui/help_topics.py
+msgid "Si te falta en el ordenador la letra del PDF, PowerPoint pone otra parecida y alguna línea puede cambiar un poco de largo."
+msgstr "Si no tens a l'ordinador la lletra del PDF, PowerPoint en posa una de semblant i alguna línia pot canviar una mica de llargada."
+
+#: app/ui/help_topics.py
 msgid "Si tienes cambios sin guardar, primero se guardan, para que vayan en el correo."
 msgstr "Si tens canvis sense desar, primer es desen, perquè vagin al correu."
 
@@ -13101,6 +13162,10 @@ msgstr "Les teves notes, enllaços i camps es queden sobre el mateix text, i el 
 msgid "Tus subrayados y los textos que escribiste en la página pueden ir o no."
 msgstr "Els teus subratllats i els textos que vas escriure a la pàgina poden anar-hi o no."
 
+#: app/ui/help_topics.py
+msgid "Tus subrayados, textos y dibujos pueden ir o no."
+msgstr "Els teus subratllats, textos i dibuixos hi poden anar o no."
+
 #: app/ui/side_panel.py
 msgid "Título (llevará a la página {0}, donde estás ahora):"
 msgstr "Títol (portarà a la pàgina {0}, on ets ara):"
@@ -13302,6 +13367,14 @@ msgstr "Una nota d'una altra persona (feta amb Adobe, Edge…) s'obre igual: lle
 #: app/ui/help_topics.py
 msgid "Una portada escaneada sola, que es más alta que ancha, se queda como está."
 msgstr "Una portada escanejada sola, que és més alta que ampla, es queda com està."
+
+#: app/ui/organize_dialogs.py
+msgid "Una presentación de &PowerPoint (.pptx) para editarla"
+msgstr "Una presentació de &PowerPoint (.pptx) per editar-la"
+
+#: app/ui/help_topics.py
+msgid "Una página con muchísimos dibujos o con colores degradados lleva todo eso junto en una imagen de fondo, con los textos encima."
+msgstr "Una pàgina amb moltíssims dibuixos o amb colors degradats porta tot això junt en una imatge de fons, amb els textos a sobre."
 
 #: app/ui/ocr_banner.py
 msgid "Una página de este documento está escaneada (es una imagen, sin texto)."
@@ -14278,6 +14351,10 @@ msgstr "«Amagar les anotacions» només canvia el que veus: el que desis contin
 #: app/ui/help_topics.py
 msgid "«Parar» deja lo que ya está hecho."
 msgstr "«Aturar» deixa el que ja està fet."
+
+#: app/ui/help_topics.py
+msgid "«Pasar a PowerPoint» convierte un PDF en diapositivas con los textos y las imágenes sueltos, para cambiarlos."
+msgstr "«Passar a PowerPoint» converteix un PDF en diapositives amb els textos i les imatges solts, per canviar-los."
 
 #: app/ui/help_topics.py
 msgid "«Pasar a Word» convierte un PDF en un documento de Word para cambiarlo a tu gusto."

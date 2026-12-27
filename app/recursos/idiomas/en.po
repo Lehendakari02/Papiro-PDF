@@ -897,6 +897,10 @@ msgid "Abre el PDF que quieres convertir en formulario (también uno escaneado) 
 msgstr "Open the PDF you want to turn into a form (a scanned one too) and press “Create form”. Its bar appears at the top."
 
 #: app/ui/help_topics.py
+msgid "Abre el PDF y elige «Pasar a PowerPoint» (en Organizar, en «Convertir»)."
+msgstr "Open the PDF and choose “Convert to PowerPoint” (in Organize, under “Convert”)."
+
+#: app/ui/help_topics.py
 msgid "Abre el PDF y elige «Pasar a Word» (en Organizar, en «Convertir»)."
 msgstr "Open the PDF and choose “Convert to Word” (in Organize, under “Convert”)."
 
@@ -2243,6 +2247,14 @@ msgstr "Each PDF opens in its tab. A click on a tab brings it to the front."
 msgid "Cada página del PDF &empieza una página de Word"
 msgstr "&Each PDF page starts a Word page"
 
+#: app/ui/organize_dialogs.py
+msgid "Cada página en una diapositiva, con sus textos, imágenes, tablas y dibujos sueltos, para cambiarlos o moverlos."
+msgstr "Each page on a slide, with its texts, pictures, tables and drawings separate, to change or move them."
+
+#: app/ui/help_topics.py
+msgid "Cada página es una diapositiva de su mismo tamaño. Los textos salen en cuadros que se pueden escribir, con su letra, colores, listas y enlaces; las imágenes, las tablas, las líneas y los recuadros salen sueltos, para moverlos o cambiarlos."
+msgstr "Each page is a slide of the same size. The texts come in boxes you can write in, with their font, colours, lists and links; pictures, tables, lines and boxes come separate, to move or change them."
+
 #: app/ui/help_topics.py
 msgid "Cada página se edita por separado: si el texto ya no cabe en ella, te lo dice y no cambia nada. Para rehacer un documento entero, mejor «Pasar a Word»."
 msgstr "Each page is edited on its own: if the text no longer fits on it, you are told and nothing changes. To rework a whole document, “Convert to Word” is better."
@@ -2955,6 +2967,10 @@ msgstr "With my &annotations (underlines, notes, drawings)"
 msgid "Con mis &subrayados y mis textos escritos en la página"
 msgstr "With my &highlights and the texts I wrote on the page"
 
+#: app/ui/organize_dialogs.py
+msgid "Con mis subrayados, textos y di&bujos de la página"
+msgstr "With my highlights, texts and dra&wings on the page"
+
 #: app/ui/help_topics.py
 msgid "Con mucho zoom solo se dibuja lo que se ve, así que sigue yendo fluido."
 msgstr "When zoomed in a lot only what is seen is drawn, so it stays smooth."
@@ -3082,6 +3098,11 @@ msgstr "Convert"
 #: app/ui/help_topics.py
 msgid "Convertir el PDF en un documento de Word que se puede editar"
 msgstr "Turn the PDF into a Word document you can edit"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Convertir el PDF en una presentación de PowerPoint que se puede editar"
+msgstr "Turn the PDF into a PowerPoint presentation you can edit"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -3776,8 +3797,8 @@ msgid "Detener"
 msgstr "Stop"
 
 #: app/ui/help_topics.py
-msgid "Di qué hacer: comprimir, reconocer el texto de los escaneados, o pasar a PDF, Word, Excel, texto o imágenes."
-msgstr "Say what to do: compress, recognize the text of scans, or turn into PDF, Word, Excel, text or pictures."
+msgid "Di qué hacer: comprimir, reconocer el texto de los escaneados, o pasar a PDF, Word, PowerPoint, Excel, texto o imágenes."
+msgstr "Say what to do: compress, recognise the text of scans, or convert to PDF, Word, PowerPoint, Excel, text or pictures."
 
 #: app/ui/help_topics.py
 msgid "Di qué páginas de tu documento se quitan y cuáles del otro se ponen en su lugar, y pulsa «Sustituir»."
@@ -4690,6 +4711,10 @@ msgid "Elige qué páginas y pulsa «Exportar». El libro se abre en Excel (o en
 msgstr "Choose which pages and press “Export”. The workbook opens in Excel (or in the program that opens .xlsx files)."
 
 #: app/ui/help_topics.py
+msgid "Elige qué páginas y pulsa «Exportar». La presentación se abre en PowerPoint (o en el programa que abra los .pptx) para editarla."
+msgstr "Choose which pages and press “Export”. The presentation opens in PowerPoint (or the program that opens .pptx files) for you to edit."
+
+#: app/ui/help_topics.py
 msgid "Elige qué páginas: la que lees, las elegidas, todas o las que escribas."
 msgstr "Choose which pages: the one you are reading, the chosen ones, all of them or the ones you type."
 
@@ -5404,6 +5429,10 @@ msgstr "Writing the Word document…"
 #: app/ui/main_window.py
 msgid "Escribiendo el libro de Excel…"
 msgstr "Writing the Excel workbook…"
+
+#: app/ui/main_window.py
+msgid "Escribiendo la presentación…"
+msgstr "Writing the presentation…"
 
 #: app/ui/keys_tab.py
 msgid "Escribiendo sobre la página: -> o --> da →, <- da ←, <-> da ↔, => da ⇒ y <=> da ⇔. Ctrl+Z justo después lo deja como se tecleó."
@@ -6419,6 +6448,10 @@ msgid "Guardar como documento de Word"
 msgstr "Save as a Word document"
 
 #: app/ui/main_window.py
+msgid "Guardar como presentación de PowerPoint"
+msgstr "Save as a PowerPoint presentation"
+
+#: app/ui/main_window.py
 msgid "Guardar como «-firmado»"
 msgstr "Save as “-signed”"
 
@@ -6548,8 +6581,8 @@ msgstr "save pdf; save changes"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "Guardar páginas como imagen, como texto, como Word o sus tablas en Excel"
-msgstr "Save pages as pictures, as text, as Word or their tables in Excel"
+msgid "Guardar páginas como imagen, como texto, como Word, como PowerPoint o sus tablas en Excel"
+msgstr "Save pages as pictures, text, Word or PowerPoint, or their tables in Excel"
 
 #: app/ui/settings_dialog.py
 msgid "Guardar siempre, sin preguntar"
@@ -6883,8 +6916,8 @@ msgstr "image images photo logo move remove delete replace substitute change siz
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "imagen png jpg texto txt word"
-msgstr "image png jpg text txt word"
+msgid "imagen png jpg texto txt word powerpoint"
+msgstr "picture image png jpg text txt word powerpoint"
 
 #: app/ui/help_topics.py
 msgid "imagen png jpg txt texto convertir word"
@@ -7924,8 +7957,8 @@ msgid "Los totales y los importes de las facturas se calculan y se ponen con su 
 msgstr "The totals and amounts of invoices are calculated and put with their format, as when filling in by hand."
 
 #: app/ui/help_topics.py
-msgid "lote masivo muchos carpeta entera todos comprimir convertir reconocer ocr word excel imagenes texto"
-msgstr "batch bulk many whole folder all compress convert recognize ocr word excel pictures images text"
+msgid "lote masivo muchos carpeta entera todos comprimir convertir reconocer ocr word excel powerpoint imagenes texto"
+msgstr "batch bulk many whole folder all compress convert recognise ocr word excel powerpoint images text"
 
 #: app/ui/help_topics.py
 msgid "lote muchos a la vez"
@@ -9698,6 +9731,13 @@ msgstr "Pass over a drawing, a mark or a note to delete it (Esc: leave it)."
 msgid "Pasar a PDF (Word, Excel, fotos…)"
 msgstr "Turn into PDF (Word, Excel, photos…)"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+#: app/ui/main_window.py
+#: app/ui/many_files_dialog.py
+msgid "Pasar a PowerPoint"
+msgstr "Convert to PowerPoint"
+
 #: app/ui/many_files_dialog.py
 msgid "Pasar a texto"
 msgstr "Turn into text"
@@ -9736,6 +9776,10 @@ msgid "pdf a jpg; pasar pdf a jpg; convertir pdf a jpg; pdf a imagen; pdf a png;
 msgstr "pdf to jpg; convert pdf to jpg; pdf to image; pdf to png; pdf to photo; pdf to picture; convert pdf to image; save as image; pdf to text; pdf to txt; convert pdf"
 
 #: app/ui/everyday.py
+msgid "pdf a powerpoint; pasar pdf a powerpoint; convertir pdf a powerpoint; pdf a ppt; pdf a pptx; pdf a presentación; pdf a diapositivas; editar una presentación en pdf"
+msgstr "pdf to powerpoint; convert pdf to powerpoint; turn pdf into powerpoint; pdf to ppt; pdf to pptx; pdf to presentation; pdf to slides; edit a presentation in pdf"
+
+#: app/ui/everyday.py
 msgid "pdf a word; pasar pdf a word; convertir pdf a word; convertir a word; convertir pdf; abrir en word; editar en word; editar pdf"
 msgstr "pdf to word; convert pdf to word; convert to word; convert pdf; open in word; edit in word; edit pdf"
 
@@ -9752,8 +9796,8 @@ msgid "PDF e imágenes (*.pdf {0});;PDF (*.pdf);;Imágenes ({0})"
 msgstr "PDFs and images (*.pdf {0});;PDF (*.pdf);;Images ({0})"
 
 #: app/ui/features.py
-msgid "PDF en blanco, de foto a PDF, escanear, exportar y pasar a Word o a Excel"
-msgstr "Blank PDF, photo to PDF, scan, export and convert to Word or Excel"
+msgid "PDF en blanco, de foto a PDF, escanear, exportar y pasar a Word, PowerPoint o Excel"
+msgstr "Blank PDF, photo to PDF, scan, export and convert to Word, PowerPoint or Excel"
 
 #: app/ui/main_window.py
 msgid "PDF escaneado con 1 página: «{0}»."
@@ -10089,6 +10133,15 @@ msgstr "Separate &cover"
 msgid "Portugués"
 msgstr "Portuguese"
 
+#: app/ui/help_topics.py
+msgid "powerpoint ppt pptx presentación diapositivas convertir editar office impress"
+msgstr "powerpoint ppt pptx presentation slides convert edit office impress"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "powerpoint ppt pptx presentación diapositivas transparencias convertir editar editable office exportar libreoffice impress"
+msgstr "powerpoint ppt pptx presentation slides slideshow deck convert edit editable office export libreoffice impress"
+
 #: app/ui/settings_dialog.py
 msgid "Preguntar la primera vez"
 msgstr "Ask the first time"
@@ -10143,6 +10196,10 @@ msgstr "full screen presentation; project; presentation mode; present; slideshow
 #: app/core/other_formats.py
 msgid "presentación de PowerPoint"
 msgstr "PowerPoint presentation"
+
+#: app/ui/main_window.py
+msgid "Presentación de PowerPoint (*.pptx)"
+msgstr "PowerPoint presentation (*.pptx)"
 
 #: app/ui/page_marks_dialog.py
 msgid "Primera página"
@@ -10397,8 +10454,8 @@ msgid "Pulsa «Exportar» y elige dónde guardarlo. El documento se abre en Word
 msgstr "Press “Export” and choose where to save it. The document opens in Word (or the program that opens .docx files) for editing."
 
 #: app/ui/help_topics.py
-msgid "Pulsa «Exportar» y elige: las páginas como imagen (PNG o JPG), el texto en un archivo .txt, un documento de Word para editarlo o sus tablas en Excel."
-msgstr "Press “Export” and choose: the pages as pictures (PNG or JPG), the text in a .txt file, a Word document to edit it or its tables in Excel."
+msgid "Pulsa «Exportar» y elige: las páginas como imagen (PNG o JPG), el texto en un archivo .txt, un documento de Word o una presentación de PowerPoint para editarlos, o sus tablas en Excel."
+msgstr "Press “Export” and choose: the pages as pictures (PNG or JPG), the text in a .txt file, a Word document or a PowerPoint presentation to edit, or its tables in Excel."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Firmar con certificado» y haz clic donde quieres el recuadro de la firma (si el documento trae un hueco de firma, haz clic dentro)."
@@ -12166,6 +12223,10 @@ msgid "Si sigues otro enlace, se empieza desde ahí."
 msgstr "If you follow another link, it starts from there."
 
 #: app/ui/help_topics.py
+msgid "Si te falta en el ordenador la letra del PDF, PowerPoint pone otra parecida y alguna línea puede cambiar un poco de largo."
+msgstr "If the font of the PDF is not on your computer, PowerPoint uses a similar one and some lines may change length a little."
+
+#: app/ui/help_topics.py
 msgid "Si tienes cambios sin guardar, primero se guardan, para que vayan en el correo."
 msgstr "If you have unsaved changes, they are saved first, so they go in the email."
 
@@ -13101,6 +13162,10 @@ msgstr "Your notes, links and fields stay on the same text, and the text can sti
 msgid "Tus subrayados y los textos que escribiste en la página pueden ir o no."
 msgstr "Your highlights and the texts you wrote on the page can go in or not."
 
+#: app/ui/help_topics.py
+msgid "Tus subrayados, textos y dibujos pueden ir o no."
+msgstr "Your highlights, texts and drawings can be included or not."
+
 #: app/ui/side_panel.py
 msgid "Título (llevará a la página {0}, donde estás ahora):"
 msgstr "Title (it will lead to page {0}, where you are now):"
@@ -13302,6 +13367,14 @@ msgstr "A note from someone else (made with Adobe, Edge…) opens the same way: 
 #: app/ui/help_topics.py
 msgid "Una portada escaneada sola, que es más alta que ancha, se queda como está."
 msgstr "A cover scanned on its own, taller than wide, stays as it is."
+
+#: app/ui/organize_dialogs.py
+msgid "Una presentación de &PowerPoint (.pptx) para editarla"
+msgstr "A &PowerPoint presentation (.pptx) to edit"
+
+#: app/ui/help_topics.py
+msgid "Una página con muchísimos dibujos o con colores degradados lleva todo eso junto en una imagen de fondo, con los textos encima."
+msgstr "A page with a great many drawings or with colour gradients has all of that together in a background picture, with the texts on top."
 
 #: app/ui/ocr_banner.py
 msgid "Una página de este documento está escaneada (es una imagen, sin texto)."
@@ -14278,6 +14351,10 @@ msgstr "“Hide annotations” only changes what you see: what you save still ha
 #: app/ui/help_topics.py
 msgid "«Parar» deja lo que ya está hecho."
 msgstr "“Stop” keeps what is already done."
+
+#: app/ui/help_topics.py
+msgid "«Pasar a PowerPoint» convierte un PDF en diapositivas con los textos y las imágenes sueltos, para cambiarlos."
+msgstr "“Convert to PowerPoint” turns a PDF into slides with the texts and pictures separate, so you can change them."
 
 #: app/ui/help_topics.py
 msgid "«Pasar a Word» convierte un PDF en un documento de Word para cambiarlo a tu gusto."

@@ -28,16 +28,15 @@ from app.core.word_export import (
     Para,
     Table,
     _cell_items,
-    _field_lines,
     _find_running,
     _lines,
     _Marks,
     _merge_justified,
-    _note_lines,
     _rows,
     _running_key,
     _split_runs_at,
     _tables,
+    _with_written,
 )
 
 FEWEST_ROWS = 3  # of a table without lines
@@ -406,9 +405,8 @@ def page_grids(doc, number: int, running, annotations: bool = True) -> tuple[lis
     page = _upright(doc[number])
     matrix = page.rotation_matrix
     height = page.rect.height
-    lines = _merge_justified(_lines(page, matrix, _Marks())) + _field_lines(page, matrix)
-    if annotations:
-        lines += _note_lines(page, matrix)
+    lines = _merge_justified(_lines(page, matrix, _Marks()))
+    lines = _with_written(page, matrix, lines, annotations)
     has_text = sum(len(line.text.strip()) for line in lines) >= 3
     lines = [line for line in lines if not _repeated(line, height, running)]
     try:

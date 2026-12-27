@@ -78,6 +78,7 @@ class Look:
     italic: bool = False
     color: str = ""  # "" is black
     sup: bool = False
+    sub: bool = False
     link: str = ""
     fill: str = ""  # a highlight of the user
     underline: str = ""  # its colour
@@ -98,6 +99,7 @@ class Line:
     y0: float
     y1: float
     block: int = -1  # the block of text of the PDF it comes from
+    mark_x: float | None = None  # where the bullet before it was, if it was apart
 
     @property
     def x0(self) -> float:
@@ -188,6 +190,7 @@ class Table:
     page_break: bool = False
     left: float = 0
     edges: tuple = ()  # the x and the y of the grid lines
+    look: tuple[str, float] | None = None  # colour and width of its lines
 
 
 @dataclass
@@ -399,6 +402,21 @@ def _lines(page, matrix, marks: _Marks, clip=None) -> list[Line]:
     return lines
 
 
+def _lowered(line: dict) -> set[int]:
+    """The spans that are a subscript, as the 2 of H₂O: small letters under
+    the line of the others."""
+    spans = [span for span in line["spans"] if any(char["c"].strip() for char in span["chars"])]
+    if len(spans) < 2 or abs(line["dir"][1]) > 0.01 or line["dir"][0] < 0:
+        return set()
+    main = max(spans, key=lambda span: (span["size"], len(span["chars"])))
+    return {
+        number
+        for number, span in enumerate(line["spans"])
+        if span["size"] < 0.8 * main["size"]
+        and 0.05 * main["size"] < span["origin"][1] - main["origin"][1] < 0.5 * main["size"]
+    }
+
+
 def _split_line(line: dict, matrix, marks: _Marks) -> list[Line]:
     pieces: list[list[Run]] = [[]]
     splits: list[float] = []  # the gap before each piece after the first
@@ -406,7 +424,8 @@ def _split_line(line: dict, matrix, marks: _Marks) -> list[Line]:
     previous_x1 = None
     previous_space = True
     top, bottom = [], []
-    for span in line["spans"]:
+    lowered = _lowered(line)
+    for number, span in enumerate(line["spans"]):
         size = span["size"] or 1
         look = Look(
             font=font_name(span["font"]),
@@ -414,7 +433,8 @@ def _split_line(line: dict, matrix, marks: _Marks) -> list[Line]:
             bold=_is_bold(span),
             italic=_is_italic(span),
             color=_hex(span.get("color")),
-            sup=bool(span["flags"] & 1),
+            sup=bool(span["flags"] & 1) and number not in lowered,
+            sub=number in lowered,
         )
         for char in span["chars"]:
             letter = _BAD_XML.sub("", char["c"])
@@ -544,6 +564,42 @@ def _note_lines(page, matrix) -> list[Line]:
                 y0 = rect.y0 + number * size * 1.2
                 found.append(Line([Run(row, look, rect.x0 + 2, rect.x1)], y0, y0 + size))
     return found
+
+
+def _with_written(page, matrix, lines: list[Line], annotations: bool) -> list[Line]:
+    """The lines of a page with what is written in its fields and, with
+    ``annotations``, in the user's text boxes: each once. What those draw comes
+    already among the letters of the page, but not always, and a tick comes as
+    a letter of a font of drawings."""
+    import pymupdf
+
+    def inside(line: Line, rect) -> bool:
+        middle = ((line.x0 + line.x1) / 2, (line.y0 + line.y1) / 2)
+        return rect.x0 <= middle[0] <= rect.x1 and rect.y0 <= middle[1] <= rect.y1
+
+    ticks = (pymupdf.PDF_WIDGET_TYPE_CHECKBOX, pymupdf.PDF_WIDGET_TYPE_RADIOBUTTON)
+    boxes = [
+        _norm(widget.rect, matrix) for widget in page.widgets() or [] if widget.field_type in ticks
+    ]
+    if not annotations:
+        texts = page.annots(types=[pymupdf.PDF_ANNOT_FREE_TEXT]) or []
+        boxes += [_norm(annot.rect, matrix) for annot in texts]
+    if boxes:
+        lines = [line for line in lines if not any(inside(line, box) for box in boxes)]
+    more = _field_lines(page, matrix) + (_note_lines(page, matrix) if annotations else [])
+    if not more:
+        return lines
+    drawn = []
+    for kind in (page.widgets() or [], page.annots(types=[pymupdf.PDF_ANNOT_FREE_TEXT]) or []):
+        for item in kind:
+            box = _norm(item.rect, matrix)
+            if any(inside(line, box) for line in lines):
+                drawn.append(box)
+    return lines + [line for line in more if not any(_starts_in(line, box) for box in drawn)]
+
+
+def _starts_in(line: Line, box) -> bool:
+    return box.x0 <= line.x0 <= box.x1 and box.y0 - 1 <= line.y0 <= box.y1
 
 
 # ---- headers and footers ---------------------------------------------------
@@ -794,8 +850,8 @@ def _pictures(doc, page, matrix, media: _Media, has_text: bool) -> list[Picture]
 def _snapshot(page, matrix, box, media: _Media, dpi: int) -> str | None:
     """A part of the page as it looks, as a picture (without the user's marks)."""
     try:
-        clip = box * ~matrix if page.rotation % 360 else box
-        pix = page.get_pixmap(clip=clip, dpi=dpi, annots=False)
+        # (The clip is as the page is seen, also if it is turned.)
+        pix = page.get_pixmap(clip=box, dpi=dpi, annots=False)
         return media.add(None, *_smaller(pix))
     except Exception:  # a part that cannot be drawn is left out
         return None
@@ -1299,9 +1355,8 @@ def layout_page(
     matrix = page.rotation_matrix
     rect = page.rect
     marks = _marks(page, matrix, annotations)
-    lines = _merge_justified(_lines(page, matrix, marks)) + _field_lines(page, matrix)
-    if annotations:
-        lines += _note_lines(page, matrix)
+    lines = _merge_justified(_lines(page, matrix, marks))
+    lines = _with_written(page, matrix, lines, annotations)
     if running.keys:
         kept = []
         for line in lines:
@@ -1541,7 +1596,7 @@ class _Writer:
             props.append("<w:strike/>")
         if look.color:
             props.append(f'<w:color w:val="{look.color}"/>')
-        size = look.size * 1.5 if look.sup else look.size
+        size = look.size * 1.5 if look.sup or look.sub else look.size
         if abs(size - self.body_size) > 0.25:
             half = max(2, round(size * 2))
             props.append(f'<w:sz w:val="{half}"/><w:szCs w:val="{half}"/>')
@@ -1551,6 +1606,8 @@ class _Writer:
             props.append(f'<w:shd w:val="clear" w:color="auto" w:fill="{look.fill}"/>')
         if look.sup:
             props.append('<w:vertAlign w:val="superscript"/>')
+        elif look.sub:
+            props.append('<w:vertAlign w:val="subscript"/>')
         rpr = f"<w:rPr>{''.join(props)}</w:rPr>" if props else ""
         parts = []
         for piece in re.split(r"([\t\n])", run.text):
