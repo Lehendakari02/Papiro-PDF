@@ -8740,6 +8740,10 @@ msgid "Las teclas sin Ctrl ni Alt solo valen con el documento delante: en el bus
 msgstr "Ctrl edo Alt gabeko teklek dokumentua aurrean dagoenean bakarrik balio dute: bilatzailean edo testu bat idazten, letra bat letra izaten jarraitzen du. Nahi gabe teklak sakatzen dituenak hemen ken ditzake."
 
 #: app/ui/help_topics.py
+msgid "Las viñetas y los números salen como listas de Word: al añadir una línea se numera sola. Un aviso en un recuadro de color o la columna de color de un currículum salen como una tabla sin líneas, con su texto para editar."
+msgstr "Buletak eta zenbakiak Word-eko zerrenda gisa ateratzen dira: lerro bat gehitzean bere kabuz zenbakitzen da. Koloretako lauki bateko oharra edo curriculum baten koloretako zutabea lerrorik gabeko taula gisa ateratzen dira, testua editatzeko prest."
+
+#: app/ui/help_topics.py
 msgid "Las voces son las de tu ordenador: el texto no sale de él y no hace falta internet."
 msgstr "Ahotsak zure ordenagailukoak dira: testua ez da handik ateratzen eta ez da internetik behar."
 

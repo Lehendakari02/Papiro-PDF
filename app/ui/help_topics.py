@@ -1546,6 +1546,9 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "los títulos como títulos de Word (se ven en el panel de navegación), las "
             "tablas como tablas, las dos columnas como columnas, las imágenes, los "
             "enlaces y el encabezado y el pie con el número de página.",
+            "Las viñetas y los números salen como listas de Word: al añadir una línea se "
+            "numera sola. Un aviso en un recuadro de color o la columna de color de un "
+            "currículum salen como una tabla sin líneas, con su texto para editar.",
             "Sin marcar «Cada página del PDF empieza una página de Word», el texto sigue "
             "de una página a otra y Word lo reparte al editarlo. Márcalo si quieres las "
             "mismas páginas que en el PDF.",

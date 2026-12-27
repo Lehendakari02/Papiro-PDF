@@ -8740,6 +8740,10 @@ msgid "Las teclas sin Ctrl ni Alt solo valen con el documento delante: en el bus
 msgstr "Keys without Ctrl or Alt only work with the document in front: in the finder or when typing a text, a letter is still a letter. Whoever presses keys by accident can remove them here."
 
 #: app/ui/help_topics.py
+msgid "Las viñetas y los números salen como listas de Word: al añadir una línea se numera sola. Un aviso en un recuadro de color o la columna de color de un currículum salen como una tabla sin líneas, con su texto para editar."
+msgstr "Bullets and numbers come out as Word lists: add a line and it numbers itself. A notice in a coloured box, or the coloured column of a CV, comes out as a table without lines, with its text ready to edit."
+
+#: app/ui/help_topics.py
 msgid "Las voces son las de tu ordenador: el texto no sale de él y no hace falta internet."
 msgstr "The voices are those of your computer: the text does not leave it and no internet is needed."
 

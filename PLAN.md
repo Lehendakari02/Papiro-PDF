@@ -3775,6 +3775,22 @@ Lo decidido de cada una:
     por una ventana de su tamaño → `page_shapes` la saca de esa ventana (`_cut_there`).
   - «Editar texto» con Ctrl+A soltaba la herramienta sin decir nada → ahora sigue en la mano y
     explica que hay que pulsar un párrafo. El tamaño «10,6» se leía «0,6» → casilla más ancha.
+  - «Pasar a Word» comparado página a página con el original (LibreOffice). `core/page_dress.py`
+    dice qué es cada dibujo para el texto: punto de una lista, subrayado o tachado, marcador,
+    recuadro de un aviso, columna de color de un currículum, línea bajo un título. Lo que no es
+    nada de eso sigue siendo un dibujo (un diagrama se queda como imagen).
+    - Las viñetas y los números son listas de Word (`numbering.xml`). Un número suelto se deja
+      escrito: puede no ser una lista.
+    - Los avisos y la columna lateral van como tablas sin líneas (`Table.layout`): sangrías y
+      sombreados de párrafo no aguantan listas dentro.
+    - Dos celdas con textos muy juntos salían como una (también en PowerPoint y Excel) → los
+      textos se partían por el hueco y no por la celda → las tablas se buscan antes que las líneas
+      y `_split_line` corta en el borde. También las tablas con línea solo bajo cada fila.
+    - Las columnas no se veían si solo estaban en parte de la página; ahora, y también tres o más.
+    - Las páginas giradas (`/Rotate` o escritas de lado) se enderezan con `levelled` antes de leer.
+    - Texto reconocido: cada línea salía de un tamaño → se calcula por su anchura y se iguala.
+    - Entre párrafos queda la separación del original, y la página más llena manda en el margen.
+  - Excel: un teléfono («600 123 456») salía como número → se deja como texto.
 - **V.18, rellenar, firmar y proteger** (hilo aparte de la auditoría):
   - Al escribir en un campo, la letra se ve ya como va a quedar (tamaño, tipo, color y lado), con
     una letra en cada casilla si el campo las tiene (`ui/field_editor.CellsBox`). Tab selecciona lo

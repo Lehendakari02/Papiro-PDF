@@ -8740,6 +8740,10 @@ msgid "Las teclas sin Ctrl ni Alt solo valen con el documento delante: en el bus
 msgstr "Les tecles sense Ctrl ni Alt només valen amb el document al davant: al cercador o escrivint un text, una lletra continua sent una lletra. Qui premi tecles sense voler les pot treure aquí."
 
 #: app/ui/help_topics.py
+msgid "Las viñetas y los números salen como listas de Word: al añadir una línea se numera sola. Un aviso en un recuadro de color o la columna de color de un currículum salen como una tabla sin líneas, con su texto para editar."
+msgstr "Els pics i els números surten com a llistes de Word: en afegir una línia es numera sola. Un avís en un requadre de color o la columna de color d'un currículum surten com una taula sense línies, amb el seu text per editar."
+
+#: app/ui/help_topics.py
 msgid "Las voces son las de tu ordenador: el texto no sale de él y no hace falta internet."
 msgstr "Les veus són les del teu ordinador: el text no en surt i no cal internet."
 
