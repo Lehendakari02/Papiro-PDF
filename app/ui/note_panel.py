@@ -31,8 +31,11 @@ SCREEN_FAMILIES = {
 SANS_FAMILIES = ["Arial", "Helvetica", "Liberation Sans", "sans-serif"]
 
 
+COMMENT = "comment"  # the words about a mark or a drawing
+
+
 class NotePanel(QFrame):
-    """Write, change or remove one note or text box.
+    """Write, change or remove one note, text box or comment.
 
     ``saved`` carries the text to keep; ``removed`` asks to take it away;
     ``closed`` comes whenever the panel goes, whatever the reason.
@@ -62,7 +65,9 @@ class NotePanel(QFrame):
         layout = QVBoxLayout(self)
         layout.setContentsMargins(12, 10, 12, 10)
         layout.setSpacing(8)
-        if kind == NOTE:
+        if kind == COMMENT:
+            title = self.tr("Comentario")
+        elif kind == NOTE:
             title = self.tr("Nota") if existing else self.tr("Nota nueva")
         else:
             title = self.tr("Texto") if existing else self.tr("Texto nuevo")
@@ -80,6 +85,8 @@ class NotePanel(QFrame):
         self.edit.setPlaceholderText(
             self.tr("Escribe la nota…")
             if kind == NOTE
+            else self.tr("Escribe el comentario…")
+            if kind == COMMENT
             else self.tr("Escribe el texto que irá sobre la página…")
         )
         layout.addWidget(self.edit)
@@ -90,6 +97,8 @@ class NotePanel(QFrame):
         self.remove_button.setToolTip(
             self.tr("Quitar la nota de la página")
             if kind == NOTE
+            else self.tr("Quitar el comentario")
+            if kind == COMMENT
             else self.tr("Quitar el texto de la página")
         )
         self.remove_button.setVisible(existing)

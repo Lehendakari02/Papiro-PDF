@@ -72,12 +72,14 @@ from PySide6.QtWidgets import (
 from app import APP_NAME, BUILD_LABEL, __version__
 from app.core import (
     about,
+    arrange,
     attachments,
     batch_signing,
     certificate_settings,
     clean_copy,
     combine,
     compress,
+    drawing,
     excel_export,
     export,
     extract_images,
@@ -172,7 +174,7 @@ from app.core.marker_styles import (
 )
 from app.core.measures import MEASURE_COLOR, AddMeasure, tidy_title
 from app.core.my_data import MyData, Profiles, choice_for
-from app.core.notes import CALLOUT, MONO, NOTE, SANS, SERIF, TEXT_BOX, Remove, Replace
+from app.core.notes import CALLOUT, MONO, NOTE, SANS, SERIF, TEXT_BOX, AddTextBox, Remove, Replace
 from app.core.ocr import OcrError
 from app.core.ocr_cache import FOLDER_NAME as OCR_CACHE_FOLDER
 from app.core.ocr_cache import OcrCache
@@ -4439,6 +4441,42 @@ class MainWindow(QMainWindow):
         self.settings.set(MARKERS_SETTING, self.marker_styles.to_setting())
         self._show_marker_styles()
 
+    def keep_look(self, order) -> None:
+        """What is put from now on, with the colour and the look of something
+        already on the page."""
+        styles, look = self.marker_styles, arrange.look_of(order)
+        shape = isinstance(order, drawing.AddShape | drawing.AddPath)
+        kind = (
+            TEXT_BOX
+            if isinstance(order, AddTextBox)
+            else DRAW
+            if isinstance(order, drawing.AddInk)
+            else SHAPE_TOOL
+            if shape
+            else UNDERLINE
+            if order.kind == SQUIGGLY
+            else order.kind
+        )
+        styles.set_color(kind, order.color)
+        if "opacity" in look:
+            styles.set_opacity(kind, look["opacity"])
+        if "width" in look:
+            styles.set_width(kind, look["width"])
+        if shape:
+            styles.set_shape_dashed(look["dashed"])
+            if "fill" in look:
+                styles.set_shape_fill(look["fill"])
+        if kind == TEXT_BOX:
+            styles.set_text_font(look["font"])
+            styles.set_text_size(look["size"])
+            styles.set_text_bold(look["bold"])
+            styles.set_text_italic(look["italic"])
+        self.settings.set(MARKERS_SETTING, styles.to_setting())
+        self._show_marker_styles()
+        self.statusBar().showMessage(
+            self.tr("Los siguientes saldrán con este color y este aspecto."), STATUS_MESSAGE_MS
+        )
+
     def _text_style_chosen(self) -> None:
         self.settings.set(MARKERS_SETTING, self.marker_styles.to_setting())
         self._show_marker_styles()
@@ -7481,6 +7519,7 @@ class MainWindow(QMainWindow):
         view.annotations_shown_changed.connect(lambda _on, p=page: self._edit_state_changed(p))
         view.review_changed.connect(lambda _on, p=page: self._edit_state_changed(p))
         view.item_copied.connect(self._refresh_edit_actions)
+        view.look_kept.connect(self.keep_look)
         view.item_copied.connect(
             lambda: self.statusBar().showMessage(
                 self.tr("Anotación copiada. Pégala con Ctrl+V, aquí o en otro documento."),

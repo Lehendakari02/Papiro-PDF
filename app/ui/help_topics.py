@@ -614,11 +614,13 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "aunque no haya texto que seleccionar. Con Ctrl, también sobre una imagen dentro de "
             "un texto.",
             "También resalta lo que tú has escrito en la página, como si fuera del documento.",
-            "Para cambiar el color de algo ya resaltado, haz clic en él y elige otro en "
-            "la barra pequeña que sale.",
+            "Haz clic en algo ya resaltado y sale una barra pequeña: cambia el color o la "
+            "opacidad, bórralo o escribe un comentario.",
+            "Lo que tiene comentario lleva un globito al final: pasa el ratón para leerlo y haz "
+            "clic para cambiarlo. Sale también en «Anotaciones» y en el resumen.",
             "En la flecha también está «Guardar en favoritas».",
         ),
-        "fosforito rotulador marcar amarillo",
+        "fosforito rotulador marcar amarillo comentar comentario opinar apuntar al lado",
     ),
     "underline": (
         (
@@ -626,7 +628,10 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "Sin nada seleccionado, se queda en la mano hasta que pulses Esc.",
             "La flecha de al lado elige el color y la opacidad.",
         ),
-        ("Para cambiar el color de un subrayado, haz clic en él y elige otro.",),
+        (
+            "Haz clic en un subrayado para cambiarle el color, borrarlo o escribir un comentario "
+            "sobre él.",
+        ),
         "raya debajo",
     ),
     "squiggly": (
@@ -677,7 +682,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         (
             "Al escribir -> sale →, y => sale ⇒. El botón «→ ✓» tiene muchos más símbolos.",
             "Arrastrando el borde derecho del marco cambias el ancho.",
-            "Para cambiar un texto ya puesto, haz doble clic en él.",
+            "Para cambiar un texto ya puesto, haz doble clic en él. Con un clic lo eliges: "
+            "«Aspecto» le cambia el tipo de letra y el tamaño sin abrirlo.",
             "Con el rotulador, el subrayado o el tachado en la mano marcas palabras de tu "
             "texto; el buscador también lo encuentra.",
             "La flecha del botón elige el tipo de letra, el tamaño y el color.",
@@ -710,6 +716,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         (
             "Con un lápiz que nota la presión, el trazo es más grueso donde aprietas.",
             "La goma del lápiz, o su botón, borran sin cambiar de herramienta.",
+            "Haz clic en un trazo ya dibujado para cambiarle el color, el grosor («Aspecto») o "
+            "escribir un comentario.",
         ),
         "mano alzada lápiz boli bolígrafo pintar",
     ),
@@ -724,6 +732,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         (
             "Con Mayús, las líneas salen rectas, los recuadros cuadrados y los óvalos redondos.",
             "En el menú están «Relleno claro» y «Línea discontinua».",
+            "Haz clic en una forma ya puesta y pulsa «Aspecto» para cambiarle el grosor, el "
+            "relleno o la línea. «Hacer así los siguientes» deja la herramienta igual que ella.",
             "La forma recién hecha queda elegida: puedes ajustarla con sus tiradores "
             "sin soltar la herramienta.",
             "En las formas de varias esquinas, arrastra una esquina para moverla, o el punto "
