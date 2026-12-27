@@ -984,6 +984,9 @@ class PdfView(QAbstractScrollArea):
             if self._image_picked is not None:
                 self.pick_image(None)
             if kind:
+                # What was being written stays, and the next gesture is already
+                # of the new tool (it was lost closing the text).
+                self.close_note_panel(keep=True)
                 self.pick(None)
                 if kind not in MARKUP_KINDS:
                     self.close_text_only()  # it works on the page itself

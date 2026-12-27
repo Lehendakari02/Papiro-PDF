@@ -606,3 +606,14 @@ def test_a_picture_is_turned_from_its_bar(window, opened, wait_until):
     window.undo()
     settle(view, wait_until)
     assert near(view.drawings_of(0)[0].rect, before.rect)
+
+
+def test_another_tool_keeps_what_was_being_written_and_works_at_once(window, opened, wait_until):
+    view, _ = opened()
+    window.use_writing_tool("text_box")
+    click(view, 0, 100, 500)
+    view.note_panel.edit.setPlainText("a medias")
+    window.use_writing_tool("draw")
+    assert view.note_panel is None
+    settle(view, wait_until)
+    assert [note.text for note in view.notes_of(0)] == ["a medias"]
