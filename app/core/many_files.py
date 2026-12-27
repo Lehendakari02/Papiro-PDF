@@ -1,6 +1,7 @@
 """Do the same thing to many documents at once («Varios archivos a la vez»):
-make them lighter, read the text of their scans, or turn them into PDF, Word,
-Excel, text or pictures.
+make them lighter, read the text of their scans, number their pages (one
+document going on from the one before, if wanted), put a watermark on them, or
+turn them into PDF, Word, Excel, text or pictures.
 
 The originals are never touched: every document gets its copy beside it, or
 in a folder chosen for all of them (keeping the subfolders they came from). A
@@ -25,6 +26,7 @@ from app.core import i18n, ocr, other_formats
 from app.core.combine import CombineError, NeedsPassword, Source, free_name, safe_name
 from app.core.compress import LEVELS, NORMAL, NotSmaller, compress
 from app.core.i18n import tr
+from app.core.page_marks import TOTAL, PageMarks, has_number
 
 # What to do.
 COMPRESS = "comprimir"
@@ -36,7 +38,19 @@ TO_POWERPOINT = "a-powerpoint"
 TO_TEXT = "a-texto"
 TO_IMAGES = "a-imagenes"
 PICTURES = "sacar-imagenes"
-WORKS = (COMPRESS, READ, TO_PDF, TO_WORD, TO_POWERPOINT, TO_EXCEL, TO_TEXT, TO_IMAGES, PICTURES)
+MARKS = "numerar"  # page numbers, header, footer, watermark, colour of the paper
+WORKS = (
+    COMPRESS,
+    READ,
+    MARKS,
+    TO_PDF,
+    TO_WORD,
+    TO_POWERPOINT,
+    TO_EXCEL,
+    TO_TEXT,
+    TO_IMAGES,
+    PICTURES,
+)
 
 # How it went with one document.
 DONE = "hecho"
@@ -51,6 +65,7 @@ NO_WRITE = "sin permiso"  # its folder does not let write (or the disk is full)
 # Something to know about a copy that was made.
 UNSIGNED = "firma"  # it was signed: in the copy the signature is not valid
 PARTLY = "a medias"  # some pages are scanned and have no text
+SHORT = "corto"  # it does not reach the first page to number: copied as it is
 
 MAX_FILES = 2000  # a folder with more is taken only in part
 MAX_FOLDERS = 20000
@@ -77,6 +92,11 @@ class Options:
     language: str = ocr.AUTOMATIC  # to read the scans in
     kind: str = "png"
     resolution: int = 150
+    # For ``MARKS``: what to put. Its ``first`` page is that of each document,
+    # and it goes to the last one. ``continuous``: the numbers go on from one
+    # document to the next.
+    marks: PageMarks | None = None
+    continuous: bool = False
 
 
 @dataclass(frozen=True)
@@ -88,6 +108,7 @@ class Outcome:
     before: int = 0  # bytes, when making it lighter
     after: int = 0
     details: str = ""  # for the error log
+    numbers: tuple[int, int] | None = None  # the first and the last page number
 
 
 # ---- which documents ---------------------------------------------------------
@@ -229,6 +250,9 @@ def _do(
         notes = (UNSIGNED,) if is_signed(source.path, source.password) else ()
         return Outcome(original, DONE, (made,), notes, result.before, result.after)
 
+    if options.work == MARKS:
+        return _mark(original, source, target, beside, options)
+
     if options.work == READ:
         return _read(original, source, target, beside, options, step)
 
@@ -312,6 +336,67 @@ def _copy(source: Path, target: Path) -> None:
         temporary.unlink(missing_ok=True)
 
 
+def _mark(original, source, target, beside, options) -> Outcome:
+    """Page numbers, a header, a footer, a watermark or a colour on a copy."""
+    from app.core import saving
+    from app.core.combine import _open
+    from app.core.save_checks import is_signed
+
+    marks = options.marks
+    if marks is None or marks.empty:
+        raise CombineError("nothing to put")
+    numbered = has_number(marks)
+    if beside:
+        name = tr("{0} (numerado)") if numbered else tr("{0} (con marca)")
+        name = name.format(original.stem)
+    else:
+        name = original.stem
+    signed = (UNSIGNED,) if is_signed(source.path, source.password) else ()
+    with _open(source) as doc:
+        count = doc.page_count
+        if marks.first >= count:
+            made = target(f"{name}.pdf")
+            _copy(source.path, made)
+            return Outcome(original, DONE, (made,), (SHORT,))
+        order = replace(marks, last=count - 1, count=count)
+        order.apply(doc)
+        made = target(f"{name}.pdf")
+        saving.save_to(doc, made, source.password)
+    last = marks.start + count - 1 - marks.first
+    return Outcome(
+        original, DONE, (made,), signed, numbers=(marks.start, last) if numbered else None
+    )
+
+
+def _pages_to_number(task: Task, first: int) -> int:
+    """How many pages of a document get a number (0 if it cannot be read)."""
+    from app.core.combine import _open
+
+    try:
+        kind = other_formats.kind_of(task.path)
+        if kind == other_formats.PDF:
+            with _open(Source(task.path, task.password)) as doc:
+                return max(0, doc.page_count - first)
+        with tempfile.TemporaryDirectory(prefix="papiro-") as place:
+            made = Path(place) / "documento.pdf"
+            other_formats.convert(task.path, made, kind)
+            with _open(Source(made)) as doc:
+                return max(0, doc.page_count - first)
+    except Exception:  # it will be told when its turn comes
+        return 0
+
+
+def says_total(options: Options) -> bool:
+    """Whether the numbers need to know how many pages there are in all."""
+    marks = options.marks
+    return (
+        options.work == MARKS
+        and options.continuous
+        and marks is not None
+        and any(TOTAL in text for _place, text in marks.texts)
+    )
+
+
 def _read(original, source, target, beside, options, step) -> Outcome:
     """The text of the scanned pages, written on a copy as invisible text."""
     from app.core import saving
@@ -352,12 +437,24 @@ def _read(original, source, target, beside, options, step) -> Outcome:
     return Outcome(original, DONE, (made,), notes)
 
 
+def going_on(options: Options, outcome: Outcome) -> Options:
+    """The options for the document after one that is done."""
+    if not options.continuous or outcome.numbers is None:
+        return options
+    return replace(options, marks=replace(options.marks, start=outcome.numbers[1] + 1))
+
+
 # ---- the process ---------------------------------------------------------------
 
 
 def _main(connection, stop, tasks: list[Task], options: Options, language: str) -> None:
     try:
         i18n.use(language)
+        if says_total(options) and not options.marks.pages_in_all:
+            pages = sum(_pages_to_number(task, options.marks.first) for task in tasks)
+            total = options.marks.start + pages - 1
+            connection.send(("total", total))
+            options = replace(options, marks=replace(options.marks, pages_in_all=total))
         for index, task in enumerate(tasks):
             if stop.is_set():
                 break
@@ -374,6 +471,7 @@ def _main(connection, stop, tasks: list[Task], options: Options, language: str) 
             except Stopped:
                 break
             connection.send(("done", outcome))
+            options = going_on(options, outcome)
         connection.send(("end",))
     except (BrokenPipeError, EOFError, OSError):
         pass  # ended from the other side
@@ -393,6 +491,7 @@ class ManyFiles:
         self.finished = not self.tasks
         self._writing: Path | None = None
         self._stop_by = 0.0
+        self._total = 0  # the pages of all of them, if the numbers say it
         self._connection = self._process = self._stop = None
         if self.tasks:
             self._start()
@@ -407,9 +506,14 @@ class ManyFiles:
         self._connection, sender = context.Pipe(duplex=False)
         self._stop = context.Event()
         rest = self.tasks[len(self.outcomes) :]
+        options = self.options
+        for outcome in self.outcomes:  # it goes on after one that broke it
+            options = going_on(options, outcome)
+        if self._total:
+            options = replace(options, marks=replace(options.marks, pages_in_all=self._total))
         self._process = context.Process(
             target=_main,
-            args=(sender, self._stop, rest, self.options, i18n.language()),
+            args=(sender, self._stop, rest, options, i18n.language()),
             daemon=True,
         )
         self._process.start()
@@ -436,6 +540,8 @@ class ManyFiles:
                     self.pages = None
                 elif message[0] == "page":
                     self.pages = message[1:]
+                elif message[0] == "total":
+                    self._total = message[1]
                 elif message[0] == "writing":
                     self._writing = message[1]
                 elif message[0] == "done":

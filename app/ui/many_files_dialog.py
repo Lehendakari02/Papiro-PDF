@@ -3,9 +3,10 @@ copies go; and, at the end, how it went."""
 
 from pathlib import Path
 
-from PySide6.QtCore import QUrl
+from PySide6.QtCore import Qt, QUrl
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import (
+    QApplication,
     QCheckBox,
     QComboBox,
     QDialog,
@@ -23,7 +24,9 @@ from PySide6.QtWidgets import (
 
 from app.core import compress, export, many_files, other_formats
 from app.core.many_files import Options, Outcome, Task
+from app.core.page_marks import PageMarks
 from app.ui.organize_dialogs import _FileList
+from app.ui.page_marks_dialog import PageMarksDialog
 
 BESIDE, FOLDER = "al lado", "carpeta"
 ROLE = 256
@@ -37,6 +40,7 @@ class ManyFilesDialog(QDialog):
         parent: QWidget | None = None,
         open_documents: list[tuple[Path, bool]] | None = None,
         remembered: dict | None = None,
+        first: list[Path] | None = None,
     ) -> None:
         super().__init__(parent)
         self.setWindowTitle(self.tr("Varios archivos a la vez"))
@@ -58,6 +62,7 @@ class ManyFilesDialog(QDialog):
         for work, name in (
             (many_files.COMPRESS, self.tr("Comprimir (que ocupen menos)")),
             (many_files.READ, self.tr("Reconocer el texto de los escaneados")),
+            (many_files.MARKS, self.tr("Numerar las páginas o poner una marca de agua")),
             (many_files.TO_PDF, self.tr("Pasar a PDF (Word, Excel, fotos…)")),
             (many_files.TO_WORD, self.tr("Pasar a Word")),
             (many_files.TO_POWERPOINT, self.tr("Pasar a PowerPoint")),
@@ -95,8 +100,26 @@ class ManyFilesDialog(QDialog):
             max(0, self.resolution_box.findData(remembered.get("resolution", 150)))
         )
 
+        # What to put on the pages: chosen in the window of one document.
+        self.marks: PageMarks | None = None
+        self.continuous = False
+        self.marks_choice = remembered.get("marcas")
+        self.marks_answer = None  # the tests fill that window in instead of a person
+        self.marks_button = QPushButton(self.tr("&Elegir…"))
+        self.marks_button.clicked.connect(lambda _checked=False: self.choose_marks())
+        self.marks_label = QLabel()
+        self.marks_label.setWordWrap(True)
+        self.marks_label.setTextFormat(Qt.TextFormat.PlainText)
+        marks = QHBoxLayout()
+        marks.setContentsMargins(0, 0, 0, 0)
+        marks.addWidget(self.marks_label, 1)
+        marks.addWidget(self.marks_button)
+        self.marks_row = QWidget()
+        self.marks_row.setLayout(marks)
+
         self.form = QFormLayout()
         self.form.addRow(self.tr("&Qué hacer:"), self.work_box)
+        self.form.addRow(self.tr("Qué poner:"), self.marks_row)
         self.form.addRow(self.tr("Nivel:"), self.level_box)
         self.form.addRow(self.tr("Imágenes:"), self.kind_box)
         self.form.addRow(self.tr("Calidad:"), self.resolution_box)
@@ -118,12 +141,19 @@ class ManyFilesDialog(QDialog):
         self.add_open_button.clicked.connect(
             lambda: self.add(path for path, _modified in self.open_documents)
         )
+        # The order matters when the numbers go on from one to the next.
+        self.up_button = QPushButton(self.tr("S&ubir"))
+        self.up_button.clicked.connect(lambda: self.move_selected(-1))
+        self.down_button = QPushButton(self.tr("&Bajar"))
+        self.down_button.clicked.connect(lambda: self.move_selected(1))
         self.remove_button = QPushButton(self.tr("&Quitar"))
         self.remove_button.clicked.connect(self.remove_selected)
         row = QHBoxLayout()
         for widget in (add_folder, add, self.add_open_button):
             row.addWidget(widget)
         row.addStretch(1)
+        row.addWidget(self.up_button)
+        row.addWidget(self.down_button)
         row.addWidget(self.remove_button)
 
         self.where_box = QComboBox()
@@ -167,7 +197,7 @@ class ManyFilesDialog(QDialog):
         layout.addWidget(self.note)
         layout.addWidget(self.buttons)
         self._told = ""  # about the last folder added
-        self._update()
+        self.add(first or [])
 
     # ---- what was chosen -----------------------------------------------------
 
@@ -187,6 +217,8 @@ class ManyFilesDialog(QDialog):
             level=self.level_box.currentData(),
             kind=self.kind_box.currentData(),
             resolution=self.resolution_box.currentData(),
+            marks=self.marks if self.work == many_files.MARKS else None,
+            continuous=self.work == many_files.MARKS and self.continuous,
         )
 
     def remembered(self) -> dict:
@@ -196,9 +228,35 @@ class ManyFilesDialog(QDialog):
             "level": options.level,
             "kind": options.kind,
             "resolution": options.resolution,
+            "marcas": self.marks_choice,
             "subfolders": self.subfolders_box.isChecked(),
             "folder": str(options.folder) if options.folder else "",
         }
+
+    # ---- numbers and watermark ------------------------------------------------
+
+    def _marks_dialog(self) -> PageMarksDialog:
+        paths = [task.path for task in self.tasks if task.path.suffix.lower() == ".pdf"]
+        path = paths[0] if paths and paths[0].is_file() else None
+        return PageMarksDialog(self, path, None, 0, False, self.marks_choice, several=True)
+
+    def choose_marks(self) -> bool:
+        dialog = self._marks_dialog()
+        if self.marks_answer is not None:
+            go_on = self.marks_answer(dialog)
+        else:
+            go_on = dialog.exec() == QDialog.DialogCode.Accepted
+        if go_on:
+            self._take_marks(dialog)
+        dialog.deleteLater()
+        self._update()
+        return bool(go_on)
+
+    def _take_marks(self, dialog: PageMarksDialog) -> None:
+        self.marks = dialog.order()
+        self.continuous = dialog.continuous
+        self.marks_choice = dialog.remembered_choice()
+        self.marks_label.setText(dialog.summary())
 
     # ---- the list --------------------------------------------------------------
 
@@ -261,6 +319,10 @@ class ManyFilesDialog(QDialog):
             self.list.takeItem(self.list.row(item))
         self._update()
 
+    def move_selected(self, step: int) -> None:
+        self.list.move_selected(step)
+        self._update()
+
     # ---- where the copies go -----------------------------------------------------
 
     def _where_changed(self) -> None:
@@ -280,7 +342,12 @@ class ManyFilesDialog(QDialog):
 
     def _update(self) -> None:
         work, count = self.work, self.list.count()
+        if work == many_files.MARKS and self.marks is None:
+            dialog = self._marks_dialog()  # as it was left, or as it comes
+            self._take_marks(dialog)
+            dialog.deleteLater()
         for box, wanted in (
+            (self.marks_row, work == many_files.MARKS),
             (self.level_box, work == many_files.COMPRESS),
             (self.kind_box, work == many_files.TO_IMAGES),
             (self.resolution_box, work == many_files.TO_IMAGES),
@@ -289,12 +356,25 @@ class ManyFilesDialog(QDialog):
         in_folder = self.where_box.currentData() == FOLDER
         self.folder_button.setVisible(in_folder)
         self.folder_button.setText(str(self.folder or self.tr("Elegir la carpeta…")))
-        self.start_button.setEnabled(count > 0 and (not in_folder or self.folder is not None))
+        nothing = work == many_files.MARKS and (self.marks is None or self.marks.empty)
+        self.start_button.setEnabled(
+            count > 0 and not nothing and (not in_folder or self.folder is not None)
+        )
         self.start_button.setText(
             self.tr("Empezar con {0} archivos").format(count) if count > 1 else self.tr("Empezar")
         )
-        self.remove_button.setEnabled(bool(self.list.selectedItems()))
+        picked = bool(self.list.selectedItems())
+        self.remove_button.setEnabled(picked)
+        ordered = work == many_files.MARKS and self.continuous
+        self.list.setDragDropMode(
+            QListWidget.DragDropMode.InternalMove if ordered else QListWidget.DragDropMode.DropOnly
+        )
+        for button in (self.up_button, self.down_button):
+            button.setVisible(ordered)
+            button.setEnabled(picked)
         notes = [self._told] if self._told else []
+        if ordered and count > 1:
+            notes.append(self.tr("Se numeran en este orden: arrástralos para cambiarlo."))
         if any(task.path in self.unsaved for task in self.tasks):
             notes.append(
                 self.tr("Hay documentos con cambios sin guardar: se usa lo que está guardado.")
@@ -337,13 +417,24 @@ class ManyFilesResult(QDialog):
         self.list = QListWidget()
         self.list.setWordWrap(True)
         self.list.setAccessibleName(self.tr("Archivos que conviene mirar"))
-        self.list.addItems(self.failures + self.warnings)
+        self.numbers = [
+            self._numbers(options, outcome) for outcome in made if outcome.numbers is not None
+        ]
+        self.list.addItems(self.failures + self.warnings + self.numbers)
         self.list.setVisible(self.list.count() > 0)
         layout.addWidget(self.list, 1)
 
         targets = [path for outcome in outcomes for path in outcome.targets]
         self.folder = options.folder or (targets[0].parent if targets else None)
         buttons = QDialogButtonBox()
+        if self.numbers:
+            copy = buttons.addButton(
+                self.tr("Copiar la numeración"), QDialogButtonBox.ButtonRole.ActionRole
+            )
+            copy.setToolTip(self.tr("Qué números tiene cada documento, para pegarlo en un índice."))
+            copy.clicked.connect(
+                lambda _checked=False: QApplication.clipboard().setText("\n".join(self.numbers))
+            )
         if self.folder is not None and targets:
             show = buttons.addButton(
                 self.tr("Abrir la carpeta"), QDialogButtonBox.ButtonRole.ActionRole
@@ -382,10 +473,20 @@ class ManyFilesResult(QDialog):
             text = texts.get(outcome.result, "")
         return f"«{outcome.source.name}»: {text}" if text else ""
 
+    def _numbers(self, options: Options, outcome: Outcome) -> str:
+        first, last = (str(number).zfill(options.marks.digits) for number in outcome.numbers)
+        name = outcome.source.name
+        if first == last:
+            return self.tr("«{0}»: página {1}").format(name, first)
+        return self.tr("«{0}»: páginas {1} a {2}").format(name, first, last)
+
     def _note(self, outcome: Outcome, note: str) -> str:
-        text = (
-            self.tr("hecho, pero en la copia su firma con certificado ya no vale.")
-            if note == many_files.UNSIGNED
-            else self.tr("hecho, pero alguna página escaneada se ha quedado sin texto.")
-        )
+        text = {
+            many_files.UNSIGNED: self.tr(
+                "hecho, pero en la copia su firma con certificado ya no vale."
+            ),
+            many_files.SHORT: self.tr(
+                "no llega a la página en la que empieza: la copia va sin nada puesto."
+            ),
+        }.get(note, self.tr("hecho, pero alguna página escaneada se ha quedado sin texto."))
         return f"«{outcome.source.name}»: {text}"

@@ -655,9 +655,11 @@ FEATURES: list[Feature] = [
         "page_marks",
         ORGANIZE,
         "Números y marca de agua",
-        "Numerar las páginas, poner encabezado y pie, o una marca de agua como «COPIA»",
+        "Numerar las páginas, poner encabezado y pie, una marca de agua como «COPIA» o tu "
+        "logotipo, o un color de fondo",
         "numerar número de página paginar encabezado pie de página cabecera marca de agua "
-        "copia borrador confidencial original anulado sello fondo",
+        "copia borrador confidencial original anulado sello fondo logotipo imagen membrete "
+        "color expediente foliar",
     ),
     _f(
         "attachments",
