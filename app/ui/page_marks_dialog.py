@@ -175,6 +175,7 @@ class PageMarksDialog(QDialog):
             button.clicked.connect(lambda _checked=False, by=step: self._move(by))
             titles.addWidget(button)
         self._shown = 0  # the page seen, counting from the first that has them
+        self._no_look = False  # it cannot be known: not tried again
         self._look: page_marks.PageLook | None = None  # to see if the numbers fall on something
         self.warning = QLabel()
         self.warning.setObjectName("dialogError")
@@ -863,13 +864,14 @@ class PageMarksDialog(QDialog):
     def _warn(self, order: PageMarks) -> None:
         """Say it when the numbers or the texts fall on something written."""
         found = None
-        if order.texts and self.path is not None:
+        if order.texts and self.path is not None and not self._no_look:
             try:
                 if self._look is None:
                     self._look = page_marks.PageLook(self.path, self.password)
                 found = self._look.first_taken(order)
-            except Exception:  # a damaged file: there is no telling, and it is only a help
+            except Exception:  # a damaged file or a huge one: it is only a help
                 found = None
+                self._no_look = True
         self.warning.setVisible(found is not None)
         self.move_button.setVisible(found is not None)
         if found is not None:

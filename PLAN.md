@@ -3774,7 +3774,8 @@ Lo decidido de cada una:
   - Más fallos arreglados:
     - Los números nuevos se escribían encima de los que traía el documento, sin decirlo → no se
       miraba lo que había debajo → avisa, y busca la distancia libre más cercana
-      (`page_marks.PageLook`; mira unas pocas páginas, no todas, para ir rápido).
+      (`page_marks.PageLook`; mira unas pocas páginas, no todas, para ir rápido, y con el archivo
+      leído en memoria: en Windows, un archivo abierto no se puede guardar encima).
     - Al volver a numerar, la muestra enseñaba también los números viejos → en la copia de la
       página no se sabe cuáles son nuestros → se quitan antes de copiarla.
     - Quien solo quería una marca de agua ponía también números → vienen marcados en otra pestaña

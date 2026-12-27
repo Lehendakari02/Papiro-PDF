@@ -34,6 +34,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import math
+import os
 import re
 from dataclasses import dataclass, field, replace
 
@@ -738,6 +739,7 @@ def _up_to_shown(height: float):
 
 # ---- whether it falls on something already there --------------------------------
 
+LOOKED_AT = 200 * 1024 * 1024  # bytes: a bigger document is not looked at
 SEEN_ZOOM = 1.0  # dots of the picture looked at, each point
 _CONTRAST = 40  # greys between the lightest and the darkest dot of a clean place
 _AIR = 1.5  # points round the letters that have to be clean too
@@ -770,7 +772,11 @@ class PageLook:
     def __init__(self, path, password: str | None) -> None:
         import pymupdf
 
-        self._doc = pymupdf.open(path)
+        # Read whole: on Windows a file that is open cannot be saved over.
+        if os.path.getsize(path) > LOOKED_AT:
+            raise CommandError("too big to look at it")
+        with open(path, "rb") as file:
+            self._doc = pymupdf.open(stream=file.read(), filetype="pdf")
         if self._doc.needs_pass and not self._doc.authenticate(password or ""):
             raise CommandError("needs password")
         self._greys: dict[int, tuple] = {}

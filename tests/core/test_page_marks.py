@@ -450,3 +450,16 @@ def test_the_preview_does_not_show_the_old_ones_too(tmp_path):
     nothing = PageMarks(count=1)
     with pymupdf.open(stream=preview(path, None, 0, nothing, 200), filetype="png") as seen:
         assert min(seen[0].get_pixmap(colorspace=pymupdf.csGRAY).samples) > 240
+
+
+def test_looking_does_not_keep_the_file_open(tmp_path):
+    """On Windows nothing could be saved over it: what the tests there said."""
+    path = tmp_path / "hoja.pdf"
+    with pymupdf.open() as doc:
+        doc.new_page().insert_text((72, 72), "Hola")
+        doc.save(path)
+    look = page_marks.PageLook(path, None)
+    path.write_bytes(b"another file")
+    marks = PageMarks(texts=(("top-left", "1"),), count=1, distance=60)
+    assert look.taken(marks, 0)
+    look.close()
