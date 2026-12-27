@@ -21,8 +21,9 @@ from app.core.selection import selection_rects
 
 HIGHLIGHT = "highlight"
 UNDERLINE = "underline"
+SQUIGGLY = "squiggly"  # a wavy underline
 STRIKEOUT = "strikeout"
-MARKUP_KINDS = (HIGHLIGHT, UNDERLINE, STRIKEOUT)
+MARKUP_KINDS = (HIGHLIGHT, UNDERLINE, SQUIGGLY, STRIKEOUT)
 
 Color = tuple[float, float, float]  # red, green, blue, each from 0 to 1
 
@@ -30,6 +31,7 @@ Color = tuple[float, float, float]  # red, green, blue, each from 0 to 1
 DEFAULT_COLORS: dict[str, Color] = {
     HIGHLIGHT: (1.0, 0.92, 0.23),  # marker yellow
     UNDERLINE: (0.85, 0.15, 0.15),  # pen red
+    SQUIGGLY: (0.85, 0.15, 0.15),
     STRIKEOUT: (0.85, 0.15, 0.15),
 }
 
@@ -92,7 +94,7 @@ def find_annotation(page, name: str):
 
 @dataclass(frozen=True)
 class AddMarkup:
-    """Highlight, underline or strike out text. One order may span several pages."""
+    """Highlight, underline (straight or wavy) or strike out text, on one page or several."""
 
     kind: str
     marks: tuple[Mark, ...]
@@ -125,6 +127,7 @@ class AddMarkup:
                 add = {
                     HIGHLIGHT: page.add_highlight_annot,
                     UNDERLINE: page.add_underline_annot,
+                    SQUIGGLY: page.add_squiggly_annot,
                     STRIKEOUT: page.add_strikeout_annot,
                 }[self.kind]
                 annotation = add(quads=quads)

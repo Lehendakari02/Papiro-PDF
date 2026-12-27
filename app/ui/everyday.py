@@ -114,6 +114,10 @@ REQUESTS = {
         "marcar texto; subrayar con rotulador; subrayar en amarillo; pintar texto; "
         "marcar en un escaneado; resaltar sin reconocer texto",
     ),
+    "squiggly": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "subrayar con ondas; línea ondulada; marcar una falta; señalar un error",
+    ),
     "strikeout": QT_TRANSLATE_NOOP("Everyday", "tachar texto; tachar palabra; ponerle una raya"),
     "note": QT_TRANSLATE_NOOP(
         "Everyday",
@@ -126,11 +130,17 @@ REQUESTS = {
         "escribir encima; cambiar letra; cambiar fuente; negrita; color de letra; "
         "tamaño de letra; poner fecha",
     ),
+    "callout": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "texto con flecha; comentario con flecha; señalar algo con un texto; bocadillo; "
+        "poner una llamada; globo de texto; indicar algo en un plano",
+    ),
     "draw": QT_TRANSLATE_NOOP("Everyday", "escribir a mano; pintar; hacer un dibujo; garabatear"),
     "shapes": QT_TRANSLATE_NOOP(
         "Everyday",
         "poner flecha; dibujar flecha; hacer un círculo; rodear; dibujar cuadrado; "
-        "poner recuadro; hacer una línea",
+        "poner recuadro; hacer una línea; dibujar una nube; rodear con una nube; "
+        "dibujar un polígono; línea con esquinas",
     ),
     "eraser": QT_TRANSLATE_NOOP(
         "Everyday",

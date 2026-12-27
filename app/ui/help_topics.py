@@ -583,6 +583,19 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         ("Para cambiar el color de un subrayado, haz clic en él y elige otro.",),
         "raya debajo",
     ),
+    "squiggly": (
+        (
+            "Está en la flecha del botón «Subrayar».",
+            "Selecciona el texto y pulsa «Subrayado ondulado». Sin nada seleccionado, se queda "
+            "en la mano hasta que pulses Esc.",
+        ),
+        (
+            "Sale con el mismo color y la misma opacidad que «Subrayar».",
+            "También está en el botón derecho, sobre el texto seleccionado, y en la barra "
+            "pequeña que sale al escribir un cuadro de texto.",
+        ),
+        "corregir falta ortografía error ondas zigzag",
+    ),
     "strikeout": (
         (
             "Selecciona el texto y pulsa «Tachar».",
@@ -625,6 +638,24 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         ),
         "escribir encima símbolos flecha negrita cursiva letra resaltar subrayar mis apuntes",
     ),
+    "callout": (
+        (
+            "Está en la flecha del botón «Texto». También en el botón derecho, sobre la página.",
+            "Pulsa en lo que quieres señalar y arrastra hasta donde irá el texto. Con un clic, "
+            "el texto se coloca solo al lado.",
+            "Escribe y pulsa «Hecho», o haz clic fuera.",
+        ),
+        (
+            "Haz clic en él para elegirlo: arrastra el texto y la flecha sigue señalando el "
+            "mismo sitio; arrastra la punta para que señale otra cosa.",
+            "Para cambiar lo que dice, haz doble clic en el texto.",
+            "La flecha y el recuadro salen con el color y el grosor de «Formas». Con el globo "
+            "elegido, la barra pequeña les cambia el color.",
+            "A un cuadro de texto ya puesto también se le puede poner una flecha, o quitársela, "
+            "con el botón derecho.",
+        ),
+        "llamada bocadillo señalar indicar apuntar flecha comentario recuadro globo",
+    ),
     "draw": (
         (
             "Pulsa «Dibujar» y dibuja con el ratón pulsado, con el lápiz o con el dedo.",
@@ -639,16 +670,22 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     "shapes": (
         (
             "En la flecha del botón elige la forma: flecha, línea, recuadro, óvalo, "
-            "triángulo, rombo, llave…",
+            "triángulo, rombo, llave, línea de varios tramos, polígono, nube…",
             "Arrastra en la página para dibujarla.",
+            "La línea de varios tramos y el polígono se dibujan con un clic en cada esquina y "
+            "doble clic en la última. La nube, igual o arrastrando para rodear una zona.",
         ),
         (
             "Con Mayús, las líneas salen rectas, los recuadros cuadrados y los óvalos redondos.",
             "En el menú están «Relleno claro» y «Línea discontinua».",
             "La forma recién hecha queda elegida: puedes ajustarla con sus tiradores "
             "sin soltar la herramienta.",
+            "En las formas de varias esquinas, arrastra una esquina para moverla, o el punto "
+            "redondo del medio de un lado para sacar otra. El botón derecho añade y quita puntos.",
+            "Mientras la dibujas, «Deshacer» quita la última esquina, y puedes moverte por la "
+            "página y acercarte entre un clic y otro.",
         ),
-        "esquema flecha recuadro círculo llave",
+        "nube polígono varios tramos quebrada plano revisión esquema flecha recuadro círculo llave",
     ),
     "eraser": (
         ("Pulsa «Borrador» y toca lo que quieras quitar, o pasa por encima de varias cosas.",),
@@ -2461,6 +2498,8 @@ TIPS: list[tuple[str, str]] = [
     ("Puedes cambiar la tecla de cualquier función en Ajustes → Teclado.", "keys"),
     ("Con el modo lectura el papel se vuelve sepia, más cómodo para leer horas.", "reading_mode"),
     ("Haz clic en un subrayado para cambiarle el color sin hacerlo otra vez.", "pick_and_move"),
+    ("Con «Globo con flecha» escribes un comentario que señala justo lo que dices.", "callout"),
+    ("En «Formas» hay una nube para rodear lo que hay que revisar en un plano.", "shapes"),
     ("Puedes unir varios PDF en uno, o dividir uno en partes.", "merge"),
     (
         "En las facturas con campos, el total y el IVA se calculan solos al rellenar.",

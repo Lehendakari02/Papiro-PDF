@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from app.core.annotation_list import Entry
-from app.core.commands import HIGHLIGHT, STRIKEOUT, UNDERLINE
+from app.core.commands import HIGHLIGHT, SQUIGGLY, STRIKEOUT, UNDERLINE
 from app.core.notes import NOTE, TEXT_BOX
 
 Color = tuple[float, float, float]
@@ -31,14 +31,15 @@ LABELS = {
     "page": "Página {0}",
     HIGHLIGHT: "Resaltado",
     UNDERLINE: "Subrayado",
+    SQUIGGLY: "Subrayado ondulado",
     STRIKEOUT: "Tachado",
     NOTE: "Nota",
     TEXT_BOX: "Texto",
     "picture": "(sobre una imagen: míralo en la página)",
     "empty": "Este documento no tiene nada subrayado ni anotado.",
 }
-KINDS = (HIGHLIGHT, UNDERLINE, STRIKEOUT, NOTE, TEXT_BOX)
-MARK_KINDS = (HIGHLIGHT, UNDERLINE, STRIKEOUT)
+KINDS = (HIGHLIGHT, UNDERLINE, SQUIGGLY, STRIKEOUT, NOTE, TEXT_BOX)
+MARK_KINDS = (HIGHLIGHT, UNDERLINE, SQUIGGLY, STRIKEOUT)
 
 
 @dataclass(frozen=True)
@@ -140,7 +141,7 @@ def _pdf_html(summary: Summary) -> str:
                 words = (
                     f"<span style='background-color: #{_hex(_light(item.color))}'>{words}</span>"
                 )
-            elif item.kind == UNDERLINE:
+            elif item.kind in (UNDERLINE, SQUIGGLY):
                 words = f"<span style='text-decoration: underline; color: #{color}'>{words}</span>"
             elif item.kind == STRIKEOUT:
                 words = f"<s>{words}</s>"
@@ -216,7 +217,7 @@ def _run(text: str, size: float = 11, **look) -> str:
     if look.get("color"):
         props.append(f'<w:color w:val="{look["color"]}"/>')
     if look.get("underline"):
-        props.append('<w:u w:val="single"/>')
+        props.append(f'<w:u w:val="{"wave" if look.get("wavy") else "single"}"/>')
     if look.get("fill"):
         props.append(f'<w:shd w:val="clear" w:color="auto" w:fill="{look["fill"]}"/>')
     words = html.escape(text, quote=False)
@@ -244,8 +245,8 @@ def _docx_body(summary: Summary) -> str:
             look = {}
             if item.kind == HIGHLIGHT:
                 look["fill"] = _hex(_light(item.color))
-            elif item.kind == UNDERLINE:
-                look.update(underline=True, color=_hex(item.color))
+            elif item.kind in (UNDERLINE, SQUIGGLY):
+                look.update(underline=True, wavy=item.kind == SQUIGGLY, color=_hex(item.color))
             elif item.kind == STRIKEOUT:
                 look["strike"] = True
             elif item.kind == NOTE:
