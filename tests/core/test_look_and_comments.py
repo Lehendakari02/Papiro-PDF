@@ -5,7 +5,7 @@ import pymupdf
 import pytest
 
 from app.core.annotation_list import page_entries
-from app.core.arrange import copy_of, look_of, moved, recolored, with_comment, with_look
+from app.core.arrange import copy_of, look_of, moved, raised, recolored, with_comment, with_look
 from app.core.commands import HIGHLIGHT, AddMarkup, Mark, command_from_dict, new_name
 from app.core.drawing import ARROW, BOX, POLYGON, new_ink, new_path, new_shape, page_drawings
 from app.core.notes import new_note, new_text_box, page_notes
@@ -104,3 +104,12 @@ def test_other_readers_find_the_comment_where_they_look_and_theirs_is_not_lost(d
         recolored(read.order(), (0.1, 0.9, 0.1)).apply(other)
         (read,) = [i for i in page_drawings(other, 0) if i.name == item.name]
         assert read.comment == "Cambiado en otro programa"
+
+
+def test_a_text_at_the_foot_of_the_page_goes_up_to_be_read_whole():
+    long = new_text_box(0, (555, 800), "en el borde de la hoja")
+    up = raised(long, PAGE)
+    assert up.origin[1] < 800 and up.origin[0] == 555
+    assert raised(up, PAGE) == up
+    fits = new_text_box(0, (72, 700), "cabe")
+    assert raised(fits, PAGE) is fits

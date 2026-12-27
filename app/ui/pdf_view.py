@@ -4375,7 +4375,7 @@ class PdfView(QAbstractScrollArea):
         marks = look.get("marks", ())
         if marks:
             order = replace(order, marks=notes.tidy_marks(marks, len(order.text)))
-        return self._do(order)
+        return self._do(arrange.raised(order, self._page_size(page)))
 
     def _text_origin(self, page: int, x: float, y: float, size: float) -> tuple[float, float]:
         """Where a text can start so that it begins inside its page."""
@@ -4405,6 +4405,8 @@ class PdfView(QAbstractScrollArea):
             # Written in the panel, which does not show them: they follow their letters.
             look["marks"] = notes.marks_after_edit(old.text, text.strip(), old.marks)
         new = replace(old, text=text.strip(), **look)
+        if isinstance(new, notes.AddTextBox):
+            new = arrange.raised(new, self._page_size(note.page))
         if new == old:
             return False
         return self._do(notes.Replace(old, new))
