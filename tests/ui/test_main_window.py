@@ -385,6 +385,7 @@ def test_a_message_too_long_for_the_bar_is_read_whole_over_it(window, qt_app):
 def test_the_four_modes_stay_in_sight_when_there_is_little_room(window, qt_app):
     window.show()
     tabs, finder = window.mode_tabs, window.finder_button
+    whole = finder.text()  # with its keys, which are others on a Mac
     for width in (1240, 960, 900):
         window.resize(width, 600)
         qt_app.processEvents()
@@ -392,4 +393,4 @@ def test_the_four_modes_stay_in_sight_when_there_is_little_room(window, qt_app):
     assert finder.text() == "" and finder.accessibleName()
     window.resize(1240, 600)
     qt_app.processEvents()
-    assert "Ctrl+K" in finder.text(), "back when there is room"
+    assert finder.text() == whole, "back when there is room"
