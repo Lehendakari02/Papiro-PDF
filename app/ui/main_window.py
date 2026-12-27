@@ -2071,6 +2071,7 @@ class MainWindow(QMainWindow):
         message = self.tr("{0} documentos unidos en «{1}» ({2} páginas).").format(
             len(paths), target.name, answer[1]
         )
+        message = f"{message} {self._limits_note(sources)}".strip()
         if any(source.password for source in sources):
             message += " " + self.tr(
                 "Se abre sin contraseña: para ponérsela, usa «Contraseña» (en Más)."
@@ -2078,6 +2079,16 @@ class MainWindow(QMainWindow):
             self._tell_unlocked(message)
         self.statusBar().showMessage(message, STATUS_MESSAGE_MS)
         return True
+
+    def _limits_note(self, sources: list[combine.Source]) -> str:
+        """That the new documents ask for the same as the ones they come from,
+        when their author does not let something be done with them."""
+        if not any(map(combine.has_limits, sources)):
+            return ""
+        return self.tr(
+            "Se conservan las restricciones del original: otros programas pueden no dejar "
+            "imprimir, copiar o cambiar."
+        )
 
     def _tell_unlocked(self, message: str) -> None:
         """A document made from one with a password does not ask for it: said
@@ -2280,7 +2291,7 @@ class MainWindow(QMainWindow):
         if answer[0] != "files":
             self._work_failed(answer, "dividir")
             return False
-        self._tell_split(list(answer[1]), Path(folder))
+        self._tell_split(list(answer[1]), Path(folder), note=self._limits_note([source]))
         return True
 
     def _split_by_size(
@@ -2346,13 +2357,15 @@ class MainWindow(QMainWindow):
                     "«Comprimir», con el nivel «Fuerte», puede hacer que quepan."
                 ).format(numbers, limit_text)
             )
-        self._tell_split(list(parts.files), folder, more)
+        self._tell_split(list(parts.files), folder, more, self._limits_note([source]))
         return True
 
-    def _tell_split(self, made: list[Path], folder: Path, more: str = "") -> None:
-        """Say how «Dividir» went, with a way to the folder."""
+    def _tell_split(self, made: list[Path], folder: Path, more: str = "", note: str = "") -> None:
+        """Say how «Dividir» went, with a way to the folder. ``more`` is a
+        problem to look at; ``note``, only something to know."""
         message = self.tr("Dividido en {0} documentos, en «{1}».").format(len(made), folder.name)
-        self.statusBar().showMessage(f"{message} {more}".strip(), STATUS_MESSAGE_MS * 2)
+        said = " ".join(filter(None, (more, note)))
+        self.statusBar().showMessage(f"{message} {said}".strip(), STATUS_MESSAGE_MS * 2)
         if self.show_problem_dialogs:
             box = QMessageBox(self)
             box.setIcon(QMessageBox.Icon.Warning if more else QMessageBox.Icon.Information)
@@ -2362,7 +2375,7 @@ class MainWindow(QMainWindow):
                     len(made), folder, made[0].name
                 )
             )
-            box.setInformativeText(more)
+            box.setInformativeText(said)
             show = box.addButton(self.tr("Abrir la carpeta"), QMessageBox.ButtonRole.ActionRole)
             box.addButton(self.tr("Cerrar"), QMessageBox.ButtonRole.RejectRole)
             box.exec()
@@ -4421,6 +4434,7 @@ class MainWindow(QMainWindow):
             message = self.tr("{0} en un documento nuevo: «{1}».").format(
                 pages_text(pages, self.tr), target.name
             )
+        message = f"{message} {self._limits_note([source])}".strip()
         self.statusBar().showMessage(message, STATUS_MESSAGE_MS)
         return True
 

@@ -3454,7 +3454,7 @@ en voz alta, medir y pasar a PowerPoint estaban descartados: los aprobó el 27/1
 | V.15 | Vista de solo texto, desplazamiento automático y contar palabras | Leo un PDF de dos columnas con letra grande y en una sola |✅ en main; falta probarlo en el ordenador de Julen |
 | V.16 | Encadenar varias tareas en muchos archivos | Una carpeta se reconoce, se numera y se comprime de una vez | ✅ en main; falta probarlo en el ordenador de Julen |
 | V.17 | Editar el texto de una página escaneada, imitando su letra (Acrobat Pro y FineReader lo hacen). Julen dijo que sí si sale bien; si solo sale a medias, contárselo antes | Cambio una palabra en una página escaneada y no se nota el remiendo | ✅ en main; falta probarlo en el ordenador de Julen |
-| V.18 | Auditoría completa del programa, justo antes de la Release (pedida por Julen el 27/12/2026), en un hilo propio cuando estén hechas las de arriba. Mira que todo funcione bien y, además, la interfaz de cada modo: ninguna función escondida ni en un solo sitio, todo a la vista y cómodo. Si con tantas funciones hace falta cambiar la interfaz, se cambia. Y las **interacciones**, como lo haría una persona trabajando: escribir un texto, moverlo, seleccionarlo, volver a editarlo, deshacer, cambiar de herramienta, girar la página, guardar y volver a abrir, con cada cosa que se pone en un PDF. Lo que esté hecho de forma básica se mejora | Cada función se ha probado y se encuentra sin ayuda en su modo, y lo que ha salido está arreglado | 🔶 en marcha, repartida en cuatro hilos |
+| V.18 | Auditoría completa del programa, justo antes de la Release (pedida por Julen el 27/12/2026), en un hilo propio cuando estén hechas las de arriba. Mira que todo funcione bien y, además, la interfaz de cada modo: ninguna función escondida ni en un solo sitio, todo a la vista y cómodo. Si con tantas funciones hace falta cambiar la interfaz, se cambia. Y las **interacciones**, como lo haría una persona trabajando: escribir un texto, moverlo, seleccionarlo, volver a editarlo, deshacer, cambiar de herramienta, girar la página, guardar y volver a abrir, con cada cosa que se pone en un PDF. Lo que esté hecho de forma básica se mejora | Cada función se ha probado y se encuentra sin ayuda en su modo, y lo que ha salido está arreglado | ✅ hecha, en `main` (PR 241 a 247); falta la ronda en el ordenador de Julen |
 
 Notas:
 - **Dónde va lo nuevo** (Julen, 27/12/2026): cada función, bien a la vista y no en un solo sitio:
@@ -3821,6 +3821,21 @@ Lo decidido de cada una:
     - «Exportar» el texto de un escaneado hacía un archivo vacío → no lo hace y dice qué hacer.
     - «De foto a PDF»: textos cortados en los botones, y Intro añadía fotos en vez de crear el PDF →
       dos filas, y `theme.enter_presses` dice qué botón pulsa Intro.
+  - Numeración y restricciones (tercera PR). Decisiones: el número que el documento da a cada
+    página (i, ii, iii…) va con ella, porque es el que lleva impreso: a las partes, al documento
+    unido y a su nuevo sitio al moverla (`app/core/page_numbers.py`). Una hoja nueva entre medias
+    no lleva número y no cambia el de las demás; al unir, un documento sin numeración sigue la
+    cuenta. Lo que el autor no deja hacer (imprimir, copiar, cambiar) pasa a lo que sale de dividir,
+    extraer y unir, con su misma contraseña de autor; si hay varios autores se suma lo que prohíbe
+    cada uno, y entonces la contraseña de autor es una al azar (`combine.Limits`). Se avisa.
+    - Se perdía la numeración al dividir o unir, y al deshacer una eliminación volvía cambiada → el
+      motor la guarda por posición, no por página → se lee antes de cada cambio y se escribe después.
+      Tras un cambio, «Página» volvía a 1, 2, 3 hasta reabrir → la ventana la olvidaba → se la
+      vuelve a decir el proceso que dibuja.
+    - Las partes de un PDF con restricciones salían sin ellas → se hacían en un documento nuevo →
+      se hacen en el mismo, vaciado, que es la única forma de conservar su protección.
+    - Una parte con contraseña salía en blanco (visto en las pruebas) → preguntar `needs_pass` a un
+      documento ya abierto le cambia la clave al motor → se pregunta a otra copia del archivo.
 - **V.18, editar y convertir** (hilo propio, 27/12/2026). Usado con ratón y teclado de verdad:
   - Al arrastrar una línea o un recuadro salía «Ha ocurrido un error» → el dibujo de lo que se
     mueve se llamaba con datos de más, y las pruebas arrastraban sin pintar → arreglado, y la
