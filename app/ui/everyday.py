@@ -106,6 +106,11 @@ REQUESTS = {
         "imprimir dos páginas por hoja; varias páginas por hoja; imprimir en blanco y negro; "
         "sacar por la impresora",
     ),
+    "print_poster": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "imprimir en grande; imprimir un cartel; imprimir un plano en varias hojas; "
+        "imprimir un a3 en dos a4; hacer un mural; partir una página en varias hojas",
+    ),
     "email": QT_TRANSLATE_NOOP(
         "Everyday", "enviar pdf; mandar por correo; mandar por email; enviar por gmail"
     ),

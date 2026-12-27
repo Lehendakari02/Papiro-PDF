@@ -720,6 +720,10 @@ msgstr "1 lloc canviat."
 msgid "1 versión anterior guardada dentro"
 msgstr "1 versió anterior desada a dins"
 
+#: app/ui/poster_box.py
+msgid "100 % es el tamaño real; 200 %, el doble de ancho"
+msgstr "100 % és la mida real; 200 %, el doble d'ample"
+
 #: app/ui/page_box.py
 msgid "3.2"
 msgstr "3.2"
@@ -1219,6 +1223,10 @@ msgstr "Administrador únic, gerent…"
 msgid "Adobe Acrobat Reader es gratuito."
 msgstr "L'Adobe Acrobat Reader és gratuït."
 
+#: app/ui/poster_box.py
+msgid "Agrandar o encoger"
+msgstr "Engrandir o encongir"
+
 #: app/ui/keys_tab.py
 msgid "Ahora es de «{0}»: si la pones aquí, se le quita."
 msgstr "Ara és de «{0}»: si la poses aquí, se li treu."
@@ -1453,6 +1461,14 @@ msgstr "Groc clar"
 #: app/ui/margin_dialog.py
 msgid "Ancho (8 cm)"
 msgstr "Ample (8 cm)"
+
+#: app/ui/poster_box.py
+msgid "Ancho del póster"
+msgstr "Amplada del pòster"
+
+#: app/ui/poster_box.py
+msgid "Ancho del póster:"
+msgstr "Amplada del pòster:"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -1779,6 +1795,10 @@ msgstr "Així quedarà:"
 #: app/ui/organize_dialogs.py
 msgid "Así sale una sola parte igual que el original."
 msgstr "Així surt una sola part igual que l'original."
+
+#: app/ui/poster_box.py
+msgid "Así se reparte la página {0}"
+msgstr "Així es reparteix la pàgina {0}"
 
 #: app/ui/help_topics.py
 msgid "atajos teclado tecla combinación"
@@ -2363,6 +2383,10 @@ msgid "Cada foto será una página. Si las esquinas no están sobre las de la ho
 msgstr "Cada foto serà una pàgina. Si les cantonades no són sobre les del full, arrossega-les. A la dreta veus com quedarà."
 
 #: app/ui/help_topics.py
+msgid "Cada hoja lleva abajo su número, su fila y su columna. Si no quieres nada en los bordes, quita «Marcas para cortar y el número de cada hoja»."
+msgstr "Cada full porta a baix el seu número, la seva fila i la seva columna. Si no vols res a les vores, treu «Marques per tallar i el número de cada full»."
+
+#: app/ui/help_topics.py
 msgid "Cada imagen es una hoja A4 con la foto entera."
 msgstr "Cada imatge és un full A4 amb la foto sencera."
 
@@ -2761,6 +2785,15 @@ msgstr "Carpeta:"
 #: app/ui/library_window.py
 msgid "Carpeta: {0}"
 msgstr "Carpeta: {0}"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "cartel mural plano mapa grande a3 a2 a1 a0 varias hojas pegar trozos mosaico ampliar tamaño real"
+msgstr "cartell mural plànol mapa gran a3 a2 a1 a0 diversos fulls enganxar trossos mosaic ampliar mida real"
+
+#: app/ui/help_topics.py
+msgid "cartel mural plano mapa grande a3 a2 a1 a0 varias hojas pegar trozos mosaico ampliar tamaño real escala solape marcas de corte"
+msgstr "cartell mural plànol mapa gran a3 a2 a1 a0 diversos fulls enganxar trossos mosaic ampliar mida real escala encavalcament marques de tall"
 
 #: app/ui/form_bar.py
 #: app/ui/form_designer.py
@@ -3161,6 +3194,10 @@ msgstr "Amb el retolador, el subratllat o el ratllat a la mà marques paraules d
 #: app/ui/help_topics.py
 msgid "Con el teclado: F2 cambia el nombre, Supr quita el apartado y Alt+flechas lo mueven."
 msgstr "Amb el teclat: F2 canvia el nom, Supr treu l'apartat i Alt+fletxes el mouen."
+
+#: app/ui/poster_box.py
+msgid "Con este ancho"
+msgstr "Amb aquesta amplada"
 
 #: app/ui/help_topics.py
 msgid "Con F1 sobre una función de la lista, ves cómo se usa."
@@ -3833,6 +3870,14 @@ msgstr "Dades posades. Camps emplenats: {0}. Ctrl+Z ho desfà."
 #: app/ui/my_data_dialog.py
 msgid "dd/mm/aaaa"
 msgstr "dd/mm/aaaa"
+
+#: app/ui/poster_box.py
+msgid "de alto"
+msgstr "d'alt"
+
+#: app/ui/poster_box.py
+msgid "de ancho  ×"
+msgstr "d'ample  ×"
 
 #: app/ui/settings_dialog.py
 msgid "De cada &documento se conservan:"
@@ -4877,6 +4922,14 @@ msgstr "El programa es va tancar sense temps per desar. Aquests documents tenien
 msgid "El puntero se pega solo a las esquinas y a las líneas del plano. Con Ctrl va libre, y se apaga del todo en «Ajustarse a las líneas del plano». Con Mayús sale recto."
 msgstr "El punter s'enganxa sol a les cantonades i a les línies del plànol. Amb Ctrl va lliure, i s'apaga del tot a «Ajustar-se a les línies del plànol». Amb Maj surt recte."
 
+#: app/ui/poster_box.py
+msgid "El póster mide {0} × {1} cm, al {2} % de su tamaño."
+msgstr "El pòster fa {0} × {1} cm, al {2} % de la seva mida."
+
+#: app/ui/print_dialog.py
+msgid "El póster saldría en demasiadas hojas: hazlo más pequeño."
+msgstr "El pòster sortiria en massa fulls: fes-lo més petit."
+
 #: app/ui/main_window.py
 msgid "El resumen no puede ocupar el lugar del documento."
 msgstr "El resum no pot ocupar el lloc del document."
@@ -4884,6 +4937,10 @@ msgstr "El resum no pot ocupar el lloc del document."
 #: app/ui/help_topics.py
 msgid "El sello solo se guarda en este ordenador, nunca se envía."
 msgstr "El segell només es desa en aquest ordinador, mai no s'envia."
+
+#: app/ui/poster_box.py
+msgid "El tamaño real del documento"
+msgstr "La mida real del document"
 
 #: app/ui/about_dialog.py
 msgid "El texto completo de cada licencia"
@@ -5629,6 +5686,10 @@ msgstr "A «Pàgines» pots posar-hi totes, la que estàs veient o unes de concr
 #: app/ui/help_topics.py
 msgid "En «Rellenar y firmar», en la flecha de «Rellenar campos», elige «Vaciar el formulario» (también está en Editar → Formulario y con el botón derecho sobre un campo)."
 msgstr "A «Emplenar i signar», a la fletxa d'«Emplenar camps», tria «Buidar el formulari» (també és a Editar → Formulari i amb el botó dret sobre un camp)."
+
+#: app/ui/help_topics.py
+msgid "En «Tamaño del póster» di cuántas hojas quieres. También puede salir a su tamaño real, con el ancho en centímetros que escribas o agrandado."
+msgstr "A «Mida del pòster» digues quants fulls vols. També pot sortir a la seva mida real, amb l'amplada en centímetres que escriguis o engrandit."
 
 #: app/ui/main_window.py
 msgid "En «{0}» has quitado algo hecho con otro programa que es demasiado grande para guardar una copia. Si guardas, Deshacer ya no podrá devolverlo (seguirá en Archivo → Versiones anteriores).\n\nSi no estás seguro, guarda una copia."
@@ -7624,9 +7685,21 @@ msgstr "Eines preferides"
 msgid "Hoja añadida después de la página {0}. Deshacer (Ctrl+Z) la quita."
 msgstr "Full afegit després de la pàgina {0}. Desfer (Ctrl+Z) el treu."
 
+#: app/ui/poster_box.py
+msgid "Hojas de alto"
+msgstr "Fulls d'alt"
+
+#: app/ui/poster_box.py
+msgid "Hojas de ancho"
+msgstr "Fulls d'ample"
+
 #: app/ui/scan_dialog.py
 msgid "Hojas desde"
 msgstr "Fulls des de"
+
+#: app/ui/poster_box.py
+msgid "Hojas:"
+msgstr "Fulls:"
 
 #: app/ui/when.py
 msgid "hoy a las {0}"
@@ -7726,6 +7799,10 @@ msgid "Imprimiendo"
 msgstr "S'està imprimint"
 
 #: app/ui/main_window.py
+msgid "Imprimiendo hoja {0} de {1}…"
+msgstr "S'està imprimint el full {0} de {1}…"
+
+#: app/ui/main_window.py
 msgid "Imprimiendo página {0} de {1}…"
 msgstr "S'està imprimint la pàgina {0} de {1}…"
 
@@ -7741,8 +7818,22 @@ msgid "Imprimir el documento o unas páginas"
 msgstr "Imprimir el document o unes pàgines"
 
 #: app/ui/everyday.py
+msgid "imprimir en grande; imprimir un cartel; imprimir un plano en varias hojas; imprimir un a3 en dos a4; hacer un mural; partir una página en varias hojas"
+msgstr "imprimir en gran; imprimir un cartell; imprimir un plànol en diversos fulls; imprimir un a3 en dos a4; fer un mural; partir una pàgina en diversos fulls"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Imprimir en póster"
+msgstr "Imprimir en pòster"
+
+#: app/ui/everyday.py
 msgid "imprimir pdf; imprimir folleto; imprimir a doble cara; imprimir por las dos caras; imprimir dos páginas por hoja; varias páginas por hoja; imprimir en blanco y negro; sacar por la impresora"
 msgstr "imprimir pdf; imprimir fullet; imprimir a doble cara; imprimir per les dues cares; imprimir dues pàgines per full; diverses pàgines per full; imprimir en blanc i negre; treure per la impressora"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Imprimir una página grande (un plano, un cartel) en varias hojas para pegarlas"
+msgstr "Imprimir una pàgina gran (un plànol, un cartell) en diversos fulls per enganxar-los"
 
 #: app/ui/properties_dialog.py
 msgid "Imprimir:"
@@ -8740,6 +8831,14 @@ msgstr "El que obres és una còpia: si la canvies, el PDF no canvia. Per canvia
 msgid "Lo que acabas de medir: {0} {1}."
 msgstr "El que acabes de mesurar: {0} {1}."
 
+#: app/ui/help_topics.py
+msgid "Lo que cada hoja repite de la de al lado (la franja azul) sirve para pegarlas. Cambia cuánto en «Se repite para pegar»."
+msgstr "El que cada full repeteix del del costat (la franja blava) serveix per enganxar-los. Canvia quant a «Es repeteix per enganxar»."
+
+#: app/ui/poster_box.py
+msgid "Lo que cada hoja repite de la de al lado, para pegar una encima de otra"
+msgstr "El que cada full repeteix del del costat, per enganxar-ne un sobre l'altre"
+
 #: app/ui/settings_dialog.py
 msgid "Lo que dejas sin guardar al cerrar sigue en Archivo → Recuperar cambios descartados durante este tiempo."
 msgstr "El que deixes sense desar en tancar continua a Fitxer → Recuperar canvis descartats durant aquest temps."
@@ -8779,6 +8878,10 @@ msgstr "El que fa en realitat"
 #: app/ui/help_topics.py
 msgid "Lo que no se puede cambiar (una foto que se lee mal, una casilla sin sitio) se queda como estaba, y te dice en qué página está."
 msgstr "El que no es pot canviar (una foto que es llegeix malament, una casella sense lloc) es queda com estava, i et diu en quina pàgina és."
+
+#: app/ui/poster_box.py
+msgid "Lo que quepa en estas hojas"
+msgstr "El que càpiga en aquests fulls"
 
 #: app/ui/signature_dialog.py
 msgid "Lo que se escribe"
@@ -9075,6 +9178,10 @@ msgstr "marcar text; subratllar amb retolador; ressaltar en groc; pintar text; m
 msgid "Marcas"
 msgstr "Marques"
 
+#: app/ui/poster_box.py
+msgid "Marcas para cortar y el número de cada hoja"
+msgstr "Marques per tallar i el número de cada full"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Marcas rápidas: ✓, ✗, fecha, «Recibido», sellos propios y de empresa"
@@ -9283,6 +9390,10 @@ msgstr "Miniatures de les pàgines"
 #: app/ui/prepare_dialog.py
 msgid "miniaturas guardadas"
 msgstr "miniatures desades"
+
+#: app/ui/help_topics.py
+msgid "Mira a la derecha cómo se reparte y pulsa «Imprimir»."
+msgstr "Mira a la dreta com es reparteix i prem «Imprimir»."
 
 #: app/ui/library_window.py
 msgid "Mirando los documentos…"
@@ -10707,8 +10818,8 @@ msgid "Papel en tono cálido (sepia) para leer muchas horas; no cambia el archiv
 msgstr "Paper de to càlid (sèpia) per llegir moltes hores; no canvia el fitxer"
 
 #: app/ui/help_topics.py
-msgid "papel impresora pares impares folleto libro varias por hoja inverso dos caras"
-msgstr "paper impressora parells senars fullet llibre diverses per full invers dues cares"
+msgid "papel impresora pares impares folleto libro varias por hoja inverso dos caras poster"
+msgstr "paper impressora parells senars fullet llibre diverses per full invers dues cares pòster"
 
 #: app/ui/help_topics.py
 msgid "Papiro lee con las voces de tu ordenador; se pueden añadir más, gratis, de otros idiomas."
@@ -10990,6 +11101,10 @@ msgstr "Sembla un compte, però els seus números no quadren"
 #: app/ui/data_panel.py
 msgid "Parece una tarjeta, pero sus números no cuadran"
 msgstr "Sembla una targeta, però els seus números no quadren"
+
+#: app/ui/poster_box.py
+msgid "Parte que se repite para pegar"
+msgstr "Part que es repeteix per enganxar"
 
 #: app/ui/organize_dialogs.py
 msgid "Partir"
@@ -12042,6 +12157,10 @@ msgstr "Pàgina"
 msgid "página"
 msgstr "pàgina"
 
+#: app/ui/poster_box.py
+msgid "Página anterior"
+msgstr "Pàgina anterior"
+
 #: app/ui/help_topics.py
 msgid "página en blanco rayas cuadros esquema"
 msgstr "pàgina en blanc ratlles quadres esquema"
@@ -12058,6 +12177,10 @@ msgstr "Pàgina o apartat"
 #: app/ui/help_topics.py
 msgid "página rayas cuadrícula"
 msgstr "pàgina ratlles quadrícula"
+
+#: app/ui/poster_box.py
+msgid "Página siguiente"
+msgstr "Pàgina següent"
 
 #: app/core/excel_export.py
 #: app/ui/compare_window.py
@@ -12084,6 +12207,10 @@ msgstr "Pàgina {0} de {1}"
 #: app/ui/main_window.py
 msgid "Página {0} de {1}…"
 msgstr "Pàgina {0} de {1}…"
+
+#: app/ui/print_run.py
+msgid "Página {0} · Fila {1}, columna {2} · Hoja {3} de {4}"
+msgstr "Pàgina {0} · Fila {1}, columna {2} · Full {3} de {4}"
 
 #: app/ui/text_only.py
 msgid "Página {0}: es una imagen, no tiene texto"
@@ -12222,6 +12349,10 @@ msgstr "Paràgrafs"
 #: app/ui/help_topics.py
 msgid "Pártelas antes de «Reconocer texto»: lee mejor cada página por separado."
 msgstr "Parteix-les abans de «Reconèixer el text»: llegeix millor cada pàgina per separat."
+
+#: app/ui/print_dialog.py
+msgid "Póster (una página en varias hojas)"
+msgstr "Pòster (una pàgina en diversos fulls)"
 
 #: app/ui/everyday.py
 msgid "que baje solo; que pase solo; leer sin tocar el ratón; bajar la página solo"
@@ -12639,6 +12770,18 @@ msgstr "S'ha cancel·lat el reconeixement."
 #: app/ui/main_window.py
 msgid "Reconocimiento cancelado. Las {0} páginas ya leídas tienen su texto."
 msgstr "S'ha cancel·lat el reconeixement. Les {0} pàgines ja llegides tenen el seu text."
+
+#: app/ui/poster_box.py
+msgid "Recorta el borde de arriba y el de la izquierda de cada hoja y pégala encima de la franja azul de la anterior."
+msgstr "Retalla la vora de dalt i la de l'esquerra de cada full i enganxa'l sobre la franja blava de l'anterior."
+
+#: app/ui/help_topics.py
+msgid "Recorta el borde de arriba y el de la izquierda de cada hoja, por las marcas, y pégala encima de la anterior."
+msgstr "Retalla la vora de dalt i la de l'esquerra de cada full, per les marques, i enganxa'l sobre l'anterior."
+
+#: app/ui/poster_box.py
+msgid "Recorta los bordes blancos y pega las hojas una al lado de otra."
+msgstr "Retalla les vores blanques i enganxa els fulls l'un al costat de l'altre."
 
 #: app/ui/main_window.py
 msgid "Recortando…"
@@ -13071,6 +13214,10 @@ msgstr "treure una pàgina; desar només una pàgina; desar una pàgina solta; s
 msgid "Saldrán {0} documentos."
 msgstr "Sortiran {0} documents."
 
+#: app/ui/poster_box.py
+msgid "Saldrían {0} hojas de esa página, y el máximo es {1}."
+msgstr "Sortirien {0} fulls d'aquesta pàgina, i el màxim és {1}."
+
 #: app/ui/help_topics.py
 msgid "Sale con el mismo color y la misma opacidad que «Subrayar»."
 msgstr "Surt amb el mateix color i la mateixa opacitat que «Subratllar»."
@@ -13354,6 +13501,10 @@ msgstr "S'ha aturat abans d'acabar; els altres no s'han fet."
 msgid "Se paró antes de terminar; los demás no se han tocado."
 msgstr "S'ha aturat abans d'acabar; els altres no s'han tocat."
 
+#: app/ui/help_topics.py
+msgid "Se pone de pie o tumbado solo, como salga más grande o con menos hojas."
+msgstr "El paper es posa dret o apaïsat sol, com surti més gran o amb menys fulls."
+
 #: app/ui/page_marks_dialog.py
 msgid "Se pone lo mismo en todos los documentos, cada uno en su copia. Se ve igual en cualquier programa, también al imprimir."
 msgstr "Es posa el mateix a tots els documents, cadascun a la seva còpia. Es veu igual en qualsevol programa, també en imprimir."
@@ -13377,6 +13528,10 @@ msgstr "Es treuen els teus subratllats, notes, textos i dibuixos ({0})."
 #: app/ui/clean_dialog.py
 msgid "Se quitan tus subrayados, notas, textos, dibujos y marcadores ({0})."
 msgstr "Es treuen els teus subratllats, notes, textos, dibuixos i marcadors ({0})."
+
+#: app/ui/poster_box.py
+msgid "Se repite para pegar:"
+msgstr "Es repeteix per enganxar:"
 
 #: app/ui/help_topics.py
 msgid "Se traduce al idioma del programa; puedes elegir otro en «A»."
@@ -14298,6 +14453,14 @@ msgstr "Mida del document, en tant per cent"
 msgid "Tamaño del papel"
 msgstr "Mida del paper"
 
+#: app/ui/poster_box.py
+msgid "Tamaño del póster"
+msgstr "Mida del pòster"
+
+#: app/ui/poster_box.py
+msgid "Tamaño del póster:"
+msgstr "Mida del pòster:"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
@@ -14385,6 +14548,14 @@ msgstr "També torna després d'anar a un apartat, a una pàgina, a un marcador 
 #: app/ui/help_topics.py
 msgid "tampón cuño logo membrete"
 msgstr "tampó segell logo capçalera"
+
+#: app/ui/poster_box.py
+msgid "Tanto por ciento"
+msgstr "Tant per cent"
+
+#: app/ui/poster_box.py
+msgid "Tanto por ciento:"
+msgstr "Tant per cent:"
 
 #: app/ui/data_panel.py
 msgid "Tapado 1 sitio. Guarda para que quede borrado en el archivo."
@@ -15010,6 +15181,10 @@ msgstr "Un PDF emplenat per cada fila d'una taula d'Excel: cartes, formularis, r
 msgid "Un PDF/A no puede llevar archivos adjuntos."
 msgstr "Un PDF/A no pot portar fitxers adjunts."
 
+#: app/ui/help_topics.py
+msgid "Un plano A2 sale en cuatro hojas A4 un poco más pequeño, por los márgenes de la impresora. Para medir sobre el papel, elige «El tamaño real del documento»."
+msgstr "Un plànol A2 surt en quatre fulls A4 una mica més petit, pels marges de la impressora. Per mesurar sobre el paper, tria «La mida real del document»."
+
 #: app/ui/paragraph_editor.py
 msgid "Un poco juntas"
 msgstr "Una mica juntes"
@@ -15284,8 +15459,8 @@ msgid "Valor al marcarla"
 msgstr "Valor en marcar-la"
 
 #: app/ui/print_dialog.py
-msgid "Varias páginas en cada cara del papel, más pequeñas. «Folleto» pone dos por cara en el orden justo para doblar las hojas como un libro"
-msgstr "Diverses pàgines a cada cara del paper, més petites. «Fullet» en posa dues per cara en l'ordre just per doblegar els fulls com un llibre"
+msgid "Varias páginas en cada cara del papel, más pequeñas. «Folleto» pone dos por cara en el orden justo para doblar las hojas como un libro. «Póster» hace lo contrario: reparte una página grande en varias hojas para pegarlas"
+msgstr "Diverses pàgines a cada cara del paper, més petites. «Fullet» en posa dues per cara en l'ordre just per doblegar els fulls com un llibre. «Pòster» fa el contrari: reparteix una pàgina gran en diversos fulls per enganxar-los"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -15301,6 +15476,10 @@ msgstr "diversos documents oberts"
 #: app/ui/help_topics.py
 msgid "Ve a la pestaña del otro documento, elige dónde y pulsa «Pegar páginas» (o Ctrl+V en las miniaturas): quedan detrás de la página elegida."
 msgstr "Ves a la pestanya de l'altre document, tria on i prem «Enganxar pàgines» (o Ctrl+V a les miniatures): queden darrere de la pàgina triada."
+
+#: app/ui/help_topics.py
+msgid "Ve a la página y elige «Imprimir en póster» (en la flecha de «Imprimir», en Leer, o en el menú Archivo)."
+msgstr "Ves a la pàgina i tria «Imprimir en pòster» (a la fletxa d'«Imprimir», a Llegir, o al menú Fitxer)."
 
 #: app/ui/side_by_side.py
 msgid "Ve al sitio al que quieres enlazar «{0}» y pulsa «Enlazar aquí»."
@@ -15941,6 +16120,10 @@ msgstr "{0} copiades. Enganxa-les amb «Enganxar pàgines», aquí o en una altr
 msgid "{0} de las {1} páginas de este documento están escaneadas (son imágenes, sin texto)."
 msgstr "{0} de les {1} pàgines d'aquest document estan escanejades (són imatges, sense text)."
 
+#: app/ui/poster_box.py
+msgid "{0} de pie"
+msgstr "{0} drets"
+
 #: app/ui/compare_window.py
 msgid "{0} diferencias: {1}."
 msgstr "{0} diferències: {1}."
@@ -16000,6 +16183,18 @@ msgstr "{0} h"
 #: app/ui/word_count_dialog.py
 msgid "{0} h {1} min"
 msgstr "{0} h {1} min"
+
+#: app/ui/poster_box.py
+msgid "{0} hoja {1}."
+msgstr "{0} full {1}."
+
+#: app/ui/main_window.py
+msgid "{0} hojas enviadas a la impresora."
+msgstr "{0} fulls enviats a la impressora."
+
+#: app/ui/poster_box.py
+msgid "{0} hojas {1}: {2} de ancho y {3} de alto."
+msgstr "{0} fulls {1}: {2} d'ample i {3} d'alt."
 
 #: app/ui/main_window.py
 msgid "{0} imágenes guardadas en «{1}»."
@@ -16084,6 +16279,10 @@ msgstr "{0} llocs no tenen una columna amb el seu nom: tria-la tu. Els que deixi
 #: app/ui/data_panel.py
 msgid "{0} sitios · pág. {1}"
 msgstr "{0} llocs · pàg. {1}"
+
+#: app/ui/poster_box.py
+msgid "{0} tumbadas"
+msgstr "{0} apaïsats"
 
 #: app/ui/settings_dialog.py
 msgid "{0} versiones"
@@ -16264,6 +16463,10 @@ msgstr "«Provar» deixa de crear i te'l deixa emplenar per veure com queda; tor
 #: app/ui/help_topics.py
 msgid "«Páginas por hoja» pone 2, 4, 6, 9 o 16 páginas en cada cara, más pequeñas, para gastar menos papel con los apuntes."
 msgstr "«Pàgines per full» posa 2, 4, 6, 9 o 16 pàgines a cada cara, més petites, per gastar menys paper amb els apunts."
+
+#: app/ui/help_topics.py
+msgid "«Póster» reparte una página grande en varias hojas. Está también en «Imprimir en póster»."
+msgstr "«Pòster» reparteix una pàgina gran en diversos fulls. També és a «Imprimir en pòster»."
 
 #: app/ui/help_topics.py
 msgid "«Quitar los que hay» quita los números, el encabezado, el pie y la marca de agua puestos con este programa. Los que traía el documento de otro programa no se tocan."
@@ -16636,6 +16839,10 @@ msgstr "Un llibre escanejat obert? «Partir pàgines dobles» deixa cada pàgina
 #: app/ui/help_topics.py
 msgid "¿Un PDF largo sin índice? Selecciona cada título, pulsa «Añadir apartado» y le haces uno."
 msgstr "Un PDF llarg sense índex? Selecciona cada títol, prem «Afegir apartat» i li'n fas un."
+
+#: app/ui/help_topics.py
+msgid "¿Un plano o un cartel y solo tienes impresora de A4? «Imprimir en póster» lo saca en varias hojas para pegarlas."
+msgstr "Un plànol o un cartell i només tens impressora d'A4? «Imprimir en pòster» el treu en diversos fulls per enganxar-los."
 
 #: app/ui/help_topics.py
 msgid "¿Una copia para entregar? «Números y marca de agua» numera las páginas y le pone «COPIA» en diagonal."

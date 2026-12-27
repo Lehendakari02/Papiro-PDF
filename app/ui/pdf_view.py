@@ -1636,6 +1636,15 @@ class PdfView(QAbstractScrollArea):
             return
         self.service.want_prints([RenderRequest(page, zoom, 0, annotations) for page in pages])
 
+    def want_print_piece(
+        self, page: int, zoom: float, piece: tuple[int, int, int, int], annotations: bool = True
+    ) -> None:
+        """Ask for only a piece of a page for a printer: (left, top, right,
+        bottom) in pixels of the whole page at that zoom. One sheet of a poster."""
+        if self._document is None:
+            return
+        self.service.want_prints([RenderRequest(page, zoom, 0, annotations, piece)])
+
     def want_thumbnails(self, pages: list[int], width: int, height: int) -> None:
         """Ask for small pictures of ``pages`` that fit in ``width`` x ``height`` pixels.
 
