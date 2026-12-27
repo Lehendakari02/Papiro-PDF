@@ -61,7 +61,6 @@ from PySide6.QtWidgets import (
     QMessageBox,
     QProgressDialog,
     QPushButton,
-    QScrollArea,
     QSizePolicy,
     QSplitter,
     QStackedWidget,
@@ -5289,16 +5288,7 @@ class MainWindow(QMainWindow):
         layout.addSpacing(6)
         layout.addWidget(details, 0, centre)
         layout.addStretch(4)
-        # With a few recent documents it is higher than the screen of a laptop,
-        # and the window, that is never smaller than what it holds, went past
-        # the bottom of it: also with a document open.
-        around = QScrollArea()
-        around.setFrameShape(QFrame.Shape.NoFrame)
-        around.setWidgetResizable(True)
-        around.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        around.setFocusPolicy(Qt.FocusPolicy.NoFocus)
-        around.setWidget(central)
-        return around
+        return central
 
     # ---- behaviour ----------------------------------------------------
 

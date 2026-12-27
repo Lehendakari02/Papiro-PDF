@@ -35,6 +35,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from app.core import attachments as attached
+from app.core import page_marks
 from app.core.combine import CombineError, Source, _open
 from app.core.compress import WORTH_IT, picture_options
 from app.core.pdfa import Outcome, make_pdfa, set_colour
@@ -426,6 +427,7 @@ def _remove_hidden_data(doc, keep_annotations: bool) -> None:
 
     doc.set_metadata({})
     doc.del_xml_metadata()
+    page_marks.forget_the_old(doc)
     catalog = doc.pdf_catalog()
     doc.xref_set_key(catalog, "PieceInfo", "null")
     if _named_scripts(doc, catalog):

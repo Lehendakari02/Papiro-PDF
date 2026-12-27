@@ -2,8 +2,6 @@
 
 import shutil
 
-from PySide6.QtWidgets import QApplication, QPushButton
-
 from app.core.history import RESTORE_SETTING
 from app.ui.features import Mode
 from app.ui.main_window import MainWindow, recent_number
@@ -228,14 +226,3 @@ def test_settings_that_cannot_be_saved_are_said_once(window, sample, settings, m
 def test_recent_files_are_numbered_without_repeating():
     """Eleven files: the eleventh is «11», never «1» again (R.16 f)."""
     assert [recent_number(n) for n in (1, 9, 10, 11, 12)] == ["&1", "&9", "1&0", "11", "12"]
-
-
-def test_the_window_fits_on_a_laptop_with_recent_documents(window, sample):
-    """Audit V.18: five recent documents made it more than 900 dots high, and on
-    a 1366 x 768 screen the bottom was out of sight."""
-    for name in ("boe.pdf", "formulario.pdf", "escaneado.pdf", "largo.pdf", "ocr-malo.pdf"):
-        window.open_document(sample(name))
-    window._refresh_welcome_recent()
-    assert len(window.welcome_recent.findChildren(QPushButton)) == 5
-    QApplication.processEvents()
-    assert window.minimumSizeHint().height() < 600

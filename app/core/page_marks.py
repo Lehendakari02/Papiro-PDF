@@ -357,6 +357,41 @@ def _put_back(doc, page_xref: int) -> None:
         doc.xref_set_key(page_xref, page_key, _raw(doc, note, key))
 
 
+def forget_the_old(doc) -> bool:
+    """Take out what was kept to undo: the numbers, texts and pictures changed
+    for others, and the text recognised before. For a copy that is given to
+    somebody. Whether there was anything."""
+    from app.core import text_layer
+
+    found = False
+    pages = [doc.page_xref(number) for number in range(doc.page_count)]
+    for page_xref in pages:
+        for key in (BEFORE_KEY, text_layer.BEFORE_KEY):
+            if doc.xref_get_key(page_xref, key)[0] != "null":
+                doc.xref_set_key(page_xref, key, "null")
+                found = True
+    if not found:
+        return False
+    # The pictures that no page draws any more: several may share the place
+    # where they are named, so what counts is all the pages together.
+    named: dict[str, list[int]] = {}
+    for number, page_xref in enumerate(pages):
+        for image in doc.get_page_images(number):
+            if str(image[7]).startswith(PICTURE):
+                named.setdefault(image[7], []).append(page_xref)
+    if named:
+        drawn = set()
+        for page_xref in pages:
+            for xref in _contents(doc, page_xref):
+                data = (doc.xref_stream(xref) or b"").decode("latin-1")
+                drawn.update(name for name in named if name in data)
+        for name in named.keys() - drawn:
+            for page_xref in named[name]:
+                holder, key = _resource_place(doc, page_xref, "XObject", name)
+                doc.xref_set_key(holder, key, "null")
+    return True
+
+
 # Each piece as it is written: a line that opens it, one of ours and «EMC».
 _PIECE = re.compile(
     rb"/Artifact <</Type/Pagination/Subtype/\w+>> BDC\n[^\n]*/LectorMarks[^\n]*\nEMC\n?"

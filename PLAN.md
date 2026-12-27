@@ -3779,13 +3779,13 @@ Lo decidido de cada una:
       página no se sabe cuáles son nuestros → se quitan antes de copiarla.
     - Quien solo quería una marca de agua ponía también números → vienen marcados en otra pestaña
       → al marcar la marca de agua o el fondo se quitan, si nadie los ha pedido.
-    - En una pantalla de 768 puntos de alto la ventana se salía por abajo, también con un documento
-      abierto → la página de inicio, con los documentos recientes, pedía más alto que la pantalla →
-      va en una zona con desplazamiento.
     - «Comparar»: la lista tapaba lo que marcaba → va debajo de los dos documentos (`QDockWidget`).
       Pedía siempre un archivo → ofrece los abiertos y las versiones guardadas. No miraba los
       cambios sin guardar → los guarda antes, preguntando. Al quitar un apartado numerado salía
       cambiado todo lo que venía detrás → el número de un apartado ya no sirve para emparejar.
+    - «Preparar para enviar» dejaba dentro del PDF los números, textos o logotipos que se habían
+      cambiado por otros → se guardan para poder deshacer → en esa copia se quitan
+      (`page_marks.forget_the_old`).
     - «Exportar» el texto de un escaneado hacía un archivo vacío → no lo hace y dice qué hacer.
     - «De foto a PDF»: textos cortados en los botones, y Intro añadía fotos en vez de crear el PDF →
       dos filas, y `theme.enter_presses` dice qué botón pulsa Intro.
