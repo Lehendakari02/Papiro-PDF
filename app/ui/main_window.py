@@ -224,6 +224,8 @@ from app.ui.features import (
     GROUP_STARTS,
     GROUPS,
     MODES,
+    QUICK,
+    TOOL_MENUS,
     Feature,
     Mode,
     translate,
@@ -269,10 +271,12 @@ from app.ui.pdf_view import (
     FORM_TOOL,
     IMAGE_TOOL,
     PARAGRAPH_TOOL,
+    PLACE_TOOL,
     REDACT_TOOL,
     RULES_TOOL,
     SIGN_TOOL,
     SNAPSHOT_TOOL,
+    STAMP_TOOL,
     PdfView,
 )
 from app.ui.photo_scan_dialog import LOOK_SETTING, PhotoScanDialog, photo_types
@@ -350,6 +354,19 @@ LAST_FOLDER_SETTING = "ultima_carpeta"
 WELCOME_RECENT = 5  # recent documents offered on the welcome page
 # The tools of each mode with their names under the drawing, or only the drawings.
 TOOLBAR_SETTING = "barra_herramientas"
+# Where the button of each tool is; the ones not here are of Anotar.
+MODES_OF_TOOLS = {
+    SNAPSHOT_TOOL: (Mode.READ,),
+    TEXT_BOX: (Mode.STUDY, Mode.FILL_SIGN),
+    STAMP_TOOL: (Mode.FILL_SIGN,),
+    SIGN_TOOL: (Mode.FILL_SIGN,),
+    PLACE_TOOL: (Mode.FILL_SIGN,),
+    FORM_TOOL: (Mode.FILL_SIGN,),
+    PARAGRAPH_TOOL: (Mode.ORGANIZE,),
+    IMAGE_TOOL: (Mode.ORGANIZE,),
+    RULES_TOOL: (Mode.ORGANIZE,),
+    REDACT_TOOL: (Mode.ORGANIZE,),
+}
 WINDOW_SETTING = "ventana"  # size, place and maximized, as Qt keeps them
 
 
@@ -630,11 +647,6 @@ class MainWindow(QMainWindow):
         self.document_tabs.beside_asked.connect(self._beside_from_tab)
         self.document_tabs.menu_asked.connect(self._tab_menu)
         self.document_tabs.tabMoved.connect(self._tab_moved)
-
-        self.search_action = QAction(self.tr("Buscar en el documento"), self)
-        self.search_action.setShortcut(QKeySequence(QKeySequence.StandardKey.Find))
-        self.search_action.triggered.connect(self.show_search)
-        self.addAction(self.search_action)
 
         self.statusBar().setSizeGripEnabled(True)
         self.page_box = PageBox(self.pdf_view)
@@ -1183,7 +1195,7 @@ class MainWindow(QMainWindow):
         self.menu_button.setIconSize(QSize(20, 20))
         self.menu_button.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
         self.menu_button.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
-        self.menu_button.setToolTip(self.tr("Archivo, Editar, Ver y Ayuda (Alt+M)"))
+        self.menu_button.setToolTip(self.tr("Archivo, Editar, Ver, Herramientas y Ayuda (Alt+M)"))
         self.menu_button.setAccessibleName(self.tr("Menú del programa"))
         self.menu_button.setCursor(Qt.CursorShape.PointingHandCursor)
         self.menu_button.setMinimumHeight(BAR_BUTTON_HEIGHT)
@@ -1235,11 +1247,27 @@ class MainWindow(QMainWindow):
         self.help_button.setMinimumSize(BAR_BUTTON_HEIGHT, BAR_BUTTON_HEIGHT)
         self.help_button.clicked.connect(lambda _checked=False: self.open_help())
 
+        # Saving and undoing, at hand in every mode (audit V.18).
+        self.quick_buttons: dict[str, QToolButton] = {}
+        for feature_id in QUICK:
+            button = QToolButton()
+            button.setObjectName("quickButton")
+            button.setDefaultAction(self.feature_actions[feature_id])
+            button.setIconSize(QSize(20, 20))
+            button.setCursor(Qt.CursorShape.PointingHandCursor)
+            button.setMinimumSize(BAR_BUTTON_HEIGHT, BAR_BUTTON_HEIGHT)
+            self.quick_buttons[feature_id] = button
+
         bar = QWidget()
         layout = QHBoxLayout(bar)
         layout.setContentsMargins(4, 0, 4, 0)
         layout.setSpacing(6)
         layout.addWidget(self.menu_button)
+        quick = QHBoxLayout()
+        quick.setSpacing(0)
+        for button in self.quick_buttons.values():
+            quick.addWidget(button)
+        layout.addLayout(quick)
         layout.addWidget(self.mode_tabs)
         layout.addStretch(1)
         # The search box takes the free room first (up to its width), and gives
@@ -1277,14 +1305,8 @@ class MainWindow(QMainWindow):
             toolbar.setProperty("tools", True)  # the style sheet looks for this
             toolbar.setIconSize(QSize(20, 20))
             self.tool_strip.add_tool_bar(toolbar)
-            if mode is not Mode.READ:
-                # Saving is at hand wherever the document can be changed.
-                toolbar.addAction(self.feature_actions["save"])
-                save_button = toolbar.widgetForAction(self.feature_actions["save"])
-                save_button.setMinimumHeight(MIN_BUTTON_HEIGHT)
-                toolbar.addSeparator()
             for item in self._bar_items(mode):
-                if item in GROUP_STARTS:
+                if item in GROUP_STARTS and toolbar.actions():
                     toolbar.addSeparator()
                 action = self.group_actions.get(item) or self.feature_actions[item]
                 toolbar.addAction(action)
@@ -4685,6 +4707,11 @@ class MainWindow(QMainWindow):
         self.quit_action.triggered.connect(self.close)
         file_menu.addAction(self.quit_action)
 
+        self.search_action = QAction(self.tr("Buscar en el documento"), self)
+        self.search_action.setShortcut(QKeySequence(QKeySequence.StandardKey.Find))
+        self.search_action.triggered.connect(self.show_search)
+        self.addAction(self.search_action)
+
         edit_menu = self.menuBar().addMenu(self.tr("&Editar"))
         self.undo_action = QAction(self.tr("&Deshacer"), self)
         self.undo_action.setShortcut(QKeySequence(QKeySequence.StandardKey.Undo))
@@ -4718,6 +4745,8 @@ class MainWindow(QMainWindow):
         self.select_all_action.triggered.connect(lambda _checked=False: self.pdf_view.select_all())
         edit_menu.addAction(self.select_all_action)
         edit_menu.addSeparator()
+        edit_menu.addAction(self.search_action)
+        edit_menu.addAction(self.feature_actions["replace"])
         edit_menu.addAction(self.feature_actions["find_data"])
         form_menu = edit_menu.addMenu(self.tr("&Formulario"))
         self.form_work.add_to_menu(form_menu)
@@ -4804,6 +4833,10 @@ class MainWindow(QMainWindow):
             view_menu.addAction(action)
 
         view_menu.addSeparator()
+        size_menu = view_menu.addMenu(self.tr("&Tamaño en pantalla"))
+        for feature_id in ("zoom_in", "zoom_out", "fit_comfortable", "fit_width", "fit_page"):
+            size_menu.addAction(self.feature_actions[feature_id])
+        view_menu.addSeparator()
         view_menu.addAction(self.feature_actions["read_aloud"])
         self.read_aloud_pause_action = QAction(self.tr("Pausar o seguir le&yendo"), self)
         self.read_aloud_pause_action.setStatusTip(
@@ -4860,6 +4893,8 @@ class MainWindow(QMainWindow):
             paper_group.addAction(action)
             paper_menu.addAction(action)
             self.paper_actions[paper] = action
+
+        self._build_tools_menu()
 
         help_menu = self.menuBar().addMenu(self.tr("A&yuda"))
         self.help_action = QAction(self.tr("&Manual de ayuda…"), self)
@@ -4924,6 +4959,51 @@ class MainWindow(QMainWindow):
                 waiting.extend(action.menu().actions())
             elif not action.shortcut().isEmpty() and action not in self.actions():
                 self.addAction(action)
+
+    def _build_tools_menu(self) -> None:
+        """«Herramientas»: every function by what one wants to do, whatever
+        the mode in front (audit V.18)."""
+        tools_menu = self.menuBar().addMenu(self.tr("&Herramientas"))
+        self.tool_menus: list[QMenu] = []
+        for title, features in TOOL_MENUS:
+            menu = tools_menu.addMenu(translate(title))
+            menu.setToolTipsVisible(True)
+            shown: dict[str, QAction] = {}
+            for feature_id in features:
+                if feature_id == "-":
+                    menu.addSeparator()
+                    continue
+                feature = self._feature_named(feature_id)
+                # Not the action of the button: this one goes to its mode too.
+                action = QAction(translate(feature.name), self)
+                action.setIcon(self.feature_actions[feature_id].icon())
+                action.triggered.connect(lambda _c=False, f=feature: self._use_from_menu(f))
+                menu.addAction(action)
+                shown[feature_id] = action
+            menu.aboutToShow.connect(lambda shown=shown: self._refresh_tools_menu(shown))
+            self.tool_menus.append(menu)
+
+    def _refresh_tools_menu(self, shown: dict[str, QAction]) -> None:
+        """Say what the buttons say now: name, tip, key, and if it is on."""
+        for feature_id, action in shown.items():
+            like = self.feature_actions[feature_id]
+            keys = self._said_keys.get(feature_id)
+            # A plain letter is only a hint: said as the key of a menu it would
+            # look as if it worked everywhere.
+            key = f"\t{key_hint(keys[0])}" if keys and not shortcuts.is_plain(keys[0]) else ""
+            action.setText(like.text() + key)
+            action.setIcon(like.icon())
+            action.setToolTip(like.toolTip())
+            action.setEnabled(like.isEnabled())
+            action.setCheckable(like.isCheckable())
+            action.setChecked(like.isChecked())
+
+    def _use_from_menu(self, feature: Feature) -> None:
+        """A function chosen in «Herramientas»: its bar comes to sight, with
+        its colours and choices (reading needs none)."""
+        if feature.mode is not Mode.READ and feature.mode is not self._mode:
+            self.set_mode(feature.mode)
+        self.run_feature(feature)
 
     def _build_welcome(self) -> QWidget:
         """The page shown while no document is open."""
@@ -5063,6 +5143,8 @@ class MainWindow(QMainWindow):
         """Show the tools of ``mode`` and hide those of the other modes."""
         self._mode = mode
         if self.documents:
+            if self.current_document.mode is not mode:
+                self._leave_tool_behind(mode)
             self.current_document.mode = mode
             if mode not in (Mode.READ, Mode.STUDY):
                 self.pdf_view.close_text_only()  # filling and arranging are done on the pages
@@ -5076,6 +5158,16 @@ class MainWindow(QMainWindow):
             self.mode_tabs.blockSignals(True)
             self.mode_tabs.setCurrentIndex(index)
             self.mode_tabs.blockSignals(False)
+
+    def _leave_tool_behind(self, mode: Mode) -> None:
+        """Changing mode keeps what is being written, and lets go of a tool
+        whose button is not in the bar of ``mode``: it went on working (a click
+        opened a text to be edited) with nothing in sight to say so."""
+        view = self.pdf_view
+        if view.note_panel is not None:
+            view.close_note_panel(keep=True)
+        if view.markup_tool and mode not in MODES_OF_TOOLS.get(view.markup_tool, (Mode.STUDY,)):
+            view.set_markup_tool("")
 
     @property
     def theme(self) -> Theme:
@@ -10331,6 +10423,17 @@ class MainWindow(QMainWindow):
         geometry = self.settings.get(WINDOW_SETTING, "")
         if isinstance(geometry, str) and geometry:
             self.restoreGeometry(QByteArray.fromBase64(geometry.encode("ascii")))
+
+    def fit_the_first_time(self) -> None:
+        """The first time, on the screen of a laptop, take the whole of it: the
+        bottom of the window (the zoom, the page number) fell outside."""
+        if self.settings.get(WINDOW_SETTING, ""):
+            return  # it is where it was left
+        room = self.screen().availableGeometry()
+        borders = QSize(16, 40)  # the title and the frame, not known yet
+        needed = self.size() + borders
+        if needed.width() > room.width() or needed.height() > room.height():
+            self.setWindowState(self.windowState() | Qt.WindowState.WindowMaximized)
 
     def shutdown_documents(self) -> None:
         """Stop the helper processes of every tab, and the voice. Safe to call

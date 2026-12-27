@@ -87,6 +87,10 @@ msgstr "&Orain ez"
 msgid "&Alineación:"
 msgstr "&Lerrokatzea:"
 
+#: app/ui/features.py
+msgid "&Anotar"
+msgstr "&Oharrak hartu"
+
 #: app/ui/compare_window.py
 msgid "&Anterior"
 msgstr "&Aurrekoa"
@@ -169,6 +173,10 @@ msgstr "&Kalitatea:"
 #: app/ui/organize_dialogs.py
 msgid "&Cambiar carpeta…"
 msgstr "&Aldatu karpeta…"
+
+#: app/ui/features.py
+msgid "&Cambiar el contenido"
+msgstr "&Aldatu edukia"
 
 #: app/ui/keys_tab.py
 msgid "&Cambiar tecla…"
@@ -271,6 +279,10 @@ msgstr "&Finkatu betetakoa: ezin izango da aldatu"
 msgid "&Firmar varios documentos…"
 msgstr "&Sinatu hainbat dokumentu…"
 
+#: app/ui/features.py
+msgid "&Firmar y sellar"
+msgstr "&Sinatu eta zigilatu"
+
 #: app/ui/field_dialog.py
 #: app/ui/organize_dialogs.py
 msgid "&Formato:"
@@ -312,6 +324,10 @@ msgstr "&Gorde:"
 #: app/ui/attachments_dialog.py
 msgid "&Guardar…"
 msgstr "&Gorde…"
+
+#: app/ui/main_window.py
+msgid "&Herramientas"
+msgstr "&Tresnak"
 
 #: app/ui/scan_dialog.py
 msgid "&Hojas desde:"
@@ -356,6 +372,10 @@ msgstr "&Trukatu"
 #: app/ui/main_window.py
 msgid "&Ir a página…"
 msgstr "&Joan orrialdera…"
+
+#: app/ui/features.py
+msgid "&Leer y estudiar"
+msgstr "&Irakurri eta ikasi"
 
 #: app/ui/settings_dialog.py
 msgid "&Letra de los campos nuevos:"
@@ -454,6 +474,10 @@ msgstr "&Jarri"
 msgid "&Propiedades del documento…"
 msgstr "&Dokumentuaren propietateak…"
 
+#: app/ui/features.py
+msgid "&Páginas"
+msgstr "&Orrialdeak"
+
 #: app/ui/print_dialog.py
 msgid "&Páginas por hoja:"
 msgstr "&Orrialdeak orriko:"
@@ -503,6 +527,10 @@ msgstr "&Berreskuratu"
 msgid "&Rehacer"
 msgstr "&Berregin"
 
+#: app/ui/features.py
+msgid "&Rellenar"
+msgstr "&Bete"
+
 #: app/ui/organize_dialogs.py
 msgid "&Rellenar su formulario"
 msgstr "Bere inprimakia &betetzen"
@@ -544,6 +572,10 @@ msgid "&Subir"
 msgstr "&Igo"
 
 #: app/ui/main_window.py
+msgid "&Tamaño en pantalla"
+msgstr "&Tamaina pantailan"
+
+#: app/ui/main_window.py
 msgid "&Tema"
 msgstr "&Gaia"
 
@@ -583,6 +615,10 @@ msgstr "&Altu baino zabalago diren guztiak ({0})"
 #: app/ui/properties_dialog.py
 msgid "&Título:"
 msgstr "&Izenburua:"
+
+#: app/ui/features.py
+msgid "&Unir, dividir y comparar"
+msgstr "Batu, &zatitu eta konparatu"
 
 #: app/ui/field_dialog.py
 msgid "&Valor al marcarla:"
@@ -1607,8 +1643,8 @@ msgid "Archivo → «Volver a abrir la pestaña cerrada», o clic derecho en una
 msgstr "Fitxategia → «Ireki berriro itxitako fitxa», edo eskuineko klik fitxa batean."
 
 #: app/ui/main_window.py
-msgid "Archivo, Editar, Ver y Ayuda (Alt+M)"
-msgstr "Fitxategia, Editatu, Ikusi eta Laguntza (Alt+M)"
+msgid "Archivo, Editar, Ver, Herramientas y Ayuda (Alt+M)"
+msgstr "Fitxategia, Editatu, Ikusi, Tresnak eta Laguntza (Alt+M)"
 
 #: app/ui/attachments_dialog.py
 #: app/ui/settings_dialog.py
@@ -2362,6 +2398,10 @@ msgstr "Bilatu eta estali datuak"
 #: app/ui/command_palette.py
 msgid "Buscarlo en la ayuda"
 msgstr "Bilatu laguntzan"
+
+#: app/ui/features.py
+msgid "C&onvertir y exportar"
+msgstr "Bi&hurtu eta esportatu"
 
 #: app/ui/organize_dialogs.py
 msgid "C&opiar su texto y sus imágenes"
@@ -6699,6 +6739,10 @@ msgstr "Esportatu"
 msgid "Exportar resumen"
 msgstr "Esportatu laburpena"
 
+#: app/ui/features.py
+msgid "Extraer"
+msgstr "Atera"
+
 #: app/ui/side_panel.py
 msgid "Extraer a un documento nuevo…"
 msgstr "Atera dokumentu berri batera…"
@@ -7929,6 +7973,7 @@ msgid "Idiomas descargados para traducir"
 msgstr "Itzultzeko deskargatutako hizkuntzak"
 
 #: app/ui/annotation_panel.py
+#: app/ui/features.py
 #: app/ui/pdf_view.py
 msgid "Imagen"
 msgstr "Irudia"
@@ -12002,6 +12047,10 @@ msgid "Propiedades del documento"
 msgstr "Dokumentuaren propietateak"
 
 #: app/ui/features.py
+msgid "Prote&ger y enviar"
+msgstr "Ba&bestu eta bidali"
+
+#: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "proteger clave cifrar quitar cambiar impedir imprimir copiar permisos restringir"
 msgstr "babestu gako zifratu kendu aldatu eragotzi inprimatu kopiatu baimenak mugatu"
@@ -13075,10 +13124,6 @@ msgstr "Ezagutu testua"
 #: app/ui/help_topics.py
 msgid "Reconocer texto en otros idiomas"
 msgstr "Testua beste hizkuntza batzuetan ezagutu"
-
-#: app/ui/features.py
-msgid "Reconocer texto, ver al lado, ver solo el texto, leer en voz alta, contar palabras, medir, poner una imagen, enlazar, carpeta de documentos, márgenes y hojas"
-msgstr "Ezagutu testua, ikusi alboan, ikusi testua bakarrik, irakurri ozen, zenbatu hitzak, neurtu, jarri irudi bat, estekatu, dokumentuen karpeta, marjinak eta orriak"
 
 #: app/ui/ocr_banner.py
 msgid "Reconociendo el texto: página {0} de {1}. Puedes seguir leyendo mientras tanto."
@@ -15866,6 +15911,10 @@ msgstr "Ikusi eranskinak"
 #: app/ui/main_window.py
 msgid "Ver al lado"
 msgstr "Ikusi ondoan"
+
+#: app/ui/features.py
+msgid "Ver al lado, ver solo el texto, leer en voz alta, contar palabras, medir, enlazar, carpeta de documentos, márgenes y hojas"
+msgstr "Ikusi alboan, ikusi testua bakarrik, irakurri ozen, zenbatu hitzak, neurtu, estekatu, dokumentuen karpeta, marjinak eta orriak"
 
 #: app/ui/command_palette.py
 msgid "Ver cómo ayudar al proyecto, si quieres"

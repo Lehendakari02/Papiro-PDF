@@ -71,21 +71,6 @@ def test_a_name_typed_as_it_is_comes_first():
     assert search_features("páginas en blanco")[0].id == "remove_blank_pages"
 
 
-# What has its place in the window and no button of the bars nor menu: the box
-# to search, the zoom control below, and the menus that «Sellos», «Firmar» and
-# «Mis datos» open when pressed.
-ELSEWHERE = {
-    "search",
-    "zoom_in",
-    "zoom_out",
-    "company_stamp",
-    "received",
-    "initials_everywhere",
-    "my_signature",
-    "my_data_edit",
-}
-
-
 def test_every_function_is_found_without_the_finder(window):
     """Julen (26/12/2026) could not find how to see two PDFs at once."""
     found, texts = set(), set()
@@ -112,7 +97,47 @@ def test_every_function_is_found_without_the_finder(window):
         for feature in FEATURES
         if window.feature_actions[feature.id] not in found and feature.name not in texts
     }
-    assert lost == ELSEWHERE
+    assert lost == {"search"}, "it has its box, and «Buscar en el documento» in Editar"
     beside = window.feature_actions["beside"]
     assert beside in window.group_actions["two_views"].menu().actions(), "in Leer"
     assert beside in window.group_actions["more_study"].menu().actions(), "in Anotar too"
+
+
+def test_the_tools_menu_has_every_function_and_goes_to_its_mode(window):
+    """Audit V.18: no function in one place only. The bars have what is used
+    most; «Menú → Herramientas», with Archivo, Editar and Ver, has all of it."""
+    from app.ui.features import TOOL_MENUS
+
+    listed = [name for _title, names in TOOL_MENUS for name in names if name != "-"]
+    assert len(listed) == len(set(listed))
+    in_menus = set(listed)
+
+    def walk(menu):
+        for action in menu.actions():
+            in_menus.update(
+                feature.id
+                for feature in FEATURES
+                if action is window.feature_actions[feature.id]
+                or action.text().replace("&", "").rstrip("…") == feature.name
+            )
+            if action.menu():
+                walk(action.menu())
+
+    for action in window.menuBar().actions():
+        walk(action.menu())
+    # Said with other words in Archivo and Ver, or being the mode of the paper.
+    other_words = {"search", "email", "properties", "bookmark", "reading_mode"}
+    assert {feature.id for feature in FEATURES} - in_menus <= other_words
+
+    window.set_mode(Mode.READ)
+    used = []
+    window.feature_handlers["rotate"] = lambda: used.append("rotate")
+    window.feature_handlers["read_aloud"] = lambda: used.append("read_aloud")
+    chosen = {}
+    for menu in window.tool_menus:
+        menu.aboutToShow.emit()
+        chosen.update({action.text().split("\t")[0]: action for action in menu.actions()})
+    chosen["Rotar"].trigger()
+    assert used == ["rotate"] and window.mode is Mode.ORGANIZE
+    chosen["Leer en voz alta"].trigger()
+    assert used[-1] == "read_aloud" and window.mode is Mode.ORGANIZE, "reading needs no other bar"

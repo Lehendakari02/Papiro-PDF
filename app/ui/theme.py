@@ -215,6 +215,12 @@ QToolButton#menuButton {{
 QToolButton#menuButton:hover {{ background: {c.hover}; }}
 QToolButton#menuButton:focus {{ border-color: {c.accent}; }}
 QToolButton#menuButton::menu-indicator {{ image: none; }}
+QToolButton#quickButton {{
+    background: transparent; border: 2px solid transparent; border-radius: 8px; padding: 0;
+}}
+QToolButton#quickButton:hover {{ background: {c.hover}; }}
+QToolButton#quickButton:pressed {{ background: {c.accent_soft}; }}
+QToolButton#quickButton:focus {{ border-color: {c.accent}; }}
 QLineEdit#topSearch {{ border-radius: 9px; padding: 0 8px; min-height: 30px; }}
 QPushButton#finderButton:hover {{ border-color: {c.accent}; color: {c.text}; }}
 

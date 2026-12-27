@@ -87,6 +87,10 @@ msgstr "&Agora non"
 msgid "&Alineación:"
 msgstr "&Aliñamento:"
 
+#: app/ui/features.py
+msgid "&Anotar"
+msgstr "&Anotar"
+
 #: app/ui/compare_window.py
 msgid "&Anterior"
 msgstr "&Anterior"
@@ -169,6 +173,10 @@ msgstr "&Calidade:"
 #: app/ui/organize_dialogs.py
 msgid "&Cambiar carpeta…"
 msgstr "&Cambiar cartafol…"
+
+#: app/ui/features.py
+msgid "&Cambiar el contenido"
+msgstr "&Cambiar o contido"
 
 #: app/ui/keys_tab.py
 msgid "&Cambiar tecla…"
@@ -271,6 +279,10 @@ msgstr "&Fixar o enchido: xa non se poderá cambiar"
 msgid "&Firmar varios documentos…"
 msgstr "&Asinar varios documentos…"
 
+#: app/ui/features.py
+msgid "&Firmar y sellar"
+msgstr "A&sinar e selar"
+
 #: app/ui/field_dialog.py
 #: app/ui/organize_dialogs.py
 msgid "&Formato:"
@@ -312,6 +324,10 @@ msgstr "&Gardar:"
 #: app/ui/attachments_dialog.py
 msgid "&Guardar…"
 msgstr "&Gardar…"
+
+#: app/ui/main_window.py
+msgid "&Herramientas"
+msgstr "&Ferramentas"
 
 #: app/ui/scan_dialog.py
 msgid "&Hojas desde:"
@@ -356,6 +372,10 @@ msgstr "&Intercambiar"
 #: app/ui/main_window.py
 msgid "&Ir a página…"
 msgstr "&Ir á páxina…"
+
+#: app/ui/features.py
+msgid "&Leer y estudiar"
+msgstr "&Ler e estudar"
 
 #: app/ui/settings_dialog.py
 msgid "&Letra de los campos nuevos:"
@@ -454,6 +474,10 @@ msgstr "&Poñer"
 msgid "&Propiedades del documento…"
 msgstr "&Propiedades do documento…"
 
+#: app/ui/features.py
+msgid "&Páginas"
+msgstr "&Páxinas"
+
 #: app/ui/print_dialog.py
 msgid "&Páginas por hoja:"
 msgstr "&Páxinas por folla:"
@@ -503,6 +527,10 @@ msgstr "&Recuperar"
 msgid "&Rehacer"
 msgstr "&Refacer"
 
+#: app/ui/features.py
+msgid "&Rellenar"
+msgstr "&Encher"
+
 #: app/ui/organize_dialogs.py
 msgid "&Rellenar su formulario"
 msgstr "E&ncher o seu formulario"
@@ -544,6 +572,10 @@ msgid "&Subir"
 msgstr "&Subir"
 
 #: app/ui/main_window.py
+msgid "&Tamaño en pantalla"
+msgstr "&Tamaño na pantalla"
+
+#: app/ui/main_window.py
 msgid "&Tema"
 msgstr "&Tema"
 
@@ -583,6 +615,10 @@ msgstr "&Todas as que son máis anchas ca altas ({0})"
 #: app/ui/properties_dialog.py
 msgid "&Título:"
 msgstr "&Título:"
+
+#: app/ui/features.py
+msgid "&Unir, dividir y comparar"
+msgstr "&Unir, dividir e comparar"
 
 #: app/ui/field_dialog.py
 msgid "&Valor al marcarla:"
@@ -1607,8 +1643,8 @@ msgid "Archivo → «Volver a abrir la pestaña cerrada», o clic derecho en una
 msgstr "Arquivo → «Volver abrir a lapela pechada», ou clic dereito nunha lapela."
 
 #: app/ui/main_window.py
-msgid "Archivo, Editar, Ver y Ayuda (Alt+M)"
-msgstr "Arquivo, Editar, Ver e Axuda (Alt+M)"
+msgid "Archivo, Editar, Ver, Herramientas y Ayuda (Alt+M)"
+msgstr "Arquivo, Editar, Ver, Ferramentas e Axuda (Alt+M)"
 
 #: app/ui/attachments_dialog.py
 #: app/ui/settings_dialog.py
@@ -2362,6 +2398,10 @@ msgstr "Buscar e tapar datos"
 #: app/ui/command_palette.py
 msgid "Buscarlo en la ayuda"
 msgstr "Buscalo na axuda"
+
+#: app/ui/features.py
+msgid "C&onvertir y exportar"
+msgstr "C&onverter e exportar"
 
 #: app/ui/organize_dialogs.py
 msgid "C&opiar su texto y sus imágenes"
@@ -6699,6 +6739,10 @@ msgstr "Exportar"
 msgid "Exportar resumen"
 msgstr "Exportar resumo"
 
+#: app/ui/features.py
+msgid "Extraer"
+msgstr "Extraer"
+
 #: app/ui/side_panel.py
 msgid "Extraer a un documento nuevo…"
 msgstr "Extraer a un documento novo…"
@@ -7929,6 +7973,7 @@ msgid "Idiomas descargados para traducir"
 msgstr "Idiomas descargados para traducir"
 
 #: app/ui/annotation_panel.py
+#: app/ui/features.py
 #: app/ui/pdf_view.py
 msgid "Imagen"
 msgstr "Imaxe"
@@ -12002,6 +12047,10 @@ msgid "Propiedades del documento"
 msgstr "Propiedades do documento"
 
 #: app/ui/features.py
+msgid "Prote&ger y enviar"
+msgstr "Prote&xer e enviar"
+
+#: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "proteger clave cifrar quitar cambiar impedir imprimir copiar permisos restringir"
 msgstr "protexer clave cifrar quitar cambiar impedir imprimir copiar permisos restrinxir"
@@ -13075,10 +13124,6 @@ msgstr "Recoñecer texto"
 #: app/ui/help_topics.py
 msgid "Reconocer texto en otros idiomas"
 msgstr "Recoñecer texto noutros idiomas"
-
-#: app/ui/features.py
-msgid "Reconocer texto, ver al lado, ver solo el texto, leer en voz alta, contar palabras, medir, poner una imagen, enlazar, carpeta de documentos, márgenes y hojas"
-msgstr "Recoñecer texto, ver ao lado, ver só o texto, ler en voz alta, contar palabras, medir, poñer unha imaxe, ligar, cartafol de documentos, marxes e follas"
 
 #: app/ui/ocr_banner.py
 msgid "Reconociendo el texto: página {0} de {1}. Puedes seguir leyendo mientras tanto."
@@ -15866,6 +15911,10 @@ msgstr "Ver anexos"
 #: app/ui/main_window.py
 msgid "Ver al lado"
 msgstr "Ver ao lado"
+
+#: app/ui/features.py
+msgid "Ver al lado, ver solo el texto, leer en voz alta, contar palabras, medir, enlazar, carpeta de documentos, márgenes y hojas"
+msgstr "Ver ao lado, ver só o texto, ler en voz alta, contar palabras, medir, ligar, cartafol de documentos, marxes e follas"
 
 #: app/ui/command_palette.py
 msgid "Ver cómo ayudar al proyecto, si quieres"
