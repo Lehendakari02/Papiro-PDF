@@ -1871,6 +1871,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "el archivo de Excel (.xlsx) tal cual, o un CSV.",
             "Revisa qué columna va en cada campo o marca: las que se llaman igual ya vienen "
             "elegidas. Abajo eliges cómo se llama cada archivo y en qué carpeta se guardan.",
+            "Con las flechas ‹ › miras los datos de cada fila antes de crear nada. Para hacer "
+            "solo algunas, escribe sus números en «Filas»: «2-10, 15».",
             "Pulsa «Crear». Sale un PDF por fila en la carpeta; el documento no cambia.",
         ),
         (

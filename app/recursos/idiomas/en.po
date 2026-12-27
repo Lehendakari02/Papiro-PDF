@@ -2447,10 +2447,6 @@ msgstr "Each page gets bigger or smaller, without being distorted, and is centre
 msgid "Cada párrafo se vuelve a escribir: si el texto nuevo es más largo, las líneas se acomodan. La letra es la del documento."
 msgstr "Each paragraph is written again: if the new text is longer, the lines adjust. The letters are the ones of the document."
 
-#: app/ui/series_dialog.py
-msgid "Cada sitio tiene ya su columna. Revísalo y pulsa «Crear»."
-msgstr "Each place already has its column. Check it and press “Create”."
-
 #: app/ui/organize_dialogs.py
 msgid "Cada tabla en una hoja, con sus números y fechas listos para sumar y ordenar."
 msgstr "Each table on its own sheet, with its numbers and dates ready to add up and sort."
@@ -3251,6 +3247,10 @@ msgstr "With Gmail or another email in the browser, a new email opens there alon
 #: app/ui/print_dialog.py
 msgid "Con las &anotaciones (subrayados, notas y dibujos)"
 msgstr "With the &annotations (underlines, notes and drawings)"
+
+#: app/ui/help_topics.py
+msgid "Con las flechas ‹ › miras los datos de cada fila antes de crear nada. Para hacer solo algunas, escribe sus números en «Filas»: «2-10, 15»."
+msgstr "The arrows ‹ › show the data of each row before anything is created. To make only some, write their numbers in “Rows”: “2-10, 15”."
 
 #: app/ui/help_topics.py
 msgid "Con Mayús, al arrastrar va recto, y al tirar de una esquina no se deforma. Las flechas mueven poco a poco (con Mayús, más)."
@@ -4705,6 +4705,14 @@ msgstr "Edit text"
 #: app/ui/about_dialog.py
 msgid "Editor de PDF gratuito y libre. Tus documentos no salen de tu ordenador: sin cuentas, sin anuncios y sin enviar datos."
 msgstr "Free and open-source PDF editor. Your documents do not leave your computer: no accounts, no ads and no data sent."
+
+#: app/ui/series_dialog.py
+msgid "Ejemplo"
+msgstr "Example"
+
+#: app/ui/series_dialog.py
+msgid "Ejemplo: fila {0} de la tabla"
+msgstr "Example: row {0} of the table"
 
 #: app/ui/organize_dialogs.py
 msgid "El &texto, en un archivo de texto"
@@ -6818,12 +6826,24 @@ msgid "Fijar también las &notas, marcas, firmas y sellos ({0})"
 msgstr "Also lock the &notes, marks, signatures and stamps ({0})"
 
 #: app/ui/series_dialog.py
-msgid "Fila 1"
-msgstr "Row 1"
+msgid "Fila anterior"
+msgstr "Previous row"
+
+#: app/ui/series_dialog.py
+msgid "Fila siguiente"
+msgstr "Next row"
 
 #: app/ui/main_window.py
 msgid "Fila {0} ({1})"
 msgstr "Row {0} ({1})"
+
+#: app/ui/series_dialog.py
+msgid "Filas de la tabla"
+msgstr "Rows of the table"
+
+#: app/ui/series_dialog.py
+msgid "Filas:"
+msgstr "Rows:"
 
 #: app/ui/read_aloud.py
 msgid "Fin del documento."
@@ -8630,6 +8650,10 @@ msgstr "Letters not embedded are taken from the computer that opens the PDF: on 
 msgid "Las líneas se rehacen solas, con la misma letra, tamaño y color, y lo que hay debajo baja o sube para dejar el hueco justo. Si prefieres que no se mueva, quita la marca de «Mover lo de debajo»."
 msgstr "The lines are made again on their own, with the same font, size and colour, and what is below moves down or up to leave just the right gap. If you would rather it did not move, untick “Move what is below”."
 
+#: app/ui/series_dialog.py
+msgid "Las marcas como {Nombre} se borran."
+msgstr "Marks like {Nombre} are deleted."
+
 #: app/ui/help_topics.py
 msgid "Las medidas y la escala se guardan en el PDF como las de otros programas de planos."
 msgstr "The measurements and the scale are saved in the PDF like those of other programs for plans."
@@ -9191,6 +9215,10 @@ msgstr "The fields with the same name are filled in at once; Undo takes it back.
 #: app/ui/help_topics.py
 msgid "Los campos que ya tienen algo no se tocan."
 msgstr "Fields that already have something are not touched."
+
+#: app/ui/series_dialog.py
+msgid "Los campos se quedan como están."
+msgstr "The fields stay as they are."
 
 #: app/ui/my_data_dialog.py
 msgid "Los datos de otra persona: un familiar, un cliente…"
@@ -13427,6 +13455,10 @@ msgstr "Check the IBAN: the numbers do not add up."
 msgid "Revisa el número: la letra o el dígito de control no cuadra."
 msgstr "Check the number: the letter or the check digit does not match."
 
+#: app/ui/series_dialog.py
+msgid "Revisa las filas"
+msgstr "Check the rows"
+
 #: app/ui/help_topics.py
 msgid "Revisa qué columna va en cada campo o marca: las que se llaman igual ya vienen elegidas. Abajo eliges cómo se llama cada archivo y en qué carpeta se guardan."
 msgstr "Check which column goes in each field or mark: those with the same name are already chosen. Below you choose what each file is called and in which folder they are saved."
@@ -14462,6 +14494,10 @@ msgstr "System: {0}"
 msgid "Sitio:"
 msgstr "Place:"
 
+#: app/ui/series_dialog.py
+msgid "Sitios sin columna: {0}."
+msgstr "Places without a column: {0}."
+
 #: app/ui/about_dialog.py
 msgid "Software libre bajo licencia AGPL-3.0. Código fuente: {0}"
 msgstr "Free software under the AGPL-3.0 licence. Source code: {0}"
@@ -15183,6 +15219,10 @@ msgstr "Font"
 msgid "Todas"
 msgstr "All"
 
+#: app/ui/series_dialog.py
+msgid "todas"
+msgstr "all"
+
 #: app/ui/organize_dialogs.py
 msgid "Todas ({0})"
 msgstr "All ({0})"
@@ -15264,6 +15304,10 @@ msgstr "Every field is left blank at once. If you make a mistake, Undo brings th
 #: app/ui/help_topics.py
 msgid "Todos los documentos de una carpeta: buscar en todos a la vez y cuánto llevas de cada uno"
 msgstr "All the documents of a folder: search all of them at once and how far you are with each one"
+
+#: app/ui/series_dialog.py
+msgid "Todos los sitios tienen su columna."
+msgstr "Every place has its column."
 
 #: app/ui/help_topics.py
 msgid "Totales e importes que se calculan solos"
@@ -15777,6 +15821,10 @@ msgstr "clear empty delete remove reset restart fields data form blank"
 msgid "vacías escaneo"
 msgstr "empty scan"
 
+#: app/ui/series_dialog.py
+msgid "Vacío, todas. Para hacer solo algunas, su número en Excel: «2», «2-10» o «2-10, 15». La fila 1 son los nombres de las columnas."
+msgstr "Empty, all of them. To make only some, their number in Excel: “2”, “2-10” or “2-10, 15”. Row 1 has the names of the columns."
+
 #: app/ui/search_panel.py
 msgid "Vacío: se quita lo que encuentra"
 msgstr "Empty: what is found is taken out"
@@ -15950,6 +15998,14 @@ msgstr "See the pages two by two, like an open book (it does not change the file
 #: app/ui/help_topics.py
 msgid "Ver los apartados del documento y saltar a ellos"
 msgstr "See the sections of the document and jump to them"
+
+#: app/ui/series_dialog.py
+msgid "Ver los datos de la fila anterior"
+msgstr "See the data of the previous row"
+
+#: app/ui/series_dialog.py
+msgid "Ver los datos de la fila siguiente"
+msgstr "See the data of the next row"
 
 #: app/ui/everyday.py
 msgid "ver mis notas; ver subrayados; lista de comentarios; ver comentarios"
@@ -16682,10 +16738,6 @@ msgstr "{0} is used to move around the document or the windows: choose another o
 #: app/ui/search_panel.py
 msgid "{0} sitios cambiados."
 msgstr "{0} places changed."
-
-#: app/ui/series_dialog.py
-msgid "{0} sitios no tienen una columna con su nombre: elígela tú. Los que dejes así no se tocan."
-msgstr "{0} places have no column with their name: choose it yourself. Those you leave like that are not touched."
 
 #: app/ui/data_panel.py
 msgid "{0} sitios · pág. {1}"

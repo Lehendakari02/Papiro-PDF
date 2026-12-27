@@ -2447,10 +2447,6 @@ msgstr "Cada pàgina es fa més gran o més petita, sense deformar-se, i es cent
 msgid "Cada párrafo se vuelve a escribir: si el texto nuevo es más largo, las líneas se acomodan. La letra es la del documento."
 msgstr "Cada paràgraf es torna a escriure: si el text nou és més llarg, les línies s'acomoden. La lletra és la del document."
 
-#: app/ui/series_dialog.py
-msgid "Cada sitio tiene ya su columna. Revísalo y pulsa «Crear»."
-msgstr "Cada lloc ja té la seva columna. Revisa-ho i prem «Crear»."
-
 #: app/ui/organize_dialogs.py
 msgid "Cada tabla en una hoja, con sus números y fechas listos para sumar y ordenar."
 msgstr "Cada taula en un full, amb els seus números i dates a punt per sumar i ordenar."
@@ -3251,6 +3247,10 @@ msgstr "Amb Gmail o un altre correu al navegador, s'hi obre un correu nou i la c
 #: app/ui/print_dialog.py
 msgid "Con las &anotaciones (subrayados, notas y dibujos)"
 msgstr "Amb les &anotacions (subratllats, notes i dibuixos)"
+
+#: app/ui/help_topics.py
+msgid "Con las flechas ‹ › miras los datos de cada fila antes de crear nada. Para hacer solo algunas, escribe sus números en «Filas»: «2-10, 15»."
+msgstr "Amb les fletxes ‹ › mires les dades de cada fila abans de crear res. Per fer-ne només algunes, escriu els seus números a «Files»: «2-10, 15»."
 
 #: app/ui/help_topics.py
 msgid "Con Mayús, al arrastrar va recto, y al tirar de una esquina no se deforma. Las flechas mueven poco a poco (con Mayús, más)."
@@ -4705,6 +4705,14 @@ msgstr "Editar el text"
 #: app/ui/about_dialog.py
 msgid "Editor de PDF gratuito y libre. Tus documentos no salen de tu ordenador: sin cuentas, sin anuncios y sin enviar datos."
 msgstr "Editor de PDF gratuït i lliure. Els teus documents no surten del teu ordinador: sense comptes, sense anuncis i sense enviar dades."
+
+#: app/ui/series_dialog.py
+msgid "Ejemplo"
+msgstr "Exemple"
+
+#: app/ui/series_dialog.py
+msgid "Ejemplo: fila {0} de la tabla"
+msgstr "Exemple: fila {0} de la taula"
 
 #: app/ui/organize_dialogs.py
 msgid "El &texto, en un archivo de texto"
@@ -6818,12 +6826,24 @@ msgid "Fijar también las &notas, marcas, firmas y sellos ({0})"
 msgstr "Fixar també les &notes, marques, signatures i segells ({0})"
 
 #: app/ui/series_dialog.py
-msgid "Fila 1"
-msgstr "Fila 1"
+msgid "Fila anterior"
+msgstr "Fila anterior"
+
+#: app/ui/series_dialog.py
+msgid "Fila siguiente"
+msgstr "Fila següent"
 
 #: app/ui/main_window.py
 msgid "Fila {0} ({1})"
 msgstr "Fila {0} ({1})"
+
+#: app/ui/series_dialog.py
+msgid "Filas de la tabla"
+msgstr "Files de la taula"
+
+#: app/ui/series_dialog.py
+msgid "Filas:"
+msgstr "Files:"
 
 #: app/ui/read_aloud.py
 msgid "Fin del documento."
@@ -8630,6 +8650,10 @@ msgstr "Les lletres no incloses es prenen de l'ordinador que obre el PDF: en un 
 msgid "Las líneas se rehacen solas, con la misma letra, tamaño y color, y lo que hay debajo baja o sube para dejar el hueco justo. Si prefieres que no se mueva, quita la marca de «Mover lo de debajo»."
 msgstr "Les línies es refan soles, amb la mateixa lletra, mida i color, i el que hi ha a sota baixa o puja per deixar l'espai just. Si prefereixes que no es mogui, treu la marca de «Moure el que hi ha a sota»."
 
+#: app/ui/series_dialog.py
+msgid "Las marcas como {Nombre} se borran."
+msgstr "Les marques com {Nombre} s'esborren."
+
 #: app/ui/help_topics.py
 msgid "Las medidas y la escala se guardan en el PDF como las de otros programas de planos."
 msgstr "Les mesures i l'escala es desen al PDF com les d'altres programes de plànols."
@@ -9191,6 +9215,10 @@ msgstr "Els camps que es diuen igual s'emplenen d'un sol cop; Desfer ho treu. Si
 #: app/ui/help_topics.py
 msgid "Los campos que ya tienen algo no se tocan."
 msgstr "Els camps que ja tenen alguna cosa no es toquen."
+
+#: app/ui/series_dialog.py
+msgid "Los campos se quedan como están."
+msgstr "Els camps es queden com estan."
 
 #: app/ui/my_data_dialog.py
 msgid "Los datos de otra persona: un familiar, un cliente…"
@@ -13427,6 +13455,10 @@ msgstr "Revisa l'IBAN: els números no quadren."
 msgid "Revisa el número: la letra o el dígito de control no cuadra."
 msgstr "Revisa el número: la lletra o el dígit de control no quadra."
 
+#: app/ui/series_dialog.py
+msgid "Revisa las filas"
+msgstr "Revisa les files"
+
 #: app/ui/help_topics.py
 msgid "Revisa qué columna va en cada campo o marca: las que se llaman igual ya vienen elegidas. Abajo eliges cómo se llama cada archivo y en qué carpeta se guardan."
 msgstr "Revisa quina columna va a cada camp o marca: les que es diuen igual ja vénen triades. A baix tries com es diu cada fitxer i a quina carpeta es desen."
@@ -14462,6 +14494,10 @@ msgstr "Sistema: {0}"
 msgid "Sitio:"
 msgstr "Lloc:"
 
+#: app/ui/series_dialog.py
+msgid "Sitios sin columna: {0}."
+msgstr "Llocs sense columna: {0}."
+
 #: app/ui/about_dialog.py
 msgid "Software libre bajo licencia AGPL-3.0. Código fuente: {0}"
 msgstr "Programari lliure amb llicència AGPL-3.0. Codi font: {0}"
@@ -15183,6 +15219,10 @@ msgstr "Tipus de lletra"
 msgid "Todas"
 msgstr "Totes"
 
+#: app/ui/series_dialog.py
+msgid "todas"
+msgstr "totes"
+
 #: app/ui/organize_dialogs.py
 msgid "Todas ({0})"
 msgstr "Totes ({0})"
@@ -15264,6 +15304,10 @@ msgstr "Tots els camps queden en blanc d'un sol cop. Si t'equivoques, Desfer els
 #: app/ui/help_topics.py
 msgid "Todos los documentos de una carpeta: buscar en todos a la vez y cuánto llevas de cada uno"
 msgstr "Tots els documents d'una carpeta: cercar en tots alhora i quant en portes de cada un"
+
+#: app/ui/series_dialog.py
+msgid "Todos los sitios tienen su columna."
+msgstr "Tots els llocs tenen la seva columna."
 
 #: app/ui/help_topics.py
 msgid "Totales e importes que se calculan solos"
@@ -15777,6 +15821,10 @@ msgstr "buidar netejar esborrar treure reiniciar restablir camps dades formulari
 msgid "vacías escaneo"
 msgstr "buides escaneig"
 
+#: app/ui/series_dialog.py
+msgid "Vacío, todas. Para hacer solo algunas, su número en Excel: «2», «2-10» o «2-10, 15». La fila 1 son los nombres de las columnas."
+msgstr "Buit, totes. Per fer-ne només algunes, el seu número a l'Excel: «2», «2-10» o «2-10, 15». La fila 1 són els noms de les columnes."
+
 #: app/ui/search_panel.py
 msgid "Vacío: se quita lo que encuentra"
 msgstr "Buit: es treu el que troba"
@@ -15950,6 +15998,14 @@ msgstr "Veure les pàgines de dues en dues, com un llibre obert (no canvia el fi
 #: app/ui/help_topics.py
 msgid "Ver los apartados del documento y saltar a ellos"
 msgstr "Veure els apartats del document i saltar-hi"
+
+#: app/ui/series_dialog.py
+msgid "Ver los datos de la fila anterior"
+msgstr "Veure les dades de la fila anterior"
+
+#: app/ui/series_dialog.py
+msgid "Ver los datos de la fila siguiente"
+msgstr "Veure les dades de la fila següent"
 
 #: app/ui/everyday.py
 msgid "ver mis notas; ver subrayados; lista de comentarios; ver comentarios"
@@ -16682,10 +16738,6 @@ msgstr "{0} serveix per moure's pel document o les finestres: tria'n una altra."
 #: app/ui/search_panel.py
 msgid "{0} sitios cambiados."
 msgstr "{0} llocs canviats."
-
-#: app/ui/series_dialog.py
-msgid "{0} sitios no tienen una columna con su nombre: elígela tú. Los que dejes así no se tocan."
-msgstr "{0} llocs no tenen una columna amb el seu nom: tria-la tu. Els que deixis així no es toquen."
 
 #: app/ui/data_panel.py
 msgid "{0} sitios · pág. {1}"

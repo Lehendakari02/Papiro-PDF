@@ -2447,10 +2447,6 @@ msgstr "Orrialde bakoitza handiagoa edo txikiagoa egiten da, deformatu gabe, eta
 msgid "Cada párrafo se vuelve a escribir: si el texto nuevo es más largo, las líneas se acomodan. La letra es la del documento."
 msgstr "Paragrafo bakoitza berriz idazten da: testu berria luzeagoa bada, lerroak egokitu egiten dira. Letra dokumentukoa da."
 
-#: app/ui/series_dialog.py
-msgid "Cada sitio tiene ya su columna. Revísalo y pulsa «Crear»."
-msgstr "Leku bakoitzak bere zutabea du dagoeneko. Berrikusi eta sakatu «Sortu»."
-
 #: app/ui/organize_dialogs.py
 msgid "Cada tabla en una hoja, con sus números y fechas listos para sumar y ordenar."
 msgstr "Taula bakoitza orri batean, zenbakiak eta datak batzeko eta ordenatzeko prest."
@@ -3251,6 +3247,10 @@ msgstr "Gmail edo nabigatzaileko beste posta batekin, mezu berri bat irekitzen d
 #: app/ui/print_dialog.py
 msgid "Con las &anotaciones (subrayados, notas y dibujos)"
 msgstr "&Oharrekin (azpimarrak, oharrak eta marrazkiak)"
+
+#: app/ui/help_topics.py
+msgid "Con las flechas ‹ › miras los datos de cada fila antes de crear nada. Para hacer solo algunas, escribe sus números en «Filas»: «2-10, 15»."
+msgstr "‹ › geziekin errenkada bakoitzaren datuak ikusten dituzu ezer sortu aurretik. Batzuk bakarrik egiteko, idatzi haien zenbakiak «Errenkadak» laukian: «2-10, 15»."
 
 #: app/ui/help_topics.py
 msgid "Con Mayús, al arrastrar va recto, y al tirar de una esquina no se deforma. Las flechas mueven poco a poco (con Mayús, más)."
@@ -4705,6 +4705,14 @@ msgstr "Editatu testua"
 #: app/ui/about_dialog.py
 msgid "Editor de PDF gratuito y libre. Tus documentos no salen de tu ordenador: sin cuentas, sin anuncios y sin enviar datos."
 msgstr "PDF editore doakoa eta librea. Zure dokumentuak ez dira zure ordenagailutik ateratzen: konturik gabe, iragarkirik gabe eta daturik bidali gabe."
+
+#: app/ui/series_dialog.py
+msgid "Ejemplo"
+msgstr "Adibidea"
+
+#: app/ui/series_dialog.py
+msgid "Ejemplo: fila {0} de la tabla"
+msgstr "Adibidea: taulako {0}. errenkada"
 
 #: app/ui/organize_dialogs.py
 msgid "El &texto, en un archivo de texto"
@@ -6818,12 +6826,24 @@ msgid "Fijar también las &notas, marcas, firmas y sellos ({0})"
 msgstr "Finkatu baita &oharrak, markak, sinadurak eta zigiluak ere ({0})"
 
 #: app/ui/series_dialog.py
-msgid "Fila 1"
-msgstr "1. errenkada"
+msgid "Fila anterior"
+msgstr "Aurreko errenkada"
+
+#: app/ui/series_dialog.py
+msgid "Fila siguiente"
+msgstr "Hurrengo errenkada"
 
 #: app/ui/main_window.py
 msgid "Fila {0} ({1})"
 msgstr "{0}. errenkada ({1})"
+
+#: app/ui/series_dialog.py
+msgid "Filas de la tabla"
+msgstr "Taulako errenkadak"
+
+#: app/ui/series_dialog.py
+msgid "Filas:"
+msgstr "Errenkadak:"
 
 #: app/ui/read_aloud.py
 msgid "Fin del documento."
@@ -8630,6 +8650,10 @@ msgstr "Sartu gabeko letrak PDFa irekitzen duen ordenagailutik hartzen dira: bes
 msgid "Las líneas se rehacen solas, con la misma letra, tamaño y color, y lo que hay debajo baja o sube para dejar el hueco justo. Si prefieres que no se mueva, quita la marca de «Mover lo de debajo»."
 msgstr "Lerroak bakarrik berregiten dira, letra, tamaina eta kolore berekin, eta azpian dagoena jaitsi edo igo egiten da tarte egokia uzteko. Mugitzea nahi ez baduzu, kendu marka «Mugitu azpikoa» aukerari."
 
+#: app/ui/series_dialog.py
+msgid "Las marcas como {Nombre} se borran."
+msgstr "{Nombre} bezalako markak ezabatu egiten dira."
+
 #: app/ui/help_topics.py
 msgid "Las medidas y la escala se guardan en el PDF como las de otros programas de planos."
 msgstr "Neurriak eta eskala PDFan gordetzen dira, planoetarako beste programetakoak bezala."
@@ -9191,6 +9215,10 @@ msgstr "Izen bera duten eremuak batera betetzen dira; Desegin aukerak kentzen du
 #: app/ui/help_topics.py
 msgid "Los campos que ya tienen algo no se tocan."
 msgstr "Zerbait duten eremuak ez dira ukitzen."
+
+#: app/ui/series_dialog.py
+msgid "Los campos se quedan como están."
+msgstr "Eremuak dauden bezala geratzen dira."
 
 #: app/ui/my_data_dialog.py
 msgid "Los datos de otra persona: un familiar, un cliente…"
@@ -13427,6 +13455,10 @@ msgstr "Berrikusi IBANa: zenbakiak ez datoz bat."
 msgid "Revisa el número: la letra o el dígito de control no cuadra."
 msgstr "Berrikusi zenbakia: letra edo kontrol-digitua ez dator bat."
 
+#: app/ui/series_dialog.py
+msgid "Revisa las filas"
+msgstr "Berrikusi errenkadak"
+
 #: app/ui/help_topics.py
 msgid "Revisa qué columna va en cada campo o marca: las que se llaman igual ya vienen elegidas. Abajo eliges cómo se llama cada archivo y en qué carpeta se guardan."
 msgstr "Berrikusi zein zutabe doan eremu edo marka bakoitzean: izen bera dutenak aukeratuta datoz. Behean aukeratzen duzu fitxategi bakoitzak nola izena duen eta zein karpetatan gordetzen diren."
@@ -14462,6 +14494,10 @@ msgstr "Sistema: {0}"
 msgid "Sitio:"
 msgstr "Lekua:"
 
+#: app/ui/series_dialog.py
+msgid "Sitios sin columna: {0}."
+msgstr "Zutaberik gabeko lekuak: {0}."
+
 #: app/ui/about_dialog.py
 msgid "Software libre bajo licencia AGPL-3.0. Código fuente: {0}"
 msgstr "Software librea, AGPL-3.0 lizentziapean. Iturburu-kodea: {0}"
@@ -15183,6 +15219,10 @@ msgstr "Letra-tipoa"
 msgid "Todas"
 msgstr "Guztiak"
 
+#: app/ui/series_dialog.py
+msgid "todas"
+msgstr "guztiak"
+
 #: app/ui/organize_dialogs.py
 msgid "Todas ({0})"
 msgstr "Guztiak ({0})"
@@ -15264,6 +15304,10 @@ msgstr "Eremu guztiak batera geratzen dira zuriz. Oker bazabiltza, Desegin auker
 #: app/ui/help_topics.py
 msgid "Todos los documentos de una carpeta: buscar en todos a la vez y cuánto llevas de cada uno"
 msgstr "Karpeta bateko dokumentu guztiak: guztietan batera bilatu eta bakoitzean zenbat aurreratu duzun"
+
+#: app/ui/series_dialog.py
+msgid "Todos los sitios tienen su columna."
+msgstr "Leku guztiek dute beren zutabea."
 
 #: app/ui/help_topics.py
 msgid "Totales e importes que se calculan solos"
@@ -15777,6 +15821,10 @@ msgstr "hustu garbitu ezabatu kendu berrabiarazi berrezarri eremuak datuak formu
 msgid "vacías escaneo"
 msgstr "hutsak eskaneatzea"
 
+#: app/ui/series_dialog.py
+msgid "Vacío, todas. Para hacer solo algunas, su número en Excel: «2», «2-10» o «2-10, 15». La fila 1 son los nombres de las columnas."
+msgstr "Hutsik, guztiak. Batzuk bakarrik egiteko, haien zenbakia Excelen: «2», «2-10» edo «2-10, 15». 1. errenkadan zutabeen izenak daude."
+
 #: app/ui/search_panel.py
 msgid "Vacío: se quita lo que encuentra"
 msgstr "Hutsik: aurkitutakoa kentzen da"
@@ -15950,6 +15998,14 @@ msgstr "Ikusi orrialdeak binaka, liburu ireki bat bezala (ez du fitxategia aldat
 #: app/ui/help_topics.py
 msgid "Ver los apartados del documento y saltar a ellos"
 msgstr "Ikusi dokumentuaren atalak eta haietara jauzi egin"
+
+#: app/ui/series_dialog.py
+msgid "Ver los datos de la fila anterior"
+msgstr "Ikusi aurreko errenkadaren datuak"
+
+#: app/ui/series_dialog.py
+msgid "Ver los datos de la fila siguiente"
+msgstr "Ikusi hurrengo errenkadaren datuak"
 
 #: app/ui/everyday.py
 msgid "ver mis notas; ver subrayados; lista de comentarios; ver comentarios"
@@ -16682,10 +16738,6 @@ msgstr "{0} dokumentuan edo leihoetan mugitzeko da: aukeratu beste bat."
 #: app/ui/search_panel.py
 msgid "{0} sitios cambiados."
 msgstr "{0} leku aldatu dira."
-
-#: app/ui/series_dialog.py
-msgid "{0} sitios no tienen una columna con su nombre: elígela tú. Los que dejes así no se tocan."
-msgstr "{0} lekuk ez dute beren izena duen zutaberik: aukeratu zuk. Horrela uzten dituzunak ez dira ukitzen."
 
 #: app/ui/data_panel.py
 msgid "{0} sitios · pág. {1}"

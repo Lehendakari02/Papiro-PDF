@@ -2447,10 +2447,6 @@ msgstr "Cada páxina faise máis grande ou máis pequena, sen deformarse, e cén
 msgid "Cada párrafo se vuelve a escribir: si el texto nuevo es más largo, las líneas se acomodan. La letra es la del documento."
 msgstr "Cada parágrafo vólvese escribir: se o texto novo é máis longo, as liñas acomódanse. A letra é a do documento."
 
-#: app/ui/series_dialog.py
-msgid "Cada sitio tiene ya su columna. Revísalo y pulsa «Crear»."
-msgstr "Cada sitio ten xa a súa columna. Revísao e preme «Crear»."
-
 #: app/ui/organize_dialogs.py
 msgid "Cada tabla en una hoja, con sus números y fechas listos para sumar y ordenar."
 msgstr "Cada táboa nunha folla, cos seus números e datas listos para sumar e ordenar."
@@ -3251,6 +3247,10 @@ msgstr "Con Gmail ou outro correo no navegador, ábrese alí un correo novo e o 
 #: app/ui/print_dialog.py
 msgid "Con las &anotaciones (subrayados, notas y dibujos)"
 msgstr "Coas &anotacións (subliñados, notas e debuxos)"
+
+#: app/ui/help_topics.py
+msgid "Con las flechas ‹ › miras los datos de cada fila antes de crear nada. Para hacer solo algunas, escribe sus números en «Filas»: «2-10, 15»."
+msgstr "Coas frechas ‹ › miras os datos de cada fila antes de crear nada. Para facer só algunhas, escribe os seus números en «Filas»: «2-10, 15»."
 
 #: app/ui/help_topics.py
 msgid "Con Mayús, al arrastrar va recto, y al tirar de una esquina no se deforma. Las flechas mueven poco a poco (con Mayús, más)."
@@ -4705,6 +4705,14 @@ msgstr "Editar texto"
 #: app/ui/about_dialog.py
 msgid "Editor de PDF gratuito y libre. Tus documentos no salen de tu ordenador: sin cuentas, sin anuncios y sin enviar datos."
 msgstr "Editor de PDF gratuíto e libre. Os teus documentos non saen do teu ordenador: sen contas, sen anuncios e sen enviar datos."
+
+#: app/ui/series_dialog.py
+msgid "Ejemplo"
+msgstr "Exemplo"
+
+#: app/ui/series_dialog.py
+msgid "Ejemplo: fila {0} de la tabla"
+msgstr "Exemplo: fila {0} da táboa"
 
 #: app/ui/organize_dialogs.py
 msgid "El &texto, en un archivo de texto"
@@ -6818,12 +6826,24 @@ msgid "Fijar también las &notas, marcas, firmas y sellos ({0})"
 msgstr "Fixar tamén as &notas, marcas, sinaturas e selos ({0})"
 
 #: app/ui/series_dialog.py
-msgid "Fila 1"
-msgstr "Fila 1"
+msgid "Fila anterior"
+msgstr "Fila anterior"
+
+#: app/ui/series_dialog.py
+msgid "Fila siguiente"
+msgstr "Fila seguinte"
 
 #: app/ui/main_window.py
 msgid "Fila {0} ({1})"
 msgstr "Fila {0} ({1})"
+
+#: app/ui/series_dialog.py
+msgid "Filas de la tabla"
+msgstr "Filas da táboa"
+
+#: app/ui/series_dialog.py
+msgid "Filas:"
+msgstr "Filas:"
 
 #: app/ui/read_aloud.py
 msgid "Fin del documento."
@@ -8630,6 +8650,10 @@ msgstr "As letras non incluídas tómanse do ordenador que abre o PDF: noutro or
 msgid "Las líneas se rehacen solas, con la misma letra, tamaño y color, y lo que hay debajo baja o sube para dejar el hueco justo. Si prefieres que no se mueva, quita la marca de «Mover lo de debajo»."
 msgstr "As liñas refanse soas, coa mesma letra, tamaño e cor, e o que hai debaixo baixa ou sobe para deixar o oco xusto. Se prefires que non se mova, quita a marca de «Mover o de debaixo»."
 
+#: app/ui/series_dialog.py
+msgid "Las marcas como {Nombre} se borran."
+msgstr "As marcas como {Nombre} bórranse."
+
 #: app/ui/help_topics.py
 msgid "Las medidas y la escala se guardan en el PDF como las de otros programas de planos."
 msgstr "As medidas e a escala gárdanse no PDF como as doutros programas de planos."
@@ -9191,6 +9215,10 @@ msgstr "Os campos que se chaman igual énchense dunha vez; Desfacer quítao. Se 
 #: app/ui/help_topics.py
 msgid "Los campos que ya tienen algo no se tocan."
 msgstr "Os campos que xa teñen algo non se tocan."
+
+#: app/ui/series_dialog.py
+msgid "Los campos se quedan como están."
+msgstr "Os campos quedan como están."
 
 #: app/ui/my_data_dialog.py
 msgid "Los datos de otra persona: un familiar, un cliente…"
@@ -13427,6 +13455,10 @@ msgstr "Revisa o IBAN: os números non cadran."
 msgid "Revisa el número: la letra o el dígito de control no cuadra."
 msgstr "Revisa o número: a letra ou o díxito de control non cadra."
 
+#: app/ui/series_dialog.py
+msgid "Revisa las filas"
+msgstr "Revisa as filas"
+
 #: app/ui/help_topics.py
 msgid "Revisa qué columna va en cada campo o marca: las que se llaman igual ya vienen elegidas. Abajo eliges cómo se llama cada archivo y en qué carpeta se guardan."
 msgstr "Revisa que columna vai en cada campo ou marca: as que se chaman igual xa veñen escollidas. Abaixo escolles como se chama cada ficheiro e en que cartafol se gardan."
@@ -14462,6 +14494,10 @@ msgstr "Sistema: {0}"
 msgid "Sitio:"
 msgstr "Sitio:"
 
+#: app/ui/series_dialog.py
+msgid "Sitios sin columna: {0}."
+msgstr "Sitios sen columna: {0}."
+
 #: app/ui/about_dialog.py
 msgid "Software libre bajo licencia AGPL-3.0. Código fuente: {0}"
 msgstr "Software libre baixo licenza AGPL-3.0. Código fonte: {0}"
@@ -15183,6 +15219,10 @@ msgstr "Tipo de letra"
 msgid "Todas"
 msgstr "Todas"
 
+#: app/ui/series_dialog.py
+msgid "todas"
+msgstr "todas"
+
 #: app/ui/organize_dialogs.py
 msgid "Todas ({0})"
 msgstr "Todas ({0})"
@@ -15264,6 +15304,10 @@ msgstr "Todos os campos quedan en branco dunha vez. Se te equivocas, Desfacer re
 #: app/ui/help_topics.py
 msgid "Todos los documentos de una carpeta: buscar en todos a la vez y cuánto llevas de cada uno"
 msgstr "Todos os documentos dun cartafol: buscar en todos á vez e canto levas de cada un"
+
+#: app/ui/series_dialog.py
+msgid "Todos los sitios tienen su columna."
+msgstr "Todos os sitios teñen a súa columna."
 
 #: app/ui/help_topics.py
 msgid "Totales e importes que se calculan solos"
@@ -15777,6 +15821,10 @@ msgstr "baleirar limpar borrar quitar reiniciar restablecer campos datos formula
 msgid "vacías escaneo"
 msgstr "baleiras escaneo"
 
+#: app/ui/series_dialog.py
+msgid "Vacío, todas. Para hacer solo algunas, su número en Excel: «2», «2-10» o «2-10, 15». La fila 1 son los nombres de las columnas."
+msgstr "Baleiro, todas. Para facer só algunhas, o seu número en Excel: «2», «2-10» ou «2-10, 15». A fila 1 son os nomes das columnas."
+
 #: app/ui/search_panel.py
 msgid "Vacío: se quita lo que encuentra"
 msgstr "Baleiro: quítase o que atopa"
@@ -15950,6 +15998,14 @@ msgstr "Ver as páxinas de dúas en dúas, coma un libro aberto (non cambia o fi
 #: app/ui/help_topics.py
 msgid "Ver los apartados del documento y saltar a ellos"
 msgstr "Ver os apartados do documento e saltar a eles"
+
+#: app/ui/series_dialog.py
+msgid "Ver los datos de la fila anterior"
+msgstr "Ver os datos da fila anterior"
+
+#: app/ui/series_dialog.py
+msgid "Ver los datos de la fila siguiente"
+msgstr "Ver os datos da fila seguinte"
 
 #: app/ui/everyday.py
 msgid "ver mis notas; ver subrayados; lista de comentarios; ver comentarios"
@@ -16682,10 +16738,6 @@ msgstr "{0} serve para moverse polo documento ou as xanelas: escolle outra."
 #: app/ui/search_panel.py
 msgid "{0} sitios cambiados."
 msgstr "{0} sitios cambiados."
-
-#: app/ui/series_dialog.py
-msgid "{0} sitios no tienen una columna con su nombre: elígela tú. Los que dejes así no se tocan."
-msgstr "{0} sitios non teñen unha columna co seu nome: escóllea ti. Os que deixes así non se tocan."
 
 #: app/ui/data_panel.py
 msgid "{0} sitios · pág. {1}"

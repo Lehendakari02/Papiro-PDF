@@ -3638,7 +3638,7 @@ class MainWindow(QMainWindow):
             )
         details = []
         for problem in report.problems[:30]:
-            row = self.tr("Fila {0} ({1})").format(problem.row + 2, problem.label)
+            row = self.tr("Fila {0} ({1})").format(table.number(problem.row), problem.label)
             if problem.what == series.NOT_FITTING:
                 text = self.tr(
                     "no se ha creado: «{0}» no cabe donde está {1}. Deja más sitio en el "
