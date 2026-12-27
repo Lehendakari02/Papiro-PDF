@@ -3563,6 +3563,9 @@ Lo decidido de cada una:
     escrito → `forms.raw_name` los compara siempre escritos igual.
   - «Rellenar en serie» fallaba si el formulario tenía campos en más de una página → las casillas
     de una página dejan de servir cuando se suelta la página → `forms.put_values` las guarda.
+  - El programa de Windows salía a veces sin poder traducir (lo paró su prueba en GitHub) → dos
+    piezas traen una DLL con el mismo nombre (`msvcp140-…`) y PyInstaller se queda con la primera
+    que encuentra, que cambia de una vez a otra → `packaging/build.py` pone las suyas a mano.
 - **V.11**: la numeración seguida entre documentos sirve para expedientes: principio, cifras,
   texto delante y detrás. Va en «Números de página y marca de agua» y en «Muchos archivos».
 - **V.12**: en Imprimir; con solape, marcas para cortar y vista previa del reparto.
