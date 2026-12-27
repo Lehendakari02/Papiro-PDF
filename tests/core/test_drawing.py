@@ -20,6 +20,7 @@ from app.core.drawing import (
     INK,
     LINE,
     OVAL,
+    PATH_SHAPES,
     SHAPES,
     THICKEST,
     THINNEST,
@@ -182,7 +183,7 @@ def test_an_arrow_points_at_its_end(doc):
     assert close_to(annotation.vertices[1], (200, 150))
 
 
-@pytest.mark.parametrize("kind", SHAPES)
+@pytest.mark.parametrize("kind", [kind for kind in SHAPES if kind not in PATH_SHAPES])
 def test_a_shape_on_a_turned_page_is_read_where_it_was_put(doc, kind):
     new_shape(kind, 1, (60, 70), (200, 150)).apply(doc)
     (found,) = page_drawings(doc, 1)

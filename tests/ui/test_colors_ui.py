@@ -6,8 +6,8 @@ import pymupdf
 import pytest
 from PySide6.QtWidgets import QToolButton
 
-from app.core.commands import DEFAULT_COLORS, HIGHLIGHT, MARKUP_KINDS, STRIKEOUT, UNDERLINE
-from app.core.marker_styles import QUICK_COLORS, same_color
+from app.core.commands import DEFAULT_COLORS, HIGHLIGHT, STRIKEOUT, UNDERLINE
+from app.core.marker_styles import QUICK_COLORS, STYLED_MARKS, same_color
 from app.core.settings import Settings
 from app.ui.color_menu import ColorMenu
 from app.ui.features import Mode
@@ -112,7 +112,7 @@ def test_the_opacity_is_told_when_the_slider_is_let_go(qt_app):
 
 def test_each_marking_tool_has_its_colour_menu(window):
     toolbar = window.mode_toolbars[Mode.STUDY]
-    for kind in MARKUP_KINDS:
+    for kind in STYLED_MARKS:
         button = toolbar.widgetForAction(window.feature_actions[kind])
         assert button.menu() is window.color_menus[kind]
         assert button.popupMode() == QToolButton.ToolButtonPopupMode.MenuButtonPopup

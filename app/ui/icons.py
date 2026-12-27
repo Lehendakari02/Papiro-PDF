@@ -157,6 +157,10 @@ ICONS: dict[str, str] = {
     "redo": '<path d="M16 5l4 4-4 4"/><path d="M20 9H10a5 5 0 0 0 0 10h3"/>',
     "highlight": _MARKER_PEN,
     "underline": '<path d="M7 4v7a5 5 0 0 0 10 0V4M5 20h14"/>',
+    "squiggly": (
+        '<path d="M7 4v7a5 5 0 0 0 10 0V4"/>'
+        '<path d="M4 20.5q1.35-3 2.7 0t2.7 0 2.7 0 2.7 0 2.7 0 2.5 0"/>'
+    ),
     "strikeout": (
         '<path d="M4 12h16"/>'
         '<path d="M16.5 7.8C16 5.8 14.3 4.5 12 4.5c-2.5 0-4.3 1.3-4.3 3.3 0 .7.2 1.3.6 1.8"/>'
@@ -167,6 +171,10 @@ ICONS: dict[str, str] = {
         '<path d="M20 14h-5a1 1 0 0 0-1 1v5"/><path d="M8 9h8M8 13h3"/>'
     ),
     "text_box": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 9.5h6M12 9.5V15"/>',
+    "callout": (
+        '<rect x="8" y="3.5" width="13" height="10" rx="1.5"/><path d="M11.5 8.5h6"/>'
+        '<path d="M8 9.5L3.5 20M3.2 15.2l.3 4.8 4-2.8"/>'
+    ),
     "draw": ('<path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8.5 19z"/><path d="M14.5 6l3.5 3.5"/>'),
     "shapes": (
         '<rect x="3.5" y="10.5" width="10" height="10" rx="1.5"/><circle cx="15.5" cy="8.5" r="5"/>'

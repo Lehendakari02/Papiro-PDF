@@ -756,6 +756,10 @@ msgstr "A una altra pàgina d'aquest document"
 msgid "A otro documento"
 msgstr "A un altre document"
 
+#: app/ui/help_topics.py
+msgid "A un cuadro de texto ya puesto también se le puede poner una flecha, o quitársela, con el botón derecho."
+msgstr "A un quadre de text ja posat també se li pot posar una fletxa, o treure-la-hi, amb el botó dret."
+
 #: app/ui/link_dialog.py
 msgid "A una web o un correo"
 msgstr "A una web o un correu"
@@ -1559,6 +1563,10 @@ msgstr "Fitxers que van dins d'aquest PDF, com l'XML d'una factura electrònica 
 msgid "Archivos {0} (*{0})"
 msgstr "Fitxers {0} (*{0})"
 
+#: app/ui/main_window.py
+msgid "Arrastra desde lo que señalas hasta donde irá el texto (Esc: dejarlo)."
+msgstr "Arrossega des del que assenyales fins on anirà el text (Esc: deixar-ho)."
+
 #: app/ui/help_topics.py
 msgid "Arrastra el ratón sobre el texto para seleccionarlo."
 msgstr "Arrossega el ratolí sobre el text per seleccionar-lo."
@@ -1586,6 +1594,10 @@ msgstr "Arrossega per estrènyer o eixamplar el text. Doble clic: amplada autom�
 #: app/ui/text_editor.py
 msgid "Arrastra para mover el texto"
 msgstr "Arrossega per moure el text"
+
+#: app/ui/main_window.py
+msgid "Arrastra para rodear una zona, o un clic en cada esquina y doble clic al final."
+msgstr "Arrossega per envoltar una zona, o un clic a cada cantonada i doble clic al final."
 
 #: app/ui/zoom_control.py
 msgid "Arrastra para ver el documento más grande o más pequeño"
@@ -1911,6 +1923,10 @@ msgstr "afegir text; posar text; inserir text; ficar text; escriure al pdf; escr
 #: app/ui/settings_dialog.py
 msgid "Añadir un &sello de tiempo (necesita internet)"
 msgstr "Afegir un &segell de temps (cal internet)"
+
+#: app/ui/pdf_view.py
+msgid "Añadir un punto aquí"
+msgstr "Afegir un punt aquí"
 
 #: app/ui/many_files_dialog.py
 msgid "Añadir una &carpeta…"
@@ -3089,6 +3105,10 @@ msgstr "Amb diversos perfils, «Les meves dades» ofereix emplenar amb cadascun:
 msgid "Con «Con sus subcarpetas» entra también lo que hay dentro de las carpetas, y las copias se guardan en las mismas subcarpetas."
 msgstr "Amb «Amb les seves subcarpetes» hi entra també el que hi ha dins de les carpetes, i les còpies es desen a les mateixes subcarpetes."
 
+#: app/ui/help_topics.py
+msgid "Con «Globo con flecha» escribes un comentario que señala justo lo que dices."
+msgstr "Amb «Globus amb fletxa» escrius un comentari que assenyala just el que dius."
+
 #: app/ui/settings_dialog.py
 msgid "Con «Guardar solo» activado, al cerrar también se guarda sin preguntar."
 msgstr "Amb «Desar sol» activat, en tancar també es desa sense preguntar."
@@ -3327,6 +3347,10 @@ msgstr "copiar text; copiar paràgraf; copiar i enganxar; seleccionar text"
 #: app/ui/print_dialog.py
 msgid "Copias"
 msgstr "Còpies"
+
+#: app/ui/help_topics.py
+msgid "corregir falta ortografía error ondas zigzag"
+msgstr "corregir falta ortografia error ones ziga-zaga"
 
 #: app/ui/everyday.py
 msgid "corregir faltas; revisar ortografía"
@@ -3729,6 +3753,10 @@ msgstr "Deixar totes les pàgines en A4 (o A3, A5, Carta, Legal), sense deformar
 #: app/ui/main_window.py
 msgid "Dejarlo así"
 msgstr "Deixar-ho així"
+
+#: app/ui/path_tool.py
+msgid "Dejarlo sin poner"
+msgstr "Deixar-ho sense posar"
 
 #: app/ui/settings_dialog.py
 msgid "Demuestra ante cualquiera la hora exacta de la firma. Se pide a un servidor de sellos de tiempo, al que solo se envía una huella del documento, nunca el documento. Sin él la firma vale igual."
@@ -5083,8 +5111,8 @@ msgid "En la flecha de «Reconocer texto», elige «Volver a reconocer texto»."
 msgstr "A la fletxa de «Reconèixer el text», tria «Tornar a reconèixer el text»."
 
 #: app/ui/help_topics.py
-msgid "En la flecha del botón elige la forma: flecha, línea, recuadro, óvalo, triángulo, rombo, llave…"
-msgstr "A la fletxa del botó tria la forma: fletxa, línia, requadre, oval, triangle, rombe, clau…"
+msgid "En la flecha del botón elige la forma: flecha, línea, recuadro, óvalo, triángulo, rombo, llave, línea de varios tramos, polígono, nube…"
+msgstr "A la fletxa del botó tria la forma: fletxa, línia, requadre, oval, triangle, rombe, clau, línia de diversos trams, polígon, núvol…"
 
 #: app/ui/help_topics.py
 msgid "En la flecha también está «Guardar en favoritas»."
@@ -5105,6 +5133,10 @@ msgstr "A les factures amb camps, el total i l'IVA es calculen sols en emplenar.
 #: app/ui/help_topics.py
 msgid "En las fechas vale «1/2/26», «01-02-2026», «1 feb 2026» o «hoy»: se escriben como pide el formulario, por ejemplo «01/02/2026»."
 msgstr "A les dates val «1/2/26», «01-02-2026», «1 feb 2026» o «avui»: s'escriuen com demana el formulari, per exemple «01/02/2026»."
+
+#: app/ui/help_topics.py
+msgid "En las formas de varias esquinas, arrastra una esquina para moverla, o el punto redondo del medio de un lado para sacar otra. El botón derecho añade y quita puntos."
+msgstr "A les formes de diverses cantonades, arrossega una cantonada per moure-la, o el punt rodó del mig d'un costat per treure'n una altra. El botó dret afegeix i treu punts."
 
 #: app/ui/help_topics.py
 msgid "En las miniaturas también está con el clic derecho. Deshacer quita la copia."
@@ -5225,6 +5257,10 @@ msgstr "A «Barra d'eines» pots deixar només les icones per guanyar espai."
 #: app/ui/help_topics.py
 msgid "En «Descripción» cambia el título, el autor, el asunto o las palabras clave y pulsa «Aplicar»; el archivo cambia al guardar."
 msgstr "A «Descripció» canvia el títol, l'autor, l'assumpte o les paraules clau i prem «Aplicar»; el fitxer canvia en desar."
+
+#: app/ui/help_topics.py
+msgid "En «Formas» hay una nube para rodear lo que hay que revisar en un plano."
+msgstr "A «Formes» hi ha un núvol per envoltar el que cal revisar en un plànol."
 
 #: app/ui/help_topics.py
 msgid "En «Idioma» eliges el idioma del programa (español, inglés, catalán, euskera o gallego). Al principio es el de Windows. Se cambia al reiniciar, y tus pestañas vuelven solas."
@@ -5631,6 +5667,10 @@ msgid "Escribe y pulsa Tab para pasar al siguiente campo; Esc para terminar."
 msgstr "Escriu i prem Tab per passar al camp següent; Esc per acabar."
 
 #: app/ui/help_topics.py
+msgid "Escribe y pulsa «Hecho», o haz clic fuera."
+msgstr "Escriu i prem «Fet», o fes clic a fora."
+
+#: app/ui/help_topics.py
 msgid "Escribe «3.2» o «capítulo II» en la casilla de la página y te lleva a ese apartado."
 msgstr "Escriu «3.2» o «capítulo II» a la casella de la pàgina i et porta a aquell apartat."
 
@@ -5781,10 +5821,6 @@ msgstr "Espera un moment: encara s'està llegint la llista."
 #: app/ui/help_topics.py
 msgid "esquema"
 msgstr "esquema"
-
-#: app/ui/help_topics.py
-msgid "esquema flecha recuadro círculo llave"
-msgstr "esquema fletxa requadre cercle clau"
 
 #: app/ui/batch_sign_dialog.py
 msgid "Esquina de la página"
@@ -6021,6 +6057,14 @@ msgstr "estudiar; preguntar-me la lliçó; aprendre de memòria; preparar examen
 #: app/ui/help_topics.py
 msgid "Está apagado cuando no hay nada pendiente."
 msgstr "Està apagat quan no hi ha res pendent."
+
+#: app/ui/help_topics.py
+msgid "Está en la flecha del botón «Subrayar»."
+msgstr "És a la fletxa del botó «Subratllar»."
+
+#: app/ui/help_topics.py
+msgid "Está en la flecha del botón «Texto». También en el botón derecho, sobre la página."
+msgstr "És a la fletxa del botó «Text». També al botó dret, sobre la pàgina."
 
 #: app/ui/compare_window.py
 msgid "Está en la nueva y no en la anterior"
@@ -6540,6 +6584,11 @@ msgstr "Girar la vista"
 msgid "girar voltear"
 msgstr "girar voltejar"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Globo con flecha"
+msgstr "Globus amb fletxa"
+
 #: app/ui/mail_dialog.py
 msgid "Gmail, en el navegador"
 msgstr "Gmail, al navegador"
@@ -7041,6 +7090,10 @@ msgstr "Fes clic en una per triar-la. Arrossega-la per moure-la, o estira una ca
 #: app/ui/help_topics.py
 msgid "Haz clic en uno y escribe directamente en la página: cambia, añade o borra lo que quieras."
 msgstr "Fes clic en un i escriu directament a la pàgina: canvia, afegeix o esborra el que vulguis."
+
+#: app/ui/help_topics.py
+msgid "Haz clic en él para elegirlo: arrastra el texto y la flecha sigue señalando el mismo sitio; arrastra la punta para que señale otra cosa."
+msgstr "Fes-hi clic per triar-lo: arrossega el text i la fletxa continua assenyalant el mateix lloc; arrossega la punta perquè assenyali una altra cosa."
 
 #: app/ui/help_topics.py
 msgid "Haz lo mismo con las iniciales."
@@ -7549,6 +7602,10 @@ msgid "La flecha ofrece tapar el texto seleccionado o «Buscar y tapar datos», 
 msgstr "La fletxa ofereix tapar el text seleccionat o «Cercar i tapar dades», que troba tot sol els DNI, telèfons, comptes i la resta."
 
 #: app/ui/help_topics.py
+msgid "La flecha y el recuadro salen con el color y el grosor de «Formas». Con el globo elegido, la barra pequeña les cambia el color."
+msgstr "La fletxa i el requadre surten amb el color i el gruix de «Formes». Amb el globus triat, la barra petita els canvia el color."
+
+#: app/ui/help_topics.py
 msgid "La forma recién hecha queda elegida: puedes ajustarla con sus tiradores sin soltar la herramienta."
 msgstr "La forma que acabes de fer queda triada: la pots ajustar amb les nanses sense deixar l'eina."
 
@@ -7571,6 +7628,10 @@ msgstr "La imatge surt a la pàgina que veus: arrossega-la al seu lloc i estira 
 #: app/ui/main_window.py
 msgid "La impresora «{0}» no responde. Comprueba que está encendida."
 msgstr "La impressora «{0}» no respon. Comprova que està engegada."
+
+#: app/ui/help_topics.py
+msgid "La línea de varios tramos y el polígono se dibujan con un clic en cada esquina y doble clic en la última. La nube, igual o arrastrando para rodear una zona."
+msgstr "La línia de diversos trams i el polígon es dibuixen amb un clic a cada cantonada i doble clic a l'última. El núvol, igual o arrossegant per envoltar una zona."
 
 #: app/ui/help_topics.py
 msgid "La pestaña lleva el nombre del original («Informe.doc», «Informe.docx»), para distinguirlos aunque se llamen igual."
@@ -8108,6 +8169,15 @@ msgstr "Llistes: el botó de punts o el de números en posa un davant de cada l�
 msgid "Listo para enviar: «{0}» ({1})."
 msgstr "A punt per enviar: «{0}» ({1})."
 
+#: app/ui/help_topics.py
+msgid "llamada bocadillo señalar indicar apuntar flecha comentario recuadro globo"
+msgstr "crida bafarada assenyalar indicar apuntar fletxa comentari requadre globus"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "llamada callout bocadillo señalar indicar apuntar flecha texto comentario"
+msgstr "crida callout bafarada assenyalar indicar apuntar fletxa text comentari"
+
 #: app/ui/main_window.py
 msgid "Llave { }"
 msgstr "Clau { }"
@@ -8377,6 +8447,10 @@ msgid "Línea"
 msgstr "Línia"
 
 #: app/ui/main_window.py
+msgid "Línea de varios tramos"
+msgstr "Línia de diversos trams"
+
+#: app/ui/main_window.py
 msgid "Línea discontinua"
 msgstr "Línia discontínua"
 
@@ -8394,6 +8468,11 @@ msgstr "línia línies requadre requadres caixa vora vores marc taula quadrícul
 #: app/ui/help_topics.py
 msgid "línea marcar"
 msgstr "línia marcar"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "línea ondas marcar falta error zigzag"
+msgstr "línia ones marcar falta error ziga-zaga"
 
 #: app/ui/help_topics.py
 msgid "mano alzada lápiz boli bolígrafo pintar"
@@ -8584,6 +8663,10 @@ msgstr "Mentre escrius, les paraules mal escrites surten amb una línia vermella
 #: app/ui/help_topics.py
 msgid "Mientras están ocultas, el mismo sitio dice «Mostrar anotaciones»: púlsalo y vuelven."
 msgstr "Mentre estan amagades, el mateix lloc diu «Mostrar les anotacions»: prem-lo i tornen."
+
+#: app/ui/help_topics.py
+msgid "Mientras la dibujas, «Deshacer» quita la última esquina, y puedes moverte por la página y acercarte entre un clic y otro."
+msgstr "Mentre la dibuixes, «Desfer» treu l'última cantonada, i pots moure't per la pàgina i acostar-te entre un clic i l'altre."
 
 #: app/ui/help_topics.py
 msgid "Mientras lo ves, el mismo sitio dice «Dejar de ver dos documentos»."
@@ -9558,6 +9641,14 @@ msgstr "Notes i marques fetes amb altres programes (Adobe, Edge…) o per altres
 msgid "Notas y textos"
 msgstr "Notes i textos"
 
+#: app/ui/main_window.py
+msgid "Nube"
+msgstr "Núvol"
+
+#: app/ui/help_topics.py
+msgid "nube polígono varios tramos quebrada plano revisión esquema flecha recuadro círculo llave"
+msgstr "núvol polígon diversos trams trencada plànol revisió esquema fletxa requadre cercle clau"
+
 #: app/ui/help_topics.py
 msgid "nuevo crear blanco vacío hoja cuaderno"
 msgstr "nou crear blanc buit full quadern"
@@ -9973,6 +10064,10 @@ msgid "Para cambiar el color de un subrayado, haz clic en él y elige otro."
 msgstr "Per canviar el color d'un subratllat, fes-hi clic i tria'n un altre."
 
 #: app/ui/help_topics.py
+msgid "Para cambiar lo que dice, haz doble clic en el texto."
+msgstr "Per canviar el que diu, fes doble clic al text."
+
+#: app/ui/help_topics.py
 msgid "Para cambiar un texto ya puesto, haz doble clic en él."
 msgstr "Per canviar un text ja posat, fes-hi doble clic."
 
@@ -10383,6 +10478,10 @@ msgstr "PNG (nítida, per a documents)"
 msgid "PNG (nítidas, para documentos)"
 msgstr "PNG (nítides, per a documents)"
 
+#: app/ui/main_window.py
+msgid "Polígono"
+msgstr "Polígon"
+
 #: app/ui/crop_dialog.py
 msgid "Pon cuántos milímetros quitar de algún lado."
 msgstr "Posa quants mil·límetres cal treure d'algun costat."
@@ -10432,6 +10531,10 @@ msgstr "Posar aquí"
 msgid "Poner aquí las páginas copiadas, aunque vengan de otro documento"
 msgstr "Posar aquí les pàgines copiades, encara que vinguin d'un altre document"
 
+#: app/ui/pdf_view.py
+msgid "Poner aquí un globo con flecha"
+msgstr "Posar aquí un globus amb fletxa"
+
 #: app/ui/everyday.py
 msgid "poner comentario; añadir comentario; añadir nota; poner nota; comentar; escribir nota; hacer una anotación; responder una nota; contestar un comentario"
 msgstr "posar comentari; afegir comentari; afegir nota; posar nota; comentar; escriure nota; fer una anotació; respondre una nota; contestar un comentari"
@@ -10449,8 +10552,8 @@ msgid "Poner esta"
 msgstr "Posar aquesta"
 
 #: app/ui/everyday.py
-msgid "poner flecha; dibujar flecha; hacer un círculo; rodear; dibujar cuadrado; poner recuadro; hacer una línea"
-msgstr "posar fletxa; dibuixar fletxa; fer un cercle; encerclar; dibuixar quadrat; posar requadre; fer una línia"
+msgid "poner flecha; dibujar flecha; hacer un círculo; rodear; dibujar cuadrado; poner recuadro; hacer una línea; dibujar una nube; rodear con una nube; dibujar un polígono; línea con esquinas"
+msgstr "posar fletxa; dibuixar fletxa; fer un cercle; encerclar; dibuixar quadrat; posar requadre; fer una línia; dibuixar un núvol; envoltar amb un núvol; dibuixar un polígon; línia amb cantonades"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -10549,12 +10652,21 @@ msgstr "Posar una línia sota el text"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
+msgid "Poner una línea ondulada, como la que señala una falta"
+msgstr "Posar una línia ondulada, com la que assenyala una falta"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
 msgid "Poner «Recibido» con la fecha, la hora y el número de entrada"
 msgstr "Posar «Rebut» amb la data, l'hora i el número d'entrada"
 
 #: app/ui/color_menu.py
 msgid "Ponerle nombre a este color…"
 msgstr "Posar nom a aquest color…"
+
+#: app/ui/pdf_view.py
+msgid "Ponerle una flecha"
+msgstr "Posar-hi una fletxa"
 
 #: app/ui/data_panel.py
 msgid "Por comprobar"
@@ -10852,6 +10964,10 @@ msgstr "Prem el botó dels dos fulls, a baix a la dreta al costat de la mida, o 
 #: app/ui/help_topics.py
 msgid "Pulsa el botón «Funciones» de arriba y escribe, por ejemplo, «firmar», «unir» o «rotar»."
 msgstr "Prem el botó «Funcions» de dalt i escriu, per exemple, «signar», «unir» o «rotar»."
+
+#: app/ui/help_topics.py
+msgid "Pulsa en lo que quieres señalar y arrastra hasta donde irá el texto. Con un clic, el texto se coloca solo al lado."
+msgstr "Prem sobre el que vols assenyalar i arrossega fins on anirà el text. Amb un clic, el text es col·loca sol al costat."
 
 #: app/ui/keys_tab.py
 msgid "Pulsa la tecla o la combinación (por ejemplo Ctrl+U)."
@@ -11520,6 +11636,14 @@ msgstr "Treure el text de la pàgina"
 msgid "Quitar el último cambio (Ctrl+Z)"
 msgstr "Treure l'últim canvi (Ctrl+Z)"
 
+#: app/ui/path_tool.py
+msgid "Quitar el último punto"
+msgstr "Treure l'últim punt"
+
+#: app/ui/pdf_view.py
+msgid "Quitar este punto"
+msgstr "Treure aquest punt"
+
 #: app/ui/paragraph_tool.py
 msgid "Quitar este párrafo"
 msgstr "Treure aquest paràgraf"
@@ -11527,6 +11651,10 @@ msgstr "Treure aquest paràgraf"
 #: app/ui/everyday.py
 msgid "quitar imagen; borrar imagen; borrar foto; cambiar imagen; mover imagen; mover foto; quitar logo; editar pdf"
 msgstr "treure imatge; esborrar imatge; esborrar foto; canviar imatge; moure imatge; moure foto; treure logo; editar pdf"
+
+#: app/ui/pdf_view.py
+msgid "Quitar la flecha y el recuadro"
+msgstr "Treure la fletxa i el requadre"
 
 #: app/ui/pdf_view.py
 msgid "Quitar la imagen"
@@ -11775,8 +11903,8 @@ msgid "Recuadro para dibujar la firma"
 msgstr "Requadre per dibuixar la signatura"
 
 #: app/ui/main_window.py
-msgid "Recuadros, óvalos, triángulos y rombos, rellenos de un tono claro que deja leer"
-msgstr "Requadres, òvals, triangles i rombes, plens d'un to clar que deixa llegir"
+msgid "Recuadros, óvalos, polígonos, nubes y las demás formas cerradas, rellenas de un tono claro que deja leer"
+msgstr "Requadres, ovals, polígons, núvols i les altres formes tancades, plenes d'un to clar que deixa llegir"
 
 #: app/ui/recovery_dialog.py
 msgid "Recuperar cambios"
@@ -12147,6 +12275,10 @@ msgid "Saldrán {0} documentos."
 msgstr "Sortiran {0} documents."
 
 #: app/ui/help_topics.py
+msgid "Sale con el mismo color y la misma opacidad que «Subrayar»."
+msgstr "Surt amb el mateix color i la mateixa opacitat que «Subratllar»."
+
+#: app/ui/help_topics.py
 msgid "Sale en una barra fina debajo de las herramientas del modo Anotar: un clic la coge."
 msgstr "Surt en una barra fina sota les eines del mode Anotar: un clic l'agafa."
 
@@ -12501,6 +12633,10 @@ msgstr "Selecciona amb el ratolí el text que vols traduir i prem aquí."
 #: app/ui/help_topics.py
 msgid "Selecciona el texto y pulsa «Resaltar»."
 msgstr "Selecciona el text i prem «Ressaltar»."
+
+#: app/ui/help_topics.py
+msgid "Selecciona el texto y pulsa «Subrayado ondulado». Sin nada seleccionado, se queda en la mano hasta que pulses Esc."
+msgstr "Selecciona el text i prem «Subratllat ondulat». Sense res seleccionat, es queda a la mà fins que premis Esc."
 
 #: app/ui/help_topics.py
 msgid "Selecciona el texto y pulsa «Subrayar»."
@@ -13113,6 +13249,18 @@ msgstr "Subratllat"
 msgid "Subrayado (Ctrl+U)"
 msgstr "Subratllat (Ctrl+U)"
 
+#: app/ui/annotation_panel.py
+#: app/ui/features.py
+#: app/ui/help_topics.py
+#: app/ui/main_window.py
+#: app/ui/pdf_view.py
+msgid "Subrayado ondulado"
+msgstr "Subratllat ondulat"
+
+#: app/ui/text_editor.py
+msgid "Subrayado ondulado en lo seleccionado"
+msgstr "Subratllat ondulat al que has seleccionat"
+
 #: app/ui/library_window.py
 msgid "Subrayados"
 msgstr "Subratllats"
@@ -13127,6 +13275,10 @@ msgstr "Subratllats i ressaltats"
 #: app/ui/text_only.py
 msgid "Subrayar"
 msgstr "Subratllar"
+
+#: app/ui/everyday.py
+msgid "subrayar con ondas; línea ondulada; marcar una falta; señalar un error"
+msgstr "subratllar amb ones; línia ondulada; marcar una falta; assenyalar un error"
 
 #: app/ui/link_dialog.py
 msgid "Subrayar las palabras en azul, para que se vea que enlazan"
@@ -13329,6 +13481,10 @@ msgid "También está al pulsar el botón derecho sobre la página."
 msgstr "També hi és en prémer el botó dret sobre la pàgina."
 
 #: app/ui/help_topics.py
+msgid "También está en el botón derecho, sobre el texto seleccionado, y en la barra pequeña que sale al escribir un cuadro de texto."
+msgstr "També és al botó dret, sobre el text seleccionat, i a la barra petita que surt en escriure un quadre de text."
+
+#: app/ui/help_topics.py
 msgid "También está en Menú → Ver, en Anotar → «Más» y con el botón derecho sobre una pestaña («Ver al lado»)."
 msgstr "També és a Menú → Veure, a Anotar → «Més» i amb el botó dret sobre una pestanya («Veure al costat»)."
 
@@ -13491,6 +13647,10 @@ msgstr "Tingues diversos documents oberts alhora."
 msgid "Terminar"
 msgstr "Acabar"
 
+#: app/ui/path_tool.py
+msgid "Terminar la forma"
+msgstr "Acabar la forma"
+
 #: app/ui/annotation_panel.py
 #: app/ui/features.py
 #: app/ui/form_bar.py
@@ -13512,6 +13672,10 @@ msgstr "Text canviat. Alguna lletra no és a la font del document i s'ha escrit 
 #: app/ui/main_window.py
 msgid "Texto cambiado. Deshacer (Ctrl+Z) lo devuelve."
 msgstr "Text canviat. Desfer (Ctrl+Z) ho torna enrere."
+
+#: app/ui/everyday.py
+msgid "texto con flecha; comentario con flecha; señalar algo con un texto; bocadillo; poner una llamada; globo de texto; indicar algo en un plano"
+msgstr "text amb fletxa; comentari amb fletxa; assenyalar alguna cosa amb un text; bafarada; posar una crida; globus de text; indicar alguna cosa en un plànol"
 
 #: app/ui/main_window.py
 msgid "Texto copiado. Pégalo donde quieras con Ctrl+V."
@@ -13848,6 +14012,10 @@ msgstr "Un apartat nou que porta a on estàs llegint; si selecciones abans un t�
 msgid "Un botón pequeño para quien quiera ayudar al proyecto. Sigue en Menú → Ayuda aunque lo quites de aquí"
 msgstr "Un botó petit per a qui vulgui ajudar el projecte. Continua a Menú → Ajuda encara que el treguis d'aquí"
 
+#: app/ui/main_window.py
+msgid "Un clic en cada esquina y doble clic en la última (Esc: dejarlo)."
+msgstr "Un clic a cada cantonada i doble clic a l'última (Esc: deixar-ho)."
+
 #: app/ui/help_topics.py
 msgid "Un clic en el enlace abre la web en el navegador, va a la página, o abre el otro documento al lado, en ese sitio."
 msgstr "Un clic a l'enllaç obre la web al navegador, va a la pàgina, o obre l'altre document al costat, en aquell lloc."
@@ -13933,6 +14101,11 @@ msgstr "Una mica separades"
 #: app/ui/pdf_view.py
 msgid "un porcentaje, por ejemplo {example}"
 msgstr "un percentatge, per exemple {example}"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Un texto en un recuadro, con una flecha que señala lo que comenta"
+msgstr "Un text en un requadre, amb una fletxa que assenyala el que comenta"
 
 #: app/ui/form_bar.py
 msgid "Una caja para escribir"
