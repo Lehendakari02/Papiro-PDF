@@ -81,6 +81,7 @@ from app.core import (
     export,
     extract_images,
     file_work,
+    form_data,
     i18n,
     mail,
     many_files,
@@ -207,6 +208,7 @@ from app.ui.features import (
     Mode,
     translate,
 )
+from app.ui.form_data_work import FormDataWork
 from app.ui.help_window import HelpWindow, TipBanner
 from app.ui.key_names import KeyCommand, key_hint
 from app.ui.library_window import LibraryWindow
@@ -504,6 +506,7 @@ class MainWindow(QMainWindow):
         self._build_tool_keys()
         self._build_mode_bar()
         self._build_tool_bars()
+        self.form_work = FormDataWork(self)  # emptying a form, and its data (V.10)
         self._build_menus()
         self.welcome = self._build_welcome()
         # Every open document is a page of this stack, with a tab above it.
@@ -831,6 +834,9 @@ class MainWindow(QMainWindow):
             "add_image": lambda: self.add_image(),
             "link": self.link_selection,
             "fill_form": self.fill_form,
+            "clear_form": lambda: self.form_work.clear(),
+            "export_form": lambda: self.form_work.export(),
+            "import_form": lambda: self.form_work.bring(),
             "my_data": self.show_my_data,
             "my_data_edit": self.edit_my_data,
             "fill_series": lambda: self.fill_in_series(),
@@ -4528,6 +4534,8 @@ class MainWindow(QMainWindow):
         edit_menu.addAction(self.select_all_action)
         edit_menu.addSeparator()
         edit_menu.addAction(self.feature_actions["find_data"])
+        form_menu = edit_menu.addMenu(self.tr("&Formulario"))
+        self.form_work.add_to_menu(form_menu)
 
         view_menu = self.menuBar().addMenu(self.tr("&Ver"))
         self.mode_actions: dict[Mode, QAction] = {}
@@ -6974,6 +6982,8 @@ class MainWindow(QMainWindow):
         )
         view.edit_failed.connect(self._edit_failed)
         view.form_found.connect(lambda p=page: self._form_found(p))
+        view.form_read.connect(lambda found, v=view: self.form_work.form_read(v, found))
+        view.form_menu_wanted.connect(self.form_work.add_to_menu)
         view.my_data_items = self._my_data_items
         view.note_author = str(self.settings.get(AUTHOR_SETTING, "") or "")
         view.author_chosen.connect(self._author_chosen)
@@ -7023,6 +7033,8 @@ class MainWindow(QMainWindow):
             self.document_tabs.setCurrentIndex(already)  # it is open: go to its tab
             self.pdf_view.setFocus()
             return True
+        if Path(path).suffix.lower() in (form_data.FDF, form_data.XFDF):
+            return self.form_work.open_data(path)
         if other_formats.is_empty(path):
             self._show_problem(
                 self.tr("El archivo está vacío"),
@@ -9679,7 +9691,7 @@ class MainWindow(QMainWindow):
     @staticmethod
     def _dropped_pdfs(event) -> list[str]:
         """The files dropped that the program opens: PDF, Word, e-books…"""
-        endings = other_formats.open_suffixes()
+        endings = (*other_formats.open_suffixes(), form_data.FDF, form_data.XFDF)
         return [
             url.toLocalFile()
             for url in event.mimeData().urls()

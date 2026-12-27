@@ -202,6 +202,21 @@ REQUESTS = {
     "my_data": QT_TRANSLATE_NOOP(
         "Everyday", "poner mi nombre; poner mi dni; rellenar con mis datos; rellenar solo"
     ),
+    "clear_form": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "borrar lo rellenado; borrar lo escrito en el formulario; empezar de nuevo; "
+        "limpiar formulario; dejar en blanco; formulario en blanco; quitar lo rellenado",
+    ),
+    "export_form": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "sacar datos del formulario; exportar datos; pasar formulario a excel; "
+        "guardar lo rellenado; copiar datos de un formulario; exportar fdf",
+    ),
+    "import_form": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "meter datos en el formulario; importar datos; rellenar desde un archivo; "
+        "rellenar con otro formulario; abrir fdf; abrir xfdf; importar fdf; importar xfdf",
+    ),
     "fill_series": QT_TRANSLATE_NOOP(
         "Everyday", "rellenar muchos pdf; rellenar desde excel; cartas a varios clientes"
     ),

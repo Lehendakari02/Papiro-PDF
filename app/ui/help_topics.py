@@ -867,8 +867,61 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         (
             "Con «Mis datos» rellenas tu nombre, DNI, dirección… de una vez.",
             "En facturas y formularios con sumas, los totales se calculan solos.",
+            "En una lista donde se pueden elegir varias opciones, cada clic pone o quita una.",
+            "La flecha del botón vacía el formulario, guarda aparte sus datos o trae los de "
+            "un archivo. También sale con el botón derecho sobre un campo.",
         ),
         "formulario campos casillas instancia solicitud",
+    ),
+    "clear_form": (
+        (
+            "En «Rellenar y firmar», en la flecha de «Rellenar campos», elige «Vaciar el "
+            "formulario» (también está en Editar → Formulario y con el botón derecho sobre "
+            "un campo).",
+            "Todos los campos quedan en blanco de una vez. Si te equivocas, Deshacer los recupera.",
+        ),
+        (
+            "Un campo que el propio formulario trae ya puesto, como el país, vuelve a ese valor.",
+            "No se tocan los campos que el formulario no deja cambiar ni lo escrito encima con "
+            "«Escribir».",
+            "Para no perder los datos, usa antes «Guardar los datos».",
+        ),
+        "vaciar limpiar borrar formulario campos blanco empezar otra vez",
+    ),
+    "export_form": (
+        (
+            "En la flecha de «Rellenar campos», elige «Guardar los datos».",
+            "Elige el tipo de archivo y dónde guardarlo. El documento no cambia.",
+        ),
+        (
+            "«Libro de Excel» es lo más cómodo: una fila con los nombres de los campos y otra "
+            "con lo que hay en cada uno. Los ceros de delante de un código postal no se "
+            "pierden, como pasa al abrir un CSV en Excel.",
+            "FDF y XFDF son los archivos de Acrobat para esto: elígelos si te los pide otro "
+            "programa o una oficina.",
+            "La misma tabla, con una fila más por cada persona, sirve para «Rellenar en serie».",
+            "Los campos de contraseña no se guardan nunca en el archivo.",
+        ),
+        "sacar exportar datos formulario excel csv fdf xfdf tabla copiar",
+    ),
+    "import_form": (
+        (
+            "Abre el formulario. En la flecha de «Rellenar campos», elige «Traer datos».",
+            "Elige el archivo: una tabla de Excel o CSV, un FDF o XFDF, u otro PDF con el "
+            "mismo formulario relleno.",
+            "Los campos que se llaman igual se rellenan de una vez; Deshacer lo quita. Si algún "
+            "dato no se puede poner, te dice cuál y por qué.",
+        ),
+        (
+            "Sirve para pasar tus datos de un impreso a su versión nueva, o para volver a "
+            "empezar desde una copia.",
+            "En una tabla, los nombres van en la primera fila (o en la primera columna) y no "
+            "importan las mayúsculas ni las tildes. Una celda vacía no borra lo que haya.",
+            "Si la tabla tiene varias filas, te pregunta cuál. Para un PDF por cada fila está "
+            "«Rellenar en serie».",
+            "Un archivo FDF o XFDF también se puede arrastrar sobre el formulario abierto.",
+        ),
+        "meter importar cargar datos formulario excel csv fdf xfdf rellenar otro pdf",
     ),
     "create_form": (
         (
@@ -2349,6 +2402,11 @@ TIPS: list[tuple[str, str]] = [
         "¿El mismo formulario para 20 clientes? «Rellenar en serie» saca un PDF por cada "
         "fila de tu tabla de Excel.",
         "fill_series",
+    ),
+    (
+        "¿Sale una versión nueva de un impreso que ya rellenaste? «Traer datos» copia lo que "
+        "escribiste en el PDF antiguo.",
+        "import_form",
     ),
     (
         "¿Una factura electrónica en PDF? «Adjuntos» te enseña el XML que lleva dentro y lo "

@@ -3446,7 +3446,7 @@ en voz alta, medir y pasar a PowerPoint estaban descartados: los aprobó el 27/1
 | V.7 | Dividir por tamaño máximo | Un PDF de 40 MB sale en partes de menos de 10 MB | ⬜ |
 | V.8 | Capas: verlas, ocultarlas e imprimir lo que se ve | En un plano apago la capa de electricidad | ⬜ |
 | V.9 | Anotar: globo con flecha, nube, polígono, línea de varios tramos y subrayado ondulado | Edge enseña cada una igual | ⬜ |
-| V.10 | Formularios: vaciarlos, y sacar o meter sus datos | Saco los datos de un formulario, lo vacío y los vuelvo a meter | ⬜ |
+| V.10 | Formularios: vaciarlos, y sacar o meter sus datos | Saco los datos de un formulario, lo vacío y los vuelvo a meter | ✅ en main; falta probarlo en el ordenador de Julen |
 | V.11 | Imagen como marca de agua, color de fondo y numeración seguida entre varios documentos | Tres PDF de un expediente salen numerados del 000001 en adelante | ⬜ |
 | V.12 | Imprimir una página grande en varias hojas (póster) | Un A2 sale en cuatro A4 con solape para pegarlas | ⬜ |
 | V.13 | Firmar con certificado y cerrar el documento a cambios | Los validadores dicen que no se permiten cambios | ⬜ |
@@ -3547,8 +3547,22 @@ Lo decidido de cada una:
   que se pide, y se imprime y se exporta lo que se ve.
 - **V.9**: anotaciones estándar (`FreeText` con `/CL`, `/BE` de nube, `Polygon`, `PolyLine`,
   `Squiggly`), que se mueven, se cambian por sus puntos y se vuelven a editar como las demás.
-- **V.10**: sacar y meter los datos en CSV y en los formatos estándar FDF/XFDF; vaciar se puede
-  deshacer.
+- **V.10** (hecho): «Vaciar el formulario», «Guardar los datos» y «Traer datos», en la flecha de
+  «Rellenar campos», en Editar → Formulario y con el botón derecho sobre un campo
+  (`core/form_data.py`, `ui/form_data_work.py`). Los datos salen a Excel, CSV, FDF o XFDF, y
+  vuelven de cualquiera de ellos o de otro PDF con el mismo formulario relleno. Excel va primero
+  porque un CSV abierto en Excel pierde los ceros de delante. La tabla es la misma que usa
+  «Rellenar en serie». Vaciar deja cada campo con el valor que trae el formulario (`/DV`, como
+  Acrobat) o en blanco. Las contraseñas y los campos ocultos no salen nunca al archivo.
+  Fallos que ya estaban, encontrados y arreglados aquí:
+  - Al elegir en una lista a la vista, la lista se quedaba en blanco y nunca se veía lo elegido →
+    el motor busca las opciones solo en la casilla (no en el campo de encima) y no marca las
+    elegidas → `forms.draw_list` la dibuja entera y con la marca, y se pueden elegir varias.
+  - Una casilla cuyo nombre interno lleva tilde («Sí», como en muchos impresos españoles) no se
+    marcaba o no se veía marcada → el motor da ese nombre unas veces leído y otras tal como está
+    escrito → `forms.raw_name` los compara siempre escritos igual.
+  - «Rellenar en serie» fallaba si el formulario tenía campos en más de una página → las casillas
+    de una página dejan de servir cuando se suelta la página → `forms.put_values` las guarda.
 - **V.11**: la numeración seguida entre documentos sirve para expedientes: principio, cifras,
   texto delante y detrás. Va en «Números de página y marca de agua» y en «Muchos archivos».
 - **V.12**: en Imprimir; con solape, marcas para cortar y vista previa del reparto.
