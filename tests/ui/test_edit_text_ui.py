@@ -469,12 +469,32 @@ def test_saving_while_writing_keeps_what_is_written(window, opened, wait_until):
     take(window, view, wait_until)
     assert not window.save_action.isEnabled()
     click(view, middle(view, 1))
-    assert window.save_action.isEnabled(), "Ctrl+S works before leaving the writer"
+    assert not window.save_action.isEnabled(), "nothing has been changed yet"
     write(view.note_panel, "Guardado sin salir.")
+    assert window.save_action.isEnabled(), "Ctrl+S works before leaving the writer"
     window.save_action.trigger()
     settle(view, wait_until)
     with pymupdf.open(path) as doc:
         assert "Guardado sin salir." in doc[0].get_text()
+    assert not window.save_action.isEnabled()
+
+
+@pytest.mark.parametrize("change", ["bold", "side", "place"])
+def test_a_new_look_or_place_can_be_saved_while_writing(window, opened, wait_until, change):
+    view, _path = opened
+    take(window, view, wait_until)
+    click(view, middle(view, 1))
+    editor = view.note_panel
+    assert not window.save_action.isEnabled()
+    if change == "bold":
+        editor.edit.selectAll()
+        editor.set_bold()
+    elif change == "side":
+        editor.set_side("right")
+    else:
+        editor.set_indent(12)
+    assert window.save_action.isEnabled(), "Ctrl+S must keep it, with the same words"
+    editor.cancel()
     assert not window.save_action.isEnabled()
 
 

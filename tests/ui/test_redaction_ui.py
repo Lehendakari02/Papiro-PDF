@@ -186,7 +186,10 @@ def test_covering_what_is_ticked_at_once(letter, window, wait_until):
     phones = panel.tree.topLevelItem(1)
     phones.setCheckState(0, Qt.CheckState.Unchecked)
     assert len(panel.ticked()) == 2
+    window.show()
+    panel.box.setFocus()
     panel.cover_button.click()
+    wait_until(view.hasFocus)  # Ctrl+Z is for the page
     settle(view, wait_until)
     wait_until(lambda: not panel._searching and not panel._covering)
     assert set(rows(panel)) == {PHONE, "doubts"}

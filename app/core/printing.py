@@ -6,6 +6,7 @@ be tested on its own.
 
 import math
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, replace
 from enum import Enum
 
@@ -19,11 +20,28 @@ class Scaling(Enum):
     """The value is what is stored in the settings file."""
 
     FIT = "ajustar"  # as big as the paper allows, whole page visible
+    SHRINK = "encoger"  # the size the document says, smaller only if it does not fit
     ACTUAL = "real"  # the size the document says, even if something is cut off
+    PERCENT = "porcentaje"  # so many per cent of that size
 
     @classmethod
     def from_setting(cls, value: object) -> "Scaling":
         return next((scaling for scaling in cls if scaling.value == value), cls.FIT)
+
+
+class PaperWay(Enum):
+    """How the paper goes. The value is what is stored in the settings file."""
+
+    AUTO = "automatica"  # as each page is
+    UPRIGHT = "vertical"
+    SIDEWAYS = "horizontal"
+
+    @classmethod
+    def from_setting(cls, value: object) -> "PaperWay":
+        return next((way for way in cls if way.value == value), cls.AUTO)
+
+
+MIN_PERCENT, MAX_PERCENT = 10, 400
 
 
 class PageRangeError(ValueError):
@@ -81,7 +99,12 @@ def is_landscape(width: float, height: float) -> bool:
 
 
 def placement(
-    page_width: float, page_height: float, area_width: float, area_height: float, scaling: Scaling
+    page_width: float,
+    page_height: float,
+    area_width: float,
+    area_height: float,
+    scaling: Scaling,
+    percent: float = 100,
 ) -> tuple[float, float, float, float]:
     """Where a page goes inside the printable area: (left, top, width, height).
 
@@ -91,8 +114,12 @@ def placement(
     if page_width <= 0 or page_height <= 0:
         return 0.0, 0.0, 0.0, 0.0
     factor = 1.0
-    if scaling is Scaling.FIT:
+    if scaling in (Scaling.FIT, Scaling.SHRINK):
         factor = min(area_width / page_width, area_height / page_height)
+        if scaling is Scaling.SHRINK:
+            factor = min(factor, 1.0)
+    elif scaling is Scaling.PERCENT:
+        factor = percent / 100
     width, height = page_width * factor, page_height * factor
     return (area_width - width) / 2, (area_height - height) / 2, width, height
 
@@ -211,6 +238,54 @@ def cells(
         for row in range(rows)
         for column in range(columns)
     ]
+
+
+@dataclass(frozen=True)
+class Layout:
+    """How the pages go on the paper, for whoever prints it and for whoever
+    shows it before (the same sums, so that they cannot differ)."""
+
+    per_sheet: int | str = 1
+    scaling: Scaling = Scaling.FIT
+    percent: float = 100
+    way: PaperWay = PaperWay.AUTO
+    frame: bool = False  # a thin line round each page, with several on a side
+
+    def sideways(self, page_width: float, page_height: float) -> bool:
+        """Whether the paper goes on its side for a page of this size."""
+        if self.per_sheet == BOOKLET:
+            return sheet_landscape(BOOKLET, page_width, page_height)  # the fold decides
+        if self.way is not PaperWay.AUTO:
+            return self.way is PaperWay.SIDEWAYS
+        return sheet_landscape(self.per_sheet, page_width, page_height)
+
+    def boxes(
+        self,
+        side: list[int | None],
+        size_of: Callable[[int], tuple[float, float]],
+        area_width: float,
+        area_height: float,
+    ) -> list[tuple[int, tuple[float, float, float, float]]]:
+        """Each page of a side of paper with its place in the printable area:
+        (left, top, width, height), in points."""
+        found = []
+        parts = cells(self.per_sheet, area_width, area_height)
+        for slot, page in enumerate(side[: len(parts)]):
+            if page is None:
+                continue  # a blank page of a booklet
+            box_left, box_top, box_width, box_height = parts[slot]
+            alone = self.per_sheet == 1
+            left, top, width, height = placement(
+                *size_of(page),
+                box_width,
+                box_height,
+                self.scaling if alone else Scaling.FIT,
+                self.percent,
+            )
+            if self.per_sheet == BOOKLET:  # against the fold, as in a bound book
+                left = box_width - width if slot == 0 else 0
+            found.append((page, (box_left + left, box_top + top, width, height)))
+        return found
 
 
 # ---- a poster: one page over several sheets (task V.12) ------------------------

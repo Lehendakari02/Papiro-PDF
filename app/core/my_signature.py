@@ -178,3 +178,23 @@ def size_of(png: bytes) -> tuple[int, int]:
     """Width and height of a saved picture, in pixels."""
     pix = _open(png)
     return pix.width, pix.height
+
+
+DATE_SIZE = 10.0  # points, under a signature as wide as it is put at first
+
+
+def with_date(png: bytes, date: str, width: float) -> bytes:
+    """The signature with the date under it, in one picture: they move, grow
+    and go away together. ``width``: how wide it is put, in points."""
+    import pymupdf
+
+    wide, high = size_of(png)
+    zoom = wide / width
+    signed = high / zoom
+    with pymupdf.open() as doc:
+        page = doc.new_page(width=width, height=signed + DATE_SIZE * 1.5)
+        page.insert_image(pymupdf.Rect(0, 0, width, signed), stream=png)
+        under = (0, signed + DATE_SIZE * 1.2)
+        page.insert_text(under, date, fontsize=DATE_SIZE, color=(0.1, 0.1, 0.1))
+        sharp = max(zoom, 4.0)  # a small signature still has a date that can be read
+        return page.get_pixmap(matrix=pymupdf.Matrix(sharp, sharp), alpha=True).tobytes("png")

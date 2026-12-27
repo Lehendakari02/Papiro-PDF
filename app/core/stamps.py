@@ -1,11 +1,11 @@
 """Quick marks and stamps for documents without fields: ✓, ✗, ●, today's date,
-"Recibido" with its date, time and entry number, stamps with words of one's
-own and stamps made of a picture (a company seal, a logo).
+"Recibido" with its date, time and entry number, stamps with words («PAGADO»,
+or one's own) and stamps made of a picture (a company seal, a logo).
 
 The marks are drawn (standard ink annotations), not letters, so they look the
-same in every reader whatever fonts it has. The date and the stamps with words
-are texts (standard free text annotations). «Recibido» and the stamps of a
-picture are pictures (standard stamp annotations with an image, like one's
+same in every reader whatever fonts it has. The date is a text (a standard free
+text annotation). «Recibido», the stamps with words and the ones of a picture
+are pictures (standard stamp annotations with an image, like one's
 signature), so each one is a single piece that moves and resizes whole. Each
 one is an order like any other drawing or text: moved, undone and saved in
 the same way.
@@ -42,6 +42,14 @@ OWN_SETTING = "sellos/propios"
 SIZE_SETTING = "sellos/tamano"
 MARK_COLOR: Color = (0.1, 0.1, 0.1)
 STAMP_COLOR: Color = (0.75, 0.1, 0.1)  # the red of a rubber stamp
+RED, BLUE, GREEN, BLACK = "rojo", "azul", "verde", "negro"
+COLORS: dict[str, Color] = {
+    RED: STAMP_COLOR,
+    BLUE: (0.1, 0.2, 0.65),
+    GREEN: (0.05, 0.45, 0.2),
+    BLACK: MARK_COLOR,
+}
+MOST_LINES = 4  # of the words of a stamp
 DEFAULT_SIZE = 12.0  # points: about the size of a box of a form
 SIZES = (9.0, 12.0, 16.0, 22.0)
 MOST_OWN = 12
@@ -60,6 +68,8 @@ class Stamp:
     kind: str
     words: str = ""  # for OWN, PICTURE (its name) and RECEIVED (as it is called)
     picture: bytes = b""  # for PICTURE: the PNG it puts
+    color: str = RED  # for OWN: one of COLORS
+    dated: bool = False  # for OWN: today's date goes under the words
 
     def text(self, today: date | None = None) -> str:
         """The words it puts ("" for a mark)."""
@@ -68,6 +78,14 @@ class Stamp:
         if self.kind in (RECEIVED, OWN):
             return self.words
         return ""
+
+    @property
+    def name(self) -> str:
+        """What it is called in a menu."""
+        return " ".join(self.words.split())
+
+    def to_setting(self) -> dict:
+        return {"texto": self.words, "color": self.color, "fecha": self.dated}
 
 
 def _circle(cx: float, cy: float, radius: float, steps: int = 24):
@@ -108,27 +126,40 @@ def mark_order(kind: str, page: int, x: float, y: float, size: float = DEFAULT_S
     return drawing.new_ink(page, strokes, MARK_COLOR, width)
 
 
-def own_stamps(stored) -> list[str]:
-    """The stamps of one's own kept in the settings, cleaned."""
-    found: list[str] = []
-    for words in stored if isinstance(stored, list) else ():
-        if isinstance(words, str) and words.strip() and words.strip() not in found:
-            found.append(words.strip())
+def own_stamp(words: str, color: str = RED, dated: bool = False) -> Stamp:
+    """A stamp with words, its lines cleaned (no words: ``Stamp.words`` is "")."""
+    lines = [" ".join(line.split())[:60] for line in words.splitlines()]
+    kept = [line for line in lines if line][:MOST_LINES]
+    return Stamp(OWN, "\n".join(kept), color=color if color in COLORS else RED, dated=dated)
+
+
+def own_stamps(stored) -> list[Stamp]:
+    """The stamps of one's own kept in the settings, cleaned. Until 1.4.0 each
+    one was only its words."""
+    found: list[Stamp] = []
+    for item in stored if isinstance(stored, list) else ():
+        if isinstance(item, str):
+            stamp = own_stamp(item)
+        elif isinstance(item, dict) and isinstance(item.get("texto"), str):
+            stamp = own_stamp(item["texto"], item.get("color"), item.get("fecha") is True)
+        else:
+            continue
+        if stamp.words and stamp not in found:
+            found.append(stamp)
     return found[:MOST_OWN]
 
 
+def own_picture(stamp: Stamp, today: date | None = None) -> tuple[bytes, str]:
+    """The picture of a stamp with words, as a rubber stamp, and what it says."""
+    lines = stamp.words.splitlines()
+    if stamp.dated:
+        lines.append((today or date.today()).strftime("%d/%m/%Y"))
+    return received_picture(lines, 0, COLORS.get(stamp.color, STAMP_COLOR)), " ".join(lines)
+
+
 def text_look(stamp: Stamp, size: float = DEFAULT_SIZE) -> dict:
-    """How the words of a stamp are written: the date like handwriting in
-    black; a stamp in red, bold."""
-    if stamp.kind == TODAY:
-        return {
-            "font": notes.SANS,
-            "size": size,
-            "color": MARK_COLOR,
-            "bold": False,
-            "italic": False,
-        }
-    return {"font": notes.SANS, "size": size, "color": STAMP_COLOR, "bold": True, "italic": False}
+    """How the words of a stamp are written: the date, like handwriting in black."""
+    return {"font": notes.SANS, "size": size, "color": MARK_COLOR, "bold": False, "italic": False}
 
 
 def stamp_width(text: str, size: float, bold: bool = False) -> float:
@@ -142,6 +173,26 @@ def stamp_width(text: str, size: float, bold: bool = False) -> float:
 def scale(size: float) -> float:
     """How much bigger than at the normal size a stamp of ``size`` is."""
     return size / DEFAULT_SIZE
+
+
+def quick_picture(stamp: Stamp, size: float = DEFAULT_SIZE) -> tuple[bytes, float]:
+    """How a mark or the date will look, to show it under the mouse before
+    the click: a picture and its width in points."""
+    import pymupdf
+
+    text = stamp.text()
+    side = size * 1.6
+    wide = stamp_width(text, size) if text else side
+    with pymupdf.open() as doc:
+        page = doc.new_page(width=wide, height=side)
+        if text:
+            page.insert_text((0, side / 2 + 0.35 * size), text, fontsize=size, color=MARK_COLOR)
+        else:
+            order = mark_order(stamp.kind, 0, side / 2, side / 2, size)
+            for stroke in order.strokes:
+                page.draw_polyline(stroke, color=MARK_COLOR, width=order.width, lineCap=1)
+        zoom = pymupdf.Matrix(RECEIVED_ZOOM, RECEIVED_ZOOM)
+        return page.get_pixmap(matrix=zoom, alpha=True).tobytes("png"), wide
 
 
 # ---- stamps made of a picture: a company seal, a logo ---------------------------
@@ -309,7 +360,7 @@ RECEIVED_ZOOM = 8.0  # pixels for each point: sharp when printed
 
 
 def received_picture(lines: list[str], title_at: int = 0, color: Color = STAMP_COLOR) -> bytes:
-    """The picture of «Recibido» as a rubber stamp, at the normal size: a
+    """The picture of «Recibido», or of other words, as a rubber stamp, at the normal size: a
     frame with its lines centred in it (line ``title_at`` bigger and bold,
     the heading over it bold). The words are drawn with the PDF's own sans
     serif, so it looks the same everywhere. Its width in points is the

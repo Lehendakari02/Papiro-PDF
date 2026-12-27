@@ -102,6 +102,11 @@ class Table:
     columns: tuple[str, ...]
     rows: tuple[tuple[str, ...], ...]  # each as long as ``columns``
     name: str = ""  # of the file
+    numbers: tuple[int, ...] = ()  # of each row in the table, as Excel counts them
+
+    def number(self, row: int) -> int:
+        """The number a row has in the table (the names of the columns are row 1)."""
+        return self.numbers[row] if row < len(self.numbers) else row + 2
 
     def column(self, name: str) -> int | None:
         wanted = key(name)
@@ -145,10 +150,11 @@ def parse_table(text: str, name: str = "") -> Table:
 
 def _table(rows: list[list[str]], name: str) -> Table:
     """A table from its rows of text; the first has the names of the columns."""
-    rows = [row for row in rows if any(row)]
-    if not rows:
+    counted = [(number, row) for number, row in enumerate(rows, 1) if any(row)]
+    if not counted:
         raise TableError(EMPTY)
-    header, rows = rows[0], rows[1:]
+    header, rows = counted[0][1], [row for _number, row in counted[1:]]
+    numbers = tuple(number for number, _row in counted[1:])
     if not rows:
         raise TableError(NO_ROWS)
     if len(rows) > MAX_ROWS:
@@ -166,7 +172,7 @@ def _table(rows: list[list[str]], name: str) -> Table:
         seen.add(key(unique))
         columns.append(unique)
     full = tuple(tuple(row + [""] * (width - len(row))) for row in rows)
-    return Table(tuple(columns), full, name)
+    return Table(tuple(columns), full, name, numbers)
 
 
 def read_table(path: Path) -> Table:
@@ -207,24 +213,60 @@ def read_book(data, name: str = "") -> Table:
         # column XFD (a cell typed far away) would give 16,384 cells a row.
         sheet.reset_dimensions()
         rows: list[list[str]] = []
+        held = 0  # rows with something in them
         for cells in sheet.iter_rows():
             row = [cell_text(cell.value, getattr(cell, "number_format", "")) for cell in cells]
             while row and not row[-1]:
                 row.pop()
             rows.append(row)
-            if len(rows) > MAX_ROWS + 1 + 1000:  # a sheet with a million empty rows
-                rows = [r for r in rows if any(r)]
-                if len(rows) > MAX_ROWS + 1:
-                    raise TableError(f"{TOO_BIG}: more than {MAX_ROWS} rows")
+            held += any(row)
+            if held > MAX_ROWS + 1:
+                raise TableError(f"{TOO_BIG}: more than {MAX_ROWS} rows")
     finally:
         book.close()
     title = sheet.title if len(book.sheetnames) > 1 else ""
     return _table(rows, f"{name} ({title})" if title else name)
 
 
+_MONTHS = (
+    "enero",
+    "febrero",
+    "marzo",
+    "abril",
+    "mayo",
+    "junio",
+    "julio",
+    "agosto",
+    "septiembre",
+    "octubre",
+    "noviembre",
+    "diciembre",
+)
+
+
+def _day(value, shape: str) -> str:
+    """A date as its cell shows it: «31/12/2026», or «31 de diciembre de
+    2026» in a cell with the long date."""
+    if "mmmm" in shape.lower():
+        return f"{value.day} de {_MONTHS[value.month - 1]} de {value.year}"
+    return value.strftime("%d/%m/%Y")
+
+
+def _with_money(text: str, shape: str) -> str:
+    """The amount with the sign of money its cell shows, on its side."""
+    plain = re.sub(r"\[\$([^\-\]]*)[^\]]*\]", r"\1", shape.split(";")[0])
+    sign = re.search("[€£$]", plain)
+    if sign is None:
+        return text
+    digits = re.search(r"[0#]", plain)
+    if digits is not None and sign.start() < digits.start():
+        return f"-{sign.group(0)}{text[1:]}" if text.startswith("-") else sign.group(0) + text
+    return f"{text} {sign.group(0)}"
+
+
 def cell_text(value, shape: str = "") -> str:
-    """A value of a cell as Excel shows it in Spain: «1234,5», «21%»,
-    «31/12/2026», «Sí»."""
+    """A value of a cell as Excel shows it in Spain: «1234,5», «1.234,50 €»,
+    «21%», «31/12/2026», «Sí»."""
     import datetime
     from decimal import Decimal
 
@@ -234,10 +276,10 @@ def cell_text(value, shape: str = "") -> str:
         return "Sí" if value else "No"
     if isinstance(value, datetime.datetime):
         if value.time() == datetime.time(0):
-            return value.strftime("%d/%m/%Y")
+            return _day(value, shape or "")
         return value.strftime("%d/%m/%Y %H:%M")
     if isinstance(value, datetime.date):
-        return value.strftime("%d/%m/%Y")
+        return _day(value, shape or "")
     if isinstance(value, datetime.time):
         return value.strftime("%H:%M")
     if isinstance(value, int | float):
@@ -250,14 +292,17 @@ def cell_text(value, shape: str = "") -> str:
         if "%" in shape:
             value = value * 100
         decimals = re.search(r"0[.,](0+)", shape)
-        if decimals and not isinstance(value, int):
-            text = f"{Decimal(repr(value)):.{len(decimals.group(1))}f}"
+        grouped = "#,#" in shape  # «1.234»: with a dot every three digits
+        if decimals or grouped:
+            places = len(decimals.group(1)) if decimals else 0
+            text = f"{Decimal(repr(value)):{',' if grouped else ''}.{places}f}"
+            text = text.replace(",", " ")
         elif float(value).is_integer() and abs(value) < 1e15:
             text = str(int(value))
         else:
             text = f"{value:.12g}"
-        text = text.replace(".", ",")
-        return text + "%" if "%" in shape else text
+        text = text.replace(".", ",").replace(" ", ".")
+        return text + "%" if "%" in shape else _with_money(text, shape)
     return str(value).strip()
 
 
@@ -442,14 +487,23 @@ class Plan:
 
     def as_text(self, table: Table) -> str:
         data = asdict(self)
-        data["table"] = {"columns": list(table.columns), "rows": [list(r) for r in table.rows]}
+        data["table"] = {
+            "columns": list(table.columns),
+            "rows": [list(r) for r in table.rows],
+            "numbers": list(table.numbers),
+        }
         return json.dumps(data, ensure_ascii=False)
 
     @classmethod
     def from_text(cls, text: str) -> tuple["Plan", Table]:
         data = json.loads(text)
         stored = data.pop("table")
-        table = Table(tuple(stored["columns"]), tuple(tuple(row) for row in stored["rows"]), "")
+        table = Table(
+            tuple(stored["columns"]),
+            tuple(tuple(row) for row in stored["rows"]),
+            "",
+            tuple(stored["numbers"]),
+        )
         data["places"] = tuple(
             Place(**{**place, "choices": tuple(place["choices"])}) for place in data["places"]
         )
@@ -488,14 +542,14 @@ class Report:
 
 def file_names(table: Table, plan: Plan) -> list[str]:
     """The name of the copy of each row chosen: «Carta - Ana García.pdf»,
-    «Carta - fila 3.pdf» without a value; repeated ones get «(2)»."""
+    «Carta - fila 3.pdf» (its number in the table) without a value; repeated ones get «(2)»."""
     names: list[str] = []
     taken: set[str] = set()
     for index in _rows(table, plan):
         value = ""
         if 0 <= plan.name_column < len(table.columns):
             value = safe_name(table.rows[index][plan.name_column])
-        middle = value or f"fila {index + 1}"
+        middle = value or f"fila {table.number(index)}"
         name = f"{plan.stem} - {middle}.pdf" if plan.stem else f"{middle}.pdf"
         unique, number = name, 2
         while unique.lower() in taken:
@@ -510,6 +564,21 @@ def _rows(table: Table, plan: Plan) -> list[int]:
     if plan.rows is None:
         return list(range(len(table.rows)))
     return [row for row in plan.rows if 0 <= row < len(table.rows)]
+
+
+def chosen_rows(table: Table, text: str) -> tuple[int, ...] | None:
+    """The rows asked for as «2-10, 15», with the numbers Excel gives them;
+    None (all) for an empty text. Raises ``PageRangeError``."""
+    from app.core.printing import PageRangeError, parse_pages
+
+    if not text.strip():
+        return None
+    where = {table.number(row): row for row in range(len(table.rows))}
+    asked = parse_pages(text, max(where))
+    rows = tuple(where[number + 1] for number in asked if number + 1 in where)
+    if not rows:  # only the names of the columns, or empty rows
+        raise PageRangeError(PageRangeError.OUT_OF_RANGE, text.strip())
+    return rows
 
 
 def ticked(value: str, on: str = "") -> bool:
@@ -555,7 +624,7 @@ def fill(
         for done, (index, name) in enumerate(zip(rows, names, strict=True)):
             values = table.rows[index]
             label = values[plan.name_column] if 0 <= plan.name_column < len(values) else ""
-            label = label or f"fila {index + 1}"
+            label = label or f"fila {table.number(index)}"
             copy = pymupdf.open("pdf", base)
             try:
                 problems = _fill_one(copy, plan, values)

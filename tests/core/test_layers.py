@@ -5,6 +5,7 @@ import pytest
 
 from app.core import combine, layers, page_orders
 from app.core.commands import CommandError, command_from_dict
+from app.core.split_size import split_by_size
 
 
 def make_plan(path=None, choice=True):
@@ -126,3 +127,13 @@ def test_pages_put_in_another_document_bring_their_layers_and_undo_takes_them_aw
     order.undo(doc)
     assert doc.page_count == 1
     assert layers.listed(doc) == ()
+
+
+def test_the_parts_cut_by_size_come_out_as_they_are_seen(tmp_path):
+    """Audit V.18: they came out as the document opens."""
+    path = make_plan(tmp_path / "plano.pdf")
+    with pymupdf.open(path) as doc:
+        seen = ((key(doc, "Agua"), False), (key(doc, "Electricidad"), True))
+    parts = split_by_size(combine.Source(path, None, seen), 10_000_000, tmp_path, stem="x")
+    with pymupdf.open(parts.files[0]) as doc:
+        assert words(doc) == ["CABLES", "PARED"]

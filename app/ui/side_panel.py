@@ -2,9 +2,20 @@
 and the list of what was put on it."""
 
 from enum import Enum
+from pathlib import Path
 
-from PySide6.QtCore import QEvent, QSize, Qt, QTimer, Signal
-from PySide6.QtGui import QColor, QIcon, QImage, QKeySequence, QPainter, QPen, QPixmap
+from PySide6.QtCore import QEvent, QPoint, QRect, QSize, Qt, QTimer, Signal
+from PySide6.QtGui import (
+    QColor,
+    QDrag,
+    QIcon,
+    QImage,
+    QKeySequence,
+    QPainter,
+    QPalette,
+    QPen,
+    QPixmap,
+)
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QButtonGroup,
@@ -24,7 +35,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from app.core import outline_orders, page_orders
+from app.core import other_formats, outline_orders, page_orders
 from app.core.outline import OutlineEntry
 from app.core.render_service import RenderedPage
 from app.ui import icons
@@ -36,6 +47,9 @@ from app.ui.pdf_view import PdfView
 
 THUMBNAIL_WIDTH = 132  # the box every small picture fits in
 THUMBNAIL_HEIGHT = 176
+DRAG_EDGE = 48  # near the edges, the list moves by itself while dragging
+DRAG_SCROLL_MS = 16
+MAX_COLUMNS = 8  # «Ordenar» opens the panel so wide at most
 CELL = QSize(THUMBNAIL_WIDTH + 28, THUMBNAIL_HEIGHT + 36)
 PICTURES_AHEAD = 12  # drawn before they are scrolled into sight
 PICTURES_BEHIND = 6
@@ -70,6 +84,7 @@ class ThumbnailList(QListWidget):
     duplicate_wanted = Signal(object)  # a copy of those pages after them
     copy_wanted = Signal(object)  # keep a copy of those pages to paste them
     paste_wanted = Signal(int)  # put the pages copied at that place
+    files_dropped = Signal(object, int)  # files of the computer to insert, and where
 
     def __init__(self, view: PdfView, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -84,9 +99,13 @@ class ThumbnailList(QListWidget):
         self.setSelectionMode(QListView.SelectionMode.ExtendedSelection)
         self.setDragEnabled(True)
         self.setAcceptDrops(True)
-        self.setDropIndicatorShown(True)
+        self.setDropIndicatorShown(False)  # ``landing_line`` says it better
         self.setDragDropMode(QListView.DragDropMode.InternalMove)
         self.setDefaultDropAction(Qt.DropAction.MoveAction)
+        # ``setMovement(Static)`` closes the door to whatever is dragged over
+        # the list, and it is the inside of the list who gets it.
+        self.viewport().setAcceptDrops(True)
+        self.setAutoScroll(False)  # done here: ``_scroll_dragging``
         self.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.customContextMenuRequested.connect(self._menu)
         self.setUniformItemSizes(True)
@@ -99,6 +118,11 @@ class ThumbnailList(QListWidget):
         self._picked_after: list[int] = []  # picked again once the list is made again
         self.can_paste = lambda: False  # whether there are pages copied (the window says)
         self._blank: dict[tuple[int, int], QIcon] = {}
+        self._landing: int | None = None  # where what is being dragged would go
+        self._dragged_at = QPoint()
+        self._scrolling = QTimer(self)
+        self._scrolling.setInterval(DRAG_SCROLL_MS)
+        self._scrolling.timeout.connect(self._scroll_dragging)
         self._pause = QTimer(self)
         self._pause.setSingleShot(True)
         self._pause.setInterval(REQUEST_PAUSE_MS)
@@ -189,21 +213,166 @@ class ThumbnailList(QListWidget):
             if 0 <= page < self.count():
                 self.item(page).setSelected(True)
 
+    def width_for_all(self) -> int:
+        """How wide the panel would have to be to see every page without
+        scrolling, or a good number of them."""
+        rows = max(1, self.viewport().height() // CELL.height())
+        columns = min(MAX_COLUMNS, max(1, -(-self.count() // rows)))
+        return columns * CELL.width() + 40  # the scroll bar and the margins
+
+    def _columns(self) -> int:
+        return max(1, self.viewport().width() // CELL.width())
+
     def drop_place(self, position) -> int:
         """Before which page the pages dropped at that point go (the number
-        of pages: at the end)."""
-        index = self.indexAt(position)
-        if not index.isValid():
-            return self.count()
-        box = self.visualRect(index)
-        return index.row() + (1 if position.x() > box.center().x() else 0)
+        of pages: at the end). In one column, the upper or the lower half of a
+        page decides; in several, its left or its right."""
+        if not self.count():
+            return 0
+        columns = self._columns()
+        first = self.visualItemRect(self.item(0))
+        row = (position.y() - first.top()) // CELL.height()
+        if row < 0:
+            return 0
+        if columns == 1:
+            below = (position.y() - first.top()) % CELL.height() > CELL.height() / 2
+            return min(self.count(), row + below)
+        column = min(columns - 1, max(0, (position.x() - first.left()) // CELL.width()))
+        after = position.x() - first.left() - column * CELL.width() > CELL.width() / 2
+        return min(self.count(), row * columns + column + after)
+
+    def landing_line(self, place: int) -> QRect:
+        """The bar that says where the pages would go."""
+        thick = 4
+        columns = self._columns()
+        before = place == 0 or (place < self.count() and place % columns != 0)
+        # At the end of a row the bar goes after its last page, unless the
+        # pointer is already on the next row.
+        if not before and place < self.count():
+            box = self.visualItemRect(self.item(place))
+            before = columns > 1 and box.top() <= self._dragged_at.y()
+        box = self.visualItemRect(self.item(place if before else place - 1))
+        if columns == 1:
+            y = box.top() if before else box.bottom()
+            return QRect(box.left() + 6, max(0, y - thick // 2), box.width() - 12, thick)
+        x = box.left() if before else box.right()
+        return QRect(max(0, x - thick // 2), box.top() + 4, thick, box.height() - 12)
+
+    @staticmethod
+    def _files(event) -> list[Path]:
+        endings = tuple(other_formats.open_suffixes())
+        return [
+            Path(url.toLocalFile())
+            for url in event.mimeData().urls()
+            if url.isLocalFile() and url.toLocalFile().lower().endswith(endings)
+        ]
+
+    def startDrag(self, _actions) -> None:  # noqa: N802
+        """A small see-through picture, so that where it lands is seen."""
+        pages = self.picked_pages()
+        if not pages:
+            return
+        drag = QDrag(self)
+        drag.setMimeData(self.model().mimeData(self.selectedIndexes()))
+        picture = self._dragged_picture(pages)
+        drag.setPixmap(picture)
+        drag.setHotSpot(QPoint(-10, -10))
+        drag.exec(Qt.DropAction.MoveAction)
+        self._dragging_over(None)
+
+    def _dragged_picture(self, pages: list[int]) -> QPixmap:
+        ratio = self.devicePixelRatioF()
+        size = QSize(THUMBNAIL_WIDTH // 2, THUMBNAIL_HEIGHT // 2)
+        picture = QPixmap(size * ratio)
+        picture.setDevicePixelRatio(ratio)
+        picture.fill(Qt.GlobalColor.transparent)
+        painter = QPainter(picture)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        painter.setOpacity(0.8)
+        self.item(pages[0]).icon().paint(painter, QRect(QPoint(0, 0), size))
+        painter.setOpacity(1.0)
+        if len(pages) > 1:  # how many go
+            colors = self.palette()
+            badge = QRect(0, 0, 14 + 8 * len(str(len(pages))), 20)
+            painter.setPen(Qt.PenStyle.NoPen)
+            painter.setBrush(colors.color(QPalette.ColorRole.Highlight))
+            painter.drawRoundedRect(badge, 10, 10)
+            painter.setPen(colors.color(QPalette.ColorRole.HighlightedText))
+            painter.drawText(badge, Qt.AlignmentFlag.AlignCenter, str(len(pages)))
+        painter.end()
+        return picture
+
+    def dragEnterEvent(self, event) -> None:  # noqa: N802
+        if event.source() is self or (self.count() and self._files(event)):
+            event.acceptProposedAction()
+            self._dragging_over(event.position().toPoint())
+        else:
+            event.ignore()  # the window opens it
+
+    def dragMoveEvent(self, event) -> None:  # noqa: N802
+        if self._landing is None:
+            event.ignore()
+            return
+        event.acceptProposedAction()
+        self._dragging_over(event.position().toPoint())
+
+    def dragLeaveEvent(self, _event) -> None:  # noqa: N802
+        self._dragging_over(None)
+
+    def _dragging_over(self, position: QPoint | None) -> None:
+        """Show where it would land, and move the list near its edges."""
+        if position is None:
+            self._landing = None
+            self._scrolling.stop()
+        else:
+            self._dragged_at = position
+            self._landing = self.drop_place(position)
+            if self._drag_speed():
+                if not self._scrolling.isActive():
+                    self._scrolling.start()
+            else:
+                self._scrolling.stop()
+        self.viewport().update()
+
+    def _drag_speed(self) -> int:
+        """How far to move the list each time: more the nearer the edge."""
+        y, height = self._dragged_at.y(), self.viewport().height()
+        edge = min(DRAG_EDGE, height // 4)
+        if y < edge:
+            return -max(2, (edge - y) // 2)
+        if y > height - edge:
+            return max(2, (y - height + edge) // 2)
+        return 0
+
+    def _scroll_dragging(self) -> None:
+        bar = self.verticalScrollBar()
+        bar.setValue(bar.value() + self._drag_speed())
+        self._landing = self.drop_place(self._dragged_at)
+        self.viewport().update()
+
+    def paintEvent(self, event) -> None:  # noqa: N802
+        super().paintEvent(event)
+        if self._landing is None or not self.count():
+            return
+        painter = QPainter(self.viewport())
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        painter.setPen(Qt.PenStyle.NoPen)
+        painter.setBrush(self.palette().color(QPalette.ColorRole.Highlight))
+        painter.drawRoundedRect(self.landing_line(self._landing), 2, 2)
 
     def dropEvent(self, event) -> None:  # noqa: N802
+        to = self.drop_place(event.position().toPoint())
+        self._dragging_over(None)
+        files = self._files(event) if event.source() is not self else []
+        if files:
+            event.acceptProposedAction()
+            # Once the other program is free: questions may come (a password).
+            QTimer.singleShot(0, lambda: self.files_dropped.emit(files, to))
+            return
         if event.source() is not self:
             event.ignore()
             return
         pages = self.picked_pages()
-        to = self.drop_place(event.position().toPoint())
         # The list is not changed here (Qt would move the items by itself):
         # the document is, and the list is made again from it.
         event.setDropAction(Qt.DropAction.IgnoreAction)

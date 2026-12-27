@@ -398,6 +398,9 @@ class DataPanel(QWidget):
     def covering(self) -> None:
         """What was asked is being done."""
         self._covering = len(self.ticked())
+        # On the page, so that Ctrl+Z brings back what was covered (and not the
+        # words typed in the box of this panel).
+        self.view.setFocus()
         self._say(self.tr("Tapando…"))
         self._update()
 

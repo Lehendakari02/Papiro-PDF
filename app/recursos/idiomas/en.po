@@ -35,6 +35,10 @@ msgid " decimales"
 msgstr " decimals"
 
 #: app/ui/organize_dialogs.py
+msgid " página"
+msgstr " page"
+
+#: app/ui/organize_dialogs.py
 msgid " páginas"
 msgstr " pages"
 
@@ -198,6 +202,10 @@ msgstr "&Close the documents to changes with this signature"
 msgid "&Cerrar pestaña"
 msgstr "&Close tab"
 
+#: app/ui/compare_window.py
+msgid "&Comparar"
+msgstr "&Compare"
+
 #: app/ui/scale_dialog.py
 msgid "&con"
 msgstr "&with"
@@ -263,6 +271,8 @@ msgid "&Escribir el correo"
 msgstr "&Write the email"
 
 #: app/ui/crop_dialog.py
+#: app/ui/organize_dialogs.py
+#: app/ui/pages_dialog.py
 #: app/ui/print_dialog.py
 msgid "&Estas páginas:"
 msgstr "&These pages:"
@@ -442,6 +452,10 @@ msgstr "&Required: it must be filled in"
 msgid "&Otra tecla…"
 msgstr "&Another key…"
 
+#: app/ui/compare_window.py
+msgid "&Otro archivo…"
+msgstr "&Another file…"
+
 #: app/ui/properties_dialog.py
 msgid "&Palabras clave:"
 msgstr "&Keywords:"
@@ -478,6 +492,10 @@ msgstr "Document &properties…"
 msgid "&Páginas"
 msgstr "&Pages"
 
+#: app/ui/organize_dialogs.py
+msgid "&Páginas del elegido:"
+msgstr "&Pages of the chosen one:"
+
 #: app/ui/print_dialog.py
 msgid "&Páginas por hoja:"
 msgstr "&Pages per sheet:"
@@ -506,6 +524,10 @@ msgstr "&Remove page"
 #: app/ui/keys_tab.py
 msgid "&Quitar teclas"
 msgstr "&Remove keys"
+
+#: app/ui/pages_dialog.py
+msgid "&Quitarlas después de este documento"
+msgstr "&Remove them from this document afterwards"
 
 #: app/ui/many_files_dialog.py
 msgid "&Qué hacer:"
@@ -596,6 +618,7 @@ msgid "&Toda la foto"
 msgstr "&The whole photo"
 
 #: app/ui/crop_dialog.py
+#: app/ui/pages_dialog.py
 #: app/ui/print_dialog.py
 msgid "&Todas ({0})"
 msgstr "&All ({0})"
@@ -603,10 +626,6 @@ msgstr "&All ({0})"
 #: app/ui/page_marks_dialog.py
 msgid "&Todas las páginas"
 msgstr "&All pages"
-
-#: app/ui/organize_dialogs.py
-msgid "&Todas las páginas ({0})"
-msgstr "&All pages ({0})"
 
 #: app/ui/organize_dialogs.py
 msgid "&Todas las que son más anchas que altas ({0})"
@@ -685,6 +704,7 @@ msgstr "(empty)"
 msgid "({0} de {1})"
 msgstr "({0} of {1})"
 
+#: app/core/batch_signing.py
 #: app/ui/main_window.py
 msgid "-firmado"
 msgstr "-signed"
@@ -730,6 +750,7 @@ msgid "1 minuto"
 msgstr "1 minute"
 
 #: app/ui/main_window.py
+#: app/ui/organize_dialogs.py
 msgid "1 página"
 msgstr "1 page"
 
@@ -798,6 +819,10 @@ msgstr "to"
 msgid "a al de del el la lo los las un una unos unas en con por para y o que mi mis tu tus su este esta ese esa como se me quiero puedo hacer pdf pdfs archivo documento"
 msgstr "a an the of in on to my your i me it its how do does can want with for and is this that make pdf pdfs file document"
 
+#: app/ui/page_marks_dialog.py
+msgid "A esa altura no hay sitio libre en todas. Prueba en otro lado de la hoja."
+msgstr "There is no free room at that height on every page. Try another place on the sheet."
+
 #: app/ui/field_dialog.py
 #: app/ui/margin_dialog.py
 #: app/ui/page_marks_dialog.py
@@ -809,8 +834,12 @@ msgid "A la derecha salen los DNI y NIE, teléfonos, correos, cuentas, tarjetas,
 msgstr "On the right you see the DNI and NIE numbers, phone numbers, emails, accounts, cards, Spanish Social Security numbers and company tax numbers of the document. Click one to see it on its page."
 
 #: app/ui/help_topics.py
-msgid "A la derecha ves cómo queda la primera página. Pulsa «Poner» y guarda."
-msgstr "On the right you see how the first page looks. Press “Put” and save."
+msgid "A la derecha se ve cómo va a salir cada hoja: pasa de una a otra con las flechas. La raya de puntos es hasta donde llega la impresora."
+msgstr "On the right you see how each sheet will come out: go from one to another with the arrows. The dotted line is as far as the printer reaches."
+
+#: app/ui/help_topics.py
+msgid "A la derecha ves cómo queda cada página. Si los números caen encima de algo escrito, te avisa y «Buscarles un sitio libre» lo arregla. Pulsa «Poner» y guarda."
+msgstr "On the right you see how each page will look. If the numbers fall on something written, it tells you and “Find them a free place” fixes it. Click “Put” and save."
 
 #: app/ui/field_dialog.py
 #: app/ui/margin_dialog.py
@@ -825,6 +854,10 @@ msgstr "On the left are your profiles: “Me” and the ones you add with “Add
 #: app/ui/help_topics.py
 msgid "A la izquierda sale la lista de resultados con la frase de cada uno: un clic te lleva a él."
 msgstr "On the left you get the list of results, each with its sentence: one click takes you to it."
+
+#: app/ui/compare_window.py
+msgid "A la izquierda, la nueva: «{0}». A la derecha, la anterior: «{1}»."
+msgstr "On the left, the new one: “{0}”. On the right, the earlier one: “{1}”."
 
 #: app/ui/margin_dialog.py
 msgid "A los dos lados"
@@ -1262,6 +1295,7 @@ msgid "Adobe Acrobat Reader es gratuito."
 msgstr "Adobe Acrobat Reader is free."
 
 #: app/ui/poster_box.py
+#: app/ui/print_dialog.py
 msgid "Agrandar o encoger"
 msgstr "Enlarge or shrink"
 
@@ -1491,6 +1525,10 @@ msgstr "High (300 dpi, for very small print)"
 msgid "Alta, para imprimir (300 ppp)"
 msgstr "High, for printing (300 dpi)"
 
+#: app/ui/organize_dialogs.py
+msgid "Alto"
+msgstr "Height"
+
 #: app/ui/color_menu.py
 #: app/ui/shape_tool.py
 msgid "Amarillo"
@@ -1499,6 +1537,10 @@ msgstr "Yellow"
 #: app/ui/page_marks_dialog.py
 msgid "Amarillo claro"
 msgstr "Light yellow"
+
+#: app/ui/organize_dialogs.py
+msgid "Ancho"
+msgstr "Width"
 
 #: app/ui/margin_dialog.py
 msgid "Ancho (8 cm)"
@@ -1551,10 +1593,6 @@ msgstr "Annotate:"
 msgid "Anterior"
 msgstr "Previous"
 
-#: app/ui/compare_window.py
-msgid "Anterior: «{0}»\nNueva: «{1}»"
-msgstr "Before: “{0}”\nNew: “{1}”"
-
 #: app/ui/steps_box.py
 msgid "Antes"
 msgstr "Earlier"
@@ -1563,9 +1601,9 @@ msgstr "Earlier"
 msgid "Antes de subir un formulario a una sede, «Preparar para enviar» lo deja fijo, limpio y del tamaño que piden."
 msgstr "Before uploading a form to a government website, “Prepare to send” makes it fixed, clean and the size they ask for."
 
-#: app/ui/help_topics.py
-msgid "Antes, elige las páginas en las miniaturas; si no, se extrae la que estás leyendo."
-msgstr "First, choose the pages in the thumbnails; if not, the one you are reading is extracted."
+#: app/ui/main_window.py
+msgid "ANULADO"
+msgstr "VOID"
 
 #: app/ui/help_topics.py
 msgid "anverso reverso escáner"
@@ -1605,6 +1643,10 @@ msgstr "Support"
 msgid "Apoyar el proyecto"
 msgstr "Support the project"
 
+#: app/ui/main_window.py
+msgid "APROBADO"
+msgstr "APPROVED"
+
 #: app/ui/search_panel.py
 msgid "Aproximada, para escaneados"
 msgstr "Approximate, for scanned documents"
@@ -1620,6 +1662,10 @@ msgstr "There is no text to read here: the pages are pictures (a scanned documen
 #: app/ui/sign_dialog.py
 msgid "Aquí se firma con un archivo de certificado (.p12 o .pfx). Si tu certificado está en Firefox o en Chrome, expórtalo desde allí como copia de seguridad. Para firmar con el DNIe u otra tarjeta, instala OpenSC (el paquete «opensc») y vuelve a abrir esta ventana."
 msgstr "Here you sign with a certificate file (.p12 or .pfx). If your certificate is in Firefox or Chrome, export it from there as a backup. To sign with the DNIe or another card, install OpenSC (the “opensc” package) and open this window again."
+
+#: app/ui/stamp_dialogs.py
+msgid "Aquí verás cómo queda."
+msgstr "You will see here how it looks."
 
 #: app/ui/attachments_dialog.py
 #: app/ui/main_window.py
@@ -1684,6 +1730,10 @@ msgstr "Files that go inside this PDF, such as the XML of an electronic invoice 
 msgid "Archivos {0} (*{0})"
 msgstr "{0} files (*{0})"
 
+#: app/ui/organize_dialogs.py
+msgid "Arrastra aquí los archivos o una carpeta, o añádelos con los botones."
+msgstr "Drag the files or a folder here, or add them with the buttons."
+
 #: app/ui/main_window.py
 msgid "Arrastra desde lo que señalas hasta donde irá el texto (Esc: dejarlo)."
 msgstr "Drag from what you point at to where the text will go (Esc: stop)."
@@ -1701,8 +1751,8 @@ msgid "Arrastra las esquinas hasta las de la hoja. Con el teclado: Tab elige la 
 msgstr "Drag the corners to those of the sheet. With the keyboard: Tab chooses the corner and the arrows move it (faster with Shift)."
 
 #: app/ui/main_window.py
-msgid "Arrastra las miniaturas para cambiar el orden (Ctrl o Mayús para coger varias). Clic derecho para girar o eliminar."
-msgstr "Drag the thumbnails to change the order (Ctrl or Shift to take several). Right-click to rotate or delete."
+msgid "Arrastra las miniaturas para cambiar el orden (Ctrl o Mayús para coger varias). También puedes soltar aquí otros PDF. Clic derecho para más."
+msgstr "Drag the thumbnails to change the order (Ctrl or Shift to pick several). You can also drop other PDFs here. Right-click for more."
 
 #: app/ui/help_topics.py
 msgid "Arrastra las páginas para cambiarlas de orden o quita las que sobren, y pulsa «Crear PDF»."
@@ -1737,8 +1787,8 @@ msgid "Arrastra un recuadro sobre lo que quieras copiar como imagen (Esc: dejarl
 msgstr "Drag a box over what you want to copy as an image (Esc: leave it)."
 
 #: app/ui/help_topics.py
-msgid "Arrastra una página (o varias, con Ctrl o Mayús) a otro sitio."
-msgstr "Drag a page (or several, with Ctrl or Shift) to another place."
+msgid "Arrastra una página (o varias, con Ctrl o Mayús) a otro sitio: una raya dice dónde van a quedar."
+msgstr "Drag a page (or several, with Ctrl or Shift) somewhere else: a line shows where they will land."
 
 #: app/ui/main_window.py
 msgid "Arrastra «{0}» desde la carpeta que se ha abierto hasta el correo nuevo."
@@ -1866,6 +1916,10 @@ msgstr "back mistake wrong"
 msgid "atrás quitar volver error"
 msgstr "back remove undo mistake"
 
+#: app/ui/print_dialog.py
+msgid "Automática (como es cada página)"
+msgstr "Automatic (as each page is)"
+
 #: app/ui/field_dialog.py
 msgid "Automático"
 msgstr "Automatic"
@@ -1923,6 +1977,7 @@ msgstr "Help: what the program can do and how"
 #: app/ui/page_marks_dialog.py
 #: app/ui/shape_tool.py
 #: app/ui/signature_dialog.py
+#: app/ui/stamp_dialogs.py
 #: app/ui/text_editor.py
 msgid "Azul"
 msgstr "Blue"
@@ -2141,6 +2196,10 @@ msgstr "Black and white"
 #: app/ui/data_panel.py
 msgid "Borra de verdad lo marcado y deja una caja negra. Deshacer lo recupera."
 msgstr "Really deletes what is ticked and leaves a black box. Undo brings it back."
+
+#: app/ui/main_window.py
+msgid "BORRADOR"
+msgstr "DRAFT"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -2403,6 +2462,10 @@ msgstr "Find and replace"
 msgid "Buscar y tapar datos"
 msgstr "Find and redact data"
 
+#: app/ui/page_marks_dialog.py
+msgid "Buscarles un sitio libre"
+msgstr "Find them a free place"
+
 #: app/ui/command_palette.py
 msgid "Buscarlo en la ayuda"
 msgstr "Look for it in the help"
@@ -2415,6 +2478,7 @@ msgstr "C&onvert and export"
 msgid "C&opiar su texto y sus imágenes"
 msgstr "Cop&ying its text and pictures"
 
+#: app/ui/crop_dialog.py
 #: app/ui/print_dialog.py
 msgid "C&uáles:"
 msgstr "W&hich:"
@@ -2436,8 +2500,8 @@ msgid "Cada campo tiene un nombre distinto"
 msgstr "Each field has a different name"
 
 #: app/ui/help_topics.py
-msgid "Cada documento queda como un apartado del índice."
-msgstr "Each document becomes a section of the contents."
+msgid "Cada documento queda como un apartado del índice, y los enlaces siguen funcionando."
+msgstr "Each document becomes a section of the outline, and links keep working."
 
 #: app/ui/help_topics.py
 msgid "Cada documento tiene su propio deshacer."
@@ -2471,6 +2535,10 @@ msgstr "Each point goes by itself to the nearest corner or line. Not while Ctrl 
 msgid "Cada página del PDF &empieza una página de Word"
 msgstr "&Each PDF page starts a Word page"
 
+#: app/ui/pages_dialog.py
+msgid "Cada página en su &propio documento"
+msgstr "Each page in its &own document"
+
 #: app/ui/organize_dialogs.py
 msgid "Cada página en una diapositiva, con sus textos, imágenes, tablas y dibujos sueltos, para cambiarlos o moverlos."
 msgstr "Each page on a slide, with its texts, pictures, tables and drawings separate, to change or move them."
@@ -2494,10 +2562,6 @@ msgstr "Each page gets bigger or smaller, without being distorted, and is centre
 #: app/ui/help_topics.py
 msgid "Cada párrafo se vuelve a escribir: si el texto nuevo es más largo, las líneas se acomodan. La letra es la del documento."
 msgstr "Each paragraph is written again: if the new text is longer, the lines adjust. The letters are the ones of the document."
-
-#: app/ui/series_dialog.py
-msgid "Cada sitio tiene ya su columna. Revísalo y pulsa «Crear»."
-msgstr "Each place already has its column. Check it and press “Create”."
 
 #: app/ui/organize_dialogs.py
 msgid "Cada tabla en una hoja, con sus números y fechas listos para sumar y ordenar."
@@ -2554,6 +2618,10 @@ msgstr "Changes the marked result and goes on to the next one (Enter)"
 #: app/ui/properties_dialog.py
 msgid "Cambia la descripción. El archivo cambia al guardar."
 msgstr "Change the description. The file changes when you save."
+
+#: app/ui/page_marks_dialog.py
+msgid "Cambia la distancia al borde a la más cercana donde no haya nada debajo"
+msgstr "Changes the distance to the edge to the nearest one with nothing underneath"
 
 #: app/ui/search_panel.py
 msgid "Cambia todos los sitios del documento. Deshacer los devuelve de una vez."
@@ -2742,6 +2810,7 @@ msgstr "Cancelled: nothing has been split."
 
 #: app/ui/batch_sign_dialog.py
 #: app/ui/clean_dialog.py
+#: app/ui/compare_window.py
 #: app/ui/conversation_panel.py
 #: app/ui/crop_dialog.py
 #: app/ui/keys_tab.py
@@ -2755,6 +2824,7 @@ msgstr "Cancelled: nothing has been split."
 #: app/ui/ocr_banner.py
 #: app/ui/organize_dialogs.py
 #: app/ui/page_marks_dialog.py
+#: app/ui/pages_dialog.py
 #: app/ui/password_dialog.py
 #: app/ui/prepare_dialog.py
 #: app/ui/print_dialog.py
@@ -2861,6 +2931,10 @@ msgstr "Folder for the images"
 msgid "Carpeta para las partes"
 msgstr "Folder for the parts"
 
+#: app/ui/main_window.py
+msgid "Carpeta para las páginas"
+msgstr "Folder for the pages"
+
 #: app/ui/series_dialog.py
 msgid "Carpeta para los PDF rellenos"
 msgstr "Folder for the filled-in PDFs"
@@ -2873,6 +2947,10 @@ msgstr "Folder:"
 #: app/ui/library_window.py
 msgid "Carpeta: {0}"
 msgstr "Folder: {0}"
+
+#: app/ui/printer_papers.py
+msgid "Carta"
+msgstr "Letter"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -3029,6 +3107,10 @@ msgstr "Click: go to it. Double click: give it a name"
 msgid "Co&lor:"
 msgstr "Co&lour:"
 
+#: app/ui/print_dialog.py
+msgid "Co&n un marco en cada página"
+msgstr "With a &frame on each page"
+
 #: app/ui/search_panel.py
 msgid "Coincidencia exacta"
 msgstr "Exact match"
@@ -3068,6 +3150,10 @@ msgstr "Paper colour: {0}"
 #: app/ui/color_menu.py
 msgid "Color {0}"
 msgstr "Colour {0}"
+
+#: app/ui/stamp_dialogs.py
+msgid "Color:"
+msgstr "Colour:"
 
 #: app/ui/series_dialog.py
 msgid "Columna de la tabla"
@@ -3132,6 +3218,10 @@ msgstr "As in Edge and Chrome: the arrows move you through the text of the page,
 msgid "Como en Edge: un documento que llevas un rato sin mirar deja de gastar memoria. La pestaña sigue ahí y al volver aparece en su página con todo lo hecho. Sirve si tienes muchos documentos abiertos."
 msgstr "As in Edge: a document you have not looked at for a while stops using memory. The tab stays there and, when you come back, it appears on its page with everything you did. Useful if you have many documents open."
 
+#: app/ui/compare_window.py
+msgid "Como estaba {0}"
+msgstr "As it was {0}"
+
 #: app/ui/versions_dialog.py
 msgid "Como estaba {0}  ·  {1}"
 msgstr "As it was {0}  ·  {1}"
@@ -3156,6 +3246,7 @@ msgstr "Comfort and settings"
 msgid "Comparando…"
 msgstr "Comparing…"
 
+#: app/ui/compare_window.py
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
@@ -3224,6 +3315,10 @@ msgstr "With &border"
 #: app/ui/library_window.py
 msgid "Con contraseña"
 msgstr "With a password"
+
+#: app/ui/organize_dialogs.py
+msgid "con contraseña"
+msgstr "with a password"
 
 #: app/ui/help_topics.py
 msgid "Con cualquier firma se nota si alguien cambia el documento. Al cerrarlo, además, queda dicho que no se permite ningún cambio: Papiro y los demás programas que comprueban firmas darán la tuya por no válida si alguien lo rellena, lo anota o lo firma después."
@@ -3305,9 +3400,17 @@ msgstr "Press F1 on a function of the list to see how it is used."
 msgid "Con Gmail u otro correo en el navegador, se abre un correo nuevo allí y la carpeta con el PDF marcado: arrástralo al correo."
 msgstr "With Gmail or another email in the browser, a new email opens there along with the folder with the PDF selected: drag it into the email."
 
+#: app/ui/pages_dialog.py
+msgid "Con la misma &contraseña que este documento"
+msgstr "With the same pass&word as this document"
+
 #: app/ui/print_dialog.py
 msgid "Con las &anotaciones (subrayados, notas y dibujos)"
 msgstr "With the &annotations (underlines, notes and drawings)"
+
+#: app/ui/help_topics.py
+msgid "Con las flechas ‹ › miras los datos de cada fila antes de crear nada. Para hacer solo algunas, escribe sus números en «Filas»: «2-10, 15»."
+msgstr "The arrows ‹ › show the data of each row before anything is created. To make only some, write their numbers in “Rows”: “2-10, 15”."
 
 #: app/ui/help_topics.py
 msgid "Con Mayús, al arrastrar va recto, y al tirar de una esquina no se deforma. Las flechas mueven poco a poco (con Mayús, más)."
@@ -3419,6 +3522,10 @@ msgid "Con «Portada aparte» (Menú → Ver) la primera página va sola, como l
 msgstr "With “Separate cover” (Menu → View) the first page goes alone, like the cover of a book, and even pages are on the left. Turn it off if the document has no cover."
 
 #: app/ui/help_topics.py
+msgid "Con «Quitarlas después de este documento» pasan de uno a otro. Deshacer las recupera."
+msgstr "With “Remove them from this document afterwards” they move from one to the other. Undo brings them back."
+
+#: app/ui/help_topics.py
 msgid "Con «Seleccionar», haz clic en un campo para moverlo, tira de una esquina para cambiar su tamaño, o pulsa Intro (o doble clic) para cambiar su nombre, sus opciones, si es obligatorio y demás."
 msgstr "With “Select”, click a field to move it, pull a corner to change its size, or press Enter (or double click) to change its name, its options, whether it is required and so on."
 
@@ -3426,9 +3533,17 @@ msgstr "With “Select”, click a field to move it, pull a corner to change its
 msgid "Con «Traducir cada página al pasar», al cambiar de página se traduce la nueva."
 msgstr "With “Translate each page as you go”, the new page is translated when you turn the page."
 
+#: app/ui/main_window.py
+msgid "CONFIDENCIAL"
+msgstr "CONFIDENTIAL"
+
 #: app/ui/command_palette.py
 msgid "configuración preferencias opciones idioma tema oscuro claro teclas atajos guardado tamaño letra"
 msgstr "settings preferences options configuration language theme dark light keys shortcuts saving size font"
+
+#: app/ui/main_window.py
+msgid "CONFORME"
+msgstr "AGREED"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -3519,6 +3634,10 @@ msgstr "Turn a PDF into a form that can be filled in: boxes to write in, check b
 #: app/ui/main_window.py
 msgid "Convirtiendo «{0}»…"
 msgstr "Converting “{0}”…"
+
+#: app/ui/main_window.py
+msgid "COPIA"
+msgstr "COPY"
 
 #: app/ui/command_palette.py
 msgid "copia antigua restaurar historial atrás"
@@ -3851,6 +3970,7 @@ msgstr "Reading cursor on: arrows to move, Shift to select"
 msgid "Cursor de lectura desactivado"
 msgstr "Reading cursor off"
 
+#: app/ui/crop_dialog.py
 #: app/ui/print_dialog.py
 msgid "Cuáles de ellas"
 msgstr "Which of them"
@@ -3912,8 +4032,8 @@ msgid "Cómo queda el sello"
 msgstr "How the stamp looks"
 
 #: app/ui/page_marks_dialog.py
-msgid "Cómo queda la primera página"
-msgstr "How the first page looks"
+msgid "Cómo queda la página"
+msgstr "How the page looks"
 
 #: app/ui/form_bar.py
 msgid "Cómo se crea un formulario (F1)"
@@ -3983,10 +4103,12 @@ msgstr "Data put in. Fields filled in: {0}. Ctrl+Z undoes it."
 msgid "dd/mm/aaaa"
 msgstr "dd/mm/yyyy"
 
+#: app/ui/organize_dialogs.py
 #: app/ui/poster_box.py
 msgid "de alto"
 msgstr "down"
 
+#: app/ui/organize_dialogs.py
 #: app/ui/poster_box.py
 msgid "de ancho  ×"
 msgstr "across  ×"
@@ -4026,6 +4148,10 @@ msgstr "Lined"
 msgid "De un libro de Excel se usa la primera hoja, con los datos como se ven en Excel (los resultados de las fórmulas, las fechas como 31/12/2026). Si tus datos están en otra hoja, muévela al principio. Un archivo antiguo (.xls) o de LibreOffice (.ods) se guarda antes como .xlsx o CSV."
 msgstr "From an Excel workbook the first sheet is used, with the data as seen in Excel (the results of formulas, dates as 31/12/2026). If your data is on another sheet, move it to the beginning. An old file (.xls) or a LibreOffice one (.ods) has to be saved first as .xlsx or CSV."
 
+#: app/ui/help_topics.py
+msgid "De un PDF puedes insertar solo algunas páginas: «Solo estas»."
+msgstr "From a PDF you can insert just some pages: “Only these”."
+
 #: app/ui/page_box.py
 msgid "de {0}"
 msgstr "of {0}"
@@ -4047,8 +4173,8 @@ msgid "Debajo de los pasos di cómo se hace cada uno: cuánto comprimir, qué n�
 msgstr "Below the steps, say how each one is done: how much to compress, which numbers to put…"
 
 #: app/ui/help_topics.py
-msgid "Debajo se pone la fecha de hoy (se puede quitar en el menú de Firmar)."
-msgstr "Today's date goes below (it can be removed in the Sign menu)."
+msgid "Debajo se pone la fecha de hoy, que se mueve con la firma (se puede quitar en el menú de Firmar)."
+msgstr "Today's date goes below it and moves with the signature (it can be turned off in the Sign menu)."
 
 #: app/ui/scale_dialog.py
 msgid "Decimales"
@@ -4085,6 +4211,10 @@ msgstr "Stop reading (Esc)"
 #: app/ui/read_aloud.py
 msgid "Dejar de leer en voz alta"
 msgstr "Stop reading aloud"
+
+#: app/ui/main_window.py
+msgid "Dejar de poner sellos"
+msgstr "Stop adding stamps"
 
 #: app/ui/main_window.py
 msgid "Dejar de ver dos documentos"
@@ -4521,6 +4651,10 @@ msgid "Documento (recomendado)"
 msgstr "Document (recommended)"
 
 #: app/ui/main_window.py
+msgid "Documento cerrado por su firma: este cambio la anularía. Guárdalo en una copia, o deshazlo con Ctrl+Z."
+msgstr "Document closed by its signature: this change would make it invalid. Save it in a copy, or undo it with Ctrl+Z."
+
+#: app/ui/main_window.py
 msgid "Documento como estaba al abrirlo. Rehacer (Ctrl+Y) devuelve los cambios."
 msgstr "Document as it was when opened. Redo (Ctrl+Y) brings the changes back."
 
@@ -4631,6 +4765,7 @@ msgstr "Documents to be signed"
 msgid "Documentos que se van a unir, en orden"
 msgstr "Documents to be joined, in order"
 
+#: app/ui/main_window.py
 #: app/ui/organize_dialogs.py
 msgid "Documentos y fotos ({0});;PDF (*.pdf);;Todos los archivos (*)"
 msgstr "Documents and photos ({0});;PDF (*.pdf);;All files (*)"
@@ -4770,6 +4905,18 @@ msgstr "Edit text"
 msgid "Editor de PDF gratuito y libre. Tus documentos no salen de tu ordenador: sin cuentas, sin anuncios y sin enviar datos."
 msgstr "Free and open-source PDF editor. Your documents do not leave your computer: no accounts, no ads and no data sent."
 
+#: app/ui/printer_papers.py
+msgid "Ejecutivo"
+msgstr "Executive"
+
+#: app/ui/series_dialog.py
+msgid "Ejemplo"
+msgstr "Example"
+
+#: app/ui/series_dialog.py
+msgid "Ejemplo: fila {0} de la tabla"
+msgstr "Example: row {0} of the table"
+
 #: app/ui/organize_dialogs.py
 msgid "El &texto, en un archivo de texto"
 msgstr "The &text, in a text file"
@@ -4781,6 +4928,14 @@ msgstr "The file is damaged or is not a PDF."
 #: app/ui/main_window.py
 msgid "El archivo está vacío"
 msgstr "The file is empty"
+
+#: app/ui/pages_dialog.py
+msgid "El archivo no cambia hasta que guardes, y Deshacer (Ctrl+Z) las recupera, incluso después de guardar."
+msgstr "The file does not change until you save, and Undo (Ctrl+Z) brings them back, even after saving."
+
+#: app/ui/help_topics.py
+msgid "El archivo no cambia hasta que guardes. Deshacer las recupera."
+msgstr "The file does not change until you save. Undo brings them back."
 
 #: app/ui/help_topics.py
 msgid "El archivo no cambia. Para girar las páginas de verdad, usa «Rotar» en el modo Organizar."
@@ -4983,6 +5138,10 @@ msgstr "The original, not closed, is not touched if you save the signed one as a
 msgid "El papel blanco se quita solo. Ponle un nombre y pulsa «Guardar»."
 msgstr "The white paper is removed by itself. Give it a name and press “Save”."
 
+#: app/ui/print_dialog.py
+msgid "El papel que hay puesto en la impresora. Aquí salen los que ella admite"
+msgstr "The paper loaded in the printer. These are the ones it accepts"
+
 #: app/ui/help_topics.py
 msgid "El PDF no cambia, y nada sale del ordenador."
 msgstr "The PDF does not change, and nothing leaves the computer."
@@ -5058,6 +5217,10 @@ msgstr "The poster measures {0} × {1} cm, at {2} % of its size."
 #: app/ui/print_dialog.py
 msgid "El póster saldría en demasiadas hojas: hazlo más pequeño."
 msgstr "The poster would take too many sheets: make it smaller."
+
+#: app/ui/print_dialog.py
+msgid "El que tenga la impresora"
+msgstr "Whatever the printer has"
 
 #: app/ui/main_window.py
 msgid "El resumen no puede ocupar el lugar del documento."
@@ -5181,6 +5344,10 @@ msgstr "Choose the photos of the documents"
 msgid "Elegir los archivos"
 msgstr "Choose the files"
 
+#: app/ui/main_window.py
+msgid "Elegir los documentos o las fotos que se insertan"
+msgstr "Choose the documents or photos to insert"
+
 #: app/ui/batch_sign_dialog.py
 msgid "Elegir los documentos que se van a firmar"
 msgstr "Choose the documents to be signed"
@@ -5188,10 +5355,6 @@ msgstr "Choose the documents to be signed"
 #: app/ui/organize_dialogs.py
 msgid "Elegir los documentos que se van a unir"
 msgstr "Choose the documents to be joined"
-
-#: app/ui/main_window.py
-msgid "Elegir los PDF o las imágenes que se insertan"
-msgstr "Choose the PDFs or images to insert"
 
 #: app/ui/shape_tool.py
 msgid "Elegir también lo que toca, como una tabla entera (doble clic)"
@@ -5285,8 +5448,8 @@ msgid "Elige el otro documento: se abrirá al lado."
 msgstr "Choose the other document: it will open beside."
 
 #: app/ui/help_topics.py
-msgid "Elige el papel (A4, A3, A5, Carta o Legal) y si cambian todas las páginas o solo la que lees, y pulsa «Cambiar»."
-msgstr "Choose the paper (A4, A3, A5, Letter or Legal) and whether all the pages change or only the one you are reading, and press “Change”."
+msgid "Elige el papel (A4, A3, A5, Carta, Legal u «Otro tamaño…», en centímetros) y qué páginas cambian, y pulsa «Cambiar»."
+msgstr "Choose the paper (A4, A3, A5, Letter, Legal or “Other size…”, in centimetres) and which pages change, and press “Change”."
 
 #: app/ui/help_topics.py
 msgid "Elige el PDF con las páginas nuevas."
@@ -5345,10 +5508,6 @@ msgid "Elige la versión anterior de «{0}»"
 msgstr "Choose the previous version of “{0}”"
 
 #: app/ui/help_topics.py
-msgid "Elige las páginas en las miniaturas (o la que lees) y pulsa «Eliminar páginas»."
-msgstr "Choose the pages in the thumbnails (or the one you are reading) and press “Delete pages”."
-
-#: app/ui/help_topics.py
 msgid "Elige las páginas en las miniaturas (o lee la que quieras) y pulsa «Duplicar páginas»: la copia queda justo detrás."
 msgstr "Choose the pages in the thumbnails (or read the one you want) and press “Duplicate pages”: the copy goes right after."
 
@@ -5357,8 +5516,8 @@ msgid "Elige las páginas en las miniaturas y pulsa «Copiar páginas» (o Ctrl+
 msgstr "Choose the pages in the thumbnails and press “Copy pages” (or Ctrl+C in the thumbnails)."
 
 #: app/ui/help_topics.py
-msgid "Elige las páginas: la que lees, todas o unas concretas."
-msgstr "Choose the pages: the one you are reading, all of them or some in particular."
+msgid "Elige las páginas: la que lees, todas o unas concretas; y, en un libro escaneado, solo las pares o las impares."
+msgstr "Choose the pages: the one you are reading, all of them or certain ones; and, in a scanned book, only the even or the odd ones."
 
 #: app/ui/main_window.py
 msgid "Elige otro nombre"
@@ -5393,8 +5552,8 @@ msgid "Elige si las copias van junto a cada original o todas en una carpeta, y p
 msgstr "Choose whether the copies go beside each original or all in one folder, and press “Start”."
 
 #: app/ui/help_topics.py
-msgid "Elige si se parten todas las hojas que son más anchas que altas o solo la que estás viendo."
-msgstr "Choose whether to split all the sheets wider than tall or only the one you are viewing."
+msgid "Elige si se parten todas las hojas que son más anchas que altas, solo la que estás viendo o las que escribas."
+msgstr "Choose whether to split every sheet that is wider than it is tall, only the one you are viewing or the ones you type."
 
 #: app/ui/main_window.py
 msgid "Elige texto de una sola línea."
@@ -5416,10 +5575,6 @@ msgstr "Choose a difference from the list: it is marked in both versions and bot
 msgid "Elige una foto o un escaneado del sello de tinta de tu empresa, o su logotipo. El papel blanco se quita solo y el sello queda guardado en este ordenador para ponerlo con un clic."
 msgstr "Choose a photo or a scan of your company's ink stamp, or its logo. The white paper is removed by itself and the stamp is kept on this computer to put it with one click."
 
-#: app/ui/steps_box.py
-msgid "Elige una lista ya hecha o añade los pasos"
-msgstr "Choose a ready-made list or add the steps"
-
 #: app/ui/many_files_dialog.py
 msgid "Elige una lista ya hecha o añade los pasos con «Añadir un paso»."
 msgstr "Choose a ready-made list or add the steps with “Add a step”."
@@ -5433,8 +5588,8 @@ msgid "Elige «Intercalar caras escaneadas» y pulsa «Ordenar»: quedan delante
 msgstr "Choose “Interleave scanned sides” and press “Arrange”: they end up front, back, front, back…"
 
 #: app/ui/help_topics.py
-msgid "Elige «Los márgenes blancos» para que quede solo lo impreso, con 6 mm de papel alrededor (cámbialo en «Dejar alrededor»; 0 lo deja pegado al texto), o pon cuántos milímetros quitar de cada lado (para el borde negro de un escaneo). La próxima vez recuerda lo que elegiste."
-msgstr "Choose “The white margins” so only what is printed is left, with 6 mm of paper around it (change it in “Leave around it”; 0 leaves it tight to the text), or say how many millimetres to remove from each side (for the black edge of a scan). Next time it remembers what you chose."
+msgid "Elige «Los márgenes blancos» para que quede solo lo impreso, con 6 mm de papel alrededor (cámbialo en «Dejar alrededor»; 0 lo deja pegado al texto)."
+msgstr "Choose “The white margins” to keep only what is printed, with 6 mm of paper around it (change it in “Leave around it”; 0 leaves it right against the text)."
 
 #: app/ui/help_topics.py
 msgid "Elige «Varias tareas seguidas» (en Archivo, o en Organizar, en «Convertir»)."
@@ -5445,12 +5600,14 @@ msgid "Elige «Varios archivos a la vez» (en Archivo, o en Organizar, en «Conv
 msgstr "Choose “Many files at once” (in File, or in Organize, under “Convert”)."
 
 #: app/ui/features.py
+#: app/ui/pages_dialog.py
 msgid "Eliminar"
 msgstr "Delete"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
+#: app/ui/pages_dialog.py
 msgid "Eliminar páginas"
 msgstr "Delete pages"
 
@@ -5624,6 +5781,10 @@ msgstr "In the list you see each file with its size and its description. Those a
 msgid "En la página {0}"
 msgstr "On page {0}"
 
+#: app/ui/page_marks_dialog.py
+msgid "En la página {0}, los números o textos caen encima de algo escrito."
+msgstr "On page {0}, the numbers or texts fall on something written."
+
 #: app/ui/help_topics.py
 msgid "En las facturas con campos, el total y el IVA se calculan solos al rellenar."
 msgstr "In invoices with fields, the total and the VAT are calculated by themselves when filling in."
@@ -5715,6 +5876,10 @@ msgstr "In a scanned document, recognising the text first (“Recognize text”)
 #: app/ui/help_topics.py
 msgid "En un escaneado, usa antes «Reconocer texto»."
 msgstr "In a scan, use “Recognize text” first."
+
+#: app/ui/crop_dialog.py
+msgid "En un libro escaneado, el margen cambia de lado de una página a otra"
+msgstr "In a scanned book, the margin changes sides from one page to the next"
 
 #: app/ui/help_topics.py
 msgid "En un Mac, abre tu archivo .p12 o .pfx con doble clic para guardar el certificado en el Llavero."
@@ -5836,6 +6001,10 @@ msgstr "In “Fill and Sign”, in the arrow of “Fill in fields”, choose “
 msgid "En «Tamaño del póster» di cuántas hojas quieres. También puede salir a su tamaño real, con el ancho en centímetros que escribas o agrandado."
 msgstr "In “Size of the poster” say how many sheets you want. It can also come out at its actual size, with the width in centimetres you type, or enlarged."
 
+#: app/ui/help_topics.py
+msgid "En «Tamaño» puedes ajustar la página al papel, encoger solo lo que no quepa, dejarla a su tamaño real o elegir el tanto por ciento."
+msgstr "In “Size” you can fit the page to the paper, shrink only what does not fit, leave it at its actual size or choose the percentage."
+
 #: app/ui/main_window.py
 msgid "En «{0}» has quitado algo hecho con otro programa que es demasiado grande para guardar una copia. Si guardas, Deshacer ya no podrá devolverlo (seguirá en Archivo → Versiones anteriores).\n\nSi no estás seguro, guarda una copia."
 msgstr "In “{0}” you have removed something made with another program that is too big to keep a copy of. If you save, Undo will no longer be able to bring it back (it will still be in File → Previous versions).\n\nIf you are not sure, save a copy."
@@ -5871,6 +6040,10 @@ msgstr "Above “RECEIVED”:"
 #: app/ui/help_topics.py
 msgid "Encima sale una barra pequeña: letra más grande o más pequeña (A+, A−), negrita (N), cursiva (I), resaltar (ab), subrayar (S), tachar (T) y colores."
 msgstr "A small bar appears above it: bigger or smaller letters (A+, A−), bold (N), italics (I), highlight (ab), underline (S), strikethrough (T) and colours."
+
+#: app/ui/print_dialog.py
+msgid "Encoger solo lo que no quepa"
+msgstr "Shrink only what does not fit"
 
 #: app/ui/data_panel.py
 msgid "Encontrados: {0}"
@@ -5947,6 +6120,7 @@ msgstr "Show a &tip about the program (one a day at most)"
 msgid "Entendido"
 msgstr "Got it"
 
+#: app/ui/crop_dialog.py
 #: app/ui/print_dialog.py
 msgid "Entre esas páginas no hay ninguna de las que pides."
 msgstr "Among those pages there are none of the ones you ask for."
@@ -6083,6 +6257,10 @@ msgstr "Those pages are not scanned: their text is the document's own."
 #: app/ui/main_window.py
 msgid "Esas páginas no llevan ninguna imagen dentro. Lo que se ve puede ser un dibujo hecho con líneas: usa «Exportar» para guardar la página como imagen, o «Capturar zona» para copiar un trozo."
 msgstr "Those pages have no pictures inside. What you see may be a drawing made of lines: use “Export” to save the page as a picture, or “Capture area” to copy a piece."
+
+#: app/ui/main_window.py
+msgid "Esas páginas son imágenes, sin texto dentro. Usa antes «Reconocer texto» y vuelve a probar. No se ha creado ningún archivo."
+msgstr "Those pages are pictures, with no text inside. Use “Recognize text” first and try again. No file has been created."
 
 #: app/ui/help_topics.py
 msgid "Esc o el mismo botón terminan el repaso."
@@ -6449,10 +6627,6 @@ msgstr "Chosen corner: {0}"
 msgid "Esquinas de la hoja en la foto"
 msgstr "Corners of the sheet in the photo"
 
-#: app/ui/crop_dialog.py
-msgid "Esta &medida de cada lado (milímetros):"
-msgstr "This &amount on each side (millimetres):"
-
 #: app/ui/translate_panel.py
 msgid "Esta página"
 msgstr "This page"
@@ -6638,6 +6812,10 @@ msgstr "This language cannot be downloaded yet."
 msgid "Este Mac no deja usar los escáneres desde aquí. Escanea con la app «Captura de Imagen» y abre después el PDF."
 msgstr "This Mac does not let the scanners be used from here. Scan with the Image Capture app and then open the PDF."
 
+#: app/ui/pages_dialog.py
+msgid "Este no cambia."
+msgstr "This one does not change."
+
 #: app/ui/signatures_dialog.py
 msgid "Este ordenador no conoce la autoridad que emitió el certificado. No significa que sea falsa: compruébala en VALIDe."
 msgstr "This computer does not know the authority that issued the certificate. It does not mean it is fake: check it in VALIDe."
@@ -6776,6 +6954,7 @@ msgid "Exportar resumen"
 msgstr "Export summary"
 
 #: app/ui/features.py
+#: app/ui/pages_dialog.py
 msgid "Extraer"
 msgstr "Extract"
 
@@ -6795,8 +6974,13 @@ msgstr "extract image images picture pictures photo photos photograph logo take 
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
+#: app/ui/pages_dialog.py
 msgid "Extraer páginas"
 msgstr "Extract pages"
+
+#: app/ui/main_window.py
+msgid "Extrayendo…"
+msgstr "Extracting…"
 
 #: app/ui/help_topics.py
 msgid "fallo error problema informe"
@@ -6898,12 +7082,24 @@ msgid "Fijar también las &notas, marcas, firmas y sellos ({0})"
 msgstr "Also lock the &notes, marks, signatures and stamps ({0})"
 
 #: app/ui/series_dialog.py
-msgid "Fila 1"
-msgstr "Row 1"
+msgid "Fila anterior"
+msgstr "Previous row"
+
+#: app/ui/series_dialog.py
+msgid "Fila siguiente"
+msgstr "Next row"
 
 #: app/ui/main_window.py
 msgid "Fila {0} ({1})"
 msgstr "Row {0} ({1})"
+
+#: app/ui/series_dialog.py
+msgid "Filas de la tabla"
+msgstr "Rows of the table"
+
+#: app/ui/series_dialog.py
+msgid "Filas:"
+msgstr "Rows:"
 
 #: app/ui/read_aloud.py
 msgid "Fin del documento."
@@ -7008,6 +7204,14 @@ msgstr "Signing…"
 #: app/ui/main_window.py
 msgid "Firmar"
 msgstr "Sign"
+
+#: app/ui/pdf_view.py
+msgid "Firmar aquí"
+msgstr "Sign here"
+
+#: app/ui/pdf_view.py
+msgid "Firmar aquí con certificado"
+msgstr "Sign here with a certificate"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -7982,9 +8186,25 @@ msgstr "{0} tools"
 msgid "Herramientas favoritas"
 msgstr "Favourite tools"
 
+#: app/ui/sheet_preview.py
+msgid "Hoja anterior"
+msgstr "Previous sheet"
+
 #: app/ui/main_window.py
 msgid "Hoja añadida después de la página {0}. Deshacer (Ctrl+Z) la quita."
 msgstr "Sheet added after page {0}. Undo (Ctrl+Z) removes it."
+
+#: app/ui/sheet_preview.py
+msgid "Hoja siguiente"
+msgstr "Next sheet"
+
+#: app/ui/sheet_preview.py
+msgid "Hoja {0} de {1}"
+msgstr "Sheet {0} of {1}"
+
+#: app/ui/sheet_preview.py
+msgid "Hoja {0} de {1}, por detrás"
+msgstr "Sheet {0} of {1}, back"
 
 #: app/ui/poster_box.py
 msgid "Hojas de alto"
@@ -8001,6 +8221,10 @@ msgstr "Sheets from"
 #: app/ui/poster_box.py
 msgid "Hojas:"
 msgstr "Sheets:"
+
+#: app/ui/print_dialog.py
+msgid "Horizontal"
+msgstr "Landscape"
 
 #: app/ui/when.py
 msgid "hoy a las {0}"
@@ -8384,6 +8608,10 @@ msgid "La barra que sale encima la sustituye por otra, la gira, le da la vuelta,
 msgstr "The bar that shows above it replaces it with another, rotates it, flips it, crops it, puts it in front of or behind the rest, copies it, saves it as a file or deletes it."
 
 #: app/ui/help_topics.py
+msgid "La caja se ajusta a las líneas: una letra tapada a medias se tapa entera, y una línea que la caja solo roza se queda como estaba."
+msgstr "The box fits the lines: a letter half covered is covered whole, and a line the box only brushes stays as it was."
+
+#: app/ui/help_topics.py
 msgid "La casilla «Con las anotaciones» decide si salen tus subrayados y notas."
 msgstr "The “With the annotations” box decides whether your underlines and notes come out."
 
@@ -8573,6 +8801,10 @@ msgstr "The page takes up the whole width"
 msgid "La página que estoy &viendo ({0})"
 msgstr "The page I am &looking at ({0})"
 
+#: app/ui/pages_dialog.py
+msgid "La página que estás &leyendo ({0})"
+msgstr "The page you are &reading ({0})"
+
 #: app/ui/organize_dialogs.py
 msgid "La página que estás leyendo ({0})"
 msgstr "The page you are reading ({0})"
@@ -8600,6 +8832,10 @@ msgstr "Page {0} has no text: it is an image (scanned). “Recognize text”, in
 #: app/ui/main_window.py
 msgid "La página {0} pasa de {1} ella sola: va en un documento aparte. «Comprimir», con el nivel «Fuerte», puede hacer que quepa."
 msgstr "Page {0} is over {1} all by itself: it goes in a document of its own. “Compress”, at the “Strong” level, may make it fit."
+
+#: app/ui/crop_dialog.py
+msgid "La página, con la parte que queda"
+msgstr "The page, with the part that stays"
 
 #: app/ui/scale_dialog.py
 msgid "La que pone en el &plano:"
@@ -8673,6 +8909,10 @@ msgstr "The voice that reads. They are those of your computer; one is remembered
 msgid "La X de la barra del de la derecha deja de verlo al lado sin cerrarlo."
 msgstr "The X on the bar of the one on the right stops seeing it beside without closing it."
 
+#: app/ui/main_window.py
+msgid "la {0}"
+msgstr "{0}"
+
 #: app/ui/help_topics.py
 msgid "La «Carpeta de documentos» busca a la vez en todos los PDF de una carpeta."
 msgstr "The “Document folder” searches all the PDFs of a folder at once."
@@ -8710,8 +8950,8 @@ msgid "Las dos contraseñas no son iguales."
 msgstr "The two passwords are not the same."
 
 #: app/ui/help_topics.py
-msgid "Las dos se ven una al lado de la otra, con una lista de diferencias: lo añadido, lo quitado y lo cambiado, con la página y las palabras de alrededor."
-msgstr "Both are seen side by side, with a list of differences: what was added, removed and changed, with the page and the words around it."
+msgid "Las dos se ven una al lado de la otra, con una lista de diferencias debajo: lo añadido, lo quitado y lo cambiado, con la página y las palabras de alrededor."
+msgstr "Both are shown side by side, with a list of differences below: what was added, removed and changed, with the page and the words around."
 
 #: app/ui/help_topics.py
 msgid "Las facturas electrónicas en PDF (Factur-X, ZUGFeRD) llevan dentro su XML: es lo que piden algunos programas de contabilidad."
@@ -8752,6 +8992,10 @@ msgstr "Letters not embedded are taken from the computer that opens the PDF: on 
 #: app/ui/help_topics.py
 msgid "Las líneas se rehacen solas, con la misma letra, tamaño y color, y lo que hay debajo baja o sube para dejar el hueco justo. Si prefieres que no se mueva, quita la marca de «Mover lo de debajo»."
 msgstr "The lines are made again on their own, with the same font, size and colour, and what is below moves down or up to leave just the right gap. If you would rather it did not move, untick “Move what is below”."
+
+#: app/ui/series_dialog.py
+msgid "Las marcas como {Nombre} se borran."
+msgstr "Marks like {Nombre} are deleted."
 
 #: app/ui/help_topics.py
 msgid "Las medidas y la escala se guardan en el PDF como las de otros programas de planos."
@@ -8856,6 +9100,14 @@ msgstr "The voices are those of your computer: the text does not leave it and no
 #: app/ui/help_topics.py
 msgid "Las voces «naturales» del Narrador de Windows 11 solo las puede usar el Narrador."
 msgstr "The “natural” voices of the Windows 11 Narrator can only be used by the Narrator."
+
+#: app/ui/main_window.py
+msgid "las {0}"
+msgstr "{0}"
+
+#: app/ui/pages_dialog.py
+msgid "Las {0} páginas elegidas en las &miniaturas"
+msgstr "The {0} pages chosen in the &thumbnails"
 
 #: app/ui/organize_dialogs.py
 msgid "Las {0} páginas elegidas en las miniaturas"
@@ -8980,6 +9232,10 @@ msgstr "Read and reply…"
 #: app/ui/help_topics.py
 msgid "Leer, buscar, subrayar o imprimir un formulario XFA con campos funciona igual."
 msgstr "Reading, searching, underlining or printing an XFA form with fields works the same."
+
+#: app/ui/printer_papers.py
+msgid "Legal"
+msgstr "Legal"
 
 #: app/ui/signature_dialog.py
 msgid "Letra"
@@ -9117,6 +9373,10 @@ msgstr "list underlines notes filter colour"
 msgid "Listas de tareas"
 msgstr "Task lists"
 
+#: app/ui/steps_box.py
+msgid "Listas ya hechas"
+msgstr "Ready-made lists"
+
 #: app/ui/help_topics.py
 msgid "Listas: el botón de puntos o el de números pone uno delante de cada línea que separes con Intro. En una lista que ya está, Intro añade otro punto y los números de debajo se corrigen solos, también al quitar uno."
 msgstr "Lists: the bullets or the numbers button puts one before each line you separate with Enter. In a list that is already there, Enter adds another item and the numbers below correct themselves, also when you remove one."
@@ -9206,9 +9466,13 @@ msgstr "What each sheet repeats of the one beside it, to glue one on top of the 
 msgid "Lo que dejas sin guardar al cerrar sigue en Archivo → Recuperar cambios descartados durante este tiempo."
 msgstr "What you leave unsaved when closing stays in File → Recover discarded changes for this time."
 
-#: app/ui/main_window.py
-msgid "Lo que dirá el sello (por ejemplo, «Pagado» o «Copia»):"
-msgstr "What the stamp will say (for example, “Paid” or “Copy”):"
+#: app/ui/stamp_dialogs.py
+msgid "Lo que dirá el sello"
+msgstr "What the stamp will say"
+
+#: app/ui/stamp_dialogs.py
+msgid "Lo que dirá el sello. La primera línea sale más grande:"
+msgstr "What the stamp will say. The first line is larger:"
 
 #: app/ui/field_dialog.py
 msgid "Lo que el formulario guarda cuando está marcada (solo letras y números)"
@@ -9226,6 +9490,10 @@ msgstr "What you type here is looked for in the whole document and can be redact
 msgid "Lo que estaba encima de la imagen sigue encima, y el texto no se toca."
 msgstr "What was over the image is still over it, and the text is not touched."
 
+#: app/ui/compare_window.py
+msgid "Lo que ha cambiado en este documento desde entonces"
+msgstr "What has changed in this document since then"
+
 #: app/ui/paragraph_editor.py
 msgid "Lo que hay debajo baja o sube para dejar el hueco justo, como en Word"
 msgstr "What is below moves down or up to leave just the right gap, as in Word"
@@ -9233,6 +9501,10 @@ msgstr "What is below moves down or up to leave just the right gap, as in Word"
 #: app/ui/scale_dialog.py
 msgid "Lo que he medido &mide:"
 msgstr "What I measured &is:"
+
+#: app/ui/crop_dialog.py
+msgid "Lo que marques en la página, o esta &medida:"
+msgstr "What you mark on the page, or this &measure:"
 
 #: app/ui/scale_dialog.py
 msgid "Lo que mide en realidad"
@@ -9346,6 +9618,10 @@ msgstr "The fields with the same name are filled in at once; Undo takes it back.
 #: app/ui/help_topics.py
 msgid "Los campos que ya tienen algo no se tocan."
 msgstr "Fields that already have something are not touched."
+
+#: app/ui/series_dialog.py
+msgid "Los campos se quedan como están."
+msgstr "The fields stay as they are."
 
 #: app/ui/my_data_dialog.py
 msgid "Los datos de otra persona: un familiar, un cliente…"
@@ -9513,8 +9789,8 @@ msgid "marca casilla sello empresa recibido"
 msgstr "mark checkbox stamp company received"
 
 #: app/ui/help_topics.py
-msgid "marca casilla visto bueno cruz fecha"
-msgstr "mark checkbox tick cross date"
+msgid "marca casilla visto bueno cruz fecha pagado copia aprobado borrador urgente anulado"
+msgstr "mark tick check box cross date paid copy approved draft urgent void"
 
 #: app/ui/page_marks_dialog.py
 msgid "Marca de agua"
@@ -9595,6 +9871,10 @@ msgstr "Measurements"
 #: app/ui/measure_panel.py
 msgid "Medidas del documento"
 msgstr "Measurements of the document"
+
+#: app/ui/organize_dialogs.py
+msgid "Medidas:"
+msgstr "Measurements:"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -10046,6 +10326,7 @@ msgstr "Bold (Ctrl+B)"
 #: app/ui/color_menu.py
 #: app/ui/page_marks_dialog.py
 #: app/ui/shape_tool.py
+#: app/ui/stamp_dialogs.py
 #: app/ui/text_editor.py
 msgid "Negro"
 msgstr "Black"
@@ -10086,6 +10367,10 @@ msgstr "no"
 msgid "No cabe en esta página, así que no se ha cambiado nada. Acórtalo, haz sitio quitando algo de debajo o usa «Pasar a Word»."
 msgstr "It does not fit on this page, so nothing has been changed. Make it shorter, make room by removing something below, or use “Convert to Word”."
 
+#: app/ui/sheet_preview.py
+msgid "No cabe entera: se cortan los bordes."
+msgstr "It does not fit: the edges are cut off."
+
 #: app/ui/main_window.py
 msgid "No cabe más margen: la página sería demasiado grande."
 msgstr "No more margin fits: the page would be too big."
@@ -10123,13 +10408,23 @@ msgid "No entiendo esas páginas. Escribe trozos separados por comas, por ejempl
 msgstr "I do not understand those pages. Write pieces separated by commas, for example “1-3, 4-10, 11-” (from 1 to {0})."
 
 #: app/ui/crop_dialog.py
+#: app/ui/organize_dialogs.py
 msgid "No entiendo esas páginas. Escribe, por ejemplo: 1-5, 8, 12-"
 msgstr "I do not understand those pages. Write, for example: 1-5, 8, 12-"
+
+#: app/ui/organize_dialogs.py
+msgid "No entiendo esas páginas. Escribe, por ejemplo: 1-5, 8, 12- (tiene {0})."
+msgstr "I don’t understand those pages. Type, for example: 1-5, 8, 12- (it has {0})."
 
 #: app/ui/recognize_again_dialog.py
 msgid "No entiendo esas páginas. Escríbelas así: 3-5, 8."
 msgstr "I do not understand those pages. Write them like this: 3-5, 8."
 
+#: app/ui/organize_dialogs.py
+msgid "No entiendo las páginas de «{0}», que tiene {1}. Escribe, por ejemplo: 1-5, 8, 12-"
+msgstr "I don’t understand the pages of “{0}”, which has {1}. Type, for example: 1-5, 8, 12-"
+
+#: app/ui/pages_dialog.py
 #: app/ui/print_dialog.py
 msgid "No entiendo «{0}». Escribe, por ejemplo: 1-5, 8, 12-"
 msgstr "I do not understand “{0}”. Write, for example: 1-5, 8, 12-"
@@ -10266,6 +10561,10 @@ msgstr "There is no jump to go back from in this document."
 msgid "No hay por dónde oír la voz: conecta o enciende los altavoces o los auriculares y pulsa «Seguir»."
 msgstr "There is nowhere to hear the voice from: connect or turn on the speakers or headphones and press “Continue”."
 
+#: app/ui/main_window.py
+msgid "No hay texto que sacar"
+msgstr "There is no text to take out"
+
 #: app/ui/help_topics.py
 msgid "No importan las mayúsculas ni las tildes: {direccion} es la columna «Dirección»."
 msgstr "Capitals and accents do not matter: {direccion} is the column “Dirección”."
@@ -10309,6 +10608,10 @@ msgstr "it cannot be PDF/A: its author protected it against changes."
 #: app/ui/many_files_dialog.py
 msgid "no puede ser PDF/A: usa un tipo de letra que no lleva dentro."
 msgstr "it cannot be PDF/A: it uses a font it does not carry inside."
+
+#: app/ui/crop_dialog.py
+msgid "No queda casi nada: esta página no se recortará."
+msgstr "Almost nothing is left: this page will not be cropped."
 
 #: app/ui/form_data_work.py
 msgid "No queda sitio en el disco para guardar «{0}»."
@@ -10635,6 +10938,7 @@ msgid "No se puede: quien hizo este documento lo protegió, y un PDF/A no puede 
 msgstr "It cannot be done: whoever made this document protected it, and a PDF/A cannot have protection."
 
 #: app/ui/main_window.py
+#: app/ui/pages_dialog.py
 msgid "No se pueden eliminar todas las páginas: el documento se quedaría vacío."
 msgstr "All the pages cannot be deleted: the document would be left empty."
 
@@ -10645,6 +10949,10 @@ msgstr "The settings cannot be saved (disk full or protected): tabs and preferen
 #: app/ui/main_window.py
 msgid "No se pueden leer como imagen: {0}."
 msgstr "They cannot be read as an image: {0}."
+
+#: app/ui/pages_dialog.py
+msgid "No se pueden quitar todas: el documento se quedaría vacío."
+msgstr "They can’t all be removed: the document would be left empty."
 
 #: app/ui/organize_dialogs.py
 msgid "No se pueden sustituir todas las páginas: para eso, abre el otro documento."
@@ -10825,6 +11133,7 @@ msgid "Nuevo PDF en blanco"
 msgstr "New blank PDF"
 
 #: app/ui/main_window.py
+#: app/ui/stamp_dialogs.py
 msgid "Nuevo sello"
 msgstr "New stamp"
 
@@ -10951,6 +11260,10 @@ msgstr "Numbers and texts"
 msgid "o arrastra un PDF hasta esta ventana"
 msgstr "or drag a PDF to this window"
 
+#: app/ui/help_topics.py
+msgid "O marca en la página de la derecha la parte que queda: arrastra para dibujarla, y luego sus lados o la parte entera. También puedes escribir los milímetros. Con las flechas ves cómo queda en las demás páginas."
+msgstr "Or mark the part that stays on the page on the right: drag to draw it, and then its sides or the whole part. You can also type the millimetres. The arrows show how it looks on the other pages."
+
 #: app/ui/link_dialog.py
 msgid "O un apartado:"
 msgstr "Or a section:"
@@ -10958,6 +11271,10 @@ msgstr "Or a section:"
 #: app/ui/field_dialog.py
 msgid "O&pciones:"
 msgstr "O&ptions:"
+
+#: app/ui/print_dialog.py
+msgid "O&rientación:"
+msgstr "O&rientation:"
 
 #: app/ui/help_topics.py
 msgid "ocr escaneado escanear foto imagen sin texto"
@@ -11080,6 +11397,10 @@ msgstr "Option 3"
 msgid "Opción puesta en el grupo «{group}». Las siguientes que pongas van al mismo grupo (solo se puede marcar una); para empezar otro, elige antes otro campo o ninguno."
 msgstr "Option put in the group “{group}”. The next ones you put go to the same group (only one can be ticked); to start another, first choose another field or none."
 
+#: app/ui/organize_dialogs.py
+msgid "Ordena la lista por el nombre: «Tema 2» va antes que «Tema 10»"
+msgstr "Sorts the list by name: “Unit 2” goes before “Unit 10”"
+
 #: app/ui/features.py
 #: app/ui/organize_dialogs.py
 msgid "Ordenar"
@@ -11099,6 +11420,10 @@ msgstr "Arrange a scan made one side at a time: fronts and backs in their place;
 #: app/ui/help_topics.py
 msgid "Organizar"
 msgstr "Organize"
+
+#: app/ui/print_dialog.py
+msgid "Orientación"
+msgstr "Orientation"
 
 #: app/ui/settings_dialog.py
 msgid "Ortografía"
@@ -11162,6 +11487,10 @@ msgstr "Another program has “{0}” open (or it is syncing with the cloud). Cl
 msgid "Otro programa tiene abierto «{0}». Ciérralo y vuelve a probar."
 msgstr "Another program has “{0}” open. Close it and try again."
 
+#: app/ui/organize_dialogs.py
+msgid "Otro tamaño…"
+msgstr "Other size…"
+
 #: app/ui/data_panel.py
 msgid "Otro texto que tapar"
 msgstr "Other text to redact"
@@ -11182,6 +11511,14 @@ msgstr "Outlook.com or Hotmail, in the browser"
 #: app/ui/help_topics.py
 msgid "Oír el documento con una voz del ordenador, viendo por dónde va; empieza en lo seleccionado o en lo que se ve, y no necesita internet"
 msgstr "Hear the document read by a voice of the computer, seeing where it is; it starts at the selection or at what is seen, and needs no internet"
+
+#: app/ui/main_window.py
+msgid "PAGADO"
+msgstr "PAID"
+
+#: app/ui/main_window.py
+msgid "Pagado, copia, aprobado…"
+msgstr "Paid, copy, approved…"
 
 #: app/ui/library_window.py
 #: app/ui/search_panel.py
@@ -11224,6 +11561,14 @@ msgstr "Full screen"
 msgid "Pap&el de las páginas"
 msgstr "Page pap&er"
 
+#: app/ui/print_dialog.py
+msgid "Pape&l:"
+msgstr "Pape&r:"
+
+#: app/ui/print_dialog.py
+msgid "Papel"
+msgstr "Paper"
+
 #: app/ui/crop_dialog.py
 msgid "Papel blanco que queda alrededor del texto. 0 lo deja pegado al texto."
 msgstr "White paper left around the text. 0 leaves it tight to the text."
@@ -11242,8 +11587,12 @@ msgid "Papel en tono cálido (sepia) para leer muchas horas; no cambia el archiv
 msgstr "Warm-toned (sepia) paper for reading for hours; it does not change the file"
 
 #: app/ui/help_topics.py
-msgid "papel impresora pares impares folleto libro varias por hoja inverso dos caras poster"
-msgstr "paper printer even odd booklet book several per sheet reverse two sides poster"
+msgid "papel tamaño A3 A4 vista previa escala orientación impresora pares impares folleto libro varias por hoja inverso dos caras poster"
+msgstr "paper size A3 A4 letter preview scale orientation landscape portrait printer odd even booklet several per sheet reverse duplex both sides poster"
+
+#: app/ui/sheet_preview.py
+msgid "Papel {0}. La página sale al {1} % de su tamaño."
+msgstr "{0} paper. The page comes out at {1} % of its size."
 
 #: app/ui/help_topics.py
 msgid "Papiro lee con las voces de tu ordenador; se pueden añadir más, gratis, de otros idiomas."
@@ -11280,10 +11629,6 @@ msgstr "To change what it says, double-click the text."
 #: app/ui/help_topics.py
 msgid "Para cambiar un texto ya puesto, haz doble clic en él. Con un clic lo eliges: «Aspecto» le cambia el tipo de letra y el tamaño sin abrirlo."
 msgstr "To change a text already placed, double-click it. One click picks it: “Look” changes its font and size without opening it."
-
-#: app/ui/main_window.py
-msgid "Para comprobar la firma, ábrelo con Adobe Reader o súbelo a VALIDe (valide.redsara.es)."
-msgstr "To check the signature, open it with Adobe Reader or upload it to VALIDe (valide.redsara.es)."
 
 #: app/ui/help_topics.py
 msgid "Para conservarlo, pulsa «Guardar…» y elige dónde. «Guardar todos…» los deja todos en una carpeta."
@@ -11376,6 +11721,10 @@ msgstr "To paste it into Excel or a document"
 #: app/ui/help_topics.py
 msgid "Para poner otro, elige en la barra qué es (Texto, Casilla, Opción, Desplegable, Lista, Fecha o Firma) y haz clic donde va, o arrastra un recuadro del tamaño que quieras."
 msgstr "To put another, choose in the bar what it is (Text, Check box, Option, Drop-down, List, Date or Signature) and click where it goes, or drag a box of the size you want."
+
+#: app/ui/help_topics.py
+msgid "Para que de un documento entren solo algunas páginas, elígelo en la lista y escribe cuáles en «Páginas del elegido»."
+msgstr "To take only some pages of a document, choose it in the list and type which ones in “Pages of the chosen one”."
 
 #: app/ui/conversation_panel.py
 msgid "para que se sepa quién responde"
@@ -11649,10 +11998,6 @@ msgstr "PDF created with 1 page: “{0}”."
 msgid "PDF creado con {0} páginas: «{1}»."
 msgstr "PDF created with {0} pages: “{1}”."
 
-#: app/ui/main_window.py
-msgid "PDF e imágenes (*.pdf {0});;PDF (*.pdf);;Imágenes ({0})"
-msgstr "PDFs and images (*.pdf {0});;PDF (*.pdf);;Images ({0})"
-
 #: app/ui/features.py
 msgid "PDF en blanco, de foto a PDF, escanear, exportar y pasar a Word, PowerPoint o Excel"
 msgstr "Blank PDF, photo to PDF, scan, export and convert to Word, PowerPoint or Excel"
@@ -11822,6 +12167,14 @@ msgstr "add comment; put a comment; add note; put a note; comment; write a note;
 msgid "poner contraseña; quitar contraseña; que no se pueda imprimir; que no se pueda copiar; que no se pueda modificar; proteger pdf; proteger con contraseña; bloquear pdf; desbloquear pdf; desproteger pdf; quitar permisos; quitar restricciones; quitar protección; pdf protegido; no me deja imprimir; no me deja copiar"
 msgstr "add password; remove password; prevent printing; prevent copying; prevent editing; no printing allowed; protect pdf; protect with password; lock pdf; unlock pdf; unprotect pdf; remove permissions; remove restrictions; remove protection; protected pdf; cannot print; not allowed to copy; encrypt pdf"
 
+#: app/ui/main_window.py
+msgid "Poner contraseña…"
+msgstr "Set a password…"
+
+#: app/ui/stamp_dialogs.py
+msgid "Poner debajo la fecha del día en que se pone"
+msgstr "Add below the date of the day it is placed"
+
 #: app/ui/everyday.py
 msgid "poner enlace; añadir enlace; insertar enlace; crear enlace; enlace a una web; enlace a una página; quitar enlace; cambiar enlace; poner un link; hipervínculo"
 msgstr "add link; insert link; create link; make link; link to a website; link to a page; remove link; change link; edit link; hyperlink"
@@ -11973,6 +12326,10 @@ msgstr "Give it an arrow"
 msgid "Ponerlo en muchos archivos a la vez, con la numeración seguida de uno a otro si quieres (por ejemplo, un expediente)."
 msgstr "Put it on many files at once, with the numbering going on from one to the next if you like (for example, a case file)."
 
+#: app/ui/organize_dialogs.py
+msgid "Por &nombre"
+msgstr "By &name"
+
 #: app/ui/data_panel.py
 msgid "Por comprobar"
 msgstr "To check"
@@ -12002,6 +12359,8 @@ msgid "Por ejemplo: 1-3, 4-10, 11-"
 msgstr "For example: 1-3, 4-10, 11-"
 
 #: app/ui/crop_dialog.py
+#: app/ui/organize_dialogs.py
+#: app/ui/pages_dialog.py
 #: app/ui/print_dialog.py
 msgid "Por ejemplo: 1-5, 8, 12-"
 msgstr "For example: 1-5, 8, 12-"
@@ -12009,6 +12368,10 @@ msgstr "For example: 1-5, 8, 12-"
 #: app/ui/page_marks_dialog.py
 msgid "Por ejemplo: Contrato de alquiler"
 msgstr "For example: Rental contract"
+
+#: app/ui/stamp_dialogs.py
+msgid "Por ejemplo: REGISTRADO"
+msgstr "For example: REGISTERED"
 
 #: app/ui/series_dialog.py
 msgid "Por ejemplo: «{0}»"
@@ -12339,8 +12702,8 @@ msgid "Pulsa «Carpeta de documentos» y elige la carpeta donde los tienes (solo
 msgstr "Press “Document folder” and choose the folder where you keep them (only the first time)."
 
 #: app/ui/help_topics.py
-msgid "Pulsa «Comparar» y elige la versión anterior."
-msgstr "Press “Compare” and choose the previous version."
+msgid "Pulsa «Comparar» y elige con qué: otro documento abierto, cómo estaba este mismo antes de guardarlo, u otro archivo."
+msgstr "Click “Compare” and choose with what: another open document, how this same one was before saving it, or another file."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Comprimir» y elige el nivel: Normal (se ve exactamente igual) o Fuerte (las fotos y los escaneados en color ocupan menos)."
@@ -12391,6 +12754,10 @@ msgid "Pulsa «Editar texto» (en Organizar, o con el botón derecho): cada pár
 msgstr "Press “Edit text” (in Organize, or with the right button): each paragraph of the document gets a frame."
 
 #: app/ui/help_topics.py
+msgid "Pulsa «Eliminar páginas» y elige cuáles: las elegidas en las miniaturas, la que lees o las que escribas («3, 8-10»)."
+msgstr "Press “Delete pages” and choose which: the ones chosen in the thumbnails, the one you are reading or the ones you type (“3, 8-10”)."
+
+#: app/ui/help_topics.py
 msgid "Pulsa «En voz alta»: la voz empieza por lo que se ve arriba en la página y se marcan la frase y la palabra que está leyendo."
 msgstr "Press “Read aloud”: the voice starts at the top of what is seen on the page, and the sentence and the word it is reading are marked."
 
@@ -12419,8 +12786,8 @@ msgid "Pulsa «Exportar» y elige: las páginas como imagen (PNG o JPG), el text
 msgstr "Press “Export” and choose: the pages as pictures (PNG or JPG), the text in a .txt file, a Word document or a PowerPoint presentation to edit, or its tables in Excel."
 
 #: app/ui/help_topics.py
-msgid "Pulsa «Firmar con certificado» y haz clic donde quieres el recuadro de la firma (si el documento trae un hueco de firma, haz clic dentro)."
-msgstr "Press “Sign with certificate” and click where you want the signature box (if the document has a signature space, click inside it)."
+msgid "Pulsa «Extraer páginas» y elige cuáles: las elegidas en las miniaturas, la que lees, todas o las que escribas, en el orden que quieras («5, 1-3»)."
+msgstr "Press “Extract pages” and choose which: the ones chosen in the thumbnails, the one you are reading, all of them or the ones you type, in any order (“5, 1-3”)."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Firmar varios documentos» y añade los documentos."
@@ -12447,16 +12814,16 @@ msgid "Pulsa «Hecho» o haz clic fuera. Guarda para que el cambio quede en el a
 msgstr "Press “Done” or click outside. Save so that the change stays in the file."
 
 #: app/ui/help_topics.py
-msgid "Pulsa «Imprimir» y elige la impresora."
-msgstr "Press “Print” and choose the printer."
+msgid "Pulsa «Imprimir» y elige la impresora y el papel."
+msgstr "Press “Print” and choose the printer and the paper."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Insertar hoja»: se pone una hoja nueva después de la página que lees."
 msgstr "Press “Insert sheet”: a new sheet goes after the page you are reading."
 
 #: app/ui/help_topics.py
-msgid "Pulsa «Insertar páginas» y elige PDF o imágenes (varios a la vez)."
-msgstr "Press “Insert pages” and choose PDFs or images (several at once)."
+msgid "Pulsa «Insertar páginas» y elige PDF, fotos, Word… (varios a la vez)."
+msgstr "Press “Insert pages” and choose PDFs, photos, Word… (several at once)."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Ir a apartado» y escribe su número, por ejemplo «3.2», «capítulo II», «anexo 1» o «art. 14»."
@@ -12495,8 +12862,8 @@ msgid "Pulsa «Ocultar anotaciones» para ver el documento limpio."
 msgstr "Press “Hide annotations” to see the document clean."
 
 #: app/ui/help_topics.py
-msgid "Pulsa «Ordenar páginas»: se abren las miniaturas."
-msgstr "Press “Arrange pages”: the thumbnails open."
+msgid "Pulsa «Ordenar páginas»: se abren las miniaturas, en varias columnas."
+msgstr "Press “Arrange pages”: the thumbnails open, in several columns."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Pantalla completa»: solo se ve el documento."
@@ -12535,8 +12902,12 @@ msgid "Pulsa «Rotar»: gira las páginas elegidas en las miniaturas, o la que l
 msgstr "Press “Rotate”: it rotates the pages chosen in the thumbnails, or the one you are reading."
 
 #: app/ui/help_topics.py
-msgid "Pulsa «Sellos» y elige uno: ✓, ✗, ●, la fecha de hoy, «Recibido» o uno tuyo."
-msgstr "Press “Stamps” and choose one: ✓, ✗, ●, today's date, “Received” or one of yours."
+msgid "Pulsa «Sellos» otra vez para cambiar de sello sin soltar el que llevas."
+msgstr "Press “Stamps” again to change the stamp without letting go of the one you have."
+
+#: app/ui/help_topics.py
+msgid "Pulsa «Sellos» y elige uno: ✓, ✗, ●, la fecha de hoy, «Recibido», PAGADO, COPIA… o uno tuyo. Lo ves debajo del ratón antes de ponerlo."
+msgstr "Press “Stamps” and choose one: ✓, ✗, ●, today's date, “Received”, PAID, COPY… or one of your own. You see it under the mouse before placing it."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Sellos» → «Nuevo sello con imagen (sello de empresa, logotipo)…» y elige la imagen."
@@ -12623,6 +12994,8 @@ msgstr "Page"
 msgid "página"
 msgstr "page"
 
+#: app/ui/crop_dialog.py
+#: app/ui/page_marks_dialog.py
 #: app/ui/poster_box.py
 msgid "Página anterior"
 msgstr "Previous page"
@@ -12644,6 +13017,8 @@ msgstr "Page or section"
 msgid "página rayas cuadrícula"
 msgstr "page lines grid"
 
+#: app/ui/crop_dialog.py
+#: app/ui/page_marks_dialog.py
 #: app/ui/poster_box.py
 msgid "Página siguiente"
 msgstr "Next page"
@@ -12665,6 +13040,7 @@ msgstr "Page {0}"
 msgid "Página {0} de la anterior"
 msgstr "Page {0} of the previous one"
 
+#: app/ui/crop_dialog.py
 #: app/ui/main_window.py
 #: app/ui/page_reader.py
 msgid "Página {0} de {1}"
@@ -12746,6 +13122,10 @@ msgstr "Pages split. Undo (Ctrl+Z) puts them together again."
 msgid "Páginas por hoja"
 msgstr "Pages per sheet"
 
+#: app/ui/organize_dialogs.py
+msgid "Páginas que entran del documento elegido"
+msgstr "Pages taken from the chosen document"
+
 #: app/ui/recognize_again_dialog.py
 msgid "Páginas que reconocer de nuevo"
 msgstr "Pages to recognize again"
@@ -12758,10 +13138,19 @@ msgstr "Pages exported"
 msgid "Páginas que se imprimen"
 msgstr "Pages printed"
 
+#: app/ui/organize_dialogs.py
+msgid "Páginas que se insertan"
+msgstr "Pages to insert"
+
+#: app/ui/organize_dialogs.py
+msgid "Páginas que se parten"
+msgstr "Pages to split"
+
 #: app/ui/crop_dialog.py
 msgid "Páginas que se recortan"
 msgstr "Pages cropped"
 
+#: app/ui/pages_dialog.py
 #: app/ui/print_dialog.py
 msgid "Páginas sueltas o tramos, separados por comas. «12-» es de la 12 al final"
 msgstr "Single pages or ranges, separated by commas. “12-” is from 12 to the end"
@@ -12782,6 +13171,10 @@ msgstr "Pages {0}"
 #: app/core/excel_export.py
 msgid "Páginas {0}-{1}"
 msgstr "Pages {0}-{1}"
+
+#: app/ui/pages_dialog.py
+msgid "Páginas, separadas por comas"
+msgstr "Pages, separated by commas"
 
 #: app/ui/properties_dialog.py
 #: app/ui/scan_dialog.py
@@ -12847,6 +13240,10 @@ msgstr "Open like this"
 #: app/ui/organize_dialogs.py
 msgid "Que se abra sin contraseña, pero no &deje:"
 msgstr "Open without a password, but do no&t allow:"
+
+#: app/ui/crop_dialog.py
+msgid "Queda de {0:.0f} × {1:.0f} mm. Arrastra en la página para marcar la parte que queda."
+msgstr "It will be {0:.0f} × {1:.0f} mm. Drag on the page to mark the part that stays."
 
 #: app/ui/help_topics.py
 msgid "Queda recto y sin sombras, como un escaneado."
@@ -13612,13 +14009,22 @@ msgstr "Check the IBAN: the numbers do not add up."
 msgid "Revisa el número: la letra o el dígito de control no cuadra."
 msgstr "Check the number: the letter or the check digit does not match."
 
+#: app/ui/series_dialog.py
+msgid "Revisa las filas"
+msgstr "Check the rows"
+
 #: app/ui/help_topics.py
 msgid "Revisa qué columna va en cada campo o marca: las que se llaman igual ya vienen elegidas. Abajo eliges cómo se llama cada archivo y en qué carpeta se guardan."
 msgstr "Check which column goes in each field or mark: those with the same name are already chosen. Below you choose what each file is called and in which folder they are saved."
 
+#: app/ui/main_window.py
+msgid "REVISADO"
+msgstr "REVIEWED"
+
 #: app/ui/color_menu.py
 #: app/ui/page_marks_dialog.py
 #: app/ui/shape_tool.py
+#: app/ui/stamp_dialogs.py
 #: app/ui/text_editor.py
 msgid "Rojo"
 msgstr "Red"
@@ -13796,6 +14202,10 @@ msgstr "&Keep:"
 msgid "Se abre en el navegador la página del proyecto: puedes contárselo a alguien, avisar de un fallo o, si quieres, hacer una donación."
 msgstr "The project page opens in the browser: you can tell someone about it, report a bug or, if you want to, make a donation."
 
+#: app/ui/main_window.py
+msgid "Se abre sin contraseña: para ponérsela, usa «Contraseña» (en Más)."
+msgstr "It opens without a password: to give it one, use “Password” (in More)."
+
 #: app/ui/mail_dialog.py
 msgid "Se abre un correo nuevo en el navegador y la carpeta con el PDF marcado: arrástralo al correo. (No hay un programa de correo como Outlook o Thunderbird que pueda adjuntarlo solo.)"
 msgstr "A new email opens in the browser along with the folder with the PDF selected: drag it into the email. (There is no email program such as Outlook or Thunderbird that can attach it by itself.)"
@@ -13832,9 +14242,17 @@ msgstr "It is copied as it is seen, with your underlines and notes, and at the s
 msgid "Se corta por el pliegue del libro, que se busca en cada hoja; si no lo tiene, por el hueco entre los dos textos."
 msgstr "It is cut at the fold of the book, looked for on each sheet; if there is none, at the gap between the two texts."
 
+#: app/ui/pages_dialog.py
+msgid "Se crea un documento nuevo con 1 página."
+msgstr "A new document with 1 page is created."
+
 #: app/ui/help_topics.py
-msgid "Se crea un documento nuevo con ellas, que se abre."
-msgstr "A new document is made with them, and it opens."
+msgid "Se crea un documento nuevo con ellas, que se abre; o uno por página, si marcas «Cada página en su propio documento»."
+msgstr "A new document is created with them, and opened; or one per page, if you tick “Each page in its own document”."
+
+#: app/ui/pages_dialog.py
+msgid "Se crea un documento nuevo con {0} páginas, en ese orden."
+msgstr "A new document with {0} pages is created, in that order."
 
 #: app/ui/organize_dialogs.py
 msgid "Se crea un documento nuevo por cada parte, con sus notas y su trozo del índice. El original no se toca. Tiene {0} páginas."
@@ -13863,6 +14281,10 @@ msgstr "A copy “name_to_send.pdf” is made next to the document; the original
 #: app/ui/help_topics.py
 msgid "Se crean archivos nuevos; nunca pisa uno que ya exista."
 msgstr "New files are made; it never overwrites one that already exists."
+
+#: app/ui/pages_dialog.py
+msgid "Se crean {0} documentos nuevos."
+msgstr "{0} new documents are created."
 
 #: app/ui/help_topics.py
 msgid "Se descarga, se comprueba, se instala y el programa vuelve con tus pestañas."
@@ -14028,6 +14450,10 @@ msgstr "Something &else can be written"
 msgid "Se quedan a 150 ppp: se leen e imprimen bien, pero al ampliar mucho se nota. Es la que más reduce en documentos escaneados."
 msgstr "They stay at 150 dpi: they read and print well, but zooming in a lot shows it. It is the one that reduces most in scanned documents."
 
+#: app/ui/pages_dialog.py
+msgid "Se quita 1 página."
+msgstr "1 page is removed."
+
 #: app/ui/help_topics.py
 msgid "Se quita de verdad: no se puede recuperar de la copia, ni con otro programa."
 msgstr "It is really removed: it cannot be recovered from the copy, not even with another program."
@@ -14039,6 +14465,10 @@ msgstr "Your underlines, notes, texts and drawings are removed ({0})."
 #: app/ui/clean_dialog.py
 msgid "Se quitan tus subrayados, notas, textos, dibujos y marcadores ({0})."
 msgstr "Your underlines, notes, texts, drawings and bookmarks are removed ({0})."
+
+#: app/ui/pages_dialog.py
+msgid "Se quitan {0} páginas."
+msgstr "{0} pages are removed."
 
 #: app/ui/poster_box.py
 msgid "Se repite para pegar:"
@@ -14067,6 +14497,10 @@ msgstr "sideways; upside down; looks crooked; view the right way up"
 #: app/ui/prepare_dialog.py
 msgid "Se ven igual, pero ya no se pueden mover ni borrar. De las notas adhesivas queda el icono, no el texto de dentro."
 msgstr "They look the same, but they can no longer be moved or deleted. Of sticky notes the icon stays, not the text inside."
+
+#: app/ui/crop_dialog.py
+msgid "Se vuelve a ver todo lo que estaba recortado."
+msgstr "Everything that was cropped is seen again."
 
 #: app/ui/help_window.py
 msgid "Se vuelven a activar en Ajustes → General → Al abrir el programa"
@@ -14267,6 +14701,10 @@ msgid "Si alguien comentó un subrayado, haz doble clic en él para leerlo y res
 msgstr "If someone commented on a highlight, double-click it to read the comment and reply."
 
 #: app/ui/help_topics.py
+msgid "Si alguno tenía contraseña, el nuevo se abre sin ella: te lo dice y puedes ponérsela."
+msgstr "If one of them had a password, the new one opens without it: you are told, and you can set one."
+
+#: app/ui/help_topics.py
 msgid "Si dices «Ahora no», siguen en «Recuperar cambios descartados» unos días."
 msgstr "If you say “Not now”, they stay in “Recover discarded changes” for a few days."
 
@@ -14297,6 +14735,14 @@ msgstr "If the document is signed with a certificate, in the copy that signature
 #: app/ui/help_topics.py
 msgid "Si el documento no tiene campos, el programa busca solo sus huecos (líneas para escribir, recuadros, tablas y casillas) y pone un campo en cada uno, con el nombre de lo que pone al lado («Nombre:», «DNI:»). Revísalos: quita los que sobren con Supr."
 msgstr "If the document has no fields, the program finds its blanks by itself (lines to write on, boxes, tables and check boxes) and puts a field in each one, with the name of what is written beside it (“Name:”, “ID:”). Check them: remove the extra ones with Delete."
+
+#: app/ui/help_topics.py
+msgid "Si el documento tiene contraseña, las partes la llevan también; quita la casilla si no la quieres."
+msgstr "If the document has a password, the parts have it too; untick the box if you don’t want it."
+
+#: app/ui/help_topics.py
+msgid "Si el documento trae un hueco que dice «Firmar aquí», haz clic en él. Si no, pulsa «Firmar con certificado» y haz clic donde quieres el recuadro de la firma."
+msgstr "If the document has a place that says “Sign here”, click it. If not, press “Sign with certificate” and click where you want the signature box."
 
 #: app/ui/help_topics.py
 msgid "Si el documento usa una fuente que no lleva dentro y este ordenador no tiene, la copia se crea igual pero no es PDF/A, y te dice qué fuente falta."
@@ -14539,10 +14985,6 @@ msgid "Si ya tiene, elige «Quitar la contraseña» o «Cambiarla por otra»."
 msgstr "If it already has one, choose “Remove the password” or “Replace it with another”."
 
 #: app/ui/help_topics.py
-msgid "Siempre pregunta antes. Deshacer las recupera."
-msgstr "It always asks first. Undo brings them back."
-
-#: app/ui/help_topics.py
 msgid "Sigues trabajando en la copia nueva; el original queda como estaba."
 msgstr "You keep working on the new copy; the original stays as it was."
 
@@ -14566,6 +15008,10 @@ msgstr "Not changed: {0} (page {1}). {2}"
 msgid "Sin color"
 msgstr "No colour"
 
+#: app/ui/main_window.py
+msgid "Sin contraseña"
+msgstr "No password"
+
 #: app/ui/properties_dialog.py
 msgid "Sin letras: las páginas son imágenes (escaneadas)."
 msgstr "No letters: the pages are images (scanned)."
@@ -14585,6 +15031,10 @@ msgstr "With “Each PDF page starts a Word page” unticked, the text flows fro
 #: app/ui/organize_dialogs.py
 msgid "Sin marcar, el texto sigue de una página a otra y Word lo reparte al editarlo."
 msgstr "Unticked, the text flows from page to page and Word lays it out as you edit."
+
+#: app/ui/pages_dialog.py
+msgid "Sin marcar, los documentos nuevos se abren sin contraseña"
+msgstr "If unticked, the new documents open without a password"
 
 #: app/ui/help_topics.py
 msgid "Sin nada seleccionado, el rotulador se queda en la mano: todo lo que selecciones queda resaltado. Esc lo suelta."
@@ -14648,6 +15098,22 @@ msgstr "System: {0}"
 msgid "Sitio:"
 msgstr "Place:"
 
+#: app/ui/series_dialog.py
+msgid "Sitios sin columna: {0}."
+msgstr "Places without a column: {0}."
+
+#: app/ui/printer_papers.py
+msgid "Sobre C5"
+msgstr "C5 envelope"
+
+#: app/ui/printer_papers.py
+msgid "Sobre del n.º 10"
+msgstr "No. 10 envelope"
+
+#: app/ui/printer_papers.py
+msgid "Sobre DL"
+msgstr "DL envelope"
+
 #: app/ui/about_dialog.py
 msgid "Software libre bajo licencia AGPL-3.0. Código fuente: {0}"
 msgstr "Free software under the AGPL-3.0 licence. Source code: {0}"
@@ -14701,6 +15167,10 @@ msgstr "Spanish only"
 msgid "Solo esta página ({0})"
 msgstr "Only this page ({0})"
 
+#: app/ui/organize_dialogs.py
+msgid "Solo estas:"
+msgstr "Only these:"
+
 #: app/ui/settings_dialog.py
 msgid "Solo euskera"
 msgstr "Basque only"
@@ -14729,13 +15199,19 @@ msgstr "Only the fronts"
 msgid "Solo las de detrás"
 msgstr "Only the backs"
 
+#: app/ui/crop_dialog.py
 #: app/ui/print_dialog.py
 msgid "Solo las impares (1, 3, 5…)"
 msgstr "Only the odd ones (1, 3, 5…)"
 
+#: app/ui/crop_dialog.py
 #: app/ui/print_dialog.py
 msgid "Solo las pares (2, 4, 6…)"
 msgstr "Only the even ones (2, 4, 6…)"
+
+#: app/ui/organize_dialogs.py
+msgid "solo las páginas {0}"
+msgstr "only pages {0}"
 
 #: app/ui/settings_dialog.py
 msgid "Solo mueve la página"
@@ -14816,6 +15292,10 @@ msgstr "Subscript: small letter below, as in H₂O (Ctrl+-)"
 #: app/ui/scale_dialog.py
 msgid "Suele estar en una esquina. Sirve si esta página ({0}) es del tamaño del plano original; si se redujo o se amplió, mide algo conocido."
 msgstr "It is usually in a corner. It works if this page ({0}) is the size of the original plan; if it was made smaller or bigger, measure something known."
+
+#: app/ui/help_topics.py
+msgid "Suelta un PDF, una foto o un Word entre dos miniaturas y sus páginas se insertan ahí."
+msgstr "Drop a PDF, a photo or a Word file between two thumbnails and its pages are inserted there."
 
 #: app/ui/measure_panel.py
 msgid "Suman las {0} elegidas:"
@@ -15056,6 +15536,10 @@ msgid "También puede ser una imagen, como tu logotipo: en el centro, en una esq
 msgstr "It can also be a picture, such as your logo: in the centre, in a corner or over the whole page, like letterhead paper."
 
 #: app/ui/help_topics.py
+msgid "También puedes arrastrar los archivos hasta las miniaturas."
+msgstr "You can also drag the files onto the thumbnails."
+
+#: app/ui/help_topics.py
 msgid "También puedes arrastrar uno o varios PDF a la ventana: cada uno se abre en su pestaña."
 msgstr "You can also drag one or several PDFs to the window: each one opens in its tab."
 
@@ -15084,6 +15568,7 @@ msgid "tampón cuño logo membrete"
 msgstr "rubber stamp seal logo letterhead"
 
 #: app/ui/poster_box.py
+#: app/ui/print_dialog.py
 msgid "Tanto por ciento"
 msgstr "Percentage"
 
@@ -15371,9 +15856,14 @@ msgstr "Type of picture"
 msgid "Tipo de letra"
 msgstr "Font"
 
+#: app/ui/crop_dialog.py
 #: app/ui/print_dialog.py
 msgid "Todas"
 msgstr "All"
+
+#: app/ui/series_dialog.py
+msgid "todas"
+msgstr "all"
 
 #: app/ui/organize_dialogs.py
 msgid "Todas ({0})"
@@ -15399,6 +15889,10 @@ msgstr "All the pages are blank: none is removed."
 #: app/ui/keys_tab.py
 msgid "Todas las teclas vuelven a ser las de siempre."
 msgstr "All the keys go back to the usual ones."
+
+#: app/ui/organize_dialogs.py
+msgid "Todas. O escribe cuáles: 1-5, 8, 12-"
+msgstr "All. Or type which: 1-5, 8, 12-"
 
 #: app/ui/main_window.py
 msgid "Todavía estoy mirando las páginas. Prueba otra vez en un momento."
@@ -15456,6 +15950,10 @@ msgstr "Every field is left blank at once. If you make a mistake, Undo brings th
 #: app/ui/help_topics.py
 msgid "Todos los documentos de una carpeta: buscar en todos a la vez y cuánto llevas de cada uno"
 msgstr "All the documents of a folder: search all of them at once and how far you are with each one"
+
+#: app/ui/series_dialog.py
+msgid "Todos los sitios tienen su columna."
+msgstr "Every place has its column."
 
 #: app/ui/help_topics.py
 msgid "Totales e importes que se calculan solos"
@@ -15901,8 +16399,13 @@ msgstr "Unit of how long it really is"
 msgid "Unido"
 msgstr "Joined"
 
+#: app/ui/main_window.py
+msgid "Uniendo…"
+msgstr "Joining…"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
+#: app/ui/main_window.py
 #: app/ui/organize_dialogs.py
 msgid "Unir"
 msgstr "Join"
@@ -15914,6 +16417,10 @@ msgstr "Join documents"
 #: app/ui/organize_dialogs.py
 msgid "Unir {0} documentos"
 msgstr "Join {0} documents"
+
+#: app/ui/main_window.py
+msgid "URGENTE"
+msgstr "URGENT"
 
 #: app/ui/help_topics.py
 msgid "Usa el corrector de Windows, el mismo de Word, sin internet."
@@ -15976,6 +16483,10 @@ msgstr "clear empty delete remove reset restart fields data form blank"
 #: app/ui/help_topics.py
 msgid "vacías escaneo"
 msgstr "empty scan"
+
+#: app/ui/series_dialog.py
+msgid "Vacío, todas. Para hacer solo algunas, su número en Excel: «2», «2-10» o «2-10, 15». La fila 1 son los nombres de las columnas."
+msgstr "Empty, all of them. To make only some, their number in Excel: “2”, “2-10” or “2-10, 15”. Row 1 has the names of the columns."
 
 #: app/ui/search_panel.py
 msgid "Vacío: se quita lo que encuentra"
@@ -16155,6 +16666,14 @@ msgstr "See the pages two by two, like an open book (it does not change the file
 msgid "Ver los apartados del documento y saltar a ellos"
 msgstr "See the sections of the document and jump to them"
 
+#: app/ui/series_dialog.py
+msgid "Ver los datos de la fila anterior"
+msgstr "See the data of the previous row"
+
+#: app/ui/series_dialog.py
+msgid "Ver los datos de la fila siguiente"
+msgstr "See the data of the next row"
+
 #: app/ui/everyday.py
 msgid "ver mis notas; ver subrayados; lista de comentarios; ver comentarios"
 msgstr "see my notes; see highlights; list of comments; see comments"
@@ -16250,6 +16769,7 @@ msgstr "See, open and save the files that go inside the PDF, or add others"
 
 #: app/ui/color_menu.py
 #: app/ui/shape_tool.py
+#: app/ui/stamp_dialogs.py
 #: app/ui/text_editor.py
 msgid "Verde"
 msgstr "Green"
@@ -16308,6 +16828,10 @@ msgstr "version {0}"
 #: app/ui/main_window.py
 msgid "Versión {0} · Motor PDF (PyMuPDF) {1} · Qt {2}"
 msgstr "Version {0} · PDF engine (PyMuPDF) {1} · Qt {2}"
+
+#: app/ui/print_dialog.py
+msgid "Vertical"
+msgstr "Portrait"
 
 #: app/ui/batch_sign_dialog.py
 msgid "Visible, en la primera página"
@@ -16612,6 +17136,10 @@ msgstr "{0} %"
 msgid "{0} % (normal)"
 msgstr "{0} % (normal)"
 
+#: app/ui/compare_window.py
+msgid "{0} (abierto)"
+msgstr "{0} (open)"
+
 #: app/ui/main_window.py
 msgid "{0} (al lado)"
 msgstr "{0} (beside)"
@@ -16708,6 +17236,10 @@ msgid "{0} - página {1} - imagen {2}"
 msgstr "{0} - page {1} - picture {2}"
 
 #: app/ui/main_window.py
+msgid "{0} - página {1}.pdf"
+msgstr "{0} - page {1}.pdf"
+
+#: app/ui/main_window.py
 msgid "{0} - rellenos"
 msgstr "{0} - filled in"
 
@@ -16750,6 +17282,10 @@ msgstr "{0} upright"
 #: app/ui/compare_window.py
 msgid "{0} diferencias: {1}."
 msgstr "{0} differences: {1}."
+
+#: app/ui/main_window.py
+msgid "{0} documentos nuevos en «{1}», uno por página."
+msgstr "{0} new documents in “{1}”, one per page."
 
 #: app/ui/main_window.py
 msgid "{0} documentos unidos en «{1}» ({2} páginas)."
@@ -16860,6 +17396,7 @@ msgid "{0} pt"
 msgstr "{0} pt"
 
 #: app/ui/main_window.py
+#: app/ui/organize_dialogs.py
 msgid "{0} páginas"
 msgstr "{0} pages"
 
@@ -16894,10 +17431,6 @@ msgstr "{0} is used to move around the document or the windows: choose another o
 #: app/ui/search_panel.py
 msgid "{0} sitios cambiados."
 msgstr "{0} places changed."
-
-#: app/ui/series_dialog.py
-msgid "{0} sitios no tienen una columna con su nombre: elígela tú. Los que dejes así no se tocan."
-msgstr "{0} places have no column with their name: choose it yourself. Those you leave like that are not touched."
 
 #: app/ui/data_panel.py
 msgid "{0} sitios · pág. {1}"
@@ -16995,6 +17528,10 @@ msgstr "“As they were” goes back to what is seen when the document opens."
 msgid "«Comparar» te enseña qué ha cambiado entre dos versiones de un documento."
 msgstr "“Compare” shows you what has changed between two versions of a document."
 
+#: app/ui/main_window.py
+msgid "«Comprobar firmas» te dice si todo está bien. Para comprobarla también fuera, ábrelo con Adobe Reader o súbelo a VALIDe (valide.redsara.es)."
+msgstr "“Check signatures” tells you if everything is right. To check it elsewhere too, open it with Adobe Reader or upload it to VALIDe (valide.redsara.es)."
+
 #: app/ui/help_topics.py
 msgid "«Cuáles» imprime solo las impares o solo las pares: para las dos caras a mano, primero las impares, da la vuelta al papel y luego las pares."
 msgstr "“Which” prints only the odd or only the even pages: for both sides by hand, first the odd ones, turn the paper over and then the even ones."
@@ -17064,12 +17601,16 @@ msgid "«Nuevo sello con imagen…» guarda el sello de tinta o el logotipo de t
 msgstr "“New stamp with image…” keeps your company's ink stamp or logo."
 
 #: app/ui/help_topics.py
-msgid "«Nuevo sello…» guarda un sello con tus palabras. «Tamaño» elige lo grande que sale."
-msgstr "“New stamp…” keeps a stamp with your words. “Size” chooses how big it comes out."
+msgid "«Nuevo sello…» guarda un sello con tus palabras, en rojo, azul, verde o negro, y con la fecha debajo si quieres. «Tamaño» elige lo grande que sale."
+msgstr "“New stamp…” saves a stamp with your own words, in red, blue, green or black, and with the date below if you want. “Size” chooses how big it is."
 
 #: app/ui/help_topics.py
 msgid "«Ocultar anotaciones» solo cambia lo que ves: lo que guardas sigue llevándolas. Para pasar el documento limpio, usa esta función."
 msgstr "“Hide annotations” only changes what you see: what you save still has them. To pass on the document clean, use this function."
+
+#: app/ui/help_topics.py
+msgid "«Orientación» pone el papel vertical u horizontal; en «Automática», como es cada página."
+msgstr "“Orientation” sets the paper to portrait or landscape; on “Automatic”, as each page is."
 
 #: app/ui/help_topics.py
 msgid "«Parar» deja lo que ya está hecho."
@@ -17090,6 +17631,10 @@ msgstr "“Tables to Excel” takes the tables out of a PDF with their numbers r
 #: app/ui/many_files_dialog.py
 msgid "«Poner una contraseña» tiene que ir después de los otros cambios."
 msgstr "“Put a password” has to go after the other changes."
+
+#: app/ui/help_topics.py
+msgid "«Por nombre» ordena la lista: «Tema 2» va antes que «Tema 10»."
+msgstr "“By name” sorts the list: “Unit 2” goes before “Unit 10”."
 
 #: app/ui/help_topics.py
 msgid "«Probar» deja de crear y te deja rellenarlo para ver cómo queda; vuelve con «Crear formulario»."
@@ -17279,6 +17824,7 @@ msgstr "“{0}” had been moved: it is in {1}. The links to it have been correc
 msgid "«{0}» se llama .pdf pero es un {1}: se ha abierto como lo que es. Para conservarlo como PDF de verdad, «Guardar como»."
 msgstr "“{0}” is called .pdf but it is a {1}: it has been opened as what it is. To keep it as a real PDF, use “Save as”."
 
+#: app/ui/pages_dialog.py
 #: app/ui/print_dialog.py
 msgid "«{0}» se sale del documento, que tiene {1} páginas."
 msgstr "“{0}” goes beyond the document, which has {1} pages."
@@ -17383,6 +17929,14 @@ msgstr "Delete the list “{0}”?"
 msgid "¿Con qué correo escribes?"
 msgstr "Which email do you write with?"
 
+#: app/ui/compare_window.py
+msgid "¿Con qué quieres comparar «{0}»?"
+msgstr "What do you want to compare “{0}” with?"
+
+#: app/ui/organize_dialogs.py
+msgid "¿Cuáles?"
+msgstr "Which ones?"
+
 #: app/ui/organize_dialogs.py
 msgid "¿De qué páginas?"
 msgstr "From which pages?"
@@ -17408,7 +17962,7 @@ msgid "¿El mismo formulario para 20 clientes? «Rellenar en serie» saca un PDF
 msgstr "The same form for 20 customers? “Fill in bulk” makes a PDF for each row of your Excel table."
 
 #: app/ui/main_window.py
-msgid "¿Eliminar {0} de «{1}»?\n\nEl archivo no cambia hasta que guardes, y Deshacer (Ctrl+Z) lo deja como estaba, incluso después de guardar."
+msgid "¿Eliminar de «{1}» {0}?\n\nEl archivo no cambia hasta que guardes, y Deshacer (Ctrl+Z) lo deja como estaba, incluso después de guardar."
 msgstr "Delete {0} from “{1}”?\n\nThe file does not change until you save, and Undo (Ctrl+Z) leaves it as it was, even after saving."
 
 #: app/ui/help_topics.py

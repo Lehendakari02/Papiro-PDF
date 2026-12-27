@@ -2,9 +2,11 @@
 «Contraseña»: which documents go together, how one is cut, where pages go,
 what is taken out, how much it is packed and with which password."""
 
+import re
 from pathlib import Path
 
 from PySide6.QtCore import Qt
+from PySide6.QtGui import QPainter, QPalette
 from PySide6.QtWidgets import (
     QButtonGroup,
     QCheckBox,
@@ -30,11 +32,17 @@ from PySide6.QtWidgets import (
 from app.core import other_formats
 from app.core.combine import EVERY, OUTLINE, RANGES, SIZE, every, parse_ranges
 from app.core.compress import NORMAL, STRONG
+from app.core.document import PdfOpenError, read_document_info
 from app.core.export import IMAGE_KINDS, JPEG, PNG, RESOLUTIONS
+from app.core.printing import PageRangeError, parse_pages
 from app.core.protection import CHANGE, COPY, FILL, MIN_LENGTH, PRINT
 from app.core.split_size import MEGABYTE, megabytes_text
+from app.ui.pages_dialog import PageChooser, password_box, show_as
 
 PATH_ROLE = Qt.ItemDataRole.UserRole
+COUNT_ROLE = Qt.ItemDataRole.UserRole + 1  # its pages, 0 if they are not known
+LOCKED_ROLE = Qt.ItemDataRole.UserRole + 3  # whether it asks for a password
+PAGES_ROLE = Qt.ItemDataRole.UserRole + 2  # which ones go, as typed ("": all)
 DEFAULT_PART_MB = 10.0  # a usual limit of mail and e-government portals
 
 
@@ -44,6 +52,18 @@ class _FileList(QListWidget):
     def __init__(self, dropped) -> None:
         super().__init__()
         self._dropped = dropped
+
+    def paintEvent(self, event) -> None:  # noqa: N802 (Qt's name)
+        super().paintEvent(event)
+        if self.count():
+            return
+        painter = QPainter(self.viewport())
+        painter.setPen(self.palette().color(QPalette.ColorRole.PlaceholderText))
+        painter.drawText(
+            self.viewport().rect().adjusted(16, 8, -16, -8),
+            Qt.AlignmentFlag.AlignCenter | Qt.TextFlag.TextWordWrap,
+            self.tr("Arrastra aquí los archivos o una carpeta, o añádelos con los botones."),
+        )
 
     @staticmethod
     def _files(event) -> list[str]:
@@ -83,7 +103,8 @@ class _FileList(QListWidget):
 
 
 class MergeDialog(QDialog):
-    """After ``exec()`` returns ``Accepted``: ``paths``, in the order chosen."""
+    """After ``exec()`` returns ``Accepted``: ``paths``, in the order chosen,
+    and ``pages``: for each one, which of its pages go (None: all)."""
 
     def __init__(
         self,
@@ -93,7 +114,7 @@ class MergeDialog(QDialog):
     ) -> None:
         super().__init__(parent)
         self.setWindowTitle(self.tr("Unir documentos"))
-        self.setMinimumSize(560, 420)
+        self.setMinimumSize(640, 460)
         self.open_documents = open_documents or []
         self.unsaved = {path for path, modified in self.open_documents if modified}
 
@@ -124,16 +145,32 @@ class MergeDialog(QDialog):
         self.down_button.clicked.connect(lambda: self.move_selected(1))
         self.remove_button = QPushButton(self.tr("&Quitar"))
         self.remove_button.clicked.connect(self.remove_selected)
+        self.by_name_button = QPushButton(self.tr("Por &nombre"))
+        self.by_name_button.setToolTip(
+            self.tr("Ordena la lista por el nombre: «Tema 2» va antes que «Tema 10»")
+        )
+        self.by_name_button.clicked.connect(self.sort_by_name)
         row = QHBoxLayout()
         for button in (
             add,
             self.add_open_button,
             self.up_button,
             self.down_button,
+            self.by_name_button,
             self.remove_button,
         ):
             row.addWidget(button)
         row.addStretch(1)
+
+        self.pages_edit = QLineEdit()
+        self.pages_edit.setAccessibleName(self.tr("Páginas que entran del documento elegido"))
+        self.pages_edit.setPlaceholderText(self.tr("Todas. O escribe cuáles: 1-5, 8, 12-"))
+        self.pages_edit.textEdited.connect(self._pages_typed)
+        pages_label = QLabel(self.tr("&Páginas del elegido:"))
+        pages_label.setBuddy(self.pages_edit)
+        pages_row = QHBoxLayout()
+        pages_row.addWidget(pages_label)
+        pages_row.addWidget(self.pages_edit, 1)
 
         self.note = QLabel()
         self.note.setObjectName("dialogNote")
@@ -151,6 +188,7 @@ class MergeDialog(QDialog):
         layout.addWidget(explanation)
         layout.addWidget(self.list, 1)
         layout.addLayout(row)
+        layout.addLayout(pages_row)
         layout.addWidget(self.note)
         layout.addWidget(self.buttons)
         self.add(first or [])
@@ -160,17 +198,73 @@ class MergeDialog(QDialog):
     def paths(self) -> list[Path]:
         return [Path(self.list.item(row).data(PATH_ROLE)) for row in range(self.list.count())]
 
+    def _chosen_of(self, item: QListWidgetItem) -> list[int] | None:
+        """The pages that go of a document (None: all). Raises ``PageRangeError``."""
+        typed = item.data(PAGES_ROLE) or ""
+        return parse_pages(typed, item.data(COUNT_ROLE)) if typed.strip() else None
+
+    @property
+    def pages(self) -> list[list[int] | None]:
+        return [self._chosen_of(self.list.item(row)) for row in range(self.list.count())]
+
+    @staticmethod
+    def _look_at(path: Path) -> tuple[int, bool]:
+        """How many pages it has (0: not known) and whether it is locked."""
+        if other_formats.kind_of(path) != other_formats.PDF:
+            return 0, False  # known once it is converted
+        try:
+            info = read_document_info(path)
+        except (PdfOpenError, OSError):
+            return 0, False
+        return (0, True) if info.needs_password else (info.page_count, False)
+
+    def _name(self, item: QListWidgetItem) -> None:
+        path, count = Path(item.data(PATH_ROLE)), item.data(COUNT_ROLE)
+        typed = (item.data(PAGES_ROLE) or "").strip()
+        text = path.name
+        if typed:
+            text += "  —  " + self.tr("solo las páginas {0}").format(typed)
+        elif count:
+            text += "  —  " + (
+                self.tr("1 página") if count == 1 else self.tr("{0} páginas").format(count)
+            )
+        elif item.data(LOCKED_ROLE):
+            text += "  —  " + self.tr("con contraseña")
+        text += f"  —  {path.parent}"
+        if path in self.unsaved:
+            text += self.tr("  (tiene cambios sin guardar: se une lo guardado)")
+        item.setText(text)
+
     def add(self, paths) -> None:
         """Put documents at the end of the list. The same one may go twice."""
         for path in map(Path, paths):
             if path.suffix.lower() not in other_formats.open_suffixes():
                 continue
-            text = f"{path.name}  —  {path.parent}"
-            if path in self.unsaved:
-                text += self.tr("  (tiene cambios sin guardar: se une lo guardado)")
-            item = QListWidgetItem(text)
+            item = QListWidgetItem()
             item.setData(PATH_ROLE, str(path))
+            count, locked = self._look_at(path)
+            item.setData(COUNT_ROLE, count)
+            item.setData(LOCKED_ROLE, locked)
             item.setToolTip(str(path))
+            self._name(item)
+            self.list.addItem(item)
+        self._update_buttons()
+
+    def _pages_typed(self, text: str) -> None:
+        items = self.list.selectedItems()
+        if len(items) == 1:
+            items[0].setData(PAGES_ROLE, text)
+            self._name(items[0])
+        self._update_buttons()
+
+    def sort_by_name(self) -> None:
+        def key(item: QListWidgetItem) -> list:
+            pieces = re.split(r"(\d+)", Path(item.data(PATH_ROLE)).name.casefold())
+            return [(piece.isdigit(), int(piece) if piece.isdigit() else piece) for piece in pieces]
+
+        items = [self.list.takeItem(0) for _row in range(self.list.count())]
+        # A number and a word are never compared: they are at odd and even places.
+        for item in sorted(items, key=key):
             self.list.addItem(item)
         self._update_buttons()
 
@@ -204,10 +298,20 @@ class MergeDialog(QDialog):
         self.merge_button.setText(
             self.tr("Unir {0} documentos").format(count) if count >= 2 else self.tr("Unir")
         )
-        picked = bool(self.list.selectedItems())
+        picked = self.list.selectedItems()
         for button in (self.up_button, self.down_button, self.remove_button):
-            button.setEnabled(picked)
-        if count < 2:
+            button.setEnabled(bool(picked))
+        self.by_name_button.setEnabled(count > 1)
+        one = picked[0] if len(picked) == 1 else None
+        self.pages_edit.setEnabled(one is not None and one.data(COUNT_ROLE) > 1)
+        if not self.pages_edit.hasFocus() or one is None:
+            self.pages_edit.setText((one.data(PAGES_ROLE) or "") if one is not None else "")
+        wrong = self._wrong_pages()
+        show_as(self.note, "dialogError" if wrong else "dialogNote")
+        if wrong:
+            self.merge_button.setEnabled(False)
+            text = wrong
+        elif count < 2:
             text = self.tr("Añade al menos dos documentos.")
         elif any(path in self.unsaved for path in self.paths):
             text = self.tr(
@@ -217,6 +321,19 @@ class MergeDialog(QDialog):
             text = ""
         self.note.setText(text)
         self.note.setVisible(bool(text))
+
+    def _wrong_pages(self) -> str:
+        """Which document has pages typed that make no sense, if any."""
+        for row in range(self.list.count()):
+            item = self.list.item(row)
+            try:
+                self._chosen_of(item)
+            except PageRangeError:
+                return self.tr(
+                    "No entiendo las páginas de «{0}», que tiene {1}. Escribe, por ejemplo: "
+                    "1-5, 8, 12-"
+                ).format(Path(item.data(PATH_ROLE)).name, item.data(COUNT_ROLE))
+        return ""
 
 
 class SplitDialog(QDialog):
@@ -234,6 +351,7 @@ class SplitDialog(QDialog):
         size: int = 1,
         weight: int = 0,
         megabytes: float = DEFAULT_PART_MB,
+        has_password: bool = False,
     ) -> None:
         super().__init__(parent)
         self.setWindowTitle(self.tr("Dividir «{0}»").format(name))
@@ -256,7 +374,8 @@ class SplitDialog(QDialog):
         self.size_box = QSpinBox()
         self.size_box.setRange(1, max(1, count))
         self.size_box.setValue(max(1, min(size, count)))
-        self.size_box.setSuffix(self.tr(" páginas"))
+        self._name_size()
+        self.size_box.valueChanged.connect(lambda _value: self._name_size())
         self.size_box.setAccessibleName(self.tr("Páginas de cada parte"))
         self.ranges_button = QRadioButton(self.tr("Por páginas:"))
         self.ranges_edit = QLineEdit()
@@ -309,6 +428,9 @@ class SplitDialog(QDialog):
         folder_row = QHBoxLayout()
         folder_row.addWidget(self.folder_label, 1)
         folder_row.addWidget(change)
+        for box in (self.size_box, self.megabytes_box):
+            box.setMinimumHeight(34)  # as tall as the field between them
+        self.password_box = password_box(has_password)
 
         self.note = QLabel()
         self.note.setObjectName("dialogNote")
@@ -326,6 +448,8 @@ class SplitDialog(QDialog):
         layout.addWidget(explanation)
         layout.addLayout(grid)
         layout.addLayout(folder_row)
+        layout.addWidget(self.password_box)
+        self.password_box.setVisible(has_password)
         layout.addWidget(self.note)
         layout.addWidget(self.buttons)
 
@@ -335,6 +459,14 @@ class SplitDialog(QDialog):
         self.megabytes_box.valueChanged.connect(lambda _value: self._choose(self.weight_button))
         self._show_folder()
         self._update()
+
+    def _name_size(self) -> None:
+        one = self.size_box.value() == 1
+        self.size_box.setSuffix(self.tr(" página") if one else self.tr(" páginas"))
+
+    @property
+    def keep_password(self) -> bool:
+        return not self.password_box.isHidden() and self.password_box.isChecked()
 
     @property
     def chosen_way(self) -> str:
@@ -417,10 +549,20 @@ class SplitDialog(QDialog):
 
 class InsertWhereDialog(QDialog):
     """Where the pages go. After ``exec()`` returns ``Accepted``: ``at``,
-    the place the first of them takes (counting from 0)."""
+    the place the first of them takes (counting from 0), and ``theirs``: which
+    pages go of the only PDF chosen, of ``their_count`` pages (None: all)."""
 
-    def __init__(self, parent: QWidget | None, what: str, count: int, current: int) -> None:
+    def __init__(
+        self,
+        parent: QWidget | None,
+        what: str,
+        count: int,
+        current: int,
+        their_count: int = 0,
+        at: int | None = None,
+    ) -> None:
         super().__init__(parent)
+        self.their_count = their_count
         self.setWindowTitle(self.tr("Insertar páginas"))
         self.count = count
         explanation = QLabel(self.tr("¿Dónde van {0}?").format(what))
@@ -440,6 +582,12 @@ class InsertWhereDialog(QDialog):
         self.page_box.setAccessibleName(self.tr("Número de página"))
         self.page_box.valueChanged.connect(lambda _value: self.after_page.setChecked(True))
         self.after_current.setChecked(True)
+        if at is not None:  # said already: after the miniature picked
+            (self.first if at == 0 else self.last if at == count else self.after_page).setChecked(
+                True
+            )
+            if 0 < at < count:
+                self.page_box.setValue(at)
         grid = QGridLayout()
         grid.addWidget(self.after_current, 0, 0, 1, 2)
         grid.addWidget(self.first, 1, 0, 1, 2)
@@ -447,15 +595,70 @@ class InsertWhereDialog(QDialog):
         grid.addWidget(self.after_page, 3, 0)
         grid.addWidget(self.page_box, 3, 1)
         grid.setColumnStretch(1, 1)
+        # Two groups: where they go and which ones are asked apart.
+        where = QButtonGroup(self)
+        for button in (self.after_current, self.first, self.last, self.after_page):
+            where.addButton(button)
+        self.all_theirs = QRadioButton(self.tr("Todas ({0})").format(their_count))
+        self.some_theirs = QRadioButton(self.tr("Solo estas:"))
+        self.theirs_edit = QLineEdit()
+        self.theirs_edit.setPlaceholderText(self.tr("Por ejemplo: 1-5, 8, 12-"))
+        self.theirs_edit.setAccessibleName(self.tr("Páginas que se insertan"))
+        which = QButtonGroup(self)
+        which.addButton(self.all_theirs)
+        which.addButton(self.some_theirs)
+        self.all_theirs.setChecked(True)
+        self.theirs_edit.textEdited.connect(lambda _text: self.some_theirs.setChecked(True))
+        self.theirs_edit.textEdited.connect(lambda _text: self._update())
+        which.buttonToggled.connect(lambda _button, on: on and self._update())
+        self.note = QLabel()
+        self.note.setObjectName("dialogError")
+        self.note.setWordWrap(True)
         buttons = QDialogButtonBox()
-        buttons.addButton(self.tr("Insertar"), QDialogButtonBox.ButtonRole.AcceptRole)
+        self.go_button = buttons.addButton(
+            self.tr("Insertar"), QDialogButtonBox.ButtonRole.AcceptRole
+        )
         buttons.addButton(self.tr("Cancelar"), QDialogButtonBox.ButtonRole.RejectRole)
         buttons.accepted.connect(self.accept)
         buttons.rejected.connect(self.reject)
         layout = QVBoxLayout(self)
         layout.addWidget(explanation)
         layout.addLayout(grid)
+        self.which_box = QWidget()
+        which_layout = QVBoxLayout(self.which_box)
+        which_layout.setContentsMargins(0, 8, 0, 0)
+        which_layout.addWidget(QLabel(self.tr("¿Cuáles?")))
+        which_layout.addWidget(self.all_theirs)
+        row = QHBoxLayout()
+        row.addWidget(self.some_theirs)
+        row.addWidget(self.theirs_edit, 1)
+        which_layout.addLayout(row)
+        self.which_box.setVisible(their_count > 1)
+        layout.addWidget(self.which_box)
+        layout.addWidget(self.note)
         layout.addWidget(buttons)
+        self._update()
+
+    @property
+    def theirs(self) -> list[int] | None:
+        """None: all of them. Raises ``PageRangeError``."""
+        if self.their_count < 2 or self.all_theirs.isChecked():
+            return None
+        return parse_pages(self.theirs_edit.text(), self.their_count)
+
+    def _update(self) -> None:
+        text, right = "", True
+        try:
+            _ = self.theirs
+        except PageRangeError:
+            right = False
+            if self.theirs_edit.text().strip():
+                text = self.tr(
+                    "No entiendo esas páginas. Escribe, por ejemplo: 1-5, 8, 12- (tiene {0})."
+                ).format(self.their_count)
+        self.note.setText(text)
+        self.note.setVisible(bool(text))
+        self.go_button.setEnabled(right)
 
     @property
     def at(self) -> int:
@@ -953,6 +1156,8 @@ class ProtectDialog(QDialog):
         )
         warning.setWordWrap(True)
         self.to_restrict.toggled.connect(warning.setHidden)
+        warning.setHidden(has_password)  # taking it off, there is none to write down
+        self.change.toggled.connect(warning.setVisible)
         self.signed_note = QLabel(
             self.tr(
                 "Este documento está firmado con certificado: en la copia las firmas ya "
@@ -1162,16 +1367,27 @@ class SplitPagesDialog(QDialog):
     """«Partir páginas dobles»: which pages and where. After ``exec()`` returns
     ``Accepted``: ``pages`` and ``by_fold``."""
 
-    def __init__(self, parent: QWidget | None, wide: list[int], current: int) -> None:
+    def __init__(
+        self, parent: QWidget | None, wide: list[int], current: int, count: int | None = None
+    ) -> None:
         super().__init__(parent)
         self.setWindowTitle(self.tr("Partir páginas dobles"))
         self.wide, self.current = wide, current
+        self.count = count if count is not None else max([current, *wide]) + 1
         self.all_wide = QRadioButton(
             self.tr("&Todas las que son más anchas que altas ({0})").format(len(wide))
         )
         self.this_page = QRadioButton(self.tr("Solo es&ta página ({0})").format(current + 1))
+        self.these = QRadioButton(self.tr("&Estas páginas:"))
+        self.these_edit = QLineEdit()
+        self.these_edit.setPlaceholderText(self.tr("Por ejemplo: 1-5, 8, 12-"))
+        self.these_edit.setAccessibleName(self.tr("Páginas que se parten"))
+        self.these_edit.textEdited.connect(lambda _text: self.these.setChecked(True))
+        self.these_edit.textEdited.connect(lambda _text: self._update())
         self.all_wide.setEnabled(bool(wide))
         (self.all_wide if wide else self.this_page).setChecked(True)
+        for button in (self.all_wide, self.this_page, self.these):
+            button.toggled.connect(lambda _on: self._update())
         self.fold = QCheckBox(self.tr("&Buscar el pliegue en cada una (si no, justo por la mitad)"))
         self.fold.setChecked(True)
         note = QLabel(
@@ -1183,18 +1399,46 @@ class SplitPagesDialog(QDialog):
         )
         note.setObjectName("dialogNote")
         note.setWordWrap(True)
+        self.problem = QLabel()
+        self.problem.setObjectName("dialogError")
+        self.problem.setWordWrap(True)
         buttons = QDialogButtonBox()
-        buttons.addButton(self.tr("Partir"), QDialogButtonBox.ButtonRole.AcceptRole)
+        self.go_button = buttons.addButton(
+            self.tr("Partir"), QDialogButtonBox.ButtonRole.AcceptRole
+        )
         buttons.addButton(self.tr("Cancelar"), QDialogButtonBox.ButtonRole.RejectRole)
         buttons.accepted.connect(self.accept)
         buttons.rejected.connect(self.reject)
         layout = QVBoxLayout(self)
-        for widget in (self.all_wide, self.this_page, self.fold, note, buttons):
+        layout.addWidget(self.all_wide)
+        layout.addWidget(self.this_page)
+        row = QHBoxLayout()
+        row.addWidget(self.these)
+        row.addWidget(self.these_edit, 1)
+        layout.addLayout(row)
+        for widget in (self.fold, note, self.problem, buttons):
             layout.addWidget(widget)
+        self._update()
 
     @property
     def pages(self) -> list[int]:
-        return list(self.wide) if self.all_wide.isChecked() else [self.current]
+        if self.all_wide.isChecked():
+            return list(self.wide)
+        if self.this_page.isChecked():
+            return [self.current]
+        try:
+            return sorted(parse_pages(self.these_edit.text(), self.count))
+        except PageRangeError:
+            return []
+
+    def _update(self) -> None:
+        pages = self.pages
+        self.go_button.setEnabled(bool(pages))
+        wrong = not pages and bool(self.these_edit.text().strip())
+        self.problem.setText(
+            self.tr("No entiendo esas páginas. Escribe, por ejemplo: 1-5, 8, 12-") if wrong else ""
+        )
+        self.problem.setVisible(wrong)
 
     @property
     def by_fold(self) -> bool:
@@ -1205,7 +1449,13 @@ class ResizeDialog(QDialog):
     """«Cambiar el tamaño de las páginas»: which paper and which pages. After
     ``exec()`` returns ``Accepted``: ``size`` (points, upright) and ``pages``."""
 
-    def __init__(self, parent: QWidget | None, count: int, current: int) -> None:
+    def __init__(
+        self,
+        parent: QWidget | None,
+        count: int,
+        current: int,
+        picked: list[int] | None = None,
+    ) -> None:
         from app.core.properties import PAPER
 
         super().__init__(parent)
@@ -1217,9 +1467,31 @@ class ResizeDialog(QDialog):
             width, height = PAPER[name]
             millimetres = f"{round(width * 25.4 / 72)} × {round(height * 25.4 / 72)} mm"
             self.paper_box.addItem(f"{name} ({millimetres})", (float(width), float(height)))
-        self.all_pages = QRadioButton(self.tr("&Todas las páginas ({0})").format(count))
-        self.this_page = QRadioButton(self.tr("Solo es&ta página ({0})").format(current + 1))
-        self.all_pages.setChecked(True)
+        self.paper_box.addItem(self.tr("Otro tamaño…"), None)
+        self.width_box, self.height_box = QDoubleSpinBox(), QDoubleSpinBox()
+        for box, name, value in (
+            (self.width_box, self.tr("Ancho"), 21.0),
+            (self.height_box, self.tr("Alto"), 29.7),
+        ):
+            box.setRange(2, 300)
+            box.setDecimals(1)
+            box.setSuffix(" cm")
+            box.setValue(value)
+            box.setAccessibleName(name)
+        self.own_size = QWidget()
+        own = QHBoxLayout(self.own_size)
+        own.setContentsMargins(0, 0, 0, 0)
+        own.addWidget(self.width_box)
+        own.addWidget(QLabel(self.tr("de ancho  ×")))
+        own.addWidget(self.height_box)
+        own.addWidget(QLabel(self.tr("de alto")))
+        own.addStretch(1)
+        self.chooser = PageChooser(count, current, picked)
+        if not picked or len(picked) < 2:
+            self.chooser.all_button.setChecked(True)
+        self.problem = QLabel()
+        self.problem.setObjectName("dialogError")
+        self.problem.setWordWrap(True)
         note = QLabel(
             self.tr(
                 "Cada página se hace más grande o más pequeña, sin deformarse, y se centra "
@@ -1231,22 +1503,38 @@ class ResizeDialog(QDialog):
         note.setWordWrap(True)
         form = QFormLayout()
         form.addRow(self.tr("&Papel:"), self.paper_box)
+        form.addRow(self.tr("Medidas:"), self.own_size)
         buttons = QDialogButtonBox()
-        buttons.addButton(self.tr("Cambiar"), QDialogButtonBox.ButtonRole.AcceptRole)
+        self.go_button = buttons.addButton(
+            self.tr("Cambiar"), QDialogButtonBox.ButtonRole.AcceptRole
+        )
         buttons.addButton(self.tr("Cancelar"), QDialogButtonBox.ButtonRole.RejectRole)
         buttons.accepted.connect(self.accept)
         buttons.rejected.connect(self.reject)
         layout = QVBoxLayout(self)
         layout.addLayout(form)
-        layout.addWidget(self.all_pages)
-        layout.addWidget(self.this_page)
+        layout.addWidget(self.chooser)
+        layout.addWidget(self.problem)
         layout.addWidget(note)
         layout.addWidget(buttons)
 
+        def refresh() -> None:
+            form.setRowVisible(self.own_size, self.paper_box.currentData() is None)
+            self.problem.setText(self.chooser.problem())
+            self.problem.setVisible(bool(self.chooser.problem()))
+            self.go_button.setEnabled(bool(self.chooser.pages()))
+
+        self.chooser.changed.connect(refresh)
+        self.paper_box.currentIndexChanged.connect(lambda _index: refresh())
+        refresh()
+
     @property
     def size(self) -> tuple[float, float]:
-        return self.paper_box.currentData()
+        known = self.paper_box.currentData()
+        if known is not None:
+            return known
+        return (self.width_box.value() * 72 / 2.54, self.height_box.value() * 72 / 2.54)
 
     @property
     def pages(self) -> list[int]:
-        return list(range(self.count)) if self.all_pages.isChecked() else [self.current]
+        return sorted(self.chooser.pages())

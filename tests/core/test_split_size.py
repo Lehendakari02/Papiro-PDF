@@ -97,3 +97,10 @@ def test_in_a_process_of_its_own(tmp_path):
         time.sleep(0.02)
     work.stop()
     assert work.answer()[0] == "split" and len(work.answer()[1].files) == 2
+
+
+def test_the_parts_keep_the_password(tmp_path, sample):
+    locked = Source(sample("con-contrasena.pdf"), "lector")
+    parts = split_by_size(locked, 10_000_000, tmp_path, password="lector")
+    with pymupdf.open(parts.files[0]) as doc:
+        assert doc.needs_pass and doc.authenticate("lector")

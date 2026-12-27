@@ -40,13 +40,15 @@ def split_by_size(
     folder: Path,
     progress: Callable[[int, int], bool | None] | None = None,
     stem: str | None = None,
+    password: str | None = None,
 ) -> Parts:
     """The document cut into new ones of ``limit`` bytes at most, in
     ``folder``. ``progress(done, total)`` counts pages and stops it by
-    answering False (``CombineError``); then nothing is left behind."""
+    answering False (``CombineError``); then nothing is left behind. With
+    ``password``, the parts ask for it."""
     if limit <= 0:
         raise CombineError("the parts need a size")
-    source = Source(Path(source.path), source.password)
+    source = Source(Path(source.path), source.password, source.layers)
     folder = Path(folder)
     stem = stem or source.path.stem
     written: list[Path] = []  # each part, with a provisional name
@@ -66,7 +68,7 @@ def split_by_size(
                 raise CombineError("stopped")
             part = _pages_apart(doc, list(range(start, start + pages)))
             try:
-                _save(part, trial)
+                _save(part, trial, password)
             finally:
                 part.close()
             return trial.stat().st_size

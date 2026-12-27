@@ -75,8 +75,16 @@ def _printed_room(page, room: float = AUTO_ROOM) -> tuple[float, float, float, f
     import pymupdf
 
     pixmap = page.get_pixmap(dpi=AUTO_DPI, colorspace=pymupdf.csGRAY, annots=False)
-    width, height, stride = pixmap.width, pixmap.height, pixmap.stride
-    samples = pixmap.samples
+    return white_room(
+        pixmap.samples, pixmap.width, pixmap.height, pixmap.stride, 72 / AUTO_DPI, room
+    )
+
+
+def white_room(
+    samples: bytes, width: int, height: int, stride: int, scale: float, room: float = AUTO_ROOM
+) -> tuple[float, float, float, float] | None:
+    """The same, from the picture of a page in greys (a byte a dot), ``scale``
+    points each dot."""
     light = bytes(range(LIGHT, 256))
     top = bottom = None
     left, right = width, width
@@ -92,7 +100,6 @@ def _printed_room(page, room: float = AUTO_ROOM) -> tuple[float, float, float, f
         right = min(right, width - len(line.rstrip(light)))
     if top is None or bottom is None:
         return None
-    scale = 72 / AUTO_DPI
     return (
         max(0.0, left * scale - room),
         max(0.0, top * scale - room),
