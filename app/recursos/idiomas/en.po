@@ -2888,8 +2888,8 @@ msgid "Cifras del número"
 msgstr "Digits of the number"
 
 #: app/ui/help_topics.py
-msgid "Ciérralo solo si no tiene que firmarlo nadie más. Solo puede hacerlo la primera firma del documento."
-msgstr "Close it only if nobody else has to sign it. Only the first signature of the document can do it."
+msgid "Ciérralo solo si no tiene que firmarlo nadie más."
+msgstr "Close it only if nobody else has to sign it."
 
 #: app/ui/main_window.py
 #: app/ui/settings_dialog.py
@@ -3099,8 +3099,8 @@ msgid "Con cualquier firma se nota si alguien cambia el documento. Al cerrarlo, 
 msgstr "With any signature it shows if someone changes the document. Closing it also states that no change is allowed: Papiro and the other programs that check signatures will say yours is not valid if someone fills it in, annotates it or signs it afterwards."
 
 #: app/ui/sign_dialog.py
-msgid "Con cualquier firma se nota si alguien cambia el documento. Al cerrarlo, además, queda dicho que no se permite ningún cambio: si alguien lo rellena, lo anota o añade otra firma, la tuya saldrá como no válida. Ciérralo solo si no tiene que firmarlo nadie más. No se puede deshacer en el archivo cerrado."
-msgstr "With any signature it shows if someone changes the document. Closing it also states that no change is allowed: if someone fills it in, annotates it or adds another signature, yours will show as not valid. Close it only if nobody else has to sign it. It cannot be undone in the closed file."
+msgid "Con cualquier firma se nota si alguien cambia el documento. Al cerrarlo, además, queda dicho que no se permite ningún cambio: si alguien lo rellena, lo anota o añade otra firma, la tuya saldrá como no válida. Las firmas que ya tenga siguen valiendo. Ciérralo solo si no tiene que firmarlo nadie más. No se puede deshacer en el archivo cerrado."
+msgstr "With any signature it shows if someone changes the document. Closing it also states that no change is allowed: if someone fills it in, annotates it or adds another signature, yours will show as not valid. The signatures it already has are still valid. Close it only if nobody else has to sign it. It cannot be undone in the closed file."
 
 #: app/ui/help_topics.py
 msgid "Con DNIe en un Mac: instala OpenSC (de opensc-project.org) la primera vez; después mete la tarjeta en el lector y pulsa «Actualizar» en la ventana del certificado. El PIN lo pide el Mac."
@@ -10074,14 +10074,6 @@ msgid "No se puede abrir esa versión"
 msgstr "That version cannot be opened"
 
 #: app/ui/main_window.py
-msgid "No se puede cerrar"
-msgstr "It cannot be closed"
-
-#: app/ui/main_window.py
-msgid "No se puede cerrar: ya tiene una firma, y solo la primera puede hacerlo."
-msgstr "It cannot be closed: it already has a signature, and only the first one can do it."
-
-#: app/ui/main_window.py
 msgid "No se puede deshacer: ya se guardó sin eso. Está en Archivo → Versiones anteriores."
 msgstr "It cannot be undone: it was already saved without it. It is in File → Previous versions."
 
@@ -13725,6 +13717,10 @@ msgid "Si lo escribes otra vez, te lleva al siguiente con ese número."
 msgstr "If you type it again, it takes you to the next one with that number."
 
 #: app/ui/help_topics.py
+msgid "Si lo firman varias personas, lo cierra la última: las firmas de antes siguen valiendo."
+msgstr "If several people sign it, the last one closes it: the earlier signatures are still valid."
+
+#: app/ui/help_topics.py
 msgid "Si luego añades o quitas páginas, vuelve a ponerlos: los de antes se cambian por los nuevos, no se escriben encima."
 msgstr "If you later add or remove pages, put them again: the ones from before are replaced by the new ones, not written over."
 
@@ -16485,10 +16481,6 @@ msgstr "“{0}” is no longer in the contents; its pages are still there. Undo 
 msgid "«{0}» ya no tiene tecla."
 msgstr "“{0}” no longer has a key."
 
-#: app/ui/main_window.py
-msgid "«{0}» ya tiene una firma, y solo la primera puede cerrar un documento.\n\nPuedes firmarlo sin cerrarlo con «Firmar con certificado»: también se notará si alguien lo cambia después."
-msgstr "“{0}” already has a signature, and only the first one can close a document.\n\nYou can sign it without closing it with “Sign with certificate”: it will also show if someone changes it afterwards."
-
 #: app/ui/form_data_work.py
 msgid "«{0}»: el formulario no deja cambiar este campo."
 msgstr "“{0}”: the form does not let this field be changed."
@@ -16532,10 +16524,6 @@ msgstr "· “{0}”: its author does not allow signing it."
 #: app/ui/main_window.py
 msgid "· «{0}»: tiene contraseña (ábrelo antes en el programa)."
 msgstr "· “{0}”: it has a password (open it in the program first)."
-
-#: app/ui/main_window.py
-msgid "· «{0}»: ya tenía una firma, y solo la primera puede cerrar un documento. Fírmalo sin cerrarlo."
-msgstr "· “{0}”: it already had a signature, and only the first one can close a document. Sign it without closing it."
 
 #: app/ui/link_dialog.py
 msgid "¿A dónde lleva «{0}»?"

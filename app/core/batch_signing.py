@@ -22,7 +22,6 @@ from typing import TYPE_CHECKING
 
 from app.core.signing_base import (
     BOX_SIZE,
-    AlreadySigned,
     DocumentClosed,
     NotAllowed,
     PasswordProtected,
@@ -49,7 +48,7 @@ MARGIN = 36.0  # points between the box and the edges of the page: half an inch
 
 # What went wrong with one document.
 SIGNED, PASSWORD, NOT_ALLOWED, FAILED = "firmado", "contraseña", "no permitido", "fallo"
-ALREADY_SIGNED, CLOSED = "ya firmado", "cerrado"
+CLOSED = "cerrado"
 
 
 @dataclass(frozen=True)
@@ -64,7 +63,7 @@ class Placement:
 class Outcome:
     source: Path
     target: Path | None
-    result: str  # SIGNED, PASSWORD, NOT_ALLOWED, ALREADY_SIGNED, CLOSED or FAILED
+    result: str  # SIGNED, PASSWORD, NOT_ALLOWED, CLOSED or FAILED
     details: str = ""
 
 
@@ -156,8 +155,6 @@ def sign_many(
                 raise
             except PasswordProtected as error:
                 outcomes.append(Outcome(source, None, PASSWORD, str(error)))
-            except AlreadySigned as error:
-                outcomes.append(Outcome(source, None, ALREADY_SIGNED, str(error)))
             except DocumentClosed as error:
                 outcomes.append(Outcome(source, None, CLOSED, str(error)))
             except NotAllowed as error:
