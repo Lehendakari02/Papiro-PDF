@@ -34,7 +34,8 @@ Versión 1.4: **leer, estudiar, editar, rellenar, firmar, organizar y el papeleo
   (buscar en todos a la vez)
   y enlaces entre documentos; guardar una copia sin tus anotaciones para pasarla.
 - **Documentos escaneados**: reconocer el texto (OCR en español, inglés,
-  catalán, euskera y gallego, sin internet), marcarlos aunque no se haya reconocido,
+  catalán, euskera y gallego, sin internet), cambiar su texto en la propia foto con
+  una letra como la suya, marcarlos aunque no se haya reconocido,
   partir en dos los escaneos a doble página y escanear desde el escáner o la
   multifunción.
 - **Rellenar y firmar**: formularios, «Mis datos», sellos, firma manuscrita y firma
@@ -56,7 +57,8 @@ Versión 1.4: **leer, estudiar, editar, rellenar, firmar, organizar y el papeleo
   en blanco.
 - **Editar el texto del PDF como en Word**: haces clic en un párrafo y escribes,
   lo borras o lo arrastras, y lo de debajo se recoloca; también en tablas. Con
-  tipo de letra, tamaño, color, alineación y espacio entre líneas. Y
+  tipo de letra, tamaño, color, alineación y espacio entre líneas. También en
+  páginas escaneadas, y con las líneas, los recuadros y las tablas dibujadas. Y
   mover, cambiar, quitar o poner imágenes; buscar y reemplazar en todo el documento;
   hacer y cambiar enlaces y el índice.
 - **Nunca perder trabajo**: diario de recuperación tras un apagón, versiones

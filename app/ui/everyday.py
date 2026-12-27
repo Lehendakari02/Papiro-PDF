@@ -309,7 +309,9 @@ REQUESTS = {
         "quitar texto; eliminar texto; borrar palabra; cambiar palabra; sustituir palabra; "
         "corregir error; corregir errata; superíndice; subíndice; letra pequeña arriba; "
         "metros cuadrados; poner viñetas; hacer una lista; lista numerada; numerar una lista; "
-        "sangría; tachar una palabra del texto; separar las letras",
+        "sangría; tachar una palabra del texto; separar las letras; editar un pdf escaneado; "
+        "editar escaneado; cambiar el texto de una foto; cambiar texto de una imagen; "
+        "corregir un documento escaneado",
     ),
     "replace": QT_TRANSLATE_NOOP(
         "Everyday",
@@ -321,6 +323,12 @@ REQUESTS = {
         "Everyday",
         "quitar imagen; borrar imagen; borrar foto; cambiar imagen; mover imagen; mover foto; "
         "quitar logo; editar pdf",
+    ),
+    "edit_shapes": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "quitar una línea; borrar una raya; borrar una línea; quitar un recuadro; borrar un "
+        "cuadro; mover una línea; quitar una tabla; borrar los bordes; cambiar el color de una "
+        "tabla; cambiar el color de fondo; hacer una línea más gruesa; alargar una línea",
     ),
     "redact": QT_TRANSLATE_NOOP(
         "Everyday",

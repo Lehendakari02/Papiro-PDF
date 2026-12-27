@@ -648,10 +648,11 @@ FEATURES: list[Feature] = [
         "edit_text",
         ORGANIZE,
         "Editar texto",
-        "Cambiar, borrar o mover el texto del propio documento, como en Word",
+        "Cambiar, borrar o mover el texto del propio documento, también en páginas escaneadas",
         "editar pdf cambiar modificar corregir texto original párrafo palabra frase errata "
         "error sustituir reemplazar borrar quitar eliminar mover escribir word negrita "
-        "cursiva tamaño color letra tipo de letra fuente alinear centrar justificar interlineado",
+        "cursiva tamaño color letra tipo de letra fuente alinear centrar justificar interlineado "
+        "escaneado foto imagen",
     ),
     _f(
         "replace",
@@ -707,6 +708,14 @@ FEATURES: list[Feature] = [
         "Mover, cambiar de tamaño, quitar o sustituir una imagen del propio documento",
         "imagen imágenes foto logotipo logo mover quitar borrar sustituir reemplazar cambiar "
         "tamaño editar",
+    ),
+    _f(
+        "edit_shapes",
+        ORGANIZE,
+        "Editar líneas y recuadros",
+        "Mover, alargar, borrar o cambiar de color las líneas, recuadros y tablas del documento",
+        "línea líneas recuadro recuadros caja borde bordes marco tabla cuadrícula raya rayas "
+        "subrayado fondo color grosor mover quitar borrar alargar vector dibujo editar",
     ),
     _f(
         "redact",
@@ -852,6 +861,7 @@ ALSO_IN_MENU = {"beside": "more_study"}  # studying with two documents
 
 IN_MENU = {
     "edit_images": "edit_text",
+    "edit_shapes": "edit_text",
     "replace": "edit_text",
     "find_data": "redact",
     "resize_pages": "crop_pages",

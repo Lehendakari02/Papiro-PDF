@@ -1375,6 +1375,7 @@ msgid "Alta, para imprimir (300 ppp)"
 msgstr "Alta, per imprimir (300 ppp)"
 
 #: app/ui/color_menu.py
+#: app/ui/shape_tool.py
 msgid "Amarillo"
 msgstr "Groc"
 
@@ -1659,6 +1660,10 @@ msgid "Arrástralo para moverlo, o usa las flechas. Los tiradores cambian el tam
 msgstr "Arrossega'l per moure'l, o fes servir les fletxes. Les nanses canvien la mida."
 
 #: app/ui/help_topics.py
+msgid "Arrástralo para moverlo, tira de sus puntos para alargarlo, o usa la barra: color de la línea, grosor, color de dentro y «Borrar» (o Supr)."
+msgstr "Arrossega-ho per moure-ho, estira els punts per allargar-ho, o fes servir la barra: color de la línia, gruix, color de dins i «Esborrar» (o Supr)."
+
+#: app/ui/help_topics.py
 msgid "artículo apartado sección capítulo ley boe tema"
 msgstr "article apartat secció capítol llei boe tema"
 
@@ -1761,6 +1766,7 @@ msgstr "Ajuda: què sap fer el programa i com"
 
 #: app/ui/color_menu.py
 #: app/ui/page_marks_dialog.py
+#: app/ui/shape_tool.py
 #: app/ui/signature_dialog.py
 #: app/ui/text_editor.py
 msgid "Azul"
@@ -1929,6 +1935,7 @@ msgid "biblioteca temario temas carpeta progreso buscar en todos"
 msgstr "biblioteca temari temes carpeta progrés cercar a tots"
 
 #: app/ui/main_window.py
+#: app/ui/shape_tool.py
 msgid "Blanco"
 msgstr "Blanc"
 
@@ -1957,6 +1964,7 @@ msgstr "Esborrador"
 #: app/ui/conversation_panel.py
 #: app/ui/note_panel.py
 #: app/ui/picked_bar.py
+#: app/ui/shape_tool.py
 #: app/ui/signature_dialog.py
 #: app/ui/text_editor.py
 msgid "Borrar"
@@ -2458,8 +2466,8 @@ msgstr "Canviar unes pàgines per les d'un altre PDF, com un full signat i escan
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "Cambiar, borrar o mover el texto del propio documento, como en Word"
-msgstr "Canviar, esborrar o moure el text del mateix document, com a Word"
+msgid "Cambiar, borrar o mover el texto del propio documento, también en páginas escaneadas"
+msgstr "Canviar, esborrar o moure el text del mateix document, també en pàgines escanejades"
 
 #: app/ui/form_bar.py
 #: app/ui/series_dialog.py
@@ -2725,6 +2733,14 @@ msgstr "Co&lor:"
 msgid "Coincidencia exacta"
 msgstr "Coincidència exacta"
 
+#: app/ui/shape_tool.py
+msgid "Color de dentro"
+msgstr "Color de dins"
+
+#: app/ui/shape_tool.py
+msgid "Color de la línea"
+msgstr "Color de la línia"
+
 #: app/ui/main_window.py
 msgid "Color de {0}: {1}. La flecha de al lado lo cambia."
 msgstr "Color de {0}: {1}. La fletxa del costat el canvia."
@@ -2950,6 +2966,10 @@ msgstr "Amb Gmail o un altre correu al navegador, s'hi obre un correu nou i la c
 #: app/ui/print_dialog.py
 msgid "Con las &anotaciones (subrayados, notas y dibujos)"
 msgstr "Amb les &anotacions (subratllats, notes i dibuixos)"
+
+#: app/ui/help_topics.py
+msgid "Con Mayús, al arrastrar va recto, y al tirar de una esquina no se deforma. Las flechas mueven poco a poco (con Mayús, más)."
+msgstr "Amb Maj, en arrossegar va recte, i en estirar una cantonada no es deforma. Les fletxes mouen a poc a poc (amb Maj, més)."
 
 #: app/ui/help_topics.py
 msgid "Con Mayús, las líneas salen rectas, los recuadros cuadrados y los óvalos redondos."
@@ -3619,6 +3639,10 @@ msgstr "Deixar totes les pàgines en A4 (o A3, A5, Carta, Legal), sense deformar
 msgid "Demuestra ante cualquiera la hora exacta de la firma. Se pide a un servidor de sellos de tiempo, al que solo se envía una huella del documento, nunca el documento. Sin él la firma vale igual."
 msgstr "Demostra davant de qualsevol l'hora exacta de la signatura. Es demana a un servidor de segells de temps, al qual només s'envia una empremta del document, mai el document. Sense ell la signatura val igual."
 
+#: app/ui/shape_tool.py
+msgid "Dentro"
+msgstr "Dins"
+
 #: app/ui/crop_dialog.py
 msgid "Derecha:"
 msgstr "Dreta:"
@@ -3921,6 +3945,10 @@ msgid "doble clic arrastrar soltar predeterminado contraseña recientes word doc
 msgstr "doble clic arrossegar deixar anar predeterminat contrasenya recents word docx doc excel xls xlsx full de càlcul powerpoint ppt pptx presentació diapositives office convertir epub llibre electrònic xps txt text imatge malmès buit temporal"
 
 #: app/ui/help_topics.py
+msgid "Doble clic elige todo lo que está unido: una tabla entera, por ejemplo. «Todo lo unido» de la barra hace lo mismo."
+msgstr "El doble clic tria tot el que està unit: una taula sencera, per exemple. «Tot l'unit» de la barra fa el mateix."
+
+#: app/ui/help_topics.py
 msgid "Doble clic en una función y pulsa la tecla nueva."
 msgstr "Doble clic en una funció i prem la tecla nova."
 
@@ -4161,6 +4189,11 @@ msgstr "Editar la nota…"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
+msgid "Editar líneas y recuadros"
+msgstr "Editar línies i requadres"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
 msgid "Editar mis datos"
 msgstr "Editar les meves dades"
 
@@ -4170,16 +4203,16 @@ msgstr "Editar les meves dades…"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "editar pdf cambiar modificar corregir texto original párrafo palabra frase errata error sustituir reemplazar borrar quitar eliminar mover escribir word negrita cursiva tamaño color letra tipo de letra fuente alinear centrar justificar interlineado"
-msgstr "editar pdf canviar modificar corregir text original paràgraf paraula frase errata error substituir reemplaçar esborrar treure eliminar moure escriure word negreta cursiva mida color lletra tipus de lletra font alinear centrar justificar interlineat"
+msgid "editar pdf cambiar modificar corregir texto original párrafo palabra frase errata error sustituir reemplazar borrar quitar eliminar mover escribir word negrita cursiva tamaño color letra tipo de letra fuente alinear centrar justificar interlineado escaneado foto imagen"
+msgstr "editar pdf canviar modificar corregir text original paràgraf paraula frase errata error substituir reemplaçar esborrar treure eliminar moure escriure word negreta cursiva mida color lletra tipus de lletra font alinear centrar justificar interlineat escanejat foto imatge"
 
 #: app/ui/help_topics.py
-msgid "editar pdf cambiar palabra párrafo errata error fecha nombre modificar sustituir reemplazar borrar quitar eliminar mover word negrita cursiva tamaño color letra fuente tipografía alinear centrar justificar interlineado subrayado"
-msgstr "editar pdf canviar paraula paràgraf errata error data nom modificar substituir reemplaçar esborrar treure eliminar moure word negreta cursiva mida color lletra font tipografia alinear centrar justificar interlineat subratllat"
+msgid "editar pdf cambiar palabra párrafo errata error fecha nombre modificar sustituir reemplazar borrar quitar eliminar mover word negrita cursiva tamaño color letra fuente tipografía alinear centrar justificar interlineado subrayado escaneado foto"
+msgstr "editar pdf canviar paraula paràgraf errata error data nom modificar substituir reemplaçar esborrar treure eliminar moure word negreta cursiva mida color lletra font tipografia alinear centrar justificar interlineat subratllat escanejat foto"
 
 #: app/ui/everyday.py
-msgid "editar pdf; editar texto; cambiar texto; modificar texto; modificar pdf; borrar texto; quitar texto; eliminar texto; borrar palabra; cambiar palabra; sustituir palabra; corregir error; corregir errata; superíndice; subíndice; letra pequeña arriba; metros cuadrados; poner viñetas; hacer una lista; lista numerada; numerar una lista; sangría; tachar una palabra del texto; separar las letras"
-msgstr "editar pdf; editar text; canviar text; modificar text; modificar pdf; esborrar text; treure text; eliminar text; esborrar paraula; canviar paraula; substituir paraula; corregir error; corregir errata; superíndex; subíndex; lletra petita a dalt; metres quadrats; posar vinyetes; fer una llista; llista numerada; numerar una llista; sagnat; ratllar una paraula del text; separar les lletres"
+msgid "editar pdf; editar texto; cambiar texto; modificar texto; modificar pdf; borrar texto; quitar texto; eliminar texto; borrar palabra; cambiar palabra; sustituir palabra; corregir error; corregir errata; superíndice; subíndice; letra pequeña arriba; metros cuadrados; poner viñetas; hacer una lista; lista numerada; numerar una lista; sangría; tachar una palabra del texto; separar las letras; editar un pdf escaneado; editar escaneado; cambiar el texto de una foto; cambiar texto de una imagen; corregir un documento escaneado"
+msgstr "editar pdf; editar text; canviar text; modificar text; modificar pdf; esborrar text; treure text; eliminar text; esborrar paraula; canviar paraula; substituir paraula; corregir error; corregir errata; superíndex; subíndex; lletra petita a dalt; metres quadrats; posar vinyetes; fer una llista; llista numerada; numerar una llista; sagnat; ratllar una paraula del text; separar les lletres; editar un pdf escanejat; editar un escanejat; canviar el text d'una foto; canviar text d'una imatge; corregir un document escanejat"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -4557,8 +4590,17 @@ msgstr "Triar els documents que s'uniran"
 msgid "Elegir los PDF o las imágenes que se insertan"
 msgstr "Triar els PDF o les imatges que s'insereixen"
 
+#: app/ui/shape_tool.py
+msgid "Elegir también lo que toca, como una tabla entera (doble clic)"
+msgstr "Triar també el que toca, com una taula sencera (doble clic)"
+
+#: app/ui/shape_tool.py
+msgid "Elegir todo lo unido"
+msgstr "Triar tot l'unit"
+
 #: app/ui/paragraph_editor.py
 #: app/ui/picked_bar.py
+#: app/ui/shape_tool.py
 msgid "Elegir un color"
 msgstr "Triar un color"
 
@@ -4887,6 +4929,10 @@ msgid "En esta página no hay imágenes que se puedan cambiar (puede que formen 
 msgstr "En aquesta pàgina no hi ha imatges que es puguin canviar (potser formen part d'un dibuix)."
 
 #: app/ui/main_window.py
+msgid "En esta página no hay líneas ni recuadros que se puedan cambiar. Los de una página escaneada son parte de la foto."
+msgstr "En aquesta pàgina no hi ha línies ni requadres que es puguin canviar. Els d'una pàgina escanejada són part de la foto."
+
+#: app/ui/main_window.py
 msgid "En esta página no hay texto que editar. Para escribir algo nuevo, usa «Cuadro de texto»."
 msgstr "En aquesta pàgina no hi ha text per editar. Per escriure una cosa nova, fes servir «Quadre de text»."
 
@@ -4958,6 +5004,10 @@ msgstr "En el que s'ha seleccionat no hi ha text per copiar."
 msgid "En orden &inverso"
 msgstr "En ordre &invers"
 
+#: app/ui/help_topics.py
+msgid "En Organizar, abre el menú de «Editar texto» y elige «Editar líneas y recuadros»."
+msgstr "A Organitzar, obre el menú d'«Editar el text» i tria «Editar línies i requadres»."
+
 #: app/ui/form_bar.py
 msgid "En todo el documento"
 msgstr "A tot el document"
@@ -4973,6 +5023,10 @@ msgstr "En un document signat amb certificat, afegir o treure adjunts s'avisa en
 #: app/ui/help_topics.py
 msgid "En un documento firmado con certificado, ponerlos quita la validez de las firmas (el programa avisa al guardar): ponlos antes de firmar."
 msgstr "En un document signat amb certificat, posar-los treu la validesa de les signatures (el programa avisa en desar): posa'ls abans de signar."
+
+#: app/ui/help_topics.py
+msgid "En un escaneado con el texto reconocido, cambia las palabras en la propia foto."
+msgstr "En un escanejat amb el text reconegut, canvia les paraules en la mateixa foto."
 
 #: app/ui/help_topics.py
 msgid "En un escaneado, reconocer antes el texto («Reconocer texto») hace que cada campo tome el nombre que pone al lado."
@@ -5001,6 +5055,14 @@ msgstr "En un requadre o un oval cal tocar la vora."
 #: app/ui/help_topics.py
 msgid "En una casilla, «sí», «x» o «1» la marcan; vacío o «no» la dejan sin marcar. En una lista, escribe la opción tal como sale en ella."
 msgstr "En una casella, «sí», «x» o «1» la marquen; buit o «no» la deixen sense marcar. En una llista, escriu l'opció tal com hi surt."
+
+#: app/ui/help_topics.py
+msgid "En una foto, lo que no toques se queda tal cual, aunque se haya leído mal alguna palabra. Lo escrito a mano no se puede cambiar, y si la página está tumbada o del revés, gírala primero."
+msgstr "En una foto, el que no toquis es queda tal com està, encara que s'hagi llegit malament alguna paraula. L'escrit a mà no es pot canviar, i si la pàgina està tombada o del revés, gira-la primer."
+
+#: app/ui/help_topics.py
+msgid "En una página escaneada (una foto), haz clic en el texto: tarda unos segundos en leerlo y se cambia igual. Lo nuevo se escribe en la propia foto, con una letra y un tono como los suyos."
+msgstr "En una pàgina escanejada (una foto), fes clic al text: triga uns segons a llegir-lo i es canvia igual. El que és nou s'escriu en la mateixa foto, amb una lletra i un to com els seus."
 
 #: app/ui/help_topics.py
 msgid "En una página escaneada no hay texto que copiar: primero «Reconocer texto» (modo Anotar)."
@@ -5223,8 +5285,8 @@ msgid "Es un formulario de Adobe (XFA): en las copias, también Adobe mostrará 
 msgstr "És un formulari d'Adobe (XFA): a les còpies, l'Adobe també mostrarà el que es veu aquí."
 
 #: app/core/replace_text.py
-msgid "Es una foto: su texto no se puede cambiar."
-msgstr "És una foto: el seu text no es pot canviar."
+msgid "Es una foto y ahí no se lee bien: cámbialo a mano con «Editar texto»."
+msgstr "És una foto i aquí no es llegeix bé: canvia-ho a mà amb «Editar el text»."
 
 #: app/ui/organize_dialogs.py
 msgid "Es una protección débil: Adobe Reader y los navegadores la respetan, pero hay programas que no, y siempre se puede hacer una foto. Para algo privado, usa la de arriba. La contraseña sirve para quitarla después."
@@ -5251,8 +5313,8 @@ msgid "Esa no es la contraseña de autor de este documento."
 msgstr "Aquesta no és la contrasenya d'autor d'aquest document."
 
 #: app/ui/main_window.py
-msgid "Esa página es una foto (escaneada): su texto no se puede cambiar. Puedes taparlo o escribir encima."
-msgstr "Aquesta pàgina és una foto (escanejada): el seu text no es pot canviar. El pots tapar o escriure-hi a sobre."
+msgid "Esa página es una foto (escaneada) y no se ha podido leer su texto. Puedes taparlo o escribir encima."
+msgstr "Aquesta pàgina és una foto (escanejada) i no se n'ha pogut llegir el text. Pots tapar-lo o escriure-hi a sobre."
 
 #: app/ui/help_topics.py
 msgid "Esas copias se hacen en la carpeta temporal de Windows y el programa las borra solo al abrirse, cuando llevan un día sin usarse (nunca si tienen cambios sin guardar que se pueden recuperar)."
@@ -5595,8 +5657,16 @@ msgid "Esta página"
 msgstr "Aquesta pàgina"
 
 #: app/ui/main_window.py
-msgid "Esta página es una foto (escaneada): su texto no se puede editar aquí. Reconoce el texto y usa «Pasar a Word», o tapa lo que sobra y escribe encima."
-msgstr "Aquesta pàgina és una foto (escanejada): el seu text no es pot editar aquí. Reconeix el text i fes servir «Passar a Word», o tapa el que sobra i escriu al damunt."
+msgid "Esta página es una foto (escaneada) y no se ha podido leer su texto. Puedes tapar lo que sobra y escribir encima."
+msgstr "Aquesta pàgina és una foto (escanejada) i no se n'ha pogut llegir el text. Pots tapar el que sobra i escriure-hi a sobre."
+
+#: app/ui/main_window.py
+msgid "Esta página es una foto (escaneada): leyendo su texto para poder cambiarlo. Tarda unos segundos…"
+msgstr "Aquesta pàgina és una foto (escanejada): s'està llegint el text per poder canviar-lo. Triga uns segons…"
+
+#: app/ui/main_window.py
+msgid "Esta página es una foto y está tumbada o del revés: gírala primero (en Organizar) y podrás cambiar su texto."
+msgstr "Aquesta pàgina és una foto i està tombada o del revés: gira-la primer (a Organitzar) i podràs canviar-ne el text."
 
 #: app/ui/main_window.py
 msgid "Esta página es una imagen (un escaneado): no tiene texto que seleccionar. Prueba «Reconocer texto» en el modo Anotar."
@@ -5605,6 +5675,10 @@ msgstr "Aquesta pàgina és una imatge (un escanejat): no té text per seleccion
 #: app/ui/translate_panel.py
 msgid "Esta página no tiene texto que se pueda leer: parece escaneada. Reconoce el texto primero y después se podrá traducir."
 msgstr "Aquesta pàgina no té text que es pugui llegir: sembla escanejada. Reconeix primer el text i després es podrà traduir."
+
+#: app/ui/main_window.py
+msgid "Esta página tiene un dibujo con miles de trazos (un mapa o un plano): sus líneas no se pueden cambiar una a una."
+msgstr "Aquesta pàgina té un dibuix amb milers de traços (un mapa o un plànol): les seves línies no es poden canviar una a una."
 
 #: app/ui/main_window.py
 msgid "Esta tabla está en un formato antiguo de Excel (.xls) o de LibreOffice (.ods). Ábrela y usa «Archivo → Guardar como» con el tipo «Libro de Excel (.xlsx)» o «CSV»; luego elige ese archivo."
@@ -6329,9 +6403,21 @@ msgstr "Gran"
 msgid "Gris"
 msgstr "Gris"
 
+#: app/ui/shape_tool.py
+msgid "Gris claro"
+msgstr "Gris clar"
+
+#: app/ui/shape_tool.py
+msgid "Gris oscuro"
+msgstr "Gris fosc"
+
 #: app/ui/main_window.py
 msgid "Grosor"
 msgstr "Gruix"
+
+#: app/ui/shape_tool.py
+msgid "Grosor de la línea"
+msgstr "Gruix de la línia"
 
 #: app/ui/main_window.py
 msgid "Grueso"
@@ -6761,6 +6847,14 @@ msgstr "Fes clic en un subratllat per canviar-ne el color sense tornar-lo a fer.
 #: app/ui/main_window.py
 msgid "Haz clic en una imagen para elegirla: arrástrala, tira de una esquina, Supr la quita y el botón derecho la sustituye (Esc: dejarlo)."
 msgstr "Fes clic en una imatge per triar-la: arrossega-la, estira una cantonada, Supr la treu i el botó dret la substitueix (Esc: deixar-ho)."
+
+#: app/ui/main_window.py
+msgid "Haz clic en una línea o un recuadro del documento. Doble clic: todo lo que está unido, como una tabla (Esc: dejarlo)."
+msgstr "Fes clic en una línia o un requadre del document. Doble clic: tot el que està unit, com una taula (Esc: deixar-ho)."
+
+#: app/ui/help_topics.py
+msgid "Haz clic en una línea, un recuadro o un fondo de color del documento."
+msgstr "Fes clic en una línia, un requadre o un fons de color del document."
 
 #: app/ui/help_topics.py
 msgid "Haz clic en una para elegirla. Arrástrala para moverla, o tira de una esquina para hacerla más grande o más pequeña (con Mayús, sin guardar la proporción). No se sale de la página: se para en el borde."
@@ -7439,6 +7533,10 @@ msgid "Las flechas la mueven poco a poco (con Mayús, más). Esc o el botón otr
 msgstr "Les fletxes la mouen a poc a poc (amb Maj, més). Esc o el botó una altra vegada deixen l'eina."
 
 #: app/ui/help_topics.py
+msgid "Las formas que añades tú en Anotar no son de aquí: se cambian con un clic en ellas. Las líneas de una página escaneada son parte de la foto."
+msgstr "Les formes que afegeixes tu a Anotar no són d'aquí: es canvien amb un clic a sobre. Les línies d'una pàgina escanejada són part de la foto."
+
+#: app/ui/help_topics.py
 msgid "Las hojas torcidas se enderezan solas y, a doble cara, se quitan las caras de detrás que estén en blanco."
 msgstr "Els fulls torts s'adrecen sols i, a doble cara, es treuen les cares del darrere que estiguin en blanc."
 
@@ -7505,10 +7603,6 @@ msgstr "les pàgines de «{0}»"
 #: app/ui/scan_dialog.py
 msgid "Las páginas escaneadas antes se conservan."
 msgstr "Les pàgines escanejades abans es conserven."
-
-#: app/ui/help_topics.py
-msgid "Las páginas escaneadas son una foto: su texto no se puede editar aquí. Reconócelo y usa «Pasar a Word»."
-msgstr "Les pàgines escanejades són una foto: el seu text no es pot editar aquí. Reconeix-lo i fes servir «Passar a Word»."
 
 #: app/ui/help_topics.py
 msgid "Las páginas escaneadas van como imagen: reconoce antes el texto para poder editarlas."
@@ -7801,8 +7895,8 @@ msgid "Lo que hay debajo baja o sube para dejar el hueco justo, como en Word"
 msgstr "El que hi ha a sota baixa o puja per deixar l'espai just, com a Word"
 
 #: app/ui/help_topics.py
-msgid "Lo que no se puede cambiar (un escaneado, una casilla sin sitio) se queda como estaba, y te dice en qué página está."
-msgstr "El que no es pot canviar (un escanejat, una casella sense lloc) es queda com estava, i et diu a quina pàgina és."
+msgid "Lo que no se puede cambiar (una foto que se lee mal, una casilla sin sitio) se queda como estaba, y te dice en qué página está."
+msgstr "El que no es pot canviar (una foto que es llegeix malament, una casella sense lloc) es queda com estava, i et diu en quina pàgina és."
 
 #: app/ui/signature_dialog.py
 msgid "Lo que se escribe"
@@ -7991,6 +8085,7 @@ msgid "Lápiz y pantalla táctil"
 msgstr "Llapis i pantalla tàctil"
 
 #: app/ui/main_window.py
+#: app/ui/shape_tool.py
 msgid "Línea"
 msgstr "Línia"
 
@@ -8002,6 +8097,11 @@ msgstr "Línia discontínua"
 #: app/ui/help_topics.py
 msgid "línea eliminar marcar"
 msgstr "línia eliminar marcar"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "línea líneas recuadro recuadros caja borde bordes marco tabla cuadrícula raya rayas subrayado fondo color grosor mover quitar borrar alargar vector dibujo editar"
+msgstr "línia línies requadre requadres caixa vora vores marc taula quadrícula ratlla ratlles subratllat fons color gruix moure treure esborrar allargar vector dibuix editar"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -8308,6 +8408,7 @@ msgid "Modos de trabajo"
 msgstr "Modes de treball"
 
 #: app/ui/color_menu.py
+#: app/ui/shape_tool.py
 msgid "Morado"
 msgstr "Lila"
 
@@ -8358,8 +8459,17 @@ msgstr "moure pàgina; canviar ordre; canviar pàgines de lloc; ordenar pdf; org
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
+msgid "Mover, alargar, borrar o cambiar de color las líneas, recuadros y tablas del documento"
+msgstr "Moure, allargar, esborrar o canviar de color les línies, els requadres i les taules del document"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
 msgid "Mover, cambiar de tamaño, quitar o sustituir una imagen del propio documento"
 msgstr "Moure, canviar de mida, treure o substituir una imatge del mateix document"
+
+#: app/ui/help_topics.py
+msgid "Muchas líneas están hechas a trozos. El primer clic elige la línea entera; otro clic en ella, solo ese trozo."
+msgstr "Moltes línies estan fetes a trossos. El primer clic tria la línia sencera; un altre clic a sobre, només aquell tros."
 
 #: app/ui/settings_dialog.py
 msgid "Muchos correos no admiten adjuntos de más de 20 o 25 MB."
@@ -8403,6 +8513,7 @@ msgid "Más"
 msgstr "Més"
 
 #: app/ui/color_menu.py
+#: app/ui/shape_tool.py
 msgid "Más colores…"
 msgstr "Més colors…"
 
@@ -8443,6 +8554,7 @@ msgid "Nada se tapa hasta que lo pides, y Deshacer lo recupera mientras el docum
 msgstr "Res no es tapa fins que ho demanes, i Desfer ho recupera mentre el document estigui obert."
 
 #: app/ui/color_menu.py
+#: app/ui/shape_tool.py
 msgid "Naranja"
 msgstr "Taronja"
 
@@ -8460,6 +8572,7 @@ msgstr "Negreta (Ctrl+B)"
 
 #: app/ui/color_menu.py
 #: app/ui/page_marks_dialog.py
+#: app/ui/shape_tool.py
 #: app/ui/text_editor.py
 msgid "Negro"
 msgstr "Negre"
@@ -9539,6 +9652,10 @@ msgstr "Per conservar-lo, prem «Desar…» i tria on. «Desar-los tots…» els
 #: app/ui/ocr_banner.py
 msgid "Para de reconocer. Las páginas ya leídas conservan su texto."
 msgstr "Deixa de reconèixer. Les pàgines ja llegides conserven el seu text."
+
+#: app/ui/help_topics.py
+msgid "Para elegir varias cosas, usa Mayús o Ctrl y haz clic en cada una, o arrastra un recuadro alrededor desde un sitio vacío."
+msgstr "Per triar diverses coses, fes servir Maj o Ctrl i fes clic a cadascuna, o arrossega un requadre al voltant des d'un lloc buit."
 
 #: app/ui/help_topics.py
 msgid "Para enderezar fotos de papeles, usa antes «De foto a PDF»."
@@ -10907,6 +11024,10 @@ msgstr "Treure d'aquest document les pàgines"
 msgid "Quitar de favoritas"
 msgstr "Treure de preferides"
 
+#: app/ui/shape_tool.py
+msgid "Quitar de la página"
+msgstr "Treure de la pàgina"
+
 #: app/ui/command_palette.py
 msgid "Quitar de una vez todos los cambios de esta sesión"
 msgstr "Treure d'una vegada tots els canvis d'aquesta sessió"
@@ -11045,6 +11166,10 @@ msgstr "Treure un apartat no esborra cap pàgina, i Desfer el torna."
 msgid "Quitar un sello"
 msgstr "Treure un segell"
 
+#: app/ui/everyday.py
+msgid "quitar una línea; borrar una raya; borrar una línea; quitar un recuadro; borrar un cuadro; mover una línea; quitar una tabla; borrar los bordes; cambiar el color de una tabla; cambiar el color de fondo; hacer una línea más gruesa; alargar una línea"
+msgstr "treure una línia; esborrar una ratlla; esborrar una línia; treure un requadre; esborrar un quadre; moure una línia; treure una taula; esborrar les vores; canviar el color d'una taula; canviar el color de fons; fer una línia més gruixuda; allargar una línia"
+
 #: app/ui/conversation_panel.py
 msgid "Quitarla de la página, con sus respuestas"
 msgstr "Treure-la de la pàgina, amb les seves respostes"
@@ -11054,6 +11179,7 @@ msgid "Quitarle el nombre"
 msgstr "Treure-li el nom"
 
 #: app/ui/picked_bar.py
+#: app/ui/shape_tool.py
 msgid "Quitarlo de la página (Supr)"
 msgstr "Treure-ho de la pàgina (Supr)"
 
@@ -11084,6 +11210,10 @@ msgstr "Què vols fer"
 #: app/ui/stamp_dialogs.py
 msgid "Quítalo si tu logotipo tiene un fondo de color que forma parte de él."
 msgstr "Treu-ho si el teu logotip té un fons de color que en forma part."
+
+#: app/ui/help_topics.py
+msgid "raya borde marco tabla cuadrícula fondo color grosor caja vector dibujo"
+msgstr "ratlla vora marc taula quadrícula fons color gruix caixa vector dibuix"
 
 #: app/ui/help_topics.py
 msgid "raya debajo"
@@ -11491,6 +11621,7 @@ msgstr "Revisa quina columna va a cada camp o marca: les que es diuen igual ja v
 
 #: app/ui/color_menu.py
 #: app/ui/page_marks_dialog.py
+#: app/ui/shape_tool.py
 #: app/ui/text_editor.py
 msgid "Rojo"
 msgstr "Vermell"
@@ -12318,6 +12449,10 @@ msgstr "sense anotacions"
 msgid "Sin cambiar: {0} (página {1}). {2}"
 msgstr "Sense canviar: {0} (pàgina {1}). {2}"
 
+#: app/ui/shape_tool.py
+msgid "Sin color"
+msgstr "Sense color"
+
 #: app/ui/properties_dialog.py
 msgid "Sin letras: las páginas son imágenes (escaneadas)."
 msgstr "Sense lletres: les pàgines són imatges (escanejades)."
@@ -12325,6 +12460,10 @@ msgstr "Sense lletres: les pàgines són imatges (escanejades)."
 #: app/ui/field_dialog.py
 msgid "Sin límite"
 msgstr "Sense límit"
+
+#: app/ui/shape_tool.py
+msgid "Sin línea"
+msgstr "Sense línia"
 
 #: app/ui/help_topics.py
 msgid "Sin marcar «Cada página del PDF empieza una página de Word», el texto sigue de una página a otra y Word lo reparte al editarlo. Márcalo si quieres las mismas páginas que en el PDF."
@@ -12899,6 +13038,10 @@ msgstr "Text de la marca d'aigua"
 msgid "texto escribir encima rellenar escaneado sin campos datos"
 msgstr "text escriure a sobre emplenar escanejat sense camps dades"
 
+#: app/ui/main_window.py
+msgid "Texto leído. Lo que cambies se escribe en la propia foto, con una letra como la suya."
+msgstr "Text llegit. El que canviïs s'escriu en la mateixa foto, amb una lletra com la seva."
+
 #: app/ui/note_panel.py
 #: app/ui/search_panel.py
 #: app/ui/text_editor.py
@@ -13031,6 +13174,10 @@ msgstr "Encara no s'ha fet servir cap llapis: el dit fa servir l'eina triada. Ta
 #: app/ui/annotation_panel.py
 msgid "Todo"
 msgstr "Tot"
+
+#: app/ui/shape_tool.py
+msgid "Todo lo unido"
+msgstr "Tot l'unit"
 
 #: app/ui/help_topics.py
 msgid "Todo se hace en tu ordenador."
@@ -13343,6 +13490,10 @@ msgstr "Una llista a la vista per triar"
 #: app/ui/form_bar.py
 msgid "Una lista que se despliega para elegir"
 msgstr "Una llista que es desplega per triar"
+
+#: app/ui/help_topics.py
+msgid "Una línea alargada no engorda, y lo que estaba encima sigue encima. El texto no se mueve: para eso está «Editar texto»."
+msgstr "Una línia allargada no s'engruixeix, i el que era a sobre continua a sobre. El text no es mou: per a això hi ha «Editar el text»."
 
 #: app/ui/settings_dialog.py
 msgid "Una línea roja debajo de las palabras mal escritas en tus textos, notas y formularios. Con el botón derecho ves cómo se escriben. Usa el corrector de Windows, sin internet."
@@ -13674,6 +13825,7 @@ msgid "Ver, abrir y guardar los archivos que van dentro del PDF, o añadir otros
 msgstr "Veure, obrir i desar els fitxers que van dins del PDF, o afegir-ne d'altres"
 
 #: app/ui/color_menu.py
+#: app/ui/shape_tool.py
 #: app/ui/text_editor.py
 msgid "Verde"
 msgstr "Verd"
@@ -14167,6 +14319,10 @@ msgstr "{0} no tenen text: són imatges. Fes servir abans «Reconèixer el text�
 #: app/ui/main_window.py
 msgid "{0} no tienen texto: van como imagen. Reconoce el texto antes para poder editarlas."
 msgstr "{0} no tenen text: hi van com a imatge. Reconeix el text abans per poder-les editar."
+
+#: app/ui/shape_tool.py
+msgid "{0} pt"
+msgstr "{0} pt"
 
 #: app/ui/main_window.py
 msgid "{0} páginas"
@@ -14667,6 +14823,14 @@ msgstr "Què vols treure?"
 #: app/ui/help_window.py
 msgid "¿Sabías que…? {0}"
 msgstr "Sabies que…? {0}"
+
+#: app/ui/help_topics.py
+msgid "¿Sobra una línea o el borde de una tabla? «Editar líneas y recuadros» los quita, los mueve o les cambia el color."
+msgstr "Sobra una línia o la vora d'una taula? «Editar línies i requadres» les treu, les mou o els canvia el color."
+
+#: app/ui/help_topics.py
+msgid "¿Un documento escaneado con un dato mal? «Editar texto» también cambia las palabras de una foto, con una letra como la suya."
+msgstr "Un document escanejat amb una dada equivocada? «Editar el text» també canvia les paraules d'una foto, amb una lletra com la seva."
 
 #: app/ui/help_topics.py
 msgid "¿Un impreso en papel o en PDF sin campos? «Crear formulario» le pone cajas, casillas y listas para que otros lo rellenen en cualquier lector."

@@ -24,6 +24,7 @@ from PySide6.QtGui import QColor, QPainter, QPen
 from app.core import paragraphs
 from app.core.notes import TEXT_BOX
 from app.core.paragraphs import PageParagraph
+from app.core.scan_read import UNREAD
 from app.core.text_edit import SCANNED
 from app.ui import theme
 from app.ui.note_panel import NotePanel
@@ -46,6 +47,7 @@ class ParagraphTool(QObject):
     """The state of «Editar texto» for one view."""
 
     nothing_here = Signal(str)  # why a page has no paragraphs to write in
+    scan_read = Signal()  # the text of a scanned page is known now
     fonts: list[str] | None = None  # the ones of the computer (the same for every view)
 
     def __init__(self, view) -> None:
@@ -56,6 +58,8 @@ class ParagraphTool(QObject):
         self._known: dict[int, tuple[list[PageParagraph], str]] = {}
         self._asked: set[int] = set()
         self._over: tuple[int, int] | None = None  # (page, index) under the pointer
+        self._reading: set[int] = set()  # scanned pages whose text is being recognised
+        self._deep: set[int] = set()  # and the ones read to the last word
         self._grab: dict | None = None
         self._wanted: dict | None = None  # a paragraph to open once it is known
         self._cover: tuple[int, tuple, QColor] | None = None  # the text being rewritten
@@ -86,6 +90,8 @@ class ParagraphTool(QObject):
         """The pages may be different: they are read again when needed."""
         self._known.clear()
         self._asked.clear()
+        self._reading.clear()
+        self._deep.clear()
         self._over = None
 
     def close(self) -> None:
@@ -109,13 +115,30 @@ class ParagraphTool(QObject):
             self._asked.add(page)
             self.view.service.ask_page_paragraphs(page)
 
+    def _read_scan(self, wanted: dict) -> None:
+        """A click on a page that is a picture: its text is read now, and what
+        was asked for is done as soon as it is known."""
+        page = wanted["page"]
+        self._wanted = wanted
+        if page not in self._reading:
+            self._reading.add(page)
+            self._asked.add(page)
+            self.view.service.ask_page_paragraphs(page, recognise=True)
+            self.nothing_here.emit(UNREAD)
+
     def came(self, _ask_id: int, found: object) -> None:
         if not isinstance(found, tuple) or not self.view.page_count:
             return
         page, those, why = found
         if page not in self._asked:
             return  # asked before a change: it is asked again
+        if page in self._reading and why == UNREAD:
+            return  # the answer from before the click
         self._asked.discard(page)
+        if page in self._reading:
+            self._reading.discard(page)
+            self._deep.add(page)
+            self.scan_read.emit()
         self._known[page] = (list(those), why)
         wanted = self._wanted
         if wanted is not None and wanted["page"] == page and not self.view._changing:
@@ -169,7 +192,12 @@ class ParagraphTool(QObject):
             return
         index = self.at(page, x, y)
         if index is None:
-            if not self.of(page):
+            if self.why_none(page) == UNREAD:
+                self._read_scan({"page": page, "point": (x, y), "click": position})
+            elif any(one.scan for one in self.of(page) or ()) and page not in self._deep:
+                # The recognised text may lack some of what is in the picture.
+                self._read_scan({"page": page, "point": (x, y), "click": position})
+            elif not self.of(page):
                 self.nothing_here.emit(self.why_none(page))
             elif time.monotonic() - self._left > JUST_NOW:  # not a click to leave the writer
                 self.nothing_here.emit(ELSEWHERE)
@@ -261,10 +289,15 @@ class ParagraphTool(QObject):
             index = self.at(page, *wanted["point"])
             if index is None:
                 why = self.why_none(page)
+                if why == UNREAD:
+                    self._read_scan(wanted)
+                    return
                 if wanted.get("missing") is not None and why != SCANNED:
                     wanted["missing"]()
                 elif not self.of(page):
                     self.nothing_here.emit(why)
+                elif page in self._deep:
+                    self.nothing_here.emit(ELSEWHERE)
                 return
             one = self._known[page][0][index]
         if one is None:

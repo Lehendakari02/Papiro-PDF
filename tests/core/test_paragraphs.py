@@ -8,7 +8,7 @@ from pathlib import Path
 import pymupdf
 import pytest
 
-from app.core import paragraphs, text_edit
+from app.core import paragraphs, scan_read, text_edit
 from app.core.commands import CommandError, command_from_dict
 from app.core.paragraphs import (
     CENTRED,
@@ -114,7 +114,7 @@ def test_a_bullet_is_not_part_of_the_text():
 
 def test_scanned_pages_say_why_there_is_nothing(sample):
     with pymupdf.open(sample("escaneado.pdf")) as doc:
-        assert page_paragraphs(doc, 0) == ([], text_edit.SCANNED)
+        assert page_paragraphs(doc, 0) == ([], scan_read.UNREAD)
 
 
 # ---- writing them again --------------------------------------------------------

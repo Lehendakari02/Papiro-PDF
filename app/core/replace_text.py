@@ -276,7 +276,7 @@ class _PageWork:
     def _work(self, hits: list[SearchHit]) -> None:
         order = self.order
         hits = self._in_text_boxes(hits)
-        found, why = paragraphs.page_paragraphs(self.doc, self.at)
+        found, why = paragraphs.page_paragraphs(self.doc, self.at, recognise=None)
         those: dict[int, list[SearchHit]] = {}
         loose = []
         for hit in hits:
@@ -302,7 +302,8 @@ class _PageWork:
                     None,
                 )
                 spans = [spans[place]] if place is not None and len(every) == len(spans) else []
-            reason = self._whole(one, spans) if spans else text_edit.NOT_THERE
+            unread = text_edit.SCANNED if one.scan else text_edit.NOT_THERE
+            reason = self._whole(one, spans) if spans else unread
             if reason is None:
                 self.done += len(spans)
                 self.missed += [text_edit.CROWDED] * max(0, len(there) - len(spans))
@@ -379,7 +380,7 @@ class _PageWork:
         look = ""
         try:
             # Working it out fails before anything is touched; writing it, not.
-            if isinstance(part, paragraphs.EditParagraph):
+            if isinstance(part, paragraphs.EditParagraph) and not part.scan:
                 change = paragraphs._Change(self.doc, part)
                 begun, look = True, change.look
                 change.carry_out()
@@ -387,6 +388,8 @@ class _PageWork:
                 plan = text_edit._plan(self.doc, self.at, part.boxes, part.old, part.text)
                 begun, look = True, plan.look
                 text_edit._carry_out(self.doc, plan)
+            elif isinstance(part, paragraphs.EditParagraph):  # on a scanned page
+                part.prepared(self.doc).apply(self.doc)  # (with its copy to go back)
             else:
                 part.apply(self.doc)  # all or nothing by itself
         except Exception as error:  # PyMuPDF raises several unrelated error types
@@ -436,7 +439,7 @@ def reason_said(why: str) -> str:
     if why == ACROSS:
         return tr("Empieza en una página y acaba en la siguiente.")
     if why == text_edit.SCANNED:
-        return tr("Es una foto: su texto no se puede cambiar.")
+        return tr("Es una foto y ahí no se lee bien: cámbialo a mano con «Editar texto».")
     if why in (paragraphs.NO_ROOM, text_edit.TOO_LONG):
         return tr("El texto nuevo no cabe ahí.")
     if why == text_edit.NO_LETTER:

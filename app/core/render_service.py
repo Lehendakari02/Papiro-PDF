@@ -52,6 +52,7 @@ from app.core.outline import OutlineEntry, read_outline
 from app.core.page_images import page_images
 from app.core.page_links import page_links
 from app.core.page_orders import kept_pages
+from app.core.page_shapes import page_shapes
 from app.core.personal_data import page_data
 from app.core.places import Place, PlaceSearch, Wanted
 from app.core.properties import read_properties
@@ -775,13 +776,21 @@ def _serve(connection: Connection) -> None:
                     except Exception:
                         found = []
                     connection.send(("page_images", token, ask_id, (number, found)))
-            elif kind == "page_paragraphs":
+            elif kind == "page_shapes":
                 _, ask_token, ask_id, number = message
+                if ask_token == token and doc is not None:
+                    try:
+                        found = page_shapes(doc, number)
+                    except Exception:
+                        found = []
+                    connection.send(("page_shapes", token, ask_id, (number, found)))
+            elif kind == "page_paragraphs":
+                _, ask_token, ask_id, number, recognise = message
                 if ask_token == token and doc is not None:
                     try:
                         from app.core.paragraphs import page_paragraphs
 
-                        found, why = page_paragraphs(doc, number)
+                        found, why = page_paragraphs(doc, number, recognise)
                     except Exception:
                         found, why = [], ""
                     connection.send(("page_paragraphs", token, ask_id, (number, found, why)))
@@ -1090,6 +1099,7 @@ class RenderService:
         on_blank_pages: Callable[[int, object], None] | None = None,
         on_page_copy: Callable[[int, object], None] | None = None,
         on_page_images: Callable[[int, object], None] | None = None,
+        on_page_shapes: Callable[[int, object], None] | None = None,
         on_form_design: Callable[[int, object], None] | None = None,
         on_page_paragraphs: Callable[[int, object], None] | None = None,
         on_font_families: Callable[[object], None] | None = None,
@@ -1101,7 +1111,9 @@ class RenderService:
         self._on_picture = on_picture or (lambda ask_id, found: None)
         self._picture_id = 0
         self._on_page_images = on_page_images or (lambda ask_id, found: None)
+        self._on_page_shapes = on_page_shapes or (lambda ask_id, found: None)
         self._images_id = 0
+        self._shapes_id = 0
         self._on_page_paragraphs = on_page_paragraphs or (lambda ask_id, found: None)
         self._on_font_families = on_font_families or (lambda families: None)
         self._paragraphs_id = 0
@@ -1410,10 +1422,24 @@ class RenderService:
             self._send(("page_images", self._token, self._images_id, int(page)))
             return self._images_id
 
-    def ask_page_paragraphs(self, page: int) -> int:
+    def ask_page_shapes(self, page: int) -> int:
+        """Ask for the lines and boxes a page draws (``app.core.page_shapes``):
+        they arrive in ``on_page_shapes`` as (page, [PageShape, …] or None)."""
+        with self._lock:
+            self._shapes_id += 1
+            if self._path is None:
+                self._tell(self._on_page_shapes, self._shapes_id, (page, []))
+                return self._shapes_id
+            if self._ensure_started():
+                self._reopen()
+            self._send(("page_shapes", self._token, self._shapes_id, int(page)))
+            return self._shapes_id
+
+    def ask_page_paragraphs(self, page: int, recognise: bool = False) -> int:
         """Ask for the paragraphs of a page (``app.core.paragraphs``): they
         arrive in ``on_page_paragraphs`` as (page, [PageParagraph, …], why
-        there are none)."""
+        there are none). ``recognise``: read them in its picture, if it is a
+        scan (some seconds)."""
         with self._lock:
             self._paragraphs_id += 1
             if self._path is None:
@@ -1421,7 +1447,9 @@ class RenderService:
                 return self._paragraphs_id
             if self._ensure_started():
                 self._reopen()
-            self._send(("page_paragraphs", self._token, self._paragraphs_id, int(page)))
+            self._send(
+                ("page_paragraphs", self._token, self._paragraphs_id, int(page), bool(recognise))
+            )
             return self._paragraphs_id
 
     def ask_font_families(self) -> None:
@@ -1854,6 +1882,8 @@ class RenderService:
                 self._tell(self._on_page_copy, message[2], message[3])
             elif kind == "page_images":
                 self._tell(self._on_page_images, message[2], message[3])
+            elif kind == "page_shapes":
+                self._tell(self._on_page_shapes, message[2], message[3])
             elif kind == "page_paragraphs":
                 self._tell(self._on_page_paragraphs, message[2], message[3])
             elif kind == "font_families":

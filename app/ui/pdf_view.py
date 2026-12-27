@@ -74,6 +74,7 @@ from app.core import (
     page_images,
     page_marks,
     page_orders,
+    page_shapes,
     page_size,
     paragraphs,
     pen,
@@ -138,6 +139,7 @@ from app.ui.page_reader import PageReader
 from app.ui.paragraph_editor import ParagraphEditor
 from app.ui.paragraph_tool import ParagraphTool
 from app.ui.picked_bar import PickedBar
+from app.ui.shape_tool import ShapeTool
 from app.ui.text_editor import TextEditor
 
 PAGE_GAP = 12  # space between pages, in Qt units
@@ -217,6 +219,8 @@ IMAGE_TOOL = "images"
 # taken away (paragraph_tool).
 CORRECTIONS = (text_edit.ChangeText, paragraphs.EditParagraph, replace_text.ReplaceText)
 PARAGRAPH_TOOL = "edit_text"
+# «Editar líneas y recuadros»: the ones of the document itself (shape_tool).
+RULES_TOOL = "edit_shapes"
 # «Crear formulario»: fields are put, picked, moved and changed (form_designer).
 FORM_TOOL = "form"
 TOOLS = (
@@ -233,6 +237,7 @@ TOOLS = (
     SNAPSHOT_TOOL,
     IMAGE_TOOL,
     PARAGRAPH_TOOL,
+    RULES_TOOL,
     FORM_TOOL,
 )
 DATE_SIZE = 10.0  # points: the date put under a signature
@@ -461,6 +466,7 @@ class PdfView(QAbstractScrollArea):
     picked_changed = Signal()  # an annotation is picked, or not any more
     _images_ready = Signal(int, object)
     _paragraphs_ready = Signal(int, object)
+    _shapes_ready = Signal(int, object)
     _fonts_ready = Signal(object)
     _picture_ready = Signal(int, object)
     # A picture of the document asked for with the right button: whether to
@@ -605,6 +611,7 @@ class PdfView(QAbstractScrollArea):
             on_blank_pages=self._blank_ready.emit,
             on_page_copy=self._copy_ready.emit,
             on_page_images=self._images_ready.emit,
+            on_page_shapes=self._shapes_ready.emit,
             on_form_design=self._design_ready.emit,
             on_page_paragraphs=self._paragraphs_ready.emit,
             on_font_families=self._fonts_ready.emit,
@@ -626,6 +633,8 @@ class PdfView(QAbstractScrollArea):
         self._design_ready.connect(self.form_designer.came)
         self.paragraph_tool = ParagraphTool(self)
         self._paragraphs_ready.connect(self.paragraph_tool.came)
+        self.shape_tool = ShapeTool(self)
+        self._shapes_ready.connect(self.shape_tool.came)
         self._fonts_ready.connect(self.paragraph_tool.fonts_came)
         self.page_drawn.connect(self.paragraph_tool.page_drawn)
         self._images: dict[int, list] = {}  # the pictures each page draws (page_images)
@@ -857,6 +866,8 @@ class PdfView(QAbstractScrollArea):
                 if isinstance(self.note_panel, ParagraphEditor):
                     self.close_note_panel(keep=True)
                 self.paragraph_tool.stop()
+            elif self._markup_tool == RULES_TOOL:
+                self.shape_tool.stop()
             self._sketch = None
             self._erasing = False
             self._grab = None
@@ -872,6 +883,8 @@ class PdfView(QAbstractScrollArea):
                 self.form_designer.start()
             elif kind == PARAGRAPH_TOOL:
                 self.paragraph_tool.start()
+            elif kind == RULES_TOOL:
+                self.shape_tool.start()
             self.markup_tool_changed.emit(kind)
             self._update_pointer(self.viewport().mapFromGlobal(QCursor.pos()))
 
@@ -1021,6 +1034,7 @@ class PdfView(QAbstractScrollArea):
         if self._markup_tool == FORM_TOOL:
             self.form_designer.forget()  # the fields are read again
         self.paragraph_tool.changed()
+        self.shape_tool.changed()
         # The pictures of those pages are old: they stay on screen until the
         # new ones arrive, so nothing blinks.
         self._mark_stale(page for page in pages if 0 <= page < self.page_count)
@@ -1272,6 +1286,7 @@ class PdfView(QAbstractScrollArea):
             self._document.close()
             self.service.close_document()
         self.paragraph_tool.close()
+        self.shape_tool.close()
         was_modified = self.modified
         if not self._annotations_shown:  # the next document opens with everything in sight
             self._annotations_shown = True
@@ -2084,6 +2099,7 @@ class PdfView(QAbstractScrollArea):
         self._place_editor()
         self._place_field_editor()
         self._place_picked_bar()
+        self.shape_tool.place_bar()
         self.viewport().update()
 
     def _request_pages(self) -> None:
@@ -2431,6 +2447,8 @@ class PdfView(QAbstractScrollArea):
             if self._markup_tool == IMAGE_TOOL:
                 self._paint_images(painter, page, target, zoom)
             self.paragraph_tool.paint(painter, page, target, zoom)
+            if self._markup_tool == RULES_TOOL:
+                self.shape_tool.paint(painter, page, target, zoom)
             if self._markup_tool == FORM_TOOL:
                 self.form_designer.paint(painter, page, target, zoom)
             if self._markup_tool == PLACE_TOOL:
@@ -5207,6 +5225,9 @@ class PdfView(QAbstractScrollArea):
         if self._markup_tool == PARAGRAPH_TOOL:
             self.paragraph_tool.press(position)
             return
+        if self._markup_tool == RULES_TOOL:
+            self.shape_tool.press(position, modifiers)
+            return
         if self._markup_tool == FORM_TOOL:
             self.form_designer.press(position)
             return
@@ -5327,6 +5348,9 @@ class PdfView(QAbstractScrollArea):
             return
         if self._markup_tool == FORM_TOOL and self.form_designer.move(position, modifiers):
             return
+        if self._markup_tool == RULES_TOOL and self.shape_tool.move(position, modifiers):
+            self.viewport().setCursor(self.shape_tool.cursor(position))
+            return
         if self._markup_tool == PARAGRAPH_TOOL and self.paragraph_tool.move(position):
             self.viewport().setCursor(self.paragraph_tool.cursor(position))
             return
@@ -5365,6 +5389,8 @@ class PdfView(QAbstractScrollArea):
             self.form_designer.release(position, modifiers)
         elif self._markup_tool == PARAGRAPH_TOOL:
             self.paragraph_tool.release(position)
+        elif self._markup_tool == RULES_TOOL:
+            self.shape_tool.release(position, modifiers)
         was_selecting, self._selecting = self._selecting, False
         pressed_link, self._link_pressed = self._link_pressed, None
         self._autoscroll.stop()
@@ -5394,6 +5420,7 @@ class PdfView(QAbstractScrollArea):
         self._image_grab = None
         self.form_designer.cancel_drag()
         self.paragraph_tool.cancel_drag()
+        self.shape_tool.cancel_drag()
         self._link_pressed = None
         if self._selecting:
             self._selecting = False
@@ -5632,6 +5659,9 @@ class PdfView(QAbstractScrollArea):
             if not self.form_designer.double_click(position):
                 self._press(position, modifiers)
             return
+        if self._markup_tool == RULES_TOOL:
+            self.shape_tool.double_click(position)
+            return
         if self._markup_tool in (DRAW, SHAPE_TOOL, ERASER):
             self._press(position, modifiers)  # a quick second stroke, not a double click
             return
@@ -5691,6 +5721,9 @@ class PdfView(QAbstractScrollArea):
             return
         if self._markup_tool == PARAGRAPH_TOOL:
             self.viewport().setCursor(self.paragraph_tool.cursor(position))
+            return
+        if self._markup_tool == RULES_TOOL:
+            self.viewport().setCursor(self.shape_tool.cursor(position))
             return
         if self._markup_tool == FORM_TOOL:
             self.viewport().setCursor(self.form_designer.cursor(position))
@@ -5828,6 +5861,8 @@ class PdfView(QAbstractScrollArea):
                 menu.addSeparator()
         if self._markup_tool == PARAGRAPH_TOOL:
             self.paragraph_tool.fill_menu(menu, where)
+        if self._markup_tool == RULES_TOOL:
+            self.shape_tool.fill_menu(menu, where)
         self._link_menu(menu, where)
         field = self.field_under(where) if not self._markup_tool else None
         if field is not None and not field.read_only and field.kind in (TEXT, COMBO):
@@ -5987,6 +6022,8 @@ class PdfView(QAbstractScrollArea):
             return
         if self.picked_image() is not None and self._image_key(event):
             return
+        if self._markup_tool == RULES_TOOL and self.shape_tool.key(event):
+            return
         if key in (Qt.Key.Key_PageDown, Qt.Key.Key_Space, Qt.Key.Key_PageUp) and (
             self._fit is Fit.PAGE and self._tops
         ):
@@ -6092,6 +6129,7 @@ def _breaks_signatures(order) -> bool:
             crop.CropPages,
             page_size.ResizePages,
             page_images.ChangeImage,
+            page_shapes.ChangeShapes,
             form_design.AddField,
             form_design.RemoveField,
             form_design.MoveField,

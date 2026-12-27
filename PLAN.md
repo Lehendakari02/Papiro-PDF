@@ -3450,10 +3450,10 @@ en voz alta, medir y pasar a PowerPoint estaban descartados: los aprobó el 27/1
 | V.11 | Imagen como marca de agua, color de fondo y numeración seguida entre varios documentos | Tres PDF de un expediente salen numerados del 000001 en adelante | ⬜ |
 | V.12 | Imprimir una página grande en varias hojas (póster) | Un A2 sale en cuatro A4 con solape para pegarlas | ⬜ |
 | V.13 | Firmar con certificado y cerrar el documento a cambios | Los validadores dicen que no se permiten cambios | ⬜ |
-| V.14 | Mover, borrar y cambiar de color las líneas y los recuadros del propio PDF | Quito una raya de un impreso y lo demás no se mueve | ⬜ |
+| V.14 | Mover, borrar y cambiar de color las líneas y los recuadros del propio PDF | Quito una raya de un impreso y lo demás no se mueve | ✅ en main; falta probarlo en el ordenador de Julen |
 | V.15 | Vista de solo texto, desplazamiento automático y contar palabras | Leo un PDF de dos columnas con letra grande y en una sola | ⬜ |
 | V.16 | Encadenar varias tareas en muchos archivos | Una carpeta se reconoce, se numera y se comprime de una vez | ⬜ |
-| V.17 | Editar el texto de una página escaneada, imitando su letra (Acrobat Pro y FineReader lo hacen). Julen dijo que sí si sale bien; si solo sale a medias, contárselo antes | Cambio una palabra en una página escaneada y no se nota el remiendo | ⬜ |
+| V.17 | Editar el texto de una página escaneada, imitando su letra (Acrobat Pro y FineReader lo hacen). Julen dijo que sí si sale bien; si solo sale a medias, contárselo antes | Cambio una palabra en una página escaneada y no se nota el remiendo | ✅ en main; falta probarlo en el ordenador de Julen |
 | V.18 | Auditoría completa del programa, justo antes de la Release (pedida por Julen el 27/12/2026), en un hilo propio cuando estén hechas las de arriba. Mira que todo funcione bien y, además, la interfaz de cada modo: ninguna función escondida ni en un solo sitio, todo a la vista y cómodo. Si con tantas funciones hace falta cambiar la interfaz, se cambia. Y las **interacciones**, como lo haría una persona trabajando: escribir un texto, moverlo, seleccionarlo, volver a editarlo, deshacer, cambiar de herramienta, girar la página, guardar y volver a abrir, con cada cosa que se pone en un PDF. Lo que esté hecho de forma básica se mejora | Cada función se ha probado y se encuentra sin ayuda en su modo, y lo que ha salido está arreglado | ⬜ |
 
 Notas:
@@ -3543,13 +3543,52 @@ Lo decidido de cada una:
 - **V.13**: firma que certifica (DocMDP sin cambios permitidos), con pyHanko; solo si el PDF no
   tiene ya otra firma. Decirlo con exactitud: una firma normal ya delata los cambios; esta
   además declara que no se permite ninguno. Si costara mucho más de lo previsto, avisar a Julen.
-- **V.14**: en Editar, al lado de editar imágenes; lo que no se toca no se mueve ni cambia.
+- **V.14** (hecha): «Editar líneas y recuadros», en el menú de «Editar texto», al lado de editar
+  imágenes. `core/page_shapes` lee los trazos del contenido de la página y `ui/shape_tool` los
+  elige y los cambia.
+  - Decidido: un clic elige la línea entera aunque el PDF la tenga a trozos (Word y los
+    navegadores dibujan las tablas celda a celda), otro clic solo el trozo, y el doble clic todo
+    lo unido. Los recuadros muy finos llenos de color cuentan como líneas: su color es el de
+    dentro y su grosor, su alto.
+  - Se cambian los puntos y no la matriz: una línea alargada no engorda. Lo que no se toca se
+    escribe igual que estaba, y Deshacer pone el contenido exacto de antes.
+  - Límites: no entra en los dibujos aparte (form XObject), y en un mapa con más de 6.000 trazos
+    dice que es demasiado.
+  - Error resuelto: al borrar una línea, las siguientes perdían su color → PyMuPDF escribe el
+    color en medio del trazo → esas órdenes se guardan delante.
 - **V.15**: letra grande en una sola columna, con los colores de lectura; el desplazamiento
   automático con velocidad y pausa; las palabras, de lo seleccionado, la página y el documento.
 - **V.16**: una lista de pasos que se guarda con nombre y se vuelve a usar. En pantalla se llama
   por lo que hace («Varias tareas seguidas»), no «encadenar».
-- **V.17**: se apoya en el reconocimiento de texto que ya hay. Primero se mide la calidad con
-  escaneos limpios y malos.
+- **V.17** (hecha): `core/scan_read` lee la foto y `core/scan_edit` escribe en ella.
+  - Cómo va: la foto enderezada se lee como palabras con su letra (se elige comparando el
+    dibujo de cada fuente con la foto), su tamaño, su negrita y su color. Con eso se hace una
+    hoja invisible con texto de verdad, líneas y manchas (sellos, firmas), y encima trabaja el
+    mismo motor de «Editar texto» (`paragraphs._Change`). Lo que sale se pasa a los puntos de
+    la foto: lo que se mueve se copia tal cual, el hueco se rellena con papel de alrededor y
+    solo las palabras nuevas se dibujan, con el mismo desenfoque y grosor que las vecinas.
+  - La página solo se reconoce al hacer clic en ella (unos segundos); una vez cambiada, guarda
+    cómo son sus palabras (`LectorPDFScanLooks`) y ya se abre al momento. «Tapar datos» y copiar
+    páginas quitan o llevan ese apunte.
+  - El texto y la foto de antes no se quedan dentro del archivo. Una foto en blanco y negro lo
+    sigue siendo, salvo que se escriba en color.
+  - Límites: lo escrito a mano no se cambia; una página tumbada hay que girarla antes; dentro de
+    una página doblada o en perspectiva, las líneas curvas se tratan como rectas.
+  - Errores resueltos (síntoma → causa → arreglo):
+    - Las letras nuevas salían de otro tamaño → `Font.glyph_bbox` da la caja de toda la fuente,
+      no la de la letra → se miden dibujándolas.
+    - Faltaban casi todas las celdas de una tabla → Tesseract se las salta cuando hay líneas
+      alrededor → segunda lectura con lo que queda, sin líneas ni palabras ya leídas.
+    - Las palabras nuevas salían estrechas junto a una palabra corta → se alineaban palabras de
+      en medio que coincidían por casualidad con otras de encima → solo cuentan la primera y la
+      última de cada línea.
+    - «derechoa» en vez de «derecho a» → el reconocimiento junta palabras → se separan si en la
+      foto hay sitio de un espacio.
+    - Al crecer una fila quedaban muescas en las líneas verticales → se copiaba el cruce con la
+      línea que se iba → se rellena con un trozo limpio de la misma línea.
+    - Una palabra en rojo salía gris → la foto era de grises → pasa a color cuando hace falta.
+    - Un garabato de firma se leía como letras → se compara cada palabra dudosa con su dibujo, y
+      lo que no se parece se queda como dibujo.
 
 ## Después de la publicación y de la Fase 7
 Tareas que se harán cuando estén terminadas R.5 (publicación) y la Fase 7.

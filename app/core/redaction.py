@@ -196,7 +196,7 @@ def _forget_how_it_was(doc, page_xref: int) -> None:
     before them, to undo them: that is the content from before covering, with
     the data in it, and it would be saved with the PDF. Undoing the covering
     brings it back with the page."""
-    from app.core import page_marks, text_layer
+    from app.core import page_marks, scan_read, text_layer
 
     for key in (
         page_marks.MARKS_KEY,
@@ -205,6 +205,7 @@ def _forget_how_it_was(doc, page_xref: int) -> None:
         text_layer.LAYER_KEY,
         text_layer.BEFORE_KEY,
         text_layer.ID_KEY,
+        scan_read.RECORD_KEY,  # it says the words
     ):
         if doc.xref_get_key(page_xref, key)[0] != "null":
             doc.xref_set_key(page_xref, key, "null")
