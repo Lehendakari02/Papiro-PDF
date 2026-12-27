@@ -194,6 +194,8 @@ que el OCR es una pieza central y se hace antes de las herramientas de estudio.
 
 ### Fase 3 – Rellenar y firma manuscrita
 - Rellenar formularios PDF (campos, casillas, desplegables) y escribir en PDFs sin campos.
+- **Vaciar** un formulario, y **sacar o traer sus datos** en Excel, CSV, FDF y XFDF, o de otro
+  PDF con el mismo formulario (tarea V.10). Las contraseñas nunca salen al archivo.
 - **Mis datos**: guardar nombre, DNI, dirección, teléfono, correo… (solo en el ordenador)
   y ponerlos en un formulario con un clic. Con perfiles (tarea O.4): «Yo», otras
   personas y empresas (razón social, CIF, domicilio fiscal, IBAN, representante).

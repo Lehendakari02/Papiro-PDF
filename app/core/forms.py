@@ -8,7 +8,8 @@ value. The engine draws again how the field looks with the new value.
 
 A list may keep a code for each choice and show a name ("28" is shown as
 "Madrid"): here a choice is always its name, and the code is what is written
-in the PDF, as the standard asks.
+in the PDF, as the standard asks. A list where several can be taken has them
+all in its value, one a line (``choices_in``).
 
 Signature fields and push buttons are not filled here, nor hidden fields.
 
@@ -19,6 +20,7 @@ running the scripts of the PDF (see ``app.core.form_calc``).
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 from app.core import form_calc
@@ -62,9 +64,14 @@ class FormField:
     editable: bool = False  # a drop-down list where one can also write
     font_size: float = 0.0  # 0: it fits the box
     password: bool = False  # what is written is not shown
-    several: bool = False  # a list with more than one choice taken
+    several: bool = False  # a list where more than one choice can be taken
     calculated: bool = False  # the form works it out from other fields (a total)
     format: form_calc.Format | None = None  # an amount, a percentage or a date
+
+    @property
+    def taken(self) -> tuple[str, ...]:
+        """The choices taken of a list."""
+        return choices_in(self.value) if self.kind == LIST else ()
 
     @property
     def checked(self) -> bool:
@@ -74,6 +81,11 @@ class FormField:
     def title(self) -> str:
         """How the field is called to the user."""
         return self.label or self.name.rsplit(".", 1)[-1].replace("_", " ")
+
+
+def choices_in(value: str) -> tuple[str, ...]:
+    """The choices in the value of a list (one a line)."""
+    return tuple(choice for choice in value.split("\n") if choice)
 
 
 def _kind(widget) -> str | None:
@@ -93,20 +105,56 @@ def _on_state(widget) -> str:
         state = widget.on_state()
     except Exception:
         return ""
-    return state if isinstance(state, str) and state not in ("Off", "") else ""
+    return raw_name(state) if isinstance(state, str) and state not in ("Off", "") else ""
 
 
-def _value(widget, kind: str, on: str) -> str:
-    value = widget.field_value
+def raw_name(name: str) -> str:
+    """A PDF name as it is written in the file, without its "/": what is not a
+    plain letter goes as "#" and its code ("Sí" → "S#C3#AD"). The engine gives
+    some names read and others as written; here they are always as written."""
+    plain = re.sub(
+        r"#([0-9A-Fa-f]{2})",
+        lambda code: bytes([int(code[1], 16)]).decode("latin-1"),
+        name.encode("utf-8", "surrogateescape").decode("latin-1"),
+    )
+    return "".join(
+        letter if "!" <= letter <= "~" and letter not in "#()<>[]{}/%" else f"#{ord(letter):02X}"
+        for letter in plain
+    )
+
+
+def shown_name(raw: str) -> str:
+    """A PDF name read ("S#C3#AD" and the old "S#ED" are "Sí")."""
+    data = re.sub(
+        rb"#([0-9A-Fa-f]{2})",
+        lambda code: bytes([int(code[1], 16)]),
+        raw.encode("latin-1", "ignore"),
+    )
+    try:
+        return data.decode("utf-8")
+    except UnicodeDecodeError:
+        return data.decode("latin-1")
+
+
+def _ticked(doc, widget, on: str) -> bool:
+    """Whether a check box or an option is on."""
+    kind, state = doc.xref_get_key(widget.xref, "AS")
+    if kind != "name":  # it does not say which look it shows: what the field says
+        kind, state = _inherited(doc, widget.xref, "V")
+    return bool(on) and kind == "name" and raw_name(state[1:]) == on
+
+
+def _value(doc, widget, kind: str, on: str) -> str:
+    if kind == LIST:
+        names = _names(widget)
+        return "\n".join(names.get(code, code) for code in _codes(widget))
     if kind in (CHECK, RADIO):
-        if isinstance(value, bool):
-            return on if value else ""
-        value = str(value or "")
-        return value if value and value == on else ""
-    if isinstance(value, (list, tuple)):  # a list with more than one chosen
+        return on if _ticked(doc, widget, on) else ""
+    value = widget.field_value
+    if isinstance(value, (list, tuple)):
         value = value[0] if value else ""
     value = "" if value is None else str(value)
-    if kind in (COMBO, LIST):
+    if kind == COMBO:
         return _names(widget).get(value, value)
     return value
 
@@ -133,10 +181,18 @@ def _choices(widget) -> tuple[str, ...]:
     return tuple(name for _code, name in _pairs(widget))
 
 
-def _several(doc, widget) -> bool:
-    """Whether a list has more than one choice taken (which PyMuPDF cannot write)."""
-    kind, value = doc.xref_get_key(field_object(doc, widget.xref), "V")
-    return kind == "array" and value.count("(") + value.count("<") > 1
+def _codes(widget) -> list[str]:
+    """The codes of the choices taken of a list (/V: a text or an array)."""
+    from pymupdf import mupdf
+
+    value = mupdf.pdf_dict_get_inheritable(
+        mupdf.pdf_annot_obj(widget._annot.this), mupdf.pdf_new_name("V")
+    )
+    if mupdf.pdf_is_array(value):
+        items = [mupdf.pdf_array_get(value, i) for i in range(mupdf.pdf_array_len(value))]
+    else:
+        items = [value]
+    return [text for text in map(mupdf.pdf_to_text_string, items) if text]
 
 
 def _hidden(doc, xref: int) -> bool:
@@ -170,7 +226,7 @@ def page_fields(doc, number: int) -> list[FormField]:
                     name=str(widget.field_name or ""),
                     kind=kind,
                     rect=(rect.x0, rect.y0, rect.x1, rect.y1),
-                    value=_value(widget, kind, on),
+                    value=_value(doc, widget, kind, on),
                     on=on,
                     choices=_choices(widget) if kind in (COMBO, LIST) else (),
                     label=str(widget.field_label or ""),
@@ -180,7 +236,8 @@ def page_fields(doc, number: int) -> list[FormField]:
                     editable=kind == COMBO and bool(flags & EDIT),
                     font_size=float(widget.text_fontsize or 0.0),
                     password=kind == TEXT and bool(flags & PASSWORD),
-                    several=kind == LIST and _several(doc, widget),
+                    several=kind == LIST
+                    and (bool(flags & MULTI_SELECT) or len(_codes(widget)) > 1),
                     calculated=kind == TEXT and _calculated(doc, widget.xref, worked_out),
                     format=form_calc.field_format(doc, widget.xref) if kind == TEXT else None,
                 )
@@ -212,7 +269,10 @@ def field_object(doc, xref: int) -> int:
 def _set(doc, widget, kind: str, value: str) -> None:
     import pymupdf
 
-    if kind in (TEXT, COMBO, LIST) and not value:
+    if kind == LIST:
+        _choose(doc, widget, choices_in(value))
+        return
+    if kind in (TEXT, COMBO) and not value:
         # The engine leaves a value as it was when given an empty one.
         doc.xref_set_key(field_object(doc, widget.xref), "V", "()")
         widget.field_value = ""
@@ -221,19 +281,16 @@ def _set(doc, widget, kind: str, value: str) -> None:
     if kind in (CHECK, RADIO):
         # Only the box whose "on" is the one chosen is on: several boxes with
         # one name ("Sí" and "No") are one answer, like round options.
+        # Its looks are in the PDF already: which one it shows is said, and
+        # they are left as the form has them.
         on = _on_state(widget)
-        chosen = bool(value) and value == on
-        if kind == CHECK:
-            widget.field_value = chosen
-        else:
-            widget.field_value = on if chosen else False
-        widget.update()
+        doc.xref_set_key(widget.xref, "AS", f"/{on if value and value == on else 'Off'}")
         return
     if kind == TEXT:
         form_calc.write_value(doc, widget, value)  # shown with its format, if any
         return
     code = value
-    if kind in (COMBO, LIST):
+    if kind == COMBO:
         # The name is shown (and drawn); the code of that choice is written.
         code = next((code for code, name in _pairs(widget) if name == value), value)
     widget.field_value = value
@@ -242,16 +299,148 @@ def _set(doc, widget, kind: str, value: str) -> None:
         doc.xref_set_key(field_object(doc, widget.xref), "V", pymupdf.get_pdf_str(code))
 
 
+def _choose(doc, widget, names: tuple[str, ...]) -> None:
+    """The choices taken of a list, with their places (/I, which Acrobat goes
+    by) and its look."""
+    import pymupdf
+
+    pairs = _pairs(widget)
+    codes, places = [], []
+    for name in names:
+        place = next((i for i, pair in enumerate(pairs) if pair[1] == name), None)
+        codes.append(name if place is None else pairs[place][0])
+        if place is not None:
+            places.append(place)
+    texts = [pymupdf.get_pdf_str(code) for code in codes]
+    owner = field_object(doc, widget.xref)
+    value = "()" if not texts else texts[0] if len(texts) == 1 else f"[{' '.join(texts)}]"
+    doc.xref_set_key(owner, "V", value)
+    index = f"[{' '.join(map(str, sorted(places)))}]" if places else "null"
+    if places or doc.xref_get_key(owner, "I")[0] != "null":
+        doc.xref_set_key(owner, "I", index)
+    if owner != widget.xref:  # what the box itself said would win
+        for key in ("V", "I"):
+            _drop_key(widget, key)
+    draw_list(doc, widget)
+
+
+# The colour Acrobat marks the choices taken of a list with.
+_TAKEN = b"0.6 0.757 0.855 rg"
+_START = re.compile(rb"(?m)^(-?[\d.]+) (-?[\d.]+) Td$")
+_STEP = re.compile(rb"(?m)^0 -([\d.]+) Td$")
+
+
+def draw_list(doc, widget) -> None:
+    """The look of a list: its choices, with the ones taken marked.
+
+    The engine writes the choices, but only when they are in the widget itself
+    (not in the field above it), and never marks the ones taken. The mark is
+    put here under them, and the list is moved up when the first one taken
+    would be out of the box.
+    """
+    from pymupdf import mupdf
+
+    xref = widget.xref
+    owner = field_object(doc, xref)
+    borrowed = doc.xref_get_key(xref, "Opt")[0] == "null"
+    if borrowed:
+        kind, value = _inherited(doc, xref, "Opt")
+        if kind == "null":
+            return
+        doc.xref_set_key(xref, "Opt", value)
+    annot = widget._annot.this
+    mupdf.pdf_dirty_annot(annot)
+    mupdf.pdf_update_annot(annot)
+    if borrowed:
+        _drop_key(widget, "Opt")
+    pairs = _pairs(widget)
+    wanted = set(_codes(widget))
+    taken = [i for i, (code, _name) in enumerate(pairs) if code in wanted]
+    kind, look = doc.xref_get_key(xref, "AP/N")
+    if kind != "xref":
+        return
+    look = int(look.split()[0])
+    content = doc.xref_stream(look) or b""
+    start, step = _START.search(content), _STEP.search(content)
+    top_index = 0
+    if taken and start is not None and step is not None and b"BT" in content:
+        left, top, line = float(start[1]), float(start[2]), float(step[1])
+        box = [float(n) for n in doc.xref_get_key(look, "BBox")[1].strip("[]").split()]
+        fit = max(1, int((top - left) // line))  # the border is as wide on every side
+        if taken[0] >= fit:
+            top_index = min(taken[0], len(pairs) - fit)
+        # Moved, a little more: no bottoms of letters of the line before.
+        up = top_index * line + (0.22 * line if top_index else 0)
+        # From a letter's lowest point to the next line's.
+        marks = [
+            b"%g %g %g %g re f"
+            % (left, top + up - (i + 1) * line - 0.22 * line, box[2] - box[0] - 2 * left, line)
+            for i in taken
+        ]
+        moved = b"%g %g Td" % (left, top + up)
+        content = content[: start.start()] + moved + content[start.end() :]
+        content = content.replace(b"BT", b"\n".join([b"q", _TAKEN, *marks, b"Q", b"BT"]), 1)
+        doc.update_stream(look, content)
+    if top_index or doc.xref_get_key(owner, "TI")[0] != "null":
+        doc.xref_set_key(owner, "TI", str(top_index))
+
+
+def _drop_key(widget, key: str) -> None:
+    """Take a key off a widget (not a null in its place, which would hide the
+    one of the field above it)."""
+    from pymupdf import mupdf
+
+    mupdf.pdf_dict_dels(mupdf.pdf_annot_obj(widget._annot.this), key)
+
+
+def _inherited(doc, xref: int, key: str) -> tuple[str, str]:
+    """A key of a widget, or of the fields above it."""
+    for _step in range(20):
+        kind, value = doc.xref_get_key(xref, key)
+        if kind != "null":
+            return kind, value
+        kind, parent = doc.xref_get_key(xref, "Parent")
+        if kind != "xref":
+            break
+        xref = int(parent.split()[0])
+    return "null", "null"
+
+
 def _set_state(doc, widgets, value: str) -> None:
     """The value of a group of boxes written as the standard wants it: the
     name of the "on" chosen (/Off for none), the same as the box shows."""
-    kind, state = "name", "/Off"
-    for widget in widgets:
-        if value and _on_state(widget) == value:
-            kind, state = doc.xref_get_key(widget.xref, "AS")
-            break
-    if kind == "name" and widgets:
-        doc.xref_set_key(field_object(doc, widgets[0].xref), "V", state)
+    known = any(_on_state(widget) == value for widget in widgets)
+    for widget in widgets[:1]:
+        owner = field_object(doc, widget.xref)
+        doc.xref_set_key(owner, "V", f"/{value if value and known else 'Off'}")
+
+
+def put_values(doc, values: dict[str, tuple[str, str]]) -> list[int]:
+    """Give fields their values, {name: (kind, value)}, and work out the
+    totals that depend on them. The pages where something changed."""
+    changed: set[int] = set()
+    places: dict[str, list] = {name: [] for name in values}
+    pages = []  # kept: a widget is of no use once its page is let go
+    for number in range(doc.page_count):
+        if doc.xref_get_key(doc.page_xref(number), "Annots")[0] == "null":
+            continue
+        page = doc[number]
+        pages.append(page)
+        for widget in page.widgets() or ():
+            if widget.field_name in places:
+                places[widget.field_name].append(widget)
+                changed.add(number)
+    for name, (kind, value) in values.items():
+        if kind not in KINDS or not name:
+            raise CommandError("not a field")
+        if not places[name]:
+            raise CommandError(f"no field {name}")
+        for widget in places[name]:
+            _set(doc, widget, kind, value)
+        if kind in (CHECK, RADIO):
+            _set_state(doc, places[name], value)
+    # Totals that depend on them follow (undoing gives the old ones back).
+    return sorted(changed | set(form_calc.recalculate(doc)))
 
 
 @dataclass(frozen=True)
@@ -269,37 +458,11 @@ class FillField:
     def pages(self) -> list[int]:
         return [self.page]
 
-    def _put(self, doc, value: str) -> list[int]:
-        if self.kind not in KINDS or not self.name:
-            raise CommandError("not a field")
-        changed: list[int] = []
-        boxes = self.kind in (CHECK, RADIO)
-        later, every = [], []
-        for number in range(doc.page_count):
-            page = doc[number]
-            widgets = [w for w in page.widgets() or () if w.field_name == self.name]
-            for widget in widgets:
-                every.append(widget)
-                if boxes and value and _on_state(widget) == value:
-                    later.append(widget)  # the one chosen goes last
-                    continue
-                _set(doc, widget, self.kind, value)
-            if widgets:
-                changed.append(number)
-        for widget in later:  # its "on" must not be turned off by the others
-            _set(doc, widget, self.kind, value)
-        if not changed:
-            raise CommandError(f"no field {self.name}")
-        if boxes:
-            _set_state(doc, every, value)
-        # Totals that depend on it follow (undoing gives the old ones back).
-        return sorted(set(changed) | set(form_calc.recalculate(doc)))
-
     def apply(self, doc) -> list[int]:
-        return self._put(doc, self.after)
+        return put_values(doc, {self.name: (self.kind, self.after)})
 
     def undo(self, doc) -> list[int]:
-        return self._put(doc, self.before)
+        return put_values(doc, {self.name: (self.kind, self.before)})
 
     def to_dict(self) -> dict:
         return {
@@ -327,7 +490,8 @@ register_reader("fill_field", FillField.from_dict)
 
 @dataclass(frozen=True)
 class FillFields:
-    """Several fields filled at once (with «Mis datos»): one change, undone at once."""
+    """Several fields filled at once (with «Mis datos», the data of a file or
+    emptying the form): one change, undone at once."""
 
     fills: tuple[FillField, ...]
 
@@ -335,16 +499,11 @@ class FillFields:
         return sorted({fill.page for fill in self.fills})
 
     def apply(self, doc) -> list[int]:
-        changed: set[int] = set()
-        for fill in self.fills:
-            changed.update(fill.apply(doc))
-        return sorted(changed)
+        return put_values(doc, {fill.name: (fill.kind, fill.after) for fill in self.fills})
 
     def undo(self, doc) -> list[int]:
-        changed: set[int] = set()
-        for fill in reversed(self.fills):
-            changed.update(fill.undo(doc))
-        return sorted(changed)
+        fills = reversed(self.fills)
+        return put_values(doc, {fill.name: (fill.kind, fill.before) for fill in fills})
 
     def to_dict(self) -> dict:
         return {"what": "fill_fields", "fills": [fill.to_dict() for fill in self.fills]}
