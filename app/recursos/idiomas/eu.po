@@ -2443,8 +2443,8 @@ msgstr "Aldatu orrialde batzuk beste PDF batekoengatik, sinatutako eta eskaneatu
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "Cambiar, borrar o mover el texto del propio documento, como en Word"
-msgstr "Aldatu, ezabatu edo mugitu dokumentuaren beraren testua, Word-en bezala"
+msgid "Cambiar, borrar o mover el texto del propio documento, también en páginas escaneadas"
+msgstr "Dokumentuaren beraren testua aldatu, ezabatu edo mugitu, baita eskaneatutako orrietan ere"
 
 #: app/ui/form_bar.py
 #: app/ui/series_dialog.py
@@ -4126,16 +4126,16 @@ msgstr "Editatu nire datuak…"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "editar pdf cambiar modificar corregir texto original párrafo palabra frase errata error sustituir reemplazar borrar quitar eliminar mover escribir word negrita cursiva tamaño color letra tipo de letra fuente alinear centrar justificar interlineado"
-msgstr "editatu pdf aldatu zuzendu jatorrizko testu paragrafo hitz esaldi akats errore ordeztu ordezkatu ezabatu kendu mugitu idatzi word lodi etzan tamaina kolore letra letra-tipo lerrokatu zentratu justifikatu lerroarte"
+msgid "editar pdf cambiar modificar corregir texto original párrafo palabra frase errata error sustituir reemplazar borrar quitar eliminar mover escribir word negrita cursiva tamaño color letra tipo de letra fuente alinear centrar justificar interlineado escaneado foto imagen"
+msgstr "editatu pdf aldatu zuzendu jatorrizko testu paragrafo hitz esaldi akats errore ordeztu ordezkatu ezabatu kendu mugitu idatzi word lodi etzan tamaina kolore letra letra-tipo lerrokatu zentratu justifikatu lerroarte eskaneatua argazkia irudia"
 
 #: app/ui/help_topics.py
-msgid "editar pdf cambiar palabra párrafo errata error fecha nombre modificar sustituir reemplazar borrar quitar eliminar mover word negrita cursiva tamaño color letra fuente tipografía alinear centrar justificar interlineado subrayado"
-msgstr "editatu pdf aldatu hitz paragrafo akats errore data izen ordeztu ordezkatu ezabatu kendu mugitu word lodi etzan tamaina kolore letra letra-tipo tipografia lerrokatu zentratu justifikatu lerroarte azpimarra"
+msgid "editar pdf cambiar palabra párrafo errata error fecha nombre modificar sustituir reemplazar borrar quitar eliminar mover word negrita cursiva tamaño color letra fuente tipografía alinear centrar justificar interlineado subrayado escaneado foto"
+msgstr "editatu pdf aldatu hitz paragrafo akats errore data izen ordeztu ordezkatu ezabatu kendu mugitu word lodi etzan tamaina kolore letra letra-tipo tipografia lerrokatu zentratu justifikatu lerroarte azpimarra eskaneatua argazkia"
 
 #: app/ui/everyday.py
-msgid "editar pdf; editar texto; cambiar texto; modificar texto; modificar pdf; borrar texto; quitar texto; eliminar texto; borrar palabra; cambiar palabra; sustituir palabra; corregir error; corregir errata; superíndice; subíndice; letra pequeña arriba; metros cuadrados; poner viñetas; hacer una lista; lista numerada; numerar una lista; sangría; tachar una palabra del texto; separar las letras"
-msgstr "pdf editatu; testua editatu; testua aldatu; pdf aldatu; testua ezabatu; testua kendu; testua borratu; hitza ezabatu; hitza aldatu; hitza ordeztu; akatsa zuzendu; errata zuzendu; goi-indizea; azpiindizea; letra txikia goian; metro karratuak; buletak jarri; zerrenda egin; zerrenda zenbakitua; zerrenda zenbakitu; koska; testuko hitz bat marratu; letrak bereizi"
+msgid "editar pdf; editar texto; cambiar texto; modificar texto; modificar pdf; borrar texto; quitar texto; eliminar texto; borrar palabra; cambiar palabra; sustituir palabra; corregir error; corregir errata; superíndice; subíndice; letra pequeña arriba; metros cuadrados; poner viñetas; hacer una lista; lista numerada; numerar una lista; sangría; tachar una palabra del texto; separar las letras; editar un pdf escaneado; editar escaneado; cambiar el texto de una foto; cambiar texto de una imagen; corregir un documento escaneado"
+msgstr "pdf editatu; testua editatu; testua aldatu; pdf aldatu; testua ezabatu; testua kendu; testua borratu; hitza ezabatu; hitza aldatu; hitza ordeztu; akatsa zuzendu; errata zuzendu; goi-indizea; azpiindizea; letra txikia goian; metro karratuak; buletak jarri; zerrenda egin; zerrenda zenbakitua; zerrenda zenbakitu; koska; testuko hitz bat marratu; letrak bereizi; eskaneatutako pdf bat editatu; eskaneatua editatu; argazki bateko testua aldatu; irudi bateko testua aldatu; eskaneatutako dokumentu bat zuzendu"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -4923,6 +4923,10 @@ msgid "En un documento firmado con certificado, ponerlos quita la validez de las
 msgstr "Ziurtagiriz sinatutako dokumentu batean, haiek jartzeak sinaduren baliozkotasuna kentzen du (programak abisatzen du gordetzean): jarri sinatu aurretik."
 
 #: app/ui/help_topics.py
+msgid "En un escaneado con el texto reconocido, cambia las palabras en la propia foto."
+msgstr "Testua ezagututa duen eskaneatu batean, argazkian bertan aldatzen ditu hitzak."
+
+#: app/ui/help_topics.py
 msgid "En un escaneado, reconocer antes el texto («Reconocer texto») hace que cada campo tome el nombre que pone al lado."
 msgstr "Eskaneatutako batean, testua lehenago ezagutzeak («Ezagutu testua») eremu bakoitzak ondoan jartzen duen izena hartzea eragiten du."
 
@@ -4949,6 +4953,14 @@ msgstr "Lauki edo obalo batean ertza ukitu behar da."
 #: app/ui/help_topics.py
 msgid "En una casilla, «sí», «x» o «1» la marcan; vacío o «no» la dejan sin marcar. En una lista, escribe la opción tal como sale en ella."
 msgstr "Lauki batean, «bai», «x» edo «1» markatzen dute; hutsik edo «ez» markatu gabe uzten dute. Zerrenda batean, idatzi aukera bertan ateratzen den bezala."
+
+#: app/ui/help_topics.py
+msgid "En una foto, lo que no toques se queda tal cual, aunque se haya leído mal alguna palabra. Lo escrito a mano no se puede cambiar, y si la página está tumbada o del revés, gírala primero."
+msgstr "Argazki batean, ukitzen ez duzuna bere horretan geratzen da, hitzen bat gaizki irakurri bada ere. Eskuz idatzitakoa ezin da aldatu, eta orria etzanda edo buruz behera badago, biratu lehenik."
+
+#: app/ui/help_topics.py
+msgid "En una página escaneada (una foto), haz clic en el texto: tarda unos segundos en leerlo y se cambia igual. Lo nuevo se escribe en la propia foto, con una letra y un tono como los suyos."
+msgstr "Eskaneatutako orri batean (argazki bat), egin klik testuan: segundo batzuk behar ditu irakurtzeko, eta berdin aldatzen da. Berria argazkian bertan idazten da, bertakoen antzeko letra eta tonuarekin."
 
 #: app/ui/help_topics.py
 msgid "En una página escaneada no hay texto que copiar: primero «Reconocer texto» (modo Anotar)."
@@ -5154,8 +5166,8 @@ msgid "Es un formulario de Adobe (XFA): en las copias, también Adobe mostrará 
 msgstr "Adoberen inprimaki bat da (XFA): kopietan, Adobek ere hemen ikusten dena erakutsiko du."
 
 #: app/core/replace_text.py
-msgid "Es una foto: su texto no se puede cambiar."
-msgstr "Argazki bat da: haren testua ezin da aldatu."
+msgid "Es una foto y ahí no se lee bien: cámbialo a mano con «Editar texto»."
+msgstr "Argazki bat da eta hor ez da ondo irakurtzen: aldatu eskuz «Editatu testua» erabiliz."
 
 #: app/ui/organize_dialogs.py
 msgid "Es una protección débil: Adobe Reader y los navegadores la respetan, pero hay programas que no, y siempre se puede hacer una foto. Para algo privado, usa la de arriba. La contraseña sirve para quitarla después."
@@ -5182,8 +5194,8 @@ msgid "Esa no es la contraseña de autor de este documento."
 msgstr "Hori ez da dokumentu honen egilearen pasahitza."
 
 #: app/ui/main_window.py
-msgid "Esa página es una foto (escaneada): su texto no se puede cambiar. Puedes taparlo o escribir encima."
-msgstr "Orrialde hori argazki bat da (eskaneatua): bere testua ezin da aldatu. Estali edo gainean idatzi dezakezu."
+msgid "Esa página es una foto (escaneada) y no se ha podido leer su texto. Puedes taparlo o escribir encima."
+msgstr "Orri hori argazki bat da (eskaneatua) eta ezin izan da haren testua irakurri. Estali edo gainean idatz dezakezu."
 
 #: app/ui/help_topics.py
 msgid "Esas copias se hacen en la carpeta temporal de Windows y el programa las borra solo al abrirse, cuando llevan un día sin usarse (nunca si tienen cambios sin guardar que se pueden recuperar)."
@@ -5530,8 +5542,16 @@ msgid "Esta página"
 msgstr "Orrialde hau"
 
 #: app/ui/main_window.py
-msgid "Esta página es una foto (escaneada): su texto no se puede editar aquí. Reconoce el texto y usa «Pasar a Word», o tapa lo que sobra y escribe encima."
-msgstr "Orrialde hau argazki bat da (eskaneatua): bertako testua ezin da hemen editatu. Ezagutu testua eta erabili «Word-era pasatu», edo estali soberan dagoena eta idatzi gainean."
+msgid "Esta página es una foto (escaneada) y no se ha podido leer su texto. Puedes tapar lo que sobra y escribir encima."
+msgstr "Orri hau argazki bat da (eskaneatua) eta ezin izan da haren testua irakurri. Soberan dagoena estali eta gainean idatz dezakezu."
+
+#: app/ui/main_window.py
+msgid "Esta página es una foto (escaneada): leyendo su texto para poder cambiarlo. Tarda unos segundos…"
+msgstr "Orri hau argazki bat da (eskaneatua): testua irakurtzen ari da, aldatu ahal izateko. Segundo batzuk behar ditu…"
+
+#: app/ui/main_window.py
+msgid "Esta página es una foto y está tumbada o del revés: gírala primero (en Organizar) y podrás cambiar su texto."
+msgstr "Orri hau argazki bat da, eta etzanda edo buruz behera dago: biratu lehenik (Antolatu moduan) eta testua aldatu ahal izango duzu."
 
 #: app/ui/main_window.py
 msgid "Esta página es una imagen (un escaneado): no tiene texto que seleccionar. Prueba «Reconocer texto» en el modo Anotar."
@@ -7430,10 +7450,6 @@ msgid "Las páginas escaneadas antes se conservan."
 msgstr "Lehenago eskaneatutako orrialdeak gordetzen dira."
 
 #: app/ui/help_topics.py
-msgid "Las páginas escaneadas son una foto: su texto no se puede editar aquí. Reconócelo y usa «Pasar a Word»."
-msgstr "Eskaneatutako orrialdeak argazkiak dira: haien testua ezin da hemen editatu. Ezagutu eta erabili «Word-era pasatu»."
-
-#: app/ui/help_topics.py
 msgid "Las páginas escaneadas van como imagen: reconoce antes el texto para poder editarlas."
 msgstr "Eskaneatutako orrialdeak irudi gisa doaz: ezagutu testua lehenago, editatu ahal izateko."
 
@@ -7716,8 +7732,8 @@ msgid "Lo que hay debajo baja o sube para dejar el hueco justo, como en Word"
 msgstr "Azpian dagoena jaitsi edo igo egiten da tarte egokia uzteko, Word-en bezala"
 
 #: app/ui/help_topics.py
-msgid "Lo que no se puede cambiar (un escaneado, una casilla sin sitio) se queda como estaba, y te dice en qué página está."
-msgstr "Aldatu ezin dena (eskaneatua, lekurik gabeko gelaxka) zegoen bezala geratzen da, eta zein orritan dagoen esaten dizu."
+msgid "Lo que no se puede cambiar (una foto que se lee mal, una casilla sin sitio) se queda como estaba, y te dice en qué página está."
+msgstr "Aldatu ezin dena (gaizki irakurtzen den argazki bat, lekurik gabeko lauki bat) zegoen bezala geratzen da, eta zein orritan dagoen esaten dizu."
 
 #: app/ui/signature_dialog.py
 msgid "Lo que se escribe"
@@ -12707,6 +12723,10 @@ msgstr "Ur-markaren testua"
 msgid "texto escribir encima rellenar escaneado sin campos datos"
 msgstr "testua idatzi gainean bete eskaneatua eremurik gabe datuak"
 
+#: app/ui/main_window.py
+msgid "Texto leído. Lo que cambies se escribe en la propia foto, con una letra como la suya."
+msgstr "Testua irakurrita. Aldatzen duzuna argazkian bertan idazten da, bertakoaren antzeko letrarekin."
+
 #: app/ui/note_panel.py
 #: app/ui/search_panel.py
 #: app/ui/text_editor.py
@@ -14471,6 +14491,10 @@ msgstr "Zer atera nahi duzu?"
 #: app/ui/help_window.py
 msgid "¿Sabías que…? {0}"
 msgstr "Ba al zenekien…? {0}"
+
+#: app/ui/help_topics.py
+msgid "¿Un documento escaneado con un dato mal? «Editar texto» también cambia las palabras de una foto, con una letra como la suya."
+msgstr "Datu oker bat duen dokumentu eskaneatu bat? «Editatu testua» aukerak argazki bateko hitzak ere aldatzen ditu, bertakoaren antzeko letrarekin."
 
 #: app/ui/help_topics.py
 msgid "¿Un impreso en papel o en PDF sin campos? «Crear formulario» le pone cajas, casillas y listas para que otros lo rellenen en cualquier lector."

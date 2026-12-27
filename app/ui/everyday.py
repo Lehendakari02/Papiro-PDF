@@ -309,7 +309,9 @@ REQUESTS = {
         "quitar texto; eliminar texto; borrar palabra; cambiar palabra; sustituir palabra; "
         "corregir error; corregir errata; superíndice; subíndice; letra pequeña arriba; "
         "metros cuadrados; poner viñetas; hacer una lista; lista numerada; numerar una lista; "
-        "sangría; tachar una palabra del texto; separar las letras",
+        "sangría; tachar una palabra del texto; separar las letras; editar un pdf escaneado; "
+        "editar escaneado; cambiar el texto de una foto; cambiar texto de una imagen; "
+        "corregir un documento escaneado",
     ),
     "replace": QT_TRANSLATE_NOOP(
         "Everyday",

@@ -1397,8 +1397,9 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "acomodan. La letra es la del documento.",
             "Respeta las mayúsculas: «JUAN» pasa a «LUIS» y «Juan», a «Luis». Con "
             "«Coincidencia exacta» solo cambia lo que está escrito igual.",
-            "Lo que no se puede cambiar (un escaneado, una casilla sin sitio) se queda como "
-            "estaba, y te dice en qué página está.",
+            "En un escaneado con el texto reconocido, cambia las palabras en la propia foto.",
+            "Lo que no se puede cambiar (una foto que se lee mal, una casilla sin sitio) se queda "
+            "como estaba, y te dice en qué página está.",
             "Déjalo vacío para quitar el texto. Deshacer (Ctrl+Z) lo devuelve todo de una vez.",
             "Para tapar un dato y que nadie pueda leerlo, usa «Tapar datos».",
         ),
@@ -1451,14 +1452,18 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             ),
             "Cada página se edita por separado: si el texto ya no cabe en ella, te lo dice y "
             "no cambia nada. Para rehacer un documento entero, mejor «Pasar a Word».",
-            "Las páginas escaneadas son una foto: su texto no se puede editar aquí. Reconócelo "
-            "y usa «Pasar a Word».",
+            "En una página escaneada (una foto), haz clic en el texto: tarda unos segundos en "
+            "leerlo y se cambia igual. Lo nuevo se escribe en la propia foto, con una letra y un "
+            "tono como los suyos.",
+            "En una foto, lo que no toques se queda tal cual, aunque se haya leído mal alguna "
+            "palabra. Lo escrito a mano no se puede cambiar, y si la página está tumbada o del "
+            "revés, gírala primero.",
             "Deshacer lo devuelve como estaba. Si el documento está firmado con "
             "certificado, al guardar la firma deja de valer.",
         ),
         "editar pdf cambiar palabra párrafo errata error fecha nombre modificar sustituir "
         "reemplazar borrar quitar eliminar mover word negrita cursiva tamaño color letra "
-        "fuente tipografía alinear centrar justificar interlineado subrayado",
+        "fuente tipografía alinear centrar justificar interlineado subrayado escaneado foto",
     ),
     "redact": (
         (
@@ -2200,6 +2205,11 @@ TIPS: list[tuple[str, str]] = [
     (
         "¿Quieres cambiar el texto de un PDF como si fuese un Word? «Editar texto», haz clic "
         "en un párrafo y escribe.",
+        "edit_text",
+    ),
+    (
+        "¿Un documento escaneado con un dato mal? «Editar texto» también cambia las palabras "
+        "de una foto, con una letra como la suya.",
         "edit_text",
     ),
     (

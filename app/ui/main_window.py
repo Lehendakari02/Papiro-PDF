@@ -160,6 +160,7 @@ from app.core.paragraphs import NO_ROOM, EditParagraph
 from app.core.paths import data_dir, is_portable
 from app.core.printing import BOOKLET
 from app.core.replace_text import ACROSS, NOWHERE, ReplaceText, reason_said
+from app.core.scan_read import LYING, UNREAD
 from app.core.search import SearchHit
 from app.core.settings import Settings
 from app.core.signing_base import (
@@ -1540,12 +1541,34 @@ class MainWindow(QMainWindow):
         self._refresh_edit_actions()
         self.correct_text()
 
+    def _scan_is_read(self) -> None:
+        self.statusBar().showMessage(
+            self.tr(
+                "Texto leído. Lo que cambies se escribe en la propia foto, con una letra como "
+                "la suya."
+            ),
+            STATUS_MESSAGE_MS * 2,
+        )
+
     def _no_paragraph_here(self, why: str) -> None:
         """A click with «Editar texto» on a page without text to write in."""
+        if why == UNREAD:
+            self.statusBar().showMessage(
+                self.tr(
+                    "Esta página es una foto (escaneada): leyendo su texto para poder "
+                    "cambiarlo. Tarda unos segundos…"
+                )
+            )
+            return
         if why == text_edit.SCANNED:
             message = self.tr(
-                "Esta página es una foto (escaneada): su texto no se puede editar aquí. "
-                "Reconoce el texto y usa «Pasar a Word», o tapa lo que sobra y escribe encima."
+                "Esta página es una foto (escaneada) y no se ha podido leer su texto. Puedes "
+                "tapar lo que sobra y escribir encima."
+            )
+        elif why == LYING:
+            message = self.tr(
+                "Esta página es una foto y está tumbada o del revés: gírala primero (en "
+                "Organizar) y podrás cambiar su texto."
             )
         elif why == text_edit.NOT_LEVEL:
             message = self.tr(
@@ -5649,7 +5672,7 @@ class MainWindow(QMainWindow):
             ),
             text_edit.NOT_ONE_LINE: self.tr("Elige texto de una sola línea."),
             text_edit.SCANNED: self.tr(
-                "Esa página es una foto (escaneada): su texto no se puede cambiar. Puedes "
+                "Esa página es una foto (escaneada) y no se ha podido leer su texto. Puedes "
                 "taparlo o escribir encima."
             ),
             text_edit.NOT_LEVEL: self.tr(
@@ -6761,6 +6784,7 @@ class MainWindow(QMainWindow):
         view.link_wanted.connect(lambda area, words, p=page: self._link_asked(p, area, words))
         view.correction_wanted.connect(lambda: self.edit_text(leave=False))
         view.paragraph_tool.nothing_here.connect(self._no_paragraph_here)
+        view.paragraph_tool.scan_read.connect(self._scan_is_read)
         view.translation_wanted.connect(lambda: self.translate_selection())
         view.text_corrected.connect(self._text_corrected)
         view.doc_link_clicked.connect(lambda link, p=page: self.follow_doc_link(p, link))

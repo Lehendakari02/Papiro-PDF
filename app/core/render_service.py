@@ -762,12 +762,12 @@ def _serve(connection: Connection) -> None:
                         found = []
                     connection.send(("page_images", token, ask_id, (number, found)))
             elif kind == "page_paragraphs":
-                _, ask_token, ask_id, number = message
+                _, ask_token, ask_id, number, recognise = message
                 if ask_token == token and doc is not None:
                     try:
                         from app.core.paragraphs import page_paragraphs
 
-                        found, why = page_paragraphs(doc, number)
+                        found, why = page_paragraphs(doc, number, recognise)
                     except Exception:
                         found, why = [], ""
                     connection.send(("page_paragraphs", token, ask_id, (number, found, why)))
@@ -1381,10 +1381,11 @@ class RenderService:
             self._send(("page_images", self._token, self._images_id, int(page)))
             return self._images_id
 
-    def ask_page_paragraphs(self, page: int) -> int:
+    def ask_page_paragraphs(self, page: int, recognise: bool = False) -> int:
         """Ask for the paragraphs of a page (``app.core.paragraphs``): they
         arrive in ``on_page_paragraphs`` as (page, [PageParagraph, …], why
-        there are none)."""
+        there are none). ``recognise``: read them in its picture, if it is a
+        scan (some seconds)."""
         with self._lock:
             self._paragraphs_id += 1
             if self._path is None:
@@ -1392,7 +1393,9 @@ class RenderService:
                 return self._paragraphs_id
             if self._ensure_started():
                 self._reopen()
-            self._send(("page_paragraphs", self._token, self._paragraphs_id, int(page)))
+            self._send(
+                ("page_paragraphs", self._token, self._paragraphs_id, int(page), bool(recognise))
+            )
             return self._paragraphs_id
 
     def ask_font_families(self) -> None:

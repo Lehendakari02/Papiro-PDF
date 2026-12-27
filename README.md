@@ -34,7 +34,8 @@ Versión 1.4: **leer, estudiar, editar, rellenar, firmar, organizar y el papeleo
   (buscar en todos a la vez)
   y enlaces entre documentos; guardar una copia sin tus anotaciones para pasarla.
 - **Documentos escaneados**: reconocer el texto (OCR en español, inglés,
-  catalán, euskera y gallego, sin internet), marcarlos aunque no se haya reconocido,
+  catalán, euskera y gallego, sin internet), cambiar su texto en la propia foto con
+  una letra como la suya, marcarlos aunque no se haya reconocido,
   partir en dos los escaneos a doble página y escanear desde el escáner o la
   multifunción.
 - **Rellenar y firmar**: formularios, «Mis datos», sellos, firma manuscrita y firma

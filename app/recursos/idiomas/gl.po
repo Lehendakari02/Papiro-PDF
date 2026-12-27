@@ -2443,8 +2443,8 @@ msgstr "Cambiar unhas páxinas polas doutro PDF, como unha folla asinada e escan
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "Cambiar, borrar o mover el texto del propio documento, como en Word"
-msgstr "Cambiar, borrar ou mover o texto do propio documento, como en Word"
+msgid "Cambiar, borrar o mover el texto del propio documento, también en páginas escaneadas"
+msgstr "Cambiar, borrar ou mover o texto do propio documento, tamén en páxinas escaneadas"
 
 #: app/ui/form_bar.py
 #: app/ui/series_dialog.py
@@ -4126,16 +4126,16 @@ msgstr "Editar os meus datos…"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "editar pdf cambiar modificar corregir texto original párrafo palabra frase errata error sustituir reemplazar borrar quitar eliminar mover escribir word negrita cursiva tamaño color letra tipo de letra fuente alinear centrar justificar interlineado"
-msgstr "editar pdf cambiar modificar corrixir texto orixinal parágrafo palabra frase gralla errata erro substituír reemprazar borrar quitar eliminar mover escribir word negra grosa cursiva tamaño cor letra tipo de letra fonte aliñar centrar xustificar interliñado"
+msgid "editar pdf cambiar modificar corregir texto original párrafo palabra frase errata error sustituir reemplazar borrar quitar eliminar mover escribir word negrita cursiva tamaño color letra tipo de letra fuente alinear centrar justificar interlineado escaneado foto imagen"
+msgstr "editar pdf cambiar modificar corrixir texto orixinal parágrafo palabra frase gralla errata erro substituír reemprazar borrar quitar eliminar mover escribir word negra grosa cursiva tamaño cor letra tipo de letra fonte aliñar centrar xustificar interliñado escaneado foto imaxe"
 
 #: app/ui/help_topics.py
-msgid "editar pdf cambiar palabra párrafo errata error fecha nombre modificar sustituir reemplazar borrar quitar eliminar mover word negrita cursiva tamaño color letra fuente tipografía alinear centrar justificar interlineado subrayado"
-msgstr "editar pdf cambiar palabra parágrafo gralla errata erro data nome modificar substituír reemprazar borrar quitar eliminar mover word negra grosa cursiva tamaño cor letra fonte tipografía aliñar centrar xustificar interliñado subliñado"
+msgid "editar pdf cambiar palabra párrafo errata error fecha nombre modificar sustituir reemplazar borrar quitar eliminar mover word negrita cursiva tamaño color letra fuente tipografía alinear centrar justificar interlineado subrayado escaneado foto"
+msgstr "editar pdf cambiar palabra parágrafo gralla errata erro data nome modificar substituír reemprazar borrar quitar eliminar mover word negra grosa cursiva tamaño cor letra fonte tipografía aliñar centrar xustificar interliñado subliñado escaneado foto"
 
 #: app/ui/everyday.py
-msgid "editar pdf; editar texto; cambiar texto; modificar texto; modificar pdf; borrar texto; quitar texto; eliminar texto; borrar palabra; cambiar palabra; sustituir palabra; corregir error; corregir errata; superíndice; subíndice; letra pequeña arriba; metros cuadrados; poner viñetas; hacer una lista; lista numerada; numerar una lista; sangría; tachar una palabra del texto; separar las letras"
-msgstr "editar pdf; editar texto; cambiar texto; modificar texto; modificar pdf; borrar texto; quitar texto; eliminar texto; borrar palabra; cambiar palabra; substituír palabra; corrixir erro; corrixir errata; superíndice; subíndice; letra pequena arriba; metros cadrados; poñer viñetas; facer unha lista; lista numerada; numerar unha lista; sangría; riscar unha palabra do texto; separar as letras"
+msgid "editar pdf; editar texto; cambiar texto; modificar texto; modificar pdf; borrar texto; quitar texto; eliminar texto; borrar palabra; cambiar palabra; sustituir palabra; corregir error; corregir errata; superíndice; subíndice; letra pequeña arriba; metros cuadrados; poner viñetas; hacer una lista; lista numerada; numerar una lista; sangría; tachar una palabra del texto; separar las letras; editar un pdf escaneado; editar escaneado; cambiar el texto de una foto; cambiar texto de una imagen; corregir un documento escaneado"
+msgstr "editar pdf; editar texto; cambiar texto; modificar texto; modificar pdf; borrar texto; quitar texto; eliminar texto; borrar palabra; cambiar palabra; substituír palabra; corrixir erro; corrixir errata; superíndice; subíndice; letra pequena arriba; metros cadrados; poñer viñetas; facer unha lista; lista numerada; numerar unha lista; sangría; riscar unha palabra do texto; separar as letras; editar un pdf escaneado; editar escaneado; cambiar o texto dunha foto; cambiar texto dunha imaxe; corrixir un documento escaneado"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -4923,6 +4923,10 @@ msgid "En un documento firmado con certificado, ponerlos quita la validez de las
 msgstr "Nun documento asinado con certificado, poñelos quita a validez das sinaturas (o programa avisa ao gardar): ponos antes de asinar."
 
 #: app/ui/help_topics.py
+msgid "En un escaneado con el texto reconocido, cambia las palabras en la propia foto."
+msgstr "Nun escaneado co texto recoñecido, cambia as palabras na propia foto."
+
+#: app/ui/help_topics.py
 msgid "En un escaneado, reconocer antes el texto («Reconocer texto») hace que cada campo tome el nombre que pone al lado."
 msgstr "Nun escaneado, recoñecer antes o texto («Recoñecer texto») fai que cada campo colla o nome que pon ao lado."
 
@@ -4949,6 +4953,14 @@ msgstr "Nun recadro ou un óvalo hai que tocar o bordo."
 #: app/ui/help_topics.py
 msgid "En una casilla, «sí», «x» o «1» la marcan; vacío o «no» la dejan sin marcar. En una lista, escribe la opción tal como sale en ella."
 msgstr "Nunha caixa, «si», «x» ou «1» márcana; baleiro ou «non» déixana sen marcar. Nunha lista, escribe a opción tal como sae nela."
+
+#: app/ui/help_topics.py
+msgid "En una foto, lo que no toques se queda tal cual, aunque se haya leído mal alguna palabra. Lo escrito a mano no se puede cambiar, y si la página está tumbada o del revés, gírala primero."
+msgstr "Nunha foto, o que non toques queda tal cal, aínda que se lese mal algunha palabra. O escrito á man non se pode cambiar, e se a páxina está deitada ou do revés, xíraa primeiro."
+
+#: app/ui/help_topics.py
+msgid "En una página escaneada (una foto), haz clic en el texto: tarda unos segundos en leerlo y se cambia igual. Lo nuevo se escribe en la propia foto, con una letra y un tono como los suyos."
+msgstr "Nunha páxina escaneada (unha foto), fai clic no texto: tarda uns segundos en lelo e cámbiase igual. O novo escríbese na propia foto, cunha letra e un ton coma os seus."
 
 #: app/ui/help_topics.py
 msgid "En una página escaneada no hay texto que copiar: primero «Reconocer texto» (modo Anotar)."
@@ -5154,8 +5166,8 @@ msgid "Es un formulario de Adobe (XFA): en las copias, también Adobe mostrará 
 msgstr "É un formulario de Adobe (XFA): nas copias, tamén Adobe amosará o que se ve aquí."
 
 #: app/core/replace_text.py
-msgid "Es una foto: su texto no se puede cambiar."
-msgstr "É unha foto: o seu texto non se pode cambiar."
+msgid "Es una foto y ahí no se lee bien: cámbialo a mano con «Editar texto»."
+msgstr "É unha foto e aí non se le ben: cámbiao á man con «Editar texto»."
 
 #: app/ui/organize_dialogs.py
 msgid "Es una protección débil: Adobe Reader y los navegadores la respetan, pero hay programas que no, y siempre se puede hacer una foto. Para algo privado, usa la de arriba. La contraseña sirve para quitarla después."
@@ -5182,8 +5194,8 @@ msgid "Esa no es la contraseña de autor de este documento."
 msgstr "Ese non é o contrasinal de autor deste documento."
 
 #: app/ui/main_window.py
-msgid "Esa página es una foto (escaneada): su texto no se puede cambiar. Puedes taparlo o escribir encima."
-msgstr "Esa páxina é unha foto (escaneada): o seu texto non se pode cambiar. Podes tapalo ou escribir enriba."
+msgid "Esa página es una foto (escaneada) y no se ha podido leer su texto. Puedes taparlo o escribir encima."
+msgstr "Esa páxina é unha foto (escaneada) e non se puido ler o seu texto. Podes tapalo ou escribir enriba."
 
 #: app/ui/help_topics.py
 msgid "Esas copias se hacen en la carpeta temporal de Windows y el programa las borra solo al abrirse, cuando llevan un día sin usarse (nunca si tienen cambios sin guardar que se pueden recuperar)."
@@ -5530,8 +5542,16 @@ msgid "Esta página"
 msgstr "Esta páxina"
 
 #: app/ui/main_window.py
-msgid "Esta página es una foto (escaneada): su texto no se puede editar aquí. Reconoce el texto y usa «Pasar a Word», o tapa lo que sobra y escribe encima."
-msgstr "Esta páxina é unha foto (escaneada): o seu texto non se pode editar aquí. Recoñece o texto e usa «Pasar a Word», ou tapa o que sobra e escribe enriba."
+msgid "Esta página es una foto (escaneada) y no se ha podido leer su texto. Puedes tapar lo que sobra y escribir encima."
+msgstr "Esta páxina é unha foto (escaneada) e non se puido ler o seu texto. Podes tapar o que sobra e escribir enriba."
+
+#: app/ui/main_window.py
+msgid "Esta página es una foto (escaneada): leyendo su texto para poder cambiarlo. Tarda unos segundos…"
+msgstr "Esta páxina é unha foto (escaneada): lendo o seu texto para poder cambialo. Tarda uns segundos…"
+
+#: app/ui/main_window.py
+msgid "Esta página es una foto y está tumbada o del revés: gírala primero (en Organizar) y podrás cambiar su texto."
+msgstr "Esta páxina é unha foto e está deitada ou do revés: xíraa primeiro (en Organizar) e poderás cambiar o seu texto."
 
 #: app/ui/main_window.py
 msgid "Esta página es una imagen (un escaneado): no tiene texto que seleccionar. Prueba «Reconocer texto» en el modo Anotar."
@@ -7430,10 +7450,6 @@ msgid "Las páginas escaneadas antes se conservan."
 msgstr "As páxinas escaneadas antes consérvanse."
 
 #: app/ui/help_topics.py
-msgid "Las páginas escaneadas son una foto: su texto no se puede editar aquí. Reconócelo y usa «Pasar a Word»."
-msgstr "As páxinas escaneadas son unha foto: o seu texto non se pode editar aquí. Recoñéceo e usa «Pasar a Word»."
-
-#: app/ui/help_topics.py
 msgid "Las páginas escaneadas van como imagen: reconoce antes el texto para poder editarlas."
 msgstr "As páxinas escaneadas van como imaxe: recoñece antes o texto para poder editalas."
 
@@ -7716,8 +7732,8 @@ msgid "Lo que hay debajo baja o sube para dejar el hueco justo, como en Word"
 msgstr "O que hai debaixo baixa ou sobe para deixar o oco xusto, como en Word"
 
 #: app/ui/help_topics.py
-msgid "Lo que no se puede cambiar (un escaneado, una casilla sin sitio) se queda como estaba, y te dice en qué página está."
-msgstr "O que non se pode cambiar (un escaneado, unha cela sen sitio) queda como estaba, e dinche en que páxina está."
+msgid "Lo que no se puede cambiar (una foto que se lee mal, una casilla sin sitio) se queda como estaba, y te dice en qué página está."
+msgstr "O que non se pode cambiar (unha foto que se le mal, un cadro sen sitio) queda como estaba, e diche en que páxina está."
 
 #: app/ui/signature_dialog.py
 msgid "Lo que se escribe"
@@ -12707,6 +12723,10 @@ msgstr "Texto da marca de auga"
 msgid "texto escribir encima rellenar escaneado sin campos datos"
 msgstr "texto escribir enriba encher escaneado sen campos datos"
 
+#: app/ui/main_window.py
+msgid "Texto leído. Lo que cambies se escribe en la propia foto, con una letra como la suya."
+msgstr "Texto lido. O que cambies escríbese na propia foto, cunha letra coma a súa."
+
 #: app/ui/note_panel.py
 #: app/ui/search_panel.py
 #: app/ui/text_editor.py
@@ -14471,6 +14491,10 @@ msgstr "Que queres sacar?"
 #: app/ui/help_window.py
 msgid "¿Sabías que…? {0}"
 msgstr "Sabías que…? {0}"
+
+#: app/ui/help_topics.py
+msgid "¿Un documento escaneado con un dato mal? «Editar texto» también cambia las palabras de una foto, con una letra como la suya."
+msgstr "Un documento escaneado cun dato mal? «Editar texto» tamén cambia as palabras dunha foto, cunha letra coma a súa."
 
 #: app/ui/help_topics.py
 msgid "¿Un impreso en papel o en PDF sin campos? «Crear formulario» le pone cajas, casillas y listas para que otros lo rellenen en cualquier lector."

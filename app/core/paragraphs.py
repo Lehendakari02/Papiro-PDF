@@ -34,7 +34,7 @@ from dataclasses import dataclass, field, replace
 from functools import cached_property
 from statistics import median
 
-from app.core import page_flow, pdf_content, text_edit
+from app.core import page_flow, pdf_content, scan_read, text_edit
 from app.core.commands import CommandError, register_reader
 from app.core.font_heights import real_heights
 from app.core.page_orders import MAX_JOURNAL_COPY, DeletePages, copy_of_pages, put_back_pages
@@ -217,6 +217,9 @@ class PageParagraph:
     apart: float = 0.0  # room added between its letters, in sizes
     marker: str = ""  # the bullet or number of a list it has before it
     marker_left: float = 0.0  # and where that is
+    # In a scanned page, its place on the straightened picture: the change is
+    # worked out there (``app.core.scan_edit``).
+    scan: tuple = ()
 
 
 LOOKS = (
@@ -1328,13 +1331,57 @@ def _looks(read, paragraph, bold: bool, italic: bool, color: tuple) -> tuple:
     return tuple(tuple(one) for one in found)
 
 
-def page_paragraphs(doc, number: int) -> tuple[list[PageParagraph], str]:
+def page_paragraphs(
+    doc, number: int, recognise: bool | None = False
+) -> tuple[list[PageParagraph], str]:
     """The paragraphs of a page that can be edited, and why there are none
-    ("" if there are; SCANNED or NOT_LEVEL if that is the reason)."""
-    import pymupdf
-
+    ("" if there are; SCANNED or NOT_LEVEL if that is the reason, or
+    ``scan_read.UNREAD`` if it is a picture whose text has to be recognised:
+    that takes some seconds, and is done with ``recognise``; None: only if
+    the text it has is not what the picture says)."""
     if not 0 <= number < doc.page_count:
         return [], NOT_THERE
+    found, why = _paragraphs_of(doc, number)
+    if scan_read.is_scan(doc[number]):
+        read = _scanned_paragraphs(doc, number, recognise)
+        if isinstance(read, str):  # (what was put on it can be edited all the same)
+            return found, read
+        return read + found, "" if read or found else SCANNED
+    return found, why
+
+
+def _scanned_paragraphs(doc, number: int, recognise: bool | None) -> list[PageParagraph] | str:
+    """The paragraphs of a scanned page, where the picture has them, or why
+    it has none."""
+    import pymupdf
+
+    scan = scan_read.read_scan(doc, number, recognise)
+    if isinstance(scan, str):
+        return scan
+    with scan.sheet() as sheet:
+        found, _why = _paragraphs_of(sheet, 0)
+    there = pymupdf.Matrix(*scan.matrix)
+    out = []
+    for one in found:
+        start = pymupdf.Point(one.left, one.baseline) * there
+        mark = pymupdf.Point(one.marker_left, one.baseline) * there
+        out.append(
+            replace(
+                one,
+                page=number,
+                box=tuple(pymupdf.Rect(one.box) * there),
+                left=start.x,
+                baseline=start.y,
+                marker_left=mark.x,
+                scan=one.box,
+            )
+        )
+    return out
+
+
+def _paragraphs_of(doc, number: int) -> tuple[list[PageParagraph], str]:
+    import pymupdf
+
     page = doc[number]
     read = _Page(page)
     turn = page.rotation_matrix
@@ -2018,6 +2065,7 @@ class EditParagraph:
     leading: float = 0.0
     mark: str | None = None
     indent: float = 0.0
+    scan: tuple = ()  # its place on the straightened picture of a scanned page
 
     text_change = True  # the letters of this page are different afterwards
 
@@ -2037,15 +2085,20 @@ class EditParagraph:
     def prepared(self, doc) -> EditParagraph:
         if not 0 <= self.page < doc.page_count:
             raise CommandError(f"{NOT_THERE}: there is no page {self.page + 1}")
-        look = _Change(doc, self).look  # it fails here, before touching anything
+        # (Without a change on a scan: its look is in the picture.) Otherwise
+        # it fails here, before touching anything.
+        look = "" if self.scan else _Change(doc, self).look
         return replace(self, copy=copy_of_pages(doc, [self.page]), look=look)
 
     def apply(self, doc) -> list[int]:
         if not 0 <= self.page < doc.page_count:
             raise CommandError(f"{NOT_THERE}: there is no page {self.page + 1}")
-        change = _Change(doc, self)
+        change = None if self.scan else _Change(doc, self)
         try:
-            change.carry_out()
+            if change is None:
+                self._on_the_scan(doc)
+            else:
+                change.carry_out()
         except CommandError:
             self._put_back(doc)
             raise
@@ -2053,6 +2106,21 @@ class EditParagraph:
             self._put_back(doc)
             raise CommandError(f"text_edit: cannot change the paragraph: {error}") from error
         return [self.page]
+
+    def _on_the_scan(self, doc) -> None:
+        import pymupdf
+
+        from app.core import scan_edit
+
+        scan = scan_read.read_scan(doc, self.page)
+        if isinstance(scan, str):
+            raise CommandError(f"{scan}: its text could not be read")
+        # The way it was dragged, as the straightened picture sees it.
+        back = ~pymupdf.Matrix(*scan.matrix)
+        dx = self.dx * back.a + self.dy * back.c
+        dy = self.dx * back.b + self.dy * back.d
+        order = replace(self, page=0, box=self.scan, dx=dx, dy=dy, copy=None, scan=())
+        scan_edit.edit(doc, self.page, order)
 
     def _put_back(self, doc) -> None:
         if self.copy is not None and self.copy.kept:
@@ -2083,6 +2151,7 @@ class EditParagraph:
             "leading": self.leading,
             "mark": self.mark,
             "indent": self.indent,
+            "scan": list(self.scan),
         }
 
     @classmethod
@@ -2104,6 +2173,7 @@ class EditParagraph:
             float(data.get("leading") or 0),
             None if data.get("mark") is None else str(data["mark"]),
             float(data.get("indent") or 0),
+            tuple(float(value) for value in data.get("scan") or ()),
         )
 
 
@@ -2175,6 +2245,7 @@ def edit_paragraph(
         leading=min(max(float(leading), CLOSEST), FARTHEST) if leading else 0.0,
         mark=mark,
         indent=float(indent),
+        scan=tuple(paragraph.scan),
     )
 
 
