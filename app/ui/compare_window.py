@@ -4,10 +4,13 @@ It stays open beside the two documents (seen side by side): choosing a
 change in the list marks it on both and brings it into view.
 """
 
+from pathlib import Path
+
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
     QDialog,
     QDialogButtonBox,
+    QDockWidget,
     QHBoxLayout,
     QLabel,
     QListWidget,
@@ -18,6 +21,8 @@ from PySide6.QtWidgets import (
 )
 
 from app.core.compare import ADDED, CHANGED, REMOVED, Change, Comparison
+from app.core.versions import Version
+from app.ui.when import when_text
 
 
 def change_text(change: Change, tr) -> str:
@@ -52,28 +57,89 @@ def summary_text(result: Comparison, tr) -> str:
     return tr("{0} diferencias: {1}.").format(count, ", ".join(parts))
 
 
-class CompareWindow(QDialog):
-    """The changes, one per row. ``picked(index)`` when one is chosen,
-    ``swap_asked`` for «Intercambiar» (the other one was the earlier)."""
+class CompareChooser(QDialog):
+    """What to compare a document with: one of the others that are open, how it
+    was before saving it, or another file. After ``exec()``, ``chosen`` is a
+    path, a ``Version`` or None (another file)."""
+
+    def __init__(
+        self, title: str, others: list[tuple[str, Path]], versions: list[Version], parent=None
+    ) -> None:
+        super().__init__(parent)
+        self.setWindowTitle(self.tr("Comparar"))
+        self.setMinimumWidth(480)
+        self.chosen: Path | Version | None = None
+        label = QLabel(self.tr("¿Con qué quieres comparar «{0}»?").format(title))
+        label.setTextFormat(Qt.TextFormat.PlainText)
+        label.setWordWrap(True)
+        self.list = QListWidget()
+        self.list.setAccessibleName(label.text())
+        for name, path in others:
+            item = QListWidgetItem(self.tr("{0} (abierto)").format(name))
+            item.setToolTip(str(path))
+            item.setData(Qt.ItemDataRole.UserRole, path)
+            self.list.addItem(item)
+        for version in versions:
+            item = QListWidgetItem(self.tr("Como estaba {0}").format(when_text(version.when)))
+            item.setToolTip(self.tr("Lo que ha cambiado en este documento desde entonces"))
+            item.setData(Qt.ItemDataRole.UserRole, version)
+            self.list.addItem(item)
+        self.list.setCurrentRow(0)
+        self.list.itemDoubleClicked.connect(lambda _item: self._take())
+        buttons = QDialogButtonBox()
+        self.compare_button = buttons.addButton(
+            self.tr("&Comparar"), QDialogButtonBox.ButtonRole.AcceptRole
+        )
+        self.compare_button.setDefault(True)
+        self.file_button = buttons.addButton(
+            self.tr("&Otro archivo…"), QDialogButtonBox.ButtonRole.ActionRole
+        )
+        self.file_button.setAutoDefault(False)
+        self.file_button.clicked.connect(self.accept)
+        buttons.addButton(self.tr("Cancelar"), QDialogButtonBox.ButtonRole.RejectRole)
+        buttons.accepted.connect(self._take)
+        buttons.rejected.connect(self.reject)
+        layout = QVBoxLayout(self)
+        layout.addWidget(label)
+        layout.addWidget(self.list, 1)
+        layout.addWidget(buttons)
+
+    def _take(self) -> None:
+        item = self.list.currentItem()
+        if item is not None:
+            self.chosen = item.data(Qt.ItemDataRole.UserRole)
+            self.accept()
+
+
+class CompareWindow(QDockWidget):
+    """The changes, one per row, under the two documents so that it never
+    covers what it marks. ``picked(index)`` when one is chosen, ``swap_asked``
+    for «Intercambiar» (the other one was the earlier), ``closed`` at the end."""
 
     picked = Signal(int)
     swap_asked = Signal()
+    closed = Signal()
 
     def __init__(self, parent: QWidget | None) -> None:
         super().__init__(parent)
+        self.setObjectName("compareDock")
         self.setWindowTitle(self.tr("Comparar versiones"))
-        self.setModal(False)
-        self.resize(460, 520)
+        self.setAllowedAreas(
+            Qt.DockWidgetArea.BottomDockWidgetArea | Qt.DockWidgetArea.TopDockWidgetArea
+        )
         self.result: Comparison | None = None
         self.versions = QLabel()
         self.versions.setWordWrap(True)
         self.versions.setTextFormat(Qt.TextFormat.PlainText)
         self.summary = QLabel()
-        self.summary.setWordWrap(True)
+        self.summary.setObjectName("welcomeRecentTitle")
         self.list = QListWidget()
         self.list.setAccessibleName(self.tr("Diferencias"))
         self.list.setWordWrap(True)
+        self.list.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.list.setVerticalScrollMode(QListWidget.ScrollMode.ScrollPerPixel)
         self.list.setAlternatingRowColors(True)
+        self.list.setMinimumHeight(90)
         self.list.currentRowChanged.connect(self._row_changed)
         self.list.itemActivated.connect(lambda item: self.picked.emit(self.list.row(item)))
 
@@ -86,26 +152,46 @@ class CompareWindow(QDialog):
         self.swap_button = QPushButton(self.tr("&Intercambiar"))
         self.swap_button.setToolTip(self.tr("La versión anterior es la otra: compararlas al revés"))
         self.swap_button.clicked.connect(self.swap_asked)
-        steps = QHBoxLayout()
-        steps.addWidget(self.previous_button)
-        steps.addWidget(self.next_button)
-        steps.addStretch(1)
-        steps.addWidget(self.swap_button)
+        self.close_button = QPushButton(self.tr("Cerrar"))
+        self.close_button.clicked.connect(self.close)
+        top = QHBoxLayout()
+        top.addWidget(self.summary)
+        top.addSpacing(12)
+        top.addWidget(self.versions, 1)
+        for button in (
+            self.previous_button,
+            self.next_button,
+            self.swap_button,
+            self.close_button,
+        ):
+            top.addWidget(button)
 
-        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
-        buttons.button(QDialogButtonBox.StandardButton.Close).setText(self.tr("Cerrar"))
-        buttons.rejected.connect(self.close)
-
-        layout = QVBoxLayout(self)
-        layout.addWidget(self.versions)
-        layout.addWidget(self.summary)
+        inside = QWidget()
+        layout = QVBoxLayout(inside)
+        layout.setContentsMargins(12, 6, 12, 8)
+        layout.addLayout(top)
         layout.addWidget(self.list, 1)
-        layout.addLayout(steps)
-        layout.addWidget(buttons)
+        self.setWidget(inside)
+        # The heading is already in the row of the buttons.
+        self.setTitleBarWidget(QWidget())
+
+    def closeEvent(self, event) -> None:
+        super().closeEvent(event)
+        self.closed.emit()
+
+    def keyPressEvent(self, event) -> None:
+        if event.key() == Qt.Key.Key_Escape:
+            self.close()
+            return
+        super().keyPressEvent(event)
 
     def show_result(self, result: Comparison, old_name: str, new_name: str) -> None:
         self.result = result
-        self.versions.setText(self.tr("Anterior: «{0}»\nNueva: «{1}»").format(old_name, new_name))
+        self.versions.setText(
+            self.tr("A la izquierda, la nueva: «{0}». A la derecha, la anterior: «{1}».").format(
+                new_name, old_name
+            )
+        )
         self.summary.setText(summary_text(result, self.tr))
         self.list.blockSignals(True)
         self.list.clear()

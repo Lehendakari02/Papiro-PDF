@@ -14,7 +14,7 @@ from pathlib import Path
 
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QGuiApplication, QPalette
-from PySide6.QtWidgets import QApplication
+from PySide6.QtWidgets import QApplication, QDialog, QPushButton
 
 THEME_SETTING = "tema"
 PAPER_SETTING = "papel"
@@ -178,6 +178,7 @@ def build_style_sheet(c: Colours) -> str:
     return f"""
 QWidget {{ font-size: 10pt; }}
 QMainWindow, QDialog {{ background: {c.window}; }}
+QDialogButtonBox {{ dialogbuttonbox-buttons-have-icons: 0; }}
 QToolTip {{
     background: {c.tooltip}; color: {c.on_tooltip};
     border: 1px solid {c.tooltip}; padding: 5px 8px;
@@ -602,3 +603,11 @@ def apply_theme(theme: Theme) -> None:
     if app is not None:
         app.setPalette(build_palette(_current.dark))
         app.setStyleSheet(build_style_sheet(_current))
+
+
+def enter_presses(dialog: QDialog, button: QPushButton) -> None:
+    """Enter presses ``button`` and no other: Qt gives it to whichever button
+    has the focus, and draws that one as the main one."""
+    for other in dialog.findChildren(QPushButton):
+        other.setAutoDefault(other is button)
+    button.setDefault(True)

@@ -194,6 +194,10 @@ msgstr "&Tanca els documents a canvis amb aquesta signatura"
 msgid "&Cerrar pestaña"
 msgstr "&Tancar la pestanya"
 
+#: app/ui/compare_window.py
+msgid "&Comparar"
+msgstr "&Comparar"
+
 #: app/ui/scale_dialog.py
 msgid "&con"
 msgstr "&amb"
@@ -427,6 +431,10 @@ msgstr "&Obligatori: cal emplenar-lo"
 #: app/ui/keys_tab.py
 msgid "&Otra tecla…"
 msgstr "&Una altra tecla…"
+
+#: app/ui/compare_window.py
+msgid "&Otro archivo…"
+msgstr "&Un altre fitxer…"
 
 #: app/ui/properties_dialog.py
 msgid "&Palabras clave:"
@@ -809,6 +817,10 @@ msgstr "A l'esquerra hi ha els teus perfils: «Jo» i els que afegeixis amb «Af
 #: app/ui/help_topics.py
 msgid "A la izquierda sale la lista de resultados con la frase de cada uno: un clic te lleva a él."
 msgstr "A l'esquerra surt la llista de resultats amb la frase de cadascun: un clic t'hi porta."
+
+#: app/ui/compare_window.py
+msgid "A la izquierda, la nueva: «{0}». A la derecha, la anterior: «{1}»."
+msgstr "A l'esquerra, la nova: «{0}». A la dreta, l'anterior: «{1}»."
 
 #: app/ui/margin_dialog.py
 msgid "A los dos lados"
@@ -1539,10 +1551,6 @@ msgstr "Anotar:"
 msgid "Anterior"
 msgstr "Anterior"
 
-#: app/ui/compare_window.py
-msgid "Anterior: «{0}»\nNueva: «{1}»"
-msgstr "Anterior: «{0}»\nNova: «{1}»"
-
 #: app/ui/steps_box.py
 msgid "Antes"
 msgstr "Abans"
@@ -1667,6 +1675,10 @@ msgstr "Fitxers que van dins d'aquest PDF, com l'XML d'una factura electrònica 
 #: app/ui/attachments_dialog.py
 msgid "Archivos {0} (*{0})"
 msgstr "Fitxers {0} (*{0})"
+
+#: app/ui/organize_dialogs.py
+msgid "Arrastra aquí los archivos o una carpeta, o añádelos con los botones."
+msgstr "Arrossega aquí els fitxers o una carpeta, o afegeix-los amb els botons."
 
 #: app/ui/main_window.py
 msgid "Arrastra desde lo que señalas hasta donde irá el texto (Esc: dejarlo)."
@@ -2732,6 +2744,7 @@ msgstr "Cancel·lat: no s'ha dividit."
 
 #: app/ui/batch_sign_dialog.py
 #: app/ui/clean_dialog.py
+#: app/ui/compare_window.py
 #: app/ui/conversation_panel.py
 #: app/ui/crop_dialog.py
 #: app/ui/keys_tab.py
@@ -3130,6 +3143,10 @@ msgstr "Com a l'Edge i el Chrome: amb les fletxes et mous pel text de la pàgina
 msgid "Como en Edge: un documento que llevas un rato sin mirar deja de gastar memoria. La pestaña sigue ahí y al volver aparece en su página con todo lo hecho. Sirve si tienes muchos documentos abiertos."
 msgstr "Com a l'Edge: un document que fa estona que no mires deixa de gastar memòria. La pestanya continua aquí i en tornar apareix a la seva pàgina amb tot el que has fet. Serveix si tens molts documents oberts."
 
+#: app/ui/compare_window.py
+msgid "Como estaba {0}"
+msgstr "Com estava {0}"
+
 #: app/ui/versions_dialog.py
 msgid "Como estaba {0}  ·  {1}"
 msgstr "Com estava {0}  ·  {1}"
@@ -3154,6 +3171,7 @@ msgstr "Comoditat i configuració"
 msgid "Comparando…"
 msgstr "S'està comparant…"
 
+#: app/ui/compare_window.py
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
@@ -3917,8 +3935,8 @@ msgid "Cómo queda el sello"
 msgstr "Com queda el segell"
 
 #: app/ui/page_marks_dialog.py
-msgid "Cómo queda la primera página"
-msgstr "Com queda la primera pàgina"
+msgid "Cómo queda la página"
+msgstr "Com queda la pàgina"
 
 #: app/ui/form_bar.py
 msgid "Cómo se crea un formulario (F1)"
@@ -5447,10 +5465,6 @@ msgstr "Tria una diferència de la llista: es marca a les dues versions i totes 
 msgid "Elige una foto o un escaneado del sello de tinta de tu empresa, o su logotipo. El papel blanco se quita solo y el sello queda guardado en este ordenador para ponerlo con un clic."
 msgstr "Tria una foto o un escanejat del segell de tinta de la teva empresa, o el seu logotip. El paper blanc es treu sol i el segell queda desat en aquest ordinador per posar-lo amb un clic."
 
-#: app/ui/steps_box.py
-msgid "Elige una lista ya hecha o añade los pasos"
-msgstr "Tria una llista ja feta o afegeix els passos"
-
 #: app/ui/many_files_dialog.py
 msgid "Elige una lista ya hecha o añade los pasos con «Añadir un paso»."
 msgstr "Tria una llista ja feta o afegeix els passos amb «Afegir un pas»."
@@ -5662,8 +5676,8 @@ msgid "En la página {0}"
 msgstr "A la pàgina {0}"
 
 #: app/ui/page_marks_dialog.py
-msgid "En la página {0} caen encima de algo que ya está escrito."
-msgstr "A la pàgina {0} cauen damunt d'alguna cosa que ja està escrita."
+msgid "En la página {0}, los números o textos caen encima de algo escrito."
+msgstr "A la pàgina {0}, els números o textos cauen damunt d'alguna cosa escrita."
 
 #: app/ui/help_topics.py
 msgid "En las facturas con campos, el total y el IVA se calculan solos al rellenar."
@@ -6129,6 +6143,10 @@ msgstr "Aquestes pàgines no estan escanejades: el seu text és el del mateix do
 #: app/ui/main_window.py
 msgid "Esas páginas no llevan ninguna imagen dentro. Lo que se ve puede ser un dibujo hecho con líneas: usa «Exportar» para guardar la página como imagen, o «Capturar zona» para copiar un trozo."
 msgstr "Aquestes pàgines no porten cap imatge a dins. El que es veu pot ser un dibuix fet amb línies: fes servir «Exportar» per desar la pàgina com a imatge, o «Capturar zona» per copiar-ne un tros."
+
+#: app/ui/main_window.py
+msgid "Esas páginas son imágenes, sin texto dentro. Usa antes «Reconocer texto» y vuelve a probar. No se ha creado ningún archivo."
+msgstr "Aquestes pàgines són imatges, sense text a dins. Fes servir abans «Reconèixer el text» i torna-ho a provar. No s'ha creat cap fitxer."
 
 #: app/ui/help_topics.py
 msgid "Esc o el mismo botón terminan el repaso."
@@ -8738,8 +8756,8 @@ msgid "Las dos contraseñas no son iguales."
 msgstr "Les dues contrasenyes no són iguals."
 
 #: app/ui/help_topics.py
-msgid "Las dos se ven una al lado de la otra, con una lista de diferencias: lo añadido, lo quitado y lo cambiado, con la página y las palabras de alrededor."
-msgstr "Totes dues es veuen una al costat de l'altra, amb una llista de diferències: el que s'ha afegit, el que s'ha tret i el que ha canviat, amb la pàgina i les paraules del voltant."
+msgid "Las dos se ven una al lado de la otra, con una lista de diferencias debajo: lo añadido, lo quitado y lo cambiado, con la página y las palabras de alrededor."
+msgstr "Totes dues es veuen l'una al costat de l'altra, amb una llista de diferències a sota: el que s'ha afegit, el que s'ha tret i el que ha canviat, amb la pàgina i les paraules del voltant."
 
 #: app/ui/help_topics.py
 msgid "Las facturas electrónicas en PDF (Factur-X, ZUGFeRD) llevan dentro su XML: es lo que piden algunos programas de contabilidad."
@@ -9137,6 +9155,10 @@ msgstr "llista subratllats notes filtrar color"
 msgid "Listas de tareas"
 msgstr "Llistes de tasques"
 
+#: app/ui/steps_box.py
+msgid "Listas ya hechas"
+msgstr "Llistes ja fetes"
+
 #: app/ui/help_topics.py
 msgid "Listas: el botón de puntos o el de números pone uno delante de cada línea que separes con Intro. En una lista que ya está, Intro añade otro punto y los números de debajo se corrigen solos, también al quitar uno."
 msgstr "Llistes: el botó de punts o el de números en posa un davant de cada línia que separis amb Retorn. En una llista que ja hi és, Retorn afegeix un altre punt i els números de sota es corregeixen sols, també en treure'n un."
@@ -9237,6 +9259,10 @@ msgstr "El que escriguis aquí es cerca a tot el document i es pot tapar"
 #: app/ui/help_topics.py
 msgid "Lo que estaba encima de la imagen sigue encima, y el texto no se toca."
 msgstr "El que hi havia a sobre de la imatge continua a sobre, i el text no es toca."
+
+#: app/ui/compare_window.py
+msgid "Lo que ha cambiado en este documento desde entonces"
+msgstr "El que ha canviat en aquest document des d'aleshores"
 
 #: app/ui/paragraph_editor.py
 msgid "Lo que hay debajo baja o sube para dejar el hueco justo, como en Word"
@@ -10284,6 +10310,10 @@ msgstr "No hi ha cap salt d'on tornar en aquest document."
 #: app/ui/read_aloud.py
 msgid "No hay por dónde oír la voz: conecta o enciende los altavoces o los auriculares y pulsa «Seguir»."
 msgstr "No hi ha per on sentir la veu: connecta o encén els altaveus o els auriculars i prem «Continuar»."
+
+#: app/ui/main_window.py
+msgid "No hay texto que sacar"
+msgstr "No hi ha text per treure"
 
 #: app/ui/help_topics.py
 msgid "No importan las mayúsculas ni las tildes: {direccion} es la columna «Dirección»."
@@ -12403,8 +12433,8 @@ msgid "Pulsa «Carpeta de documentos» y elige la carpeta donde los tienes (solo
 msgstr "Prem «Carpeta de documents» i tria la carpeta on els tens (només la primera vegada)."
 
 #: app/ui/help_topics.py
-msgid "Pulsa «Comparar» y elige la versión anterior."
-msgstr "Prem «Comparar» i tria la versió anterior."
+msgid "Pulsa «Comparar» y elige con qué: otro documento abierto, cómo estaba este mismo antes de guardarlo, u otro archivo."
+msgstr "Prem «Comparar» i tria amb què: un altre document obert, com estava aquest mateix abans de desar-lo, o un altre fitxer."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Comprimir» y elige el nivel: Normal (se ve exactamente igual) o Fuerte (las fotos y los escaneados en color ocupan menos)."
@@ -16755,6 +16785,10 @@ msgstr "{0} %"
 msgid "{0} % (normal)"
 msgstr "{0} % (normal)"
 
+#: app/ui/compare_window.py
+msgid "{0} (abierto)"
+msgstr "{0} (obert)"
+
 #: app/ui/main_window.py
 msgid "{0} (al lado)"
 msgstr "{0} (al costat)"
@@ -17543,6 +17577,10 @@ msgstr "Vols esborrar la llista «{0}»?"
 #: app/ui/mail_dialog.py
 msgid "¿Con qué correo escribes?"
 msgstr "Amb quin correu escrius?"
+
+#: app/ui/compare_window.py
+msgid "¿Con qué quieres comparar «{0}»?"
+msgstr "Amb què vols comparar «{0}»?"
 
 #: app/ui/organize_dialogs.py
 msgid "¿Cuáles?"

@@ -1,9 +1,10 @@
 """Tests for «Comparar» in the window: both versions side by side and the list."""
 
 import pytest
+from PySide6.QtCore import Qt
 
 from app.core.document import PdfDocument
-from app.ui.compare_window import change_text, summary_text
+from app.ui.compare_window import CompareChooser, change_text, summary_text
 from app.ui.main_window import Mode
 from tests.core.test_compare import LAW, make
 
@@ -83,3 +84,49 @@ def test_the_texts_of_the_list():
     one = Comparison([change], 1, 1, 10, 10)
     assert summary_text(one, tr) == "1 diferencia."
     assert summary_text(Comparison([], 1, 1, 1, 1), tr).startswith("No hay")
+
+
+def test_what_to_compare_with_is_offered(window, versions, monkeypatch):
+    """Audit V.18: it asked for a file even with the other version in a tab."""
+    old, new = versions
+    assert window.open_document(old) and window.open_document(new)
+    kept = window.versions.keep(new)
+    asked = []
+
+    def pick(dialog, row):
+        asked.append([dialog.list.item(i).text() for i in range(dialog.list.count())])
+        dialog.list.setCurrentRow(row)
+        dialog.compare_button.click()
+        return dialog.result()
+
+    monkeypatch.setattr(CompareChooser, "exec", lambda dialog: pick(dialog, 0))
+    assert window.compare_versions()
+    assert "ley 2020" in asked[0][0] and len(asked[0]) == 2
+    assert window.compare_window.list.count() == 3
+    # How the same document was before saving it.
+    monkeypatch.setattr(CompareChooser, "exec", lambda dialog: pick(dialog, 1))
+    assert window.compare_versions()
+    assert window.beside.page.path.parent != kept.file.parent, "a copy: the one kept is not opened"
+    assert window.compare_window.list.count() == 0
+
+
+def test_the_list_is_under_the_documents_and_goes_with_them(window, versions):
+    old, _new = versions
+    window.compare_answer = str(old)
+    assert window.compare_versions()
+    dock = window.compare_window
+    assert window.dockWidgetArea(dock) == Qt.DockWidgetArea.BottomDockWidgetArea
+    assert not dock.isFloating()
+    window.close_document(window.documents.index(window.beside.page))
+    assert not dock.isVisible()
+
+
+def test_changes_not_saved_are_compared_too(window, versions, wait_until):
+    old, _new = versions
+    window.compare_answer = str(old)
+    window.save_first_answer = True
+    window.pdf_view.rotate_pages([0], 90)
+    assert window.pdf_view.unsaved
+    assert not window.compare_versions(), "it is saved first"
+    wait_until(lambda: window.compare_window is not None and window.compare_window.isVisible())
+    assert not window.pdf_view.unsaved

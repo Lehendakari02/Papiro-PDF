@@ -1,6 +1,7 @@
 """Main window: the work modes, their tools and the function finder."""
 
 import contextlib
+import difflib
 import json
 import os
 import shutil
@@ -60,6 +61,7 @@ from PySide6.QtWidgets import (
     QMessageBox,
     QProgressDialog,
     QPushButton,
+    QScrollArea,
     QSizePolicy,
     QSplitter,
     QStackedWidget,
@@ -222,7 +224,7 @@ from app.ui.batch_sign_dialog import BatchSignDialog
 from app.ui.clean_dialog import CleanDialog
 from app.ui.color_menu import ColorMenu
 from app.ui.command_palette import CommandPalette
-from app.ui.compare_window import CompareWindow
+from app.ui.compare_window import CompareChooser, CompareWindow
 from app.ui.crop_dialog import SETTING as CROP_SETTING
 from app.ui.crop_dialog import CropChoice, CropDialog
 from app.ui.document_page import DocumentPage
@@ -358,6 +360,7 @@ PRINT_PREVIEW_PIXELS = 700  # of the longest side of the page in the print windo
 CLOSED_TABS_KEPT = 20  # documents Ctrl+Mayús+T can open again, the last first
 STATUS_MESSAGE_LONG_MS = 12000  # a message with more to read
 LAST_FOLDER_SETTING = "ultima_carpeta"
+COMPARE_HEIGHT = 210  # of the list of changes, under the documents
 WELCOME_RECENT = 5  # recent documents offered on the welcome page
 # The tools of each mode with their names under the drawing, or only the drawings.
 TOOLBAR_SETTING = "barra_herramientas"
@@ -3065,11 +3068,21 @@ class MainWindow(QMainWindow):
                 )
                 written = [excel_file]
             else:
-                text_file, empty = export.export_text(source, pages, target, step)
+                text_file, empty = export.export_text(source, pages, target, step, even_empty=False)
                 written = [text_file]
         except excel_export.NoTables as nothing:
             progress.close()
             self._no_tables(nothing.empty)
+            return False
+        except export.NoText:
+            progress.close()
+            self._show_problem(
+                self.tr("No hay texto que sacar"),
+                self.tr(
+                    "Esas páginas son imágenes, sin texto dentro. Usa antes «Reconocer texto» y "
+                    "vuelve a probar. No se ha creado ningún archivo."
+                ),
+            )
             return False
         except extract_images.NoPictures:
             progress.close()
@@ -3979,10 +3992,19 @@ class MainWindow(QMainWindow):
         if self.pdf_view.page_count == 0 or page.path is None:
             self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
             return False
+        if not self._with_saved_file(
+            page, self.tr("Comparar"), lambda: self.compare_versions(other)
+        ):
+            return False
         if other is None:
             if self.compare_answer is not None:
                 other = self.compare_answer
             else:
+                chosen = self._pick_to_compare(page)
+                if chosen is None:
+                    return False
+                other = chosen
+            if not other:
                 other, _filter = QFileDialog.getOpenFileName(
                     self,
                     self.tr("Elige la versión anterior de «{0}»").format(page.title),
@@ -4005,6 +4027,33 @@ class MainWindow(QMainWindow):
         }
         older = combine.Source(other, passwords.get(other))
         return self._compare(older, self._source_of(page))
+
+    def _pick_to_compare(self, page: DocumentPage) -> Path | str | None:
+        """What to compare ``page`` with: another open document or how it was
+        before. "" to look for a file, None to leave it."""
+        others = [
+            (other.title, other.path)
+            for other in self.documents
+            if other is not page and other.path
+        ]
+        # Two versions of a document are called almost the same: that one, first.
+        others.sort(
+            key=lambda other: difflib.SequenceMatcher(None, other[0], page.title).ratio(),
+            reverse=True,
+        )
+        versions = self.versions.of(page.path)
+        if not others and not versions:
+            return ""
+        dialog = CompareChooser(page.title, others, versions, self)
+        try:
+            if dialog.exec() != QDialog.DialogCode.Accepted:
+                return None
+            chosen = dialog.chosen
+        finally:
+            dialog.deleteLater()
+        if isinstance(chosen, Version):
+            return self._copy_of_version(chosen)
+        return chosen or ""
 
     def _compare(self, older: combine.Source, newer: combine.Source) -> bool:
         """Compare in a process of its own, then show both and the changes."""
@@ -4056,10 +4105,11 @@ class MainWindow(QMainWindow):
             self.compare_window = CompareWindow(self)
             self.compare_window.picked.connect(self.show_change)
             self.compare_window.swap_asked.connect(self._swap_compared)
-            self.compare_window.finished.connect(self._clear_compare_marks)
+            self.compare_window.closed.connect(self._clear_compare_marks)
+            self.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, self.compare_window)
+            self.resizeDocks([self.compare_window], [COMPARE_HEIGHT], Qt.Orientation.Vertical)
         self.compare_window.show_result(result, pages[0].title, pages[1].title)
         self.compare_window.show()
-        self.compare_window.raise_()
         self.statusBar().showMessage(self.compare_window.summary.text(), STATUS_MESSAGE_MS)
         return True
 
@@ -5239,7 +5289,16 @@ class MainWindow(QMainWindow):
         layout.addSpacing(6)
         layout.addWidget(details, 0, centre)
         layout.addStretch(4)
-        return central
+        # With a few recent documents it is higher than the screen of a laptop,
+        # and the window, that is never smaller than what it holds, went past
+        # the bottom of it: also with a document open.
+        around = QScrollArea()
+        around.setFrameShape(QFrame.Shape.NoFrame)
+        around.setWidgetResizable(True)
+        around.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        around.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        around.setWidget(central)
+        return around
 
     # ---- behaviour ----------------------------------------------------
 
@@ -6969,8 +7028,9 @@ class MainWindow(QMainWindow):
         elif action == RESTORE:
             self.restore_version(chosen)
 
-    def view_version(self, version: Version) -> bool:
-        """Open an earlier version in its own tab, to look at it. Nothing changes."""
+    def _copy_of_version(self, version: Version) -> Path | None:
+        """A copy of an earlier version with a name that says when it was, to
+        open it without touching the one kept."""
         moment = datetime.fromtimestamp(version.when).strftime("%d-%m-%Y %H.%M")
         name = self.tr("{0} (versión del {1}).pdf").format(version.document.stem, moment)
         copy = Path(tempfile.gettempdir()) / "Papiro PDF versiones" / name
@@ -6982,8 +7042,13 @@ class MainWindow(QMainWindow):
                 self.tr("No se puede abrir esa versión"),
                 self.tr("No se ha podido preparar la copia para verla."),
             )
-            return False
-        return self.open_document(copy, remember=False)
+            return None
+        return copy
+
+    def view_version(self, version: Version) -> bool:
+        """Open an earlier version in its own tab, to look at it. Nothing changes."""
+        copy = self._copy_of_version(version)
+        return copy is not None and self.open_document(copy, remember=False)
 
     def restore_version(self, version: Version) -> bool:
         """Leave the document as it was in ``version``.
@@ -8133,6 +8198,8 @@ class MainWindow(QMainWindow):
         page.shutdown()
         self.pages.removeWidget(page)
         page.deleteLater()
+        if self._compared is not None and page in self._compared[:2]:
+            self.compare_window.close()  # there is nothing left to compare
         self.document_tabs.setVisible(bool(self.documents) and not self._full_screen)
         self._tab_changed(self.document_tabs.currentIndex())
         self._save_session()

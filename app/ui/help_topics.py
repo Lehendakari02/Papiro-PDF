@@ -2056,8 +2056,9 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     "compare": (
         (
             "Abre la versión nueva del documento.",
-            "Pulsa «Comparar» y elige la versión anterior.",
-            "Las dos se ven una al lado de la otra, con una lista de diferencias: lo "
+            "Pulsa «Comparar» y elige con qué: otro documento abierto, cómo estaba este mismo "
+            "antes de guardarlo, u otro archivo.",
+            "Las dos se ven una al lado de la otra, con una lista de diferencias debajo: lo "
             "añadido, lo quitado y lo cambiado, con la página y las palabras de alrededor.",
             "Elige una diferencia de la lista: se marca en las dos versiones y las dos van "
             "a ese sitio. «Anterior» y «Siguiente» pasan de una a otra.",

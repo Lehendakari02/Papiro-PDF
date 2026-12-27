@@ -194,6 +194,10 @@ msgstr "&Close the documents to changes with this signature"
 msgid "&Cerrar pestaña"
 msgstr "&Close tab"
 
+#: app/ui/compare_window.py
+msgid "&Comparar"
+msgstr "&Compare"
+
 #: app/ui/scale_dialog.py
 msgid "&con"
 msgstr "&with"
@@ -427,6 +431,10 @@ msgstr "&Required: it must be filled in"
 #: app/ui/keys_tab.py
 msgid "&Otra tecla…"
 msgstr "&Another key…"
+
+#: app/ui/compare_window.py
+msgid "&Otro archivo…"
+msgstr "&Another file…"
 
 #: app/ui/properties_dialog.py
 msgid "&Palabras clave:"
@@ -809,6 +817,10 @@ msgstr "On the left are your profiles: “Me” and the ones you add with “Add
 #: app/ui/help_topics.py
 msgid "A la izquierda sale la lista de resultados con la frase de cada uno: un clic te lleva a él."
 msgstr "On the left you get the list of results, each with its sentence: one click takes you to it."
+
+#: app/ui/compare_window.py
+msgid "A la izquierda, la nueva: «{0}». A la derecha, la anterior: «{1}»."
+msgstr "On the left, the new one: “{0}”. On the right, the earlier one: “{1}”."
 
 #: app/ui/margin_dialog.py
 msgid "A los dos lados"
@@ -1539,10 +1551,6 @@ msgstr "Annotate:"
 msgid "Anterior"
 msgstr "Previous"
 
-#: app/ui/compare_window.py
-msgid "Anterior: «{0}»\nNueva: «{1}»"
-msgstr "Before: “{0}”\nNew: “{1}”"
-
 #: app/ui/steps_box.py
 msgid "Antes"
 msgstr "Earlier"
@@ -1667,6 +1675,10 @@ msgstr "Files that go inside this PDF, such as the XML of an electronic invoice 
 #: app/ui/attachments_dialog.py
 msgid "Archivos {0} (*{0})"
 msgstr "{0} files (*{0})"
+
+#: app/ui/organize_dialogs.py
+msgid "Arrastra aquí los archivos o una carpeta, o añádelos con los botones."
+msgstr "Drag the files or a folder here, or add them with the buttons."
 
 #: app/ui/main_window.py
 msgid "Arrastra desde lo que señalas hasta donde irá el texto (Esc: dejarlo)."
@@ -2732,6 +2744,7 @@ msgstr "Cancelled: nothing has been split."
 
 #: app/ui/batch_sign_dialog.py
 #: app/ui/clean_dialog.py
+#: app/ui/compare_window.py
 #: app/ui/conversation_panel.py
 #: app/ui/crop_dialog.py
 #: app/ui/keys_tab.py
@@ -3130,6 +3143,10 @@ msgstr "As in Edge and Chrome: the arrows move you through the text of the page,
 msgid "Como en Edge: un documento que llevas un rato sin mirar deja de gastar memoria. La pestaña sigue ahí y al volver aparece en su página con todo lo hecho. Sirve si tienes muchos documentos abiertos."
 msgstr "As in Edge: a document you have not looked at for a while stops using memory. The tab stays there and, when you come back, it appears on its page with everything you did. Useful if you have many documents open."
 
+#: app/ui/compare_window.py
+msgid "Como estaba {0}"
+msgstr "As it was {0}"
+
 #: app/ui/versions_dialog.py
 msgid "Como estaba {0}  ·  {1}"
 msgstr "As it was {0}  ·  {1}"
@@ -3154,6 +3171,7 @@ msgstr "Comfort and settings"
 msgid "Comparando…"
 msgstr "Comparing…"
 
+#: app/ui/compare_window.py
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
@@ -3917,8 +3935,8 @@ msgid "Cómo queda el sello"
 msgstr "How the stamp looks"
 
 #: app/ui/page_marks_dialog.py
-msgid "Cómo queda la primera página"
-msgstr "How the first page looks"
+msgid "Cómo queda la página"
+msgstr "How the page looks"
 
 #: app/ui/form_bar.py
 msgid "Cómo se crea un formulario (F1)"
@@ -5447,10 +5465,6 @@ msgstr "Choose a difference from the list: it is marked in both versions and bot
 msgid "Elige una foto o un escaneado del sello de tinta de tu empresa, o su logotipo. El papel blanco se quita solo y el sello queda guardado en este ordenador para ponerlo con un clic."
 msgstr "Choose a photo or a scan of your company's ink stamp, or its logo. The white paper is removed by itself and the stamp is kept on this computer to put it with one click."
 
-#: app/ui/steps_box.py
-msgid "Elige una lista ya hecha o añade los pasos"
-msgstr "Choose a ready-made list or add the steps"
-
 #: app/ui/many_files_dialog.py
 msgid "Elige una lista ya hecha o añade los pasos con «Añadir un paso»."
 msgstr "Choose a ready-made list or add the steps with “Add a step”."
@@ -5662,8 +5676,8 @@ msgid "En la página {0}"
 msgstr "On page {0}"
 
 #: app/ui/page_marks_dialog.py
-msgid "En la página {0} caen encima de algo que ya está escrito."
-msgstr "On page {0} they fall on something already written."
+msgid "En la página {0}, los números o textos caen encima de algo escrito."
+msgstr "On page {0}, the numbers or texts fall on something written."
 
 #: app/ui/help_topics.py
 msgid "En las facturas con campos, el total y el IVA se calculan solos al rellenar."
@@ -6129,6 +6143,10 @@ msgstr "Those pages are not scanned: their text is the document's own."
 #: app/ui/main_window.py
 msgid "Esas páginas no llevan ninguna imagen dentro. Lo que se ve puede ser un dibujo hecho con líneas: usa «Exportar» para guardar la página como imagen, o «Capturar zona» para copiar un trozo."
 msgstr "Those pages have no pictures inside. What you see may be a drawing made of lines: use “Export” to save the page as a picture, or “Capture area” to copy a piece."
+
+#: app/ui/main_window.py
+msgid "Esas páginas son imágenes, sin texto dentro. Usa antes «Reconocer texto» y vuelve a probar. No se ha creado ningún archivo."
+msgstr "Those pages are pictures, with no text inside. Use “Recognize text” first and try again. No file has been created."
 
 #: app/ui/help_topics.py
 msgid "Esc o el mismo botón terminan el repaso."
@@ -8738,8 +8756,8 @@ msgid "Las dos contraseñas no son iguales."
 msgstr "The two passwords are not the same."
 
 #: app/ui/help_topics.py
-msgid "Las dos se ven una al lado de la otra, con una lista de diferencias: lo añadido, lo quitado y lo cambiado, con la página y las palabras de alrededor."
-msgstr "Both are seen side by side, with a list of differences: what was added, removed and changed, with the page and the words around it."
+msgid "Las dos se ven una al lado de la otra, con una lista de diferencias debajo: lo añadido, lo quitado y lo cambiado, con la página y las palabras de alrededor."
+msgstr "Both are shown side by side, with a list of differences below: what was added, removed and changed, with the page and the words around."
 
 #: app/ui/help_topics.py
 msgid "Las facturas electrónicas en PDF (Factur-X, ZUGFeRD) llevan dentro su XML: es lo que piden algunos programas de contabilidad."
@@ -9137,6 +9155,10 @@ msgstr "list underlines notes filter colour"
 msgid "Listas de tareas"
 msgstr "Task lists"
 
+#: app/ui/steps_box.py
+msgid "Listas ya hechas"
+msgstr "Ready-made lists"
+
 #: app/ui/help_topics.py
 msgid "Listas: el botón de puntos o el de números pone uno delante de cada línea que separes con Intro. En una lista que ya está, Intro añade otro punto y los números de debajo se corrigen solos, también al quitar uno."
 msgstr "Lists: the bullets or the numbers button puts one before each line you separate with Enter. In a list that is already there, Enter adds another item and the numbers below correct themselves, also when you remove one."
@@ -9237,6 +9259,10 @@ msgstr "What you type here is looked for in the whole document and can be redact
 #: app/ui/help_topics.py
 msgid "Lo que estaba encima de la imagen sigue encima, y el texto no se toca."
 msgstr "What was over the image is still over it, and the text is not touched."
+
+#: app/ui/compare_window.py
+msgid "Lo que ha cambiado en este documento desde entonces"
+msgstr "What has changed in this document since then"
 
 #: app/ui/paragraph_editor.py
 msgid "Lo que hay debajo baja o sube para dejar el hueco justo, como en Word"
@@ -10284,6 +10310,10 @@ msgstr "There is no jump to go back from in this document."
 #: app/ui/read_aloud.py
 msgid "No hay por dónde oír la voz: conecta o enciende los altavoces o los auriculares y pulsa «Seguir»."
 msgstr "There is nowhere to hear the voice from: connect or turn on the speakers or headphones and press “Continue”."
+
+#: app/ui/main_window.py
+msgid "No hay texto que sacar"
+msgstr "There is no text to take out"
 
 #: app/ui/help_topics.py
 msgid "No importan las mayúsculas ni las tildes: {direccion} es la columna «Dirección»."
@@ -12403,8 +12433,8 @@ msgid "Pulsa «Carpeta de documentos» y elige la carpeta donde los tienes (solo
 msgstr "Press “Document folder” and choose the folder where you keep them (only the first time)."
 
 #: app/ui/help_topics.py
-msgid "Pulsa «Comparar» y elige la versión anterior."
-msgstr "Press “Compare” and choose the previous version."
+msgid "Pulsa «Comparar» y elige con qué: otro documento abierto, cómo estaba este mismo antes de guardarlo, u otro archivo."
+msgstr "Click “Compare” and choose with what: another open document, how this same one was before saving it, or another file."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Comprimir» y elige el nivel: Normal (se ve exactamente igual) o Fuerte (las fotos y los escaneados en color ocupan menos)."
@@ -16755,6 +16785,10 @@ msgstr "{0} %"
 msgid "{0} % (normal)"
 msgstr "{0} % (normal)"
 
+#: app/ui/compare_window.py
+msgid "{0} (abierto)"
+msgstr "{0} (open)"
+
 #: app/ui/main_window.py
 msgid "{0} (al lado)"
 msgstr "{0} (beside)"
@@ -17543,6 +17577,10 @@ msgstr "Delete the list “{0}”?"
 #: app/ui/mail_dialog.py
 msgid "¿Con qué correo escribes?"
 msgstr "Which email do you write with?"
+
+#: app/ui/compare_window.py
+msgid "¿Con qué quieres comparar «{0}»?"
+msgstr "What do you want to compare “{0}” with?"
 
 #: app/ui/organize_dialogs.py
 msgid "¿Cuáles?"

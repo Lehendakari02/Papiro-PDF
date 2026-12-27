@@ -234,3 +234,21 @@ def test_pass_to_powerpoint_makes_the_slides_of_the_whole_document(window, opene
     assert "boe.pptx" in window.statusBar().currentMessage()
     kept = window.settings.get(EXPORT_SETTING)
     assert kept["what"] == POWERPOINT and kept["slide_annotations"] is False
+
+
+def test_a_scan_without_text_makes_no_empty_file(window, sample, tmp_path):
+    """Audit V.18: it wrote a file with nothing but the headings of the pages."""
+    window.show_problem_dialogs = False
+    path = tmp_path / "escaneado.pdf"
+    path.write_bytes(sample("escaneado.pdf").read_bytes())
+    assert window.open_document(path)
+
+    def answer(dialog):
+        dialog.as_text.setChecked(True)
+        dialog.all_pages.setChecked(True)
+        return True
+
+    window.export_answer = answer
+    window.export_target_answer = lambda proposal: proposal
+    assert not window.export_pages()
+    assert not (tmp_path / "escaneado.txt").exists()

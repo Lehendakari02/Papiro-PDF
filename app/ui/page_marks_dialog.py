@@ -159,7 +159,7 @@ class PageMarksDialog(QDialog):
         self.picture = QLabel()
         self.picture.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.picture.setMinimumSize(PREVIEW_WIDTH, int(PREVIEW_WIDTH * 1.42))
-        self.picture.setAccessibleName(self.tr("Cómo queda la primera página"))
+        self.picture.setAccessibleName(self.tr("Cómo queda la página"))
         self.picture_title = QLabel()
         self.picture_title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.before_button, self.after_button = QToolButton(), QToolButton()
@@ -234,7 +234,12 @@ class PageMarksDialog(QDialog):
         layout.addLayout(middle)
         layout.addWidget(buttons)
 
-        for button in (self.move_button, self.remove_button, self.several_button):
+        for button in (
+            self.move_button,
+            self.remove_button,
+            self.several_button,
+            self.choose_button,
+        ):
             button.setAutoDefault(False)  # Enter is always «Poner»
         self.put_button.setDefault(True)
 
@@ -273,6 +278,16 @@ class PageMarksDialog(QDialog):
             self.distance.valueChanged,
         ):
             signal.connect(self._changed)
+        # The numbers come ticked for those who want them. Who goes straight to
+        # the watermark wants only that, and did not ask for them.
+        self._offered = "numerar" not in remembered
+        self.numbers.clicked.connect(self._numbers_asked)
+        for widget in (self.number_place, self.number_style, self.digits):
+            widget.activated.connect(self._numbers_asked)
+        for widget in (self.start, self.font_size, self.distance):
+            widget.valueChanged.connect(self._numbers_asked)
+        for box in (self.watermark, self.paper):
+            box.clicked.connect(self._other_asked)
         self._changed()
         self._show_preview()
 
@@ -833,6 +848,14 @@ class PageMarksDialog(QDialog):
         picture.loadFromData(png, "PNG")
         self.picture.setPixmap(picture)
 
+    def _numbers_asked(self, *_what) -> None:
+        self._offered = False
+
+    def _other_asked(self, on: bool) -> None:
+        if on and self._offered:
+            self.numbers.setChecked(False)
+            self._offered = False
+
     def _move(self, step: int) -> None:
         self._shown += step
         self._show_preview()
@@ -851,9 +874,9 @@ class PageMarksDialog(QDialog):
         self.move_button.setVisible(found is not None)
         if found is not None:
             self.warning.setText(
-                self.tr("En la página {0} caen encima de algo que ya está escrito.").format(
-                    found + 1
-                )
+                self.tr(
+                    "En la página {0}, los números o textos caen encima de algo escrito."
+                ).format(found + 1)
             )
 
     def _find_room(self) -> None:

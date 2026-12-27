@@ -3777,6 +3777,18 @@ Lo decidido de cada una:
       (`page_marks.PageLook`; mira unas pocas páginas, no todas, para ir rápido).
     - Al volver a numerar, la muestra enseñaba también los números viejos → en la copia de la
       página no se sabe cuáles son nuestros → se quitan antes de copiarla.
+    - Quien solo quería una marca de agua ponía también números → vienen marcados en otra pestaña
+      → al marcar la marca de agua o el fondo se quitan, si nadie los ha pedido.
+    - En una pantalla de 768 puntos de alto la ventana se salía por abajo, también con un documento
+      abierto → la página de inicio, con los documentos recientes, pedía más alto que la pantalla →
+      va en una zona con desplazamiento.
+    - «Comparar»: la lista tapaba lo que marcaba → va debajo de los dos documentos (`QDockWidget`).
+      Pedía siempre un archivo → ofrece los abiertos y las versiones guardadas. No miraba los
+      cambios sin guardar → los guarda antes, preguntando. Al quitar un apartado numerado salía
+      cambiado todo lo que venía detrás → el número de un apartado ya no sirve para emparejar.
+    - «Exportar» el texto de un escaneado hacía un archivo vacío → no lo hace y dice qué hacer.
+    - «De foto a PDF»: textos cortados en los botones, y Intro añadía fotos en vez de crear el PDF →
+      dos filas, y `theme.enter_presses` dice qué botón pulsa Intro.
 - **V.18, rellenar, firmar y proteger** (hilo aparte de la auditoría):
   - Al escribir en un campo, la letra se ve ya como va a quedar (tamaño, tipo, color y lado), con
     una letra en cada casilla si el campo las tiene (`ui/field_editor.CellsBox`). Tab selecciona lo

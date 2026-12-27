@@ -194,6 +194,10 @@ msgstr "&Itxi dokumentuak aldaketei sinadura honekin"
 msgid "&Cerrar pestaña"
 msgstr "&Itxi fitxa"
 
+#: app/ui/compare_window.py
+msgid "&Comparar"
+msgstr "&Konparatu"
+
 #: app/ui/scale_dialog.py
 msgid "&con"
 msgstr "&honekin:"
@@ -427,6 +431,10 @@ msgstr "&Derrigorrezkoa: bete egin behar da"
 #: app/ui/keys_tab.py
 msgid "&Otra tecla…"
 msgstr "&Beste tekla bat…"
+
+#: app/ui/compare_window.py
+msgid "&Otro archivo…"
+msgstr "&Beste fitxategi bat…"
 
 #: app/ui/properties_dialog.py
 msgid "&Palabras clave:"
@@ -809,6 +817,10 @@ msgstr "Ezkerrean daude zure profilak: «Ni» eta «Gehitu pertsona» edo «Gehi
 #: app/ui/help_topics.py
 msgid "A la izquierda sale la lista de resultados con la frase de cada uno: un clic te lleva a él."
 msgstr "Ezkerrean emaitzen zerrenda ateratzen da, bakoitzaren esaldiarekin: klik batek hara eramaten zaitu."
+
+#: app/ui/compare_window.py
+msgid "A la izquierda, la nueva: «{0}». A la derecha, la anterior: «{1}»."
+msgstr "Ezkerrean, berria: «{0}». Eskuinean, aurrekoa: «{1}»."
 
 #: app/ui/margin_dialog.py
 msgid "A los dos lados"
@@ -1539,10 +1551,6 @@ msgstr "Oharrak hartu:"
 msgid "Anterior"
 msgstr "Aurrekoa"
 
-#: app/ui/compare_window.py
-msgid "Anterior: «{0}»\nNueva: «{1}»"
-msgstr "Aurrekoa: «{0}»\nBerria: «{1}»"
-
 #: app/ui/steps_box.py
 msgid "Antes"
 msgstr "Lehenago"
@@ -1667,6 +1675,10 @@ msgstr "PDF honen barruan doazen fitxategiak, faktura elektroniko baten XMLa edo
 #: app/ui/attachments_dialog.py
 msgid "Archivos {0} (*{0})"
 msgstr "{0} fitxategiak (*{0})"
+
+#: app/ui/organize_dialogs.py
+msgid "Arrastra aquí los archivos o una carpeta, o añádelos con los botones."
+msgstr "Arrastatu hona fitxategiak edo karpeta bat, edo gehitu itzazu botoiekin."
 
 #: app/ui/main_window.py
 msgid "Arrastra desde lo que señalas hasta donde irá el texto (Esc: dejarlo)."
@@ -2732,6 +2744,7 @@ msgstr "Ezeztatuta: ez da zatitu."
 
 #: app/ui/batch_sign_dialog.py
 #: app/ui/clean_dialog.py
+#: app/ui/compare_window.py
 #: app/ui/conversation_panel.py
 #: app/ui/crop_dialog.py
 #: app/ui/keys_tab.py
@@ -3130,6 +3143,10 @@ msgstr "Edge eta Chrome-n bezala: geziekin orrialdeko testuan mugitzen zara, Mai
 msgid "Como en Edge: un documento que llevas un rato sin mirar deja de gastar memoria. La pestaña sigue ahí y al volver aparece en su página con todo lo hecho. Sirve si tienes muchos documentos abiertos."
 msgstr "Edge-n bezala: denbora batez begiratu ez duzun dokumentu batek memoria gastatzeari uzten dio. Fitxak hor jarraitzen du eta itzultzean bere orrialdean agertzen da egindako guztiarekin. Dokumentu asko irekita badituzu balio du."
 
+#: app/ui/compare_window.py
+msgid "Como estaba {0}"
+msgstr "{0} zegoen bezala"
+
 #: app/ui/versions_dialog.py
 msgid "Como estaba {0}  ·  {1}"
 msgstr "{0} zegoen bezala  ·  {1}"
@@ -3154,6 +3171,7 @@ msgstr "Erosotasuna eta ezarpenak"
 msgid "Comparando…"
 msgstr "Konparatzen…"
 
+#: app/ui/compare_window.py
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
@@ -3917,8 +3935,8 @@ msgid "Cómo queda el sello"
 msgstr "Nola geratzen den zigilua"
 
 #: app/ui/page_marks_dialog.py
-msgid "Cómo queda la primera página"
-msgstr "Nola geratzen den lehen orrialdea"
+msgid "Cómo queda la página"
+msgstr "Nola geratzen den orrialdea"
 
 #: app/ui/form_bar.py
 msgid "Cómo se crea un formulario (F1)"
@@ -5447,10 +5465,6 @@ msgstr "Aukeratu zerrendako desberdintasun bat: bi bertsioetan markatzen da eta 
 msgid "Elige una foto o un escaneado del sello de tinta de tu empresa, o su logotipo. El papel blanco se quita solo y el sello queda guardado en este ordenador para ponerlo con un clic."
 msgstr "Aukeratu zure enpresaren tinta-zigiluaren argazki edo eskaneatu bat, edo bere logotipoa. Paper zuria berez kentzen da eta zigilua ordenagailu honetan gordetzen da klik batez jartzeko."
 
-#: app/ui/steps_box.py
-msgid "Elige una lista ya hecha o añade los pasos"
-msgstr "Aukeratu egindako zerrenda bat edo gehitu urratsak"
-
 #: app/ui/many_files_dialog.py
 msgid "Elige una lista ya hecha o añade los pasos con «Añadir un paso»."
 msgstr "Aukeratu egindako zerrenda bat edo gehitu urratsak «Gehitu urrats bat» botoiarekin."
@@ -5662,8 +5676,8 @@ msgid "En la página {0}"
 msgstr "{0}. orrialdean"
 
 #: app/ui/page_marks_dialog.py
-msgid "En la página {0} caen encima de algo que ya está escrito."
-msgstr "{0}. orrialdean lehendik idatzita dagoen zerbaiten gainean erortzen dira."
+msgid "En la página {0}, los números o textos caen encima de algo escrito."
+msgstr "{0}. orrialdean, zenbakiak edo testuak idatzitako zerbaiten gainean erortzen dira."
 
 #: app/ui/help_topics.py
 msgid "En las facturas con campos, el total y el IVA se calculan solos al rellenar."
@@ -6129,6 +6143,10 @@ msgstr "Orrialde horiek ez daude eskaneatuta: beren testua dokumentuarena berare
 #: app/ui/main_window.py
 msgid "Esas páginas no llevan ninguna imagen dentro. Lo que se ve puede ser un dibujo hecho con líneas: usa «Exportar» para guardar la página como imagen, o «Capturar zona» para copiar un trozo."
 msgstr "Orri horiek ez dute irudirik barruan. Ikusten dena lerroz egindako marrazkia izan daiteke: erabili «Esportatu» orria irudi gisa gordetzeko, edo «Kapturatu eremua» zati bat kopiatzeko."
+
+#: app/ui/main_window.py
+msgid "Esas páginas son imágenes, sin texto dentro. Usa antes «Reconocer texto» y vuelve a probar. No se ha creado ningún archivo."
+msgstr "Orrialde horiek irudiak dira, barruan testurik gabe. Erabili lehenik «Ezagutu testua» eta saiatu berriro. Ez da fitxategirik sortu."
 
 #: app/ui/help_topics.py
 msgid "Esc o el mismo botón terminan el repaso."
@@ -8738,8 +8756,8 @@ msgid "Las dos contraseñas no son iguales."
 msgstr "Bi pasahitzak ez dira berdinak."
 
 #: app/ui/help_topics.py
-msgid "Las dos se ven una al lado de la otra, con una lista de diferencias: lo añadido, lo quitado y lo cambiado, con la página y las palabras de alrededor."
-msgstr "Biak bata bestearen ondoan ikusten dira, desberdintasunen zerrenda batekin: gehitutakoa, kendutakoa eta aldatutakoa, orrialdearekin eta inguruko hitzekin."
+msgid "Las dos se ven una al lado de la otra, con una lista de diferencias debajo: lo añadido, lo quitado y lo cambiado, con la página y las palabras de alrededor."
+msgstr "Biak bata bestearen ondoan ikusten dira, azpian desberdintasunen zerrenda batekin: gehitutakoa, kendutakoa eta aldatutakoa, orrialdearekin eta inguruko hitzekin."
 
 #: app/ui/help_topics.py
 msgid "Las facturas electrónicas en PDF (Factur-X, ZUGFeRD) llevan dentro su XML: es lo que piden algunos programas de contabilidad."
@@ -9137,6 +9155,10 @@ msgstr "zerrenda azpimarrak oharrak iragazi kolore"
 msgid "Listas de tareas"
 msgstr "Zeregin-zerrendak"
 
+#: app/ui/steps_box.py
+msgid "Listas ya hechas"
+msgstr "Prest dauden zerrendak"
+
 #: app/ui/help_topics.py
 msgid "Listas: el botón de puntos o el de números pone uno delante de cada línea que separes con Intro. En una lista que ya está, Intro añade otro punto y los números de debajo se corrigen solos, también al quitar uno."
 msgstr "Zerrendak: puntuen edo zenbakien botoiak bat jartzen du Sartu teklarekin bereizten duzun lerro bakoitzaren aurrean. Lehendik dagoen zerrenda batean, Sartu teklak beste puntu bat gehitzen du eta azpiko zenbakiak berez zuzentzen dira, baita bat kentzean ere."
@@ -9237,6 +9259,10 @@ msgstr "Hemen idazten duzuna dokumentu osoan bilatzen da eta estali daiteke"
 #: app/ui/help_topics.py
 msgid "Lo que estaba encima de la imagen sigue encima, y el texto no se toca."
 msgstr "Irudiaren gainean zegoena gainean jarraitzen du, eta testua ez da ukitzen."
+
+#: app/ui/compare_window.py
+msgid "Lo que ha cambiado en este documento desde entonces"
+msgstr "Dokumentu honetan ordutik aldatu dena"
 
 #: app/ui/paragraph_editor.py
 msgid "Lo que hay debajo baja o sube para dejar el hueco justo, como en Word"
@@ -10284,6 +10310,10 @@ msgstr "Dokumentu honetan ez dago itzultzeko jauzirik."
 #: app/ui/read_aloud.py
 msgid "No hay por dónde oír la voz: conecta o enciende los altavoces o los auriculares y pulsa «Seguir»."
 msgstr "Ez dago ahotsa nondik entzun: konektatu edo piztu bozgorailuak edo entzungailuak eta sakatu «Jarraitu»."
+
+#: app/ui/main_window.py
+msgid "No hay texto que sacar"
+msgstr "Ez dago ateratzeko testurik"
 
 #: app/ui/help_topics.py
 msgid "No importan las mayúsculas ni las tildes: {direccion} es la columna «Dirección»."
@@ -12403,8 +12433,8 @@ msgid "Pulsa «Carpeta de documentos» y elige la carpeta donde los tienes (solo
 msgstr "Sakatu «Dokumentuen karpeta» eta aukeratu dokumentuak dituzun karpeta (lehen aldian bakarrik)."
 
 #: app/ui/help_topics.py
-msgid "Pulsa «Comparar» y elige la versión anterior."
-msgstr "Sakatu «Konparatu» eta aukeratu aurreko bertsioa."
+msgid "Pulsa «Comparar» y elige con qué: otro documento abierto, cómo estaba este mismo antes de guardarlo, u otro archivo."
+msgstr "Sakatu «Konparatu» eta aukeratu zerekin: irekita dagoen beste dokumentu bat, hau bera gorde aurretik nola zegoen, edo beste fitxategi bat."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Comprimir» y elige el nivel: Normal (se ve exactamente igual) o Fuerte (las fotos y los escaneados en color ocupan menos)."
@@ -16755,6 +16785,10 @@ msgstr "{0} %"
 msgid "{0} % (normal)"
 msgstr "{0} % (normala)"
 
+#: app/ui/compare_window.py
+msgid "{0} (abierto)"
+msgstr "{0} (irekita)"
+
 #: app/ui/main_window.py
 msgid "{0} (al lado)"
 msgstr "{0} (ondoan)"
@@ -17543,6 +17577,10 @@ msgstr "«{0}» zerrenda ezabatu?"
 #: app/ui/mail_dialog.py
 msgid "¿Con qué correo escribes?"
 msgstr "Zein postarekin idazten duzu?"
+
+#: app/ui/compare_window.py
+msgid "¿Con qué quieres comparar «{0}»?"
+msgstr "Zerekin konparatu nahi duzu «{0}»?"
 
 #: app/ui/organize_dialogs.py
 msgid "¿Cuáles?"

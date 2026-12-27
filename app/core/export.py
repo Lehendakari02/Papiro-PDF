@@ -33,6 +33,10 @@ class ExportError(CombineError):
     CombineError, as when joining.)"""
 
 
+class NoText(ExportError):
+    """None of the pages has text: the file would have nothing in it."""
+
+
 def _check(progress: Progress | None, done: int, total: int) -> None:
     if progress is not None and progress(done, total) is False:
         raise ExportError("stopped")
@@ -116,11 +120,13 @@ def export_text(
     pages: list[int],
     target: Path,
     progress: Progress | None = None,
+    even_empty: bool = True,
 ) -> tuple[Path, list[int]]:
     """The text of ``pages`` into the file ``target`` (UTF-8), with a heading
     for each page when there are several. Returns the file written and the
     pages that had no text (scanned and not recognised yet). Raises
-    ExportError."""
+    ExportError; and NoText, without a file, if there is no text at all and
+    ``even_empty`` is False."""
     import pymupdf
 
     flags = pymupdf.TEXTFLAGS_TEXT | pymupdf.TEXT_DEHYPHENATE
@@ -137,6 +143,8 @@ def export_text(
                 pieces.append(f"{page_heading(number)}\n\n{text}".rstrip())
             else:
                 pieces.append(text)
+    if not even_empty and len(empty) == len(pages):
+        raise NoText("no text")
     target = free_name(Path(target))
     temporary = target.with_name(f".{target.name}.tmp")
     try:
