@@ -36,9 +36,11 @@ from app.core.commands import (
     Command,
     CommandError,
     Mark,
+    comment_of,
     find_annotation,
     new_name,
     register_reader,
+    write_comment,
 )
 from app.core.conversations import Message, conversation_of, is_an_answer
 from app.core.foreign import OTHER, OTHER_TYPES, Foreign, families_of, foreign_of, key_of
@@ -172,6 +174,7 @@ class AddInk:
     # How hard the pen pressed at each point of each stroke, from 0 to 1.
     # Empty: drawn with a mouse, or with pressure turned off.
     pressures: tuple[tuple[float, ...], ...] = ()
+    comment: str = ""
 
     def pages(self) -> list[int]:
         return [self.page]
@@ -206,6 +209,7 @@ class AddInk:
                 annotation.set_opacity(max(0.05, _unit(self.opacity)))
                 annotation.update()
                 _name_it(doc, annotation, self.name)
+                write_comment(doc, annotation.xref, self.comment)
                 if self.pressed:
                     pressures = [self.pressures[index] for index in kept]
                     _draw_pressed(doc, annotation, pressures, clamp_width(self.width), self.color)
@@ -219,15 +223,23 @@ class AddInk:
         return _remove(doc, self.page, self.name)
 
     def to_dict(self) -> dict:
-        return {
-            "what": "add_ink",
-            "page": self.page,
-            "strokes": [[list(point) for point in stroke] for stroke in self.strokes],
-            "color": list(self.color),
-            "width": self.width,
-            "opacity": self.opacity,
-            "name": self.name,
-        } | ({"pressures": [list(pressed) for pressed in self.pressures]} if self.pressures else {})
+        return (
+            {
+                "what": "add_ink",
+                "page": self.page,
+                "strokes": [[list(point) for point in stroke] for stroke in self.strokes],
+                "color": list(self.color),
+                "width": self.width,
+                "opacity": self.opacity,
+                "name": self.name,
+            }
+            | (
+                {"pressures": [list(pressed) for pressed in self.pressures]}
+                if self.pressures
+                else {}
+            )
+            | ({"comment": self.comment} if self.comment else {})
+        )
 
     @classmethod
     def from_dict(cls, data: dict) -> "AddInk":
@@ -241,6 +253,7 @@ class AddInk:
             tuple(
                 tuple(_unit(value) for value in pressed) for pressed in data.get("pressures", ())
             ),
+            str(data.get("comment", "")),
         )
 
 
@@ -262,6 +275,7 @@ class AddShape:
     name: str
     fill: bool = False  # a closed shape: filled with a light tone of its colour
     dashed: bool = False
+    comment: str = ""
 
     def pages(self) -> list[int]:
         return [self.page]
@@ -301,6 +315,7 @@ class AddShape:
                 _dress(annotation, self)
                 annotation.update()
                 _name_it(doc, annotation, self.name)
+                write_comment(doc, annotation.xref, self.comment)
                 if self.kind not in (LINE, ARROW, DOUBLE_ARROW, BOX, OVAL):
                     ends = [*(pymupdf.Point(self.start) * turn), *(pymupdf.Point(self.end) * turn)]
                     doc.xref_set_key(annotation.xref, SHAPE_KEY, f"/{self.kind}")
@@ -330,6 +345,7 @@ class AddShape:
             }
             | ({"fill": True} if self.fill else {})
             | ({"dashed": True} if self.dashed else {})
+            | ({"comment": self.comment} if self.comment else {})
         )
 
     @classmethod
@@ -346,6 +362,7 @@ class AddShape:
             str(data["name"]),
             data.get("fill") is True,
             data.get("dashed") is True,
+            str(data.get("comment", "")),
         )
 
 
@@ -381,6 +398,7 @@ class AddPath:
     name: str
     fill: bool = False  # a closed one: filled with a light tone of its colour
     dashed: bool = False
+    comment: str = ""
 
     def pages(self) -> list[int]:
         return [self.page]
@@ -403,6 +421,7 @@ class AddPath:
                 _dress(annotation, self)
                 annotation.update()
                 _name_it(doc, annotation, self.name)
+                write_comment(doc, annotation.xref, self.comment)
                 doc.xref_set_key(annotation.xref, SHAPE_KEY, f"/{self.kind}")
                 if self.kind == CLOUD:
                     _draw_cloud(doc, page, annotation, clamp_width(self.width))
@@ -429,6 +448,7 @@ class AddPath:
             }
             | ({"fill": True} if self.fill else {})
             | ({"dashed": True} if self.dashed else {})
+            | ({"comment": self.comment} if self.comment else {})
         )
 
     @classmethod
@@ -443,6 +463,7 @@ class AddPath:
             str(data["name"]),
             data.get("fill") is True,
             data.get("dashed") is True,
+            str(data.get("comment", "")),
         )
 
 
@@ -917,6 +938,17 @@ class PageDrawing:
     # Of another program, or answered: its comment (perhaps empty) and the answers.
     thread: tuple[Message, ...] = ()
     measure: "Reading | None" = None  # what it measures (``app.core.measures``)
+    comment: str = ""  # what is written about it, if it is one of ours
+
+    @property
+    def can_say(self) -> bool:
+        """Whether a comment of one's own can be written on it."""
+        return (
+            self.ours
+            and self.foreign is None
+            and self.kind not in (PICTURE, OTHER)
+            and self.kind not in MEASURES
+        )
 
     @property
     def ours(self) -> bool:
@@ -959,7 +991,7 @@ class PageDrawing:
             )
         if self.kind in MARKUP_KINDS:
             mark = Mark(self.page, self.rects, self.name, self.slants)
-            return AddMarkup(self.kind, (mark,), self.color, self.opacity)
+            return AddMarkup(self.kind, (mark,), self.color, self.opacity, self.comment)
         if self.kind == INK:
             return AddInk(
                 self.page,
@@ -969,6 +1001,7 @@ class PageDrawing:
                 self.opacity,
                 self.name,
                 self.pressures,
+                self.comment,
             )
         if self.kind in PATH_SHAPES:
             return AddPath(
@@ -981,6 +1014,7 @@ class PageDrawing:
                 self.name,
                 self.fill,
                 self.dashed,
+                self.comment,
             )
         start, end = self.strokes[0]
         return AddShape(
@@ -994,6 +1028,7 @@ class PageDrawing:
             self.name,
             self.fill,
             self.dashed,
+            self.comment,
         )
 
     def on_label(self, x: float, y: float) -> bool:
@@ -1284,6 +1319,8 @@ def page_drawings(doc, page_number: int) -> list[PageDrawing]:
         if len(found) > before and reading is not None:
             found[-1] = replace(found[-1], measure=reading)
         ours = name.startswith(NAME_PREFIX)
+        if len(found) > before and found[-1].can_say:
+            found[-1] = replace(found[-1], comment=comment_of(annotation))
         if len(found) > before and (not ours or annotation.xref in families.replies):
             thread = conversation_of(doc, annotation.xref, families)
             if ours and len(thread) == 1:

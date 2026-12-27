@@ -149,12 +149,13 @@ from app.ui.field_editor import FieldEditor
 from app.ui.form_designer import FormDesigner
 from app.ui.image_tool import ImageTool
 from app.ui.measure_tool import MEASURE_TOOL, MeasureTool
-from app.ui.note_panel import NotePanel
+from app.ui.note_panel import COMMENT, NotePanel
 from app.ui.page_reader import PageReader
 from app.ui.paragraph_editor import ParagraphEditor
 from app.ui.paragraph_tool import ParagraphTool
 from app.ui.path_tool import PathTool
 from app.ui.picked_bar import PickedBar
+from app.ui.picked_look import LookMenu
 from app.ui.shape_tool import ShapeTool
 from app.ui.text_editor import TextEditor
 
@@ -439,6 +440,10 @@ def _eraser_cursor() -> QCursor:
     return _ERASER_CURSOR
 
 
+# The little balloon over a mark or a drawing with a comment, in units of the screen.
+COMMENT_SIGN = (14.0, 11.0)
+
+
 def _short_tip(text: str) -> str:
     return text[:TIP_LETTERS] + ("…" if len(text) > TIP_LETTERS else "")
 
@@ -550,6 +555,7 @@ class PdfView(QAbstractScrollArea):
     # copy it (or save it), and the ``extract_images.Picture`` (or None).
     picture_came = Signal(bool, object)
     _design_ready = Signal(int, object)
+    look_kept = Signal(object)  # the next ones, with the look of this order
     item_copied = Signal()  # the picked annotation was copied, to paste it
     pen_seen_changed = Signal()  # a pen touched a page for the first time
     annotations_listed = Signal(object)  # every annotation of the document (list of Entry)
@@ -773,6 +779,8 @@ class PdfView(QAbstractScrollArea):
         self.text_only = None  # the text over the pages (app.ui.text_only), when it is seen
         self.picked_bar.color_chosen.connect(self.recolor_picked)
         self.picked_bar.remove_wanted.connect(self.remove_picked)
+        self.picked_bar.look_wanted.connect(self._show_look_menu)
+        self.picked_bar.words_wanted.connect(self.open_words_of_picked)
         self.picked_changed.connect(self._place_picked_bar)
         # Orders just sent that leave an annotation somewhere else, by its name:
         # where it is now, until its page is read again.
@@ -2642,6 +2650,8 @@ class PdfView(QAbstractScrollArea):
                 self._paint_fields(painter, page, target, zoom)
             if self._review:
                 self._paint_covers(painter, page, target, zoom)
+            elif self._annotations_shown:
+                self._paint_comment_signs(painter, page, target)
             self._paint_sketches(painter, page, target, zoom)
             if self._markup_tool == IMAGE_TOOL:
                 self.image_tool.paint(painter, page, target, zoom)
@@ -2723,6 +2733,70 @@ class PdfView(QAbstractScrollArea):
         else:
             self._uncovered.add(name)
         self.viewport().update()
+
+    def _comment_signs(self, page: int) -> list[tuple[PageDrawing, QRectF]]:
+        """The marks and drawings of a page with something written about them,
+        and where the little sign that says so goes (a place of the window)."""
+        zoom = self._render_zoom()
+        found = []
+        for item in self._drawings.get(page, ()):
+            if not self._comment_of(item):
+                continue
+            x0, y0, x1, y1 = item.rects[-1] if item.rects else item.rect
+            corners = [self._shown_point(page, p) for p in ((x0, y0), (x1, y1))]
+            x = self._page_left(page) + max(c[0] for c in corners) * zoom
+            y = self._tops[page] - self._scroll_y() + min(c[1] for c in corners) * zoom
+            width, height = COMMENT_SIGN
+            found.append(
+                (
+                    item,
+                    QRectF(
+                        self._to_units(x) - 2, self._to_units(y) - height / 2 - 2, width, height
+                    ),
+                )
+            )
+        return found
+
+    def _comment_sign_under(self, position: QPoint) -> PageDrawing | None:
+        point = self._page_point(position)
+        if point is None or not self._annotations_shown or self._review:
+            return None
+        for item, box in self._comment_signs(point[0]):
+            if box.adjusted(-2, -2, 2, 2).contains(QPointF(position)):
+                return item
+        return None
+
+    def _paint_comment_signs(self, painter: QPainter, page: int, target: QRect) -> None:
+        """A little balloon at the end of what has a comment. Only on the
+        window: other readers have their own way of saying it."""
+        signs = self._comment_signs(page)
+        if not signs:
+            return
+        scale = self._scale()
+        painter.save()
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
+        painter.scale(scale, scale)
+        for item, box in signs:
+            balloon = QPainterPath()
+            balloon.addRoundedRect(box, 3, 3)
+            tail = QPolygonF(
+                [
+                    QPointF(box.left() + 3, box.bottom() - 1),
+                    QPointF(box.left() + 3, box.bottom() + 4),
+                    QPointF(box.left() + 8, box.bottom() - 1),
+                ]
+            )
+            balloon.addPolygon(tail)
+            color = QColor.fromRgbF(*item.color)
+            painter.setPen(QPen(QColor(60, 60, 60), 1))
+            painter.setBrush(color)
+            painter.drawPath(balloon.simplified())
+            dark = color.lightnessF() < 0.55
+            painter.setPen(QPen(QColor("white") if dark else QColor(60, 60, 60), 1))
+            for step in (1, 2):
+                y = box.top() + step * box.height() / 3
+                painter.drawLine(QPointF(box.left() + 3, y), QPointF(box.right() - 3, y))
+        painter.restore()
 
     def _paint_tiles(self, painter: QPainter, page: int, target: QRect, zoom: float) -> None:
         """The sharp pieces of a page seen very close, over its lighter picture."""
@@ -5284,6 +5358,85 @@ class PdfView(QAbstractScrollArea):
         self._place_picked_bar()
         return True
 
+    def restyle_picked(self, **wanted) -> bool:
+        """Change how what is picked looks (see ``arrange.look_of``). It stays picked."""
+        item = self.picked_item()
+        if item is None:
+            return False
+        change = arrange.with_look(self._order_of(item), self._page_size(item.page), **wanted)
+        if change is None or not self._do(change):
+            return False
+        self._place_picked_bar()
+        return True
+
+    def look_menu(self, parent) -> LookMenu:
+        """What can be changed of the look of what is picked."""
+        order = self._picked_order()
+        look = arrange.look_of(order)
+        menu = LookMenu(self.tr("Aspecto"), look, self.restyle_picked, parent)
+        if not isinstance(order, measures.AddMeasure):  # (their tool remembers by itself)
+            menu.addSeparator()
+            keep = menu.addAction(self.tr("Hacer así los siguientes"))
+            keep.setToolTip(self.tr("Lo próximo que pongas saldrá con este color y este aspecto"))
+            keep.triggered.connect(lambda _checked=False: self.look_kept.emit(order))
+        return menu
+
+    def _show_look_menu(self, where: QPoint) -> None:
+        menu = self.look_menu(self)
+        menu.exec(where)
+        menu.deleteLater()
+
+    def _words_button_of(self, item, order) -> tuple[str, str]:
+        """The name and the hint of the button that opens what is written in
+        something picked, or about it ("" if nothing can be)."""
+        if item.kind == NOTE:
+            return self.tr("Abrir"), self.tr("Leer o cambiar la nota (Intro)")
+        if item.kind == TEXT_BOX:
+            return self.tr("Editar"), self.tr("Cambiar lo que dice (Intro, o doble clic)")
+        if self._can_say(item):
+            if getattr(order, "comment", ""):
+                return self.tr("Comentario ●"), self.tr("Leer o cambiar lo que has escrito (Intro)")
+            return self.tr("Comentario"), self.tr("Escribir algo sobre esto (Intro)")
+        if getattr(item, "thread", ()):
+            return self.tr("Comentario"), self.tr("Leer el comentario y responder (Intro)")
+        return "", ""
+
+    @staticmethod
+    def _can_say(item) -> bool:
+        """Whether a comment of one's own can be written about it."""
+        return isinstance(item, PageDrawing) and item.can_say
+
+    def open_words_of_picked(self) -> None:
+        """Open what is written in what is picked, or about it."""
+        item = self.picked_item()
+        if item is None:
+            return
+        page = item.page
+        x0, _, x1, y1 = arrange.bounds(self._order_of(item), self._sizes[page].width)
+        zoom = self._render_zoom()
+        x, y = self._shown_point(page, ((x0 + x1) / 2, y1))
+        near = QPoint(
+            self._to_units(self._page_left(page) + x * zoom),
+            self._to_units(self._tops[page] - self._scroll_y() + y * zoom),
+        )
+        if item.kind in (NOTE, TEXT_BOX):
+            self.open_note(item, near)
+        else:
+            self.open_comment(item, near)
+
+    def open_comment(self, item, near: QPoint) -> NotePanel | ConversationPanel | None:
+        """Write something about a mark or a drawing, or read what is written."""
+        if getattr(item, "thread", ()):
+            return self.open_conversation(item, near)
+        if not self._can_say(item):
+            return None
+        self.close_note_panel(keep=True)
+        order = self._order_of(item)
+        panel = NotePanel(COMMENT, order.comment, existing=bool(order.comment), parent=self)
+        panel.saved.connect(lambda text: self._do(arrange.with_comment(order, text)))
+        panel.removed.connect(lambda: self._do(arrange.with_comment(order, "")))
+        return self._show_panel(panel, near)
+
     def _place_picked_bar(self) -> None:
         """Put the bar just over what is picked (under it, when there is no room)."""
         bar = self.picked_bar
@@ -5304,7 +5457,12 @@ class PdfView(QAbstractScrollArea):
         left = self._page_left(page) + min(c[0] for c in corners) * zoom
         top = self._tops[page] - self._scroll_y() + min(c[1] for c in corners) * zoom
         bottom = self._tops[page] - self._scroll_y() + max(c[1] for c in corners) * zoom
-        bar.show_for(arrange.color_of(order), arrange.can_recolor(order))
+        bar.show_for(
+            arrange.color_of(order),
+            arrange.can_recolor(order),
+            bool(arrange.look_of(order)),
+            self._words_button_of(item, order),
+        )
         gap = 8
         x = max(4, min(self._to_units(left), self.viewport().width() - bar.width() - 4))
         y = self._to_units(top) - bar.height() - gap - 4
@@ -5691,6 +5849,11 @@ class PdfView(QAbstractScrollArea):
             return
         if not self._markup_tool:
             # With nothing in hand, what is on the page can be picked and dragged.
+            said = self._comment_sign_under(position)
+            if said is not None:
+                self.pick(said)
+                self.open_comment(said, position)
+                return
             handle = self._handle_under(position)
             item = self.picked_item() if handle is not None else None
             item = item or self.item_under(position, marks=False)
@@ -6136,7 +6299,7 @@ class PdfView(QAbstractScrollArea):
             return
         if item is not None and self._comment_of(item):
             self._grab = None
-            self.open_conversation(item, position)  # the comment of a mark
+            self.open_comment(item, position)
             return
         place = self._caret_at(position)
         if place is None:
@@ -6257,7 +6420,7 @@ class PdfView(QAbstractScrollArea):
                 over_text = text is not None and is_on_text(text, point[1], point[2])
             item = self.item_under(position) if self._comments_on(point) else None
             comment = self._comment_of(item) if item is not None else ""
-            if comment:  # written on a mark by another person
+            if comment:
                 where = self.viewport().mapToGlobal(position)
                 QToolTip.showText(where, _short_tip(comment), self.viewport())
             shape = Qt.CursorShape.IBeamCursor if over_text else Qt.CursorShape.ArrowCursor
@@ -6274,7 +6437,9 @@ class PdfView(QAbstractScrollArea):
     def _comment_of(item) -> str:
         """What is written on a mark or a drawing, with the answers ("" if nothing is)."""
         thread = getattr(item, "thread", ())
-        return thread[0].text + conversations.as_text(thread) if thread else ""
+        if thread:
+            return thread[0].text + conversations.as_text(thread)
+        return getattr(item, "comment", "")
 
     def _handle_cursor(self, handle: int) -> Qt.CursorShape:
         item = self.picked_item()
@@ -6414,7 +6579,16 @@ class PdfView(QAbstractScrollArea):
         item = self.item_under(where)
         if item is not None:
             self.pick(item)
-            if note is None and item.thread:
+            if note is None and self._can_say(item):
+                name = (
+                    self.tr("Leer o cambiar el comentario…")
+                    if item.comment
+                    else self.tr("Escribir un comentario…")
+                )
+                menu.addAction(name).triggered.connect(
+                    lambda _checked=False: self.open_comment(item, where)
+                )
+            elif note is None and item.thread:
                 name = (
                     self.tr("Leer el comentario y responder…")
                     if self._comment_of(item)
@@ -6431,6 +6605,8 @@ class PdfView(QAbstractScrollArea):
                     lambda _checked=False: self.duplicate_picked()
                 )
             self._shape_menu(menu, item, where)
+            if arrange.look_of(self._order_of(item)):
+                menu.addMenu(self.look_menu(menu))
             if note is None:
                 name = (
                     self.tr("Borrar la marca")
@@ -6454,26 +6630,26 @@ class PdfView(QAbstractScrollArea):
             )
         if not menu.isEmpty():
             menu.addSeparator()
-        copy = menu.addAction(self.tr("Copiar"))
-        copy.setEnabled(self.has_selection)
-        copy.triggered.connect(self.copy_selection)
+        if self.has_selection:
+            menu.addAction(self.tr("Copiar")).triggered.connect(self.copy_selection)
         menu.addAction(self.tr("Seleccionar todo")).triggered.connect(self.select_all)
         found = self.image_tool.to_take(where) if not self._markup_tool else None
         if found is not None:
             self._take_image_menu(menu, found)
         menu.addSeparator()
-        for kind, name in (
-            (HIGHLIGHT, self.tr("Resaltar")),
-            (UNDERLINE, self.tr("Subrayar")),
-            (SQUIGGLY, self.tr("Subrayado ondulado")),
-            (STRIKEOUT, self.tr("Tachar")),
-        ):
-            mark = menu.addAction(name)
-            mark.setEnabled(self.has_selection)
-            mark.triggered.connect(lambda _checked=False, k=kind: self.mark_selection(k))
-        link = menu.addAction(self.tr("Enlazar a…"))
-        link.setEnabled(self.has_selection)
-        link.triggered.connect(lambda _checked=False: self.ask_link())
+        if self.has_selection:  # without it, only what can be used is offered
+            for kind, name in (
+                (HIGHLIGHT, self.tr("Resaltar")),
+                (UNDERLINE, self.tr("Subrayar")),
+                (SQUIGGLY, self.tr("Subrayado ondulado")),
+                (STRIKEOUT, self.tr("Tachar")),
+            ):
+                menu.addAction(name).triggered.connect(
+                    lambda _checked=False, k=kind: self.mark_selection(k)
+                )
+            menu.addAction(self.tr("Enlazar a…")).triggered.connect(
+                lambda _checked=False: self.ask_link()
+            )
         correct = menu.addAction(self.tr("Editar texto"))
         correct.triggered.connect(lambda _checked=False: self.correction_wanted.emit())
         here = self._point_on_page(where)
@@ -6481,9 +6657,10 @@ class PdfView(QAbstractScrollArea):
             menu.addAction(self.tr("Poner aquí un globo con flecha")).triggered.connect(
                 lambda _checked=False: self.start_callout(here[0], here[1:], None, where)
             )
-        translate = menu.addAction(self.tr("Traducir"))
-        translate.setEnabled(self.has_selection)
-        translate.triggered.connect(lambda _checked=False: self.translation_wanted.emit())
+        if self.has_selection:
+            menu.addAction(self.tr("Traducir")).triggered.connect(
+                lambda _checked=False: self.translation_wanted.emit()
+            )
         aloud = menu.addAction(
             self.tr("Leer en voz alta lo seleccionado")
             if self.has_selection
@@ -6604,10 +6781,11 @@ class PdfView(QAbstractScrollArea):
         elif key == Qt.Key.Key_Escape:
             self._grab = None
             self.pick(None)
-        elif key in (Qt.Key.Key_Return, Qt.Key.Key_Enter, Qt.Key.Key_F2) and getattr(
-            self.picked_item(), "kind", ""
-        ) in (NOTE, TEXT_BOX):
-            self.open_note(self.picked_item())  # Intro on a text: write in it
+        elif (
+            key in (Qt.Key.Key_Return, Qt.Key.Key_Enter, Qt.Key.Key_F2)
+            and self._words_button_of(self.picked_item(), self._picked_order())[0]
+        ):
+            self.open_words_of_picked()  # Intro on a text: write in it
         elif key in moves and arrange.can_move(self.picked_item().order()):
             self.move_picked(*moves[key])
         else:

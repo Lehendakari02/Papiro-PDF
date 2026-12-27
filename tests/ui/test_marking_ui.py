@@ -67,11 +67,12 @@ def test_the_tools_are_in_the_study_mode_and_save_is_at_hand(window):
     from app.ui.features import features_of
 
     names = [feature.id for feature in features_of(Mode.STUDY)]
-    assert names[:5] == ["undo", "redo", "highlight", "underline", "strikeout"]
-    toolbar = window.mode_toolbars[Mode.STUDY]
-    assert toolbar.actions()[0] is window.feature_actions["save"]
-    for mode in (Mode.FILL_SIGN, Mode.ORGANIZE):
-        assert window.mode_toolbars[mode].actions()[0] is window.feature_actions["save"]
+    assert names[:3] == ["highlight", "underline", "strikeout"]
+    for mode in Mode:  # audit V.18: to save and to undo, the same in every mode
+        window.set_mode(mode)
+        for name in ("save", "undo", "redo"):
+            button = window.quick_buttons[name]
+            assert button.isVisible() and button.defaultAction() is window.feature_actions[name]
     for name in ("highlight", "underline", "strikeout", "undo", "redo"):
         assert name in window.feature_handlers  # no longer "not available yet"
 
@@ -340,3 +341,24 @@ def test_undoing_past_what_was_saved_is_a_change(window, opened, wait_until):
     view.undo()
     settle(view, wait_until, 4)
     assert view.modified
+
+
+def test_changing_mode_lets_go_of_a_tool_out_of_sight(window, opened, wait_until):
+    """Audit V.18: «Editar texto» went on working in Leer, with its button gone."""
+    view, _path = opened()
+    window.set_mode(Mode.ORGANIZE)
+    view.set_markup_tool("edit_text")
+    window.set_mode(Mode.READ)
+    assert view.markup_tool == ""
+    window.set_mode(Mode.STUDY)
+    view.set_markup_tool("text_box")
+    window.set_mode(Mode.FILL_SIGN)
+    assert view.markup_tool == "text_box", "«Escribir» is the same tool"
+    click = place_of(view, 0, 0)
+    QTest.mouseClick(
+        view.viewport(), Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, click
+    )
+    view.note_panel.edit.setPlainText("a medias")
+    window.set_mode(Mode.READ)
+    assert view.markup_tool == "" and view.note_panel is None
+    wait_until(lambda: view.can_undo and not view._changing)
