@@ -81,6 +81,7 @@ from app.core import (
     export,
     extract_images,
     file_work,
+    form_data,
     i18n,
     mail,
     many_files,
@@ -219,6 +220,7 @@ from app.ui.features import (
     Mode,
     translate,
 )
+from app.ui.form_data_work import FormDataWork
 from app.ui.help_window import HelpWindow, TipBanner
 from app.ui.key_names import KeyCommand, key_hint
 from app.ui.library_window import LibraryWindow
@@ -518,6 +520,7 @@ class MainWindow(QMainWindow):
         self._build_tool_keys()
         self._build_mode_bar()
         self._build_tool_bars()
+        self.form_work = FormDataWork(self)  # emptying a form, and its data (V.10)
         self._build_menus()
         self.welcome = self._build_welcome()
         # Every open document is a page of this stack, with a tab above it.
@@ -848,6 +851,9 @@ class MainWindow(QMainWindow):
             "add_image": lambda: self.add_image(),
             "link": self.link_selection,
             "fill_form": self.fill_form,
+            "clear_form": lambda: self.form_work.clear(),
+            "export_form": lambda: self.form_work.export(),
+            "import_form": lambda: self.form_work.bring(),
             "my_data": self.show_my_data,
             "my_data_edit": self.edit_my_data,
             "fill_series": lambda: self.fill_in_series(),
@@ -4679,6 +4685,8 @@ class MainWindow(QMainWindow):
         edit_menu.addAction(self.select_all_action)
         edit_menu.addSeparator()
         edit_menu.addAction(self.feature_actions["find_data"])
+        form_menu = edit_menu.addMenu(self.tr("&Formulario"))
+        self.form_work.add_to_menu(form_menu)
 
         view_menu = self.menuBar().addMenu(self.tr("&Ver"))
         self.mode_actions: dict[Mode, QAction] = {}
@@ -5777,9 +5785,13 @@ class MainWindow(QMainWindow):
         else:
             go_on = dialog.exec() == QDialog.DialogCode.Accepted
         order = dialog.order()
+        choice, several = dialog.remembered_choice(), dialog.several_wanted
         if go_on and not dialog.removing:
-            self.settings.set(PAGE_MARKS_SETTING, dialog.remembered_choice())
+            self.settings.set(PAGE_MARKS_SETTING, choice)
         dialog.deleteLater()
+        if several:  # «En varios documentos…»: the same, with this one in the list
+            here = page.converted_from or page.path
+            return self.do_many_files(many_files.MARKS, [here] if here else [], choice)
         if not go_on:
             return False
         if not view.put_page_marks(order):
@@ -7129,6 +7141,8 @@ class MainWindow(QMainWindow):
         )
         view.edit_failed.connect(self._edit_failed)
         view.form_found.connect(lambda p=page: self._form_found(p))
+        view.form_read.connect(lambda found, v=view: self.form_work.form_read(v, found))
+        view.form_menu_wanted.connect(self.form_work.add_to_menu)
         view.my_data_items = self._my_data_items
         view.note_author = str(self.settings.get(AUTHOR_SETTING, "") or "")
         view.author_chosen.connect(self._author_chosen)
@@ -7178,6 +7192,8 @@ class MainWindow(QMainWindow):
             self.document_tabs.setCurrentIndex(already)  # it is open: go to its tab
             self.pdf_view.setFocus()
             return True
+        if Path(path).suffix.lower() in (form_data.FDF, form_data.XFDF):
+            return self.form_work.open_data(path)
         if other_formats.is_empty(path):
             self._show_problem(
                 self.tr("El archivo está vacío"),
@@ -9274,9 +9290,18 @@ class MainWindow(QMainWindow):
         self._tell_batch(outcomes, len(paths), cancelled)
         return any(outcome.result == batch_signing.SIGNED for outcome in outcomes)
 
-    def do_many_files(self) -> bool:
-        """«Varios archivos a la vez»: compress, convert or recognise the text
-        of many documents, each one into a copy."""
+    def do_many_files(
+        self, work: str | None = None, first: list[Path] | None = None, marks: dict | None = None
+    ) -> bool:
+        """«Varios archivos a la vez»: compress, convert, number or recognise
+        the text of many documents, each one into a copy. ``work`` is what is
+        chosen at first, with the ``first`` documents and the ``marks`` to put."""
+        remembered = self.settings.get(MANY_FILES_SETTING)
+        remembered = dict(remembered) if isinstance(remembered, dict) else {}
+        if work is not None:
+            remembered["work"] = work
+        if marks is not None:
+            remembered["marcas"] = marks
         title = self.tr("Varios archivos a la vez")
         dialog = ManyFilesDialog(
             self,
@@ -9285,7 +9310,8 @@ class MainWindow(QMainWindow):
                 for page in self.documents
                 if page.path is not None
             ],
-            self.settings.get(MANY_FILES_SETTING),
+            remembered,
+            first,
         )
         if self.many_files_answer is not None:
             go_on = self.many_files_answer(dialog)
@@ -9337,7 +9363,9 @@ class MainWindow(QMainWindow):
                 self.reporter.log.record(type(error), error, None, "varios archivos")
         result = ManyFilesResult(self, options, work.outcomes, len(tasks), work.stopped)
         # The tests read what it says.
-        self.many_files_summary = "\n".join([result.summary, *result.failures, *result.warnings])
+        self.many_files_summary = "\n".join(
+            [result.summary, *result.failures, *result.warnings, *result.numbers]
+        )
         self.statusBar().showMessage(result.summary.replace("\n", " "), STATUS_MESSAGE_MS)
         if self.show_problem_dialogs:
             result.exec()
@@ -9834,7 +9862,7 @@ class MainWindow(QMainWindow):
     @staticmethod
     def _dropped_pdfs(event) -> list[str]:
         """The files dropped that the program opens: PDF, Word, e-books…"""
-        endings = other_formats.open_suffixes()
+        endings = (*other_formats.open_suffixes(), form_data.FDF, form_data.XFDF)
         return [
             url.toLocalFile()
             for url in event.mimeData().urls()

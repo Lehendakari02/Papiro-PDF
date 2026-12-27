@@ -904,8 +904,61 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         (
             "Con «Mis datos» rellenas tu nombre, DNI, dirección… de una vez.",
             "En facturas y formularios con sumas, los totales se calculan solos.",
+            "En una lista donde se pueden elegir varias opciones, cada clic pone o quita una.",
+            "La flecha del botón vacía el formulario, guarda aparte sus datos o trae los de "
+            "un archivo. También sale con el botón derecho sobre un campo.",
         ),
         "formulario campos casillas instancia solicitud",
+    ),
+    "clear_form": (
+        (
+            "En «Rellenar y firmar», en la flecha de «Rellenar campos», elige «Vaciar el "
+            "formulario» (también está en Editar → Formulario y con el botón derecho sobre "
+            "un campo).",
+            "Todos los campos quedan en blanco de una vez. Si te equivocas, Deshacer los recupera.",
+        ),
+        (
+            "Un campo que el propio formulario trae ya puesto, como el país, vuelve a ese valor.",
+            "No se tocan los campos que el formulario no deja cambiar ni lo escrito encima con "
+            "«Escribir».",
+            "Para no perder los datos, usa antes «Guardar los datos».",
+        ),
+        "vaciar limpiar borrar formulario campos blanco empezar otra vez",
+    ),
+    "export_form": (
+        (
+            "En la flecha de «Rellenar campos», elige «Guardar los datos».",
+            "Elige el tipo de archivo y dónde guardarlo. El documento no cambia.",
+        ),
+        (
+            "«Libro de Excel» es lo más cómodo: una fila con los nombres de los campos y otra "
+            "con lo que hay en cada uno. Los ceros de delante de un código postal no se "
+            "pierden, como pasa al abrir un CSV en Excel.",
+            "FDF y XFDF son los archivos de Acrobat para esto: elígelos si te los pide otro "
+            "programa o una oficina.",
+            "La misma tabla, con una fila más por cada persona, sirve para «Rellenar en serie».",
+            "Los campos de contraseña no se guardan nunca en el archivo.",
+        ),
+        "sacar exportar datos formulario excel csv fdf xfdf tabla copiar",
+    ),
+    "import_form": (
+        (
+            "Abre el formulario. En la flecha de «Rellenar campos», elige «Traer datos».",
+            "Elige el archivo: una tabla de Excel o CSV, un FDF o XFDF, u otro PDF con el "
+            "mismo formulario relleno.",
+            "Los campos que se llaman igual se rellenan de una vez; Deshacer lo quita. Si algún "
+            "dato no se puede poner, te dice cuál y por qué.",
+        ),
+        (
+            "Sirve para pasar tus datos de un impreso a su versión nueva, o para volver a "
+            "empezar desde una copia.",
+            "En una tabla, los nombres van en la primera fila (o en la primera columna) y no "
+            "importan las mayúsculas ni las tildes. Una celda vacía no borra lo que haya.",
+            "Si la tabla tiene varias filas, te pregunta cuál. Para un PDF por cada fila está "
+            "«Rellenar en serie».",
+            "Un archivo FDF o XFDF también se puede arrastrar sobre el formulario abierto.",
+        ),
+        "meter importar cargar datos formulario excel csv fdf xfdf rellenar otro pdf",
     ),
     "create_form": (
         (
@@ -1466,6 +1519,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "Elige «Varios archivos a la vez» (en Archivo, o en Organizar, en «Convertir»).",
             "Di qué hacer: comprimir, reconocer el texto de los escaneados, o pasar a PDF, Word, "
             "PowerPoint, Excel, texto o imágenes.",
+            "También puedes numerar las páginas de todos o ponerles una marca de agua: con "
+            "«Elegir…» dices qué poner.",
             "Pulsa «Añadir una carpeta…» o «Añadir archivos…», o arrástralos a la lista.",
             "Elige si las copias van junto a cada original o todas en una carpeta, y pulsa "
             "«Empezar».",
@@ -1477,10 +1532,12 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "Con «Con sus subcarpetas» entra también lo que hay dentro de las carpetas, y las "
             "copias se guardan en las mismas subcarpetas.",
             "Un documento con contraseña se puede hacer si lo tienes abierto en el programa.",
+            "Para numerar un expediente, pon los documentos en orden: el segundo sigue donde "
+            "acaba el primero. Al terminar te dice qué páginas tiene cada uno.",
             "«Parar» deja lo que ya está hecho.",
         ),
         "lote masivo muchos carpeta entera todos comprimir convertir reconocer ocr word excel "
-        "powerpoint imagenes texto",
+        "powerpoint imagenes texto numerar expediente marca de agua",
     ),
     "edit_images": (
         (
@@ -1657,11 +1714,17 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "Para una marca de agua, marca «Poner una marca de agua» y elige el texto "
             "(«COPIA», «BORRADOR», «CONFIDENCIAL»… o escribe otro), la dirección, el tamaño, "
             "el color y la intensidad.",
+            "También puede ser una imagen, como tu logotipo: en el centro, en una esquina o en "
+            "toda la página, como un papel con membrete.",
+            "En «Color de fondo» eliges el color del papel. Vale también en las páginas "
+            "escaneadas.",
             "A la derecha ves cómo queda la primera página. Pulsa «Poner» y guarda.",
         ),
         (
             "Se escriben en las propias páginas como texto normal: se ven igual en Adobe "
             "Reader, en el navegador y al imprimir.",
+            "Para numerar un expediente, elige «Con un texto delante o detrás» y cuántas cifras: "
+            "sale «EXP-000001». Con «En varios documentos…» la numeración sigue de uno a otro.",
             "Para no numerar la portada, elige «Desde la 2» y que la primera lleve el número 1.",
             "Si luego añades o quitas páginas, vuelve a ponerlos: los de antes se cambian por "
             "los nuevos, no se escriben encima.",
@@ -1672,7 +1735,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "(el programa avisa al guardar): ponlos antes de firmar.",
         ),
         "numerar numero pagina paginar encabezado pie cabecera marca de agua copia borrador "
-        "confidencial original anulado fondo diagonal",
+        "confidencial original anulado fondo diagonal logotipo logo imagen membrete color papel "
+        "expediente foliar folios cifras ceros bates",
     ),
     "fill_series": (
         (
@@ -2384,6 +2448,11 @@ TIPS: list[tuple[str, str]] = [
         "page_marks",
     ),
     (
+        "¿Un expediente con varios PDF? «Números y marca de agua» → «En varios documentos…» "
+        "sigue la numeración de uno a otro.",
+        "page_marks",
+    ),
+    (
         "¿Un impreso en papel o en PDF sin campos? «Crear formulario» le pone cajas, "
         "casillas y listas para que otros lo rellenen en cualquier lector.",
         "create_form",
@@ -2392,6 +2461,11 @@ TIPS: list[tuple[str, str]] = [
         "¿El mismo formulario para 20 clientes? «Rellenar en serie» saca un PDF por cada "
         "fila de tu tabla de Excel.",
         "fill_series",
+    ),
+    (
+        "¿Sale una versión nueva de un impreso que ya rellenaste? «Traer datos» copia lo que "
+        "escribiste en el PDF antiguo.",
+        "import_form",
     ),
     (
         "¿Una factura electrónica en PDF? «Adjuntos» te enseña el XML que lleva dentro y lo "

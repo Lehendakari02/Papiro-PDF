@@ -125,6 +125,7 @@ msgstr "&Afegir documents…"
 msgid "&Añadir fotos…"
 msgstr "&Afegir fotos…"
 
+#: app/ui/many_files_dialog.py
 #: app/ui/organize_dialogs.py
 msgid "&Bajar"
 msgstr "&Baixar"
@@ -209,6 +210,10 @@ msgstr "&On:"
 msgid "&Editar"
 msgstr "&Editar"
 
+#: app/ui/many_files_dialog.py
+msgid "&Elegir…"
+msgstr "&Triar…"
+
 #: app/ui/settings_dialog.py
 msgid "&Enseñar el botón «Apoyar» abajo a la derecha"
 msgstr "&Mostrar el botó «Donar suport» a baix a la dreta"
@@ -250,6 +255,10 @@ msgstr "&Signar diversos documents…"
 #: app/ui/organize_dialogs.py
 msgid "&Formato:"
 msgstr "&Format:"
+
+#: app/ui/main_window.py
+msgid "&Formulario"
+msgstr "&Formulari"
 
 #: app/ui/organize_dialogs.py
 msgid "&Fuerte: las fotos y las páginas escaneadas pierden algo de nitidez"
@@ -375,6 +384,10 @@ msgstr "&Nom:"
 #: app/ui/organize_dialogs.py
 msgid "&Normal: todo se ve exactamente igual"
 msgstr "&Normal: tot es veu exactament igual"
+
+#: app/ui/page_marks_dialog.py
+msgid "&Numeración seguida: cada documento sigue donde acaba el anterior"
+msgstr "&Numeració seguida: cada document continua on acaba l'anterior"
 
 #: app/ui/page_marks_dialog.py
 msgid "&Numerar las páginas"
@@ -905,6 +918,10 @@ msgid "Abre el formulario o la carta en este programa. En «Rellenar y firmar»,
 msgstr "Obre el formulari o la carta en aquest programa. A «Emplenar i signar», obre «Emplenar en sèrie» (o cerca-ho amb el cercador de funcions) i tria la taula: el fitxer d'Excel (.xlsx) tal qual, o un CSV."
 
 #: app/ui/help_topics.py
+msgid "Abre el formulario. En la flecha de «Rellenar campos», elige «Traer datos»."
+msgstr "Obre el formulari. A la fletxa d'«Emplenar camps», tria «Portar dades»."
+
+#: app/ui/help_topics.py
 msgid "Abre el PDF que quieres convertir en formulario (también uno escaneado) y pulsa «Crear formulario». Arriba sale su barra."
 msgstr "Obre el PDF que vols convertir en formulari (també un d'escanejat) i prem «Crear formulari». A dalt surt la seva barra."
 
@@ -944,6 +961,7 @@ msgstr "Obre la versió nova del document."
 msgid "Abre primero un documento de varias páginas."
 msgstr "Obre primer un document de diverses pàgines."
 
+#: app/ui/form_data_work.py
 #: app/ui/main_window.py
 #: app/ui/translate_panel.py
 msgid "Abre primero un documento."
@@ -1070,6 +1088,7 @@ msgstr "Accessibilitat"
 msgid "Accesible (etiquetado):"
 msgstr "Accessible (etiquetat):"
 
+#: app/ui/page_marks_dialog.py
 #: app/ui/stamp_dialogs.py
 msgid "Aceptar"
 msgstr "D'acord"
@@ -1390,6 +1409,10 @@ msgstr "Alta, per imprimir (300 ppp)"
 #: app/ui/shape_tool.py
 msgid "Amarillo"
 msgstr "Groc"
+
+#: app/ui/page_marks_dialog.py
+msgid "Amarillo claro"
+msgstr "Groc clar"
 
 #: app/ui/margin_dialog.py
 msgid "Ancho (8 cm)"
@@ -1801,6 +1824,7 @@ msgid "Azul"
 msgstr "Blau"
 
 #: app/ui/color_menu.py
+#: app/ui/page_marks_dialog.py
 msgid "Azul claro"
 msgstr "Blau clar"
 
@@ -2062,6 +2086,10 @@ msgstr "Esborrar la nota"
 #: app/ui/conversation_panel.py
 msgid "Borrar la respuesta de {0}"
 msgstr "Esborrar la resposta de {0}"
+
+#: app/ui/everyday.py
+msgid "borrar lo rellenado; borrar lo escrito en el formulario; empezar de nuevo; limpiar formulario; dejar en blanco; formulario en blanco; quitar lo rellenado"
+msgstr "esborrar el que s'ha emplenat; esborrar el que hi ha escrit al formulari; tornar a començar; netejar formulari; deixar en blanc; formulari en blanc; treure el que s'ha emplenat"
 
 #: app/ui/everyday.py
 msgid "borrar página; quitar página; eliminar hoja; quitar hoja; borrar hoja"
@@ -2762,6 +2790,10 @@ msgstr "Certificats del Clauer"
 msgid "Certificados instalados en Windows"
 msgstr "Certificats instal·lats al Windows"
 
+#: app/ui/page_marks_dialog.py
+msgid "Ci&fras:"
+msgstr "Xi&fres:"
+
 #: app/ui/help_topics.py
 msgid "ciego accesibilidad nvda jaws narrador voiceover orca leer en voz cursor"
 msgstr "cec accessibilitat nvda jaws narrador voiceover orca llegir en veu cursor"
@@ -2773,6 +2805,10 @@ msgstr "Tanca sense preguntar i sense tocar el PDF. Els canvis es conserven {0} 
 #: app/ui/my_data_dialog.py
 msgid "CIF / NIF"
 msgstr "CIF / NIF"
+
+#: app/ui/page_marks_dialog.py
+msgid "Cifras del número"
+msgstr "Xifres del número"
 
 #: app/ui/main_window.py
 #: app/ui/settings_dialog.py
@@ -2794,6 +2830,18 @@ msgstr "Coincidència exacta"
 #: app/ui/shape_tool.py
 msgid "Color de dentro"
 msgstr "Color de dins"
+
+#: app/ui/page_marks_dialog.py
+msgid "Color de fondo"
+msgstr "Color de fons"
+
+#: app/ui/page_marks_dialog.py
+msgid "color de fondo"
+msgstr "color de fons"
+
+#: app/ui/page_marks_dialog.py
+msgid "Color de la letra"
+msgstr "Color de la lletra"
 
 #: app/ui/shape_tool.py
 msgid "Color de la línea"
@@ -2877,6 +2925,10 @@ msgstr "Com a l'Edge: un document que fa estona que no mires deixa de gastar mem
 msgid "Como estaba {0}  ·  {1}"
 msgstr "Com estava {0}  ·  {1}"
 
+#: app/ui/page_marks_dialog.py
+msgid "Como si el papel fuera de ese color. Vale también en las páginas escaneadas: el blanco toma el color y las letras no cambian. Se imprime. Si solo quieres leer más cómodo en la pantalla, usa «Modo lectura»."
+msgstr "Com si el paper fos d'aquest color. També val a les pàgines escanejades: el blanc agafa el color i les lletres no canvien. S'imprimeix. Si només vols llegir més còmodament a la pantalla, fes servir «Mode lectura»."
+
 #: app/ui/settings_dialog.py
 msgid "Como Windows ({0})"
 msgstr "Com el Windows ({0})"
@@ -2928,8 +2980,8 @@ msgid "comprimir pdf; reducir pdf; reducir tamaño; reducir peso; bajar peso; pe
 msgstr "comprimir pdf; reduir pdf; reduir mida; reduir pes; baixar pes; pesa molt; ocupa molt; massa gran; fer que pesi menys; que ocupi menys; no em deixa adjuntar"
 
 #: app/ui/everyday.py
-msgid "comprimir varios pdf; comprimir muchos pdf; convertir varios archivos; convertir una carpeta; pasar muchos word a pdf; varias fotos a la vez; hacer lo mismo con todos; reconocer varios pdf; por lotes"
-msgstr "comprimir diversos pdf; comprimir molts pdf; convertir diversos arxius; convertir una carpeta; passar molts word a pdf; diverses fotos alhora; fer el mateix amb tots; reconèixer diversos pdf; per lots"
+msgid "comprimir varios pdf; comprimir muchos pdf; convertir varios archivos; convertir una carpeta; pasar muchos word a pdf; varias fotos a la vez; hacer lo mismo con todos; reconocer varios pdf; por lotes; numerar varios pdf"
+msgstr "comprimir diversos pdf; comprimir molts pdf; convertir diversos arxius; convertir una carpeta; passar molts word a pdf; diverses fotos alhora; fer el mateix amb tots; reconèixer diversos pdf; per lots; numerar diversos pdf"
 
 #: app/ui/main_window.py
 msgid "Comprimir, convertir o reconocer el texto de muchos archivos de una vez"
@@ -3096,6 +3148,10 @@ msgstr "Amb un llapis que nota la pressió, el traç és més gruixut on prems."
 #: app/ui/help_topics.py
 msgid "Con un perfil de empresa, «Razón social», «CIF» o «NIF de la entidad» reciben los de la empresa, y «Nombre del representante» o «DNI del representante», los de quien la representa (al principio, tú)."
 msgstr "Amb un perfil d'empresa, «Raó social», «CIF» o «NIF de l'entitat» reben els de l'empresa, i «Nom del representant» o «DNI del representant», els de qui la representa (al principi, tu)."
+
+#: app/ui/page_marks_dialog.py
+msgid "Con un texto delante o detrás"
+msgstr "Amb un text davant o darrere"
 
 #: app/ui/help_topics.py
 msgid "Con varios perfiles, «Mis datos» ofrece rellenar con cada uno: eliges con cuáles se rellena el formulario."
@@ -3304,6 +3360,10 @@ msgstr "Copiar l'adreça"
 msgid "Copiar la imagen"
 msgstr "Copiar la imatge"
 
+#: app/ui/many_files_dialog.py
+msgid "Copiar la numeración"
+msgstr "Copiar la numeració"
+
 #: app/ui/main_window.py
 msgid "Copiar la ruta del archivo"
 msgstr "Copiar la ruta del fitxer"
@@ -3450,6 +3510,10 @@ msgstr "Crear {0} PDF"
 #: app/ui/everyday.py
 msgid "crear índice; hacer un índice; poner índice; añadir índice; añadir capítulo; editar índice; cambiar nombre de un capítulo; quitar índice; borrar índice; crear tabla de contenidos; crear sumario"
 msgstr "crear índex; fer un índex; posar índex; afegir índex; afegir capítol; editar índex; canviar el nom d'un capítol; treure índex; esborrar índex; crear taula de continguts; crear sumari"
+
+#: app/ui/page_marks_dialog.py
+msgid "Crema"
+msgstr "Crema"
 
 #: app/ui/scan_dialog.py
 msgid "Cristal (una hoja cada vez)"
@@ -3621,6 +3685,18 @@ msgstr "Girar l'&ordre: l'última pàgina primer"
 msgid "dar la vuelta tumbar de lado"
 msgstr "girar ajeure de costat"
 
+#: app/ui/form_data_work.py
+msgid "Datos de formulario (*.xlsx *.xlsm *.csv *.txt *.fdf *.xfdf *.pdf);;Todos los archivos (*)"
+msgstr "Dades de formulari (*.xlsx *.xlsm *.csv *.txt *.fdf *.xfdf *.pdf);;Tots els fitxers (*)"
+
+#: app/ui/form_data_work.py
+msgid "Datos de formulario de Acrobat (*.fdf)"
+msgstr "Dades de formulari d'Acrobat (*.fdf)"
+
+#: app/ui/form_data_work.py
+msgid "Datos de formulario en XML (*.xfdf)"
+msgstr "Dades de formulari en XML (*.xfdf)"
+
 #: app/ui/prepare_dialog.py
 msgid "datos de otros programas"
 msgstr "dades d'altres programes"
@@ -3629,9 +3705,17 @@ msgstr "dades d'altres programes"
 msgid "Datos encontrados"
 msgstr "Dades trobades"
 
+#: app/ui/form_data_work.py
+msgid "Datos guardados en «{0}». Campos rellenos: {1}."
+msgstr "Dades desades a «{0}». Camps emplenats: {1}."
+
 #: app/ui/help_topics.py
 msgid "Datos ocultos son lo que el PDF guarda sin que se vea: quién lo hizo, con qué programa, fechas y versiones anteriores del archivo guardadas dentro. Los adjuntos (como el XML de una factura electrónica) se quedan, salvo que pidas quitarlos."
 msgstr "Les dades ocultes són el que el PDF desa sense que es vegi: qui el va fer, amb quin programa, dates i versions anteriors del fitxer desades a dins. Els adjunts (com l'XML d'una factura electrònica) s'hi queden, tret que demanis treure'ls."
+
+#: app/ui/form_data_work.py
+msgid "Datos puestos. Campos rellenados: {0}. Ctrl+Z lo deshace."
+msgstr "Dades posades. Camps emplenats: {0}. Ctrl+Z ho desfà."
 
 #: app/ui/my_data_dialog.py
 msgid "dd/mm/aaaa"
@@ -3640,6 +3724,10 @@ msgstr "dd/mm/aaaa"
 #: app/ui/settings_dialog.py
 msgid "De cada &documento se conservan:"
 msgstr "De cada &document es conserven:"
+
+#: app/ui/page_marks_dialog.py
+msgid "de cada documento"
+msgstr "de cada document"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -3671,6 +3759,10 @@ msgstr "de {0}"
 #: app/ui/page_marks_dialog.py
 msgid "De&sde la"
 msgstr "Des de &la"
+
+#: app/ui/page_marks_dialog.py
+msgid "De&trás del texto de la página"
+msgstr "Darre&re del text de la pàgina"
 
 #: app/ui/translate_panel.py
 msgid "De:"
@@ -3747,6 +3839,11 @@ msgstr "Deixar en blanc"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
+msgid "Dejar en blanco todos los campos del formulario, para volver a empezar"
+msgstr "Deixar en blanc tots els camps del formulari, per tornar a començar"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
 msgid "Dejar todas las páginas en A4 (o A3, A5, Carta, Legal), sin deformarlas"
 msgstr "Deixar totes les pàgines en A4 (o A3, A5, Carta, Legal), sense deformar-les"
 
@@ -3757,6 +3854,10 @@ msgstr "Deixar-ho així"
 #: app/ui/path_tool.py
 msgid "Dejarlo sin poner"
 msgstr "Deixar-ho sense posar"
+
+#: app/ui/page_marks_dialog.py
+msgid "Delante: EXP-"
+msgstr "Davant: EXP-"
 
 #: app/ui/settings_dialog.py
 msgid "Demuestra ante cualquiera la hora exacta de la firma. Se pide a un servidor de sellos de tiempo, al que solo se envía una huella del documento, nunca el documento. Sin él la firma vale igual."
@@ -3948,6 +4049,10 @@ msgstr "Detectar l'idioma"
 #: app/ui/translate_panel.py
 msgid "Detener"
 msgstr "Aturar"
+
+#: app/ui/page_marks_dialog.py
+msgid "Detrás: /2026"
+msgstr "Darrere: /2026"
 
 #: app/ui/help_topics.py
 msgid "Di qué hacer: comprimir, reconocer el texto de los escaneados, o pasar a PDF, Word, PowerPoint, Excel, texto o imágenes."
@@ -4487,6 +4592,18 @@ msgstr "L'escàner no respon. Comprova que està engegat i connectat, i prem «C
 msgid "El escáner se está calentando. Espera unos segundos y vuelve a probar."
 msgstr "L'escàner s'està escalfant. Espera uns segons i torna-ho a provar."
 
+#: app/ui/form_data_work.py
+msgid "El formulario está vacío: no hay datos que guardar."
+msgstr "El formulari és buit: no hi ha dades per desar."
+
+#: app/ui/form_data_work.py
+msgid "El formulario ya está vacío."
+msgstr "El formulari ja és buit."
+
+#: app/ui/form_data_work.py
+msgid "El formulario ya tenía esos datos: no cambia nada."
+msgstr "El formulari ja tenia aquestes dades: no canvia res."
+
 #: app/ui/translate_panel.py
 msgid "El idioma al que se traduce"
 msgstr "L'idioma al qual es tradueix"
@@ -4696,6 +4813,7 @@ msgstr "Triar el document"
 msgid "Elegir el PDF con las páginas nuevas"
 msgstr "Triar el PDF amb les pàgines noves"
 
+#: app/ui/page_marks_dialog.py
 #: app/ui/stamp_dialogs.py
 msgid "Elegir imagen…"
 msgstr "Triar la imatge…"
@@ -4707,6 +4825,10 @@ msgstr "Tria la carpeta…"
 #: app/ui/signature_dialog.py
 msgid "Elegir la imagen de la firma"
 msgstr "Triar la imatge de la signatura"
+
+#: app/ui/page_marks_dialog.py
+msgid "Elegir la imagen de la marca de agua"
+msgstr "Triar la imatge de la marca d'aigua"
 
 #: app/ui/stamp_dialogs.py
 msgid "Elegir la imagen del sello"
@@ -4752,6 +4874,7 @@ msgstr "Triar també el que toca, com una taula sencera (doble clic)"
 msgid "Elegir todo lo unido"
 msgstr "Triar tot l'unit"
 
+#: app/ui/color_box.py
 #: app/ui/paragraph_editor.py
 #: app/ui/picked_bar.py
 #: app/ui/shape_tool.py
@@ -4802,6 +4925,14 @@ msgstr "Tria on va la signatura (o invisible) i el certificat, una sola vegada."
 msgid "Elige dónde van: después de la página que lees, al principio, al final o tras la página que digas."
 msgstr "Tria on van: després de la pàgina que llegeixes, al principi, al final o després de la pàgina que diguis."
 
+#: app/ui/form_data_work.py
+msgid "Elige el archivo con los datos"
+msgstr "Tria el fitxer amb les dades"
+
+#: app/ui/help_topics.py
+msgid "Elige el archivo: una tabla de Excel o CSV, un FDF o XFDF, u otro PDF con el mismo formulario relleno."
+msgstr "Tria el fitxer: una taula d'Excel o CSV, un FDF o XFDF, o un altre PDF amb el mateix formulari emplenat."
+
 #: app/ui/help_topics.py
 msgid "Elige el aspecto (Documento, Gris, Blanco y negro o Foto sin retocar) y se crea un PDF, una página por foto."
 msgstr "Tria l'aspecte (Document, Gris, Blanc i negre o Foto sense retocar) i es crea un PDF, una pàgina per foto."
@@ -4845,6 +4976,10 @@ msgstr "Tria el tema (clar, fosc o el del Mac), el paper de les pàgines i la mi
 #: app/ui/help_topics.py
 msgid "Elige el tema (claro, oscuro o el del sistema), el papel de las páginas y el tamaño de la interfaz."
 msgstr "Tria el tema (clar, fosc o el del sistema), el paper de les pàgines i la mida de la interfície."
+
+#: app/ui/help_topics.py
+msgid "Elige el tipo de archivo y dónde guardarlo. El documento no cambia."
+msgstr "Tria el tipus de fitxer i on desar-lo. El document no canvia."
 
 #: app/ui/main_window.py
 msgid "Elige en la barra qué campo poner y haz clic donde va. Con «Seleccionar», un clic elige un campo para moverlo o cambiarlo."
@@ -5018,9 +5153,17 @@ msgstr "Començar un document buit, amb un full llis, de ratlles o quadriculat"
 msgid "Empieza en una página y acaba en la siguiente."
 msgstr "Comença en una pàgina i acaba a la següent."
 
+#: app/ui/page_marks_dialog.py
+msgid "Empieza en:"
+msgstr "Comença en:"
+
 #: app/ui/print_dialog.py
 msgid "En &blanco y negro"
 msgstr "En &blanc i negre"
+
+#: app/ui/page_marks_dialog.py
+msgid "En &varios documentos…"
+msgstr "En &diversos documents…"
 
 #: app/ui/print_dialog.py
 msgid "En 1 hoja de papel."
@@ -5049,6 +5192,10 @@ msgstr "En dia&gonal"
 #: app/ui/page_marks_dialog.py
 msgid "En el centro"
 msgstr "Al centre"
+
+#: app/ui/page_marks_dialog.py
+msgid "En el centro de la página"
+msgstr "Al centre de la pàgina"
 
 #: app/ui/series_dialog.py
 msgid "En el documento"
@@ -5090,6 +5237,10 @@ msgstr "En aquesta pàgina no hi ha línies ni requadres que es puguin canviar. 
 msgid "En esta página no hay texto que editar. Para escribir algo nuevo, usa «Cuadro de texto»."
 msgstr "En aquesta pàgina no hi ha text per editar. Per escriure una cosa nova, fes servir «Quadre de text»."
 
+#: app/ui/form_data_work.py
+msgid "En este formulario no hay campos para: {0}."
+msgstr "En aquest formulari no hi ha camps per a: {0}."
+
 #: app/ui/help_topics.py
 msgid "En facturas y formularios con sumas, los totales se calculan al rellenar."
 msgstr "En factures i formularis amb sumes, els totals es calculen en emplenar."
@@ -5109,6 +5260,10 @@ msgstr "A la barra, obre «{0}» i tria «{1}»."
 #: app/ui/help_topics.py
 msgid "En la flecha de «Reconocer texto», elige «Volver a reconocer texto»."
 msgstr "A la fletxa de «Reconèixer el text», tria «Tornar a reconèixer el text»."
+
+#: app/ui/help_topics.py
+msgid "En la flecha de «Rellenar campos», elige «Guardar los datos»."
+msgstr "A la fletxa d'«Emplenar camps», tria «Desar les dades»."
 
 #: app/ui/help_topics.py
 msgid "En la flecha del botón elige la forma: flecha, línea, recuadro, óvalo, triángulo, rombo, llave, línea de varios tramos, polígono, nube…"
@@ -5174,6 +5329,14 @@ msgstr "En ordre &invers"
 msgid "En Organizar, abre el menú de «Editar texto» y elige «Editar líneas y recuadros»."
 msgstr "A Organitzar, obre el menú d'«Editar el text» i tria «Editar línies i requadres»."
 
+#: app/ui/page_marks_dialog.py
+msgid "En qué páginas"
+msgstr "A quines pàgines"
+
+#: app/ui/page_marks_dialog.py
+msgid "En toda la página (papel con membrete)"
+msgstr "A tota la pàgina (paper amb capçalera)"
+
 #: app/ui/form_bar.py
 msgid "En todo el documento"
 msgstr "A tot el document"
@@ -5227,6 +5390,10 @@ msgid "En una foto, lo que no toques se queda tal cual, aunque se haya leído ma
 msgstr "En una foto, el que no toquis es queda tal com està, encara que s'hagi llegit malament alguna paraula. L'escrit a mà no es pot canviar, i si la pàgina està tombada o del revés, gira-la primer."
 
 #: app/ui/help_topics.py
+msgid "En una lista donde se pueden elegir varias opciones, cada clic pone o quita una."
+msgstr "En una llista on es poden triar diverses opcions, cada clic en posa o en treu una."
+
+#: app/ui/help_topics.py
 msgid "En una página escaneada (una foto), haz clic en el texto: tarda unos segundos en leerlo y se cambia igual. Lo nuevo se escribe en la propia foto, con una letra y un tono como los suyos."
 msgstr "En una pàgina escanejada (una foto), fes clic al text: triga uns segons a llegir-lo i es canvia igual. El que és nou s'escriu en la mateixa foto, amb una lletra i un to com els seus."
 
@@ -5237,6 +5404,10 @@ msgstr "En una pàgina escanejada no hi ha text per copiar: primer «Reconèixer
 #: app/ui/help_topics.py
 msgid "En una página escaneada, pasa el rotulador por encima de los renglones: se marcan aunque no haya texto que seleccionar. Con Ctrl, también sobre una imagen dentro de un texto."
 msgstr "En una pàgina escanejada, passa el retolador per sobre dels renglons: es marquen encara que no hi hagi text per seleccionar. Amb Ctrl, també sobre una imatge dins d'un text."
+
+#: app/ui/help_topics.py
+msgid "En una tabla, los nombres van en la primera fila (o en la primera columna) y no importan las mayúsculas ni las tildes. Una celda vacía no borra lo que haya."
+msgstr "En una taula, els noms van a la primera fila (o a la primera columna) i no importen les majúscules ni els accents. Una cel·la buida no esborra el que hi hagi."
 
 #: app/ui/features.py
 msgid "En voz alta"
@@ -5253,6 +5424,10 @@ msgstr "En {0} fulls de paper."
 #: app/ui/help_topics.py
 msgid "En «Barra de herramientas» puedes dejar solo los iconos para ganar sitio."
 msgstr "A «Barra d'eines» pots deixar només les icones per guanyar espai."
+
+#: app/ui/help_topics.py
+msgid "En «Color de fondo» eliges el color del papel. Vale también en las páginas escaneadas."
+msgstr "A «Color de fons» tries el color del paper. També val a les pàgines escanejades."
 
 #: app/ui/help_topics.py
 msgid "En «Descripción» cambia el título, el autor, el asunto o las palabras clave y pulsa «Aplicar»; el archivo cambia al guardar."
@@ -5302,6 +5477,10 @@ msgstr "A «Organitzar», prem «Preparar per enviar». La finestra diu què té
 msgid "En «Páginas» puedes poner todas, la que estás viendo o unas concretas, como «1-5, 8, 12-»."
 msgstr "A «Pàgines» pots posar-hi totes, la que estàs veient o unes de concretes, com «1-5, 8, 12-»."
 
+#: app/ui/help_topics.py
+msgid "En «Rellenar y firmar», en la flecha de «Rellenar campos», elige «Vaciar el formulario» (también está en Editar → Formulario y con el botón derecho sobre un campo)."
+msgstr "A «Emplenar i signar», a la fletxa d'«Emplenar camps», tria «Buidar el formulari» (també és a Editar → Formulari i amb el botó dret sobre un camp)."
+
 #: app/ui/main_window.py
 msgid "En «{0}» has quitado algo hecho con otro programa que es demasiado grande para guardar una copia. Si guardas, Deshacer ya no podrá devolverlo (seguirá en Archivo → Versiones anteriores).\n\nSi no estás seguro, guarda una copia."
 msgstr "A «{0}» has tret una cosa feta amb un altre programa que és massa gran per desar-ne una còpia. Si deses, Desfer ja no la podrà retornar (continuarà a Fitxer → Versions anteriors).\n\nSi no n'estàs segur, desa una còpia."
@@ -5317,6 +5496,10 @@ msgstr "A «{field}» hi va {wanted}. S'ha deixat com estava."
 #: app/ui/scan_dialog.py
 msgid "En&derezar las hojas torcidas"
 msgstr "A&dreçar els fulls torts"
+
+#: app/ui/page_marks_dialog.py
+msgid "encabezado o pie"
+msgstr "capçalera o peu"
 
 #: app/ui/page_marks_dialog.py
 msgid "Encabezado y pie"
@@ -5497,6 +5680,10 @@ msgstr "ES00 0000 0000 0000 0000 0000"
 #: app/ui/password_dialog.py
 msgid "Esa contraseña no es correcta. Prueba otra vez."
 msgstr "Aquesta contrasenya no és correcta. Torna-ho a provar."
+
+#: app/ui/page_marks_dialog.py
+msgid "Esa imagen no se puede leer."
+msgstr "Aquesta imatge no es pot llegir."
 
 #: app/ui/organize_dialogs.py
 msgid "Esa no es la contraseña de autor de este documento."
@@ -5769,6 +5956,10 @@ msgstr "escàner scanner impressora multifunció alimentador doble cara digitali
 msgid "Ese archivo está abierto"
 msgstr "Aquest fitxer està obert"
 
+#: app/ui/form_data_work.py
+msgid "Ese archivo no tiene datos de un formulario."
+msgstr "Aquest fitxer no té dades d'un formulari."
+
 #: app/ui/main_window.py
 msgid "Ese enlace no lleva a una web ni a un correo: por seguridad, no se abre ({0})."
 msgstr "Aquest enllaç no porta a un web ni a un correu: per seguretat, no s'obre ({0})."
@@ -5837,10 +6028,6 @@ msgstr "Cantonades del full a la foto"
 #: app/ui/crop_dialog.py
 msgid "Esta &medida de cada lado (milímetros):"
 msgstr "Aquesta &mida de cada costat (mil·límetres):"
-
-#: app/ui/pdf_view.py
-msgid "Esta lista tiene varias opciones elegidas y este programa aún no sabe cambiarla sin perder alguna. Rellénala con otro lector."
-msgstr "Aquesta llista té diverses opcions triades i aquest programa encara no la sap canviar sense perdre'n alguna. Emplena-la amb un altre lector."
 
 #: app/ui/translate_panel.py
 msgid "Esta página"
@@ -5938,6 +6125,7 @@ msgstr "Aquest document està signat amb certificat: a les còpies les signature
 msgid "Este documento no deja cambiar su descripción."
 msgstr "Aquest document no deixa canviar la seva descripció."
 
+#: app/ui/form_data_work.py
 #: app/ui/main_window.py
 msgid "Este documento no tiene campos de formulario."
 msgstr "Aquest document no té camps de formulari."
@@ -6041,6 +6229,10 @@ msgstr "Aquest programa no canvia aquests formularis perquè continuïn servint 
 #: app/ui/scan_dialog.py
 msgid "Este Windows no tiene el servicio de escáneres (Adquisición de imágenes de Windows, WIA) o está parado."
 msgstr "Aquest Windows no té el servei d'escàners (Adquisició d'imatges del Windows, WIA) o està aturat."
+
+#: app/ui/form_data_work.py
+msgid "Estos se han dejado como estaban:"
+msgstr "Aquests s'han deixat com estaven:"
 
 #: app/ui/unsaved_dialog.py
 msgid "Estos {0} documentos tienen cambios sin guardar:"
@@ -6195,6 +6387,10 @@ msgstr "preferit senyal marcar pàgina"
 #: app/ui/help_topics.py
 msgid "favorito señal marcar página volver artículo clave"
 msgstr "preferit senyal marcar pàgina tornar article clau"
+
+#: app/ui/help_topics.py
+msgid "FDF y XFDF son los archivos de Acrobat para esto: elígelos si te los pide otro programa o una oficina."
+msgstr "FDF i XFDF són els fitxers d'Acrobat per a això: tria'ls si te'ls demana un altre programa o una oficina."
 
 #: app/ui/form_bar.py
 #: app/ui/form_designer.py
@@ -6464,6 +6660,14 @@ msgstr "formulari crear camps afegir posar dissenyar preparar plantilla emplenab
 msgid "formulario rellenar campos casilla solicitud impreso instancia"
 msgstr "formulari emplenar camps casella sol·licitud imprès instància"
 
+#: app/ui/form_data_work.py
+msgid "Formulario vacío. Campos borrados: {0}. Ctrl+Z lo deshace."
+msgstr "Formulari buit. Camps esborrats: {0}. Ctrl+Z ho desfà."
+
+#: app/ui/form_data_work.py
+msgid "Formulario vacío. Campos borrados: {0}; de ellos, con el valor que trae el propio formulario: {1}. Ctrl+Z lo deshace."
+msgstr "Formulari buit. Camps esborrats: {0}; d'aquests, amb el valor que porta el mateix formulari: {1}. Ctrl+Z ho desfà."
+
 #: app/ui/properties_dialog.py
 msgid "Formulario:"
 msgstr "Formulari:"
@@ -6622,6 +6826,7 @@ msgstr "Gran"
 msgid "Gris"
 msgstr "Gris"
 
+#: app/ui/page_marks_dialog.py
 #: app/ui/shape_tool.py
 msgid "Gris claro"
 msgstr "Gris clar"
@@ -6729,6 +6934,11 @@ msgstr "Desar-los &tots…"
 #: app/ui/note_panel.py
 msgid "Guardar (Ctrl+Intro)"
 msgstr "Desar (Ctrl+Retorn)"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Guardar aparte lo que hay escrito en el formulario: en Excel, CSV, FDF o XFDF"
+msgstr "Desar a part el que hi ha escrit al formulari: en Excel, CSV, FDF o XFDF"
 
 #: app/ui/main_window.py
 msgid "Guardar aquí de todos modos"
@@ -6879,6 +7089,15 @@ msgstr "Desar els fitxers triats a l'ordinador"
 #: app/ui/help_topics.py
 msgid "Guardar los cambios en el mismo archivo (Ctrl+S)"
 msgstr "Desar els canvis al mateix fitxer (Ctrl+S)"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Guardar los datos"
+msgstr "Desar les dades"
+
+#: app/ui/form_data_work.py
+msgid "Guardar los datos del formulario"
+msgstr "Desar les dades del formulari"
 
 #: app/ui/everyday.py
 msgid "guardar pdf; guardar cambios"
@@ -7256,6 +7475,10 @@ msgstr "Imatge posada: arrossega-la al seu lloc i estira d'una cantonada per can
 msgid "Imagen sustituida. Deshacer (Ctrl+Z) la deja como estaba."
 msgstr "Imatge substituïda. Desfer (Ctrl+Z) la deixa com estava."
 
+#: app/ui/page_marks_dialog.py
+msgid "Imagen:"
+msgstr "Imatge:"
+
 #: app/ui/main_window.py
 msgid "Impresión cancelada."
 msgstr "Impressió cancel·lada."
@@ -7296,6 +7519,7 @@ msgstr "imprimir pdf; imprimir fullet; imprimir a doble cara; imprimir per les d
 msgid "Imprimir:"
 msgstr "Imprimir:"
 
+#: app/ui/page_marks_dialog.py
 #: app/ui/signature_dialog.py
 #: app/ui/stamp_dialogs.py
 msgid "Imágenes (*.png *.jpg *.jpeg *.bmp *.gif *.tif *.tiff *.webp)"
@@ -7509,6 +7733,10 @@ msgstr "Al costat de cada original"
 msgid "Justificar"
 msgstr "Justificar"
 
+#: app/ui/page_marks_dialog.py
+msgid "L&etra:"
+msgstr "Ll&etra:"
+
 #: app/ui/help_topics.py
 msgid "La abren Adobe, Edge, Chrome y cualquier lector, y después se puede firmar con certificado."
 msgstr "L'obren l'Adobe, l'Edge, el Chrome i qualsevol lector, i després es pot signar amb certificat."
@@ -7590,6 +7818,10 @@ msgid "La flecha del botón elige el tipo de letra, el tamaño y el color."
 msgstr "La fletxa del botó tria el tipus de lletra, la mida i el color."
 
 #: app/ui/help_topics.py
+msgid "La flecha del botón vacía el formulario, guarda aparte sus datos o trae los de un archivo. También sale con el botón derecho sobre un campo."
+msgstr "La fletxa del botó buida el formulari, en desa les dades a part o porta les d'un fitxer. També surt amb el botó dret sobre un camp."
+
+#: app/ui/help_topics.py
 msgid "La flecha elige en blanco, de rayas o cuadriculada."
 msgstr "La fletxa tria en blanc, de ratlles o quadriculat."
 
@@ -7625,6 +7857,10 @@ msgstr "La goma del llapis, o el seu botó, esborren."
 msgid "La imagen sale en la página que ves: arrástrala a su sitio y tira de una esquina para cambiar el tamaño."
 msgstr "La imatge surt a la pàgina que veus: arrossega-la al seu lloc i estira d'una cantonada per canviar la mida."
 
+#: app/ui/page_marks_dialog.py
+msgid "la imagen «{0}»"
+msgstr "la imatge «{0}»"
+
 #: app/ui/main_window.py
 msgid "La impresora «{0}» no responde. Comprueba que está encendida."
 msgstr "La impressora «{0}» no respon. Comprova que està engegada."
@@ -7633,6 +7869,14 @@ msgstr "La impressora «{0}» no respon. Comprova que està engegada."
 msgid "La línea de varios tramos y el polígono se dibujan con un clic en cada esquina y doble clic en la última. La nube, igual o arrastrando para rodear una zona."
 msgstr "La línia de diversos trams i el polígon es dibuixen amb un clic a cada cantonada i doble clic a l'última. El núvol, igual o arrossegant per envoltar una zona."
 
+#: app/ui/page_marks_dialog.py
+msgid "la marca de agua «{0}»"
+msgstr "la marca d'aigua «{0}»"
+
+#: app/ui/help_topics.py
+msgid "La misma tabla, con una fila más por cada persona, sirve para «Rellenar en serie»."
+msgstr "La mateixa taula, amb una fila més per cada persona, serveix per a «Emplenar en sèrie»."
+
 #: app/ui/help_topics.py
 msgid "La pestaña lleva el nombre del original («Informe.doc», «Informe.docx»), para distinguirlos aunque se llamen igual."
 msgstr "La pestanya porta el nom de l'original («Informe.doc», «Informe.docx»), per distingir-los encara que es diguin igual."
@@ -7640,10 +7884,6 @@ msgstr "La pestanya porta el nom de l'original («Informe.doc», «Informe.docx�
 #: app/ui/help_topics.py
 msgid "La primera fila de la barra cambia el tipo de letra, el tamaño, la negrita, la cursiva, el subrayado, el tachado, la separación entre letras y el color: de lo que tengas seleccionado o, si no hay nada, de todo el párrafo."
 msgstr "La primera fila de la barra canvia el tipus de lletra, la mida, la negreta, la cursiva, el subratllat, el ratllat, la separació entre lletres i el color: del que tinguis seleccionat o, si no hi ha res, de tot el paràgraf."
-
-#: app/ui/page_marks_dialog.py
-msgid "La primera lleva el &número:"
-msgstr "La primera porta el &número:"
 
 #: app/ui/help_topics.py
 msgid "La primera vez con cada idioma, pulsa «Descargar»: se descarga una sola vez y después se traduce sin internet."
@@ -7727,6 +7967,14 @@ msgstr "La taula és buida."
 msgid "La tabla solo tiene una fila. La primera fila son los nombres de las columnas; los datos van debajo, una fila por documento."
 msgstr "La taula només té una fila. La primera fila són els noms de les columnes; les dades van a sota, una fila per document."
 
+#: app/ui/form_data_work.py
+msgid "La tabla solo tiene una fila. La primera fila son los nombres de los campos; los datos van debajo."
+msgstr "La taula només té una fila. La primera fila són els noms dels camps; les dades van a sota."
+
+#: app/ui/form_data_work.py
+msgid "La tabla tiene {0} filas. Elige cuál va en este formulario.\n(Para hacer un PDF por cada fila está «Rellenar en serie».)"
+msgstr "La taula té {0} files. Tria quina va en aquest formulari.\n(Per fer un PDF per cada fila hi ha «Emplenar en sèrie».)"
+
 #: app/ui/main_window.py
 msgid "La tarjeta está bloqueada por demasiados PIN equivocados. El DNIe se desbloquea en los puntos de actualización de las comisarías."
 msgstr "La targeta està bloquejada per massa PIN equivocats. El DNIe es desbloqueja als punts d'actualització de les comissaries."
@@ -7786,6 +8034,10 @@ msgstr "Les caselles es marquen amb un clic; els desplegables mostren les seves 
 #: app/ui/help_topics.py
 msgid "Las columnas se leen una detrás de otra, y no salen las cabeceras, los pies ni los números de página."
 msgstr "Les columnes es llegeixen una darrere l'altra, i no surten les capçaleres, els peus ni els números de pàgina."
+
+#: app/ui/form_data_work.py
+msgid "Las contraseñas no se guardan."
+msgstr "Les contrasenyes no es desen."
 
 #: app/ui/organize_dialogs.py
 msgid "Las de &detrás van de la última a la primera (diste la vuelta al montón)"
@@ -8110,6 +8362,7 @@ msgstr "llibre obert doble pantalla ampla"
 msgid "libro de Excel"
 msgstr "llibre d'Excel"
 
+#: app/ui/form_data_work.py
 #: app/ui/main_window.py
 msgid "Libro de Excel (*.xlsx)"
 msgstr "Llibre d’Excel (*.xlsx)"
@@ -8316,6 +8569,10 @@ msgid "Los cambios descartados se conservan {0}."
 msgstr "Els canvis descartats es conserven {0}."
 
 #: app/ui/help_topics.py
+msgid "Los campos de contraseña no se guardan nunca en el archivo."
+msgstr "Els camps de contrasenya no es desen mai al fitxer."
+
+#: app/ui/help_topics.py
 msgid "Los campos de formulario y lo escrito en ellos, el índice del documento y sus propios enlaces se quedan siempre. Tus firmas a mano y sellos se quedan, salvo que marques quitarlos."
 msgstr "Els camps de formulari i el que s'hi ha escrit, l'índex del document i els seus enllaços propis es queden sempre. Les teves signatures a mà i segells es queden, tret que marquis treure'ls."
 
@@ -8334,6 +8591,10 @@ msgstr "Els camps que poso jo porten &vora"
 #: app/ui/help_topics.py
 msgid "Los campos que se calculan solos no se tiñen de azul y no se pueden escribir: cambian cuando cambias los campos de los que salen."
 msgstr "Els camps que es calculen sols no es tenyeixen de blau i no s'hi pot escriure: canvien quan canvies els camps d'on surten."
+
+#: app/ui/help_topics.py
+msgid "Los campos que se llaman igual se rellenan de una vez; Deshacer lo quita. Si algún dato no se puede poner, te dice cuál y por qué."
+msgstr "Els camps que es diuen igual s'emplenen d'un sol cop; Desfer ho treu. Si alguna dada no es pot posar, et diu quina i per què."
 
 #: app/ui/help_topics.py
 msgid "Los campos que ya tienen algo no se tocan."
@@ -8383,6 +8644,10 @@ msgstr "Els imports, percentatges i dates surten com a números i dates d’Exce
 msgid "Los márgenes &blancos (hasta lo impreso)"
 msgstr "Els marges &blancs (fins al que està imprès)"
 
+#: app/ui/form_data_work.py
+msgid "Los nombres de «{0}» no coinciden con los campos de este documento. En una tabla, la primera fila lleva los nombres de los campos: «Guardar los datos» hace una con todos los de este formulario."
+msgstr "Els noms de «{0}» no coincideixen amb els camps d'aquest document. En una taula, la primera fila porta els noms dels camps: «Desar les dades» en fa una amb tots els d'aquest formulari."
+
 #: app/ui/help_topics.py
 msgid "Los nombres y las direcciones no se encuentran solos: repasa el documento antes de enviarlo."
 msgstr "Els noms i les adreces no es troben sols: repassa el document abans d'enviar-lo."
@@ -8408,8 +8673,8 @@ msgid "Los totales y los importes de las facturas se calculan y se ponen con su 
 msgstr "Els totals i els imports de les factures es calculen i es posen amb el seu format, com en emplenar a mà."
 
 #: app/ui/help_topics.py
-msgid "lote masivo muchos carpeta entera todos comprimir convertir reconocer ocr word excel powerpoint imagenes texto"
-msgstr "lot massiu molts carpeta sencera tots comprimir convertir reconèixer ocr word excel powerpoint imatges text"
+msgid "lote masivo muchos carpeta entera todos comprimir convertir reconocer ocr word excel powerpoint imagenes texto numerar expediente marca de agua"
+msgstr "lot massiu molts carpeta sencera tots comprimir convertir reconèixer ocr word excel powerpoint imatges text numerar expedient marca d'aigua"
 
 #: app/ui/help_topics.py
 msgid "lote muchos a la vez"
@@ -8614,6 +8879,10 @@ msgstr "Posa un full de ratlles o quadriculat entre pàgines per fer esquemes."
 msgid "meter colocar pantallazo fotografía escudo plano mapa portapapeles"
 msgstr "ficar col·locar captura fotografia escut plànol mapa porta-retalls"
 
+#: app/ui/everyday.py
+msgid "meter datos en el formulario; importar datos; rellenar desde un archivo; rellenar con otro formulario; abrir fdf; abrir xfdf; importar fdf; importar xfdf"
+msgstr "posar dades al formulari; importar dades; emplenar des d'un fitxer; emplenar amb un altre formulari; obrir fdf; obrir xfdf; importar fdf; importar xfdf"
+
 #: app/ui/side_panel.py
 msgid "Meter dentro del anterior"
 msgstr "Posar dins de l'anterior"
@@ -8621,6 +8890,15 @@ msgstr "Posar dins de l'anterior"
 #: app/ui/attachments_dialog.py
 msgid "Meter dentro del PDF archivos del ordenador"
 msgstr "Posar dins del PDF fitxers de l'ordinador"
+
+#: app/ui/help_topics.py
+msgid "meter importar cargar datos formulario excel csv fdf xfdf rellenar otro pdf"
+msgstr "posar importar carregar dades formulari excel csv fdf xfdf emplenar altre pdf"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "meter importar cargar poner datos campos formulario excel csv fdf xfdf pdf relleno"
+msgstr "posar importar carregar dades camps formulari excel csv fdf xfdf pdf emplenat"
 
 #: app/ui/my_data_dialog.py
 msgid "Mi empresa"
@@ -8959,6 +9237,14 @@ msgstr "Negre"
 msgid "NIF de empresas (CIF)"
 msgstr "NIF d'empreses (CIF)"
 
+#: app/ui/page_marks_dialog.py
+msgid "Ninguna"
+msgstr "Cap"
+
+#: app/ui/form_data_work.py
+msgid "Ningún dato es de este formulario"
+msgstr "Cap dada és d'aquest formulari"
+
 #: app/ui/scan_dialog.py
 msgid "Ningún escáner"
 msgstr "Cap escàner"
@@ -9168,6 +9454,10 @@ msgid "No lee cabeceras, pies ni números de página, y en las páginas con colu
 msgstr "No llegeix capçaleres, peus ni números de pàgina, i a les pàgines amb columnes llegeix una columna i després l'altra."
 
 #: app/ui/many_files_dialog.py
+msgid "no llega a la página en la que empieza: la copia va sin nada puesto."
+msgstr "no arriba a la pàgina en què comença: la còpia va sense res posat."
+
+#: app/ui/many_files_dialog.py
 msgid "no lleva ninguna imagen."
 msgstr "no porta cap imatge."
 
@@ -9186,6 +9476,10 @@ msgstr "No perds el que estaves fent."
 #: app/ui/ocr_banner.py
 msgid "No preguntar más en este documento"
 msgstr "No tornar a preguntar en aquest document"
+
+#: app/ui/form_data_work.py
+msgid "No queda sitio en el disco para guardar «{0}»."
+msgstr "No queda espai al disc per desar «{0}»."
 
 #: app/ui/main_window.py
 msgid "No queda sitio en el disco para guardar «{0}». Libera espacio o guárdalo en otro sitio con «Guardar como»."
@@ -9335,6 +9629,10 @@ msgstr "No s'ha pogut fer el canvi: aquí no hi ha text per marcar."
 msgid "no se ha podido hacer: está dañado o no es un documento."
 msgstr "no s'ha pogut fer: està malmès o no és un document."
 
+#: app/ui/form_data_work.py
+msgid "No se ha podido leer el archivo: está dañado, tiene contraseña o no es de los que se pueden usar (Excel, CSV, FDF, XFDF o un PDF con el formulario relleno)."
+msgstr "No s'ha pogut llegir el fitxer: està malmès, té contrasenya o no és dels que es poden fer servir (Excel, CSV, FDF, XFDF o un PDF amb el formulari emplenat)."
+
 #: app/ui/main_window.py
 msgid "No se ha podido leer esa imagen."
 msgstr "No s'ha pogut llegir aquesta imatge."
@@ -9379,6 +9677,10 @@ msgstr "No s'ha pogut fer servir el certificat. No s'ha tocat cap document."
 msgid "No se ha podido. Comprueba que puedes escribir en tu carpeta personal."
 msgstr "No s'ha pogut. Comprova que pots escriure a la teva carpeta personal."
 
+#: app/ui/form_data_work.py
+msgid "No se ha puesto ningún dato."
+msgstr "No s'ha posat cap dada."
+
 #: app/ui/prepare_dialog.py
 msgid "No se ha visto ninguno, pero se revisa igual al preparar."
 msgstr "No se n'ha vist cap, però es revisa igualment en preparar."
@@ -9407,6 +9709,10 @@ msgstr "No s'han trobat {0} dels documents de l'última vegada."
 msgid "No se han podido copiar las páginas."
 msgstr "No s'han pogut copiar les pàgines."
 
+#: app/ui/form_data_work.py
+msgid "No se han podido guardar los datos"
+msgstr "No s'han pogut desar les dades"
+
 #: app/ui/main_window.py
 msgid "No se han podido leer las firmas"
 msgstr "No s'han pogut llegir les signatures"
@@ -9422,6 +9728,10 @@ msgstr "No s'han pogut llegir: {0}."
 #: app/ui/main_window.py
 msgid "No se han podido mirar las páginas."
 msgstr "No s'han pogut mirar les pàgines."
+
+#: app/ui/form_data_work.py
+msgid "No se han podido traer los datos"
+msgstr "No s'han pogut portar les dades"
 
 #: app/ui/help_topics.py
 msgid "No se pierde nada: «Rehacer» los devuelve uno a uno."
@@ -9510,6 +9820,10 @@ msgstr "No es poden substituir totes les pàgines: per a això, obre l'altre doc
 #: app/ui/translate_panel.py
 msgid "No se reconoce el idioma del texto. Elígelo en «De»."
 msgstr "No es reconeix l'idioma del text. Tria'l a «De»."
+
+#: app/ui/help_topics.py
+msgid "No se tocan los campos que el formulario no deja cambiar ni lo escrito encima con «Escribir»."
+msgstr "No es toquen els camps que el formulari no deixa canviar ni el que s'ha escrit a sobre amb «Escriure»."
 
 #: app/ui/signature_dialog.py
 msgid "No se ve ninguna firma en esa imagen. Prueba con una foto de la firma en tinta oscura sobre papel blanco."
@@ -9679,23 +9993,27 @@ msgstr "Segell nou amb imatge (segell d'empresa, logotip)…"
 msgid "Nuevo sello…"
 msgstr "Segell nou…"
 
-#: app/ui/features.py
-#: app/ui/help_topics.py
-msgid "Numerar las páginas, poner encabezado y pie, o una marca de agua como «COPIA»"
-msgstr "Numerar les pàgines, posar capçalera i peu, o una marca d'aigua com «CÒPIA»"
-
-#: app/ui/help_topics.py
-msgid "numerar numero pagina paginar encabezado pie cabecera marca de agua copia borrador confidencial original anulado fondo diagonal"
-msgstr "numerar numero pagina paginar capcalera peu marca d'aigua copia esborrany confidencial original anul·lat fons diagonal"
+#: app/ui/many_files_dialog.py
+msgid "Numerar las páginas o poner una marca de agua"
+msgstr "Numerar les pàgines o posar una marca d'aigua"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "numerar número de página paginar encabezado pie de página cabecera marca de agua copia borrador confidencial original anulado sello fondo"
-msgstr "numerar número de pàgina paginar capçalera peu de pàgina marca d'aigua còpia esborrany confidencial original anul·lat segell fons"
+msgid "Numerar las páginas, poner encabezado y pie, una marca de agua como «COPIA» o tu logotipo, o un color de fondo"
+msgstr "Numerar les pàgines, posar capçalera i peu, una marca d'aigua com «CÒPIA» o el teu logotip, o un color de fons"
+
+#: app/ui/help_topics.py
+msgid "numerar numero pagina paginar encabezado pie cabecera marca de agua copia borrador confidencial original anulado fondo diagonal logotipo logo imagen membrete color papel expediente foliar folios cifras ceros bates"
+msgstr "numerar numero pagina paginar capcalera peu marca d'aigua copia esborrany confidencial original anul·lat fons diagonal logotip logo imatge membret color paper expedient foliar folis xifres zeros bates"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "numerar número de página paginar encabezado pie de página cabecera marca de agua copia borrador confidencial original anulado sello fondo logotipo imagen membrete color expediente foliar"
+msgstr "numerar número de pàgina paginar capçalera peu de pàgina marca d'aigua còpia esborrany confidencial original anul·lat segell fons logotip imatge membret color expedient foliar"
 
 #: app/ui/everyday.py
-msgid "numerar páginas; poner número de página; poner encabezado; poner pie de página; poner marca de agua; quitar marca de agua"
-msgstr "numerar pàgines; posar número de pàgina; posar capçalera; posar peu de pàgina; posar marca d'aigua; treure marca d'aigua"
+msgid "numerar páginas; poner número de página; poner encabezado; poner pie de página; poner marca de agua; quitar marca de agua; poner mi logo en todas las páginas; papel con membrete; cambiar el color del fondo; foliar un expediente; numerar varios documentos seguidos"
+msgstr "numerar pàgines; posar número de pàgina; posar capçalera; posar peu de pàgina; posar marca d'aigua; treure marca d'aigua; posar el meu logotip a totes les pàgines; paper amb membret; canviar el color del fons; foliar un expedient; numerar diversos documents seguits"
 
 #: app/ui/help_topics.py
 msgid "Nunca se actualiza sin que lo pidas."
@@ -9746,6 +10064,10 @@ msgid "Números"
 msgstr "Números"
 
 #: app/ui/page_marks_dialog.py
+msgid "números («{0}»)"
+msgstr "números («{0}»)"
+
+#: app/ui/page_marks_dialog.py
 msgid "Números de página"
 msgstr "Números de pàgina"
 
@@ -9753,10 +10075,18 @@ msgstr "Números de pàgina"
 msgid "Números de página y marca de agua"
 msgstr "Números de pàgina i marca d'aigua"
 
+#: app/ui/page_marks_dialog.py
+msgid "números seguidos desde «{0}»"
+msgstr "números seguits des de «{0}»"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Números y marca de agua"
 msgstr "Números i marca d'aigua"
+
+#: app/ui/page_marks_dialog.py
+msgid "Números y textos"
+msgstr "Números i textos"
 
 #: app/ui/main_window.py
 msgid "o arrastra un PDF hasta esta ventana"
@@ -9928,6 +10258,10 @@ msgstr "Un altre fitxer…"
 msgid "Otro color"
 msgstr "Un altre color"
 
+#: app/ui/color_box.py
+msgid "Otro color…"
+msgstr "Un altre color…"
+
 #: app/ui/scan_dialog.py
 msgid "Otro programa está usando el escáner. Ciérralo y vuelve a probar."
 msgstr "Un altre programa està fent servir l'escàner. Tanca'l i torna-ho a provar."
@@ -9943,6 +10277,10 @@ msgstr "un altre programa ha canviat el fitxer"
 #: app/ui/main_window.py
 msgid "Otro programa tiene abierto «{0}» (o se está sincronizando con la nube). Ciérralo en el otro programa y vuelve a guardar."
 msgstr "Un altre programa té obert «{0}» (o s'està sincronitzant amb el núvol). Tanca'l a l'altre programa i torna a desar."
+
+#: app/ui/form_data_work.py
+msgid "Otro programa tiene abierto «{0}». Ciérralo y vuelve a probar."
+msgstr "Un altre programa té obert «{0}». Tanca'l i torna-ho a provar."
 
 #: app/ui/data_panel.py
 msgid "Otro texto que tapar"
@@ -10126,6 +10464,18 @@ msgstr "Per a més fulls: Anotar → Més → «Inserir un full»."
 #: app/ui/help_topics.py
 msgid "Para no numerar la portada, elige «Desde la 2» y que la primera lleve el número 1."
 msgstr "Per no numerar la portada, tria «Des de la 2» i que la primera porti el número 1."
+
+#: app/ui/help_topics.py
+msgid "Para no perder los datos, usa antes «Guardar los datos»."
+msgstr "Per no perdre les dades, fes servir abans «Desar les dades»."
+
+#: app/ui/help_topics.py
+msgid "Para numerar un expediente, elige «Con un texto delante o detrás» y cuántas cifras: sale «EXP-000001». Con «En varios documentos…» la numeración sigue de uno a otro."
+msgstr "Per numerar un expedient, tria «Amb un text davant o darrere» i quantes xifres: surt «EXP-000001». Amb «En diversos documents…» la numeració continua d'un a l'altre."
+
+#: app/ui/help_topics.py
+msgid "Para numerar un expediente, pon los documentos en orden: el segundo sigue donde acaba el primero. Al terminar te dice qué páginas tiene cada uno."
+msgstr "Per numerar un expedient, posa els documents en ordre: el segon continua on acaba el primer. En acabar et diu quines pàgines té cadascun."
 
 #: app/ui/help_topics.py
 msgid "Para ordenarlos, arrástralos. Si sueltas uno encima de otro, queda dentro de él."
@@ -10632,6 +10982,10 @@ msgid "Poner un campo en cada línea, recuadro o casilla vacía del documento"
 msgstr "Posar un camp a cada línia, requadre o casella buida del document"
 
 #: app/ui/page_marks_dialog.py
+msgid "Poner un color de &fondo en las páginas"
+msgstr "Posar un color de &fons a les pàgines"
+
+#: app/ui/page_marks_dialog.py
 msgid "Poner una &marca de agua"
 msgstr "Posar una &marca d'aigua"
 
@@ -10667,6 +11021,10 @@ msgstr "Posar nom a aquest color…"
 #: app/ui/pdf_view.py
 msgid "Ponerle una flecha"
 msgstr "Posar-hi una fletxa"
+
+#: app/ui/page_marks_dialog.py
+msgid "Ponerlo en muchos archivos a la vez, con la numeración seguida de uno a otro si quieres (por ejemplo, un expediente)."
+msgstr "Posar-ho en molts fitxers alhora, amb la numeració seguida de l'un a l'altre si vols (per exemple, un expedient)."
 
 #: app/ui/data_panel.py
 msgid "Por comprobar"
@@ -11432,10 +11790,6 @@ msgstr "Pàgines substituïdes. Desfer (Ctrl+Z) retorna les d'abans."
 msgid "páginas vista"
 msgstr "pàgines vista"
 
-#: app/ui/page_marks_dialog.py
-msgid "Páginas y letra"
-msgstr "Pàgines i lletra"
-
 #: app/ui/main_window.py
 msgid "Páginas {0}"
 msgstr "Pàgines {0}"
@@ -11535,8 +11889,8 @@ msgid "Quita la marca de lo que no quieras tapar: uno, un tipo entero o todos lo
 msgstr "Treu la marca del que no vulguis tapar: un, un tipus sencer o tots els llocs on surt la mateixa dada."
 
 #: app/ui/page_marks_dialog.py
-msgid "Quita los números, el encabezado, el pie y la marca de agua puestos con este programa."
-msgstr "Treu els números, la capçalera, el peu i la marca d'aigua posats amb aquest programa."
+msgid "Quita los números, el encabezado, el pie, la marca de agua y el color de fondo puestos con este programa."
+msgstr "Treu els números, la capçalera, el peu, la marca d'aigua i el color de fons posats amb aquest programa."
 
 #: app/ui/main_window.py
 msgid "Quitadas las páginas en blanco ({0}). Deshacer (Ctrl+Z) las devuelve."
@@ -11621,6 +11975,10 @@ msgstr "Treure el fons (el paper)"
 #: app/ui/stamp_dialogs.py
 msgid "Quitar el fondo blanco"
 msgstr "Treure el fons blanc"
+
+#: app/ui/page_marks_dialog.py
+msgid "Quitar el fondo blanco de la imagen"
+msgstr "Treure el fons blanc de la imatge"
 
 #: app/ui/paragraph_editor.py
 msgid "Quitar el párrafo de la página"
@@ -11768,6 +12126,15 @@ msgstr "Què faig"
 #: app/ui/everyday.py
 msgid "qué letra usa; qué fuente usa; cuántas páginas tiene; cuánto ocupa; quién lo hizo; cambiar autor; cambiar título"
 msgstr "quina lletra fa servir; quina font fa servir; quantes pàgines té; quant ocupa; qui l'ha fet; canviar autor; canviar títol"
+
+#: app/ui/many_files_dialog.py
+msgid "Qué números tiene cada documento, para pegarlo en un índice."
+msgstr "Quins números té cada document, per enganxar-ho en un índex."
+
+#: app/ui/many_files_dialog.py
+#: app/ui/page_marks_dialog.py
+msgid "Qué poner:"
+msgstr "Què cal posar:"
 
 #: app/ui/command_palette.py
 msgid "Qué quieres hacer"
@@ -12020,6 +12387,11 @@ msgstr "Emplenar camps"
 msgid "Rellenar con «{0}» ({1} campos)"
 msgstr "Emplenar amb «{0}» ({1} camps)"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Rellenar el formulario con los datos de un archivo: Excel, CSV, FDF, XFDF u otro PDF"
+msgstr "Emplenar el formulari amb les dades d'un fitxer: Excel, CSV, FDF, XFDF o un altre PDF"
+
 #: app/ui/main_window.py
 msgid "Rellenar el formulario con mis datos ({0} campos)"
 msgstr "Emplenar el formulari amb les meves dades ({0} camps)"
@@ -12202,6 +12574,10 @@ msgstr "Rombe"
 msgid "Rosa"
 msgstr "Rosa"
 
+#: app/ui/page_marks_dialog.py
+msgid "Rosa claro"
+msgstr "Rosa clar"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Rotar"
@@ -12220,6 +12596,10 @@ msgstr "Retolador desat."
 msgid "rubricar rúbrica"
 msgstr "rubricar rúbrica"
 
+#: app/ui/many_files_dialog.py
+msgid "S&ubir"
+msgstr "P&ujar"
+
 #: app/ui/help_topics.py
 msgid "sacar copiar páginas"
 msgstr "treure copiar pàgines"
@@ -12229,6 +12609,10 @@ msgstr "treure copiar pàgines"
 msgid "sacar copiar separar páginas nuevo"
 msgstr "treure copiar separar pàgines nou"
 
+#: app/ui/everyday.py
+msgid "sacar datos del formulario; exportar datos; pasar formulario a excel; guardar lo rellenado; copiar datos de un formulario; exportar fdf"
+msgstr "treure dades del formulari; exportar dades; passar formulari a excel; desar el que s'ha emplenat; copiar dades d'un formulari; exportar fdf"
+
 #: app/ui/attachments_dialog.py
 msgid "Sacar del PDF los archivos elegidos (Supr). Deshacer los devuelve."
 msgstr "Treure del PDF els fitxers triats (Supr). Desfer els retorna."
@@ -12237,6 +12621,15 @@ msgstr "Treure del PDF els fitxers triats (Supr). Desfer els retorna."
 #: app/ui/help_topics.py
 msgid "Sacar en PDF o en Word todo lo subrayado y anotado, página a página"
 msgstr "Treure en PDF o en Word tot el que està subratllat i anotat, pàgina a pàgina"
+
+#: app/ui/help_topics.py
+msgid "sacar exportar datos formulario excel csv fdf xfdf tabla copiar"
+msgstr "treure exportar dades formulari excel csv fdf xfdf taula copiar"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "sacar exportar extraer datos campos formulario excel csv fdf xfdf tabla"
+msgstr "treure exportar extreure dades camps formulari excel csv fdf xfdf taula"
 
 #: app/ui/everyday.py
 msgid "sacar fotos de un pdf; sacar las fotos; extraer imágenes; guardar una foto del pdf; guardar las imágenes; copiar una foto del pdf; recuperar fotos"
@@ -12533,6 +12926,10 @@ msgstr "Es mou i es canvia de mida com qualsevol dibuix."
 msgid "Se mueve y se cambia de tamaño como tu firma. «Tamaño» elige lo grande que sale."
 msgstr "Es mou i es canvia de mida com la teva signatura. «Mida» tria com de gran surt."
 
+#: app/ui/many_files_dialog.py
+msgid "Se numeran en este orden: arrástralos para cambiarlo."
+msgstr "Es numeren en aquest ordre: arrossega'ls per canviar-lo."
+
 #: app/ui/data_panel.py
 msgid "Se parecen a un dato, pero no pasan la comprobación. Míralos."
 msgstr "S'assemblen a una dada, però no passen la comprovació. Mira-les."
@@ -12544,6 +12941,10 @@ msgstr "S'ha aturat abans d'acabar; els altres no s'han fet."
 #: app/ui/main_window.py
 msgid "Se paró antes de terminar; los demás no se han tocado."
 msgstr "S'ha aturat abans d'acabar; els altres no s'han tocat."
+
+#: app/ui/page_marks_dialog.py
+msgid "Se pone lo mismo en todos los documentos, cada uno en su copia. Se ve igual en cualquier programa, también al imprimir."
+msgstr "Es posa el mateix a tots els documents, cadascun a la seva còpia. Es veu igual en qualsevol programa, també en imprimir."
 
 #: app/ui/field_dialog.py
 msgid "Se puede &escribir otra cosa"
@@ -12892,6 +13293,10 @@ msgid "Si la que elegiste era la nueva, pulsa «Intercambiar»."
 msgstr "Si la que vas triar era la nova, prem «Intercanviar»."
 
 #: app/ui/help_topics.py
+msgid "Si la tabla tiene varias filas, te pregunta cuál. Para un PDF por cada fila está «Rellenar en serie»."
+msgstr "Si la taula té diverses files, et pregunta quina. Per a un PDF per cada fila hi ha «Emplenar en sèrie»."
+
+#: app/ui/help_topics.py
 msgid "Si la tecla ya era de otra función, te lo dice y se la quita."
 msgstr "Si la tecla ja era d'una altra funció, t'ho diu i l'hi treu."
 
@@ -13124,6 +13529,10 @@ msgid "Sirve para cualquier carpeta: apuntes, contratos, facturas, manuales…"
 msgstr "Serveix per a qualsevol carpeta: apunts, contractes, factures, manuals…"
 
 #: app/ui/help_topics.py
+msgid "Sirve para pasar tus datos de un impreso a su versión nueva, o para volver a empezar desde una copia."
+msgstr "Serveix per passar les teves dades d'un imprès a la seva versió nova, o per tornar a començar des d'una còpia."
+
+#: app/ui/help_topics.py
 msgid "Sirve, por ejemplo, para cambiar la última hoja por la misma firmada a mano y escaneada, o un anexo por su versión nueva."
 msgstr "Serveix, per exemple, per canviar l'últim full pel mateix signat a mà i escanejat, o un annex per la seva versió nova."
 
@@ -13232,6 +13641,10 @@ msgstr "Només les parells (2, 4, 6…)"
 msgid "Solo mueve la página"
 msgstr "Només mou la pàgina"
 
+#: app/ui/form_data_work.py
+msgid "Son los datos de un formulario"
+msgstr "Són les dades d'un formulari"
+
 #: app/ui/search_panel.py
 msgid "Son muchos sitios (más de {0}): puede tardar unos minutos, y mientras tanto las páginas no se mueven. ¿Seguir?"
 msgstr "Són molts llocs (més de {0}): pot trigar uns minuts, i mentrestant les pàgines no es mouen. Vols continuar?"
@@ -13334,6 +13747,10 @@ msgstr "Mi&da:"
 msgid "Tab guarda lo escrito y pasa al siguiente; Mayús+Tab, al anterior."
 msgstr "Tab desa el que has escrit i passa al següent; Maj+Tab, a l'anterior."
 
+#: app/ui/form_data_work.py
+msgid "Tabla CSV (*.csv)"
+msgstr "Taula CSV (*.csv)"
+
 #: app/ui/series_dialog.py
 msgid "Tabla «{0}»: {1} filas. Se crea un PDF por fila, con los datos de esa fila; el documento no cambia. Elige qué columna va en cada sitio."
 msgstr "Taula «{0}»: {1} files. Es crea un PDF per fila, amb les dades d'aquella fila; el document no canvia. Tria quina columna va a cada lloc."
@@ -13398,11 +13815,8 @@ msgstr "Mida de la &interfície:"
 msgid "Tamaño de la interfaz"
 msgstr "Mida de la interfície"
 
-#: app/ui/page_marks_dialog.py
-msgid "Tamaño de la l&etra:"
-msgstr "Mida de la l&letra:"
-
 #: app/ui/field_dialog.py
+#: app/ui/page_marks_dialog.py
 #: app/ui/paragraph_editor.py
 msgid "Tamaño de la letra"
 msgstr "Mida de la lletra"
@@ -13497,8 +13911,16 @@ msgid "También funciona en las tablas (la fila crece si hace falta), en las lis
 msgstr "També funciona a les taules (la fila creix si cal), a les llistes i als textos amb fons de color."
 
 #: app/ui/help_topics.py
+msgid "También puede ser una imagen, como tu logotipo: en el centro, en una esquina o en toda la página, como un papel con membrete."
+msgstr "També pot ser una imatge, com el teu logotip: al centre, en una cantonada o a tota la pàgina, com un paper amb capçalera."
+
+#: app/ui/help_topics.py
 msgid "También puedes arrastrar uno o varios PDF a la ventana: cada uno se abre en su pestaña."
 msgstr "També pots arrossegar un o diversos PDF a la finestra: cada un s'obre a la seva pestanya."
+
+#: app/ui/help_topics.py
+msgid "También puedes numerar las páginas de todos o ponerles una marca de agua: con «Elegir…» dices qué poner."
+msgstr "També pots numerar les pàgines de tots o posar-los una marca d'aigua: amb «Triar…» dius què cal posar."
 
 #: app/ui/help_topics.py
 msgid "También puedes pegar una captura de pantalla o una foto copiada (botón derecho → «Pegar aquí»), o arrastrar el archivo hasta la página."
@@ -13693,6 +14115,14 @@ msgstr "Text de la marca d'aigua"
 msgid "Texto del documento"
 msgstr "Text del document"
 
+#: app/ui/page_marks_dialog.py
+msgid "Texto delante del número"
+msgstr "Text davant del número"
+
+#: app/ui/page_marks_dialog.py
+msgid "Texto detrás del número"
+msgstr "Text darrere del número"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "texto escribir encima rellenar escaneado sin campos datos"
@@ -13864,6 +14294,10 @@ msgstr "Tot es fa al teu ordinador: el text no en surt mai. El document no canvi
 msgid "Todos"
 msgstr "Tots"
 
+#: app/ui/help_topics.py
+msgid "Todos los campos quedan en blanco de una vez. Si te equivocas, Deshacer los recupera."
+msgstr "Tots els camps queden en blanc d'un sol cop. Si t'equivoques, Desfer els recupera."
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Todos los documentos de una carpeta: buscar en todos a la vez y cuánto llevas de cada uno"
@@ -13934,6 +14368,12 @@ msgstr "Traduir la pàgina que estàs llegint"
 #: app/ui/everyday.py
 msgid "traducir pdf; traducir al español; traducir del inglés; pasar a otro idioma"
 msgstr "traduir pdf; traduir al català; traduir de l'anglès; passar a un altre idioma"
+
+#: app/ui/features.py
+#: app/ui/form_data_work.py
+#: app/ui/help_topics.py
+msgid "Traer datos"
+msgstr "Portar dades"
 
 #: app/ui/help_topics.py
 msgid "Tras un apagón o un cierre inesperado"
@@ -14008,9 +14448,17 @@ msgstr "Títol:"
 msgid "Un apartado nuevo que lleva a donde estás leyendo; si seleccionas antes un título, lo usa"
 msgstr "Un apartat nou que porta a on estàs llegint; si selecciones abans un títol, el fa servir"
 
+#: app/ui/help_topics.py
+msgid "Un archivo FDF o XFDF también se puede arrastrar sobre el formulario abierto."
+msgstr "Un fitxer FDF o XFDF també es pot arrossegar sobre el formulari obert."
+
 #: app/ui/settings_dialog.py
 msgid "Un botón pequeño para quien quiera ayudar al proyecto. Sigue en Menú → Ayuda aunque lo quites de aquí"
 msgstr "Un botó petit per a qui vulgui ajudar el projecte. Continua a Menú → Ajuda encara que el treguis d'aquí"
+
+#: app/ui/help_topics.py
+msgid "Un campo que el propio formulario trae ya puesto, como el país, vuelve a ese valor."
+msgstr "Un camp que el mateix formulari ja porta posat, com el país, torna a aquest valor."
 
 #: app/ui/main_window.py
 msgid "Un clic en cada esquina y doble clic en la última (Esc: dejarlo)."
@@ -14102,6 +14550,10 @@ msgstr "Una mica separades"
 msgid "un porcentaje, por ejemplo {example}"
 msgstr "un percentatge, per exemple {example}"
 
+#: app/ui/page_marks_dialog.py
+msgid "Un te&xto"
+msgstr "Un te&xt"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Un texto en un recuadro, con una flecha que señala lo que comenta"
@@ -14165,6 +14617,10 @@ msgstr "Un full amb una mica de pols o el gra del paper compta com en blanc; un 
 #: app/ui/main_window.py
 msgid "Una hoja lisa"
 msgstr "Un full llis"
+
+#: app/ui/page_marks_dialog.py
+msgid "Una ima&gen (un logotipo)"
+msgstr "Una imat&ge (un logotip)"
 
 #: app/ui/form_bar.py
 msgid "Una lista a la vista para elegir"
@@ -14289,9 +14745,23 @@ msgstr "Fer servir «{0}»"
 msgid "Va a la página {0}"
 msgstr "Va a la pàgina {0}"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Vaciar el formulario"
+msgstr "Buidar el formulari"
+
 #: app/ui/main_window.py
 msgid "Vaciar esta lista"
 msgstr "Buidar aquesta llista"
+
+#: app/ui/help_topics.py
+msgid "vaciar limpiar borrar formulario campos blanco empezar otra vez"
+msgstr "buidar netejar esborrar formulari camps blanc començar una altra vegada"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "vaciar limpiar borrar quitar reiniciar restablecer campos datos formulario blanco"
+msgstr "buidar netejar esborrar treure reiniciar restablir camps dades formulari blanc"
 
 #: app/ui/help_topics.py
 msgid "vacías escaneo"
@@ -14535,6 +15005,10 @@ msgstr "Veure, obrir i desar els fitxers que van dins del PDF, o afegir-ne d'alt
 msgid "Verde"
 msgstr "Verd"
 
+#: app/ui/page_marks_dialog.py
+msgid "Verde claro"
+msgstr "Verd clar"
+
 #: app/ui/color_menu.py
 msgid "Verde oscuro"
 msgstr "Verd fosc"
@@ -14771,6 +15245,7 @@ msgid "y poner las páginas de «{0}»"
 msgstr "i posar les pàgines de «{0}»"
 
 #: app/ui/attachments_banner.py
+#: app/ui/form_data_work.py
 msgid "y {0} más"
 msgstr "i {0} més"
 
@@ -14882,12 +15357,20 @@ msgid "{0} (con contraseña)"
 msgstr "{0} (amb contrasenya)"
 
 #: app/core/many_files.py
+msgid "{0} (con marca)"
+msgstr "{0} (amb marca)"
+
+#: app/core/many_files.py
 msgid "{0} (con texto)"
 msgstr "{0} (amb text)"
 
 #: app/ui/properties_dialog.py
 msgid "{0} (no todas iguales)"
 msgstr "{0} (no totes iguals)"
+
+#: app/core/many_files.py
+msgid "{0} (numerado)"
+msgstr "{0} (numerat)"
 
 #: app/ui/main_window.py
 msgid "{0} (protegido)"
@@ -14917,6 +15400,10 @@ msgstr "{0} ({1})"
 #: app/ui/main_window.py
 msgid "{0} - copia.pdf"
 msgstr "{0} - còpia.pdf"
+
+#: app/ui/form_data_work.py
+msgid "{0} - datos"
+msgstr "{0} - dades"
 
 #: app/ui/main_window.py
 msgid "{0} - imagen"
@@ -15227,6 +15714,10 @@ msgid "«Guardar solo mientras trabajo» guarda tras un rato sin editar."
 msgstr "«Desar sol mentre treballo» desa després d'una estona sense editar."
 
 #: app/ui/help_topics.py
+msgid "«Libro de Excel» es lo más cómodo: una fila con los nombres de los campos y otra con lo que hay en cada uno. Los ceros de delante de un código postal no se pierden, como pasa al abrir un CSV en Excel."
+msgstr "«Llibre d'Excel» és el més còmode: una fila amb els noms dels camps i una altra amb el que hi ha a cadascun. Els zeros del davant d'un codi postal no es perden, com passa en obrir un CSV a l'Excel."
+
+#: app/ui/help_topics.py
 msgid "«Mis datos» guarda también los de tu empresa (CIF, IBAN, representante)."
 msgstr "«Les meves dades» desa també les de la teva empresa (CIF, IBAN, representant)."
 
@@ -15406,6 +15897,10 @@ msgstr "«{0}» ha tornat a com estava {1}."
 msgid "«{0}» lleva ahora a la página {1}."
 msgstr "«{0}» porta ara a la pàgina {1}."
 
+#: app/ui/form_data_work.py
+msgid "«{0}» lleva solo los datos, no el formulario. Abre antes el PDF del formulario y después este archivo."
+msgstr "«{0}» només porta les dades, no el formulari. Obre abans el PDF del formulari i després aquest fitxer."
+
 #: app/ui/main_window.py
 msgid "«{0}» no es un número o una fecha válida para «{1}»: se ha escrito tal cual."
 msgstr "«{0}» no és un número o una data vàlida per a «{1}»: s'ha escrit tal qual."
@@ -15417,6 +15912,10 @@ msgstr "«{0}» no és una de les opcions de «{1}»: s'ha deixat buit."
 #: app/ui/main_window.py
 msgid "«{0}» no se guarda solo: {1}. Guárdalo tú con Guardar."
 msgstr "«{0}» no es desa sol: {1}. Desa'l tu amb Desar."
+
+#: app/ui/form_data_work.py
+msgid "«{0}» no se puede escribir ahí. Prueba en otra carpeta."
+msgstr "«{0}» no es pot escriure aquí. Prova en una altra carpeta."
 
 #: app/ui/main_window.py
 msgid "«{0}» no se puede leer: está dañado o incompleto, o protegido con contraseña. Quítalo de la lista o arréglalo. No se ha cambiado nada."
@@ -15489,6 +15988,30 @@ msgstr "«{0}» ja no és a l'índex; les seves pàgines hi segueixen. Desfer el
 #: app/ui/keys_tab.py
 msgid "«{0}» ya no tiene tecla."
 msgstr "«{0}» ja no té tecla."
+
+#: app/ui/form_data_work.py
+msgid "«{0}»: el formulario no deja cambiar este campo."
+msgstr "«{0}»: el formulari no deixa canviar aquest camp."
+
+#: app/ui/many_files_dialog.py
+msgid "«{0}»: página {1}"
+msgstr "«{0}»: pàgina {1}"
+
+#: app/ui/many_files_dialog.py
+msgid "«{0}»: páginas {1} a {2}"
+msgstr "«{0}»: pàgines {1} a {2}"
+
+#: app/ui/form_data_work.py
+msgid "«{0}»: «{1}» no cabe en el campo."
+msgstr "«{0}»: «{1}» no cap al camp."
+
+#: app/ui/form_data_work.py
+msgid "«{0}»: «{1}» no es la cantidad o la fecha que pide."
+msgstr "«{0}»: «{1}» no és la quantitat o la data que demana."
+
+#: app/ui/form_data_work.py
+msgid "«{0}»: «{1}» no es una de sus opciones."
+msgstr "«{0}»: «{1}» no és una de les seves opcions."
 
 #: app/ui/pdf_view.py
 msgid "«{field}» se calcula solo con los demás campos."
@@ -15579,12 +16102,20 @@ msgid "¿Sabías que…? {0}"
 msgstr "Sabies que…? {0}"
 
 #: app/ui/help_topics.py
+msgid "¿Sale una versión nueva de un impreso que ya rellenaste? «Traer datos» copia lo que escribiste en el PDF antiguo."
+msgstr "Surt una versió nova d'un imprès que ja vas emplenar? «Portar dades» copia el que vas escriure al PDF antic."
+
+#: app/ui/help_topics.py
 msgid "¿Sobra una línea o el borde de una tabla? «Editar líneas y recuadros» los quita, los mueve o les cambia el color."
 msgstr "Sobra una línia o la vora d'una taula? «Editar línies i requadres» les treu, les mou o els canvia el color."
 
 #: app/ui/help_topics.py
 msgid "¿Un documento escaneado con un dato mal? «Editar texto» también cambia las palabras de una foto, con una letra como la suya."
 msgstr "Un document escanejat amb una dada equivocada? «Editar el text» també canvia les paraules d'una foto, amb una lletra com la seva."
+
+#: app/ui/help_topics.py
+msgid "¿Un expediente con varios PDF? «Números y marca de agua» → «En varios documentos…» sigue la numeración de uno a otro."
+msgstr "Un expedient amb diversos PDF? «Números i marca d'aigua» → «En diversos documents…» continua la numeració de l'un a l'altre."
 
 #: app/ui/help_topics.py
 msgid "¿Un impreso en papel o en PDF sin campos? «Crear formulario» le pone cajas, casillas y listas para que otros lo rellenen en cualquier lector."

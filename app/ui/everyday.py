@@ -212,6 +212,21 @@ REQUESTS = {
     "my_data": QT_TRANSLATE_NOOP(
         "Everyday", "poner mi nombre; poner mi dni; rellenar con mis datos; rellenar solo"
     ),
+    "clear_form": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "borrar lo rellenado; borrar lo escrito en el formulario; empezar de nuevo; "
+        "limpiar formulario; dejar en blanco; formulario en blanco; quitar lo rellenado",
+    ),
+    "export_form": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "sacar datos del formulario; exportar datos; pasar formulario a excel; "
+        "guardar lo rellenado; copiar datos de un formulario; exportar fdf",
+    ),
+    "import_form": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "meter datos en el formulario; importar datos; rellenar desde un archivo; "
+        "rellenar con otro formulario; abrir fdf; abrir xfdf; importar fdf; importar xfdf",
+    ),
     "fill_series": QT_TRANSLATE_NOOP(
         "Everyday", "rellenar muchos pdf; rellenar desde excel; cartas a varios clientes"
     ),
@@ -268,7 +283,9 @@ REQUESTS = {
     "page_marks": QT_TRANSLATE_NOOP(
         "Everyday",
         "numerar páginas; poner número de página; poner encabezado; poner pie de página; "
-        "poner marca de agua; quitar marca de agua",
+        "poner marca de agua; quitar marca de agua; poner mi logo en todas las páginas; "
+        "papel con membrete; cambiar el color del fondo; foliar un expediente; "
+        "numerar varios documentos seguidos",
     ),
     "attachments": QT_TRANSLATE_NOOP(
         "Everyday", "adjuntar archivo; ver adjuntos; meter un archivo dentro; sacar adjunto"
@@ -326,7 +343,7 @@ REQUESTS = {
         "Everyday",
         "comprimir varios pdf; comprimir muchos pdf; convertir varios archivos; "
         "convertir una carpeta; pasar muchos word a pdf; varias fotos a la vez; "
-        "hacer lo mismo con todos; reconocer varios pdf; por lotes",
+        "hacer lo mismo con todos; reconocer varios pdf; por lotes; numerar varios pdf",
     ),
     "to_word": QT_TRANSLATE_NOOP(
         "Everyday",

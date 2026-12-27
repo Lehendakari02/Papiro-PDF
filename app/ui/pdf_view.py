@@ -105,7 +105,17 @@ from app.core.doc_links import DocLink
 from app.core.document import PageSize, PdfDocument
 from app.core.drawing import ARROW, BOX, DRAW, ERASER, INK, OVAL, SHAPE_TOOL, PageDrawing
 from app.core.foreign import OTHER
-from app.core.forms import CHECK, COMBO, RADIO, TEXT, FillField, FillFields, FormField
+from app.core.forms import (
+    CHECK,
+    COMBO,
+    LIST,
+    RADIO,
+    TEXT,
+    FillField,
+    FillFields,
+    FormField,
+    choices_in,
+)
 from app.core.my_data import choice_for
 from app.core.notes import CALLOUT, NOTE, TEXT_BOX, PageNote
 from app.core.outline import OutlineEntry
@@ -509,6 +519,7 @@ class PdfView(QAbstractScrollArea):
     _links_ready = Signal(int, object)
     _fields_ready = Signal(int, object)
     form_found = Signal()  # the document has fields to fill (said once)
+    form_menu_wanted = Signal(object)  # the right button on a field: what can be added
     field_refused = Signal(str)  # a field that cannot be changed: why
     link_change_wanted = Signal(int, object)  # the page it is on, and the link
     doc_link_clicked = Signal(object)  # a link to another document (doc_links.DocLink)
@@ -546,6 +557,8 @@ class PdfView(QAbstractScrollArea):
     _crop_ready = Signal(int, object)
     _blank_ready = Signal(int, object)
     blank_pages_found = Signal(object)  # the blank pages (from 0), or None if not known
+    _form_data_ready = Signal(int, object)
+    form_read = Signal(object)  # every field of the form (``form_data.Answer``)
     _copy_ready = Signal(int, object)
     pages_copied = Signal(object)  # «Copiar páginas»: (PDF bytes, sizes), or None
     cropped = Signal(int)  # «Recortar páginas»: how many pages were cut (0: none could be)
@@ -667,6 +680,7 @@ class PdfView(QAbstractScrollArea):
             on_crop_boxes=self._crop_ready.emit,
             on_blank_pages=self._blank_ready.emit,
             on_page_copy=self._copy_ready.emit,
+            on_form_data=self._form_data_ready.emit,
             on_page_images=self._images_ready.emit,
             on_page_shapes=self._shapes_ready.emit,
             on_form_design=self._design_ready.emit,
@@ -681,6 +695,8 @@ class PdfView(QAbstractScrollArea):
         self._crop_ready.connect(self._crop_came)
         self._blank_ready.connect(self._blank_came)
         self._blank_id = 0
+        self._form_data_ready.connect(self._form_data_came)
+        self._form_data_id = 0
         self._copy_ready.connect(self._copy_came)
         self._images_ready.connect(self._images_came)
         self._picture_ready.connect(self._picture_arrived)
@@ -3580,6 +3596,23 @@ class PdfView(QAbstractScrollArea):
                 self._show_filled(field, value)
         return len(fills) if self._do(FillFields(tuple(fills))) else 0
 
+    def want_form_data(self) -> None:
+        """Ask for every field of the form with what it has now: ``form_read``."""
+        if self._document is None:
+            self.form_read.emit([])
+            return
+        self.finish_writing()  # what is being written in a field counts
+        self._form_data_id = self.service.ask_form_data()
+
+    def _form_data_came(self, ask_id: int, found: object) -> None:
+        if self._document is not None and ask_id == self._form_data_id:
+            self.form_read.emit(found)
+
+    def fill_all(self, order: FillFields) -> bool:
+        """Do a change of many fields (the data of a file, emptying the form)."""
+        self._end_field_editing()
+        return self._do(order)
+
     def _typed(self, field: FormField, text: str, quiet: bool = False) -> str | None:
         """The value to keep for what was written in a field with a format
         (an amount, a date); None, saying why, when it is not one."""
@@ -3628,15 +3661,6 @@ class PdfView(QAbstractScrollArea):
                 self.tr("«{field}» se calcula solo con los demás campos.").format(field=field.title)
             )
             return False
-        if field.several:
-            # The engine can only write one choice: changing it would lose the others.
-            self.field_refused.emit(
-                self.tr(
-                    "Esta lista tiene varias opciones elegidas y este programa aún no sabe "
-                    "cambiarla sin perder alguna. Rellénala con otro lector."
-                )
-            )
-            return False
         if field.kind == CHECK:
             return self.fill(field, "" if field.checked else field.on)
         if field.kind == RADIO:
@@ -3651,12 +3675,18 @@ class PdfView(QAbstractScrollArea):
         """The choices of a list, under the field."""
         menu = QMenu(self)
         menu.setAccessibleName(field.title)
+        taken = choices_in(field.value) if field.several else (field.value,)
         for choice in field.choices:
             action = menu.addAction(choice)
             action.setCheckable(True)
-            action.setChecked(choice == field.value)
-            action.triggered.connect(lambda _checked=False, c=choice: self.fill(field, c))
-        if field.value and field.kind == COMBO:
+            action.setChecked(choice in taken)
+            if field.several:
+                action.triggered.connect(
+                    lambda _checked=False, c=choice: self._choose_another(field, c, near)
+                )
+            else:
+                action.triggered.connect(lambda _checked=False, c=choice: self.fill(field, c))
+        if field.value and field.kind in (COMBO, LIST):
             menu.addSeparator()
             menu.addAction(self.tr("Dejar en blanco")).triggered.connect(
                 lambda _checked=False: self.fill(field, "")
@@ -3664,6 +3694,14 @@ class PdfView(QAbstractScrollArea):
         self.choice_menu = menu
         where = self._field_window_rect(field)
         menu.popup(self.viewport().mapToGlobal(where.bottomLeft() if near is None else near))
+
+    def _choose_another(self, field: FormField, choice: str, near: QPoint | None) -> None:
+        """A list where several can be taken: one more, or one less. The
+        choices come back to go on with (Esc or a click outside ends it)."""
+        taken = set(choices_in(self._field_value(field))) ^ {choice}
+        value = "\n".join(name for name in field.choices if name in taken)
+        if self.fill(field, value) and self.isVisible():
+            self._choose_in(replace(field, value=value), near)
 
     def _field_window_rect(self, field: FormField) -> QRect:
         x0, y0, x1, y1 = self._shown_rect(field.page, field.rect)
@@ -6383,6 +6421,8 @@ class PdfView(QAbstractScrollArea):
                     place.addAction(f"{name}: {value}").triggered.connect(
                         lambda _checked=False, v=value: self.fill(field, v)
                     )
+        if field is not None:
+            self.form_menu_wanted.emit(menu)
             menu.addSeparator()
         note = self.note_under(where)
         if note is not None:

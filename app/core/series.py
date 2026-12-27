@@ -697,64 +697,21 @@ def _annotation(page, xref: int):
 
 
 def _put_fields(doc, fields: dict[str, tuple[Place, str]]) -> list[tuple]:
-    from app.core import form_calc, forms
+    from app.core import form_data, forms
 
     problems: list[tuple] = []
-    widgets: dict[str, list] = {}
-    for page in doc:
-        for widget in page.widgets() or ():
-            if widget.field_name in fields:
-                widgets.setdefault(widget.field_name, []).append(widget)
+    written: dict[str, tuple[str, str]] = {}
+    answers = {answer.name: answer for answer in form_data.read_answers(doc)}
     for name, (place, value) in fields.items():
-        group = widgets.get(name, [])
-        if not group:
+        answer = answers.get(name)
+        if answer is None:
             continue
-        kind = place.field_kind
-        if kind == forms.CHECK and len(place.choices) <= 1:
-            on = forms._on_state(group[0])
-            written = on if ticked(value, on) else ""
-        elif kind in (forms.RADIO, forms.CHECK):  # options, or «Sí» and «No» boxes
-            if not value.strip():
-                written = ""
-            else:
-                written = _choice(value, place.choices) or ""
-                if not written and ticked(value):
-                    written = _choice("si", place.choices) or (
-                        place.choices[0] if len(place.choices) == 1 else ""
-                    )
-                if not written:
-                    problems.append((NOT_A_CHOICE, place.shown_name, value))
-        elif kind in (forms.COMBO, forms.LIST):
-            written = _choice(value, place.choices) if value.strip() else ""
-            if written is None:
-                codes = [code for code, _name in forms._pairs(group[0])]
-                written = _choice(value, tuple(codes))
-                if written is not None:  # the code: the list shows its name
-                    written = dict(forms._pairs(group[0])).get(written, written)
-            if written is None:
-                editable = bool(int(group[0].field_flags or 0) & forms.EDIT)
-                written = value if editable and kind == forms.COMBO else ""
-                if not editable:
-                    problems.append((NOT_A_CHOICE, place.shown_name, value))
-        else:
-            shape = form_calc.field_format(doc, group[0].xref)
-            written = form_calc.typed_value(shape, value)
-            if written is None:
-                written = value
-                problems.append((NOT_A_NUMBER, place.shown_name, value))
-        later = []
-        for widget in group:
-            if (
-                kind in (forms.CHECK, forms.RADIO)
-                and written
-                and forms._on_state(widget) == written
-            ):
-                later.append(widget)
-                continue
-            forms._set(doc, widget, kind, written)
-        for widget in later:
-            forms._set(doc, widget, kind, written)
-        if kind in (forms.CHECK, forms.RADIO):
-            forms._set_state(doc, group, written)
-    form_calc.recalculate(doc)
+        found = form_data.read_value(answer, (value,))
+        if found is None:
+            text = answer.kind == forms.TEXT
+            problems.append((NOT_A_NUMBER if text else NOT_A_CHOICE, place.shown_name, value))
+            found = value if text else ""
+        written[name] = (answer.kind, found)
+    if written:
+        forms.put_values(doc, written)
     return problems
