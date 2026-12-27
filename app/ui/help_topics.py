@@ -424,9 +424,33 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "por la mitad, grápalas y se leen como un libro. Se imprime por las dos "
             "caras; si tu impresora no puede, elige en «Cuáles» «Solo las caras de "
             "delante», da la vuelta al montón de hojas y luego «Solo las de detrás».",
+            "«Póster» reparte una página grande en varias hojas. Está también en «Imprimir en "
+            "póster».",
             "Se imprime en segundo plano: puedes seguir leyendo.",
         ),
-        "papel impresora pares impares folleto libro varias por hoja inverso dos caras",
+        "papel impresora pares impares folleto libro varias por hoja inverso dos caras poster",
+    ),
+    "print_poster": (
+        (
+            "Ve a la página y elige «Imprimir en póster» (en la flecha de «Imprimir», en Leer, o "
+            "en el menú Archivo).",
+            "En «Tamaño del póster» di cuántas hojas quieres. También puede salir a su tamaño "
+            "real, con el ancho en centímetros que escribas o agrandado.",
+            "Mira a la derecha cómo se reparte y pulsa «Imprimir».",
+            "Recorta el borde de arriba y el de la izquierda de cada hoja, por las marcas, y "
+            "pégala encima de la anterior.",
+        ),
+        (
+            "Lo que cada hoja repite de la de al lado (la franja azul) sirve para pegarlas. "
+            "Cambia cuánto en «Se repite para pegar».",
+            "Cada hoja lleva abajo su número, su fila y su columna. Si no quieres nada en los "
+            "bordes, quita «Marcas para cortar y el número de cada hoja».",
+            "Un plano A2 sale en cuatro hojas A4 un poco más pequeño, por los márgenes de la "
+            "impresora. Para medir sobre el papel, elige «El tamaño real del documento».",
+            "Se pone de pie o tumbado solo, como salga más grande o con menos hojas.",
+        ),
+        "cartel mural plano mapa grande a3 a2 a1 a0 varias hojas pegar trozos mosaico ampliar "
+        "tamaño real escala solape marcas de corte",
     ),
     "email": (
         (
@@ -2494,6 +2518,11 @@ TIPS: list[tuple[str, str]] = [
         "¿Una copia para entregar? «Números y marca de agua» numera las páginas y le pone "
         "«COPIA» en diagonal.",
         "page_marks",
+    ),
+    (
+        "¿Un plano o un cartel y solo tienes impresora de A4? «Imprimir en póster» lo saca en "
+        "varias hojas para pegarlas.",
+        "print_poster",
     ),
     (
         "¿Un expediente con varios PDF? «Números y marca de agua» → «En varios documentos…» "

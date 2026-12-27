@@ -1878,11 +1878,11 @@ class RenderService:
                 self._printing.discard(message[2])
                 self._tell(self._on_print_failed, message[2])
             elif kind == "print":
-                _, _, page, zoom, width, height, stride, seconds, rotation, shown, _ = message
+                _, _, page, zoom, width, height, stride, seconds, rotation, shown, piece = message
                 self._drawing = None
                 self._printing.discard(page)
                 drawn = RenderedPage(
-                    page, zoom, width, height, stride, samples, seconds, rotation, shown
+                    page, zoom, width, height, stride, samples, seconds, rotation, shown, *piece
                 )
                 self._tell(self._on_print, drawn)
             elif kind in ("page", "thumbnail"):

@@ -277,9 +277,10 @@ from app.ui.pdf_view import (
     PdfView,
 )
 from app.ui.photo_scan_dialog import LOOK_SETTING, PhotoScanDialog, photo_types
+from app.ui.poster_box import PosterPaper
 from app.ui.prepare_dialog import PrepareDialog
 from app.ui.print_dialog import PrintChoices, PrintDialog
-from app.ui.print_run import PrintRun
+from app.ui.print_run import PrintRun, picture_of, printable_areas
 from app.ui.properties_dialog import PropertiesDialog
 from app.ui.read_aloud import ReadAloudBar
 from app.ui.recognize_again_dialog import RecognizeAgainDialog
@@ -341,6 +342,7 @@ MIN_BUTTON_HEIGHT = 40
 # The row with the menu, the modes and the search box is a little lower.
 BAR_BUTTON_HEIGHT = 34
 STATUS_MESSAGE_MS = 6000
+POSTER_PREVIEW_PIXELS = 700  # of the longest side of the page in the print window
 CLOSED_TABS_KEPT = 20  # documents Ctrl+Mayús+T can open again, the last first
 STATUS_MESSAGE_LONG_MS = 12000  # a message with more to read
 LAST_FOLDER_SETTING = "ultima_carpeta"
@@ -836,6 +838,7 @@ class MainWindow(QMainWindow):
             "annotations": lambda: self.toggle_side_panel(Tab.ANNOTATIONS),
             "reading_mode": self.toggle_reading_mode,
             "print": self.print_document,
+            "print_poster": lambda: self.print_document(poster=True),
             "email": lambda: self.send_by_mail(),
             "translate": lambda: self.toggle_translation(),
             "read_aloud": lambda: self.toggle_read_aloud(),
@@ -4604,6 +4607,7 @@ class MainWindow(QMainWindow):
         self.print_action.triggered.connect(lambda _checked=False: self.print_document())
         self.addAction(self.print_action)
         file_menu.addAction(self.print_action)
+        file_menu.addAction(self.feature_actions["print_poster"])
         self.email_action = QAction(self.tr("Enviar por &correo…"), self)
         self.email_action.setStatusTip(self.tr("Abrir un correo nuevo con el documento adjunto"))
         self.email_action.triggered.connect(lambda _checked=False: self.send_by_mail())
@@ -6877,8 +6881,11 @@ class MainWindow(QMainWindow):
             self.document_tabs.setCurrentIndex(self.documents.index(page))
             self.save_document_as()
 
-    def print_document(self) -> None:
-        """Ask what to print of the document in front, and print it."""
+    def print_document(self, poster: bool = False) -> None:
+        """Ask what to print of the document in front, and print it.
+
+        With ``poster``, the window opens ready to share the page being seen
+        out over several sheets."""
         self.pdf_view.finish_writing()  # printed as it is seen
         if self.pdf_view.page_count == 0:
             self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
@@ -6915,16 +6922,43 @@ class MainWindow(QMainWindow):
             self.settings,
             self,
             annotations=self.pdf_view.annotations_shown,
+            page_sizes=self.pdf_view.page_sizes(),
+            paper_of=self._paper_of,
+            poster=poster,
         )
+        view, sizes = self.pdf_view, self.pdf_view.page_sizes()
+
+        def want_picture(number: int) -> None:
+            longest = max(sizes[number].width, sizes[number].height, 1.0)
+            view.want_print_pages(
+                [number], POSTER_PREVIEW_PIXELS / longest, dialog.annotations_box.isChecked()
+            )
+
+        def show_picture(drawn) -> None:
+            dialog.poster_box.set_picture(drawn.page, picture_of(drawn))
+
+        dialog.poster_box.picture_wanted.connect(want_picture)
+        view.print_page_ready.connect(show_picture)
+        dialog.poster_box.forget_pictures()
+        dialog.refresh()
         try:
             if dialog.exec() != PrintDialog.DialogCode.Accepted or dialog.choices is None:
                 return
             choices = dialog.choices
         finally:
+            view.print_page_ready.disconnect(show_picture)
+            view.want_print_pages([], 1.0)  # a preview still being drawn
             dialog.deleteLater()
         printer = QPrinter(QPrinter.PrinterMode.HighResolution)
         printer.setPrinterName(choices.printer)
         self.start_printing(printer, choices)
+
+    @staticmethod
+    def _paper_of(printer_name: str) -> PosterPaper:
+        """The paper a printer has, and what it can print of it."""
+        printer = QPrinter(QPrinter.PrinterMode.HighResolution)
+        printer.setPrinterName(printer_name)
+        return PosterPaper(printer.pageLayout().pageSize().name(), *printable_areas(printer))
 
     def start_printing(self, printer: QPrinter, choices: PrintChoices) -> bool:
         """Send the chosen pages of the document in front to ``printer``."""
@@ -6951,6 +6985,7 @@ class MainWindow(QMainWindow):
             per_sheet=choices.per_sheet,
             sides=choices.sides,
             reverse_sides=choices.reverse_sides,
+            poster=choices.poster,
         )
         progress = QProgressDialog(self)
         progress.setWindowTitle(self.tr("Imprimiendo"))
@@ -6964,7 +6999,12 @@ class MainWindow(QMainWindow):
         progress.canceled.connect(run.cancel)
 
         def step(done: int, total: int) -> None:
-            progress.setLabelText(self.tr("Imprimiendo página {0} de {1}…").format(done, total))
+            text = (
+                self.tr("Imprimiendo página {0} de {1}…")
+                if choices.poster is None
+                else self.tr("Imprimiendo hoja {0} de {1}…")
+            )
+            progress.setLabelText(text.format(done, total))
             progress.setValue(done)
 
         run.progress.connect(step)
@@ -6993,7 +7033,7 @@ class MainWindow(QMainWindow):
         progress.close()
         progress.deleteLater()
         run.deleteLater()
-        sent = run.total - len(failed)
+        sent = run.page_total - len(failed)
         if cancelled:
             self.statusBar().showMessage(self.tr("Impresión cancelada."), STATUS_MESSAGE_MS)
         elif failed:
@@ -7004,6 +7044,10 @@ class MainWindow(QMainWindow):
                     "Están dañadas y no se han podido imprimir: {0}. "
                     "Las demás ({1}) se han enviado a la impresora."
                 ).format(numbers, sent),
+            )
+        elif run.poster is not None and run.total > 1:
+            self.statusBar().showMessage(
+                self.tr("{0} hojas enviadas a la impresora.").format(run.total), STATUS_MESSAGE_MS
             )
         elif sent == 1:
             self.statusBar().showMessage(
