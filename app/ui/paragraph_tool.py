@@ -512,7 +512,7 @@ class ParagraphTool(QObject):
         one = editor.paragraph
         if not one.marker:
             return  # they are drawn with its text
-        if (editor.mark is not None or editor.indent):
+        if editor.mark is not None or editor.indent:
             x0, y0, x1 = one.marker_left, one.box[1], one.left - 0.5
             old = (x0, y0, x1, y0 + 1.1 * one.size)
             painter.fillRect(frame(old, room=0.5), self._cover[2])

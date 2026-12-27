@@ -4114,7 +4114,7 @@ msgstr "editar pdf cambiar palabra parágrafo gralla errata erro data nome modif
 
 #: app/ui/everyday.py
 msgid "editar pdf; editar texto; cambiar texto; modificar texto; modificar pdf; borrar texto; quitar texto; eliminar texto; borrar palabra; cambiar palabra; sustituir palabra; corregir error; corregir errata; superíndice; subíndice; letra pequeña arriba; metros cuadrados; poner viñetas; hacer una lista; lista numerada; numerar una lista; sangría; tachar una palabra del texto; separar las letras"
-msgstr ""
+msgstr "editar pdf; editar texto; cambiar texto; modificar texto; modificar pdf; borrar texto; quitar texto; eliminar texto; borrar palabra; cambiar palabra; substituír palabra; corrixir erro; corrixir errata; superíndice; subíndice; letra pequena arriba; metros cadrados; poñer viñetas; facer unha lista; lista numerada; numerar unha lista; sangría; riscar unha palabra do texto; separar as letras"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -7184,7 +7184,7 @@ msgstr "A lapela leva o nome do orixinal («Informe.doc», «Informe.docx»), pa
 
 #: app/ui/help_topics.py
 msgid "La primera fila de la barra cambia el tipo de letra, el tamaño, la negrita, la cursiva, el subrayado, el tachado, la separación entre letras y el color: de lo que tengas seleccionado o, si no hay nada, de todo el párrafo."
-msgstr ""
+msgstr "A primeira fila da barra cambia o tipo de letra, o tamaño, a negra, a cursiva, o subliñado, o riscado, a separación entre letras e a cor: do que teñas seleccionado ou, se non hai nada, de todo o parágrafo."
 
 #: app/ui/page_marks_dialog.py
 msgid "La primera lleva el &número:"
@@ -7250,7 +7250,7 @@ msgstr "A raia do medio pódese mover."
 
 #: app/ui/help_topics.py
 msgid "La segunda fila es para el párrafo entero: alinearlo a la izquierda, al centro o a la derecha, justificarlo, separar o juntar sus líneas, hacer una lista y moverlo hacia dentro o hacia fuera (sangría)."
-msgstr ""
+msgstr "A segunda fila é para o parágrafo enteiro: aliñalo á esquerda, ao centro ou á dereita, xustificalo, separar ou xuntar as súas liñas, facer unha lista e movelo cara a dentro ou cara a fóra (sangría)."
 
 #: app/ui/main_window.py
 msgid "La tabla es demasiado grande (más de {0} filas). Divídela en varias."
@@ -7595,11 +7595,11 @@ msgstr "Lista"
 
 #: app/ui/paragraph_editor.py
 msgid "Lista con números"
-msgstr ""
+msgstr "Lista con números"
 
 #: app/ui/paragraph_editor.py
 msgid "Lista con puntos"
-msgstr ""
+msgstr "Lista con puntos"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -7612,7 +7612,7 @@ msgstr "lista subliñados notas filtrar cor"
 
 #: app/ui/help_topics.py
 msgid "Listas: el botón de puntos o el de números pone uno delante de cada línea que separes con Intro. En una lista que ya está, Intro añade otro punto y los números de debajo se corrigen solos, también al quitar uno."
-msgstr ""
+msgstr "Listas: o botón de puntos ou o de números pon un diante de cada liña que separes con Intro. Nunha lista que xa está, Intro engade outro punto e os números de debaixo corríxense sós, tamén ao quitar un."
 
 #: app/ui/main_window.py
 msgid "Listo para enviar: «{0}» ({1})."
@@ -7968,7 +7968,7 @@ msgstr "Memoria"
 
 #: app/ui/paragraph_editor.py
 msgid "Menos sangría: hacia la izquierda"
-msgstr ""
+msgstr "Menos sangría: cara á esquerda"
 
 #: app/ui/main_window.py
 msgid "Menú del programa"
@@ -8253,11 +8253,11 @@ msgstr "Moi groso"
 
 #: app/ui/paragraph_editor.py
 msgid "Muy juntas"
-msgstr ""
+msgstr "Moi xuntas"
 
 #: app/ui/paragraph_editor.py
 msgid "Muy separadas"
-msgstr ""
+msgstr "Moi separadas"
 
 #: app/ui/help_topics.py
 msgid "Muévete por líneas con las flechas; al cambiar de página te dice cuál es."
@@ -8294,7 +8294,7 @@ msgstr "máis pequeno porcentaxe"
 
 #: app/ui/paragraph_editor.py
 msgid "Más sangría: hacia la derecha"
-msgstr ""
+msgstr "Máis sangría: cara á dereita"
 
 #: app/ui/page_marks_dialog.py
 msgid "Más suave deja leer mejor lo que hay debajo; más fuerte se ve más."
@@ -9408,7 +9408,7 @@ msgstr "Para endereitar fotos de papeis, usa antes «De foto a PDF»."
 
 #: app/ui/help_topics.py
 msgid "Para escribir m² o H₂O, selecciona el 2 y pulsa «x²» (arriba) o «x₂» (abajo). Otra vez el mismo botón lo devuelve a su sitio."
-msgstr ""
+msgstr "Para escribir m² ou H₂O, selecciona o 2 e preme «x²» (arriba) ou «x₂» (abaixo). Outra vez o mesmo botón devólveo ao seu sitio."
 
 #: app/ui/print_dialog.py
 msgid "Para imprimir por las dos caras a mano: primero las impares, das la vuelta al papel y luego las pares"
@@ -11763,11 +11763,11 @@ msgstr "Selos"
 
 #: app/ui/paragraph_editor.py
 msgid "Separación entre letras"
-msgstr ""
+msgstr "Separación entre letras"
 
 #: app/ui/paragraph_editor.py
 msgid "Separadas"
-msgstr ""
+msgstr "Separadas"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -12291,11 +12291,11 @@ msgstr "Subliñar o seleccionado"
 
 #: app/ui/paragraph_editor.py
 msgid "Subíndice: letra pequeña abajo, como en H₂O (Ctrl+-)"
-msgstr ""
+msgstr "Subíndice: letra pequena abaixo, como en H₂O (Ctrl+-)"
 
 #: app/ui/paragraph_editor.py
 msgid "Superíndice: letra pequeña arriba, como en m² (Ctrl++)"
-msgstr ""
+msgstr "Superíndice: letra pequena arriba, como en m² (Ctrl++)"
 
 #: app/ui/help_topics.py
 msgid "Supr lo borra; Ctrl+C, Ctrl+V y Ctrl+D lo copian, pegan y duplican."
@@ -13010,11 +13010,11 @@ msgstr "Un PDF/A non pode levar ficheiros anexos."
 
 #: app/ui/paragraph_editor.py
 msgid "Un poco juntas"
-msgstr ""
+msgstr "Un pouco xuntas"
 
 #: app/ui/paragraph_editor.py
 msgid "Un poco separadas"
-msgstr ""
+msgstr "Un pouco separadas"
 
 #: app/ui/pdf_view.py
 msgid "un porcentaje, por ejemplo {example}"

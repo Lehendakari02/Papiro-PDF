@@ -4114,7 +4114,7 @@ msgstr "editatu pdf aldatu hitz paragrafo akats errore data izen ordeztu ordezka
 
 #: app/ui/everyday.py
 msgid "editar pdf; editar texto; cambiar texto; modificar texto; modificar pdf; borrar texto; quitar texto; eliminar texto; borrar palabra; cambiar palabra; sustituir palabra; corregir error; corregir errata; superíndice; subíndice; letra pequeña arriba; metros cuadrados; poner viñetas; hacer una lista; lista numerada; numerar una lista; sangría; tachar una palabra del texto; separar las letras"
-msgstr ""
+msgstr "pdf editatu; testua editatu; testua aldatu; pdf aldatu; testua ezabatu; testua kendu; testua borratu; hitza ezabatu; hitza aldatu; hitza ordeztu; akatsa zuzendu; errata zuzendu; goi-indizea; azpiindizea; letra txikia goian; metro karratuak; buletak jarri; zerrenda egin; zerrenda zenbakitua; zerrenda zenbakitu; koska; testuko hitz bat marratu; letrak bereizi"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -7184,7 +7184,7 @@ msgstr "Fitxak jatorrizkoaren izena darama («Informe.doc», «Informe.docx»), 
 
 #: app/ui/help_topics.py
 msgid "La primera fila de la barra cambia el tipo de letra, el tamaño, la negrita, la cursiva, el subrayado, el tachado, la separación entre letras y el color: de lo que tengas seleccionado o, si no hay nada, de todo el párrafo."
-msgstr ""
+msgstr "Barraren lehen lerroak letra-tipoa, tamaina, lodia, etzana, azpimarra, marratua, letren arteko tartea eta kolorea aldatzen ditu: hautatuta duzunarena edo, ezer ez badago, paragrafo osoarena."
 
 #: app/ui/page_marks_dialog.py
 msgid "La primera lleva el &número:"
@@ -7250,7 +7250,7 @@ msgstr "Erdiko marra mugi daiteke."
 
 #: app/ui/help_topics.py
 msgid "La segunda fila es para el párrafo entero: alinearlo a la izquierda, al centro o a la derecha, justificarlo, separar o juntar sus líneas, hacer una lista y moverlo hacia dentro o hacia fuera (sangría)."
-msgstr ""
+msgstr "Bigarren lerroa paragrafo osorako da: ezkerrera, erdira edo eskuinera lerrokatu, justifikatu, lerroak bereizi edo elkartu, zerrenda egin eta barrurantz edo kanporantz mugitu (koska)."
 
 #: app/ui/main_window.py
 msgid "La tabla es demasiado grande (más de {0} filas). Divídela en varias."
@@ -7595,11 +7595,11 @@ msgstr "Zerrenda"
 
 #: app/ui/paragraph_editor.py
 msgid "Lista con números"
-msgstr ""
+msgstr "Zerrenda zenbakiekin"
 
 #: app/ui/paragraph_editor.py
 msgid "Lista con puntos"
-msgstr ""
+msgstr "Zerrenda puntuekin"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -7612,7 +7612,7 @@ msgstr "zerrenda azpimarrak oharrak iragazi kolore"
 
 #: app/ui/help_topics.py
 msgid "Listas: el botón de puntos o el de números pone uno delante de cada línea que separes con Intro. En una lista que ya está, Intro añade otro punto y los números de debajo se corrigen solos, también al quitar uno."
-msgstr ""
+msgstr "Zerrendak: puntuen edo zenbakien botoiak bat jartzen du Sartu teklarekin bereizten duzun lerro bakoitzaren aurrean. Lehendik dagoen zerrenda batean, Sartu teklak beste puntu bat gehitzen du eta azpiko zenbakiak berez zuzentzen dira, baita bat kentzean ere."
 
 #: app/ui/main_window.py
 msgid "Listo para enviar: «{0}» ({1})."
@@ -7968,7 +7968,7 @@ msgstr "Memoria"
 
 #: app/ui/paragraph_editor.py
 msgid "Menos sangría: hacia la izquierda"
-msgstr ""
+msgstr "Koska txikiagoa: ezkerrerantz"
 
 #: app/ui/main_window.py
 msgid "Menú del programa"
@@ -8253,11 +8253,11 @@ msgstr "Oso lodia"
 
 #: app/ui/paragraph_editor.py
 msgid "Muy juntas"
-msgstr ""
+msgstr "Oso elkartuta"
 
 #: app/ui/paragraph_editor.py
 msgid "Muy separadas"
-msgstr ""
+msgstr "Oso bereizita"
 
 #: app/ui/help_topics.py
 msgid "Muévete por líneas con las flechas; al cambiar de página te dice cuál es."
@@ -8294,7 +8294,7 @@ msgstr "txikiago ehuneko"
 
 #: app/ui/paragraph_editor.py
 msgid "Más sangría: hacia la derecha"
-msgstr ""
+msgstr "Koska handiagoa: eskuinerantz"
 
 #: app/ui/page_marks_dialog.py
 msgid "Más suave deja leer mejor lo que hay debajo; más fuerte se ve más."
@@ -9408,7 +9408,7 @@ msgstr "Paperen argazkiak zuzentzeko, erabili lehenago «Argazkitik PDFra»."
 
 #: app/ui/help_topics.py
 msgid "Para escribir m² o H₂O, selecciona el 2 y pulsa «x²» (arriba) o «x₂» (abajo). Otra vez el mismo botón lo devuelve a su sitio."
-msgstr ""
+msgstr "m² edo H₂O idazteko, hautatu 2a eta sakatu «x²» (goian) edo «x₂» (behean). Botoi berak berriro sakatuta bere lekura itzultzen du."
 
 #: app/ui/print_dialog.py
 msgid "Para imprimir por las dos caras a mano: primero las impares, das la vuelta al papel y luego las pares"
@@ -11763,11 +11763,11 @@ msgstr "Zigiluak"
 
 #: app/ui/paragraph_editor.py
 msgid "Separación entre letras"
-msgstr ""
+msgstr "Letren arteko tartea"
 
 #: app/ui/paragraph_editor.py
 msgid "Separadas"
-msgstr ""
+msgstr "Bereizita"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -12291,11 +12291,11 @@ msgstr "Azpimarratu hautatutakoa"
 
 #: app/ui/paragraph_editor.py
 msgid "Subíndice: letra pequeña abajo, como en H₂O (Ctrl+-)"
-msgstr ""
+msgstr "Azpiindizea: letra txikia behean, H₂O-n bezala (Ctrl+-)"
 
 #: app/ui/paragraph_editor.py
 msgid "Superíndice: letra pequeña arriba, como en m² (Ctrl++)"
-msgstr ""
+msgstr "Goi-indizea: letra txikia goian, m²-n bezala (Ctrl++)"
 
 #: app/ui/help_topics.py
 msgid "Supr lo borra; Ctrl+C, Ctrl+V y Ctrl+D lo copian, pegan y duplican."
@@ -13010,11 +13010,11 @@ msgstr "PDF/A batek ezin du fitxategi erantsirik eraman."
 
 #: app/ui/paragraph_editor.py
 msgid "Un poco juntas"
-msgstr ""
+msgstr "Pixka bat elkartuta"
 
 #: app/ui/paragraph_editor.py
 msgid "Un poco separadas"
-msgstr ""
+msgstr "Pixka bat bereizita"
 
 #: app/ui/pdf_view.py
 msgid "un porcentaje, por ejemplo {example}"
