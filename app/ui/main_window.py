@@ -113,7 +113,14 @@ from app.core import (
     word_export,
     xfa,
 )
-from app.core.commands import HIGHLIGHT, MARKUP_KINDS, STRIKEOUT, UNDERLINE, CommandError
+from app.core.commands import (
+    HIGHLIGHT,
+    MARKUP_KINDS,
+    SQUIGGLY,
+    STRIKEOUT,
+    UNDERLINE,
+    CommandError,
+)
 from app.core.compare import Comparison
 from app.core.conversations import AUTHOR_SETTING
 from app.core.doc_links import DocLink, relative_file, resolve
@@ -122,12 +129,16 @@ from app.core.drawing import (
     ARROW,
     BOX,
     BRACE,
+    CLOUD,
     DOUBLE_ARROW,
     DRAW,
     ELBOW,
     ERASER,
     LINE,
     OVAL,
+    PATH_SHAPES,
+    POLYGON,
+    POLYLINE,
     RHOMBUS,
     SHAPE_TOOL,
     TRIANGLE,
@@ -151,7 +162,7 @@ from app.core.marker_styles import (
     MarkerStyles,
 )
 from app.core.my_data import MyData, Profiles, choice_for
-from app.core.notes import MONO, NOTE, SANS, SERIF, TEXT_BOX
+from app.core.notes import CALLOUT, MONO, NOTE, SANS, SERIF, TEXT_BOX
 from app.core.ocr import OcrError
 from app.core.ocr_cache import FOLDER_NAME as OCR_CACHE_FOLDER
 from app.core.ocr_cache import OcrCache
@@ -796,9 +807,11 @@ class MainWindow(QMainWindow):
             "read_aloud": lambda: self.toggle_read_aloud(),
             "highlight": lambda: self.use_marker(HIGHLIGHT),
             "underline": lambda: self.use_marker(UNDERLINE),
+            "squiggly": lambda: self.use_marker(SQUIGGLY),
             "strikeout": lambda: self.use_marker(STRIKEOUT),
             "note": lambda: self.use_writing_tool(NOTE),
             "text_box": lambda: self.use_writing_tool(TEXT_BOX),
+            "callout": lambda: self.use_writing_tool(CALLOUT),
             # On a document without fields (a scan, a letter) one writes anywhere:
             # it is the same text, in the mode of filling.
             "type_text": lambda: self.use_writing_tool(TEXT_BOX),
@@ -1276,8 +1289,8 @@ class MainWindow(QMainWindow):
         """Fill each menu: the functions that have no button of their own."""
         hosts: dict[str, QMenu] = {}
         for feature in FEATURES:
-            if not feature.menu:
-                continue
+            if not feature.menu or feature.menu in STYLED_KINDS:
+                continue  # (the menu of a marking tool is its colour menu)
             if feature.menu in self.group_actions:
                 menu = self.group_actions[feature.menu].menu()
             else:
@@ -1329,6 +1342,13 @@ class MainWindow(QMainWindow):
                 self._add_shape_choices(menu)
             if kind in LINE_KINDS:
                 self._add_width_choices(menu, kind)
+            # The tools that are this one done another way go first.
+            first = menu.actions()[0]
+            others = [feature.id for feature in FEATURES if feature.menu == kind]
+            for feature_id in others:
+                menu.insertAction(first, self.feature_actions[feature_id])
+            if others:
+                menu.insertSeparator(first)
             menu.addSeparator()
             keep = menu.addAction(self.tr("Guardar en favoritas"))
             keep.setToolTip(
@@ -4054,6 +4074,9 @@ class MainWindow(QMainWindow):
             (TRIANGLE, self.tr("Triángulo")),
             (RHOMBUS, self.tr("Rombo")),
             (BRACE, self.tr("Llave { }")),
+            (POLYLINE, self.tr("Línea de varios tramos")),
+            (POLYGON, self.tr("Polígono")),
+            (CLOUD, self.tr("Nube")),
         ):
             action = QAction(shape_icon(shape), name, menu)
             action.setCheckable(True)
@@ -4064,12 +4087,15 @@ class MainWindow(QMainWindow):
         self.shape_actions[BRACE].setToolTip(
             self.tr("Arrastrando hacia la derecha sale {, hacia la izquierda }")
         )
+        for shape in PATH_SHAPES:
+            self.shape_actions[shape].setToolTip(self._path_hint(shape))
         menu.insertSeparator(first)
         self.shape_fill_action = QAction(self.tr("Relleno claro"), menu)
         self.shape_fill_action.setCheckable(True)
         self.shape_fill_action.setToolTip(
             self.tr(
-                "Recuadros, óvalos, triángulos y rombos, rellenos de un tono claro que deja leer"
+                "Recuadros, óvalos, polígonos, nubes y las demás formas cerradas, rellenas de un "
+                "tono claro que deja leer"
             )
         )
         self.shape_fill_action.toggled.connect(self.set_shape_fill)
@@ -4105,6 +4131,22 @@ class MainWindow(QMainWindow):
         """Choose the shape that is drawn (arrow, line, box or oval) and take it."""
         self.marker_styles.set_shape(shape)
         self._line_style_chosen(SHAPE_TOOL)
+        if self.pdf_view.markup_tool == SHAPE_TOOL:  # each kind is drawn its way
+            self.statusBar().showMessage(self._shape_hint(), STATUS_MESSAGE_MS)
+
+    def _shape_hint(self) -> str:
+        """How the shape in hand is drawn."""
+        shape = self.marker_styles.shape
+        if shape in PATH_SHAPES:
+            return self._path_hint(shape)
+        return self.tr("Arrastra sobre la página para poner la forma (Esc: dejarlo).")
+
+    def _path_hint(self, shape: str) -> str:
+        if shape == CLOUD:
+            return self.tr(
+                "Arrastra para rodear una zona, o un clic en cada esquina y doble clic al final."
+            )
+        return self.tr("Un clic en cada esquina y doble clic en la última (Esc: dejarlo).")
 
     def set_shape_fill(self, fill: bool) -> None:
         """Fill the closed shapes with a light tone, or not."""
@@ -4161,7 +4203,7 @@ class MainWindow(QMainWindow):
     def _text_style_chosen(self) -> None:
         self.settings.set(MARKERS_SETTING, self.marker_styles.to_setting())
         self._show_marker_styles()
-        if self.pdf_view.page_count and self.pdf_view.markup_tool != TEXT_BOX:
+        if self.pdf_view.page_count and self.pdf_view.markup_tool not in (TEXT_BOX, CALLOUT):
             self.use_writing_tool(TEXT_BOX)
 
     def _show_marker_styles(self) -> None:
@@ -4204,7 +4246,7 @@ class MainWindow(QMainWindow):
                 self._give_marker_styles(page.view)
 
     def _give_marker_styles(self, view: PdfView) -> None:
-        for kind in MARKUP_KINDS:
+        for kind in MARKUP_KINDS:  # (the wavy underline has the look of the straight one)
             style = self.marker_styles.of(kind)
             view.markup_colors[kind] = style.color
             view.markup_opacity[kind] = style.opacity
@@ -4234,7 +4276,7 @@ class MainWindow(QMainWindow):
         view.draw_width = self.marker_styles.width_of(DRAW)
         view.shape_color, view.shape_opacity = shapes.color, shapes.opacity
         view.shape_width = self.marker_styles.width_of(SHAPE_TOOL)
-        view.shape_kind = self.marker_styles.shape
+        view.choose_shape(self.marker_styles.shape)
         view.shape_fill = self.marker_styles.shape_fill
         view.shape_dashed = self.marker_styles.shape_dashed
 
@@ -4250,8 +4292,11 @@ class MainWindow(QMainWindow):
         view = self.pdf_view
         if view.page_count == 0:
             return
+        if kind == UNDERLINE and view.markup_tool == SQUIGGLY:
+            kind = SQUIGGLY  # the same tool, the wavy way
         if kind not in MARKUP_KINDS:
-            if view.markup_tool != kind:
+            writing = kind == TEXT_BOX and view.markup_tool == CALLOUT
+            if view.markup_tool != kind and not writing:
                 self.use_writing_tool(kind)
         elif view.has_selection:
             view.mark_selection(kind)
@@ -4969,7 +5014,10 @@ class MainWindow(QMainWindow):
                 NOTE: self.tr("Haz clic donde quieras la nota (Esc: dejarlo)."),
                 TEXT_BOX: self.tr("Haz clic donde quieras escribir (Esc: dejarlo)."),
                 DRAW: self.tr("Dibuja sobre la página con el botón pulsado (Esc: dejarlo)."),
-                SHAPE_TOOL: self.tr("Arrastra sobre la página para poner la forma (Esc: dejarlo)."),
+                CALLOUT: self.tr(
+                    "Arrastra desde lo que señalas hasta donde irá el texto (Esc: dejarlo)."
+                ),
+                SHAPE_TOOL: self._shape_hint(),
                 ERASER: self.tr(
                     "Pasa por encima de un dibujo, una marca o una nota para borrarlo "
                     "(Esc: dejarlo)."
@@ -5113,7 +5161,7 @@ class MainWindow(QMainWindow):
         self.paste_action.setEnabled(view.page_count > 0 and view.can_paste())
         if hasattr(self, "favourites_bar"):
             self.favourites_bar.set_current(self._current_favourite())
-        for kind in (*STYLED_KINDS, ERASER):
+        for kind in (*STYLED_KINDS, SQUIGGLY, CALLOUT, ERASER):
             action = self.feature_actions[kind]
             action.setCheckable(True)
             action.setChecked(view.markup_tool == kind)
@@ -5629,6 +5677,7 @@ class MainWindow(QMainWindow):
                 "page": self.tr("Página {0}"),
                 HIGHLIGHT: self.tr("Resaltado"),
                 UNDERLINE: self.tr("Subrayado"),
+                SQUIGGLY: self.tr("Subrayado ondulado"),
                 STRIKEOUT: self.tr("Tachado"),
                 NOTE: self.tr("Nota"),
                 TEXT_BOX: self.tr("Texto"),

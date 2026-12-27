@@ -3,17 +3,30 @@
 Nothing is changed in place: an annotation that moves is taken away and put
 again somewhere else, in one order (``notes.Replace``), so undo brings it back
 exactly where it was. Everything here works on the orders that put things
-(``AddNote``, ``AddTextBox``, ``AddInk``, ``AddShape``, ``AddPicture``), which is what
-``PageNote.order()`` and ``PageDrawing.order()`` give for what is on a page.
+(``AddNote``, ``AddTextBox``, ``AddInk``, ``AddShape``, ``AddPath``,
+``AddPicture``), which is what ``PageNote.order()`` and ``PageDrawing.order()``
+give for what is on a page.
 
 A mark on the text (highlight, underline, strike-out) belongs to its words: it
 can be picked, given another colour and removed, not moved.
 """
 
+import math
 from dataclasses import replace
 
+from app.core.callouts import to_segment
 from app.core.commands import AddMarkup, Command, new_name
-from app.core.drawing import BRACE, LINE_SHAPES, MIN_SHAPE, AddInk, AddShape
+from app.core.drawing import (
+    BRACE,
+    LINE_SHAPES,
+    MIN_SHAPE,
+    AddInk,
+    AddPath,
+    AddShape,
+    fewest_corners,
+    frame_corners,
+    framed,
+)
 from app.core.foreign import Foreign
 from app.core.notes import (
     MAX_SIZE,
@@ -39,15 +52,16 @@ PASTE_STEP = 12.0  # how far from the original a copy lands
 # two more, in the middle of its sides, that make it wider or narrower.
 TOP_LEFT, TOP_RIGHT, BOTTOM_RIGHT, BOTTOM_LEFT = range(4)
 RIGHT_SIDE, LEFT_SIDE = 4, 5
+TIP = 6  # of a callout: the point of its arrow
 
 
 def can_move(order: Command) -> bool:
-    return isinstance(order, AddNote | AddTextBox | AddInk | AddShape | AddPicture)
+    return isinstance(order, AddNote | AddTextBox | AddInk | AddShape | AddPath | AddPicture)
 
 
 def can_resize(order: Command) -> bool:
     """A note is an icon of a fixed size; everything else that moves can be resized."""
-    return isinstance(order, AddTextBox | AddInk | AddShape | AddPicture)
+    return isinstance(order, AddTextBox | AddInk | AddShape | AddPath | AddPicture)
 
 
 def bounds(order: Command, page_width: float = 1e9) -> Rect:
@@ -72,6 +86,8 @@ def bounds(order: Command, page_width: float = 1e9) -> Rect:
         points = [point for stroke in order.strokes for point in stroke]
     elif isinstance(order, AddShape):
         points = [order.start, order.end]
+    elif isinstance(order, AddPath):
+        points = order.points
     elif isinstance(order, AddMarkup):
         points = [
             corner
@@ -91,34 +107,83 @@ def handles(order: Command, page_width: float = 1e9) -> list[Point]:
     A line or an arrow (any of them), by its two ends; the rest, by the four corners of its
     frame (``TOP_LEFT``…). A text also by the middle of its right and left
     sides (``RIGHT_SIDE``, ``LEFT_SIDE``): they change how wide it is, and its
-    lines are cut again to fit. A note has none.
+    lines are cut again to fit; a callout, by the tip of its arrow as well
+    (``TIP``). A shape of several corners, by each of them, unless it is a
+    straight rectangle (``corner_by_corner``). A note has none.
     """
     if not can_resize(order):
         return []
     if isinstance(order, AddShape) and order.kind in LINE_SHAPES:
         return [order.start, order.end]
+    if corner_by_corner(order):
+        return list(order.points)
     x0, y0, x1, y1 = bounds(order, page_width)
     corners = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
     if isinstance(order, AddTextBox):
         middle = (y0 + y1) / 2
         corners += [(x1, middle), (x0, middle)]
+        if order.tip is not None:
+            corners.append(order.tip)
     return corners
 
 
-def _shifted(order: Command, dx: float, dy: float) -> Command:
+def corner_by_corner(order: Command) -> bool:
+    """Whether each corner of a shape is moved on its own."""
+    return isinstance(order, AddPath) and not framed(order.points)
+
+
+def side_middles(order: Command) -> list[Point]:
+    """The middle of each side of a shape of several corners: dragged, a new
+    corner is born there. Empty for the rest."""
+    if not corner_by_corner(order):
+        return []
+    points = order.points
+    after = [*points[1:], points[0]] if fewest_corners(order.kind) == 3 else points[1:]
+    return [
+        ((ax + bx) / 2, (ay + by) / 2) for (ax, ay), (bx, by) in zip(points, after, strict=False)
+    ]
+
+
+def with_corner(order: AddPath, side: int, point: Point, page: Size) -> Replace | None:
+    """The order that puts a new corner in the side ``side`` (as in
+    ``side_middles``), at ``point``."""
+    if not 0 <= side < len(side_middles(order)):
+        return None
+    points = [*order.points]
+    points.insert(side + 1, _inside(point, page))
+    return Replace(order, replace(order, points=tuple(points)))
+
+
+def without_corner(order: Command, corner: int) -> Replace | None:
+    """The order that takes a corner away. None if it would be left with too few."""
+    if not corner_by_corner(order) or not 0 <= corner < len(order.points):
+        return None
+    if len(order.points) <= fewest_corners(order.kind):
+        return None
+    points = tuple(point for at, point in enumerate(order.points) if at != corner)
+    return Replace(order, replace(order, points=points))
+
+
+def _shifted(order: Command, dx: float, dy: float, with_tip: bool = True) -> Command:
+    """The same thing somewhere else. ``with_tip`` false: a callout keeps
+    pointing to the same place."""
+
     def move(point: Point) -> Point:
         return (point[0] + dx, point[1] + dy)
 
     if isinstance(order, AddNote):
         return replace(order, point=move(order.point))
     if isinstance(order, AddTextBox):
-        return replace(order, origin=move(order.origin))
+        tip = move(order.tip) if order.tip is not None and with_tip else order.tip
+        return replace(order, origin=move(order.origin), tip=tip)
     if isinstance(order, AddInk):
         return replace(
             order, strokes=tuple(tuple(move(point) for point in stroke) for stroke in order.strokes)
         )
     if isinstance(order, AddShape):
         return replace(order, start=move(order.start), end=move(order.end))
+    if isinstance(order, AddPath):
+        return replace(order, points=tuple(move(point) for point in order.points))
     if isinstance(order, AddPicture):
         x0, y0, x1, y1 = order.rect
         return replace(order, rect=(x0 + dx, y0 + dy, x1 + dx, y1 + dy))
@@ -140,6 +205,7 @@ def _kept_inside(order: Command, dx: float, dy: float, page: Size) -> tuple[floa
 def moved(order: Command, dx: float, dy: float, page: Size) -> Replace | None:
     """The order that moves something by that much, without leaving its page.
 
+    A callout moves its text; its arrow goes on pointing to the same place.
     None if it cannot be moved or would not move at all.
     """
     if not can_move(order):
@@ -147,13 +213,21 @@ def moved(order: Command, dx: float, dy: float, page: Size) -> Replace | None:
     dx, dy = _kept_inside(order, dx, dy, page)
     if abs(dx) < 0.01 and abs(dy) < 0.01:
         return None
-    return Replace(order, _shifted(order, dx, dy))
+    return Replace(order, _shifted(order, dx, dy, with_tip=False))
 
 
 def can_recolor(order: Command) -> bool:
     """Everything made here has a colour that can change; what another
     program made is only taken away."""
-    return isinstance(order, AddMarkup | AddNote | AddTextBox | AddInk | AddShape)
+    return isinstance(order, AddMarkup | AddNote | AddTextBox | AddInk | AddShape | AddPath)
+
+
+def color_of(order: Command):
+    """The colour shown and changed when something is picked, or None. Of a
+    callout, the one of its arrow (its letters have theirs in the editor)."""
+    if isinstance(order, AddTextBox) and order.tip is not None:
+        return order.line_color
+    return getattr(order, "color", None)
 
 
 def recolored(order: Command, color) -> Replace | None:
@@ -164,8 +238,10 @@ def recolored(order: Command, color) -> Replace | None:
     if not can_recolor(order):
         return None
     color = tuple(max(0.0, min(1.0, float(part))) for part in color)
-    if all(abs(a - b) < 0.004 for a, b in zip(order.color, color, strict=True)):
+    if all(abs(a - b) < 0.004 for a, b in zip(color_of(order), color, strict=True)):
         return None
+    if isinstance(order, AddTextBox) and order.tip is not None:
+        return Replace(order, replace(order, line_color=color))
     return Replace(order, replace(order, color=color))
 
 
@@ -190,6 +266,12 @@ def resized(order: Command, handle: int, point: Point, page: Size) -> Replace | 
         new = replace(order, start=ends[0], end=ends[1])
         if abs(ends[0][0] - ends[1][0]) + abs(ends[0][1] - ends[1][1]) < MIN_SHAPE:
             return None
+    elif corner_by_corner(order):
+        points = [*order.points]
+        points[handle] = point
+        new = replace(order, points=tuple(points))
+    elif handle == TIP:
+        new = replace(order, tip=point)
     elif handle in (RIGHT_SIDE, LEFT_SIDE):
         new = _widened(order, handle, point[0], bounds(order, page[0]), page)
     else:
@@ -230,6 +312,8 @@ def _stretched(order: Command, fixed: Point, point: Point, old: Rect, page: Size
             ys = (y0, y1) if sy <= ey else (y1, y0)
             return replace(order, start=(xs[0], ys[0]), end=(xs[1], ys[1]))
         return replace(order, start=(x0, y0), end=(x1, y1))
+    if isinstance(order, AddPath):  # a straight rectangle
+        return replace(order, points=frame_corners((x0, y0), (x1, y1)))
     old_width, old_height = old[2] - old[0], old[3] - old[1]
     if isinstance(order, AddPicture):
         # A picture keeps its shape: it grows as far as the corner dragged goes.
@@ -299,4 +383,39 @@ def copy_of(
         # A text is wrapped again where it lands: it must have its room there.
         dx = min(dx, size[0] - x1)
     dx, dy = _kept_inside(copy, dx, dy, size)
-    return _shifted(copy, dx, dy)
+    copy = _shifted(copy, dx, dy)
+    if isinstance(copy, AddTextBox) and copy.tip is not None:
+        copy = replace(copy, tip=_inside(copy.tip, size))
+    return copy
+
+
+def side_near(order: AddPath, point: Point, reach: float) -> int | None:
+    """The side of a shape of several corners that passes by a point, or None."""
+    if not corner_by_corner(order):
+        return None
+    points = order.points
+    after = [*points[1:], points[0]] if fewest_corners(order.kind) == 3 else points[1:]
+    away, side = min(
+        (to_segment(point, first, last), side)
+        for side, (first, last) in enumerate(zip(points, after, strict=False))
+    )
+    return side if away <= reach else None
+
+
+def corner_near(order: AddPath, point: Point, reach: float) -> int | None:
+    """The corner of a shape that is at a point, or None."""
+    if not corner_by_corner(order):
+        return None
+    away, corner = min((math.dist(point, at), index) for index, at in enumerate(order.points))
+    return corner if away <= reach else None
+
+
+def with_arrow_changed(order: AddTextBox, page: Size) -> Replace:
+    """The order that gives a text an arrow (down and to its left, or wherever
+    there is room, to be taken from there to its place) or takes it away."""
+    if order.tip is not None:
+        return Replace(order, replace(order, tip=None))
+    x0, y0, x1, y1 = bounds(order, page[0])
+    x = x0 - 40 if x0 >= 48 else min(page[0], x1 + 40)
+    y = y1 + 40 if y1 + 44 <= page[1] else max(0.0, y0 - 40)
+    return Replace(order, replace(order, tip=(x, y)))

@@ -9,6 +9,9 @@ one is put by an order, like every other change, and read back from the
 document by ``page_drawings`` with all it is made of, so that the eraser can
 take it away (and undo can bring it back exactly as it was).
 
+A line of several stretches, a polygon and a cloud go through as many corners
+as wanted (``AddPath``); the rest are drawn between two points (``AddShape``).
+
 ``page_drawings`` also reads the highlights, underlines and strike-outs, for
 the same eraser.
 
@@ -51,12 +54,31 @@ OVAL = "oval"
 TRIANGLE = "triangle"
 RHOMBUS = "rhombus"
 BRACE = "brace"  # a curly bracket, "{", that groups what is next to it
-SHAPES = (ARROW, DOUBLE_ARROW, ELBOW, LINE, BOX, OVAL, TRIANGLE, RHOMBUS, BRACE)
+POLYLINE = "polyline"  # a line of several stretches
+POLYGON = "polygon"
+CLOUD = "cloud"  # a polygon with the edge of a cloud, as plans are revised
+# The ones drawn corner by corner, through as many as wanted.
+PATH_SHAPES = (POLYLINE, POLYGON, CLOUD)
+CLOSED_PATHS = (POLYGON, CLOUD)
+SHAPES = (
+    ARROW,
+    DOUBLE_ARROW,
+    ELBOW,
+    LINE,
+    POLYLINE,
+    BOX,
+    OVAL,
+    TRIANGLE,
+    RHOMBUS,
+    POLYGON,
+    CLOUD,
+    BRACE,
+)
 # Drawn from one end to the other; the rest fill the frame between two corners.
 LINE_SHAPES = (LINE, ARROW, DOUBLE_ARROW, ELBOW)
 FRAMED_SHAPES = (BOX, OVAL, TRIANGLE, RHOMBUS, BRACE)
 # The ones that close and can be filled.
-FILLABLE = (BOX, OVAL, TRIANGLE, RHOMBUS)
+FILLABLE = (BOX, OVAL, TRIANGLE, RHOMBUS, POLYGON, CLOUD)
 DRAWING_KINDS = (INK, *SHAPES)
 PICTURE = "picture"  # a picture put here: one's signature or initials
 # The tools that are held in hand: the pen, the shapes and the eraser.
@@ -73,6 +95,7 @@ WIDTHS = (1.0, 2.0, 4.0, 8.0)  # the thicknesses at hand, in points
 DEFAULT_WIDTH = 2.0
 MIN_WIDTH, MAX_WIDTH = 0.5, 24.0
 MIN_SHAPE = 3.0  # points; a shape smaller than this is a slip of the hand
+MAX_CORNERS = 2000  # of a path: more is not something drawn by hand
 # PyMuPDF keeps a box or an oval in a rectangle this much bigger all round.
 _BOX_PADDING = 1.0
 # With pressure, a stroke goes from this much to this much of its thickness.
@@ -237,7 +260,7 @@ class AddShape:
     def apply(self, doc) -> list[int]:
         import pymupdf
 
-        if self.kind not in SHAPES:
+        if self.kind not in SHAPES or self.kind in PATH_SHAPES:
             raise CommandError(f"unknown shape: {self.kind}")
         try:
             page = doc[self.page]
@@ -266,19 +289,7 @@ class AddShape:
                         annotation = page.add_polyline_annot(corners)
                         if self.kind == ELBOW:
                             annotation.set_line_ends(none, arrow)
-                width = clamp_width(self.width)
-                if self.dashed:
-                    dash, gap = max(3, round(3 * width)), max(2, round(2 * width))
-                    annotation.set_border(width=width, dashes=[dash, gap])
-                else:
-                    annotation.set_border(width=width)
-                if self.fill and self.kind in FILLABLE:
-                    annotation.set_colors(stroke=self.color, fill=fill_tone(self.color))
-                    # Mixed like a highlighter: the text underneath is still read.
-                    annotation.set_blendmode(pymupdf.PDF_BM_Multiply)
-                else:
-                    annotation.set_colors(stroke=self.color)
-                annotation.set_opacity(max(0.05, _unit(self.opacity)))
+                _dress(annotation, self)
                 annotation.update()
                 _name_it(doc, annotation, self.name)
                 if self.kind not in (LINE, ARROW, DOUBLE_ARROW, BOX, OVAL):
@@ -327,6 +338,228 @@ class AddShape:
             data.get("fill") is True,
             data.get("dashed") is True,
         )
+
+
+def _dress(annotation, order) -> None:
+    """Give a shape the colour, the thickness, the dashes and the fill of its order."""
+    import pymupdf
+
+    width = clamp_width(order.width)
+    if order.dashed:
+        dash, gap = max(3, round(3 * width)), max(2, round(2 * width))
+        annotation.set_border(width=width, dashes=[dash, gap])
+    else:
+        annotation.set_border(width=width)
+    if order.fill and order.kind in FILLABLE:
+        annotation.set_colors(stroke=order.color, fill=fill_tone(order.color))
+        # Mixed like a highlighter: the text underneath is still read.
+        annotation.set_blendmode(pymupdf.PDF_BM_Multiply)
+    else:
+        annotation.set_colors(stroke=order.color)
+    annotation.set_opacity(max(0.05, _unit(order.opacity)))
+
+
+@dataclass(frozen=True)
+class AddPath:
+    """A line of several stretches, a polygon or a cloud, through its corners."""
+
+    kind: str  # one of PATH_SHAPES
+    page: int
+    points: tuple[Point, ...]  # as the page is shown
+    color: Color
+    width: float
+    opacity: float
+    name: str
+    fill: bool = False  # a closed one: filled with a light tone of its colour
+    dashed: bool = False
+
+    def pages(self) -> list[int]:
+        return [self.page]
+
+    def apply(self, doc) -> list[int]:
+        import pymupdf
+
+        if self.kind not in PATH_SHAPES:
+            raise CommandError(f"unknown shape: {self.kind}")
+        if len(self.points) < fewest_corners(self.kind):
+            raise CommandError("it has too few corners")
+        try:
+            page = doc[self.page]
+            if find_annotation(page, self.name) is None:
+                turn = page.derotation_matrix
+                corners = [pymupdf.Point(point) * turn for point in self.points]
+                closed = self.kind in CLOSED_PATHS
+                add = page.add_polygon_annot if closed else page.add_polyline_annot
+                annotation = add(corners)
+                _dress(annotation, self)
+                annotation.update()
+                _name_it(doc, annotation, self.name)
+                doc.xref_set_key(annotation.xref, SHAPE_KEY, f"/{self.kind}")
+                if self.kind == CLOUD:
+                    _draw_cloud(doc, page, annotation, clamp_width(self.width))
+        except CommandError:
+            raise
+        except Exception as error:
+            raise CommandError(f"cannot draw the shape: {error}") from error
+        return self.pages()
+
+    def undo(self, doc) -> list[int]:
+        return _remove(doc, self.page, self.name)
+
+    def to_dict(self) -> dict:
+        return (
+            {
+                "what": "add_path",
+                "kind": self.kind,
+                "page": self.page,
+                "points": [list(point) for point in self.points],
+                "color": list(self.color),
+                "width": self.width,
+                "opacity": self.opacity,
+                "name": self.name,
+            }
+            | ({"fill": True} if self.fill else {})
+            | ({"dashed": True} if self.dashed else {})
+        )
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "AddPath":
+        return cls(
+            str(data["kind"]),
+            int(data["page"]),
+            _points(data["points"]),
+            _color(data["color"]),
+            float(data["width"]),
+            float(data.get("opacity", 1.0)),
+            str(data["name"]),
+            data.get("fill") is True,
+            data.get("dashed") is True,
+        )
+
+
+def fewest_corners(kind: str) -> int:
+    return 3 if kind in CLOSED_PATHS else 2
+
+
+def framed(points) -> bool:
+    """Whether the corners are those of a straight rectangle: a cloud drawn by
+    dragging, which is resized by its frame and not corner by corner."""
+    if len(points) != 4:
+        return False
+    (ax, ay), (bx, by), (cx, cy), (dx, dy) = points
+    one = ay == by and bx == cx and cy == dy and dx == ax
+    other = ax == bx and by == cy and cx == dx and dy == ay
+    near = 0.05  # a PDF keeps its numbers a little rounded
+    if not (one or other):
+        level = abs(ay - by) < near and abs(bx - cx) < near
+        level = level and abs(cy - dy) < near and abs(dx - ax) < near
+        upright = abs(ax - bx) < near and abs(by - cy) < near
+        upright = upright and abs(cx - dx) < near and abs(dy - ay) < near
+        if not (level or upright):
+            return False
+    return abs(cx - ax) >= near and abs(cy - ay) >= near
+
+
+def frame_corners(start: Point, end: Point) -> tuple[Point, ...]:
+    """The four corners of the rectangle between two points, clockwise from
+    the top left one."""
+    x0, x1 = sorted((start[0], end[0]))
+    y0, y1 = sorted((start[1], end[1]))
+    return ((x0, y0), (x1, y0), (x1, y1), (x0, y1))
+
+
+def puff_size(width: float) -> float:
+    """The radius of the puffs of a cloud drawn with a line this thick."""
+    return min(14.0, 4.0 + 1.2 * width)
+
+
+def cloud_outline(points, width: float) -> list[Point]:
+    """The edge of a cloud round some corners: a row of puffs, all outwards.
+
+    There is a puff centred on each corner and as many as fit, evenly, along
+    each side. It is the same line on the screen and in the PDF.
+    """
+    corners = [points[0]]
+    for point in points[1:]:
+        if math.dist(point, corners[-1]) > 0.01:
+            corners.append(point)
+    if len(corners) > 1 and math.dist(corners[0], corners[-1]) <= 0.01:
+        corners.pop()
+    if len(corners) < 3:
+        return list(points)
+    if _area(corners) < 0:
+        corners.reverse()  # always the same way round: the puffs go outwards
+    radius = puff_size(width)
+    count = len(corners)
+    sides = []  # of each side: how many puffs it is cut into and half of each
+    for index, first in enumerate(corners):
+        length = math.dist(first, corners[(index + 1) % count])
+        pieces = max(1, round(length / (2 * radius)))
+        sides.append((pieces, length / pieces / 2))
+    outline: list[Point] = []
+
+    def puff(centre: Point, start: float, sweep: float, first: float, last: float) -> None:
+        steps = max(2, math.ceil(sweep / (math.pi / 12)))
+        for step in range(steps + 1):
+            along = step / steps
+            angle, reach = start + sweep * along, first + (last - first) * along
+            outline.append(
+                (centre[0] + reach * math.cos(angle), centre[1] + reach * math.sin(angle))
+            )
+
+    for index, corner in enumerate(corners):
+        before, after = corners[index - 1], corners[(index + 1) % count]
+        pieces, half = sides[index]
+        came = math.atan2(before[1] - corner[1], before[0] - corner[0])
+        goes = math.atan2(after[1] - corner[1], after[0] - corner[0])
+        puff(corner, came, (goes - came) % (2 * math.pi), sides[index - 1][1], half)
+        ux, uy = math.cos(goes), math.sin(goes)
+        for piece in range(1, pieces):
+            centre = (corner[0] + ux * half * 2 * piece, corner[1] + uy * half * 2 * piece)
+            puff(centre, goes + math.pi, math.pi, half, half)
+    return outline
+
+
+_PATH_LINE = re.compile(r"\S+ \S+ (?:m|l)|h")
+
+
+def _draw_cloud(doc, page, annotation, width: float) -> None:
+    """Give a polygon the edge of a cloud: the standard one ("border effect"),
+    drawn here so that every viewer shows the same."""
+    xref = annotation.xref
+    look = doc.xref_get_key(xref, "AP/N")
+    written = doc.xref_get_key(xref, "Vertices")[1]
+    numbers = [float(number) for number in _NUMBER.findall(written)]
+    corners = list(zip(numbers[0::2], numbers[1::2], strict=True))
+    outline = cloud_outline(corners, width)
+    doc.xref_set_key(xref, "BE", f"<</S/C/I {2 if width >= 3 else 1}>>")
+    if look[0] != "xref":
+        return
+    look_xref = int(look[1].split()[0])
+    rows = doc.xref_stream(look_xref).decode("latin-1").split("\n")
+    places = [at for at, row in enumerate(rows) if _PATH_LINE.fullmatch(row.strip())]
+    if not places or places != list(range(places[0], places[-1] + 1)):
+        return  # not the look that is known: a plain polygon, still a cloud for others
+    path = [f"{x:.2f} {y:.2f} {'l' if at else 'm'}" for at, (x, y) in enumerate(outline)]
+    rows[places[0] : places[-1] + 1] = ["1 j", *path, "h"]
+    doc.update_stream(look_xref, "\n".join(rows).encode("latin-1"))
+    room = width / 2 + 1
+    box = (
+        min(x for x, _ in outline) - room,
+        min(y for _, y in outline) - room,
+        max(x for x, _ in outline) + room,
+        max(y for _, y in outline) + room,
+    )
+    inner = (
+        min(x for x, _ in corners) - box[0],
+        min(y for _, y in corners) - box[1],
+        box[2] - max(x for x, _ in corners),
+        box[3] - max(y for _, y in corners),
+    )
+    place = "[" + " ".join(f"{number:.2f}" for number in box) + "]"
+    doc.xref_set_key(look_xref, "BBox", place)
+    doc.xref_set_key(xref, "Rect", place)
+    doc.xref_set_key(xref, "RD", "[" + " ".join(f"{number:.2f}" for number in inner) + "]")
 
 
 def fill_tone(color: Color) -> Color:
@@ -410,6 +643,7 @@ def shape_points(kind: str, start: Point, end: Point) -> list[Point]:
 
 register_reader("add_ink", AddInk.from_dict)
 register_reader("add_shape", AddShape.from_dict)
+register_reader("add_path", AddPath.from_dict)
 
 
 def new_ink(
@@ -446,6 +680,42 @@ def new_shape(
     return AddShape(
         kind, page, start, end, color, clamp_width(width), opacity, new_name(), fill, bool(dashed)
     )
+
+
+def new_path(
+    kind: str,
+    page: int,
+    points,
+    color: Color = SHAPE_COLOR,
+    width: float = DEFAULT_WIDTH,
+    opacity: float = 1.0,
+    fill: bool = False,
+    dashed: bool = False,
+) -> AddPath | None:
+    """The order for a shape of several corners, or None if there are too few
+    or it is too small to be meant."""
+    corners = tidy_corners(kind, points)
+    if len(corners) < fewest_corners(kind):
+        return None
+    xs, ys = [x for x, _ in corners], [y for _, y in corners]
+    if max(max(xs) - min(xs), max(ys) - min(ys)) < MIN_SHAPE:
+        return None
+    fill = bool(fill) and kind in FILLABLE
+    return AddPath(
+        kind, page, corners, color, clamp_width(width), opacity, new_name(), fill, bool(dashed)
+    )
+
+
+def tidy_corners(kind: str, points) -> tuple[Point, ...]:
+    """The corners without those put twice on the same place (a double click
+    puts the last one twice; a polygon may be closed on its first one)."""
+    corners: list[Point] = []
+    for point in _points(points)[:MAX_CORNERS]:
+        if not corners or math.dist(point, corners[-1]) >= 0.5:
+            corners.append(point)
+    if kind in CLOSED_PATHS and len(corners) > 1 and math.dist(corners[0], corners[-1]) < 0.5:
+        corners.pop()
+    return tuple(corners)
 
 
 def thinned(points, apart: float = 0.7) -> tuple[Point, ...]:
@@ -675,6 +945,18 @@ class PageDrawing:
                 self.name,
                 self.pressures,
             )
+        if self.kind in PATH_SHAPES:
+            return AddPath(
+                self.kind,
+                self.page,
+                self.strokes[0],
+                self.color,
+                self.width,
+                self.opacity,
+                self.name,
+                self.fill,
+                self.dashed,
+            )
         start, end = self.strokes[0]
         return AddShape(
             self.kind,
@@ -706,10 +988,15 @@ class PageDrawing:
             return _near_oval(self.rect, x, y, near) or (
                 self.fill and _near_oval(self.rect, x, y, 0.0)
             )
-        if self.kind in (TRIANGLE, RHOMBUS, ELBOW, BRACE):
-            start, end = self.strokes[0]
-            corners = shape_points(self.kind, start, end)
-            closed = self.kind in (TRIANGLE, RHOMBUS)
+        if self.kind in (TRIANGLE, RHOMBUS, ELBOW, BRACE, *PATH_SHAPES):
+            if self.kind == CLOUD:
+                corners = cloud_outline(self.strokes[0], self.width)
+            elif self.kind in PATH_SHAPES:
+                corners = list(self.strokes[0])
+            else:
+                start, end = self.strokes[0]
+                corners = shape_points(self.kind, start, end)
+            closed = self.kind in (TRIANGLE, RHOMBUS, *CLOSED_PATHS)
             if closed and self.fill and _in_polygon((x, y), corners):
                 return True
             pairs = zip(corners, corners[1:] + corners[:1] if closed else corners[1:], strict=False)
@@ -777,9 +1064,14 @@ def _look(annotation) -> tuple[bool, bool]:
     return fill, dashed
 
 
-def _our_shape(doc, page, annotation) -> tuple[str, tuple[Point, Point]] | None:
-    """A polygon or a broken line made here: what it is and its two points."""
+def _our_shape(doc, page, annotation) -> tuple[str, tuple[Point, ...]] | None:
+    """A polygon or a broken line made here: what it is and its two points, or
+    all its corners if it is one of ``PATH_SHAPES``."""
     kind = doc.xref_get_key(annotation.xref, SHAPE_KEY)
+    if kind[0] == "name" and kind[1].lstrip("/") in PATH_SHAPES:
+        shape = kind[1].lstrip("/")
+        corners = tuple(_shown(page, point) for point in annotation.vertices or ())
+        return (shape, corners) if len(corners) >= fewest_corners(shape) else None
     ends = doc.xref_get_key(annotation.xref, ENDS_KEY)
     if kind[0] != "name" or ends[0] != "array":
         return None
@@ -845,7 +1137,7 @@ def page_drawings(doc, page_number: int) -> list[PageDrawing]:
             )
         elif kind in ("Polygon", "PolyLine"):
             ours = _our_shape(doc, page, annotation)
-            if ours is not None:
+            if ours is not None:  # (of a path, all its corners)
                 shape, ends = ours
                 fill, dashed = _look(annotation)
                 found.append(
@@ -940,7 +1232,12 @@ def page_drawings(doc, page_number: int) -> list[PageDrawing]:
     return found
 
 
-_MARKUP_TYPES = {"Highlight": "highlight", "Underline": "underline", "StrikeOut": "strikeout"}
+_MARKUP_TYPES = {
+    "Highlight": "highlight",
+    "Underline": "underline",
+    "Squiggly": "squiggly",
+    "StrikeOut": "strikeout",
+}
 
 
 def drawing_at(drawings: list[PageDrawing], x: float, y: float, reach: float = 3.0):

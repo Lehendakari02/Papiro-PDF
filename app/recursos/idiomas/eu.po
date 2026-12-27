@@ -752,6 +752,10 @@ msgstr "Dokumentu honetako beste orrialde batera"
 msgid "A otro documento"
 msgstr "Beste dokumentu batera"
 
+#: app/ui/help_topics.py
+msgid "A un cuadro de texto ya puesto también se le puede poner una flecha, o quitársela, con el botón derecho."
+msgstr "Lehendik jarritako testu-koadro bati ere gezia jar edo ken diezaiokezu, eskuineko botoiarekin."
+
 #: app/ui/link_dialog.py
 msgid "A una web o un correo"
 msgstr "Webgune edo posta batera"
@@ -1551,6 +1555,10 @@ msgstr "PDF honen barruan doazen fitxategiak, faktura elektroniko baten XMLa edo
 msgid "Archivos {0} (*{0})"
 msgstr "{0} fitxategiak (*{0})"
 
+#: app/ui/main_window.py
+msgid "Arrastra desde lo que señalas hasta donde irá el texto (Esc: dejarlo)."
+msgstr "Arrastatu seinalatzen duzunetik testua joango den lekuraino (Esc: utzi)."
+
 #: app/ui/help_topics.py
 msgid "Arrastra el ratón sobre el texto para seleccionarlo."
 msgstr "Arrastatu sagua testuaren gainean hautatzeko."
@@ -1578,6 +1586,10 @@ msgstr "Arrastatu testua estutzeko edo zabaltzeko. Klik bikoitza: zabalera autom
 #: app/ui/text_editor.py
 msgid "Arrastra para mover el texto"
 msgstr "Arrastatu testua mugitzeko"
+
+#: app/ui/main_window.py
+msgid "Arrastra para rodear una zona, o un clic en cada esquina y doble clic al final."
+msgstr "Arrastatu eremu bat inguratzeko, edo klik izkina bakoitzean eta klik bikoitza amaieran."
 
 #: app/ui/zoom_control.py
 msgid "Arrastra para ver el documento más grande o más pequeño"
@@ -1899,6 +1911,10 @@ msgstr "testua gehitu; testua jarri; testua txertatu; testua sartu; pdf-an idatz
 #: app/ui/settings_dialog.py
 msgid "Añadir un &sello de tiempo (necesita internet)"
 msgstr "Gehitu &denbora-zigilu bat (internet behar du)"
+
+#: app/ui/pdf_view.py
+msgid "Añadir un punto aquí"
+msgstr "Gehitu puntu bat hemen"
 
 #: app/ui/many_files_dialog.py
 msgid "Añadir una &carpeta…"
@@ -3031,6 +3047,10 @@ msgstr "Hainbat profilekin, «Nire datuak» aukerak bakoitzarekin betetzea eskai
 msgid "Con «Con sus subcarpetas» entra también lo que hay dentro de las carpetas, y las copias se guardan en las mismas subcarpetas."
 msgstr "«Bere azpikarpetekin» aukerarekin karpeten barruan dagoena ere sartzen da, eta kopiak azpikarpeta berberetan gordetzen dira."
 
+#: app/ui/help_topics.py
+msgid "Con «Globo con flecha» escribes un comentario que señala justo lo que dices."
+msgstr "«Bunbuiloa geziarekin» erabiliz, zertaz ari zaren zehatz seinalatzen duen iruzkina idazten duzu."
+
 #: app/ui/settings_dialog.py
 msgid "Con «Guardar solo» activado, al cerrar también se guarda sin preguntar."
 msgstr "«Gorde bakarrik» aktibatuta, ixtean ere galdetu gabe gordetzen da."
@@ -3257,6 +3277,10 @@ msgstr "testua kopiatu; paragrafoa kopiatu; kopiatu eta itsatsi; testua hautatu"
 #: app/ui/print_dialog.py
 msgid "Copias"
 msgstr "Kopiak"
+
+#: app/ui/help_topics.py
+msgid "corregir falta ortografía error ondas zigzag"
+msgstr "zuzendu akatsa ortografia errorea uhinak sigi-saga"
 
 #: app/ui/everyday.py
 msgid "corregir faltas; revisar ortografía"
@@ -3622,6 +3646,10 @@ msgstr "Utzi hutsik"
 #: app/ui/help_topics.py
 msgid "Dejar todas las páginas en A4 (o A3, A5, Carta, Legal), sin deformarlas"
 msgstr "Utzi orrialde guztiak A4 tamainan (edo A3, A5, Letter, Legal), deformatu gabe"
+
+#: app/ui/path_tool.py
+msgid "Dejarlo sin poner"
+msgstr "Utzi jarri gabe"
 
 #: app/ui/settings_dialog.py
 msgid "Demuestra ante cualquiera la hora exacta de la firma. Se pide a un servidor de sellos de tiempo, al que solo se envía una huella del documento, nunca el documento. Sin él la firma vale igual."
@@ -4933,8 +4961,8 @@ msgid "En la flecha de «Reconocer texto», elige «Volver a reconocer texto»."
 msgstr "«Ezagutu testua» botoiaren gezian, aukeratu «Ezagutu testua berriro»."
 
 #: app/ui/help_topics.py
-msgid "En la flecha del botón elige la forma: flecha, línea, recuadro, óvalo, triángulo, rombo, llave…"
-msgstr "Botoiaren gezian aukeratu forma: gezia, lerroa, laukia, obaloa, triangelua, erronboa, giltza…"
+msgid "En la flecha del botón elige la forma: flecha, línea, recuadro, óvalo, triángulo, rombo, llave, línea de varios tramos, polígono, nube…"
+msgstr "Botoiaren gezian aukeratu forma: gezia, lerroa, laukia, obaloa, triangelua, erronboa, giltza, hainbat zatiko lerroa, poligonoa, hodeia…"
 
 #: app/ui/help_topics.py
 msgid "En la flecha también está «Guardar en favoritas»."
@@ -4955,6 +4983,10 @@ msgstr "Eremuak dituzten fakturetan, guztirakoa eta BEZa berez kalkulatzen dira 
 #: app/ui/help_topics.py
 msgid "En las fechas vale «1/2/26», «01-02-2026», «1 feb 2026» o «hoy»: se escriben como pide el formulario, por ejemplo «01/02/2026»."
 msgstr "Datetan balio dute «1/2/26», «01-02-2026», «1 feb 2026» edo «gaur»: inprimakiak eskatzen duen bezala idazten dira, adibidez «01/02/2026»."
+
+#: app/ui/help_topics.py
+msgid "En las formas de varias esquinas, arrastra una esquina para moverla, o el punto redondo del medio de un lado para sacar otra. El botón derecho añade y quita puntos."
+msgstr "Hainbat izkinako formetan, arrastatu izkina bat mugitzeko, edo alde baten erdiko puntu biribila beste bat ateratzeko. Eskuineko botoiak puntuak gehitzen eta kentzen ditu."
 
 #: app/ui/help_topics.py
 msgid "En las miniaturas también está con el clic derecho. Deshacer quita la copia."
@@ -5071,6 +5103,10 @@ msgstr "«Tresna-barra» atalean ikonoak bakarrik utz ditzakezu lekua irabazteko
 #: app/ui/help_topics.py
 msgid "En «Descripción» cambia el título, el autor, el asunto o las palabras clave y pulsa «Aplicar»; el archivo cambia al guardar."
 msgstr "«Deskribapena» atalean aldatu izenburua, egilea, gaia edo gako-hitzak eta sakatu «Aplikatu»; fitxategia gordetzean aldatzen da."
+
+#: app/ui/help_topics.py
+msgid "En «Formas» hay una nube para rodear lo que hay que revisar en un plano."
+msgstr "«Formak» atalean hodei bat dago, plano batean berrikusi beharrekoa inguratzeko."
 
 #: app/ui/help_topics.py
 msgid "En «Idioma» eliges el idioma del programa (español, inglés, catalán, euskera o gallego). Al principio es el de Windows. Se cambia al reiniciar, y tus pestañas vuelven solas."
@@ -5452,6 +5488,10 @@ msgid "Escribe y pulsa Tab para pasar al siguiente campo; Esc para terminar."
 msgstr "Idatzi eta sakatu Tab hurrengo eremura pasatzeko; Esc amaitzeko."
 
 #: app/ui/help_topics.py
+msgid "Escribe y pulsa «Hecho», o haz clic fuera."
+msgstr "Idatzi eta sakatu «Eginda», edo egin klik kanpoan."
+
+#: app/ui/help_topics.py
 msgid "Escribe «3.2» o «capítulo II» en la casilla de la página y te lleva a ese apartado."
 msgstr "Idatzi «3.2» edo «capítulo II» orrialdearen laukian eta atal horretara eramango zaitu."
 
@@ -5602,10 +5642,6 @@ msgstr "Itxaron une bat: zerrenda irakurtzen ari da oraindik."
 #: app/ui/help_topics.py
 msgid "esquema"
 msgstr "eskema"
-
-#: app/ui/help_topics.py
-msgid "esquema flecha recuadro círculo llave"
-msgstr "eskema gezi lauki zirkulu giltza"
 
 #: app/ui/batch_sign_dialog.py
 msgid "Esquina de la página"
@@ -5838,6 +5874,14 @@ msgstr "ikasi; ikasgaia galdetu; buruz ikasi; azterketa prestatu"
 #: app/ui/help_topics.py
 msgid "Está apagado cuando no hay nada pendiente."
 msgstr "Itzalita dago ezer zain ez dagoenean."
+
+#: app/ui/help_topics.py
+msgid "Está en la flecha del botón «Subrayar»."
+msgstr "«Azpimarratu» botoiaren gezian dago."
+
+#: app/ui/help_topics.py
+msgid "Está en la flecha del botón «Texto». También en el botón derecho, sobre la página."
+msgstr "«Testua» botoiaren gezian dago. Baita eskuineko botoian ere, orriaren gainean."
 
 #: app/ui/compare_window.py
 msgid "Está en la nueva y no en la anterior"
@@ -6353,6 +6397,11 @@ msgstr "Biratu ikuspegia"
 msgid "girar voltear"
 msgstr "biratu irauli"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Globo con flecha"
+msgstr "Bunbuiloa geziarekin"
+
 #: app/ui/mail_dialog.py
 msgid "Gmail, en el navegador"
 msgstr "Gmail, nabigatzailean"
@@ -6834,6 +6883,10 @@ msgstr "Egin klik batean aukeratzeko. Arrastatu mugitzeko, edo tiratu izkina bat
 #: app/ui/help_topics.py
 msgid "Haz clic en uno y escribe directamente en la página: cambia, añade o borra lo que quieras."
 msgstr "Egin klik batean eta idatzi zuzenean orrialdean: aldatu, gehitu edo ezabatu nahi duzuna."
+
+#: app/ui/help_topics.py
+msgid "Haz clic en él para elegirlo: arrastra el texto y la flecha sigue señalando el mismo sitio; arrastra la punta para que señale otra cosa."
+msgstr "Egin klik hautatzeko: arrastatu testua eta geziak leku bera seinalatzen jarraitzen du; arrastatu punta beste zerbait seinala dezan."
 
 #: app/ui/help_topics.py
 msgid "Haz lo mismo con las iniciales."
@@ -7338,6 +7391,10 @@ msgid "La flecha ofrece tapar el texto seleccionado o «Buscar y tapar en todo e
 msgstr "Geziak hautatutako testua estaltzea edo «Bilatu eta estali dokumentu osoan…» eskaintzen du (NAN bat, kontu bat)."
 
 #: app/ui/help_topics.py
+msgid "La flecha y el recuadro salen con el color y el grosor de «Formas». Con el globo elegido, la barra pequeña les cambia el color."
+msgstr "Geziak eta laukiak «Formak» tresnaren kolorea eta lodiera hartzen dituzte. Bunbuiloa hautatuta, barra txikiak kolorea aldatzen die."
+
+#: app/ui/help_topics.py
 msgid "La forma recién hecha queda elegida: puedes ajustarla con sus tiradores sin soltar la herramienta."
 msgstr "Egin berri den forma aukeratuta geratzen da: bere heldulekuekin doi dezakezu tresna utzi gabe."
 
@@ -7360,6 +7417,10 @@ msgstr "Irudia ikusten ari zaren orrialdean agertzen da: arrastatu bere lekura e
 #: app/ui/main_window.py
 msgid "La impresora «{0}» no responde. Comprueba que está encendida."
 msgstr "«{0}» inprimagailuak ez du erantzuten. Egiaztatu piztuta dagoela."
+
+#: app/ui/help_topics.py
+msgid "La línea de varios tramos y el polígono se dibujan con un clic en cada esquina y doble clic en la última. La nube, igual o arrastrando para rodear una zona."
+msgstr "Hainbat zatiko lerroa eta poligonoa izkina bakoitzean klik eginez eta azkenean klik bikoitza eginez marrazten dira. Hodeia, berdin edo eremu bat inguratzeko arrastatuz."
 
 #: app/ui/help_topics.py
 msgid "La pestaña lleva el nombre del original («Informe.doc», «Informe.docx»), para distinguirlos aunque se llamen igual."
@@ -7844,6 +7905,15 @@ msgstr "Zerrendak: puntuen edo zenbakien botoiak bat jartzen du Sartu teklarekin
 msgid "Listo para enviar: «{0}» ({1})."
 msgstr "Bidaltzeko prest: «{0}» ({1})."
 
+#: app/ui/help_topics.py
+msgid "llamada bocadillo señalar indicar apuntar flecha comentario recuadro globo"
+msgstr "deia bunbuiloa seinalatu adierazi gezia iruzkina laukia puxika"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "llamada callout bocadillo señalar indicar apuntar flecha texto comentario"
+msgstr "deia callout bunbuiloa seinalatu adierazi gezia testua iruzkina"
+
 #: app/ui/main_window.py
 msgid "Llave { }"
 msgstr "Giltza { }"
@@ -8104,6 +8174,10 @@ msgid "Línea"
 msgstr "Lerroa"
 
 #: app/ui/main_window.py
+msgid "Línea de varios tramos"
+msgstr "Hainbat zatiko lerroa"
+
+#: app/ui/main_window.py
 msgid "Línea discontinua"
 msgstr "Lerro etena"
 
@@ -8121,6 +8195,11 @@ msgstr "marra marrak lauki laukiak kutxa ertza ertzak markoa taula sareta lerroa
 #: app/ui/help_topics.py
 msgid "línea marcar"
 msgstr "lerro markatu"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "línea ondas marcar falta error zigzag"
+msgstr "lerroa uhinak markatu akatsa errorea sigi-saga"
 
 #: app/ui/help_topics.py
 msgid "mano alzada lápiz boli bolígrafo pintar"
@@ -8311,6 +8390,10 @@ msgstr "Idazten duzun bitartean, gaizki idatzitako hitzak lerro gorri uhindu bat
 #: app/ui/help_topics.py
 msgid "Mientras están ocultas, el mismo sitio dice «Mostrar anotaciones»: púlsalo y vuelven."
 msgstr "Ezkutatuta dauden bitartean, leku berean «Erakutsi oharrak» jartzen du: sakatu eta itzuliko dira."
+
+#: app/ui/help_topics.py
+msgid "Mientras la dibujas, «Deshacer» quita la última esquina, y puedes moverte por la página y acercarte entre un clic y otro."
+msgstr "Marrazten duzun bitartean, «Desegin» botoiak azken izkina kentzen du, eta orrian mugi zaitezke eta hurbil zaitezke klik baten eta bestearen artean."
 
 #: app/ui/help_topics.py
 msgid "Mientras lo ves, el mismo sitio dice «Dejar de ver dos documentos»."
@@ -9264,6 +9347,14 @@ msgstr "Beste programekin (Adobe, Edge…) edo beste pertsona batzuek egindako o
 msgid "Notas y textos"
 msgstr "Oharrak eta testuak"
 
+#: app/ui/main_window.py
+msgid "Nube"
+msgstr "Hodeia"
+
+#: app/ui/help_topics.py
+msgid "nube polígono varios tramos quebrada plano revisión esquema flecha recuadro círculo llave"
+msgstr "hodeia poligonoa hainbat zati lerro hautsia planoa berrikuspena eskema gezi lauki zirkulu giltza"
+
 #: app/ui/help_topics.py
 msgid "nuevo crear blanco vacío hoja cuaderno"
 msgstr "berria sortu zuria hutsa orria koadernoa"
@@ -9657,6 +9748,10 @@ msgid "Para cambiar el color de un subrayado, haz clic en él y elige otro."
 msgstr "Azpimarra baten kolorea aldatzeko, egin klik gainean eta aukeratu beste bat."
 
 #: app/ui/help_topics.py
+msgid "Para cambiar lo que dice, haz doble clic en el texto."
+msgstr "Dioena aldatzeko, egin klik bikoitza testuan."
+
+#: app/ui/help_topics.py
 msgid "Para cambiar un texto ya puesto, haz doble clic en él."
 msgstr "Jarritako testu bat aldatzeko, egin klik bikoitza gainean."
 
@@ -10018,6 +10113,10 @@ msgstr "PNG (garbia, dokumentuetarako)"
 msgid "PNG (nítidas, para documentos)"
 msgstr "PNG (zorrotzak, dokumentuetarako)"
 
+#: app/ui/main_window.py
+msgid "Polígono"
+msgstr "Poligonoa"
+
 #: app/ui/crop_dialog.py
 msgid "Pon cuántos milímetros quitar de algún lado."
 msgstr "Jarri alderen batetik zenbat milimetro kendu."
@@ -10067,6 +10166,10 @@ msgstr "Jarri hemen"
 msgid "Poner aquí las páginas copiadas, aunque vengan de otro documento"
 msgstr "Jarri hemen kopiatutako orrialdeak, beste dokumentu batetik etorri arren"
 
+#: app/ui/pdf_view.py
+msgid "Poner aquí un globo con flecha"
+msgstr "Jarri hemen bunbuilo bat geziarekin"
+
 #: app/ui/everyday.py
 msgid "poner comentario; añadir comentario; añadir nota; poner nota; comentar; escribir nota; hacer una anotación; responder una nota; contestar un comentario"
 msgstr "iruzkina jarri; iruzkina gehitu; oharra gehitu; oharra jarri; iruzkindu; oharra idatzi; oharpena egin; ohar bati erantzun; iruzkin bati erantzun"
@@ -10084,8 +10187,8 @@ msgid "Poner esta"
 msgstr "Jarri hau"
 
 #: app/ui/everyday.py
-msgid "poner flecha; dibujar flecha; hacer un círculo; rodear; dibujar cuadrado; poner recuadro; hacer una línea"
-msgstr "gezia jarri; gezia marraztu; zirkulu bat egin; inguratu; karratua marraztu; laukia jarri; lerro bat egin"
+msgid "poner flecha; dibujar flecha; hacer un círculo; rodear; dibujar cuadrado; poner recuadro; hacer una línea; dibujar una nube; rodear con una nube; dibujar un polígono; línea con esquinas"
+msgstr "gezia jarri; gezia marraztu; zirkulu bat egin; inguratu; karratua marraztu; laukia jarri; lerro bat egin; hodei bat marraztu; hodei batez inguratu; poligono bat marraztu; izkinak dituen lerroa"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -10184,12 +10287,21 @@ msgstr "Jarri lerro bat testuaren azpian"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
+msgid "Poner una línea ondulada, como la que señala una falta"
+msgstr "Jarri lerro uhindu bat, akats bat seinalatzen duena bezalakoa"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
 msgid "Poner «Recibido» con la fecha, la hora y el número de entrada"
 msgstr "Jarri «Jasota» data, ordua eta sarrera-zenbakiarekin"
 
 #: app/ui/color_menu.py
 msgid "Ponerle nombre a este color…"
 msgstr "Jarri izena kolore honi…"
+
+#: app/ui/pdf_view.py
+msgid "Ponerle una flecha"
+msgstr "Jarri gezi bat"
 
 #: app/ui/organize_dialogs.py
 msgid "por ejemplo 1-3, 7"
@@ -10459,6 +10571,10 @@ msgstr "Sakatu bi orrien botoia, behean eskuinean tamainaren ondoan, edo Menua �
 #: app/ui/help_topics.py
 msgid "Pulsa el botón «Funciones» de arriba y escribe, por ejemplo, «firmar», «unir» o «rotar»."
 msgstr "Sakatu goiko «Funtzioak» botoia eta idatzi, adibidez, «sinatu», «batu» edo «biratu»."
+
+#: app/ui/help_topics.py
+msgid "Pulsa en lo que quieres señalar y arrastra hasta donde irá el texto. Con un clic, el texto se coloca solo al lado."
+msgstr "Sakatu seinalatu nahi duzunaren gainean eta arrastatu testua joango den lekuraino. Klik eginez gero, testua ondoan jartzen da berez."
 
 #: app/ui/keys_tab.py
 msgid "Pulsa la tecla o la combinación (por ejemplo Ctrl+U)."
@@ -11100,6 +11216,14 @@ msgstr "Kendu testua orrialdetik"
 msgid "Quitar el último cambio (Ctrl+Z)"
 msgstr "Kendu azken aldaketa (Ctrl+Z)"
 
+#: app/ui/path_tool.py
+msgid "Quitar el último punto"
+msgstr "Kendu azken puntua"
+
+#: app/ui/pdf_view.py
+msgid "Quitar este punto"
+msgstr "Kendu puntu hau"
+
 #: app/ui/paragraph_tool.py
 msgid "Quitar este párrafo"
 msgstr "Kendu paragrafo hau"
@@ -11107,6 +11231,10 @@ msgstr "Kendu paragrafo hau"
 #: app/ui/everyday.py
 msgid "quitar imagen; borrar imagen; borrar foto; cambiar imagen; mover imagen; mover foto; quitar logo; editar pdf"
 msgstr "irudia kendu; irudia ezabatu; argazkia ezabatu; irudia aldatu; irudia mugitu; argazkia mugitu; logoa kendu; pdf-a editatu"
+
+#: app/ui/pdf_view.py
+msgid "Quitar la flecha y el recuadro"
+msgstr "Kendu gezia eta laukia"
 
 #: app/ui/pdf_view.py
 msgid "Quitar la imagen"
@@ -11354,8 +11482,8 @@ msgid "Recuadro para dibujar la firma"
 msgstr "Sinadura marrazteko laukia"
 
 #: app/ui/main_window.py
-msgid "Recuadros, óvalos, triángulos y rombos, rellenos de un tono claro que deja leer"
-msgstr "Laukiak, obaloak, triangeluak eta erronboak, irakurtzen uzten duen tonu argi batez beteak"
+msgid "Recuadros, óvalos, polígonos, nubes y las demás formas cerradas, rellenas de un tono claro que deja leer"
+msgstr "Laukiak, obaloak, poligonoak, hodeiak eta gainerako forma itxiak, irakurtzen uzten duen tonu argi batez beteak"
 
 #: app/ui/recovery_dialog.py
 msgid "Recuperar cambios"
@@ -11725,6 +11853,10 @@ msgid "Saldrán {0} documentos."
 msgstr "{0} dokumentu aterako dira."
 
 #: app/ui/help_topics.py
+msgid "Sale con el mismo color y la misma opacidad que «Subrayar»."
+msgstr "«Azpimarratu» tresnaren kolore eta opakutasun berarekin ateratzen da."
+
+#: app/ui/help_topics.py
 msgid "Sale en una barra fina debajo de las herramientas del modo Anotar: un clic la coge."
 msgstr "Oharrak hartu moduaren tresnen azpiko barra mehe batean ateratzen da: klik batek hartzen du."
 
@@ -12063,6 +12195,10 @@ msgstr "Hautatu saguarekin itzuli nahi duzun testua eta sakatu hemen."
 #: app/ui/help_topics.py
 msgid "Selecciona el texto y pulsa «Resaltar»."
 msgstr "Hautatu testua eta sakatu «Nabarmendu»."
+
+#: app/ui/help_topics.py
+msgid "Selecciona el texto y pulsa «Subrayado ondulado». Sin nada seleccionado, se queda en la mano hasta que pulses Esc."
+msgstr "Hautatu testua eta sakatu «Azpimarra uhindua». Ezer hautatu gabe, eskuan geratzen da Esc sakatu arte."
 
 #: app/ui/help_topics.py
 msgid "Selecciona el texto y pulsa «Subrayar»."
@@ -12658,6 +12794,18 @@ msgstr "Azpimarra"
 msgid "Subrayado (Ctrl+U)"
 msgstr "Azpimarra (Ctrl+U)"
 
+#: app/ui/annotation_panel.py
+#: app/ui/features.py
+#: app/ui/help_topics.py
+#: app/ui/main_window.py
+#: app/ui/pdf_view.py
+msgid "Subrayado ondulado"
+msgstr "Azpimarra uhindua"
+
+#: app/ui/text_editor.py
+msgid "Subrayado ondulado en lo seleccionado"
+msgstr "Azpimarra uhindua hautatutakoan"
+
 #: app/ui/library_window.py
 msgid "Subrayados"
 msgstr "Azpimarrak"
@@ -12671,6 +12819,10 @@ msgstr "Azpimarrak eta nabarmentzeak"
 #: app/ui/pdf_view.py
 msgid "Subrayar"
 msgstr "Azpimarratu"
+
+#: app/ui/everyday.py
+msgid "subrayar con ondas; línea ondulada; marcar una falta; señalar un error"
+msgstr "uhinekin azpimarratu; lerro uhindua; akats bat markatu; errore bat seinalatu"
 
 #: app/ui/link_dialog.py
 msgid "Subrayar las palabras en azul, para que se vea que enlazan"
@@ -12864,6 +13016,10 @@ msgid "También con el botón derecho sobre las miniaturas → «Extraer a un do
 msgstr "Baita eskuineko botoiarekin miniaturen gainean ere → «Atera dokumentu berri batera…»."
 
 #: app/ui/help_topics.py
+msgid "También está en el botón derecho, sobre el texto seleccionado, y en la barra pequeña que sale al escribir un cuadro de texto."
+msgstr "Eskuineko botoian ere badago, hautatutako testuaren gainean, eta testu-koadro bat idaztean ateratzen den barra txikian."
+
+#: app/ui/help_topics.py
 msgid "También está en Menú → Ver, en Anotar → «Más» y con el botón derecho sobre una pestaña («Ver al lado»)."
 msgstr "Hemen ere badago: Menua → Ikusi, Oharrak hartu → «Gehiago» eta eskuineko botoiarekin fitxa baten gainean («Ikusi ondoan»)."
 
@@ -12998,6 +13154,10 @@ msgstr "Izan hainbat dokumentu irekita aldi berean."
 msgid "Terminar"
 msgstr "Amaitu"
 
+#: app/ui/path_tool.py
+msgid "Terminar la forma"
+msgstr "Amaitu forma"
+
 #: app/ui/annotation_panel.py
 #: app/ui/features.py
 #: app/ui/form_bar.py
@@ -13019,6 +13179,10 @@ msgstr "Testua aldatu da. Letraren bat ez dago dokumentuaren letra-tipoan eta {0
 #: app/ui/main_window.py
 msgid "Texto cambiado. Deshacer (Ctrl+Z) lo devuelve."
 msgstr "Testua aldatu da. Desegin (Ctrl+Z) aukerak itzultzen du."
+
+#: app/ui/everyday.py
+msgid "texto con flecha; comentario con flecha; señalar algo con un texto; bocadillo; poner una llamada; globo de texto; indicar algo en un plano"
+msgstr "testua geziarekin; iruzkina geziarekin; zerbait testu batekin seinalatu; bunbuiloa; deia jarri; testu-puxika; zerbait plano batean adierazi"
 
 #: app/ui/main_window.py
 msgid "Texto copiado. Pégalo donde quieras con Ctrl+V."
@@ -13337,6 +13501,10 @@ msgstr "Irakurtzen ari zaren lekura daraman atal berri bat; aurretik izenburu ba
 msgid "Un botón pequeño para quien quiera ayudar al proyecto. Sigue en Menú → Ayuda aunque lo quites de aquí"
 msgstr "Botoi txiki bat proiektuari lagundu nahi dionarentzat. Menua → Laguntza atalean jarraitzen du hemendik kentzen baduzu ere"
 
+#: app/ui/main_window.py
+msgid "Un clic en cada esquina y doble clic en la última (Esc: dejarlo)."
+msgstr "Klik izkina bakoitzean eta klik bikoitza azkenean (Esc: utzi)."
+
 #: app/ui/help_topics.py
 msgid "Un clic en el enlace abre la web en el navegador, va a la página, o abre el otro documento al lado, en ese sitio."
 msgstr "Estekan klik eginda, webgunea nabigatzailean irekitzen da, orrialdera joaten da, edo beste dokumentua alboan irekitzen da, leku horretan."
@@ -13422,6 +13590,11 @@ msgstr "Pixka bat bereizita"
 #: app/ui/pdf_view.py
 msgid "un porcentaje, por ejemplo {example}"
 msgstr "ehuneko bat, adibidez {example}"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Un texto en un recuadro, con una flecha que señala lo que comenta"
+msgstr "Testu bat lauki batean, iruzkintzen duena seinalatzen duen gezi batekin"
 
 #: app/ui/form_bar.py
 msgid "Una caja para escribir"

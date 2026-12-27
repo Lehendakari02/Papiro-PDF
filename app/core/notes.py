@@ -17,6 +17,10 @@ widths of the letters, so the box looks the same in every viewer. What only
 this program needs to put a box again just the same (the width chosen and the
 weight) is kept in the annotation under keys of its own.
 
+A text box with an arrow to what it is about is a **callout** ("FreeTextCallout"
+in the PDF): the same text box, with a frame, white paper behind and the tip of
+its arrow (``AddTextBox.tip``).
+
 Changing or removing one is also an order, built on the order that would put
 it: ``Remove`` takes it away and ``Replace`` swaps it for another. That needs
 everything the annotation is made of, which ``page_notes`` reads back from the
@@ -29,11 +33,12 @@ import json
 import re
 from dataclasses import dataclass
 
-from app.core import symbols
+from app.core import callouts, symbols
 from app.core.commands import (
     HIGHLIGHT,
     MARKUP_KINDS,
     NAME_PREFIX,
+    SQUIGGLY,
     UNDERLINE,
     Color,
     Command,
@@ -81,9 +86,13 @@ WIDTH_KEY = "LectorPDFWidth"  # where the annotation keeps a width chosen by han
 BOLD_KEY = "LectorPDFBold"
 ITALIC_KEY = "LectorPDFItalic"
 MARKS_KEY = "LectorPDFMarks"  # what is highlighted, underlined or struck out inside
+LINE_KEY = "LectorPDFLine"  # the colour of the frame and the arrow of a callout
 MULTIPLY = "LectorPDFMultiply"  # how a highlight is laid under the letters
 TEXT_COLOR: Color = (0.1, 0.1, 0.1)
 TEXT_SIZE = 12.0
+CALLOUT = "callout"  # the tool that puts a text with an arrow
+CALLOUT_COLOR: Color = (0.85, 0.15, 0.15)  # pen red, like the shapes
+CALLOUT_WIDTH = 1.5
 MIN_SIZE, MAX_SIZE = 6.0, 72.0
 
 LINE_HEIGHT = 1.25  # of the size of the letter
@@ -263,6 +272,11 @@ class AddTextBox:
     bold: bool = False
     marks: tuple[BoxMark, ...] = ()
     italic: bool = False
+    # A callout: where its arrow points to, as the page is shown, and the
+    # colour and thickness of the arrow and the frame.
+    tip: tuple[float, float] | None = None
+    line_color: Color = CALLOUT_COLOR
+    line_width: float = CALLOUT_WIDTH
 
     # Its letters are searched and selected like those of the page.
     own_text_change = True
@@ -330,6 +344,8 @@ class AddTextBox:
                     _write_symbols(
                         doc, page, xref, lines, self.font, self.size, self.bold, self.italic
                     )
+                if self.tip is not None:
+                    _draw_callout(doc, page, xref, self, shown)
         except CommandError:
             raise
         except Exception as error:
@@ -355,6 +371,15 @@ class AddTextBox:
             | ({"bold": True} if self.bold else {})
             | ({"italic": True} if self.italic else {})
             | ({"marks": [mark.to_list() for mark in self.marks]} if self.marks else {})
+            | (
+                {
+                    "tip": list(self.tip),
+                    "line_color": list(self.line_color),
+                    "line_width": self.line_width,
+                }
+                if self.tip is not None
+                else {}
+            )
         )
 
     @classmethod
@@ -372,6 +397,9 @@ class AddTextBox:
             data.get("bold") is True,
             tuple(BoxMark.from_list(mark) for mark in data.get("marks", ())),
             data.get("italic") is True,
+            tuple(float(value) for value in data["tip"]) if data.get("tip") else None,
+            _color(data.get("line_color", CALLOUT_COLOR)),
+            float(data.get("line_width", CALLOUT_WIDTH)),
         )
 
 
@@ -487,6 +515,107 @@ def _change_font(doc, xref: int, font: str, bold: bool, italic: bool) -> None:
         doc.xref_set_key(xref, BOLD_KEY, "true")
     if italic:
         doc.xref_set_key(xref, ITALIC_KEY, "true")
+
+
+def _draw_callout(doc, page, xref: int, order: AddTextBox, box: Rect) -> None:
+    """Make a callout of a text box just put: a frame round it on white paper
+    and an arrow, in its look and in the standard keys that tell them."""
+    look_xref = _look_of(doc, xref)
+    if look_xref is None:
+        return
+
+    import pymupdf
+
+    from app.core.page_marks import _to_pdf
+
+    to_file = _to_pdf(doc, page)
+    # The look has its own directions when the page is turned: from the page to
+    # it, the way back from how the standard lays a look on its place.
+    look_box = pymupdf.Rect(_numbers_of(doc, look_xref, "BBox"))
+    turned = pymupdf.Matrix(*(_numbers_of(doc, look_xref, "Matrix") or (1, 0, 0, 1, 0, 0)))
+    laid, there = (look_box * turned).normalize(), pymupdf.Rect(_numbers_of(doc, xref, "Rect"))
+    to_look = pymupdf.Matrix(1, 0, 0, 1, laid.x0 - there.x0, laid.y0 - there.y0) * ~turned
+
+    def place(point) -> tuple[float, float]:
+        moved = pymupdf.Point(point) * to_file
+        return (moved.x, moved.y)
+
+    def inside(point) -> tuple[float, float]:
+        moved = pymupdf.Point(point) * to_look
+        return (moved.x, moved.y)
+
+    def box_around(points) -> pymupdf.Rect:
+        x0, y0 = min(x for x, _ in points), min(y for _, y in points)
+        return pymupdf.Rect(x0, y0, max(x for x, _ in points), max(y for _, y in points))
+
+    def pair(point) -> str:
+        return f"{point[0]:.2f} {point[1]:.2f}"
+
+    frame = callouts.frame_of(box)
+    corners = [place(frame[:2]), place(frame[2:])]
+    paper = box_around([inside(point) for point in corners])
+    line = callouts.leader(box, order.tip)
+    drawn = ["{:g} {:g} {:g}".format(*order.line_color) + " RG", f"{order.line_width:g} w"]
+    drawn += ["1 1 1 rg", f"{pair(paper.tl)} {paper.width:.2f} {paper.height:.2f} re B"]
+    points = corners
+    if line:
+        head = [place(point) for point in callouts.head(line, order.line_width)]
+        line = [place(point) for point in line]
+        drawn.append("1 J 1 j")
+        for stroke in (line, head):
+            first, *rest = [pair(inside(point)) for point in stroke]
+            drawn.append(f"{first} m " + " ".join(f"{point} l" for point in rest) + " S")
+        points = [*corners, *line, *head]
+    before = doc.xref_stream(look_xref)
+    doc.update_stream(look_xref, "\n".join(["q", *drawn, "Q", ""]).encode("ascii") + before)
+
+    room = order.line_width / 2 + 1
+    frame, whole = box_around(corners), box_around(points) + (-room, -room, room, room)
+    own = box_around([inside(whole.tl), inside(whole.br)])
+    doc.xref_set_key(look_xref, "BBox", f"[{pair(own.tl)} {pair(own.br)}]")
+    doc.xref_set_key(xref, "Rect", f"[{pair(whole.tl)} {pair(whole.br)}]")
+    sides = (frame.x0 - whole.x0, whole.y1 - frame.y1, whole.x1 - frame.x1, frame.y0 - whole.y0)
+    doc.xref_set_key(xref, "RD", "[" + " ".join(f"{side:.2f}" for side in sides) + "]")
+    tip = line or [place(order.tip)] * 2
+    doc.xref_set_key(xref, "CL", "[" + " ".join(pair(point) for point in tip) + "]")
+    doc.xref_set_key(xref, "IT", "/FreeTextCallout")
+    doc.xref_set_key(xref, "LE", "/OpenArrow")
+    doc.xref_set_key(xref, "BS", f"<</Type/Border/S/S/W {order.line_width:g}>>")
+    doc.xref_set_key(xref, "C", "[1 1 1]")  # what is behind the text
+    color = " ".join(f"{part:.4f}" for part in order.line_color)
+    doc.xref_set_key(xref, LINE_KEY, f"[{color}]")
+    written = doc.xref_get_key(xref, "DA")
+    if written[0] == "string":  # other programs take the colour of the lines from here
+        doc.xref_set_key(xref, "DA", pymupdf.get_pdf_str(f"{written[1]} {color} RG"))
+
+
+_NUMBERS = re.compile(r"-?\d*\.?\d+")
+
+
+def _numbers_of(doc, xref: int, key: str) -> list[float]:
+    kind, written = doc.xref_get_key(xref, key)
+    return [float(n) for n in _NUMBERS.findall(written)] if kind == "array" else []
+
+
+def _box_and_tip(doc, page, annotation) -> tuple[Rect, tuple[float, float] | None]:
+    """Where the text of a text box is, as the page is shown, and where its
+    arrow points to if it is one of our callouts."""
+    import pymupdf
+
+    xref = annotation.xref
+    rect = annotation.rect
+    line = room = None
+    ours = str(annotation.info.get("id") or "").startswith(NAME_PREFIX)
+    if ours and doc.xref_get_key(xref, "IT")[1] == "/FreeTextCallout":
+        line, room = annotation.vertices, _numbers_of(doc, xref, "RD")
+    if not line or not room or len(room) != 4:
+        rect = (rect * page.rotation_matrix).normalize()
+        return (rect.x0, rect.y0, rect.x1, rect.y1), None
+    left, top, right, bottom = room
+    rect = pymupdf.Rect(rect.x0 + left, rect.y0 + top, rect.x1 - right, rect.y1 - bottom)
+    rect = (rect * page.rotation_matrix).normalize()
+    tip = pymupdf.Point(line[0]) * page.rotation_matrix
+    return callouts.box_of((rect.x0, rect.y0, rect.x1, rect.y1)), (tip.x, tip.y)
 
 
 @dataclass(frozen=True)
@@ -786,6 +915,12 @@ def _draw_marks(
                 f"{(HIGHLIGHT_TOP + HIGHLIGHT_BOTTOM) * size:.2f} re f",
                 "Q",
             ]
+        elif mark.kind == SQUIGGLY:
+            drawing += [
+                f"{red:.4f} {green:.4f} {blue:.4f} RG",
+                f"{max(0.4, 0.8 * MARK_LINE * size):.2f} w",
+                _wave(x0, x1, y + UNDERLINE_AT * size, size),
+            ]
         else:
             at = y + (UNDERLINE_AT if mark.kind == UNDERLINE else STRIKE_AT) * size
             drawing += [
@@ -804,6 +939,17 @@ def _draw_marks(
     doc.xref_set_key(look_xref, f"Resources/ExtGState/{MULTIPLY}", f"{state} 0 R")
 
 
+def _wave(x0: float, x1: float, y: float, size: float) -> str:
+    """A wavy line under the letters, up and down between two places."""
+    step, high = 0.14 * size, 0.045 * size
+    out, x, up = [f"{x0:.2f} {y - high:.2f} m"], x0, True
+    while x < x1:
+        x = min(x1, x + step)
+        out.append(f"{x:.2f} {y + (high if up else -high):.2f} l")
+        up = not up
+    return " ".join([*out, "S"])
+
+
 def own_box_lines(page) -> list[tuple[str, int, list[tuple[str, Rect]]]]:
     """The lines of the text boxes this program wrote on ``page``, as
     (name of the box, where the line starts in its text, its letters), each
@@ -820,12 +966,12 @@ def own_box_lines(page) -> list[tuple[str, int, list[tuple[str, Rect]]]]:
         xref = annotation.xref
         font, size, _color = _text_style(doc, xref)
         wide = doc.xref_get_key(xref, WIDTH_KEY)
-        rect = (annotation.rect * page.rotation_matrix).normalize()
+        box, _tip = _box_and_tip(doc, page, annotation)
         note = PageNote(
             TEXT_BOX,
             page.number,
             name,
-            (rect.x0, rect.y0, rect.x1, rect.y1),
+            box,
             str(annotation.info.get("content") or ""),
             TEXT_COLOR,
             font,
@@ -903,6 +1049,10 @@ class PageNote:
     # What another program wrote, or has been answered: it and its answers.
     thread: tuple[Message, ...] = ()
     plain: bool = True  # a text box of another program without a callout nor turned
+    # A callout of ours: where its arrow points to, and how it is drawn.
+    tip: tuple[float, float] | None = None
+    line_color: Color = CALLOUT_COLOR
+    line_width: float = CALLOUT_WIDTH
 
     @property
     def ours(self) -> bool:
@@ -952,6 +1102,9 @@ class PageNote:
             self.bold,
             self.marks,
             self.italic,
+            self.tip,
+            self.line_color,
+            self.line_width,
         )
 
 
@@ -971,7 +1124,7 @@ def page_notes(doc, page_number: int) -> list[PageNote]:
         families = families or families_of(doc, page_number)
         if is_an_answer(doc, annotation.xref, families):
             continue  # seen in the conversation of the one it answers
-        rect = (annotation.rect * page.rotation_matrix).normalize()
+        box, tip = _box_and_tip(doc, page, annotation)
         info = annotation.info
         colors = annotation.colors or {}
         font, size, color = SANS, TEXT_SIZE, colors.get("stroke") or NOTE_COLOR
@@ -983,8 +1136,12 @@ def page_notes(doc, page_number: int) -> list[PageNote]:
             bold = doc.xref_get_key(annotation.xref, BOLD_KEY) == ("bool", "true")
             italic = doc.xref_get_key(annotation.xref, ITALIC_KEY) == ("bool", "true")
             marks = _marks_of(doc, annotation.xref)
+        line_color, line_width = CALLOUT_COLOR, CALLOUT_WIDTH
+        if tip is not None:
+            own = _numbers_of(doc, annotation.xref, LINE_KEY)
+            line_color = _color(own) if len(own) == 3 else CALLOUT_COLOR
+            line_width = float((annotation.border or {}).get("width") or CALLOUT_WIDTH)
         name = str(info.get("id") or "")
-        box = (rect.x0, rect.y0, rect.x1, rect.y1)
         foreign, thread, plain = None, (), True
         ours = name.startswith(NAME_PREFIX)
         if not ours or annotation.xref in families.replies:
@@ -1015,6 +1172,9 @@ def page_notes(doc, page_number: int) -> list[PageNote]:
                 italic,
                 thread,
                 plain,
+                tip,
+                line_color,
+                line_width,
             )
         )
     return found
@@ -1049,11 +1209,16 @@ def _text_style(doc, xref: int) -> tuple[str, float, Color]:
     return font, size, color
 
 
+NEAR_ARROW = 4.0  # points around the arrow of a callout that count as on it
+
+
 def note_at(notes: list[PageNote], x: float, y: float) -> PageNote | None:
     """The note or text box under a point of the page (the last one drawn wins)."""
     for note in reversed(notes):
         x0, y0, x1, y1 = note.rect
         if x0 <= x <= x1 and y0 <= y <= y1:
+            return note
+        if note.tip is not None and callouts.distance(note.rect, note.tip, (x, y)) <= NEAR_ARROW:
             return note
     return None
 
@@ -1072,6 +1237,9 @@ def new_text_box(
     width: float = 0.0,
     bold: bool = False,
     italic: bool = False,
+    tip: tuple[float, float] | None = None,
+    line_color: Color = CALLOUT_COLOR,
+    line_width: float = CALLOUT_WIDTH,
 ) -> AddTextBox:
     return AddTextBox(
         page,
@@ -1084,6 +1252,9 @@ def new_text_box(
         clamp_box_width(width),
         bool(bold),
         italic=bool(italic),
+        tip=tuple(tip) if tip is not None else None,
+        line_color=tuple(line_color),
+        line_width=float(line_width),
     )
 
 

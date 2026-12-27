@@ -17,6 +17,7 @@ from app.core.drawing import (
     FILLABLE,
     LINE_SHAPES,
     OVAL,
+    PATH_SHAPES,
     RHOMBUS,
     SHAPES,
     TRIANGLE,
@@ -30,6 +31,9 @@ from app.core.notes import Replace
 
 RED = (0.85, 0.15, 0.15)
 PAGE = (595.0, 842.0)
+
+# (The ones drawn corner by corner have their own tests.)
+TWO_POINTS = [kind for kind in SHAPES if kind not in PATH_SHAPES]
 
 
 @pytest.fixture
@@ -62,7 +66,7 @@ def read(doc):
     return drawing
 
 
-@pytest.mark.parametrize("kind", SHAPES)
+@pytest.mark.parametrize("kind", TWO_POINTS)
 def test_every_shape_is_put_and_read_back_as_it_was(doc, kind):
     order = put(doc, kind)
     drawing = read(doc)
@@ -145,7 +149,7 @@ def test_a_filled_shape_lets_the_text_underneath_be_read(doc):
     assert min(picture.samples) < 90
 
 
-@pytest.mark.parametrize("kind", [k for k in SHAPES if k not in FILLABLE])
+@pytest.mark.parametrize("kind", [k for k in TWO_POINTS if k not in FILLABLE])
 def test_only_closed_shapes_are_filled(kind):
     assert not new_shape(kind, 0, (100, 100), (200, 160), fill=True).fill
 
@@ -180,7 +184,7 @@ def test_a_brace_and_an_elbow_are_found_by_their_line(doc):
     assert drawing_at(drawings, 330, 170) is None
 
 
-@pytest.mark.parametrize("kind", SHAPES)
+@pytest.mark.parametrize("kind", TWO_POINTS)
 def test_they_move_and_resize(doc, kind):
     order = put(doc, kind)
     change = arrange.moved(order, 50, 20, PAGE)

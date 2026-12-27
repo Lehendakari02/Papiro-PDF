@@ -27,9 +27,7 @@ from app.core.search import Rect
 OTHER = "other"  # what is not read as a note, a text, a drawing or a mark
 KEY_PREFIX = "#"  # the name an annotation of another program goes by here
 # Kinds of annotation that are read only as "something there", to be taken away.
-OTHER_TYPES = frozenset(
-    {"Polygon", "PolyLine", "Squiggly", "Stamp", "Caret", "FileAttachment", "Sound"}
-)
+OTHER_TYPES = frozenset({"Polygon", "PolyLine", "Stamp", "Caret", "FileAttachment", "Sound"})
 _REFERENCE = re.compile(r"(\d+)\s+(\d+)\s+R")
 _TIES = frozenset({"P", "Popup", "IRT", "Parent"})  # where an annotation belongs
 # A copy is kept only of what is reasonably small: beyond this, taking it away
