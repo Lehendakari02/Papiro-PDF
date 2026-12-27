@@ -3641,6 +3641,8 @@ Lo decidido de cada una:
     la memoria.
   - Error resuelto: todas las hojas menos la primera salían en blanco → el ayudante decía dónde
     empieza cada trozo, pero al imprimir se tiraba ese dato → `render_service` lo pasa también.
+  - Error resuelto: «Pruebas en Windows» salía cancelada sin fallar ninguna → con tantas pruebas,
+    una máquina lenta de GitHub pasa de los 30 minutos que tenía de límite → el límite es de 50.
 - **V.13** (hecho): «Firmar y cerrar», en la flecha de «Firmar con certificado» y en Archivo;
   también una casilla en la ventana del certificado y en «Firmar varios documentos». Es la
   firma que certifica del estándar (DocMDP con `P 1`, `signing.sign_pdf(close=True)`). Una firma
