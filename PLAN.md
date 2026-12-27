@@ -3429,6 +3429,37 @@ Notas de la revisión:
 - No salieron huecos grandes en firma, formularios ni organizar páginas, comparando
   funciones; no se volvió a probar cada una.
 
+## Huecos frente a los programas de pago (27/12/2026)
+Julen pidió cubrir todo lo que ofrecen los programas de pago y aquí falta, antes de publicar la
+1.4.0. Se comparó Papiro con las listas de funciones de Adobe Acrobat Pro, Foxit PDF Editor,
+PDF-XChange Editor y Power PDF. **Julen quiere todos los que encajen con los principios.** Leer
+en voz alta, medir y pasar a PowerPoint estaban descartados: los aprobó el 27/12/2026.
+
+| # | Tarea | Terminado cuando… | Estado |
+|---|-------|-------------------|--------|
+| V.1 | «Editar texto»: superíndice, subíndice, tachado y separación entre letras | Escribo «m²» y «H₂O» en un párrafo y se ven bien en Edge | ⬜ |
+| V.2 | «Editar texto»: viñetas, números automáticos y sangrías | Convierto tres párrafos en una lista numerada y la quito | ⬜ |
+| V.3 | Pasar a PowerPoint | Un PDF de diapositivas sale en PowerPoint con sus textos editables y sus imágenes | ⬜ |
+| V.4 | Leer en voz alta, con las voces del ordenador y sin internet | Pulso «Leer en voz alta», oigo la página y veo por dónde va | ⬜ |
+| V.5 | Medir distancias, perímetros y superficies, con la escala del plano | Pongo la escala con una medida conocida y una pared sale en metros | ⬜ |
+| V.6 | Buscar y tapar por tipo de dato: DNI/NIE, teléfonos, correos, cuentas y tarjetas | Un clic encuentra todos los DNI de un documento, los reviso y los tapo | ⬜ |
+| V.7 | Dividir por tamaño máximo | Un PDF de 40 MB sale en partes de menos de 10 MB | ⬜ |
+| V.8 | Capas: verlas, ocultarlas e imprimir lo que se ve | En un plano apago la capa de electricidad | ⬜ |
+| V.9 | Anotar: globo con flecha, nube, polígono, línea de varios tramos y subrayado ondulado | Edge enseña cada una igual | ⬜ |
+| V.10 | Formularios: vaciarlos, y sacar o meter sus datos | Saco los datos de un formulario, lo vacío y los vuelvo a meter | ⬜ |
+| V.11 | Imagen como marca de agua, color de fondo y numeración seguida entre varios documentos | Tres PDF de un expediente salen numerados del 000001 en adelante | ⬜ |
+| V.12 | Imprimir una página grande en varias hojas (póster) | Un A2 sale en cuatro A4 con solape para pegarlas | ⬜ |
+| V.13 | Firmar con certificado y cerrar el documento a cambios | Los validadores dicen que no se permiten cambios | ⬜ |
+| V.14 | Mover, borrar y cambiar de color las líneas y los recuadros del propio PDF | Quito una raya de un impreso y lo demás no se mueve | ⬜ |
+| V.15 | Vista de solo texto, desplazamiento automático y contar palabras | Leo un PDF de dos columnas con letra grande y en una sola | ⬜ |
+| V.16 | Encadenar varias tareas en muchos archivos | Una carpeta se reconoce, se numera y se comprime de una vez | ⬜ |
+| V.17 | Revisar la accesibilidad de un PDF y arreglar lo sencillo (título, idioma, descripción de imágenes) | La lista dice qué falla y un botón arregla lo que se puede | ⬜ |
+
+Notas:
+- **Fuera:** lo que va en línea o con IA, la impresora virtual (Windows ya trae «Microsoft Print
+  to PDF», decidido por Julen el 27/12/2026), el 3D y el vídeo dentro del PDF, las carteras de
+  Adobe y la preparación para imprenta.
+
 ## Después de la publicación y de la Fase 7
 Tareas que se harán cuando estén terminadas R.5 (publicación) y la Fase 7.
 
