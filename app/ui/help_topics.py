@@ -1166,7 +1166,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "Se mueve y se cambia de tamaño como cualquier dibujo.",
         ),
         (
-            "Debajo se pone la fecha de hoy (se puede quitar en el menú de Firmar).",
+            "Debajo se pone la fecha de hoy, que se mueve con la firma (se puede quitar en el "
+            "menú de Firmar).",
             "Al guardar, propone el nombre con «-firmado» para no pisar el original.",
             "Para una firma con validez legal, usa «Firmar con certificado».",
         ),
@@ -1194,8 +1195,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     ),
     "sign_certificate": (
         (
-            "Pulsa «Firmar con certificado» y haz clic donde quieres el recuadro de la "
-            "firma (si el documento trae un hueco de firma, haz clic dentro).",
+            "Si el documento trae un hueco que dice «Firmar aquí», haz clic en él. Si no, "
+            "pulsa «Firmar con certificado» y haz clic donde quieres el recuadro de la firma.",
             "Elige tu certificado (FNMT, DNIe…) o «Usar un archivo .p12 o .pfx…».",
             QT_TRANSLATE_NOOP("Help", "Pon el PIN o la contraseña cuando el Mac te lo pida.")
             if sys.platform == "darwin"
@@ -1800,6 +1801,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         ),
         (
             "Se borra de verdad: debajo de la caja negra no queda nada que copiar.",
+            "La caja se ajusta a las líneas: una letra tapada a medias se tapa entera, y una "
+            "línea que la caja solo roza se queda como estaba.",
             "Mientras el documento está abierto, Deshacer lo recupera. Te propone "
             "«Guardar como» para conservar el original.",
         ),

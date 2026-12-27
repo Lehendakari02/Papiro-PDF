@@ -649,6 +649,7 @@ msgstr "(empty)"
 msgid "({0} de {1})"
 msgstr "({0} of {1})"
 
+#: app/core/batch_signing.py
 #: app/ui/main_window.py
 msgid "-firmado"
 msgstr "-signed"
@@ -1528,7 +1529,7 @@ msgstr "First, choose the pages in the thumbnails; if not, the one you are readi
 
 #: app/ui/main_window.py
 msgid "ANULADO"
-msgstr ""
+msgstr "VOID"
 
 #: app/ui/help_topics.py
 msgid "anverso reverso escáner"
@@ -1570,7 +1571,7 @@ msgstr "Support the project"
 
 #: app/ui/main_window.py
 msgid "APROBADO"
-msgstr ""
+msgstr "APPROVED"
 
 #: app/ui/search_panel.py
 msgid "Aproximada, para escaneados"
@@ -1590,7 +1591,7 @@ msgstr "Here you sign with a certificate file (.p12 or .pfx). If your certificat
 
 #: app/ui/stamp_dialogs.py
 msgid "Aquí verás cómo queda."
-msgstr ""
+msgstr "You will see here how it looks."
 
 #: app/ui/attachments_dialog.py
 #: app/ui/main_window.py
@@ -2114,7 +2115,7 @@ msgstr "Really deletes what is ticked and leaves a black box. Undo brings it bac
 
 #: app/ui/main_window.py
 msgid "BORRADOR"
-msgstr ""
+msgstr "DRAFT"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -3032,7 +3033,7 @@ msgstr "Colour {0}"
 
 #: app/ui/stamp_dialogs.py
 msgid "Color:"
-msgstr ""
+msgstr "Colour:"
 
 #: app/ui/series_dialog.py
 msgid "Columna de la tabla"
@@ -3391,7 +3392,7 @@ msgstr "With “Translate each page as you go”, the new page is translated whe
 
 #: app/ui/main_window.py
 msgid "CONFIDENCIAL"
-msgstr ""
+msgstr "CONFIDENTIAL"
 
 #: app/ui/command_palette.py
 msgid "configuración preferencias opciones idioma tema oscuro claro teclas atajos guardado tamaño letra"
@@ -3399,7 +3400,7 @@ msgstr "settings preferences options configuration language theme dark light key
 
 #: app/ui/main_window.py
 msgid "CONFORME"
-msgstr ""
+msgstr "AGREED"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -3493,7 +3494,7 @@ msgstr "Converting “{0}”…"
 
 #: app/ui/main_window.py
 msgid "COPIA"
-msgstr ""
+msgstr "COPY"
 
 #: app/ui/command_palette.py
 msgid "copia antigua restaurar historial atrás"
@@ -4017,8 +4018,8 @@ msgid "Debajo de los pasos di cómo se hace cada uno: cuánto comprimir, qué n�
 msgstr "Below the steps, say how each one is done: how much to compress, which numbers to put…"
 
 #: app/ui/help_topics.py
-msgid "Debajo se pone la fecha de hoy (se puede quitar en el menú de Firmar)."
-msgstr "Today's date goes below (it can be removed in the Sign menu)."
+msgid "Debajo se pone la fecha de hoy, que se mueve con la firma (se puede quitar en el menú de Firmar)."
+msgstr "Today's date goes below it and moves with the signature (it can be turned off in the Sign menu)."
 
 #: app/ui/scale_dialog.py
 msgid "Decimales"
@@ -4058,7 +4059,7 @@ msgstr "Stop reading aloud"
 
 #: app/ui/main_window.py
 msgid "Dejar de poner sellos"
-msgstr ""
+msgstr "Stop adding stamps"
 
 #: app/ui/main_window.py
 msgid "Dejar de ver dos documentos"
@@ -4493,6 +4494,10 @@ msgstr "document"
 #: app/ui/photo_scan_dialog.py
 msgid "Documento (recomendado)"
 msgstr "Document (recommended)"
+
+#: app/ui/main_window.py
+msgid "Documento cerrado por su firma: este cambio la anularía. Guárdalo en una copia, o deshazlo con Ctrl+Z."
+msgstr "Document closed by its signature: this change would make it invalid. Save it in a copy, or undo it with Ctrl+Z."
 
 #: app/ui/main_window.py
 msgid "Documento como estaba al abrirlo. Rehacer (Ctrl+Y) devuelve los cambios."
@@ -6985,6 +6990,14 @@ msgstr "Signing…"
 msgid "Firmar"
 msgstr "Sign"
 
+#: app/ui/pdf_view.py
+msgid "Firmar aquí"
+msgstr "Sign here"
+
+#: app/ui/pdf_view.py
+msgid "Firmar aquí con certificado"
+msgstr "Sign here with a certificate"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "firmar cerrar bloquear certificar sellar lacre final definitivo cambios docmdp"
@@ -8322,6 +8335,10 @@ msgid "La barra espaciadora lo para y lo pone en marcha otra vez."
 msgstr "The space bar stops it and starts it again."
 
 #: app/ui/help_topics.py
+msgid "La caja se ajusta a las líneas: una letra tapada a medias se tapa entera, y una línea que la caja solo roza se queda como estaba."
+msgstr "The box fits the lines: a letter half covered is covered whole, and a line the box only brushes stays as it was."
+
+#: app/ui/help_topics.py
 msgid "La casilla «Con las anotaciones» decide si salen tus subrayados y notas."
 msgstr "The “With the annotations” box decides whether your underlines and notes come out."
 
@@ -9118,11 +9135,11 @@ msgstr "What you leave unsaved when closing stays in File → Recover discarded 
 
 #: app/ui/stamp_dialogs.py
 msgid "Lo que dirá el sello"
-msgstr ""
+msgstr "What the stamp will say"
 
 #: app/ui/stamp_dialogs.py
 msgid "Lo que dirá el sello. La primera línea sale más grande:"
-msgstr ""
+msgstr "What the stamp will say. The first line is larger:"
 
 #: app/ui/field_dialog.py
 msgid "Lo que el formulario guarda cuando está marcada (solo letras y números)"
@@ -9423,7 +9440,7 @@ msgstr "mark checkbox stamp company received"
 
 #: app/ui/help_topics.py
 msgid "marca casilla visto bueno cruz fecha pagado copia aprobado borrador urgente anulado"
-msgstr ""
+msgstr "mark tick check box cross date paid copy approved draft urgent void"
 
 #: app/ui/page_marks_dialog.py
 msgid "Marca de agua"
@@ -11088,11 +11105,11 @@ msgstr "Hear the document read by a voice of the computer, seeing where it is; i
 
 #: app/ui/main_window.py
 msgid "PAGADO"
-msgstr ""
+msgstr "PAID"
 
 #: app/ui/main_window.py
 msgid "Pagado, copia, aprobado…"
-msgstr ""
+msgstr "Paid, copy, approved…"
 
 #: app/ui/library_window.py
 #: app/ui/search_panel.py
@@ -11199,10 +11216,6 @@ msgstr "To change what it says, double-click the text."
 #: app/ui/help_topics.py
 msgid "Para cambiar un texto ya puesto, haz doble clic en él."
 msgstr "To change a text already put, double-click it."
-
-#: app/ui/main_window.py
-msgid "Para comprobar la firma, ábrelo con Adobe Reader o súbelo a VALIDe (valide.redsara.es)."
-msgstr "To check the signature, open it with Adobe Reader or upload it to VALIDe (valide.redsara.es)."
 
 #: app/ui/help_topics.py
 msgid "Para conservarlo, pulsa «Guardar…» y elige dónde. «Guardar todos…» los deja todos en una carpeta."
@@ -11739,7 +11752,7 @@ msgstr "add password; remove password; prevent printing; prevent copying; preven
 
 #: app/ui/stamp_dialogs.py
 msgid "Poner debajo la fecha del día en que se pone"
-msgstr ""
+msgstr "Add below the date of the day it is placed"
 
 #: app/ui/everyday.py
 msgid "poner enlace; añadir enlace; insertar enlace; crear enlace; enlace a una web; enlace a una página; quitar enlace; cambiar enlace; poner un link; hipervínculo"
@@ -11927,7 +11940,7 @@ msgstr "For example: Rental contract"
 
 #: app/ui/stamp_dialogs.py
 msgid "Por ejemplo: REGISTRADO"
-msgstr ""
+msgstr "For example: REGISTERED"
 
 #: app/ui/series_dialog.py
 msgid "Por ejemplo: «{0}»"
@@ -12334,10 +12347,6 @@ msgid "Pulsa «Exportar» y elige: las páginas como imagen (PNG o JPG), el text
 msgstr "Press “Export” and choose: the pages as pictures (PNG or JPG), the text in a .txt file, a Word document or a PowerPoint presentation to edit, or its tables in Excel."
 
 #: app/ui/help_topics.py
-msgid "Pulsa «Firmar con certificado» y haz clic donde quieres el recuadro de la firma (si el documento trae un hueco de firma, haz clic dentro)."
-msgstr "Press “Sign with certificate” and click where you want the signature box (if the document has a signature space, click inside it)."
-
-#: app/ui/help_topics.py
 msgid "Pulsa «Firmar varios documentos» y añade los documentos."
 msgstr "Press “Sign several documents” and add the documents."
 
@@ -12451,11 +12460,11 @@ msgstr "Press “Rotate”: it rotates the pages chosen in the thumbnails, or th
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Sellos» otra vez para cambiar de sello sin soltar el que llevas."
-msgstr ""
+msgstr "Press “Stamps” again to change the stamp without letting go of the one you have."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Sellos» y elige uno: ✓, ✗, ●, la fecha de hoy, «Recibido», PAGADO, COPIA… o uno tuyo. Lo ves debajo del ratón antes de ponerlo."
-msgstr ""
+msgstr "Press “Stamps” and choose one: ✓, ✗, ●, today's date, “Received”, PAID, COPY… or one of your own. You see it under the mouse before placing it."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Sellos» → «Nuevo sello con imagen (sello de empresa, logotipo)…» y elige la imagen."
@@ -13528,7 +13537,7 @@ msgstr "Check which column goes in each field or mark: those with the same name 
 
 #: app/ui/main_window.py
 msgid "REVISADO"
-msgstr ""
+msgstr "REVIEWED"
 
 #: app/ui/color_menu.py
 #: app/ui/page_marks_dialog.py
@@ -14212,6 +14221,10 @@ msgstr "If the document is signed with a certificate, in the copy that signature
 #: app/ui/help_topics.py
 msgid "Si el documento no tiene campos, el programa busca solo sus huecos (líneas para escribir, recuadros, tablas y casillas) y pone un campo en cada uno, con el nombre de lo que pone al lado («Nombre:», «DNI:»). Revísalos: quita los que sobren con Supr."
 msgstr "If the document has no fields, the program finds its blanks by itself (lines to write on, boxes, tables and check boxes) and puts a field in each one, with the name of what is written beside it (“Name:”, “ID:”). Check them: remove the extra ones with Delete."
+
+#: app/ui/help_topics.py
+msgid "Si el documento trae un hueco que dice «Firmar aquí», haz clic en él. Si no, pulsa «Firmar con certificado» y haz clic donde quieres el recuadro de la firma."
+msgstr "If the document has a place that says “Sign here”, click it. If not, press “Sign with certificate” and click where you want the signature box."
 
 #: app/ui/help_topics.py
 msgid "Si el documento usa una fuente que no lleva dentro y este ordenador no tiene, la copia se crea igual pero no es PDF/A, y te dice qué fuente falta."
@@ -15829,7 +15842,7 @@ msgstr "Join {0} documents"
 
 #: app/ui/main_window.py
 msgid "URGENTE"
-msgstr ""
+msgstr "URGENT"
 
 #: app/ui/help_topics.py
 msgid "Usa el corrector de Windows, el mismo de Word, sin internet."
@@ -16908,6 +16921,10 @@ msgstr "“As they were” goes back to what is seen when the document opens."
 msgid "«Comparar» te enseña qué ha cambiado entre dos versiones de un documento."
 msgstr "“Compare” shows you what has changed between two versions of a document."
 
+#: app/ui/main_window.py
+msgid "«Comprobar firmas» te dice si todo está bien. Para comprobarla también fuera, ábrelo con Adobe Reader o súbelo a VALIDe (valide.redsara.es)."
+msgstr "“Check signatures” tells you if everything is right. To check it elsewhere too, open it with Adobe Reader or upload it to VALIDe (valide.redsara.es)."
+
 #: app/ui/help_topics.py
 msgid "«Cuáles» imprime solo las impares o solo las pares: para las dos caras a mano, primero las impares, da la vuelta al papel y luego las pares."
 msgstr "“Which” prints only the odd or only the even pages: for both sides by hand, first the odd ones, turn the paper over and then the even ones."
@@ -16978,7 +16995,7 @@ msgstr "“New stamp with image…” keeps your company's ink stamp or logo."
 
 #: app/ui/help_topics.py
 msgid "«Nuevo sello…» guarda un sello con tus palabras, en rojo, azul, verde o negro, y con la fecha debajo si quieres. «Tamaño» elige lo grande que sale."
-msgstr ""
+msgstr "“New stamp…” saves a stamp with your own words, in red, blue, green or black, and with the date below if you want. “Size” chooses how big it is."
 
 #: app/ui/help_topics.py
 msgid "«Ocultar anotaciones» solo cambia lo que ves: lo que guardas sigue llevándolas. Para pasar el documento limpio, usa esta función."

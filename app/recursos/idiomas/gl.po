@@ -649,6 +649,7 @@ msgstr "(baleiro)"
 msgid "({0} de {1})"
 msgstr "({0} de {1})"
 
+#: app/core/batch_signing.py
 #: app/ui/main_window.py
 msgid "-firmado"
 msgstr "-asinado"
@@ -1526,6 +1527,10 @@ msgstr "Antes de subir un formulario a unha sede, «Preparar para enviar» déix
 msgid "Antes, elige las páginas en las miniaturas; si no, se extrae la que estás leyendo."
 msgstr "Antes, escolle as páxinas nas miniaturas; se non, extráese a que estás lendo."
 
+#: app/ui/main_window.py
+msgid "ANULADO"
+msgstr "ANULADO"
+
 #: app/ui/help_topics.py
 msgid "anverso reverso escáner"
 msgstr "anverso reverso escáner"
@@ -1564,6 +1569,10 @@ msgstr "Apoiar"
 msgid "Apoyar el proyecto"
 msgstr "Apoiar o proxecto"
 
+#: app/ui/main_window.py
+msgid "APROBADO"
+msgstr "APROBADO"
+
 #: app/ui/search_panel.py
 msgid "Aproximada, para escaneados"
 msgstr "Aproximada, para escaneados"
@@ -1579,6 +1588,10 @@ msgstr "Aquí non hai texto que ler: as páxinas son imaxes (un documento escane
 #: app/ui/sign_dialog.py
 msgid "Aquí se firma con un archivo de certificado (.p12 o .pfx). Si tu certificado está en Firefox o en Chrome, expórtalo desde allí como copia de seguridad. Para firmar con el DNIe u otra tarjeta, instala OpenSC (el paquete «opensc») y vuelve a abrir esta ventana."
 msgstr "Aquí asínase cun ficheiro de certificado (.p12 ou .pfx). Se o teu certificado está en Firefox ou en Chrome, expórtao desde alí como copia de seguridade. Para asinar co DNIe ou outra tarxeta, instala OpenSC (o paquete «opensc») e volve abrir esta xanela."
+
+#: app/ui/stamp_dialogs.py
+msgid "Aquí verás cómo queda."
+msgstr "Aquí verás como queda."
 
 #: app/ui/attachments_dialog.py
 #: app/ui/main_window.py
@@ -1880,6 +1893,7 @@ msgstr "Axuda: que sabe facer o programa e como"
 #: app/ui/page_marks_dialog.py
 #: app/ui/shape_tool.py
 #: app/ui/signature_dialog.py
+#: app/ui/stamp_dialogs.py
 #: app/ui/text_editor.py
 msgid "Azul"
 msgstr "Azul"
@@ -2098,6 +2112,10 @@ msgstr "Branco e negro"
 #: app/ui/data_panel.py
 msgid "Borra de verdad lo marcado y deja una caja negra. Deshacer lo recupera."
 msgstr "Borra de verdade o marcado e deixa unha caixa negra. Desfacer recupérao."
+
+#: app/ui/main_window.py
+msgid "BORRADOR"
+msgstr "BORRADOR"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -3013,6 +3031,10 @@ msgstr "Cor do papel: {0}"
 msgid "Color {0}"
 msgstr "Cor {0}"
 
+#: app/ui/stamp_dialogs.py
+msgid "Color:"
+msgstr "Cor:"
+
 #: app/ui/series_dialog.py
 msgid "Columna de la tabla"
 msgstr "Columna da táboa"
@@ -3368,9 +3390,17 @@ msgstr "Con «Seleccionar», fai clic nun campo para movelo, tira dunha esquina 
 msgid "Con «Traducir cada página al pasar», al cambiar de página se traduce la nueva."
 msgstr "Con «Traducir cada páxina ao pasar», ao cambiar de páxina tradúcese a nova."
 
+#: app/ui/main_window.py
+msgid "CONFIDENCIAL"
+msgstr "CONFIDENCIAL"
+
 #: app/ui/command_palette.py
 msgid "configuración preferencias opciones idioma tema oscuro claro teclas atajos guardado tamaño letra"
 msgstr "configuración preferencias opcións idioma tema escuro claro teclas atallos gardado tamaño letra"
+
+#: app/ui/main_window.py
+msgid "CONFORME"
+msgstr "CONFORME"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -3461,6 +3491,10 @@ msgstr "Converter un PDF nun formulario que se enche: caixas para escribir, caix
 #: app/ui/main_window.py
 msgid "Convirtiendo «{0}»…"
 msgstr "Convertendo «{0}»…"
+
+#: app/ui/main_window.py
+msgid "COPIA"
+msgstr "COPIA"
 
 #: app/ui/command_palette.py
 msgid "copia antigua restaurar historial atrás"
@@ -3984,8 +4018,8 @@ msgid "Debajo de los pasos di cómo se hace cada uno: cuánto comprimir, qué n�
 msgstr "Debaixo dos pasos di como se fai cada un: canto comprimir, que números poñer…"
 
 #: app/ui/help_topics.py
-msgid "Debajo se pone la fecha de hoy (se puede quitar en el menú de Firmar)."
-msgstr "Debaixo ponse a data de hoxe (pódese quitar no menú de Asinar)."
+msgid "Debajo se pone la fecha de hoy, que se mueve con la firma (se puede quitar en el menú de Firmar)."
+msgstr "Debaixo ponse a data de hoxe, que se move coa sinatura (pódese quitar no menú de Asinar)."
 
 #: app/ui/scale_dialog.py
 msgid "Decimales"
@@ -4022,6 +4056,10 @@ msgstr "Deixar de ler (Esc)"
 #: app/ui/read_aloud.py
 msgid "Dejar de leer en voz alta"
 msgstr "Deixar de ler en voz alta"
+
+#: app/ui/main_window.py
+msgid "Dejar de poner sellos"
+msgstr "Deixar de poñer selos"
 
 #: app/ui/main_window.py
 msgid "Dejar de ver dos documentos"
@@ -4456,6 +4494,10 @@ msgstr "documento"
 #: app/ui/photo_scan_dialog.py
 msgid "Documento (recomendado)"
 msgstr "Documento (recomendado)"
+
+#: app/ui/main_window.py
+msgid "Documento cerrado por su firma: este cambio la anularía. Guárdalo en una copia, o deshazlo con Ctrl+Z."
+msgstr "Documento pechado pola súa sinatura: este cambio anularíaa. Gárdao nunha copia ou desfaino con Ctrl+Z."
 
 #: app/ui/main_window.py
 msgid "Documento como estaba al abrirlo. Rehacer (Ctrl+Y) devuelve los cambios."
@@ -6948,6 +6990,14 @@ msgstr "Asinando…"
 msgid "Firmar"
 msgstr "Asinar"
 
+#: app/ui/pdf_view.py
+msgid "Firmar aquí"
+msgstr "Asinar aquí"
+
+#: app/ui/pdf_view.py
+msgid "Firmar aquí con certificado"
+msgstr "Asinar aquí con certificado"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "firmar cerrar bloquear certificar sellar lacre final definitivo cambios docmdp"
@@ -8285,6 +8335,10 @@ msgid "La barra espaciadora lo para y lo pone en marcha otra vez."
 msgstr "A barra espazadora párao e pono en marcha outra vez."
 
 #: app/ui/help_topics.py
+msgid "La caja se ajusta a las líneas: una letra tapada a medias se tapa entera, y una línea que la caja solo roza se queda como estaba."
+msgstr "A caixa axústase ás liñas: unha letra tapada a medias tápase enteira, e unha liña que a caixa só roza queda como estaba."
+
+#: app/ui/help_topics.py
 msgid "La casilla «Con las anotaciones» decide si salen tus subrayados y notas."
 msgstr "A caixa «Coas anotacións» decide se saen os teus subliñados e notas."
 
@@ -9079,9 +9133,13 @@ msgstr "O que cada folla repite da do lado, para pegar unha enriba doutra"
 msgid "Lo que dejas sin guardar al cerrar sigue en Archivo → Recuperar cambios descartados durante este tiempo."
 msgstr "O que deixas sen gardar ao pechar segue en Arquivo → Recuperar cambios descartados durante este tempo."
 
-#: app/ui/main_window.py
-msgid "Lo que dirá el sello (por ejemplo, «Pagado» o «Copia»):"
-msgstr "O que dirá o selo (por exemplo, «Pagado» ou «Copia»):"
+#: app/ui/stamp_dialogs.py
+msgid "Lo que dirá el sello"
+msgstr "O que dirá o selo"
+
+#: app/ui/stamp_dialogs.py
+msgid "Lo que dirá el sello. La primera línea sale más grande:"
+msgstr "O que dirá o selo. A primeira liña sae máis grande:"
 
 #: app/ui/field_dialog.py
 msgid "Lo que el formulario guarda cuando está marcada (solo letras y números)"
@@ -9381,8 +9439,8 @@ msgid "marca casilla sello empresa recibido"
 msgstr "marca caixa selo empresa recibido"
 
 #: app/ui/help_topics.py
-msgid "marca casilla visto bueno cruz fecha"
-msgstr "marca caixa visto e prace cruz data"
+msgid "marca casilla visto bueno cruz fecha pagado copia aprobado borrador urgente anulado"
+msgstr "marca cadro visto e prace cruz data pagado copia aprobado borrador urxente anulado"
 
 #: app/ui/page_marks_dialog.py
 msgid "Marca de agua"
@@ -9908,6 +9966,7 @@ msgstr "Negra (Ctrl+B)"
 #: app/ui/color_menu.py
 #: app/ui/page_marks_dialog.py
 #: app/ui/shape_tool.py
+#: app/ui/stamp_dialogs.py
 #: app/ui/text_editor.py
 msgid "Negro"
 msgstr "Negro"
@@ -10686,6 +10745,7 @@ msgid "Nuevo PDF en blanco"
 msgstr "Novo PDF en branco"
 
 #: app/ui/main_window.py
+#: app/ui/stamp_dialogs.py
 msgid "Nuevo sello"
 msgstr "Selo novo"
 
@@ -11043,6 +11103,14 @@ msgstr "Outlook.com ou Hotmail, no navegador"
 msgid "Oír el documento con una voz del ordenador, viendo por dónde va; empieza en lo seleccionado o en lo que se ve, y no necesita internet"
 msgstr "Oír o documento cunha voz do ordenador, vendo por onde vai; empeza no seleccionado ou no que se ve, e non necesita internet"
 
+#: app/ui/main_window.py
+msgid "PAGADO"
+msgstr "PAGADO"
+
+#: app/ui/main_window.py
+msgid "Pagado, copia, aprobado…"
+msgstr "Pagado, copia, aprobado…"
+
 #: app/ui/library_window.py
 #: app/ui/search_panel.py
 msgid "Palabra completa"
@@ -11148,10 +11216,6 @@ msgstr "Para cambiar o que di, fai dobre clic no texto."
 #: app/ui/help_topics.py
 msgid "Para cambiar un texto ya puesto, haz doble clic en él."
 msgstr "Para cambiar un texto xa posto, fai dobre clic nel."
-
-#: app/ui/main_window.py
-msgid "Para comprobar la firma, ábrelo con Adobe Reader o súbelo a VALIDe (valide.redsara.es)."
-msgstr "Para comprobar a sinatura, ábreo con Adobe Reader ou súbeo a VALIDe (valide.redsara.es)."
 
 #: app/ui/help_topics.py
 msgid "Para conservarlo, pulsa «Guardar…» y elige dónde. «Guardar todos…» los deja todos en una carpeta."
@@ -11686,6 +11750,10 @@ msgstr "poñer comentario; engadir comentario; engadir nota; poñer nota; coment
 msgid "poner contraseña; quitar contraseña; que no se pueda imprimir; que no se pueda copiar; que no se pueda modificar; proteger pdf; proteger con contraseña; bloquear pdf; desbloquear pdf; desproteger pdf; quitar permisos; quitar restricciones; quitar protección; pdf protegido; no me deja imprimir; no me deja copiar"
 msgstr "poñer contrasinal; quitar contrasinal; que non se poida imprimir; que non se poida copiar; que non se poida modificar; protexer pdf; protexer con contrasinal; bloquear pdf; desbloquear pdf; desprotexer pdf; quitar permisos; quitar restricións; quitar protección; pdf protexido; non me deixa imprimir; non me deixa copiar"
 
+#: app/ui/stamp_dialogs.py
+msgid "Poner debajo la fecha del día en que se pone"
+msgstr "Poñer debaixo a data do día en que se pon"
+
 #: app/ui/everyday.py
 msgid "poner enlace; añadir enlace; insertar enlace; crear enlace; enlace a una web; enlace a una página; quitar enlace; cambiar enlace; poner un link; hipervínculo"
 msgstr "poñer ligazón; engadir ligazón; inserir ligazón; crear ligazón; ligazón a unha web; ligazón a unha páxina; quitar ligazón; cambiar ligazón; poñer un link; enlace; hiperligazón"
@@ -11869,6 +11937,10 @@ msgstr "Por exemplo: 1-5, 8, 12-"
 #: app/ui/page_marks_dialog.py
 msgid "Por ejemplo: Contrato de alquiler"
 msgstr "Por exemplo: Contrato de aluguer"
+
+#: app/ui/stamp_dialogs.py
+msgid "Por ejemplo: REGISTRADO"
+msgstr "Por exemplo: REXISTRADO"
 
 #: app/ui/series_dialog.py
 msgid "Por ejemplo: «{0}»"
@@ -12275,10 +12347,6 @@ msgid "Pulsa «Exportar» y elige: las páginas como imagen (PNG o JPG), el text
 msgstr "Preme «Exportar» e escolle: as páxinas como imaxe (PNG ou JPG), o texto nun ficheiro .txt, un documento de Word ou unha presentación de PowerPoint para editalos, ou as súas táboas en Excel."
 
 #: app/ui/help_topics.py
-msgid "Pulsa «Firmar con certificado» y haz clic donde quieres el recuadro de la firma (si el documento trae un hueco de firma, haz clic dentro)."
-msgstr "Preme «Asinar con certificado» e fai clic onde queres o recadro da sinatura (se o documento trae un oco de sinatura, fai clic dentro)."
-
-#: app/ui/help_topics.py
 msgid "Pulsa «Firmar varios documentos» y añade los documentos."
 msgstr "Preme «Asinar varios documentos» e engade os documentos."
 
@@ -12391,8 +12459,12 @@ msgid "Pulsa «Rotar»: gira las páginas elegidas en las miniaturas, o la que l
 msgstr "Preme «Rotar»: xira as páxinas escollidas nas miniaturas, ou a que les."
 
 #: app/ui/help_topics.py
-msgid "Pulsa «Sellos» y elige uno: ✓, ✗, ●, la fecha de hoy, «Recibido» o uno tuyo."
-msgstr "Preme «Selos» e escolle un: ✓, ✗, ●, a data de hoxe, «Recibido» ou un teu."
+msgid "Pulsa «Sellos» otra vez para cambiar de sello sin soltar el que llevas."
+msgstr "Preme «Selos» outra vez para cambiar de selo sen soltar o que levas."
+
+#: app/ui/help_topics.py
+msgid "Pulsa «Sellos» y elige uno: ✓, ✗, ●, la fecha de hoy, «Recibido», PAGADO, COPIA… o uno tuyo. Lo ves debajo del ratón antes de ponerlo."
+msgstr "Preme «Selos» e escolle un: ✓, ✗, ●, a data de hoxe, «Recibido», PAGADO, COPIA… ou un teu. Velo debaixo do rato antes de poñelo."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Sellos» → «Nuevo sello con imagen (sello de empresa, logotipo)…» y elige la imagen."
@@ -13463,9 +13535,14 @@ msgstr "Revisa as filas"
 msgid "Revisa qué columna va en cada campo o marca: las que se llaman igual ya vienen elegidas. Abajo eliges cómo se llama cada archivo y en qué carpeta se guardan."
 msgstr "Revisa que columna vai en cada campo ou marca: as que se chaman igual xa veñen escollidas. Abaixo escolles como se chama cada ficheiro e en que cartafol se gardan."
 
+#: app/ui/main_window.py
+msgid "REVISADO"
+msgstr "REVISADO"
+
 #: app/ui/color_menu.py
 #: app/ui/page_marks_dialog.py
 #: app/ui/shape_tool.py
+#: app/ui/stamp_dialogs.py
 #: app/ui/text_editor.py
 msgid "Rojo"
 msgstr "Vermello"
@@ -14144,6 +14221,10 @@ msgstr "Se o documento está asinado con certificado, na copia esa sinatura deix
 #: app/ui/help_topics.py
 msgid "Si el documento no tiene campos, el programa busca solo sus huecos (líneas para escribir, recuadros, tablas y casillas) y pone un campo en cada uno, con el nombre de lo que pone al lado («Nombre:», «DNI:»). Revísalos: quita los que sobren con Supr."
 msgstr "Se o documento non ten campos, o programa busca só os seus ocos (liñas para escribir, recadros, táboas e caixas) e pon un campo en cada un, co nome do que pon ao lado («Nome:», «DNI:»). Revísaos: quita os que sobren con Supr."
+
+#: app/ui/help_topics.py
+msgid "Si el documento trae un hueco que dice «Firmar aquí», haz clic en él. Si no, pulsa «Firmar con certificado» y haz clic donde quieres el recuadro de la firma."
+msgstr "Se o documento trae un oco que di «Asinar aquí», fai clic nel. Se non, preme «Asinar con certificado» e fai clic onde queres o recadro da sinatura."
 
 #: app/ui/help_topics.py
 msgid "Si el documento usa una fuente que no lleva dentro y este ordenador no tiene, la copia se crea igual pero no es PDF/A, y te dice qué fuente falta."
@@ -15759,6 +15840,10 @@ msgstr "Unir documentos"
 msgid "Unir {0} documentos"
 msgstr "Unir {0} documentos"
 
+#: app/ui/main_window.py
+msgid "URGENTE"
+msgstr "URXENTE"
+
 #: app/ui/help_topics.py
 msgid "Usa el corrector de Windows, el mismo de Word, sin internet."
 msgstr "Usa o corrector de Windows, o mesmo de Word, sen internet."
@@ -16102,6 +16187,7 @@ msgstr "Ver, abrir e gardar os ficheiros que van dentro do PDF, ou engadir outro
 
 #: app/ui/color_menu.py
 #: app/ui/shape_tool.py
+#: app/ui/stamp_dialogs.py
 #: app/ui/text_editor.py
 msgid "Verde"
 msgstr "Verde"
@@ -16835,6 +16921,10 @@ msgstr "«Como estaban» volve ao que se ve ao abrir o documento."
 msgid "«Comparar» te enseña qué ha cambiado entre dos versiones de un documento."
 msgstr "«Comparar» ensínache que cambiou entre dúas versións dun documento."
 
+#: app/ui/main_window.py
+msgid "«Comprobar firmas» te dice si todo está bien. Para comprobarla también fuera, ábrelo con Adobe Reader o súbelo a VALIDe (valide.redsara.es)."
+msgstr "«Comprobar sinaturas» diche se todo está ben. Para comprobala tamén fóra, ábreo con Adobe Reader ou súbeo a VALIDe (valide.redsara.es)."
+
 #: app/ui/help_topics.py
 msgid "«Cuáles» imprime solo las impares o solo las pares: para las dos caras a mano, primero las impares, da la vuelta al papel y luego las pares."
 msgstr "«Cales delas» imprime só as impares ou só as pares: para as dúas caras a man, primeiro as impares, dálle a volta ao papel e logo as pares."
@@ -16904,8 +16994,8 @@ msgid "«Nuevo sello con imagen…» guarda el sello de tinta o el logotipo de t
 msgstr "«Selo novo con imaxe…» garda o selo de tinta ou o logotipo da túa empresa."
 
 #: app/ui/help_topics.py
-msgid "«Nuevo sello…» guarda un sello con tus palabras. «Tamaño» elige lo grande que sale."
-msgstr "«Selo novo…» garda un selo coas túas palabras. «Tamaño» escolle o grande que sae."
+msgid "«Nuevo sello…» guarda un sello con tus palabras, en rojo, azul, verde o negro, y con la fecha debajo si quieres. «Tamaño» elige lo grande que sale."
+msgstr "«Selo novo…» garda un selo coas túas palabras, en vermello, azul, verde ou negro, e coa data debaixo se queres. «Tamaño» escolle o grande que sae."
 
 #: app/ui/help_topics.py
 msgid "«Ocultar anotaciones» solo cambia lo que ves: lo que guardas sigue llevándolas. Para pasar el documento limpio, usa esta función."
