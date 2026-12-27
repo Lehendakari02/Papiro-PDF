@@ -4,7 +4,16 @@ import pymupdf
 import pytest
 
 from app.core.commands import CommandError, command_from_dict
-from app.core.forms import CHECK, COMBO, LIST, RADIO, TEXT, FillField, page_fields
+from app.core.forms import (
+    CHECK,
+    COMBO,
+    LIST,
+    RADIO,
+    TEXT,
+    FillField,
+    field_object,
+    page_fields,
+)
 
 
 def fields_by_name(doc):
@@ -119,8 +128,6 @@ def test_boxes_with_one_name_are_one_answer():
 
 
 def _list_with_codes(doc, page):
-    from app.core.forms import field_object
-
     widget = pymupdf.Widget()
     widget.field_type = pymupdf.PDF_WIDGET_TYPE_COMBOBOX
     widget.field_name = "prov"
@@ -178,11 +185,77 @@ def test_password_fields_and_lists_with_several_taken_are_known():
     widget.field_flags = 1 << 21
     widget.rect = pymupdf.Rect(50, 100, 200, 160)
     page.add_widget(widget)
-    from app.core.forms import field_object
-
     days = field_object(doc, next(w for w in page.widgets() if w.field_name == "dias").xref)
     doc.xref_set_key(days, "V", "[(lunes) (jueves)]")
     doc.reload_page(page)
     found = {field.name: field for field in page_fields(doc, 0)}
     assert found["clave"].password and not found["dias"].password
     assert found["dias"].several
+
+
+def _list(names=("lunes", "martes", "jueves"), height=60, flags=1 << 21):
+    doc = pymupdf.open()
+    page = doc.new_page()
+    widget = pymupdf.Widget()
+    widget.field_type = pymupdf.PDF_WIDGET_TYPE_LISTBOX
+    widget.field_name = "dias"
+    widget.choice_values = [(str(n), name) for n, name in enumerate(names)]
+    widget.field_flags = flags
+    widget.text_fontsize = 10
+    widget.rect = pymupdf.Rect(50, 100, 200, 100 + height)
+    page.add_widget(widget)
+    return doc
+
+
+def _marked(doc):
+    """The choices of the list with the colour of the ones taken under them."""
+    pix = doc[0].get_pixmap()
+    found = []
+    for x0, y0, _x1, y1, word, *_rest in doc[0].get_text("words"):
+        if pix.pixel(int(x0) + 80, int((y0 + y1) / 2)) != (255, 255, 255):
+            found.append(word)
+    return found
+
+
+def test_the_choices_taken_of_a_list_are_seen():
+    """It was left blank: the engine does not find choices kept above the box."""
+    doc = _list()
+    order = FillField(0, "dias", LIST, "", "lunes\njueves")
+    order.apply(doc)
+    found = page_fields(doc, 0)[0]
+    assert found.value == "lunes\njueves" and found.taken == ("lunes", "jueves")
+    assert doc[0].get_text().split() == ["lunes", "martes", "jueves"]
+    assert _marked(doc) == ["lunes", "jueves"]
+    owner = field_object(doc, found.xref)
+    assert doc.xref_get_key(owner, "V") == ("array", "[(0)(2)]")
+    assert doc.xref_get_key(owner, "I") == ("array", "[0 2]")
+    FillField(0, "dias", LIST, "lunes\njueves", "martes").apply(doc)
+    assert _marked(doc) == ["martes"]
+    assert doc.xref_get_key(owner, "I") == ("array", "[1]")
+    order.undo(doc)
+    assert page_fields(doc, 0)[0].value == "" and _marked(doc) == []
+
+
+def test_a_long_list_is_moved_to_the_choice_taken():
+    names = [f"opcion{n}" for n in range(30)]
+    doc = _list(names, flags=0)
+    assert not page_fields(doc, 0)[0].several
+    FillField(0, "dias", LIST, "", "opcion20").apply(doc)
+    box = pymupdf.Rect(50, 100, 200, 160)
+    inside = [word[4] for word in doc[0].get_text("words", clip=box)]
+    assert "opcion20" in inside and _marked(doc) == ["opcion20"]
+
+
+@pytest.mark.parametrize("state", ["S#ED", "S#C3#AD", "1#2F2"])
+def test_an_on_state_with_an_accent_can_be_ticked(state):
+    """«Sí» as the name of a box, as many Spanish forms have, was refused or
+    never shown as ticked."""
+    doc = pymupdf.open()
+    parent, kids = _boxes_with_one_name(doc, doc.new_page(), states=(state, "No"))
+    assert page_fields(doc, 0)[0].on == state
+    FillField(0, "sexo", CHECK, "", state).apply(doc)
+    assert [f.checked for f in page_fields(doc, 0)] == [True, False]
+    assert f"/AS /{state}" in doc.xref_object(kids[0])
+    assert f"/V /{state}" in doc.xref_object(parent)
+    FillField(0, "sexo", CHECK, state, "No").apply(doc)
+    assert [f.checked for f in page_fields(doc, 0)] == [False, True]

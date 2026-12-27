@@ -243,6 +243,21 @@ ICONS: dict[str, str] = {
         '<rect x="4" y="3.5" width="16" height="17" rx="2"/>'
         '<rect x="7.5" y="7.5" width="9" height="3.5" rx="1"/><path d="M7.5 15h6"/>'
     ),
+    "clear_form": (
+        '<path d="M13 20.5H6a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2V13"/>'
+        '<rect x="7.5" y="7.5" width="9" height="3.5" rx="1"/>'
+        '<path d="M16 16l5 5M21 16l-5 5"/>'
+    ),
+    "export_form": (
+        '<path d="M12 20.5H6a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2V11"/>'
+        '<rect x="7.5" y="7.5" width="9" height="3.5" rx="1"/>'
+        '<path d="M14 17.5h7M18.5 15l2.5 2.5-2.5 2.5"/>'
+    ),
+    "import_form": (
+        '<path d="M12 20.5H6a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2V11"/>'
+        '<rect x="7.5" y="7.5" width="9" height="3.5" rx="1"/>'
+        '<path d="M21 17.5h-7M16.5 15L14 17.5l2.5 2.5"/>'
+    ),
     "create_form": (
         '<rect x="3.5" y="3.5" width="12" height="15" rx="1.5"/>'
         '<path d="M6.5 7.5h6M6.5 11h3"/><rect x="6.5" y="14" width="3" height="2" rx=".4"/>'

@@ -847,6 +847,16 @@ def _serve(connection: Connection) -> None:
                     except Exception:
                         found = {} if what == "names" else []
                     connection.send(("form_design", token, ask_id, (what, number, found)))
+            elif kind == "form_data":
+                _, ask_token, ask_id = message
+                if ask_token == token and doc is not None:
+                    try:
+                        from app.core.form_data import read_answers
+
+                        found = read_answers(doc)
+                    except Exception:
+                        found = []
+                    connection.send(("form_data", token, ask_id, found))
             elif kind == "page_copy":
                 _, ask_token, ask_id, pages = message
                 if ask_token == token and doc is not None:
@@ -1114,6 +1124,7 @@ class RenderService:
         on_crop_boxes: Callable[[int, object], None] | None = None,
         on_blank_pages: Callable[[int, object], None] | None = None,
         on_page_copy: Callable[[int, object], None] | None = None,
+        on_form_data: Callable[[int, object], None] | None = None,
         on_page_images: Callable[[int, object], None] | None = None,
         on_page_shapes: Callable[[int, object], None] | None = None,
         on_plan_lines: Callable[[int, object], None] | None = None,
@@ -1137,6 +1148,8 @@ class RenderService:
         self._on_page_paragraphs = on_page_paragraphs or (lambda ask_id, found: None)
         self._on_font_families = on_font_families or (lambda families: None)
         self._paragraphs_id = 0
+        self._on_form_data = on_form_data or (lambda ask_id, found: None)
+        self._form_data_id = 0
         self._on_page_copy = on_page_copy or (lambda ask_id, found: None)
         self._copy_id = 0
         self._on_blank_pages = on_blank_pages or (lambda ask_id, found: None)
@@ -1517,6 +1530,20 @@ class RenderService:
                 self._reopen()
             self._send(("form_design", self._token, self._design_id, what, int(page)))
             return self._design_id
+
+    def ask_form_data(self) -> int:
+        """Ask for every field of the form with what it has now
+        (``form_data.read_answers``), changes not saved included. They arrive
+        in ``on_form_data``."""
+        with self._lock:
+            self._form_data_id += 1
+            if self._path is None:
+                self._tell(self._on_form_data, self._form_data_id, [])
+                return self._form_data_id
+            if self._ensure_started():
+                self._reopen()
+            self._send(("form_data", self._token, self._form_data_id))
+            return self._form_data_id
 
     def ask_page_copy(self, pages: list[int]) -> int:
         """Ask for a copy of those pages (``page_orders.kept_pages``: the PDF
@@ -1908,6 +1935,8 @@ class RenderService:
                 self._tell(self._on_crop_boxes, message[2], message[3])
             elif kind == "blank_pages":
                 self._tell(self._on_blank_pages, message[2], message[3])
+            elif kind == "form_data":
+                self._tell(self._on_form_data, message[2], message[3])
             elif kind == "page_copy":
                 self._tell(self._on_page_copy, message[2], message[3])
             elif kind == "page_images":
