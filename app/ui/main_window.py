@@ -8,6 +8,7 @@ import sys
 import tempfile
 import threading
 import time
+from collections.abc import Callable
 from dataclasses import replace
 from datetime import datetime
 from pathlib import Path, PurePosixPath
@@ -203,7 +204,15 @@ from app.core.versions import FOLDER_NAME as VERSIONS_FOLDER
 from app.core.versions import Version, VersionError, Versions
 from app.core.windows_store import CardBlocked, NoCard, SigningCancelled, StoreError, WrongPin
 from app.core.xfa import XfaKind
-from app.ui import color_naming, help_topics, icons, paragraph_tool, picture_input, text_only
+from app.ui import (
+    color_naming,
+    help_topics,
+    icons,
+    paragraph_tool,
+    picture_input,
+    printer_papers,
+    text_only,
+)
 from app.ui import spelling as spell_marks
 from app.ui import theme as theme_module
 from app.ui.about_dialog import AboutDialog
@@ -278,10 +287,9 @@ from app.ui.pdf_view import (
     PdfView,
 )
 from app.ui.photo_scan_dialog import LOOK_SETTING, PhotoScanDialog, photo_types
-from app.ui.poster_box import PosterPaper
 from app.ui.prepare_dialog import PrepareDialog
 from app.ui.print_dialog import PrintChoices, PrintDialog
-from app.ui.print_run import PrintRun, picture_of, printable_areas
+from app.ui.print_run import PrintRun, picture_of
 from app.ui.properties_dialog import PropertiesDialog
 from app.ui.read_aloud import ReadAloudBar
 from app.ui.recognize_again_dialog import RecognizeAgainDialog
@@ -346,7 +354,7 @@ MIN_BUTTON_HEIGHT = 40
 BAR_BUTTON_HEIGHT = 34
 STATUS_MESSAGE_MS = 6000
 LIGHT_WORK_BYTES = 3_000_000  # joining or cutting so little is done at once, with no window
-POSTER_PREVIEW_PIXELS = 700  # of the longest side of the page in the print window
+PRINT_PREVIEW_PIXELS = 700  # of the longest side of the page in the print window
 CLOSED_TABS_KEPT = 20  # documents Ctrl+Mayús+T can open again, the last first
 STATUS_MESSAGE_LONG_MS = 12000  # a message with more to read
 LAST_FOLDER_SETTING = "ultima_carpeta"
@@ -6120,17 +6128,42 @@ class MainWindow(QMainWindow):
                 view.page_count,
                 self.settings.get(CROP_SETTING),
                 self,
+                view.page_sizes(),
             )
+            stop = self._draw_for(dialog)
             try:
                 if dialog.exec() != QDialog.DialogCode.Accepted or dialog.choice is None:
                     return False
                 choice = dialog.choice
                 self.settings.set(CROP_SETTING, dialog.remembered())
             finally:
+                stop()
                 dialog.deleteLater()
         self.statusBar().showMessage(self.tr("Recortando…"))
         view.crop_pages(choice.pages, choice.how)
         return True
+
+    def _draw_for(self, dialog) -> Callable[[], None]:
+        """Draw for ``dialog`` the pages it asks for (``picture_wanted``, a
+        page; ``set_picture``). Gives how to stop."""
+        view, sizes = self.pdf_view, self.pdf_view.page_sizes()
+
+        def want(number: int) -> None:
+            longest = max(sizes[number].width, sizes[number].height, 1.0)
+            view.want_print_pages([number], PRINT_PREVIEW_PIXELS / longest, True)
+
+        def came(drawn) -> None:
+            dialog.set_picture(drawn.page, picture_of(drawn))
+
+        dialog.picture_wanted.connect(want)
+        view.print_page_ready.connect(came)
+        dialog.refresh()
+
+        def stop() -> None:
+            view.print_page_ready.disconnect(came)
+            view.want_print_pages([], 1.0)
+
+        return stop
 
     def _cropped(self, count: int) -> None:
         if count == 0:
@@ -7142,23 +7175,24 @@ class MainWindow(QMainWindow):
             self,
             annotations=self.pdf_view.annotations_shown,
             page_sizes=self.pdf_view.page_sizes(),
-            paper_of=self._paper_of,
+            paper_of=printer_papers.paper_of,
+            papers_of=printer_papers.papers_of,
             poster=poster,
         )
         view, sizes = self.pdf_view, self.pdf_view.page_sizes()
 
-        def want_picture(number: int) -> None:
-            longest = max(sizes[number].width, sizes[number].height, 1.0)
+        def want_pictures(numbers: list[int]) -> None:
+            longest = max(1.0, *(max(sizes[n].width, sizes[n].height) for n in numbers))
             view.want_print_pages(
-                [number], POSTER_PREVIEW_PIXELS / longest, dialog.annotations_box.isChecked()
+                numbers, PRINT_PREVIEW_PIXELS / longest, dialog.annotations_box.isChecked()
             )
 
         def show_picture(drawn) -> None:
-            dialog.poster_box.set_picture(drawn.page, picture_of(drawn))
+            dialog.set_picture(drawn.page, picture_of(drawn))
 
-        dialog.poster_box.picture_wanted.connect(want_picture)
+        dialog.pictures_wanted.connect(want_pictures)
         view.print_page_ready.connect(show_picture)
-        dialog.poster_box.forget_pictures()
+        dialog.forget_pictures()
         dialog.refresh()
         try:
             if dialog.exec() != PrintDialog.DialogCode.Accepted or dialog.choices is None:
@@ -7170,14 +7204,8 @@ class MainWindow(QMainWindow):
             dialog.deleteLater()
         printer = QPrinter(QPrinter.PrinterMode.HighResolution)
         printer.setPrinterName(choices.printer)
+        printer_papers.put_paper(printer, choices.paper)
         self.start_printing(printer, choices)
-
-    @staticmethod
-    def _paper_of(printer_name: str) -> PosterPaper:
-        """The paper a printer has, and what it can print of it."""
-        printer = QPrinter(QPrinter.PrinterMode.HighResolution)
-        printer.setPrinterName(printer_name)
-        return PosterPaper(printer.pageLayout().pageSize().name(), *printable_areas(printer))
 
     def start_printing(self, printer: QPrinter, choices: PrintChoices) -> bool:
         """Send the chosen pages of the document in front to ``printer``."""
@@ -7205,6 +7233,9 @@ class MainWindow(QMainWindow):
             sides=choices.sides,
             reverse_sides=choices.reverse_sides,
             poster=choices.poster,
+            percent=choices.percent,
+            way=choices.way,
+            frame=choices.frame,
         )
         progress = QProgressDialog(self)
         progress.setWindowTitle(self.tr("Imprimiendo"))

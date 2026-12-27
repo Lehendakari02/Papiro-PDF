@@ -6,8 +6,9 @@ from PySide6.QtGui import QPageSize
 from PySide6.QtPrintSupport import QPrinter, QPrinterInfo
 
 from app.core.document import PageSize
-from app.core.printing import POSTER, PosterSize, Scaling, Subset
+from app.core.printing import BOOKLET, POSTER, PaperWay, PosterSize, Scaling, Subset
 from app.ui.print_dialog import PRINT_SETTING, PrintChoices, PrintDialog
+from app.ui.printer_papers import A4, PaperChoice, PrinterPaper, papers_of, put_paper
 
 PRINTERS = ["Impresora del salón", "Microsoft Print to PDF"]
 
@@ -385,3 +386,94 @@ def test_a_poster_from_the_menu_shows_its_preview_and_is_printed(
     assert "4 hojas" in quiet.statusBar().currentMessage()
     with pymupdf.open(out) as printed:
         assert printed.page_count == 4
+
+
+# ---- the paper and the preview (audit V.18) ----
+
+A3 = PrinterPaper("A3", (814.0, 1163.0), (1163.0, 814.0), (842.0, 1191.0))
+PAPERS = {
+    PRINTERS[0]: [PaperChoice("A4|A4", "A4 (210 × 297 mm)"), PaperChoice("A3|A3", "A3", True)],
+    PRINTERS[1]: [PaperChoice("A4|A4", "A4 (210 × 297 mm)", True), PaperChoice("A3|A3", "A3")],
+}
+
+
+@pytest.fixture
+def seen(qt_app, settings):
+    made = PrintDialog(
+        PRINTERS,
+        PRINTERS[1],
+        5,
+        0,
+        settings,
+        page_sizes=[PageSize(595, 842)] * 4 + [PageSize(842, 595)],
+        paper_of=lambda _printer, key: A3 if key == "A3|A3" else A4,
+        papers_of=PAPERS.__getitem__,
+    )
+    made.show()
+    yield made
+    made.close()
+    made.deleteLater()
+
+
+def test_the_paper_can_be_chosen(seen):
+    """Until now it was always the one the printer had."""
+    assert seen.paper_box.currentText().startswith("A4"), "the usual one of the printer"
+    assert "Papel A4" in seen.sheet_box.note.text()
+    seen.printer_box.setCurrentIndex(0)
+    assert seen.paper_box.currentData() == "A3|A3", "that one uses A3"
+    seen.paper_box.setCurrentIndex(0)
+    seen.printer_box.setCurrentIndex(1)
+    seen.printer_box.setCurrentIndex(0)
+    assert seen.paper_box.currentData() == "A4|A4", "the one picked by hand stays"
+    seen.paper_box.setCurrentIndex(1)
+    assert "141 %" in seen.sheet_box.note.text() or "137 %" in seen.sheet_box.note.text()
+    seen.accept()
+    assert seen.choices.paper == "A3|A3"
+
+
+def test_the_preview_goes_with_what_is_chosen(seen):
+    box = seen.sheet_box
+    asked = []
+    seen.pictures_wanted.connect(asked.append)
+    assert box.title.text() == "Hoja 1 de 5"
+    box.after_button.click()
+    assert asked == [[1]] and [page for page, _box in box.picture.boxes] == [1]
+    for _step in range(3):
+        box.after_button.click()
+    assert box.picture.paper.width() > box.picture.paper.height(), "the last one is sideways"
+    assert not box.after_button.isEnabled()
+    seen.per_sheet_box.setCurrentIndex(seen.per_sheet_box.findData(4))
+    assert box.title.text() == "Hoja 2 de 2"
+    assert not seen.frame_box.isHidden() and not seen.scaling_box.isEnabled()
+    seen.both_sides_box.setChecked(True)
+    assert box.title.text() == "Hoja 1 de 1, por detrás"
+    assert "En 1 hoja" in seen.pages_note.text()
+    seen.per_sheet_box.setCurrentIndex(seen.per_sheet_box.findData(BOOKLET))
+    assert box.picture.fold and not seen.way_box.isEnabled()
+    seen.pages_edit.setText("9")
+    seen.pages_edit.textEdited.emit("9")
+    assert box.picture.boxes == [] and box.title.text() == ""
+
+
+def test_a_page_that_does_not_fit_is_told(seen):
+    seen.scaling_box.setCurrentIndex(seen.scaling_box.findData(Scaling.PERCENT))
+    seen.percent_box.setValue(90)
+    assert "se cortan" not in seen.sheet_box.note.text()
+    seen.percent_box.setValue(150)
+    assert "150 %" in seen.sheet_box.note.text() and "se cortan" in seen.sheet_box.note.text()
+    seen.way_box.setCurrentIndex(seen.way_box.findData(PaperWay.SIDEWAYS))
+    assert seen.sheet_box.picture.paper.width() > seen.sheet_box.picture.paper.height()
+    seen.accept()
+    assert (seen.choices.percent, seen.choices.way) == (150, PaperWay.SIDEWAYS)
+
+
+def test_the_window_fits_in_a_laptop(seen):
+    seen.per_sheet_box.setCurrentIndex(seen.per_sheet_box.findData(4))
+    assert seen.sizeHint().height() <= 720
+
+
+def test_a_printer_that_says_nothing_uses_the_paper_it_has(qt_app):
+    assert papers_of("No existe") == []
+    printer = QPrinter()
+    assert put_paper(printer, None)
+    assert not put_paper(printer, "Raro|Raro")

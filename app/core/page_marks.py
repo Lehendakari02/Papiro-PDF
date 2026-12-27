@@ -701,6 +701,107 @@ def _up_to_shown(height: float):
     return pymupdf.Matrix(1, 0, 0, -1, 0, height)
 
 
+# ---- whether it falls on something already there --------------------------------
+
+SEEN_ZOOM = 1.0  # dots of the picture looked at, each point
+_CONTRAST = 40  # greys between the lightest and the darkest dot of a clean place
+_AIR = 1.5  # points round the letters that have to be clean too
+
+
+def text_boxes(marks: PageMarks, width: float, height: float, number: int) -> list[tuple]:
+    """Where each text goes on a page as it is shown: (x0, y0, x1, y1), with y
+    going down, in points."""
+    font = _font()
+    found = []
+    for place, text in marks.texts:
+        text = filled(text, number, marks.total, marks.digits).strip()
+        if not text:
+            continue
+        line = _line(width, height, marks, place, text)[1]
+        words = line.split()
+        size, x, y = float(words[2]), float(words[words.index("Tm") - 2]), 0.0
+        y = float(words[words.index("Tm") - 1])
+        length = font.text_length(_written(text)[1], fontsize=size)
+        found.append(
+            (x, height - y - CAP_HEIGHT * size, x + length, height - y - font.descender * size)
+        )
+    return found
+
+
+class PageLook:
+    """The pages of a document as they are, without what this program put, to
+    find out whether a number would fall on something written."""
+
+    def __init__(self, path, password: str | None) -> None:
+        import pymupdf
+
+        self._doc = pymupdf.open(path)
+        if self._doc.needs_pass and not self._doc.authenticate(password or ""):
+            raise CommandError("needs password")
+        self._greys: dict[int, tuple] = {}
+
+    def _grey(self, number: int) -> tuple:
+        """(dots, their width, height and stride, width and height in points)"""
+        if number not in self._greys:
+            import pymupdf
+
+            # Taken away here and not in the copy, that does not know which are
+            # ours. The document is never saved.
+            _take_ours_away(self._doc, self._doc.page_xref(number))
+            with pymupdf.open() as alone:
+                alone.insert_pdf(self._doc, from_page=number, to_page=number)
+                page = alone[0]
+                look = page.get_pixmap(
+                    matrix=pymupdf.Matrix(SEEN_ZOOM, SEEN_ZOOM), colorspace=pymupdf.csGRAY
+                )
+                self._greys[number] = (
+                    look.samples, look.width, look.height, look.stride,
+                    page.rect.width, page.rect.height,
+                )  # fmt: skip
+        return self._greys[number]
+
+    def taken(self, marks: PageMarks, number: int) -> bool:
+        """Whether any of the texts falls on something the page has."""
+        dots, across, down, stride, width, height = self._grey(number)
+        for x0, y0, x1, y1 in text_boxes(marks, width, height, marks.start + number - marks.first):
+            left = max(0, int((x0 - _AIR) * SEEN_ZOOM))
+            right = min(across, int((x1 + _AIR) * SEEN_ZOOM) + 1)
+            top, bottom = max(0, int((y0 - _AIR) * SEEN_ZOOM)), int((y1 + _AIR) * SEEN_ZOOM) + 1
+            darkest, lightest = 255, 0
+            for row in range(top, min(down, bottom)):
+                line = dots[row * stride + left : row * stride + right]
+                if line:
+                    darkest, lightest = min(darkest, min(line)), max(lightest, max(line))
+            if lightest - darkest > _CONTRAST:
+                return True
+        return False
+
+    def first_taken(self, marks: PageMarks) -> int | None:
+        """The first of a few pages (looking at all would take long in a big
+        document) where a text would fall on something; None if none."""
+        last = min(marks.last, self._doc.page_count - 1)
+        some = {marks.first, marks.first + 1, marks.first + 2, (marks.first + last) // 2, last - 1}
+        for number in sorted({*some, last}):
+            if marks.first <= number <= last and self.taken(marks, number):
+                return number
+        return None
+
+    def free_distance(self, marks: PageMarks) -> float | None:
+        """A distance to the edge where nothing is in the way: the nearest to
+        the one there is, in points. None if there is not."""
+        nearest = sorted(
+            (step * POINTS_PER_CM / 10 for step in range(4, 41)),
+            key=lambda distance: abs(distance - marks.distance),
+        )
+        for distance in nearest:
+            if self.first_taken(replace(marks, distance=distance)) is None:
+                return distance
+        return None
+
+    def close(self) -> None:
+        self._doc.close()
+
+
 # ---- seeing it before ---------------------------------------------------------
 
 
@@ -716,6 +817,7 @@ def preview(path, password: str | None, number: int, marks: PageMarks, width: in
         if source.needs_pass and not source.authenticate(password or ""):
             raise CommandError("needs password")
         number = max(0, min(number, source.page_count - 1))
+        _take_ours_away(source, source.page_xref(number))  # they will be changed, not kept
         with pymupdf.open() as doc:
             doc.insert_pdf(source, from_page=number, to_page=number, annots=True)
             shown = (

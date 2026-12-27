@@ -774,6 +774,10 @@ msgstr "-"
 msgid "a al de del el la lo los las un una unos unas en con por para y o que mi mis tu tus su este esta ese esa como se me quiero puedo hacer pdf pdfs archivo documento"
 msgstr "a ak an ra tik ko en eta edo bat batzuk nire zure hau hori nola nahi dut ahal egin pdf pdfa pdfak fitxategi fitxategia dokumentu dokumentua"
 
+#: app/ui/page_marks_dialog.py
+msgid "A esa altura no hay sitio libre en todas. Prueba en otro lado de la hoja."
+msgstr "Altuera horretan ez dago leku librerik orrialde guztietan. Probatu orriaren beste alde batean."
+
 #: app/ui/field_dialog.py
 #: app/ui/margin_dialog.py
 #: app/ui/page_marks_dialog.py
@@ -785,8 +789,12 @@ msgid "A la derecha salen los DNI y NIE, teléfonos, correos, cuentas, tarjetas,
 msgstr "Eskuinean dokumentuko NAN eta AIZ zenbakiak, telefonoak, helbide elektronikoak, kontuak, txartelak, Gizarte Segurantzako zenbakiak eta enpresen IFZak agertzen dira. Egin klik batean bere orrialdean ikusteko."
 
 #: app/ui/help_topics.py
-msgid "A la derecha ves cómo queda la primera página. Pulsa «Poner» y guarda."
-msgstr "Eskuinean ikusten duzu nola geratzen den lehen orrialdea. Sakatu «Jarri» eta gorde."
+msgid "A la derecha se ve cómo va a salir cada hoja: pasa de una a otra con las flechas. La raya de puntos es hasta donde llega la impresora."
+msgstr "Eskuinean ikusten da orri bakoitza nola aterako den: pasatu batetik bestera geziekin. Puntuzko marra inprimagailua iristen den lekuraino da."
+
+#: app/ui/help_topics.py
+msgid "A la derecha ves cómo queda cada página. Si los números caen encima de algo escrito, te avisa y «Buscarles un sitio libre» lo arregla. Pulsa «Poner» y guarda."
+msgstr "Eskuinean orrialde bakoitza nola geratzen den ikusten duzu. Zenbakiak idatzitako zerbaiten gainean erortzen badira, abisatzen dizu eta «Bilatu leku librea» aukerak konpontzen du. Sakatu «Jarri» eta gorde."
 
 #: app/ui/field_dialog.py
 #: app/ui/margin_dialog.py
@@ -1237,6 +1245,7 @@ msgid "Adobe Acrobat Reader es gratuito."
 msgstr "Adobe Acrobat Reader doakoa da."
 
 #: app/ui/poster_box.py
+#: app/ui/print_dialog.py
 msgid "Agrandar o encoger"
 msgstr "Handitu edo txikitu"
 
@@ -1839,6 +1848,10 @@ msgstr "atzera errore oker"
 msgid "atrás quitar volver error"
 msgstr "atzera kendu itzuli errore"
 
+#: app/ui/print_dialog.py
+msgid "Automática (como es cada página)"
+msgstr "Automatikoa (orrialde bakoitza den bezala)"
+
 #: app/ui/field_dialog.py
 msgid "Automático"
 msgstr "Automatikoa"
@@ -2375,6 +2388,10 @@ msgstr "Bilatu eta ordeztu"
 msgid "Buscar y tapar datos"
 msgstr "Bilatu eta estali datuak"
 
+#: app/ui/page_marks_dialog.py
+msgid "Buscarles un sitio libre"
+msgstr "Bilatu leku librea"
+
 #: app/ui/command_palette.py
 msgid "Buscarlo en la ayuda"
 msgstr "Bilatu laguntzan"
@@ -2383,6 +2400,7 @@ msgstr "Bilatu laguntzan"
 msgid "C&opiar su texto y sus imágenes"
 msgstr "Testua eta irudiak k&opiatzen"
 
+#: app/ui/crop_dialog.py
 #: app/ui/print_dialog.py
 msgid "C&uáles:"
 msgstr "&Zeintzuk:"
@@ -2526,6 +2544,10 @@ msgstr "Markatutako emaitza aldatzen du eta hurrengora pasatzen da (Sartu)"
 #: app/ui/properties_dialog.py
 msgid "Cambia la descripción. El archivo cambia al guardar."
 msgstr "Deskribapena aldatzen du. Fitxategia gordetzean aldatzen da."
+
+#: app/ui/page_marks_dialog.py
+msgid "Cambia la distancia al borde a la más cercana donde no haya nada debajo"
+msgstr "Ertzerainoko distantzia aldatzen du, azpian ezer ez duen hurbilenera"
 
 #: app/ui/search_panel.py
 msgid "Cambia todos los sitios del documento. Deshacer los devuelve de una vez."
@@ -2847,6 +2869,10 @@ msgstr "Karpeta:"
 msgid "Carpeta: {0}"
 msgstr "Karpeta: {0}"
 
+#: app/ui/printer_papers.py
+msgid "Carta"
+msgstr "Gutuna"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "cartel mural plano mapa grande a3 a2 a1 a0 varias hojas pegar trozos mosaico ampliar tamaño real"
@@ -3001,6 +3027,10 @@ msgstr "Klik: hara joan. Klik bikoitza: izena jarri"
 #: app/ui/page_marks_dialog.py
 msgid "Co&lor:"
 msgstr "&Kolorea:"
+
+#: app/ui/print_dialog.py
+msgid "Co&n un marco en cada página"
+msgstr "Marko batekin orrialde &bakoitzean"
 
 #: app/ui/search_panel.py
 msgid "Coincidencia exacta"
@@ -3825,6 +3855,7 @@ msgstr "Irakurketa-kurtsorea aktibatuta: geziak mugitzeko, Maius hautatzeko"
 msgid "Cursor de lectura desactivado"
 msgstr "Irakurketa-kurtsorea desaktibatuta"
 
+#: app/ui/crop_dialog.py
 #: app/ui/print_dialog.py
 msgid "Cuáles de ellas"
 msgstr "Horietako zeintzuk"
@@ -4750,6 +4781,10 @@ msgstr "Editatu testua"
 msgid "Editor de PDF gratuito y libre. Tus documentos no salen de tu ordenador: sin cuentas, sin anuncios y sin enviar datos."
 msgstr "PDF editore doakoa eta librea. Zure dokumentuak ez dira zure ordenagailutik ateratzen: konturik gabe, iragarkirik gabe eta daturik bidali gabe."
 
+#: app/ui/printer_papers.py
+msgid "Ejecutivo"
+msgstr "Exekutiboa"
+
 #: app/ui/organize_dialogs.py
 msgid "El &texto, en un archivo de texto"
 msgstr "&Testua, testu-fitxategi batean"
@@ -4971,6 +5006,10 @@ msgstr "Itxi gabeko jatorrizkoa ez da ukitzen sinatutakoa kopia gisa gordetzen b
 msgid "El papel blanco se quita solo. Ponle un nombre y pulsa «Guardar»."
 msgstr "Paper zuria berez kentzen da. Jarri izen bat eta sakatu «Gorde»."
 
+#: app/ui/print_dialog.py
+msgid "El papel que hay puesto en la impresora. Aquí salen los que ella admite"
+msgstr "Inprimagailuan jarrita dagoen papera. Hemen berak onartzen dituenak agertzen dira"
+
 #: app/ui/help_topics.py
 msgid "El PDF no cambia, y nada sale del ordenador."
 msgstr "PDFa ez da aldatzen, eta ezer ez da ordenagailutik ateratzen."
@@ -5046,6 +5085,10 @@ msgstr "Posterrak {0} × {1} cm ditu, bere tamainaren % {2}."
 #: app/ui/print_dialog.py
 msgid "El póster saldría en demasiadas hojas: hazlo más pequeño."
 msgstr "Posterra orri gehiegitan aterako litzateke: egin txikiagoa."
+
+#: app/ui/print_dialog.py
+msgid "El que tenga la impresora"
+msgstr "Inprimagailuak duena"
 
 #: app/ui/main_window.py
 msgid "El resumen no puede ocupar el lugar del documento."
@@ -5345,8 +5388,8 @@ msgid "Elige las páginas en las miniaturas y pulsa «Copiar páginas» (o Ctrl+
 msgstr "Aukeratu orrialdeak koadro txikietan eta sakatu «Kopiatu orrialdeak» (edo Ctrl+C koadro txikietan)."
 
 #: app/ui/help_topics.py
-msgid "Elige las páginas: la que lees, todas o unas concretas."
-msgstr "Aukeratu orrialdeak: irakurtzen duzuna, denak edo zehatz batzuk."
+msgid "Elige las páginas: la que lees, todas o unas concretas; y, en un libro escaneado, solo las pares o las impares."
+msgstr "Aukeratu orrialdeak: irakurtzen ari zarena, denak edo batzuk; eta, eskaneatutako liburu batean, bikoitiak edo bakoitiak bakarrik."
 
 #: app/ui/main_window.py
 msgid "Elige otro nombre"
@@ -5425,8 +5468,8 @@ msgid "Elige «Intercalar caras escaneadas» y pulsa «Ordenar»: quedan delante
 msgstr "Aukeratu «Tartekatu eskaneatutako aldeak» eta sakatu «Ordenatu»: aurrean, atzean, aurrean, atzean… geratzen dira."
 
 #: app/ui/help_topics.py
-msgid "Elige «Los márgenes blancos» para que quede solo lo impreso, con 6 mm de papel alrededor (cámbialo en «Dejar alrededor»; 0 lo deja pegado al texto), o pon cuántos milímetros quitar de cada lado (para el borde negro de un escaneo). La próxima vez recuerda lo que elegiste."
-msgstr "Aukeratu «Marjina zuriak» inprimatutakoa bakarrik gera dadin, inguruan 6 mm-ko paperarekin (aldatu «Inguruan utzi» atalean; 0k testuari itsatsita uzten du), edo jarri alde bakoitzetik zenbat milimetro kendu (eskaneatze baten ertz beltzerako). Hurrengo aldian aukeratu zenuena gogoratzen du."
+msgid "Elige «Los márgenes blancos» para que quede solo lo impreso, con 6 mm de papel alrededor (cámbialo en «Dejar alrededor»; 0 lo deja pegado al texto)."
+msgstr "Aukeratu «Marjina zuriak» inprimatutakoa bakarrik gera dadin, inguruan 6 mm paper dituela (aldatu «Inguruan utzi» atalean; 0 jarrita, testuari itsatsita geratzen da)."
 
 #: app/ui/help_topics.py
 msgid "Elige «Varias tareas seguidas» (en Archivo, o en Organizar, en «Convertir»)."
@@ -5618,6 +5661,10 @@ msgstr "Zerrendan fitxategi bakoitza ikusten duzu bere tamaina eta deskribapenar
 msgid "En la página {0}"
 msgstr "{0}. orrialdean"
 
+#: app/ui/page_marks_dialog.py
+msgid "En la página {0} caen encima de algo que ya está escrito."
+msgstr "{0}. orrialdean lehendik idatzita dagoen zerbaiten gainean erortzen dira."
+
 #: app/ui/help_topics.py
 msgid "En las facturas con campos, el total y el IVA se calculan solos al rellenar."
 msgstr "Eremuak dituzten fakturetan, guztirakoa eta BEZa berez kalkulatzen dira betetzean."
@@ -5701,6 +5748,10 @@ msgstr "Eskaneatutako batean, testua lehenago ezagutzeak («Ezagutu testua») er
 #: app/ui/help_topics.py
 msgid "En un escaneado, usa antes «Reconocer texto»."
 msgstr "Eskaneatu batean, erabili lehenago «Ezagutu testua»."
+
+#: app/ui/crop_dialog.py
+msgid "En un libro escaneado, el margen cambia de lado de una página a otra"
+msgstr "Eskaneatutako liburu batean, marjina aldez aldatzen da orrialde batetik bestera"
 
 #: app/ui/help_topics.py
 msgid "En un Mac, abre tu archivo .p12 o .pfx con doble clic para guardar el certificado en el Llavero."
@@ -5822,6 +5873,10 @@ msgstr "«Bete eta sinatu» atalean, «Bete eremuak» aukeraren gezian, aukeratu
 msgid "En «Tamaño del póster» di cuántas hojas quieres. También puede salir a su tamaño real, con el ancho en centímetros que escribas o agrandado."
 msgstr "«Posterraren tamaina» atalean esan zenbat orri nahi dituzun. Benetako tamainan ere atera daiteke, idazten duzun zentimetroko zabalerarekin edo handituta."
 
+#: app/ui/help_topics.py
+msgid "En «Tamaño» puedes ajustar la página al papel, encoger solo lo que no quepa, dejarla a su tamaño real o elegir el tanto por ciento."
+msgstr "«Tamaina» atalean orrialdea paperera egokitu, sartzen ez dena bakarrik txikitu, benetako tamainan utzi edo ehunekoa aukera dezakezu."
+
 #: app/ui/main_window.py
 msgid "En «{0}» has quitado algo hecho con otro programa que es demasiado grande para guardar una copia. Si guardas, Deshacer ya no podrá devolverlo (seguirá en Archivo → Versiones anteriores).\n\nSi no estás seguro, guarda una copia."
 msgstr "«{0}» dokumentuan beste programa batekin egindako zerbait kendu duzu, kopia bat gordetzeko handiegia dena. Gordetzen baduzu, Desegin aukerak ezin izango du itzuli (Fitxategia → Aurreko bertsioak atalean jarraituko du).\n\nZiur ez bazaude, gorde kopia bat."
@@ -5857,6 +5912,10 @@ msgstr "«JASOTA» gainean:"
 #: app/ui/help_topics.py
 msgid "Encima sale una barra pequeña: letra más grande o más pequeña (A+, A−), negrita (N), cursiva (I), resaltar (ab), subrayar (S), tachar (T) y colores."
 msgstr "Gainean barra txiki bat ateratzen da: letra handiagoa edo txikiagoa (A+, A−), lodia (N), etzana (I), nabarmendu (ab), azpimarratu (S), marratu (T) eta koloreak."
+
+#: app/ui/print_dialog.py
+msgid "Encoger solo lo que no quepa"
+msgstr "Txikitu sartzen ez dena bakarrik"
 
 #: app/ui/data_panel.py
 msgid "Encontrados: {0}"
@@ -5933,6 +5992,7 @@ msgstr "Erakutsi programaren &trikimailu bat (egunean bat gehienez)"
 msgid "Entendido"
 msgstr "Ulertuta"
 
+#: app/ui/crop_dialog.py
 #: app/ui/print_dialog.py
 msgid "Entre esas páginas no hay ninguna de las que pides."
 msgstr "Orrialde horien artean ez dago eskatzen duzunetako bat ere."
@@ -6422,10 +6482,6 @@ msgstr "Aukeratutako izkina: {0}"
 #: app/ui/photo_scan_dialog.py
 msgid "Esquinas de la hoja en la foto"
 msgstr "Orriaren izkinak argazkian"
-
-#: app/ui/crop_dialog.py
-msgid "Esta &medida de cada lado (milímetros):"
-msgstr "Alde bakoitzeko &neurri hau (milimetroak):"
 
 #: app/ui/translate_panel.py
 msgid "Esta página"
@@ -7931,9 +7987,25 @@ msgstr "{0}(r)en tresnak"
 msgid "Herramientas favoritas"
 msgstr "Tresna gogokoak"
 
+#: app/ui/sheet_preview.py
+msgid "Hoja anterior"
+msgstr "Aurreko orria"
+
 #: app/ui/main_window.py
 msgid "Hoja añadida después de la página {0}. Deshacer (Ctrl+Z) la quita."
 msgstr "Orria gehituta {0}. orrialdearen ondoren. Desegin (Ctrl+Z) aukerak kentzen du."
+
+#: app/ui/sheet_preview.py
+msgid "Hoja siguiente"
+msgstr "Hurrengo orria"
+
+#: app/ui/sheet_preview.py
+msgid "Hoja {0} de {1}"
+msgstr "{0}. orria, {1} orritik"
+
+#: app/ui/sheet_preview.py
+msgid "Hoja {0} de {1}, por detrás"
+msgstr "{0}. orria, {1} orritik, atzealdea"
 
 #: app/ui/poster_box.py
 msgid "Hojas de alto"
@@ -7950,6 +8022,10 @@ msgstr "Orriak hemendik:"
 #: app/ui/poster_box.py
 msgid "Hojas:"
 msgstr "Orriak:"
+
+#: app/ui/print_dialog.py
+msgid "Horizontal"
+msgstr "Horizontala"
 
 #: app/ui/when.py
 msgid "hoy a las {0}"
@@ -8545,6 +8621,10 @@ msgstr "{0}. orrialdeak ez du testurik: irudi bat da (eskaneatua). «Ezagutu tes
 msgid "La página {0} pasa de {1} ella sola: va en un documento aparte. «Comprimir», con el nivel «Fuerte», puede hacer que quepa."
 msgstr "{0}. orrialdeak bakarrik {1} baino gehiago hartzen du: aparteko dokumentu batean doa. «Konprimitu» aukerak, «Indartsua» mailarekin, sartzea lor dezake."
 
+#: app/ui/crop_dialog.py
+msgid "La página, con la parte que queda"
+msgstr "Orrialdea, geratzen den zatiarekin"
+
 #: app/ui/scale_dialog.py
 msgid "La que pone en el &plano:"
 msgstr "&Planoan jartzen duena:"
@@ -8917,6 +8997,10 @@ msgstr "Irakurri eta erantzun…"
 msgid "Leer, buscar, subrayar o imprimir un formulario XFA con campos funciona igual."
 msgstr "Eremuak dituen XFA inprimaki bat irakurtzea, bilatzea, azpimarratzea edo inprimatzea berdin dabil."
 
+#: app/ui/printer_papers.py
+msgid "Legal"
+msgstr "Legala"
+
 #: app/ui/signature_dialog.py
 msgid "Letra"
 msgstr "Letra"
@@ -9161,6 +9245,10 @@ msgstr "Azpian dagoena jaitsi edo igo egiten da tarte egokia uzteko, Word-en bez
 #: app/ui/scale_dialog.py
 msgid "Lo que he medido &mide:"
 msgstr "&Neurtu dudanak neurtzen du:"
+
+#: app/ui/crop_dialog.py
+msgid "Lo que marques en la página, o esta &medida:"
+msgstr "Orrialdean markatzen duzuna, edo &neurri hau:"
 
 #: app/ui/scale_dialog.py
 msgid "Lo que mide en realidad"
@@ -10003,6 +10091,10 @@ msgstr "ez"
 msgid "No cabe en esta página, así que no se ha cambiado nada. Acórtalo, haz sitio quitando algo de debajo o usa «Pasar a Word»."
 msgstr "Ez da orrialde honetan sartzen, beraz ez da ezer aldatu. Laburtu, egin lekua azpiko zerbait kenduz edo erabili «Word-era pasatu»."
 
+#: app/ui/sheet_preview.py
+msgid "No cabe entera: se cortan los bordes."
+msgstr "Ez da osorik sartzen: ertzak mozten dira."
+
 #: app/ui/main_window.py
 msgid "No cabe más margen: la página sería demasiado grande."
 msgstr "Ez da marjina gehiago sartzen: orrialdea handiegia izango litzateke."
@@ -10236,6 +10328,10 @@ msgstr "ezin da PDF/A izan: egileak aldaketen aurka babestu zuen."
 #: app/ui/many_files_dialog.py
 msgid "no puede ser PDF/A: usa un tipo de letra que no lleva dentro."
 msgstr "ezin da PDF/A izan: barruan ez daraman letra-mota bat erabiltzen du."
+
+#: app/ui/crop_dialog.py
+msgid "No queda casi nada: esta página no se recortará."
+msgstr "Ia ez da ezer geratzen: orrialde hau ez da moztuko."
 
 #: app/ui/form_data_work.py
 msgid "No queda sitio en el disco para guardar «{0}»."
@@ -10882,6 +10978,10 @@ msgstr "Zenbakiak eta testuak"
 msgid "o arrastra un PDF hasta esta ventana"
 msgstr "edo arrastatu PDF bat leiho honetara"
 
+#: app/ui/help_topics.py
+msgid "O marca en la página de la derecha la parte que queda: arrastra para dibujarla, y luego sus lados o la parte entera. También puedes escribir los milímetros. Con las flechas ves cómo queda en las demás páginas."
+msgstr "Edo markatu eskuineko orrialdean geratzen den zatia: arrastatu marrazteko, eta gero haren aldeak edo zati osoa. Milimetroak ere idatz ditzakezu. Geziekin gainerako orrialdeetan nola geratzen den ikusten duzu."
+
 #: app/ui/link_dialog.py
 msgid "O un apartado:"
 msgstr "Edo atal bat:"
@@ -10889,6 +10989,10 @@ msgstr "Edo atal bat:"
 #: app/ui/field_dialog.py
 msgid "O&pciones:"
 msgstr "A&ukerak:"
+
+#: app/ui/print_dialog.py
+msgid "O&rientación:"
+msgstr "O&rientazioa:"
 
 #: app/ui/help_topics.py
 msgid "ocr escaneado escanear foto imagen sin texto"
@@ -11034,6 +11138,10 @@ msgstr "Ordenatu alde batetik egindako eskaneatze bat: aurrekoak eta atzekoak be
 msgid "Organizar"
 msgstr "Antolatu"
 
+#: app/ui/print_dialog.py
+msgid "Orientación"
+msgstr "Orientazioa"
+
 #: app/ui/settings_dialog.py
 msgid "Ortografía"
 msgstr "Ortografia"
@@ -11162,6 +11270,14 @@ msgstr "Pantaila osoa"
 msgid "Pap&el de las páginas"
 msgstr "Orrialdeen &papera"
 
+#: app/ui/print_dialog.py
+msgid "Pape&l:"
+msgstr "Pape&ra:"
+
+#: app/ui/print_dialog.py
+msgid "Papel"
+msgstr "Papera"
+
 #: app/ui/crop_dialog.py
 msgid "Papel blanco que queda alrededor del texto. 0 lo deja pegado al texto."
 msgstr "Testuaren inguruan geratzen den paper zuria. 0k testuari itsatsita uzten du."
@@ -11180,8 +11296,12 @@ msgid "Papel en tono cálido (sepia) para leer muchas horas; no cambia el archiv
 msgstr "Tonu beroko papera (sepia) ordu askoz irakurtzeko; ez du fitxategia aldatzen"
 
 #: app/ui/help_topics.py
-msgid "papel impresora pares impares folleto libro varias por hoja inverso dos caras poster"
-msgstr "paper inprimagailu bikoitiak bakoitiak liburuxka liburu hainbat orriko alderantzizko bi alde posterra"
+msgid "papel tamaño A3 A4 vista previa escala orientación impresora pares impares folleto libro varias por hoja inverso dos caras poster"
+msgstr "papera tamaina A3 A4 aurrebista eskala orientazioa inprimagailua bikoitiak bakoitiak liburuxka hainbat orriko alderantziz bi aldeak posterra"
+
+#: app/ui/sheet_preview.py
+msgid "Papel {0}. La página sale al {1} % de su tamaño."
+msgstr "{0} papera. Orrialdearen eskala: % {1}."
 
 #: app/ui/help_topics.py
 msgid "Papiro lee con las voces de tu ordenador; se pueden añadir más, gratis, de otros idiomas."
@@ -12399,8 +12519,8 @@ msgid "Pulsa «Hecho» o haz clic fuera. Guarda para que el cambio quede en el a
 msgstr "Sakatu «Eginda» edo egin klik kanpoan. Gorde aldaketa fitxategian gera dadin."
 
 #: app/ui/help_topics.py
-msgid "Pulsa «Imprimir» y elige la impresora."
-msgstr "Sakatu «Inprimatu» eta aukeratu inprimagailua."
+msgid "Pulsa «Imprimir» y elige la impresora y el papel."
+msgstr "Sakatu «Inprimatu» eta aukeratu inprimagailua eta papera."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Insertar hoja»: se pone una hoja nueva después de la página que lees."
@@ -12575,6 +12695,8 @@ msgstr "Orrialdea"
 msgid "página"
 msgstr "orrialdea"
 
+#: app/ui/crop_dialog.py
+#: app/ui/page_marks_dialog.py
 #: app/ui/poster_box.py
 msgid "Página anterior"
 msgstr "Aurreko orrialdea"
@@ -12596,6 +12718,8 @@ msgstr "Orrialdea edo atala"
 msgid "página rayas cuadrícula"
 msgstr "orrialde marrak laukitxoak"
 
+#: app/ui/crop_dialog.py
+#: app/ui/page_marks_dialog.py
 #: app/ui/poster_box.py
 msgid "Página siguiente"
 msgstr "Hurrengo orrialdea"
@@ -12617,6 +12741,7 @@ msgstr "{0}. orrialdea"
 msgid "Página {0} de la anterior"
 msgstr "Aurrekoaren {0}. orrialdea"
 
+#: app/ui/crop_dialog.py
 #: app/ui/main_window.py
 #: app/ui/page_reader.py
 msgid "Página {0} de {1}"
@@ -12816,6 +12941,10 @@ msgstr "Horrela ireki dadila"
 #: app/ui/organize_dialogs.py
 msgid "Que se abra sin contraseña, pero no &deje:"
 msgstr "Pasahitzik gabe ireki dadila, baina ez dezala &utzi:"
+
+#: app/ui/crop_dialog.py
+msgid "Queda de {0:.0f} × {1:.0f} mm. Arrastra en la página para marcar la parte que queda."
+msgstr "{0:.0f} × {1:.0f} mm-koa geratzen da. Arrastatu orrialdean geratzen den zatia markatzeko."
 
 #: app/ui/help_topics.py
 msgid "Queda recto y sin sombras, como un escaneado."
@@ -14048,6 +14177,10 @@ msgstr "okertuta ikusten da; alboz ikusten da; alderantziz dago; zuzen ikusi"
 msgid "Se ven igual, pero ya no se pueden mover ni borrar. De las notas adhesivas queda el icono, no el texto de dentro."
 msgstr "Berdin ikusten dira, baina ezin dira mugitu edo ezabatu. Ohar itsaskorretatik ikonoa geratzen da, ez barruko testua."
 
+#: app/ui/crop_dialog.py
+msgid "Se vuelve a ver todo lo que estaba recortado."
+msgstr "Moztuta zegoen guztia berriro ikusten da."
+
 #: app/ui/help_window.py
 msgid "Se vuelven a activar en Ajustes → General → Al abrir el programa"
 msgstr "Ezarpenak → Orokorra → Programa irekitzean atalean aktibatzen dira berriro"
@@ -14639,6 +14772,18 @@ msgstr "Sistema: {0}"
 msgid "Sitio:"
 msgstr "Lekua:"
 
+#: app/ui/printer_papers.py
+msgid "Sobre C5"
+msgstr "C5 gutun-azala"
+
+#: app/ui/printer_papers.py
+msgid "Sobre del n.º 10"
+msgstr "10. zenbakiko gutun-azala"
+
+#: app/ui/printer_papers.py
+msgid "Sobre DL"
+msgstr "DL gutun-azala"
+
 #: app/ui/about_dialog.py
 msgid "Software libre bajo licencia AGPL-3.0. Código fuente: {0}"
 msgstr "Software librea, AGPL-3.0 lizentziapean. Iturburu-kodea: {0}"
@@ -14724,10 +14869,12 @@ msgstr "Aurreko aldeak bakarrik"
 msgid "Solo las de detrás"
 msgstr "Atzekoak bakarrik"
 
+#: app/ui/crop_dialog.py
 #: app/ui/print_dialog.py
 msgid "Solo las impares (1, 3, 5…)"
 msgstr "Bakoitiak bakarrik (1, 3, 5…)"
 
+#: app/ui/crop_dialog.py
 #: app/ui/print_dialog.py
 msgid "Solo las pares (2, 4, 6…)"
 msgstr "Bikoitiak bakarrik (2, 4, 6…)"
@@ -15086,6 +15233,7 @@ msgid "tampón cuño logo membrete"
 msgstr "tanpoia zigilua logoa goiburua"
 
 #: app/ui/poster_box.py
+#: app/ui/print_dialog.py
 msgid "Tanto por ciento"
 msgstr "Ehunekoa"
 
@@ -15372,6 +15520,7 @@ msgstr "Irudi mota"
 msgid "Tipo de letra"
 msgstr "Letra-tipoa"
 
+#: app/ui/crop_dialog.py
 #: app/ui/print_dialog.py
 msgid "Todas"
 msgstr "Guztiak"
@@ -16307,6 +16456,10 @@ msgstr "{0} bertsioa"
 msgid "Versión {0} · Motor PDF (PyMuPDF) {1} · Qt {2}"
 msgstr "{0} bertsioa · PDF motorra (PyMuPDF) {1} · Qt {2}"
 
+#: app/ui/print_dialog.py
+msgid "Vertical"
+msgstr "Bertikala"
+
 #: app/ui/batch_sign_dialog.py
 msgid "Visible, en la primera página"
 msgstr "Ikusgai, lehen orrialdean"
@@ -17069,6 +17222,10 @@ msgstr "«Zigilu berria…» aukerak zure hitzekin zigilu bat gordetzen du. «Ta
 #: app/ui/help_topics.py
 msgid "«Ocultar anotaciones» solo cambia lo que ves: lo que guardas sigue llevándolas. Para pasar el documento limpio, usa esta función."
 msgstr "«Ezkutatu oharrak» aukerak ikusten duzuna bakarrik aldatzen du: gordetzen duzunak oharrak eramaten jarraitzen du. Dokumentua garbi pasatzeko, erabili funtzio hau."
+
+#: app/ui/help_topics.py
+msgid "«Orientación» pone el papel vertical u horizontal; en «Automática», como es cada página."
+msgstr "«Orientazioa» aukerak papera bertikal edo horizontal jartzen du; «Automatikoa» aukeran, orrialde bakoitza den bezala."
 
 #: app/ui/help_topics.py
 msgid "«Parar» deja lo que ya está hecho."

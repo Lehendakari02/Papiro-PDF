@@ -163,3 +163,17 @@ def test_every_choice_can_be_drawn(qt_app, sample):
     dialog.first_page.setValue(3)
     assert dialog.order().first == 2
     dialog.deleteLater()
+
+
+def test_numbers_over_what_is_written_are_told_and_moved(qt_app, sample):
+    dialog = PageMarksDialog(None, sample("boe.pdf"), None, 39, False)
+    assert not dialog.warning.isHidden() and "encima" in dialog.warning.text()
+    before = dialog.distance.value()
+    dialog.move_button.click()
+    assert dialog.distance.value() != before
+    dialog._show_preview()
+    assert dialog.warning.isHidden() and dialog.move_button.isHidden()
+    dialog.after_button.click()
+    assert "2" in dialog.picture_title.text()
+    dialog.reject()
+    dialog.deleteLater()

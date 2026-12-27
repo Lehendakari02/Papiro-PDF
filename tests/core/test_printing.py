@@ -6,7 +6,9 @@ from app.core.printing import (
     BOOKLET,
     MAX_POSTER_SHEETS,
     MAX_PRINT_DPI,
+    Layout,
     PageRangeError,
+    PaperWay,
     Poster,
     PosterSize,
     Scaling,
@@ -239,3 +241,17 @@ def test_the_marks_stay_out_of_the_drawing_and_inside_the_paper():
     # Where the next one is glued: only if there is a next one.
     first, last = plan.sheets[0], plan.sheets[-1]
     assert len(poster_lines(plan, first)) == 12 and len(poster_lines(plan, last)) == 8
+
+
+def test_a_page_is_shrunk_only_if_it_does_not_fit():
+    assert placement(100, 100, 300, 300, Scaling.SHRINK) == (100, 100, 100, 100)
+    assert placement(600, 300, 300, 300, Scaling.SHRINK) == (0, 75, 300, 150)
+    assert placement(100, 100, 300, 300, Scaling.PERCENT, 200) == (50, 50, 200, 200)
+
+
+def test_the_way_of_the_paper_can_be_asked_for():
+    assert not Layout().sideways(595, 842) and Layout().sideways(842, 595)
+    assert Layout(way=PaperWay.SIDEWAYS).sideways(595, 842)
+    assert not Layout(way=PaperWay.UPRIGHT, per_sheet=2).sideways(595, 842)
+    assert Layout(per_sheet=BOOKLET, way=PaperWay.UPRIGHT).sideways(595, 842), "the fold decides"
+    assert PaperWay.from_setting("raro") is PaperWay.AUTO

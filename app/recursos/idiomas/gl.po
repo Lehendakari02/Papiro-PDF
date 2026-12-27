@@ -774,6 +774,10 @@ msgstr "a"
 msgid "a al de del el la lo los las un una unos unas en con por para y o que mi mis tu tus su este esta ese esa como se me quiero puedo hacer pdf pdfs archivo documento"
 msgstr "a ao aos á ás o os as de do da dos das un unha uns unhas en no na con por para e ou que meu miña meus miñas teu túa este esta como se me quero podo facer pdf pdfs arquivo ficheiro documento"
 
+#: app/ui/page_marks_dialog.py
+msgid "A esa altura no hay sitio libre en todas. Prueba en otro lado de la hoja."
+msgstr "A esa altura non hai sitio libre en todas. Proba noutro lado da folla."
+
 #: app/ui/field_dialog.py
 #: app/ui/margin_dialog.py
 #: app/ui/page_marks_dialog.py
@@ -785,8 +789,12 @@ msgid "A la derecha salen los DNI y NIE, teléfonos, correos, cuentas, tarjetas,
 msgstr "Á dereita saen os DNI e NIE, teléfonos, correos, contas, tarxetas, números da Seguridade Social e NIF de empresas do documento. Fai clic nun para velo na súa páxina."
 
 #: app/ui/help_topics.py
-msgid "A la derecha ves cómo queda la primera página. Pulsa «Poner» y guarda."
-msgstr "Á dereita ves como queda a primeira páxina. Preme «Poñer» e garda."
+msgid "A la derecha se ve cómo va a salir cada hoja: pasa de una a otra con las flechas. La raya de puntos es hasta donde llega la impresora."
+msgstr "Á dereita vese como vai saír cada folla: pasa dunha a outra coas frechas. A raia de puntos é ata onde chega a impresora."
+
+#: app/ui/help_topics.py
+msgid "A la derecha ves cómo queda cada página. Si los números caen encima de algo escrito, te avisa y «Buscarles un sitio libre» lo arregla. Pulsa «Poner» y guarda."
+msgstr "Á dereita ves como queda cada páxina. Se os números caen enriba de algo escrito, avísate e «Buscarlles un sitio libre» arránxao. Preme «Poñer» e garda."
 
 #: app/ui/field_dialog.py
 #: app/ui/margin_dialog.py
@@ -1237,6 +1245,7 @@ msgid "Adobe Acrobat Reader es gratuito."
 msgstr "Adobe Acrobat Reader é gratuíto."
 
 #: app/ui/poster_box.py
+#: app/ui/print_dialog.py
 msgid "Agrandar o encoger"
 msgstr "Agrandar ou encoller"
 
@@ -1839,6 +1848,10 @@ msgstr "atrás erro equivocado"
 msgid "atrás quitar volver error"
 msgstr "atrás quitar volver erro"
 
+#: app/ui/print_dialog.py
+msgid "Automática (como es cada página)"
+msgstr "Automática (como é cada páxina)"
+
 #: app/ui/field_dialog.py
 msgid "Automático"
 msgstr "Automático"
@@ -2375,6 +2388,10 @@ msgstr "Buscar e substituír"
 msgid "Buscar y tapar datos"
 msgstr "Buscar e tapar datos"
 
+#: app/ui/page_marks_dialog.py
+msgid "Buscarles un sitio libre"
+msgstr "Buscarlles un sitio libre"
+
 #: app/ui/command_palette.py
 msgid "Buscarlo en la ayuda"
 msgstr "Buscalo na axuda"
@@ -2383,6 +2400,7 @@ msgstr "Buscalo na axuda"
 msgid "C&opiar su texto y sus imágenes"
 msgstr "C&opiar o seu texto e as súas imaxes"
 
+#: app/ui/crop_dialog.py
 #: app/ui/print_dialog.py
 msgid "C&uáles:"
 msgstr "C&ales:"
@@ -2526,6 +2544,10 @@ msgstr "Cambia o resultado marcado e pasa ao seguinte (Intro)"
 #: app/ui/properties_dialog.py
 msgid "Cambia la descripción. El archivo cambia al guardar."
 msgstr "Cambia a descrición. O ficheiro cambia ao gardar."
+
+#: app/ui/page_marks_dialog.py
+msgid "Cambia la distancia al borde a la más cercana donde no haya nada debajo"
+msgstr "Cambia a distancia ao bordo á máis próxima onde non haxa nada debaixo"
 
 #: app/ui/search_panel.py
 msgid "Cambia todos los sitios del documento. Deshacer los devuelve de una vez."
@@ -2847,6 +2869,10 @@ msgstr "Cartafol:"
 msgid "Carpeta: {0}"
 msgstr "Cartafol: {0}"
 
+#: app/ui/printer_papers.py
+msgid "Carta"
+msgstr "Carta"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "cartel mural plano mapa grande a3 a2 a1 a0 varias hojas pegar trozos mosaico ampliar tamaño real"
@@ -3001,6 +3027,10 @@ msgstr "Clic: ir a ela. Dobre clic: poñerlle nome"
 #: app/ui/page_marks_dialog.py
 msgid "Co&lor:"
 msgstr "Co&r:"
+
+#: app/ui/print_dialog.py
+msgid "Co&n un marco en cada página"
+msgstr "Cu&n marco en cada páxina"
 
 #: app/ui/search_panel.py
 msgid "Coincidencia exacta"
@@ -3825,6 +3855,7 @@ msgstr "Cursor de lectura activado: frechas para moverse, Maiús para selecciona
 msgid "Cursor de lectura desactivado"
 msgstr "Cursor de lectura desactivado"
 
+#: app/ui/crop_dialog.py
 #: app/ui/print_dialog.py
 msgid "Cuáles de ellas"
 msgstr "Cales delas"
@@ -4750,6 +4781,10 @@ msgstr "Editar texto"
 msgid "Editor de PDF gratuito y libre. Tus documentos no salen de tu ordenador: sin cuentas, sin anuncios y sin enviar datos."
 msgstr "Editor de PDF gratuíto e libre. Os teus documentos non saen do teu ordenador: sen contas, sen anuncios e sen enviar datos."
 
+#: app/ui/printer_papers.py
+msgid "Ejecutivo"
+msgstr "Executivo"
+
 #: app/ui/organize_dialogs.py
 msgid "El &texto, en un archivo de texto"
 msgstr "O &texto, nun ficheiro de texto"
@@ -4971,6 +5006,10 @@ msgstr "O orixinal sen pechar non se toca se gardas o asinado como copia."
 msgid "El papel blanco se quita solo. Ponle un nombre y pulsa «Guardar»."
 msgstr "O papel branco quítase só. Ponlle un nome e preme «Gardar»."
 
+#: app/ui/print_dialog.py
+msgid "El papel que hay puesto en la impresora. Aquí salen los que ella admite"
+msgstr "O papel que hai posto na impresora. Aquí saen os que ela admite"
+
 #: app/ui/help_topics.py
 msgid "El PDF no cambia, y nada sale del ordenador."
 msgstr "O PDF non cambia, e nada sae do ordenador."
@@ -5046,6 +5085,10 @@ msgstr "O póster mide {0} × {1} cm, ao {2} % do seu tamaño."
 #: app/ui/print_dialog.py
 msgid "El póster saldría en demasiadas hojas: hazlo más pequeño."
 msgstr "O póster sairía en demasiadas follas: faino máis pequeno."
+
+#: app/ui/print_dialog.py
+msgid "El que tenga la impresora"
+msgstr "O que teña a impresora"
 
 #: app/ui/main_window.py
 msgid "El resumen no puede ocupar el lugar del documento."
@@ -5345,8 +5388,8 @@ msgid "Elige las páginas en las miniaturas y pulsa «Copiar páginas» (o Ctrl+
 msgstr "Escolle as páxinas nas miniaturas e preme «Copiar páxinas» (ou Ctrl+C nas miniaturas)."
 
 #: app/ui/help_topics.py
-msgid "Elige las páginas: la que lees, todas o unas concretas."
-msgstr "Escolle as páxinas: a que les, todas ou unhas concretas."
+msgid "Elige las páginas: la que lees, todas o unas concretas; y, en un libro escaneado, solo las pares o las impares."
+msgstr "Elixe as páxinas: a que les, todas ou unhas concretas; e, nun libro escaneado, só as pares ou as impares."
 
 #: app/ui/main_window.py
 msgid "Elige otro nombre"
@@ -5425,8 +5468,8 @@ msgid "Elige «Intercalar caras escaneadas» y pulsa «Ordenar»: quedan delante
 msgstr "Escolle «Intercalar caras escaneadas» e preme «Ordenar»: quedan diante, detrás, diante, detrás…"
 
 #: app/ui/help_topics.py
-msgid "Elige «Los márgenes blancos» para que quede solo lo impreso, con 6 mm de papel alrededor (cámbialo en «Dejar alrededor»; 0 lo deja pegado al texto), o pon cuántos milímetros quitar de cada lado (para el borde negro de un escaneo). La próxima vez recuerda lo que elegiste."
-msgstr "Escolle «As marxes brancas» para que quede só o impreso, con 6 mm de papel arredor (cámbiao en «Deixar arredor»; 0 déixao pegado ao texto), ou pon cantos milímetros quitar de cada lado (para o bordo negro dun escaneo). A próxima vez lembra o que escolliches."
+msgid "Elige «Los márgenes blancos» para que quede solo lo impreso, con 6 mm de papel alrededor (cámbialo en «Dejar alrededor»; 0 lo deja pegado al texto)."
+msgstr "Elixe «As marxes brancas» para que quede só o impreso, con 6 mm de papel arredor (cámbiao en «Deixar arredor»; 0 déixao pegado ao texto)."
 
 #: app/ui/help_topics.py
 msgid "Elige «Varias tareas seguidas» (en Archivo, o en Organizar, en «Convertir»)."
@@ -5618,6 +5661,10 @@ msgstr "Na lista ves cada ficheiro co seu tamaño e a súa descrición. Os que e
 msgid "En la página {0}"
 msgstr "Na páxina {0}"
 
+#: app/ui/page_marks_dialog.py
+msgid "En la página {0} caen encima de algo que ya está escrito."
+msgstr "Na páxina {0} caen enriba de algo que xa está escrito."
+
 #: app/ui/help_topics.py
 msgid "En las facturas con campos, el total y el IVA se calculan solos al rellenar."
 msgstr "Nas facturas con campos, o total e o IVE calcúlanse sós ao encher."
@@ -5701,6 +5748,10 @@ msgstr "Nun escaneado, recoñecer antes o texto («Recoñecer texto») fai que c
 #: app/ui/help_topics.py
 msgid "En un escaneado, usa antes «Reconocer texto»."
 msgstr "Nun escaneado, usa antes «Recoñecer texto»."
+
+#: app/ui/crop_dialog.py
+msgid "En un libro escaneado, el margen cambia de lado de una página a otra"
+msgstr "Nun libro escaneado, a marxe cambia de lado dunha páxina a outra"
 
 #: app/ui/help_topics.py
 msgid "En un Mac, abre tu archivo .p12 o .pfx con doble clic para guardar el certificado en el Llavero."
@@ -5822,6 +5873,10 @@ msgstr "En «Encher e asinar», na frecha de «Encher campos», elixe «Baleirar
 msgid "En «Tamaño del póster» di cuántas hojas quieres. También puede salir a su tamaño real, con el ancho en centímetros que escribas o agrandado."
 msgstr "En «Tamaño do póster» di cantas follas queres. Tamén pode saír ao seu tamaño real, co ancho en centímetros que escribas ou agrandado."
 
+#: app/ui/help_topics.py
+msgid "En «Tamaño» puedes ajustar la página al papel, encoger solo lo que no quepa, dejarla a su tamaño real o elegir el tanto por ciento."
+msgstr "En «Tamaño» podes axustar a páxina ao papel, encoller só o que non caiba, deixala ao seu tamaño real ou elixir a porcentaxe."
+
 #: app/ui/main_window.py
 msgid "En «{0}» has quitado algo hecho con otro programa que es demasiado grande para guardar una copia. Si guardas, Deshacer ya no podrá devolverlo (seguirá en Archivo → Versiones anteriores).\n\nSi no estás seguro, guarda una copia."
 msgstr "En «{0}» quitaches algo feito con outro programa que é demasiado grande para gardar unha copia. Se gardas, Desfacer xa non poderá devolvelo (seguirá en Arquivo → Versións anteriores).\n\nSe non estás seguro, garda unha copia."
@@ -5857,6 +5912,10 @@ msgstr "Enriba de «RECIBIDO»:"
 #: app/ui/help_topics.py
 msgid "Encima sale una barra pequeña: letra más grande o más pequeña (A+, A−), negrita (N), cursiva (I), resaltar (ab), subrayar (S), tachar (T) y colores."
 msgstr "Enriba sae unha barra pequena: letra máis grande ou máis pequena (A+, A−), negra (N), cursiva (I), resaltar (ab), subliñar (S), riscar (T) e cores."
+
+#: app/ui/print_dialog.py
+msgid "Encoger solo lo que no quepa"
+msgstr "Encoller só o que non caiba"
 
 #: app/ui/data_panel.py
 msgid "Encontrados: {0}"
@@ -5933,6 +5992,7 @@ msgstr "Amosar un &truco do programa (un ao día como moito)"
 msgid "Entendido"
 msgstr "Entendido"
 
+#: app/ui/crop_dialog.py
 #: app/ui/print_dialog.py
 msgid "Entre esas páginas no hay ninguna de las que pides."
 msgstr "Entre esas páxinas non hai ningunha das que pides."
@@ -6422,10 +6482,6 @@ msgstr "Esquina escollida: {0}"
 #: app/ui/photo_scan_dialog.py
 msgid "Esquinas de la hoja en la foto"
 msgstr "Esquinas da folla na foto"
-
-#: app/ui/crop_dialog.py
-msgid "Esta &medida de cada lado (milímetros):"
-msgstr "Esta &medida de cada lado (milímetros):"
 
 #: app/ui/translate_panel.py
 msgid "Esta página"
@@ -7931,9 +7987,25 @@ msgstr "Ferramentas de {0}"
 msgid "Herramientas favoritas"
 msgstr "Ferramentas favoritas"
 
+#: app/ui/sheet_preview.py
+msgid "Hoja anterior"
+msgstr "Folla anterior"
+
 #: app/ui/main_window.py
 msgid "Hoja añadida después de la página {0}. Deshacer (Ctrl+Z) la quita."
 msgstr "Folla engadida despois da páxina {0}. Desfacer (Ctrl+Z) quítaa."
+
+#: app/ui/sheet_preview.py
+msgid "Hoja siguiente"
+msgstr "Folla seguinte"
+
+#: app/ui/sheet_preview.py
+msgid "Hoja {0} de {1}"
+msgstr "Folla {0} de {1}"
+
+#: app/ui/sheet_preview.py
+msgid "Hoja {0} de {1}, por detrás"
+msgstr "Folla {0} de {1}, por detrás"
 
 #: app/ui/poster_box.py
 msgid "Hojas de alto"
@@ -7950,6 +8022,10 @@ msgstr "Follas desde"
 #: app/ui/poster_box.py
 msgid "Hojas:"
 msgstr "Follas:"
+
+#: app/ui/print_dialog.py
+msgid "Horizontal"
+msgstr "Horizontal"
 
 #: app/ui/when.py
 msgid "hoy a las {0}"
@@ -8545,6 +8621,10 @@ msgstr "A páxina {0} non ten texto: é unha imaxe (escaneada). «Recoñecer tex
 msgid "La página {0} pasa de {1} ella sola: va en un documento aparte. «Comprimir», con el nivel «Fuerte», puede hacer que quepa."
 msgstr "A páxina {0} pasa de {1} ela soa: vai nun documento á parte. «Comprimir», co nivel «Forte», pode facer que caiba."
 
+#: app/ui/crop_dialog.py
+msgid "La página, con la parte que queda"
+msgstr "A páxina, coa parte que queda"
+
 #: app/ui/scale_dialog.py
 msgid "La que pone en el &plano:"
 msgstr "A que pon no &plano:"
@@ -8917,6 +8997,10 @@ msgstr "Ler e responder…"
 msgid "Leer, buscar, subrayar o imprimir un formulario XFA con campos funciona igual."
 msgstr "Ler, buscar, subliñar ou imprimir un formulario XFA con campos funciona igual."
 
+#: app/ui/printer_papers.py
+msgid "Legal"
+msgstr "Legal"
+
 #: app/ui/signature_dialog.py
 msgid "Letra"
 msgstr "Letra"
@@ -9161,6 +9245,10 @@ msgstr "O que hai debaixo baixa ou sobe para deixar o oco xusto, como en Word"
 #: app/ui/scale_dialog.py
 msgid "Lo que he medido &mide:"
 msgstr "O que medín &mide:"
+
+#: app/ui/crop_dialog.py
+msgid "Lo que marques en la página, o esta &medida:"
+msgstr "O que marques na páxina, ou esta &medida:"
 
 #: app/ui/scale_dialog.py
 msgid "Lo que mide en realidad"
@@ -10003,6 +10091,10 @@ msgstr "non"
 msgid "No cabe en esta página, así que no se ha cambiado nada. Acórtalo, haz sitio quitando algo de debajo o usa «Pasar a Word»."
 msgstr "Non cabe nesta páxina, así que non se cambiou nada. Acúrtao, fai sitio quitando algo de debaixo ou usa «Pasar a Word»."
 
+#: app/ui/sheet_preview.py
+msgid "No cabe entera: se cortan los bordes."
+msgstr "Non cabe enteira: córtanse os bordos."
+
 #: app/ui/main_window.py
 msgid "No cabe más margen: la página sería demasiado grande."
 msgstr "Non cabe máis marxe: a páxina sería demasiado grande."
@@ -10236,6 +10328,10 @@ msgstr "non pode ser PDF/A: o seu autor protexeuno contra cambios."
 #: app/ui/many_files_dialog.py
 msgid "no puede ser PDF/A: usa un tipo de letra que no lleva dentro."
 msgstr "non pode ser PDF/A: usa un tipo de letra que non leva dentro."
+
+#: app/ui/crop_dialog.py
+msgid "No queda casi nada: esta página no se recortará."
+msgstr "Non queda case nada: esta páxina non se recortará."
 
 #: app/ui/form_data_work.py
 msgid "No queda sitio en el disco para guardar «{0}»."
@@ -10882,6 +10978,10 @@ msgstr "Números e textos"
 msgid "o arrastra un PDF hasta esta ventana"
 msgstr "ou arrastra un PDF ata esta xanela"
 
+#: app/ui/help_topics.py
+msgid "O marca en la página de la derecha la parte que queda: arrastra para dibujarla, y luego sus lados o la parte entera. También puedes escribir los milímetros. Con las flechas ves cómo queda en las demás páginas."
+msgstr "Ou marca na páxina da dereita a parte que queda: arrastra para debuxala, e logo os seus lados ou a parte enteira. Tamén podes escribir os milímetros. Coas frechas ves como queda nas demais páxinas."
+
 #: app/ui/link_dialog.py
 msgid "O un apartado:"
 msgstr "Ou un apartado:"
@@ -10889,6 +10989,10 @@ msgstr "Ou un apartado:"
 #: app/ui/field_dialog.py
 msgid "O&pciones:"
 msgstr "O&pcións:"
+
+#: app/ui/print_dialog.py
+msgid "O&rientación:"
+msgstr "O&rientación:"
 
 #: app/ui/help_topics.py
 msgid "ocr escaneado escanear foto imagen sin texto"
@@ -11034,6 +11138,10 @@ msgstr "Ordenar un escaneo feito por unha cara: as de diante e as de detrás no 
 msgid "Organizar"
 msgstr "Organizar"
 
+#: app/ui/print_dialog.py
+msgid "Orientación"
+msgstr "Orientación"
+
 #: app/ui/settings_dialog.py
 msgid "Ortografía"
 msgstr "Ortografía"
@@ -11162,6 +11270,14 @@ msgstr "Pantalla completa"
 msgid "Pap&el de las páginas"
 msgstr "Pap&el das páxinas"
 
+#: app/ui/print_dialog.py
+msgid "Pape&l:"
+msgstr "Pape&l:"
+
+#: app/ui/print_dialog.py
+msgid "Papel"
+msgstr "Papel"
+
 #: app/ui/crop_dialog.py
 msgid "Papel blanco que queda alrededor del texto. 0 lo deja pegado al texto."
 msgstr "Papel branco que queda arredor do texto. 0 déixao pegado ao texto."
@@ -11180,8 +11296,12 @@ msgid "Papel en tono cálido (sepia) para leer muchas horas; no cambia el archiv
 msgstr "Papel en ton cálido (sepia) para ler moitas horas; non cambia o ficheiro"
 
 #: app/ui/help_topics.py
-msgid "papel impresora pares impares folleto libro varias por hoja inverso dos caras poster"
-msgstr "papel impresora pares impares folleto libro varias por folla inverso dúas caras póster"
+msgid "papel tamaño A3 A4 vista previa escala orientación impresora pares impares folleto libro varias por hoja inverso dos caras poster"
+msgstr "papel tamaño A3 A4 vista previa escala orientación impresora pares impares folleto libro varias por folla inverso dúas caras póster"
+
+#: app/ui/sheet_preview.py
+msgid "Papel {0}. La página sale al {1} % de su tamaño."
+msgstr "Papel {0}. A páxina sae ao {1} % do seu tamaño."
 
 #: app/ui/help_topics.py
 msgid "Papiro lee con las voces de tu ordenador; se pueden añadir más, gratis, de otros idiomas."
@@ -12399,8 +12519,8 @@ msgid "Pulsa «Hecho» o haz clic fuera. Guarda para que el cambio quede en el a
 msgstr "Preme «Feito» ou fai clic fóra. Garda para que o cambio quede no ficheiro."
 
 #: app/ui/help_topics.py
-msgid "Pulsa «Imprimir» y elige la impresora."
-msgstr "Preme «Imprimir» e escolle a impresora."
+msgid "Pulsa «Imprimir» y elige la impresora y el papel."
+msgstr "Preme «Imprimir» e elixe a impresora e o papel."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Insertar hoja»: se pone una hoja nueva después de la página que lees."
@@ -12575,6 +12695,8 @@ msgstr "Páxina"
 msgid "página"
 msgstr "páxina"
 
+#: app/ui/crop_dialog.py
+#: app/ui/page_marks_dialog.py
 #: app/ui/poster_box.py
 msgid "Página anterior"
 msgstr "Páxina anterior"
@@ -12596,6 +12718,8 @@ msgstr "Páxina ou apartado"
 msgid "página rayas cuadrícula"
 msgstr "páxina liñas cuadrícula"
 
+#: app/ui/crop_dialog.py
+#: app/ui/page_marks_dialog.py
 #: app/ui/poster_box.py
 msgid "Página siguiente"
 msgstr "Páxina seguinte"
@@ -12617,6 +12741,7 @@ msgstr "Páxina {0}"
 msgid "Página {0} de la anterior"
 msgstr "Páxina {0} da anterior"
 
+#: app/ui/crop_dialog.py
 #: app/ui/main_window.py
 #: app/ui/page_reader.py
 msgid "Página {0} de {1}"
@@ -12816,6 +12941,10 @@ msgstr "Que se abra así"
 #: app/ui/organize_dialogs.py
 msgid "Que se abra sin contraseña, pero no &deje:"
 msgstr "Que se abra sen contrasinal, pero non &deixe:"
+
+#: app/ui/crop_dialog.py
+msgid "Queda de {0:.0f} × {1:.0f} mm. Arrastra en la página para marcar la parte que queda."
+msgstr "Queda de {0:.0f} × {1:.0f} mm. Arrastra na páxina para marcar a parte que queda."
 
 #: app/ui/help_topics.py
 msgid "Queda recto y sin sombras, como un escaneado."
@@ -14048,6 +14177,10 @@ msgstr "vese torto; vese de lado; está do revés; ver do dereito"
 msgid "Se ven igual, pero ya no se pueden mover ni borrar. De las notas adhesivas queda el icono, no el texto de dentro."
 msgstr "Vense igual, pero xa non se poden mover nin borrar. Das notas adhesivas queda a icona, non o texto de dentro."
 
+#: app/ui/crop_dialog.py
+msgid "Se vuelve a ver todo lo que estaba recortado."
+msgstr "Vólvese ver todo o que estaba recortado."
+
 #: app/ui/help_window.py
 msgid "Se vuelven a activar en Ajustes → General → Al abrir el programa"
 msgstr "Vólvense activar en Axustes → Xeral → Ao abrir o programa"
@@ -14639,6 +14772,18 @@ msgstr "Sistema: {0}"
 msgid "Sitio:"
 msgstr "Sitio:"
 
+#: app/ui/printer_papers.py
+msgid "Sobre C5"
+msgstr "Sobre C5"
+
+#: app/ui/printer_papers.py
+msgid "Sobre del n.º 10"
+msgstr "Sobre do n.º 10"
+
+#: app/ui/printer_papers.py
+msgid "Sobre DL"
+msgstr "Sobre DL"
+
 #: app/ui/about_dialog.py
 msgid "Software libre bajo licencia AGPL-3.0. Código fuente: {0}"
 msgstr "Software libre baixo licenza AGPL-3.0. Código fonte: {0}"
@@ -14724,10 +14869,12 @@ msgstr "Só as caras de diante"
 msgid "Solo las de detrás"
 msgstr "Só as de detrás"
 
+#: app/ui/crop_dialog.py
 #: app/ui/print_dialog.py
 msgid "Solo las impares (1, 3, 5…)"
 msgstr "Só as impares (1, 3, 5…)"
 
+#: app/ui/crop_dialog.py
 #: app/ui/print_dialog.py
 msgid "Solo las pares (2, 4, 6…)"
 msgstr "Só as pares (2, 4, 6…)"
@@ -15086,6 +15233,7 @@ msgid "tampón cuño logo membrete"
 msgstr "tampón cuño logo membrete selo"
 
 #: app/ui/poster_box.py
+#: app/ui/print_dialog.py
 msgid "Tanto por ciento"
 msgstr "Tanto por cento"
 
@@ -15372,6 +15520,7 @@ msgstr "Tipo de imaxe"
 msgid "Tipo de letra"
 msgstr "Tipo de letra"
 
+#: app/ui/crop_dialog.py
 #: app/ui/print_dialog.py
 msgid "Todas"
 msgstr "Todas"
@@ -16307,6 +16456,10 @@ msgstr "versión {0}"
 msgid "Versión {0} · Motor PDF (PyMuPDF) {1} · Qt {2}"
 msgstr "Versión {0} · Motor PDF (PyMuPDF) {1} · Qt {2}"
 
+#: app/ui/print_dialog.py
+msgid "Vertical"
+msgstr "Vertical"
+
 #: app/ui/batch_sign_dialog.py
 msgid "Visible, en la primera página"
 msgstr "Visible, na primeira páxina"
@@ -17069,6 +17222,10 @@ msgstr "«Selo novo…» garda un selo coas túas palabras. «Tamaño» escolle 
 #: app/ui/help_topics.py
 msgid "«Ocultar anotaciones» solo cambia lo que ves: lo que guardas sigue llevándolas. Para pasar el documento limpio, usa esta función."
 msgstr "«Agochar anotacións» só cambia o que ves: o que gardas segue levándoas. Para pasar o documento limpo, usa esta función."
+
+#: app/ui/help_topics.py
+msgid "«Orientación» pone el papel vertical u horizontal; en «Automática», como es cada página."
+msgstr "«Orientación» pon o papel vertical ou horizontal; en «Automática», como é cada páxina."
 
 #: app/ui/help_topics.py
 msgid "«Parar» deja lo que ya está hecho."

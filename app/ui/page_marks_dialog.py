@@ -162,10 +162,36 @@ class PageMarksDialog(QDialog):
         self.picture.setAccessibleName(self.tr("Cómo queda la primera página"))
         self.picture_title = QLabel()
         self.picture_title.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.before_button, self.after_button = QToolButton(), QToolButton()
+        titles = QHBoxLayout()
+        titles.addWidget(self.picture_title, 1)
+        for button, text, name, step in (
+            (self.before_button, "‹", self.tr("Página anterior"), -1),
+            (self.after_button, "›", self.tr("Página siguiente"), 1),
+        ):
+            button.setText(text)
+            button.setAccessibleName(name)
+            button.setToolTip(name)
+            button.clicked.connect(lambda _checked=False, by=step: self._move(by))
+            titles.addWidget(button)
+        self._shown = 0  # the page seen, counting from the first that has them
+        self._look: page_marks.PageLook | None = None  # to see if the numbers fall on something
+        self.warning = QLabel()
+        self.warning.setObjectName("dialogError")
+        self.warning.setWordWrap(True)
+        self.warning.setMaximumWidth(PREVIEW_WIDTH)
+        self.move_button = QPushButton(self.tr("Buscarles un sitio libre"))
+        self.move_button.setToolTip(
+            self.tr("Cambia la distancia al borde a la más cercana donde no haya nada debajo")
+        )
+        self.move_button.clicked.connect(self._find_room)
         seen = QVBoxLayout()
-        seen.addWidget(self.picture_title)
+        seen.addLayout(titles)
         seen.addWidget(self.picture, 1)
-        seen.addStretch(1)
+        seen.addWidget(self.warning)
+        seen.addWidget(self.move_button)
+        self.warning.hide()
+        self.move_button.hide()
 
         left = QVBoxLayout()
         left.addWidget(self.tabs, 1)
@@ -174,12 +200,12 @@ class PageMarksDialog(QDialog):
         middle.addLayout(left, 1)
         middle.addLayout(seen)
 
-        buttons = QDialogButtonBox(
-            QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel
+        buttons = QDialogButtonBox()
+        self.put_button = buttons.addButton(
+            self.tr("Aceptar") if several else self.tr("&Poner"),
+            QDialogButtonBox.ButtonRole.AcceptRole,
         )
-        self.put_button = buttons.button(QDialogButtonBox.StandardButton.Ok)
-        self.put_button.setText(self.tr("Aceptar") if several else self.tr("&Poner"))
-        buttons.button(QDialogButtonBox.StandardButton.Cancel).setText(self.tr("Cancelar"))
+        buttons.addButton(self.tr("Cancelar"), QDialogButtonBox.ButtonRole.RejectRole)
         self.remove_button = QPushButton(self.tr("&Quitar los que hay"))
         self.remove_button.setToolTip(
             self.tr(
@@ -207,6 +233,10 @@ class PageMarksDialog(QDialog):
         layout.addWidget(intro)
         layout.addLayout(middle)
         layout.addWidget(buttons)
+
+        for button in (self.move_button, self.remove_button, self.several_button):
+            button.setAutoDefault(False)  # Enter is always «Poner»
+        self.put_button.setDefault(True)
 
         self._timer = QTimer(self)
         self._timer.setSingleShot(True)
@@ -784,10 +814,17 @@ class PageMarksDialog(QDialog):
 
     def _show_preview(self) -> None:
         order = self.order()
-        first = order.first
-        self.picture_title.setText(self.tr("Página {0}").format(first + 1))
+        last = order.first if self.several else order.last
+        self._shown = max(0, min(self._shown, last - order.first))
+        number = order.first + self._shown
+        self.picture_title.setText(self.tr("Página {0}").format(number + 1))
+        for button in (self.before_button, self.after_button):
+            button.setVisible(last > order.first)
+        self.before_button.setEnabled(number > order.first)
+        self.after_button.setEnabled(number < last)
+        self._warn(order)
         try:
-            png = page_marks.preview(self.path, self.password, first, order, PREVIEW_WIDTH)
+            png = page_marks.preview(self.path, self.password, number, order, PREVIEW_WIDTH)
         except Exception as error:  # a damaged file: the window still works
             self.picture.setText(self.tr("No se puede enseñar la página."))
             self.picture.setToolTip(str(error))
@@ -795,6 +832,45 @@ class PageMarksDialog(QDialog):
         picture = QPixmap()
         picture.loadFromData(png, "PNG")
         self.picture.setPixmap(picture)
+
+    def _move(self, step: int) -> None:
+        self._shown += step
+        self._show_preview()
+
+    def _warn(self, order: PageMarks) -> None:
+        """Say it when the numbers or the texts fall on something written."""
+        found = None
+        if order.texts and self.path is not None:
+            try:
+                if self._look is None:
+                    self._look = page_marks.PageLook(self.path, self.password)
+                found = self._look.first_taken(order)
+            except Exception:  # a damaged file: there is no telling, and it is only a help
+                found = None
+        self.warning.setVisible(found is not None)
+        self.move_button.setVisible(found is not None)
+        if found is not None:
+            self.warning.setText(
+                self.tr("En la página {0} caen encima de algo que ya está escrito.").format(
+                    found + 1
+                )
+            )
+
+    def _find_room(self) -> None:
+        distance = self._look.free_distance(self.order()) if self._look is not None else None
+        if distance is None:
+            self.warning.setText(
+                self.tr("A esa altura no hay sitio libre en todas. Prueba en otro lado de la hoja.")
+            )
+            self.move_button.hide()
+            return
+        self.distance.setValue(distance / POINTS_PER_CM)
+
+    def done(self, result: int) -> None:
+        if self._look is not None:
+            self._look.close()
+            self._look = None
+        super().done(result)
 
     def _several(self) -> None:
         self.several_wanted = True

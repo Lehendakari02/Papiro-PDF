@@ -3763,7 +3763,20 @@ Lo decidido de cada una:
     - Dividir por tamaño no respetaba las capas ocultas → no se le pasaban → ya sí.
     - Las pruebas en Linux salían «cancelled» en GitHub → pasaban de los 30 minutos del límite en
       una máquina lenta → 50 minutos, como en Windows.
-  - Sin arreglar todavía: el cuadro de imprimir no deja elegir el tamaño del papel: usa el de la impresora.
+  - Imprimir (segunda PR). Decisiones: se elige el papel (los que admite la impresora, los de
+    diario primero), la orientación, «Encoger solo lo que no quepa» y el tanto por ciento, y un
+    marco con varias páginas por hoja. El papel y las páginas no se recuerdan, porque dependen
+    del documento. La vista previa enseña cada hoja, y sale de las mismas cuentas que lo impreso
+    (`Layout` en `app/core/printing.py`), para que no puedan ser distintas. No hay bandeja ni
+    calidad: eso queda en las propiedades de la impresora del sistema.
+  - Recortar y numerar (misma PR). Decisiones: la parte que queda se marca en la propia página
+    (`app/ui/crop_preview.py`), y se puede recortar solo las pares o las impares.
+  - Más fallos arreglados:
+    - Los números nuevos se escribían encima de los que traía el documento, sin decirlo → no se
+      miraba lo que había debajo → avisa, y busca la distancia libre más cercana
+      (`page_marks.PageLook`; mira unas pocas páginas, no todas, para ir rápido).
+    - Al volver a numerar, la muestra enseñaba también los números viejos → en la copia de la
+      página no se sabe cuáles son nuestros → se quitan antes de copiarla.
 - **V.18, rellenar, firmar y proteger** (hilo aparte de la auditoría):
   - Al escribir en un campo, la letra se ve ya como va a quedar (tamaño, tipo, color y lado), con
     una letra en cada casilla si el campo las tiene (`ui/field_editor.CellsBox`). Tab selecciona lo

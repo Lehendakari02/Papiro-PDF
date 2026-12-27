@@ -408,12 +408,18 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     ),
     "print": (
         (
-            "Pulsa «Imprimir» y elige la impresora.",
+            "Pulsa «Imprimir» y elige la impresora y el papel.",
             "En «Páginas» puedes poner todas, la que estás viendo o unas concretas, "
             "como «1-5, 8, 12-».",
+            "A la derecha se ve cómo va a salir cada hoja: pasa de una a otra con las flechas. "
+            "La raya de puntos es hasta donde llega la impresora.",
         ),
         (
             "La casilla «Con las anotaciones» decide si salen tus subrayados y notas.",
+            "En «Tamaño» puedes ajustar la página al papel, encoger solo lo que no quepa, "
+            "dejarla a su tamaño real o elegir el tanto por ciento.",
+            "«Orientación» pone el papel vertical u horizontal; en «Automática», como es cada "
+            "página.",
             "«Cuáles» imprime solo las impares o solo las pares: para las dos caras a "
             "mano, primero las impares, da la vuelta al papel y luego las pares.",
             "«En orden inverso» saca la última primero, para impresoras que dejan las "
@@ -428,7 +434,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "póster».",
             "Se imprime en segundo plano: puedes seguir leyendo.",
         ),
-        "papel impresora pares impares folleto libro varias por hoja inverso dos caras poster",
+        "papel tamaño A3 A4 vista previa escala orientación "
+        "impresora pares impares folleto libro varias por hoja inverso dos caras poster",
     ),
     "layers": (
         (
@@ -1325,10 +1332,12 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         (
             "Pulsa «Recortar páginas».",
             "Elige «Los márgenes blancos» para que quede solo lo impreso, con 6 mm de "
-            "papel alrededor (cámbialo en «Dejar alrededor»; 0 lo deja pegado al texto), "
-            "o pon cuántos milímetros quitar de cada lado (para el borde negro de un "
-            "escaneo). La próxima vez recuerda lo que elegiste.",
-            "Elige las páginas: la que lees, todas o unas concretas.",
+            "papel alrededor (cámbialo en «Dejar alrededor»; 0 lo deja pegado al texto).",
+            "O marca en la página de la derecha la parte que queda: arrastra para dibujarla, y "
+            "luego sus lados o la parte entera. También puedes escribir los milímetros. Con las "
+            "flechas ves cómo queda en las demás páginas.",
+            "Elige las páginas: la que lees, todas o unas concretas; y, en un libro escaneado, "
+            "solo las pares o las impares.",
         ),
         (
             "Las páginas se ven más grandes en pantalla y en la tableta, y se imprimen "
@@ -1864,7 +1873,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "toda la página, como un papel con membrete.",
             "En «Color de fondo» eliges el color del papel. Vale también en las páginas "
             "escaneadas.",
-            "A la derecha ves cómo queda la primera página. Pulsa «Poner» y guarda.",
+            "A la derecha ves cómo queda cada página. Si los números caen encima de algo "
+            "escrito, te avisa y «Buscarles un sitio libre» lo arregla. Pulsa «Poner» y guarda.",
         ),
         (
             "Se escriben en las propias páginas como texto normal: se ven igual en Adobe "
