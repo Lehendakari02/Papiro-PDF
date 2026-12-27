@@ -146,3 +146,23 @@ def test_compared_in_a_process_of_its_own(tmp_path):
         time.sleep(0.05)
     work.stop()
     assert work.answer()[0] == "compared"
+
+
+def test_taking_out_a_clause_does_not_mix_it_with_the_next_ones():
+    """Audit V.18: the number of a clause passes to the next one, and lining up
+    the numbers made one big change of everything after it. In a text that
+    repeats, the numbers were the only words found once."""
+    clauses = ["Se paga cada mes.", "Dura cinco años.", "Se admiten gatos.", "Hay fianza.", "Fin."]
+
+    def text(kept):
+        return " ".join(
+            f"{part}.{number} {clause}"
+            for part in (1, 2, 3)
+            for number, clause in enumerate(kept, 1)
+        )
+
+    changes = compare_words(words(text(clauses)), words(text(clauses[:2] + clauses[3:])))
+    removed = [change for change in changes if "gatos" in change.old_text]
+    assert len(removed) == 3
+    assert all(change.kind == REMOVED for change in removed)
+    assert all("fianza" not in change.old_text for change in changes)

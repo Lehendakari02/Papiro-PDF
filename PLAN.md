@@ -3744,9 +3744,52 @@ Lo decidido de cada una:
     - Una palabra en rojo salía gris → la foto era de grises → pasa a color cuando hace falta.
     - Un garabato de firma se leía como letras → se compara cada palabra dudosa con su dibujo, y
       lo que no se parece se queda como dibujo.
-- **V.18**, visto al hacer las otras y sin arreglar todavía:
-  - Las partes que salen al dividir un PDF con contraseña no llevan contraseña, y no se dice.
-  - El cuadro de imprimir no deja elegir el tamaño del papel: usa el de la impresora.
+- **V.18**, organizar, imprimir y exportar (hilo «Auditar organizar, imprimir y exportar»):
+  - Organizar (primera PR). Decisiones: «Extraer», «Eliminar», «Cambiar el tamaño» y «Partir»
+    preguntan qué páginas (las elegidas en las miniaturas, la que se lee, todas o las que se
+    escriban, `app/ui/pages_dialog.py`); al unir y al insertar se puede coger solo una parte de
+    cada documento; insertar admite Word, Excel… y soltar archivos entre las miniaturas; unir,
+    dividir o extraer algo pesado va en un proceso aparte, con progreso y «Cancelar», y si falla
+    o se cancela no queda ningún archivo a medias.
+  - Fallos arreglados, cada uno con su prueba:
+    - Arrastrar una miniatura no hacía nada → `setMovement(Static)` cierra el interior de la
+      lista a lo que se suelta → lo gestiona `ThumbnailList`, con una raya que dice dónde cae.
+    - Dividir, extraer o dividir por tamaño un PDF con contraseña dejaba las partes abiertas →
+      no se pasaba la contraseña → la llevan (casilla marcada de fábrica), y al unir se avisa de
+      que el nuevo se abre sin ella, con el botón para ponérsela.
+    - Al unir, dividir, extraer o insertar se perdían los enlaces a un sitio con nombre (los del
+      índice del BOE) y los de páginas en otro orden → el motor los rehace a su manera → se
+      copian tal como están escritos (`app/core/carried_links.py`).
+    - Dividir por tamaño no respetaba las capas ocultas → no se le pasaban → ya sí.
+    - Las pruebas en Linux salían «cancelled» en GitHub → pasaban de los 30 minutos del límite en
+      una máquina lenta → 50 minutos, como en Windows.
+  - Imprimir (segunda PR). Decisiones: se elige el papel (los que admite la impresora, los de
+    diario primero), la orientación, «Encoger solo lo que no quepa» y el tanto por ciento, y un
+    marco con varias páginas por hoja. El papel y las páginas no se recuerdan, porque dependen
+    del documento. La vista previa enseña cada hoja, y sale de las mismas cuentas que lo impreso
+    (`Layout` en `app/core/printing.py`), para que no puedan ser distintas. No hay bandeja ni
+    calidad: eso queda en las propiedades de la impresora del sistema.
+  - Recortar y numerar (misma PR). Decisiones: la parte que queda se marca en la propia página
+    (`app/ui/crop_preview.py`), y se puede recortar solo las pares o las impares.
+  - Más fallos arreglados:
+    - Los números nuevos se escribían encima de los que traía el documento, sin decirlo → no se
+      miraba lo que había debajo → avisa, y busca la distancia libre más cercana
+      (`page_marks.PageLook`; mira unas pocas páginas, no todas, para ir rápido, y con el archivo
+      leído en memoria: en Windows, un archivo abierto no se puede guardar encima).
+    - Al volver a numerar, la muestra enseñaba también los números viejos → en la copia de la
+      página no se sabe cuáles son nuestros → se quitan antes de copiarla.
+    - Quien solo quería una marca de agua ponía también números → vienen marcados en otra pestaña
+      → al marcar la marca de agua o el fondo se quitan, si nadie los ha pedido.
+    - «Comparar»: la lista tapaba lo que marcaba → va debajo de los dos documentos (`QDockWidget`).
+      Pedía siempre un archivo → ofrece los abiertos y las versiones guardadas. No miraba los
+      cambios sin guardar → los guarda antes, preguntando. Al quitar un apartado numerado salía
+      cambiado todo lo que venía detrás → el número de un apartado ya no sirve para emparejar.
+    - «Preparar para enviar» dejaba dentro del PDF los números, textos o logotipos que se habían
+      cambiado por otros → se guardan para poder deshacer → en esa copia se quitan
+      (`page_marks.forget_the_old`).
+    - «Exportar» el texto de un escaneado hacía un archivo vacío → no lo hace y dice qué hacer.
+    - «De foto a PDF»: textos cortados en los botones, y Intro añadía fotos en vez de crear el PDF →
+      dos filas, y `theme.enter_presses` dice qué botón pulsa Intro.
 - **V.18, rellenar, firmar y proteger** (hilo aparte de la auditoría):
   - Al escribir en un campo, la letra se ve ya como va a quedar (tamaño, tipo, color y lado), con
     una letra en cada casilla si el campo las tiene (`ui/field_editor.CellsBox`). Tab selecciona lo

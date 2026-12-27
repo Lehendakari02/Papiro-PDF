@@ -26,6 +26,7 @@ from PySide6.QtWidgets import (
     QDialog,
     QDialogButtonBox,
     QFileDialog,
+    QGridLayout,
     QHBoxLayout,
     QLabel,
     QListWidget,
@@ -39,6 +40,7 @@ from PySide6.QtWidgets import (
 from app.core import photo_scan
 from app.core.i18n import N_
 from app.core.photo_scan import Photo, PhotoError
+from app.ui.theme import enter_presses
 
 SHOWN_SIDE = 1400  # the photo is shown from a copy this long
 RESULT_SIDE = 700  # and how the page will look, from a copy this long
@@ -264,7 +266,9 @@ class PhotoScanDialog(QDialog):
         self.list.setAccessibleName(self.tr("Fotos, en el orden de las páginas"))
         self.list.setIconSize(QSize(64, 64))
         self.list.setDragDropMode(QListWidget.DragDropMode.InternalMove)
-        self.list.setMaximumWidth(220)
+        self.list.setFixedWidth(190)
+        self.list.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.list.setTextElideMode(Qt.TextElideMode.ElideMiddle)
         self.list.currentItemChanged.connect(lambda *_args: self._show_current())
         self.list.model().rowsMoved.connect(lambda *_args: self._update_buttons())
         add = QPushButton(self.tr("&Añadir fotos…"))
@@ -288,9 +292,11 @@ class PhotoScanDialog(QDialog):
         self.find_button = QPushButton(self.tr("&Buscar la hoja"))
         self.find_button.setToolTip(self.tr("Volver a buscar las esquinas de la hoja"))
         self.find_button.clicked.connect(self.find_again)
-        tools = QHBoxLayout()
-        for button in (self.turn_left, self.turn_right, self.whole_button, self.find_button):
-            tools.addWidget(button)
+        tools = QGridLayout()  # two rows: in one the texts were cut
+        for index, button in enumerate(
+            (self.turn_left, self.turn_right, self.whole_button, self.find_button)
+        ):
+            tools.addWidget(button, index // 2, index % 2)
         middle = QVBoxLayout()
         middle.addWidget(self.editor, 1)
         middle.addLayout(tools)
@@ -329,7 +335,7 @@ class PhotoScanDialog(QDialog):
         layout.addWidget(explanation)
         layout.addLayout(columns, 1)
         layout.addWidget(self.buttons)
-        self.create_button.setDefault(True)  # in the window: or «Añadir fotos…» takes Enter
+        enter_presses(self, self.create_button)
 
         self._redraw_timer = QTimer(self)
         self._redraw_timer.setSingleShot(True)

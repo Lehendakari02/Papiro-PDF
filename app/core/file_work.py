@@ -8,6 +8,7 @@ away; the original is never touched).
 """
 
 import contextlib
+import json
 import multiprocessing
 from pathlib import Path
 
@@ -28,8 +29,15 @@ COMPARE = "compare"
 # Messages ("progress", done, total) come before the answer.
 SERIES = "series"
 # «Dividir» by size: `target` is the folder, `extra` the bytes of each part at
-# most. It also counts the pages as it goes.
+# most and whether they keep the password («10000000 same»). It also counts
+# the pages as it goes.
 SPLIT_SIZE = "split_size"
+# «Dividir» and «Extraer»: `target` is the folder and `extra` a JSON with the
+# "parts" (pages from 0), their "names", whether to "overwrite" and "password".
+SPLIT = "split"
+# «Unir»: `path` is the first one and `extra` a JSON with the "sources" (path,
+# password and pages, or null for all of them), "titles" and "password".
+MERGE = "merge"
 
 
 def run(
@@ -44,9 +52,10 @@ def run(
     """Do the work here, in this process. Returns the message the window gets:
     ("done", target, before, after), ("not_smaller", before, after),
     ("prepared", Report), ("cleaned", clean_copy.Report), ("series", Report),
-    ("split", split_size.Parts), ("dynamic_xfa",),
-    ("needs_password",) or ("failed", description)."""
-    from app.core.combine import CombineError, NeedsPassword, Source
+    ("split", split_size.Parts), ("files", paths), ("merged", pages),
+    ("dynamic_xfa",), ("needs_password", path), ("over_a_source",) or
+    ("failed", description)."""
+    from app.core.combine import CombineError, NeedsPassword, OverASource, Source, merge, split
     from app.core.compress import NotSmaller, compress
     from app.core.prepare_send import DynamicXfa, Options, prepare
     from app.core.protection import protect, restrict, unprotect
@@ -69,7 +78,33 @@ def run(
         if what == SPLIT_SIZE:
             from app.core.split_size import split_by_size
 
-            return ("split", split_by_size(source, int(extra or 0), Path(target), progress))
+            limit, _, same = (extra or "0").partition(" ")
+            keep = password if same else None
+            parts = split_by_size(source, int(limit), Path(target), progress, password=keep)
+            return ("split", parts)
+        if what == SPLIT:
+            asked = json.loads(extra or "{}")
+            made = split(
+                source,
+                asked["parts"],
+                Path(target),
+                asked["names"],
+                bool(asked.get("overwrite")),
+                asked.get("password"),
+                progress,
+            )
+            return ("files", tuple(made))
+        if what == MERGE:
+            asked = json.loads(extra or "{}")
+            count = merge(
+                [Source(Path(one), its_password) for one, its_password, _pages in asked["sources"]],
+                Path(target),
+                asked.get("titles"),
+                [pages for _path, _password, pages in asked["sources"]],
+                asked.get("password"),
+                progress,
+            )
+            return ("merged", count)
         if what == CLEAN:
             from app.core.clean_copy import Options as CleanOptions
             from app.core.clean_copy import clean
@@ -94,8 +129,10 @@ def run(
         return ("dynamic_xfa",)
     except NotSmaller as small:
         return ("not_smaller", small.before, small.after)
-    except NeedsPassword:
-        return ("needs_password",)
+    except NeedsPassword as locked:
+        return ("needs_password", str(locked.path))
+    except OverASource:
+        return ("over_a_source",)
     except CombineError as error:
         return ("failed", str(error))
     except Exception as error:  # nothing may stop the answer from arriving

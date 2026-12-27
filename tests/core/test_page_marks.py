@@ -1,8 +1,11 @@
 """Tests for page numbers, headers, footers and watermarks (task O.9)."""
 
+from dataclasses import replace
+
 import pymupdf
 import pytest
 
+from app.core import page_marks
 from app.core.commands import CommandError, command_from_dict
 from app.core.page_marks import (
     BOTTOM_CENTER,
@@ -392,3 +395,71 @@ def test_they_are_taken_away_after_editing_the_text():
     numbers(1, start=9).apply(doc)
     assert words(doc[0]) == ["cuerpo", "0", "Página", "9", "de", "9"]
     assert color_at(doc[0], 300, 500) == (255, 255, 255)
+
+
+def test_a_number_over_what_is_written_is_found_out_and_gets_a_free_place(sample):
+    """Audit V.18: the page numbers of the sample are at the bottom, and the new
+    ones went right on top of them without a word."""
+    marks = page_marks.PageMarks(
+        texts=(("bottom-center", "Página {página} de {total}"),), first=0, last=38, count=39
+    )
+    look = page_marks.PageLook(sample("boe.pdf"), None)
+    found = look.first_taken(marks)
+    assert found is not None
+    distance = look.free_distance(marks)
+    assert distance is not None and distance != marks.distance
+    assert look.first_taken(replace(marks, distance=distance)) is None
+    assert look.first_taken(replace(marks, texts=())) is None
+    look.close()
+
+
+@pytest.mark.parametrize("rotation", [0, 90])
+def test_the_box_of_a_text_is_where_it_is_drawn(tmp_path, rotation):
+    path = tmp_path / "hoja.pdf"
+    with pymupdf.open() as doc:
+        doc.new_page().set_rotation(rotation)
+        doc.save(path)
+    marks = page_marks.PageMarks(
+        texts=(("top-right", "Anexo {página}"),), first=0, last=0, count=1, font_size=14
+    )
+    with pymupdf.open(path) as doc:
+        marks.apply(doc)
+        page = doc.reload_page(doc[0])
+        look = page.get_pixmap(colorspace=pymupdf.csGRAY)
+        rows = [
+            (x, y)
+            for y in range(look.height)
+            for x in range(look.width)
+            if look.samples[y * look.stride + x] < 128
+        ]
+        (x0, y0, x1, y1) = page_marks.text_boxes(marks, page.rect.width, page.rect.height, 1)[0]
+        assert min(x for x, _y in rows) >= x0 - 1 and max(x for x, _y in rows) <= x1 + 1
+        assert min(y for _x, y in rows) >= y0 - 1 and max(y for _x, y in rows) <= y1 + 1
+        doc.saveIncr()
+    look = page_marks.PageLook(path, None)
+    assert not look.taken(marks, 0), "its own ones are changed, not written over"
+    look.close()
+
+
+def test_the_preview_does_not_show_the_old_ones_too(tmp_path):
+    path = tmp_path / "hoja.pdf"
+    with pymupdf.open() as doc:
+        doc.new_page()
+        PageMarks(texts=(("top-left", "Viejo"),), count=1).apply(doc)
+        doc.save(path)
+    nothing = PageMarks(count=1)
+    with pymupdf.open(stream=preview(path, None, 0, nothing, 200), filetype="png") as seen:
+        assert min(seen[0].get_pixmap(colorspace=pymupdf.csGRAY).samples) > 240
+
+
+def test_looking_does_not_keep_the_file_open(tmp_path):
+    """On Windows nothing could be saved over it: what the tests there said."""
+    path = tmp_path / "hoja.pdf"
+    with pymupdf.open() as doc:
+        doc.new_page().insert_text((60, 68), "Hola")
+        doc.save(path)
+    look = page_marks.PageLook(path, None)
+    path.write_bytes(b"another file")
+    marks = PageMarks(texts=(("top-left", "1"),), count=1, distance=60)
+    assert look.taken(marks, 0)
+    look.close()

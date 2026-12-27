@@ -1,12 +1,15 @@
 """Main window: the work modes, their tools and the function finder."""
 
 import contextlib
+import difflib
+import json
 import os
 import shutil
 import sys
 import tempfile
 import threading
 import time
+from collections.abc import Callable
 from dataclasses import replace
 from datetime import datetime
 from pathlib import Path, PurePosixPath
@@ -205,7 +208,15 @@ from app.core.versions import FOLDER_NAME as VERSIONS_FOLDER
 from app.core.versions import Version, VersionError, Versions
 from app.core.windows_store import CardBlocked, NoCard, SigningCancelled, StoreError, WrongPin
 from app.core.xfa import XfaKind
-from app.ui import color_naming, help_topics, icons, paragraph_tool, picture_input, text_only
+from app.ui import (
+    color_naming,
+    help_topics,
+    icons,
+    paragraph_tool,
+    picture_input,
+    printer_papers,
+    text_only,
+)
 from app.ui import spelling as spell_marks
 from app.ui import theme as theme_module
 from app.ui.about_dialog import AboutDialog
@@ -215,7 +226,7 @@ from app.ui.batch_sign_dialog import BatchSignDialog
 from app.ui.clean_dialog import CleanDialog
 from app.ui.color_menu import ColorMenu
 from app.ui.command_palette import CommandPalette
-from app.ui.compare_window import CompareWindow
+from app.ui.compare_window import CompareChooser, CompareWindow
 from app.ui.crop_dialog import SETTING as CROP_SETTING
 from app.ui.crop_dialog import CropChoice, CropDialog
 from app.ui.document_page import DocumentPage
@@ -268,6 +279,7 @@ from app.ui.organize_dialogs import (
 from app.ui.page_box import PageBox
 from app.ui.page_marks_dialog import SETTING as PAGE_MARKS_SETTING
 from app.ui.page_marks_dialog import PageMarksDialog
+from app.ui.pages_dialog import DeletePagesDialog, ExtractPagesDialog
 from app.ui.paragraph_tool import ELSEWHERE
 from app.ui.password_dialog import PasswordDialog
 from app.ui.pdf_view import (
@@ -283,10 +295,9 @@ from app.ui.pdf_view import (
     PdfView,
 )
 from app.ui.photo_scan_dialog import LOOK_SETTING, PhotoScanDialog, photo_types
-from app.ui.poster_box import PosterPaper
 from app.ui.prepare_dialog import PrepareDialog
 from app.ui.print_dialog import PrintChoices, PrintDialog
-from app.ui.print_run import PrintRun, picture_of, printable_areas
+from app.ui.print_run import PrintRun, picture_of
 from app.ui.properties_dialog import PropertiesDialog
 from app.ui.read_aloud import ReadAloudBar
 from app.ui.recognize_again_dialog import RecognizeAgainDialog
@@ -350,10 +361,12 @@ MIN_BUTTON_HEIGHT = 40
 # The row with the menu, the modes and the search box is a little lower.
 BAR_BUTTON_HEIGHT = 34
 STATUS_MESSAGE_MS = 6000
-POSTER_PREVIEW_PIXELS = 700  # of the longest side of the page in the print window
+LIGHT_WORK_BYTES = 3_000_000  # joining or cutting so little is done at once, with no window
+PRINT_PREVIEW_PIXELS = 700  # of the longest side of the page in the print window
 CLOSED_TABS_KEPT = 20  # documents Ctrl+Mayús+T can open again, the last first
 STATUS_MESSAGE_LONG_MS = 12000  # a message with more to read
 LAST_FOLDER_SETTING = "ultima_carpeta"
+COMPARE_HEIGHT = 210  # of the list of changes, under the documents
 WELCOME_RECENT = 5  # recent documents offered on the welcome page
 # The tools of each mode with their names under the drawing, or only the drawings.
 TOOLBAR_SETTING = "barra_herramientas"
@@ -1764,13 +1777,18 @@ class MainWindow(QMainWindow):
 
     # ---- organising pages --------------------------------------------------
 
+    def _pages_picked(self) -> list[int]:
+        """The pages picked in the miniatures, if they are in sight."""
+        if self.side_dock.isVisible() and self.side_panel.tab is Tab.THUMBNAILS:
+            return self.side_panel.thumbnails.picked_pages()
+        return []
+
     def _pages_to_organize(self) -> list[int]:
         """The pages picked in the miniatures if they are in sight; if not,
         the page being read."""
-        if self.side_dock.isVisible() and self.side_panel.tab is Tab.THUMBNAILS:
-            picked = self.side_panel.thumbnails.picked_pages()
-            if picked:
-                return picked
+        picked = self._pages_picked()
+        if picked:
+            return picked
         page = self.pdf_view.current_page
         return [page] if 0 <= page < self.pdf_view.page_count else []
 
@@ -1780,11 +1798,12 @@ class MainWindow(QMainWindow):
             self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
             return
         self.show_side_panel(Tab.THUMBNAILS)
+        self.current_document.widen_side_panel(self.side_panel.thumbnails.width_for_all())
         self.side_panel.thumbnails.setFocus()
         self.statusBar().showMessage(
             self.tr(
                 "Arrastra las miniaturas para cambiar el orden (Ctrl o Mayús para coger "
-                "varias). Clic derecho para girar o eliminar."
+                "varias). También puedes soltar aquí otros PDF. Clic derecho para más."
             ),
             STATUS_MESSAGE_MS * 2,
         )
@@ -1814,7 +1833,22 @@ class MainWindow(QMainWindow):
         if self.pdf_view.page_count == 0:
             self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
             return False
-        pages = self._pages_to_organize() if pages is None else sorted(pages)
+        asked = pages is not None  # which ones is known: only whether is asked
+        if pages is None and self.show_problem_dialogs and self.pdf_view.page_count > 1:
+            dialog = DeletePagesDialog(
+                self,
+                self.pdf_view.page_count,
+                max(0, self.pdf_view.current_page),
+                self._pages_picked(),
+            )
+            try:
+                if dialog.exec() != QDialog.DialogCode.Accepted:
+                    return False
+                pages, sure = sorted(dialog.pages), True
+            finally:
+                dialog.deleteLater()
+        else:
+            pages, sure = (sorted(pages) if asked else self._pages_to_organize()), False
         if not pages:
             return False
         if len(pages) >= self.pdf_view.page_count:
@@ -1823,7 +1857,7 @@ class MainWindow(QMainWindow):
                 STATUS_MESSAGE_MS,
             )
             return False
-        if not self.ask_delete_pages(pages):
+        if not sure and not self.ask_delete_pages(pages):
             return False
         if not self.pdf_view.delete_pages(pages):
             return False
@@ -1848,9 +1882,14 @@ class MainWindow(QMainWindow):
             self,
             self.tr("Eliminar páginas"),
             self.tr(
-                "¿Eliminar {0} de «{1}»?\n\nEl archivo no cambia hasta que guardes, y "
+                "¿Eliminar de «{1}» {0}?\n\nEl archivo no cambia hasta que guardes, y "
                 "Deshacer (Ctrl+Z) lo deja como estaba, incluso después de guardar."
-            ).format(pages_text(pages, self.tr).lower(), self._document_title()),
+            ).format(
+                (self.tr("la {0}") if len(pages) == 1 else self.tr("las {0}")).format(
+                    pages_text(pages, self.tr).lower()
+                ),
+                self._document_title(),
+            ),
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.Cancel,
             QMessageBox.StandardButton.Yes,
         )
@@ -1944,6 +1983,7 @@ class MainWindow(QMainWindow):
             for page in self.documents
             if page.path and (page.converted_from is None or page.converted_from.exists())
         ]
+        chosen_pages: list[list[int] | None] | None = None
         if self.merge_answer is not None:
             paths = list(self.merge_answer)
         else:
@@ -1953,7 +1993,7 @@ class MainWindow(QMainWindow):
             dialog = MergeDialog(self, opened, [current] if there else [])
             if dialog.exec() != MergeDialog.DialogCode.Accepted:
                 return False
-            paths = dialog.paths
+            paths, chosen_pages = dialog.paths, dialog.pages
         if len(paths) < 2:
             return False
         target = self._organize_target(
@@ -1967,38 +2007,98 @@ class MainWindow(QMainWindow):
         files = self._as_pdfs(paths)
         if files is None:
             return False
-        titles = [path.stem for path in paths]
         sources = [combine.Source(path, passwords.get(path)) for path in files]
         while True:
+            asked = {
+                "sources": [
+                    [str(source.path), source.password, pages]
+                    for source, pages in zip(
+                        sources, chosen_pages or [None] * len(sources), strict=True
+                    )
+                ],
+                "titles": [path.stem for path in paths],
+            }
+            answer = self._make_documents(
+                file_work.MERGE, sources, target, asked, self.tr("Unir"), self.tr("Uniendo…")
+            )
+            if answer is None:
+                return False
+            if answer[0] != "needs_password":
+                break
+            locked = Path(answer[1])
+            unlocked = self.ask_password(locked)
+            if unlocked is None:
+                return False
+            sources = [
+                combine.Source(source.path, unlocked.password) if source.path == locked else source
+                for source in sources
+            ]
+        if answer[0] != "merged":
+            self._work_failed(answer, "unir")
+            return False
+        self.open_document(target)
+        message = self.tr("{0} documentos unidos en «{1}» ({2} páginas).").format(
+            len(paths), target.name, answer[1]
+        )
+        if any(source.password for source in sources):
+            message += " " + self.tr(
+                "Se abre sin contraseña: para ponérsela, usa «Contraseña» (en Más)."
+            )
+            self._tell_unlocked(message)
+        self.statusBar().showMessage(message, STATUS_MESSAGE_MS)
+        return True
+
+    def _tell_unlocked(self, message: str) -> None:
+        """A document made from one with a password does not ask for it: said
+        where it is seen, with the way to give it one."""
+        if not self.show_problem_dialogs:
+            return
+        box = QMessageBox(self)
+        box.setIcon(QMessageBox.Icon.Information)
+        box.setWindowTitle(self.tr("Sin contraseña"))
+        box.setText(message)
+        put = box.addButton(self.tr("Poner contraseña…"), QMessageBox.ButtonRole.ActionRole)
+        box.addButton(self.tr("Cerrar"), QMessageBox.ButtonRole.RejectRole)
+        box.exec()
+        if box.clickedButton() is put:
+            self.change_password()
+
+    def _make_documents(
+        self,
+        what: str,
+        sources: list[combine.Source],
+        target: Path,
+        asked: dict,
+        title: str,
+        label: str,
+    ) -> tuple | None:
+        """Join, cut or take pages out. A light work is done here at once; a
+        heavy one, in a process of its own, with a window that can stop it.
+        The answer is that of ``file_work.run`` (None: it was cancelled)."""
+        extra = json.dumps(asked)
+        first = sources[0]
+        weight = sum(source.path.stat().st_size for source in sources if source.path.exists())
+        if weight <= LIGHT_WORK_BYTES:
             QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
             try:
-                count = combine.merge(sources, target, titles)
-            except combine.NeedsPassword as locked:
+                return file_work.run(
+                    what, str(first.path), first.password, str(target), extra, None, first.layers
+                )
+            finally:
                 QApplication.restoreOverrideCursor()
-                unlocked = self.ask_password(locked.path)
-                if unlocked is None:
-                    return False
-                sources = [
-                    combine.Source(source.path, unlocked.password)
-                    if source.path == locked.path
-                    else source
-                    for source in sources
-                ]
-                continue
-            except combine.CombineError as error:
-                QApplication.restoreOverrideCursor()
-                self._combine_failed(error, "unir")
-                return False
-            QApplication.restoreOverrideCursor()
-            break
-        self.open_document(target)
-        self.statusBar().showMessage(
-            self.tr("{0} documentos unidos en «{1}» ({2} páginas).").format(
-                len(paths), target.name, count
-            ),
-            STATUS_MESSAGE_MS,
+        if self._file_work is not None and not self._file_work.finished:
+            return None
+        self._file_work = file_work.FileWork(
+            what, first.path, first.password, target, extra, first.layers
         )
-        return True
+        return self._wait_for(self._file_work, title, label)
+
+    def _work_failed(self, answer: tuple, what: str) -> None:
+        if answer[0] == "over_a_source":
+            error: Exception = combine.OverASource("the target is one of the documents used")
+        else:
+            error = combine.CombineError(str(answer[-1]))
+        self._combine_failed(error, what)
 
     def _as_pdfs(self, paths: list[Path]) -> list[Path] | None:
         """The same documents as PDF files: the ones that are not PDF (Word,
@@ -2104,6 +2204,7 @@ class MainWindow(QMainWindow):
             sections = []
         if self.split_answer is not None and not callable(self.split_answer):
             parts, titles, folder = self.split_answer
+            keep_password = True
         else:
             remembered = self.settings.get(SPLIT_SIZE_SETTING)
             dialog = SplitDialog(
@@ -2114,34 +2215,46 @@ class MainWindow(QMainWindow):
                 sections,
                 weight=page.path.stat().st_size,
                 megabytes=remembered if isinstance(remembered, (int, float)) else DEFAULT_PART_MB,
+                has_password=bool(source.password),
             )
             if self.split_answer is not None:
                 go_on = self.split_answer(dialog)
             else:
                 go_on = dialog.exec() == SplitDialog.DialogCode.Accepted
             parts, titles, folder, limit = dialog.parts, dialog.titles, dialog.folder, dialog.limit
-            megabytes = dialog.megabytes_box.value()
+            megabytes, keep_password = dialog.megabytes_box.value(), dialog.keep_password
             dialog.deleteLater()
             if not go_on:
                 return False
             if limit is not None:
                 self.settings.set(SPLIT_SIZE_SETTING, megabytes)
-                return self._split_by_size(source, limit, Path(folder))
+                return self._split_by_size(source, limit, Path(folder), keep_password)
         if not parts:
             return False
-        names = combine.part_names(page.path.stem, len(parts), titles)
-        QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        try:
-            made = combine.split(source, parts, Path(folder), names)
-        except combine.CombineError as error:
-            self._combine_failed(error, "dividir")
+        asked = {
+            "parts": parts,
+            "names": combine.part_names(page.path.stem, len(parts), titles),
+            "password": source.password if keep_password else None,
+        }
+        answer = self._make_documents(
+            file_work.SPLIT,
+            [source],
+            Path(folder),
+            asked,
+            self.tr("Dividir"),
+            self.tr("Dividiendo…"),
+        )
+        if answer is None:
             return False
-        finally:
-            QApplication.restoreOverrideCursor()
-        self._tell_split(made, Path(folder))
+        if answer[0] != "files":
+            self._work_failed(answer, "dividir")
+            return False
+        self._tell_split(list(answer[1]), Path(folder))
         return True
 
-    def _split_by_size(self, source: combine.Source, limit: int, folder: Path) -> bool:
+    def _split_by_size(
+        self, source: combine.Source, limit: int, folder: Path, keep_password: bool = True
+    ) -> bool:
         """Cut in parts of ``limit`` bytes at most, in a process of its own,
         with a window that counts the pages and can stop it."""
         if self._file_work is not None and not self._file_work.finished:
@@ -2151,7 +2264,7 @@ class MainWindow(QMainWindow):
             source.path,
             source.password,
             folder,
-            str(limit),
+            f"{limit} same" if keep_password else str(limit),
             source.layers,
         )
         self._file_work = work
@@ -2234,7 +2347,9 @@ class MainWindow(QMainWindow):
             return False
         answer = self.resize_answer
         if answer is None:
-            dialog = ResizeDialog(self, view.page_count, max(0, view.current_page))
+            dialog = ResizeDialog(
+                self, view.page_count, max(0, view.current_page), self._pages_picked()
+            )
             try:
                 if dialog.exec() != QDialog.DialogCode.Accepted:
                     return False
@@ -2463,7 +2578,7 @@ class MainWindow(QMainWindow):
         ]
         answer = self.split_pages_answer
         if answer is None:
-            dialog = SplitPagesDialog(self, wide, max(0, view.current_page))
+            dialog = SplitPagesDialog(self, wide, max(0, view.current_page), view.page_count)
             try:
                 if dialog.exec() != QDialog.DialogCode.Accepted:
                     return False
@@ -2547,9 +2662,26 @@ class MainWindow(QMainWindow):
             )
         return done
 
-    def insert_pages(self, files: list[Path] | None = None, at: int | None = None) -> bool:
-        """«Insertar páginas»: the pages of other PDFs, or pictures (one page
-        each), put in the document in front. Deshacer takes them away."""
+    def _insertable(self, files: list[Path]) -> list[Path] | None:
+        """The same files, those that are not a PDF or a picture (Word…) made
+        into a PDF. None: one of them cannot be read (it has been told)."""
+        found = []
+        for path in files:
+            if path.suffix.lower() == ".pdf" or page_orders.is_image(path):
+                found.append(path)
+                continue
+            made = self._as_pdfs([path])
+            if made is None:
+                return None
+            found += made
+        return found
+
+    def insert_pages(
+        self, files: list[Path] | None = None, at: int | None = None, dropped: bool = False
+    ) -> bool:
+        """«Insertar páginas»: the pages of other documents, or pictures (one
+        page each), put in the document in front. Deshacer takes them away.
+        ``dropped`` on the miniatures: where they go is known, all of them."""
         view = self.pdf_view
         if view.page_count == 0:
             self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
@@ -2558,29 +2690,56 @@ class MainWindow(QMainWindow):
             files = self.insert_files_answer
         if files is None:
             folder = str(self.current_document.path.parent) if self.current_document.path else ""
-            images = " ".join(f"*.{kind}" for kind in page_orders.IMAGE_TYPES)
             chosen, _filter = QFileDialog.getOpenFileNames(
                 self,
-                self.tr("Elegir los PDF o las imágenes que se insertan"),
+                self.tr("Elegir los documentos o las fotos que se insertan"),
                 folder,
-                self.tr("PDF e imágenes (*.pdf {0});;PDF (*.pdf);;Imágenes ({0})").format(images),
+                self.tr("Documentos y fotos ({0});;PDF (*.pdf);;Todos los archivos (*)").format(
+                    other_formats.open_filter()
+                ),
             )
             files = [Path(name) for name in chosen]
         if not files:
             return False
+        files = self._insertable([Path(name) for name in files])
+        if files is None:
+            return False
+        theirs: list[int] | None = None
+        password = None
         if at is None:
             at = self.insert_where_answer
-        if at is None:
+        their_count = 0
+        if len(files) == 1 and not page_orders.is_image(files[0]) and not dropped:
+            try:
+                info = read_document_info(files[0])
+                their_count = info.page_count
+                if info.needs_password:
+                    unlocked = self.ask_password(files[0])
+                    if unlocked is None:
+                        return False
+                    password, their_count = unlocked.password, unlocked.page_count
+                    unlocked.close()
+            except PdfOpenError:
+                pass  # told below, as any other that cannot be read
+        ask_which = their_count > 1 and self.insert_where_answer is None and not dropped
+        if at is None or (ask_which and self.show_problem_dialogs):
             what = (
                 self.tr("las páginas de «{0}»").format(Path(files[0]).name)
                 if len(files) == 1
                 else self.tr("las páginas de {0} archivos").format(len(files))
             )
-            dialog = InsertWhereDialog(self, what, view.page_count, max(0, view.current_page))
-            if dialog.exec() != InsertWhereDialog.DialogCode.Accepted:
-                return False
-            at = dialog.at
-        sources: list = [Path(name) for name in files]
+            dialog = InsertWhereDialog(
+                self, what, view.page_count, max(0, view.current_page), their_count, at
+            )
+            try:
+                if dialog.exec() != InsertWhereDialog.DialogCode.Accepted:
+                    return False
+                at, theirs = dialog.at, dialog.theirs
+            finally:
+                dialog.deleteLater()
+        sources: list = list(files)
+        if theirs is not None or password:
+            sources = [(files[0], password, theirs)]
         while True:
             QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
             try:
@@ -2935,11 +3094,21 @@ class MainWindow(QMainWindow):
                 )
                 written = [excel_file]
             else:
-                text_file, empty = export.export_text(source, pages, target, step)
+                text_file, empty = export.export_text(source, pages, target, step, even_empty=False)
                 written = [text_file]
         except excel_export.NoTables as nothing:
             progress.close()
             self._no_tables(nothing.empty)
+            return False
+        except export.NoText:
+            progress.close()
+            self._show_problem(
+                self.tr("No hay texto que sacar"),
+                self.tr(
+                    "Esas páginas son imágenes, sin texto dentro. Usa antes «Reconocer texto» y "
+                    "vuelve a probar. No se ha creado ningún archivo."
+                ),
+            )
             return False
         except extract_images.NoPictures:
             progress.close()
@@ -3855,10 +4024,19 @@ class MainWindow(QMainWindow):
         if self.pdf_view.page_count == 0 or page.path is None:
             self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
             return False
+        if not self._with_saved_file(
+            page, self.tr("Comparar"), lambda: self.compare_versions(other)
+        ):
+            return False
         if other is None:
             if self.compare_answer is not None:
                 other = self.compare_answer
             else:
+                chosen = self._pick_to_compare(page)
+                if chosen is None:
+                    return False
+                other = chosen
+            if not other:
                 other, _filter = QFileDialog.getOpenFileName(
                     self,
                     self.tr("Elige la versión anterior de «{0}»").format(page.title),
@@ -3881,6 +4059,33 @@ class MainWindow(QMainWindow):
         }
         older = combine.Source(other, passwords.get(other))
         return self._compare(older, self._source_of(page))
+
+    def _pick_to_compare(self, page: DocumentPage) -> Path | str | None:
+        """What to compare ``page`` with: another open document or how it was
+        before. "" to look for a file, None to leave it."""
+        others = [
+            (other.title, other.path)
+            for other in self.documents
+            if other is not page and other.path
+        ]
+        # Two versions of a document are called almost the same: that one, first.
+        others.sort(
+            key=lambda other: difflib.SequenceMatcher(None, other[0], page.title).ratio(),
+            reverse=True,
+        )
+        versions = self.versions.of(page.path)
+        if not others and not versions:
+            return ""
+        dialog = CompareChooser(page.title, others, versions, self)
+        try:
+            if dialog.exec() != QDialog.DialogCode.Accepted:
+                return None
+            chosen = dialog.chosen
+        finally:
+            dialog.deleteLater()
+        if isinstance(chosen, Version):
+            return self._copy_of_version(chosen)
+        return chosen or ""
 
     def _compare(self, older: combine.Source, newer: combine.Source) -> bool:
         """Compare in a process of its own, then show both and the changes."""
@@ -3932,10 +4137,11 @@ class MainWindow(QMainWindow):
             self.compare_window = CompareWindow(self)
             self.compare_window.picked.connect(self.show_change)
             self.compare_window.swap_asked.connect(self._swap_compared)
-            self.compare_window.finished.connect(self._clear_compare_marks)
+            self.compare_window.closed.connect(self._clear_compare_marks)
+            self.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, self.compare_window)
+            self.resizeDocks([self.compare_window], [COMPARE_HEIGHT], Qt.Orientation.Vertical)
         self.compare_window.show_result(result, pages[0].title, pages[1].title)
         self.compare_window.show()
-        self.compare_window.raise_()
         self.statusBar().showMessage(self.compare_window.summary.text(), STATUS_MESSAGE_MS)
         return True
 
@@ -3951,6 +4157,10 @@ class MainWindow(QMainWindow):
             QApplication.processEvents(QEventLoop.ProcessEventsFlag.AllEvents, 50)
             time.sleep(0.02)
             answer = work.answer()
+            if work.progress is not None:
+                done, count = work.progress
+                progress.setMaximum(count)
+                progress.setValue(min(done, count - 1))  # at the end it would close itself
         work.stop()
         progress.close()
         if answer is None:
@@ -4096,40 +4306,91 @@ class MainWindow(QMainWindow):
             chosen, _filter = QFileDialog.getSaveFileName(self, title, str(suggested), kinds)
         return Path(chosen).absolute() if chosen else None
 
-    def extract_pages(self, pages: list[int] | None = None) -> bool:
-        """«Extraer páginas»: the pages picked (or the one being read) into a
-        new document, which is opened."""
+    def extract_pages(self, pages: list[int] | None = None, how: dict | None = None) -> bool:
+        """«Extraer páginas»: some pages into a new document, which is opened,
+        or each one into its own. ``how``: "one_each", "take_away" (from this
+        one, afterwards) and "keep_password"."""
         page = self.current_document
         if self.pdf_view.page_count == 0 or page.path is None:
             self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
             return False
-        pages = self._pages_to_organize() if pages is None else sorted(pages)
+        how = how or {}
+        if pages is None and self.show_problem_dialogs:
+            document = page.view._document
+            dialog = ExtractPagesDialog(
+                self,
+                self.pdf_view.page_count,
+                max(0, self.pdf_view.current_page),
+                self._pages_picked(),
+                bool(document is not None and document.password),
+            )
+            try:
+                if dialog.exec() != QDialog.DialogCode.Accepted:
+                    return False
+                pages = dialog.pages
+                how = {
+                    "one_each": dialog.one_each,
+                    "take_away": dialog.take_away,
+                    "keep_password": dialog.keep_password,
+                }
+            finally:
+                dialog.deleteLater()
+        elif pages is None:
+            pages = self._pages_to_organize()
         if not pages:
             return False
         if not self._with_saved_file(
-            page, self.tr("Extraer páginas"), lambda p=pages: self.extract_pages(p)
+            page, self.tr("Extraer páginas"), lambda p=pages, h=how: self.extract_pages(p, h)
         ):
             return False
-        suggested = page.path.with_name(
-            f"{page.path.stem} - {pages_text(pages, self.tr).lower()}.pdf"
+        source = self._source_of(page)
+        asked = {"password": source.password if how.get("keep_password", True) else None}
+        if how.get("one_each"):
+            place = self._export_target(page.path.parent, self.tr("Carpeta para las páginas"))
+            if place is None:
+                return False
+            width = len(str(self.pdf_view.page_count))
+            asked["parts"] = [[number] for number in pages]
+            asked["names"] = [
+                self.tr("{0} - página {1}.pdf").format(page.path.stem, str(n + 1).zfill(width))
+                for n in pages
+            ]
+        else:
+            suggested = page.path.with_name(
+                f"{page.path.stem} - {pages_text(pages, self.tr).lower()}.pdf"
+            )
+            target = self._organize_target(
+                combine.free_name(suggested), self.tr("Guardar las páginas como")
+            )
+            if target is None:
+                return False
+            place = target.parent
+            asked |= {"parts": [list(pages)], "names": [target.name], "overwrite": True}
+        answer = self._make_documents(
+            file_work.SPLIT,
+            [source],
+            place,
+            asked,
+            self.tr("Extraer páginas"),
+            self.tr("Extrayendo…"),
         )
-        target = self._organize_target(
-            combine.free_name(suggested), self.tr("Guardar las páginas como")
-        )
-        if target is None:
+        if answer is None:
             return False
-        try:
-            combine.extract(self._source_of(page), pages, target)
-        except combine.CombineError as error:
-            self._combine_failed(error, "extraer páginas")
+        if answer[0] != "files":
+            self._work_failed(answer, "extraer páginas")
             return False
-        self.open_document(target)
-        self.statusBar().showMessage(
-            self.tr("{0} en un documento nuevo: «{1}».").format(
+        if how.get("take_away") and len(pages) < page.view.page_count:
+            page.view.delete_pages(sorted(pages))
+        if how.get("one_each"):
+            message = self.tr("{0} documentos nuevos en «{1}», uno por página.").format(
+                len(pages), place.name
+            )
+        else:
+            self.open_document(target)
+            message = self.tr("{0} en un documento nuevo: «{1}».").format(
                 pages_text(pages, self.tr), target.name
-            ),
-            STATUS_MESSAGE_MS,
-        )
+            )
+        self.statusBar().showMessage(message, STATUS_MESSAGE_MS)
         return True
 
     @property
@@ -5202,6 +5463,8 @@ class MainWindow(QMainWindow):
             if self.current_document.mode is not mode:
                 self._leave_tool_behind(mode)
             self.current_document.mode = mode
+            if mode is not Mode.ORGANIZE:
+                self.current_document.narrow_side_panel()
             if mode not in (Mode.READ, Mode.STUDY):
                 self.pdf_view.close_text_only()  # filling and arranging are done on the pages
         for other, toolbar in self.mode_toolbars.items():
@@ -6062,17 +6325,42 @@ class MainWindow(QMainWindow):
                 view.page_count,
                 self.settings.get(CROP_SETTING),
                 self,
+                view.page_sizes(),
             )
+            stop = self._draw_for(dialog)
             try:
                 if dialog.exec() != QDialog.DialogCode.Accepted or dialog.choice is None:
                     return False
                 choice = dialog.choice
                 self.settings.set(CROP_SETTING, dialog.remembered())
             finally:
+                stop()
                 dialog.deleteLater()
         self.statusBar().showMessage(self.tr("Recortando…"))
         view.crop_pages(choice.pages, choice.how)
         return True
+
+    def _draw_for(self, dialog) -> Callable[[], None]:
+        """Draw for ``dialog`` the pages it asks for (``picture_wanted``, a
+        page; ``set_picture``). Gives how to stop."""
+        view, sizes = self.pdf_view, self.pdf_view.page_sizes()
+
+        def want(number: int) -> None:
+            longest = max(sizes[number].width, sizes[number].height, 1.0)
+            view.want_print_pages([number], PRINT_PREVIEW_PIXELS / longest, True)
+
+        def came(drawn) -> None:
+            dialog.set_picture(drawn.page, picture_of(drawn))
+
+        dialog.picture_wanted.connect(want)
+        view.print_page_ready.connect(came)
+        dialog.refresh()
+
+        def stop() -> None:
+            view.print_page_ready.disconnect(came)
+            view.want_print_pages([], 1.0)
+
+        return stop
 
     def _cropped(self, count: int) -> None:
         if count == 0:
@@ -6903,8 +7191,9 @@ class MainWindow(QMainWindow):
         elif action == RESTORE:
             self.restore_version(chosen)
 
-    def view_version(self, version: Version) -> bool:
-        """Open an earlier version in its own tab, to look at it. Nothing changes."""
+    def _copy_of_version(self, version: Version) -> Path | None:
+        """A copy of an earlier version with a name that says when it was, to
+        open it without touching the one kept."""
         moment = datetime.fromtimestamp(version.when).strftime("%d-%m-%Y %H.%M")
         name = self.tr("{0} (versión del {1}).pdf").format(version.document.stem, moment)
         copy = Path(tempfile.gettempdir()) / "Papiro PDF versiones" / name
@@ -6916,8 +7205,13 @@ class MainWindow(QMainWindow):
                 self.tr("No se puede abrir esa versión"),
                 self.tr("No se ha podido preparar la copia para verla."),
             )
-            return False
-        return self.open_document(copy, remember=False)
+            return None
+        return copy
+
+    def view_version(self, version: Version) -> bool:
+        """Open an earlier version in its own tab, to look at it. Nothing changes."""
+        copy = self._copy_of_version(version)
+        return copy is not None and self.open_document(copy, remember=False)
 
     def restore_version(self, version: Version) -> bool:
         """Leave the document as it was in ``version``.
@@ -7109,23 +7403,24 @@ class MainWindow(QMainWindow):
             self,
             annotations=self.pdf_view.annotations_shown,
             page_sizes=self.pdf_view.page_sizes(),
-            paper_of=self._paper_of,
+            paper_of=printer_papers.paper_of,
+            papers_of=printer_papers.papers_of,
             poster=poster,
         )
         view, sizes = self.pdf_view, self.pdf_view.page_sizes()
 
-        def want_picture(number: int) -> None:
-            longest = max(sizes[number].width, sizes[number].height, 1.0)
+        def want_pictures(numbers: list[int]) -> None:
+            longest = max(1.0, *(max(sizes[n].width, sizes[n].height) for n in numbers))
             view.want_print_pages(
-                [number], POSTER_PREVIEW_PIXELS / longest, dialog.annotations_box.isChecked()
+                numbers, PRINT_PREVIEW_PIXELS / longest, dialog.annotations_box.isChecked()
             )
 
         def show_picture(drawn) -> None:
-            dialog.poster_box.set_picture(drawn.page, picture_of(drawn))
+            dialog.set_picture(drawn.page, picture_of(drawn))
 
-        dialog.poster_box.picture_wanted.connect(want_picture)
+        dialog.pictures_wanted.connect(want_pictures)
         view.print_page_ready.connect(show_picture)
-        dialog.poster_box.forget_pictures()
+        dialog.forget_pictures()
         dialog.refresh()
         try:
             if dialog.exec() != PrintDialog.DialogCode.Accepted or dialog.choices is None:
@@ -7137,14 +7432,8 @@ class MainWindow(QMainWindow):
             dialog.deleteLater()
         printer = QPrinter(QPrinter.PrinterMode.HighResolution)
         printer.setPrinterName(choices.printer)
+        printer_papers.put_paper(printer, choices.paper)
         self.start_printing(printer, choices)
-
-    @staticmethod
-    def _paper_of(printer_name: str) -> PosterPaper:
-        """The paper a printer has, and what it can print of it."""
-        printer = QPrinter(QPrinter.PrinterMode.HighResolution)
-        printer.setPrinterName(printer_name)
-        return PosterPaper(printer.pageLayout().pageSize().name(), *printable_areas(printer))
 
     def start_printing(self, printer: QPrinter, choices: PrintChoices) -> bool:
         """Send the chosen pages of the document in front to ``printer``."""
@@ -7172,6 +7461,9 @@ class MainWindow(QMainWindow):
             sides=choices.sides,
             reverse_sides=choices.reverse_sides,
             poster=choices.poster,
+            percent=choices.percent,
+            way=choices.way,
+            frame=choices.frame,
         )
         progress = QProgressDialog(self)
         progress.setWindowTitle(self.tr("Imprimiendo"))
@@ -7498,6 +7790,9 @@ class MainWindow(QMainWindow):
         page.side_panel.thumbnails.delete_wanted.connect(lambda pages: self.delete_pages(pages))
         page.side_panel.thumbnails.extract_wanted.connect(lambda pages: self.extract_pages(pages))
         page.side_panel.thumbnails.insert_wanted.connect(lambda at: self.insert_pages(at=at))
+        page.side_panel.thumbnails.files_dropped.connect(
+            lambda files, at: self.insert_pages(files, at, dropped=True)
+        )
         page.side_panel.thumbnails.duplicate_wanted.connect(
             lambda pages: self.duplicate_pages(pages)
         )
@@ -8072,6 +8367,8 @@ class MainWindow(QMainWindow):
         page.shutdown()
         self.pages.removeWidget(page)
         page.deleteLater()
+        if self._compared is not None and page in self._compared[:2]:
+            self.compare_window.close()  # there is nothing left to compare
         self.document_tabs.setVisible(bool(self.documents) and not self._full_screen)
         self._tab_changed(self.document_tabs.currentIndex())
         self._save_session()

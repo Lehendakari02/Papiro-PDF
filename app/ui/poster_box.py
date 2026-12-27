@@ -6,9 +6,6 @@ arithmetic is in ``core/printing``; here it is asked and drawn.
 
 from __future__ import annotations
 
-from collections.abc import Callable
-from dataclasses import dataclass
-
 from PySide6.QtCore import QPointF, QRectF, QSize, Qt, Signal
 from PySide6.QtGui import QColor, QFont, QImage, QPainter, QPainterPath, QPen
 from PySide6.QtWidgets import (
@@ -34,21 +31,10 @@ from app.core.printing import (
     PosterSize,
     plan_poster,
 )
+from app.ui.printer_papers import A4, PrinterPaper
 
 MAX_SIDE = 20  # sheets across or down
 _CM = POINTS_PER_MM * 10
-
-
-@dataclass(frozen=True)
-class PosterPaper:
-    """The paper of a printer and what it can print of it, in points."""
-
-    name: str
-    upright: tuple[float, float]
-    sideways: tuple[float, float]
-
-
-A4 = PosterPaper("A4", (567.0, 814.0), (814.0, 567.0))
 
 
 class PosterPreview(QWidget):
@@ -143,13 +129,10 @@ class PosterBox(QWidget):
     def __init__(
         self,
         page_sizes: list,
-        paper_of: Callable[[str], PosterPaper] | None,
         remembered: object,
     ) -> None:
         super().__init__()
         self._sizes = page_sizes
-        self._paper_of = paper_of or (lambda _printer: A4)
-        self._papers: dict[str, PosterPaper] = {}
         self.paper = A4
         self._pages: list[int] = []
         self._shown = 0  # position in self._pages
@@ -305,10 +288,8 @@ class PosterBox(QWidget):
 
     # ---- what it is told ------------------------------------------------
 
-    def set_printer(self, printer: str) -> None:
-        if printer not in self._papers:
-            self._papers[printer] = self._paper_of(printer)
-        self.paper = self._papers[printer]
+    def set_paper(self, paper: PrinterPaper) -> None:
+        self.paper = paper
 
     def set_pages(self, pages: list[int]) -> None:
         """The pages to print: the preview goes through them."""
