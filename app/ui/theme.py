@@ -556,6 +556,10 @@ QFrame#notePanel {{
     background: {c.surface}; border: 1px solid {c.border}; border-radius: 10px;
 }}
 QLabel#notePanelTitle {{ font-weight: 600; }}
+QLabel#longMessage {{
+    background: {c.surface}; color: {c.text}; border: 1px solid {c.border};
+    border-radius: 8px; padding: 6px 10px;
+}}
 QFrame#pickedBar {{
     background: {c.surface}; border: 1px solid {c.border}; border-radius: 8px;
 }}

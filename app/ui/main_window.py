@@ -238,6 +238,7 @@ from app.ui.help_window import HelpWindow, TipBanner
 from app.ui.key_names import KeyCommand, key_hint
 from app.ui.library_window import LibraryWindow
 from app.ui.link_dialog import LinkDialog, LinkTarget
+from app.ui.long_message import LongMessage
 from app.ui.mail_dialog import MailChoiceDialog
 from app.ui.many_files_dialog import ManyFilesDialog, ManyFilesResult
 from app.ui.margin_dialog import MarginChoice, MarginDialog
@@ -820,6 +821,7 @@ class MainWindow(QMainWindow):
         self.support_button.setAccessibleName(self.tr("Apoyar el proyecto"))
         self.support_button.setFocusPolicy(Qt.FocusPolicy.TabFocus)
         self.statusBar().addPermanentWidget(self.support_button)
+        self.long_message = LongMessage(self.statusBar(), self)
         self.show_support_button(self.settings.get(SUPPORT_BUTTON_SETTING, True) is not False)
 
         # Functions that already work. Every other one says it is not built yet.

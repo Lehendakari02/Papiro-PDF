@@ -1,7 +1,7 @@
 """Tests for the main window: modes, tools, theme."""
 
 import pytest
-from PySide6.QtGui import QPalette
+from PySide6.QtGui import QPalette, QStatusTipEvent
 from PySide6.QtWidgets import QLabel
 
 from app import APP_NAME, __version__
@@ -363,3 +363,20 @@ def test_the_window_fits_on_a_small_laptop(window, sample):
     window.show_search()
     window.read_aloud_bar.show()
     assert window.minimumSizeHint().height() <= 700
+
+
+def test_a_message_too_long_for_the_bar_is_read_whole_over_it(window, qt_app):
+    window.resize(700, 600)
+    window.show()
+    qt_app.processEvents()
+    bar, whole = window.statusBar(), window.long_message
+    bar.showMessage("Hola")
+    assert not whole.isVisible(), "it fits"
+    long = "Haz clic en un trozo para verlo y otra vez para taparlo. " * 3
+    bar.showMessage(long)
+    assert whole.isVisible() and whole.text() == long
+    assert whole.geometry().bottom() < bar.geometry().top()
+    bar.clearMessage()
+    assert not whole.isVisible()
+    qt_app.sendEvent(window, QStatusTipEvent(long))
+    assert bar.currentMessage() == long and not whole.isVisible(), "a button says it already"
