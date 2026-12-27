@@ -1519,6 +1519,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "Elige «Varios archivos a la vez» (en Archivo, o en Organizar, en «Convertir»).",
             "Di qué hacer: comprimir, reconocer el texto de los escaneados, o pasar a PDF, Word, "
             "PowerPoint, Excel, texto o imágenes.",
+            "También puedes numerar las páginas de todos o ponerles una marca de agua: con "
+            "«Elegir…» dices qué poner.",
             "Pulsa «Añadir una carpeta…» o «Añadir archivos…», o arrástralos a la lista.",
             "Elige si las copias van junto a cada original o todas en una carpeta, y pulsa "
             "«Empezar».",
@@ -1530,10 +1532,12 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "Con «Con sus subcarpetas» entra también lo que hay dentro de las carpetas, y las "
             "copias se guardan en las mismas subcarpetas.",
             "Un documento con contraseña se puede hacer si lo tienes abierto en el programa.",
+            "Para numerar un expediente, pon los documentos en orden: el segundo sigue donde "
+            "acaba el primero. Al terminar te dice qué páginas tiene cada uno.",
             "«Parar» deja lo que ya está hecho.",
         ),
         "lote masivo muchos carpeta entera todos comprimir convertir reconocer ocr word excel "
-        "powerpoint imagenes texto",
+        "powerpoint imagenes texto numerar expediente marca de agua",
     ),
     "edit_images": (
         (
@@ -1710,11 +1714,17 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "Para una marca de agua, marca «Poner una marca de agua» y elige el texto "
             "(«COPIA», «BORRADOR», «CONFIDENCIAL»… o escribe otro), la dirección, el tamaño, "
             "el color y la intensidad.",
+            "También puede ser una imagen, como tu logotipo: en el centro, en una esquina o en "
+            "toda la página, como un papel con membrete.",
+            "En «Color de fondo» eliges el color del papel. Vale también en las páginas "
+            "escaneadas.",
             "A la derecha ves cómo queda la primera página. Pulsa «Poner» y guarda.",
         ),
         (
             "Se escriben en las propias páginas como texto normal: se ven igual en Adobe "
             "Reader, en el navegador y al imprimir.",
+            "Para numerar un expediente, elige «Con un texto delante o detrás» y cuántas cifras: "
+            "sale «EXP-000001». Con «En varios documentos…» la numeración sigue de uno a otro.",
             "Para no numerar la portada, elige «Desde la 2» y que la primera lleve el número 1.",
             "Si luego añades o quitas páginas, vuelve a ponerlos: los de antes se cambian por "
             "los nuevos, no se escriben encima.",
@@ -1725,7 +1735,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "(el programa avisa al guardar): ponlos antes de firmar.",
         ),
         "numerar numero pagina paginar encabezado pie cabecera marca de agua copia borrador "
-        "confidencial original anulado fondo diagonal",
+        "confidencial original anulado fondo diagonal logotipo logo imagen membrete color papel "
+        "expediente foliar folios cifras ceros bates",
     ),
     "fill_series": (
         (
@@ -2434,6 +2445,11 @@ TIPS: list[tuple[str, str]] = [
     (
         "¿Una copia para entregar? «Números y marca de agua» numera las páginas y le pone "
         "«COPIA» en diagonal.",
+        "page_marks",
+    ),
+    (
+        "¿Un expediente con varios PDF? «Números y marca de agua» → «En varios documentos…» "
+        "sigue la numeración de uno a otro.",
         "page_marks",
     ),
     (

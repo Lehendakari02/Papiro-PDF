@@ -3,6 +3,7 @@
 import shutil
 
 import pymupdf
+from PySide6.QtGui import QColor
 
 from app.ui.main_window import Mode
 from app.ui.page_marks_dialog import SETTING, PageMarksDialog
@@ -99,4 +100,66 @@ def test_the_dialog_builds_the_order(window):
     assert dialog.put_button.isEnabled()
     assert order.texts == (("bottom-left", "Anexo"),)
     assert (order.first, order.last, order.start, order.total) == (1, 9, 1, 9)
+    dialog.deleteLater()
+
+
+def test_a_logo_and_a_colour_of_paper(window, sample, tmp_path, wait_until):
+    view, path = open_copy(window, sample, tmp_path, wait_until)
+    logo = tmp_path / "logo.png"
+    seal = pymupdf.Pixmap(pymupdf.csRGB, pymupdf.IRect(0, 0, 80, 80), False)
+    seal.set_rect(seal.irect, (255, 255, 255))
+    seal.set_rect(pymupdf.IRect(20, 20, 60, 50), (200, 0, 0))
+    seal.save(logo)
+
+    def answer(dialog):
+        dialog.numbers.setChecked(False)
+        assert not dialog.put_button.isEnabled()
+        dialog.watermark.setChecked(True)
+        dialog.with_picture.setChecked(True)
+        assert dialog.order().watermark is None, "no picture yet"
+        dialog.image_answer = str(logo)
+        dialog.choose_button.click()
+        index = dialog.picture_place.findData("top-right")
+        dialog.picture_place.setCurrentIndex(index)
+        dialog.picture_place.activated.emit(index)
+        assert dialog.strength.value() == 100, "a logo in a corner is not see-through"
+        dialog.paper.setChecked(True)
+        dialog.paper_color.ask = lambda _color: QColor("#ffe0c0")
+        dialog.paper_color.activated.emit(dialog.paper_color.count() - 1)
+        assert dialog.order().background == QColor("#ffe0c0").getRgbF()[:3]
+        assert dialog.tabs.tabText(1).startswith("✓") and dialog.tabs.tabText(2).startswith("✓")
+        return True
+
+    window.page_marks_answer = answer
+    assert window.put_page_marks()
+    settle(view, wait_until)
+    save(window, view, wait_until)
+    with pymupdf.open(path) as doc:
+        red, green, blue = doc[0].get_pixmap().pixel(5, 400)
+        assert red == 255 and abs(green - 224) <= 1 and abs(blue - 192) <= 1
+        assert doc[0].get_images()
+    kept = window.settings.get(SETTING)
+    again = PageMarksDialog(None, path, None, 3, True, kept)
+    assert again.with_picture.isChecked() and again.image and again.strength.value() == 100
+    assert again.order().background == QColor("#ffe0c0").getRgbF()[:3]
+    logo.unlink()
+    gone = PageMarksDialog(None, path, None, 3, True, kept)
+    assert gone.with_text.isChecked(), "without its picture it starts with the text"
+    for dialog in (again, gone):
+        dialog.deleteLater()
+
+
+def test_every_choice_can_be_drawn(qt_app, sample):
+    """Without a document (many at once) and with one, whatever is chosen."""
+    dialog = PageMarksDialog(None, None, None, 0, False, None, several=True)
+    assert dialog.order().digits == 6 and dialog.continuous
+    dialog.header.setText("Expediente")
+    dialog.watermark.setChecked(True)
+    dialog._show_preview()
+    assert not dialog.picture.pixmap().isNull()
+    summary = dialog.summary()
+    assert summary.startswith("Números seguidos desde «000001»") and "«COPIA»" in summary
+    dialog.some_pages.setChecked(True)
+    dialog.first_page.setValue(3)
+    assert dialog.order().first == 2
     dialog.deleteLater()

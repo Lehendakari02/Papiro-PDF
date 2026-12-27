@@ -3447,7 +3447,7 @@ en voz alta, medir y pasar a PowerPoint estaban descartados: los aprobó el 27/1
 | V.8 | Capas: verlas, ocultarlas e imprimir lo que se ve | En un plano apago la capa de electricidad | ⬜ |
 | V.9 | Anotar: globo con flecha, nube, polígono, línea de varios tramos y subrayado ondulado | Edge enseña cada una igual | ✅ en main; falta probarlo en el ordenador de Julen |
 | V.10 | Formularios: vaciarlos, y sacar o meter sus datos | Saco los datos de un formulario, lo vacío y los vuelvo a meter | ✅ en main; falta probarlo en el ordenador de Julen |
-| V.11 | Imagen como marca de agua, color de fondo y numeración seguida entre varios documentos | Tres PDF de un expediente salen numerados del 000001 en adelante | ⬜ |
+| V.11 | Imagen como marca de agua, color de fondo y numeración seguida entre varios documentos | Tres PDF de un expediente salen numerados del 000001 en adelante | ✅ en main; falta probarlo en el ordenador de Julen |
 | V.12 | Imprimir una página grande en varias hojas (póster) | Un A2 sale en cuatro A4 con solape para pegarlas | ⬜ |
 | V.13 | Firmar con certificado y cerrar el documento a cambios | Los validadores dicen que no se permiten cambios | ⬜ |
 | V.14 | Mover, borrar y cambiar de color las líneas y los recuadros del propio PDF | Quito una raya de un impreso y lo demás no se mueve | ✅ en main; falta probarlo en el ordenador de Julen |
@@ -3596,8 +3596,19 @@ Lo decidido de cada una:
   - El programa de Windows salía a veces sin poder traducir (lo paró su prueba en GitHub) → dos
     piezas traen una DLL con el mismo nombre (`msvcp140-…`) y PyInstaller se queda con la primera
     que encuentra, que cambia de una vez a otra → `packaging/build.py` pone las suyas a mano.
-- **V.11**: la numeración seguida entre documentos sirve para expedientes: principio, cifras,
-  texto delante y detrás. Va en «Números de página y marca de agua» y en «Muchos archivos».
+- **V.11** (hecha): `core/page_marks.py`, `ui/page_marks_dialog.py` (tres pestañas: números y
+  textos, marca de agua, color de fondo) y «Varios archivos a la vez», que gana «Numerar las
+  páginas o poner una marca de agua». Se llega también desde «En varios documentos…».
+  - Decidido: el logotipo va en el centro, en una esquina o en toda la página (papel con
+    membrete), y se le puede quitar el fondo blanco. Se guarda una sola vez en el PDF aunque
+    salga en todas las páginas.
+  - Decidido: en las páginas escaneadas el color de fondo se multiplica por encima, porque por
+    detrás no se vería. Lo mismo con una marca de agua «detrás del texto».
+  - Decidido: en varios documentos, el orden de la lista es el de la numeración. Un documento
+    que falla no gasta números. Al terminar se dice qué páginas tiene cada uno y se puede copiar.
+  - Error resuelto: al cambiar la numeración salían los números dos veces → «Editar texto» junta
+    todo el contenido de la página en un trozo y el programa ya no reconocía el suyo → cada
+    marca se busca también dentro del contenido, entre sus señales (`page_marks._PIECE`).
 - **V.12**: en Imprimir; con solape, marcas para cortar y vista previa del reparto.
 - **V.13**: firma que certifica (DocMDP sin cambios permitidos), con pyHanko; solo si el PDF no
   tiene ya otra firma. Decirlo con exactitud: una firma normal ya delata los cambios; esta
