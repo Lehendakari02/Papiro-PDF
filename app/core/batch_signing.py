@@ -20,6 +20,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from app.core.i18n import tr
 from app.core.signing_base import (
     BOX_SIZE,
     DocumentClosed,
@@ -68,8 +69,11 @@ class Outcome:
 
 
 def signed_copy_name(source: Path) -> Path:
-    """«name-firmado.pdf» beside it; with a number if that name is taken."""
-    stem = source.stem if source.stem.lower().endswith("-firmado") else f"{source.stem}-firmado"
+    """«name-firmado.pdf» beside it (in the language of the interface, as the
+    window says); with a number if that name is taken."""
+    suffix = tr("-firmado")
+    already = source.stem.lower().endswith(("-firmado", suffix))
+    stem = source.stem if already else f"{source.stem}{suffix}"
     target = source.with_name(f"{stem}.pdf")
     number = 2
     while target.exists():

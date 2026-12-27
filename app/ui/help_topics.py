@@ -1123,14 +1123,17 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     ),
     "stamps": (
         (
-            "Pulsa «Sellos» y elige uno: ✓, ✗, ●, la fecha de hoy, «Recibido» o uno tuyo.",
+            "Pulsa «Sellos» y elige uno: ✓, ✗, ●, la fecha de hoy, «Recibido», PAGADO, COPIA… "
+            "o uno tuyo. Lo ves debajo del ratón antes de ponerlo.",
             "Haz clic donde va. Sigue en la mano para poner más, hasta que pulses Esc.",
         ),
         (
-            "«Nuevo sello…» guarda un sello con tus palabras. «Tamaño» elige lo grande que sale.",
+            "«Nuevo sello…» guarda un sello con tus palabras, en rojo, azul, verde o negro, y "
+            "con la fecha debajo si quieres. «Tamaño» elige lo grande que sale.",
+            "Pulsa «Sellos» otra vez para cambiar de sello sin soltar el que llevas.",
             "«Nuevo sello con imagen…» guarda el sello de tinta o el logotipo de tu empresa.",
         ),
-        "marca casilla visto bueno cruz fecha",
+        "marca casilla visto bueno cruz fecha pagado copia aprobado borrador urgente anulado",
     ),
     "company_stamp": (
         (
@@ -1173,7 +1176,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "Se mueve y se cambia de tamaño como cualquier dibujo.",
         ),
         (
-            "Debajo se pone la fecha de hoy (se puede quitar en el menú de Firmar).",
+            "Debajo se pone la fecha de hoy, que se mueve con la firma (se puede quitar en el "
+            "menú de Firmar).",
             "Al guardar, propone el nombre con «-firmado» para no pisar el original.",
             "Para una firma con validez legal, usa «Firmar con certificado».",
         ),
@@ -1201,8 +1205,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     ),
     "sign_certificate": (
         (
-            "Pulsa «Firmar con certificado» y haz clic donde quieres el recuadro de la "
-            "firma (si el documento trae un hueco de firma, haz clic dentro).",
+            "Si el documento trae un hueco que dice «Firmar aquí», haz clic en él. Si no, "
+            "pulsa «Firmar con certificado» y haz clic donde quieres el recuadro de la firma.",
             "Elige tu certificado (FNMT, DNIe…) o «Usar un archivo .p12 o .pfx…».",
             QT_TRANSLATE_NOOP("Help", "Pon el PIN o la contraseña cuando el Mac te lo pida.")
             if sys.platform == "darwin"
@@ -1807,6 +1811,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         ),
         (
             "Se borra de verdad: debajo de la caja negra no queda nada que copiar.",
+            "La caja se ajusta a las líneas: una letra tapada a medias se tapa entera, y una "
+            "línea que la caja solo roza se queda como estaba.",
             "Mientras el documento está abierto, Deshacer lo recupera. Te propone "
             "«Guardar como» para conservar el original.",
         ),
@@ -1881,6 +1887,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "el archivo de Excel (.xlsx) tal cual, o un CSV.",
             "Revisa qué columna va en cada campo o marca: las que se llaman igual ya vienen "
             "elegidas. Abajo eliges cómo se llama cada archivo y en qué carpeta se guardan.",
+            "Con las flechas ‹ › miras los datos de cada fila antes de crear nada. Para hacer "
+            "solo algunas, escribe sus números en «Filas»: «2-10, 15».",
             "Pulsa «Crear». Sale un PDF por fila en la carpeta; el documento no cambia.",
         ),
         (

@@ -124,7 +124,7 @@ def test_a_copy_that_opens_but_is_not_to_be_copied(window, opened, tmp_path):
     opened(copy.name)
     window.protect_answer = lambda dialog: dialog.edit.setText("clave1") or True
     assert window.change_password()
-    assert state_of(tmp_path / "boe (protegido) (sin contraseña).pdf") == "none"
+    assert state_of(tmp_path / "boe (sin contraseña).pdf") == "none"
 
 
 def test_something_has_to_be_forbidden(qt_app):

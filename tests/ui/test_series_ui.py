@@ -103,3 +103,32 @@ def test_filling_from_an_excel_book(window, opened, sample, tmp_path):
     assert window.fill_in_series()
     with pymupdf.open(tmp_path / "Solicitud - rellenos" / "Solicitud - Ana.pdf") as doc:
         assert {f.name: f.value for f in forms.page_fields(doc, 0)}["dni"] == "1"
+
+
+def test_choosing_some_rows_and_looking_at_them(qt_app, sample, tmp_path):
+    template = series.look(Source(sample("formulario.pdf")))
+    table = series.parse_table("Nombre;Dato\nAna;1\n\nJon;2\nMiren;3\n")
+    dialog = SeriesDialog(None, template, table, "Doc", tmp_path)
+    assert dialog.go.isDefault(), "Enter makes them; it does not change the folder"
+    dialog.choosers[0].setCurrentIndex(2)
+    assert dialog.places.item(0, 2).text() == "1" and not dialog.before.isEnabled()
+    dialog.after.click()
+    assert dialog.places.item(0, 2).text() == "2", "the next row of the table"
+    assert "4" in dialog.example.text() and "Jon" in dialog.example_name.text()
+    dialog.rows_asked.setText("5")
+    assert dialog.go.text() == "Crear 1 PDF" and dialog.places.item(0, 2).text() == "3"
+    assert dialog.plan().rows == (2,)
+    dialog.rows_asked.setText("hola")
+    assert not dialog.go.isEnabled()
+    dialog.rows_asked.clear()
+    assert dialog.go.isEnabled() and dialog.plan().rows is None
+
+
+def test_what_happens_without_a_column_is_said_as_it_is_now(qt_app, sample, tmp_path):
+    template = series.look(Source(sample("formulario.pdf")))
+    table = series.parse_table("a\n1\n")
+    dialog = SeriesDialog(None, template, table, "Doc", tmp_path)
+    left = len(template.places)
+    assert f"{left}." in dialog.unmatched.text()
+    dialog.choosers[0].setCurrentIndex(1)
+    assert f"{left - 1}." in dialog.unmatched.text()

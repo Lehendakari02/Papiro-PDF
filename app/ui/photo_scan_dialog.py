@@ -322,7 +322,6 @@ class PhotoScanDialog(QDialog):
         self.create_button = self.buttons.addButton(
             self.tr("&Crear PDF"), QDialogButtonBox.ButtonRole.AcceptRole
         )
-        self.create_button.setDefault(True)
         self.buttons.accepted.connect(self.accept)
         self.buttons.rejected.connect(self.reject)
 
@@ -330,6 +329,7 @@ class PhotoScanDialog(QDialog):
         layout.addWidget(explanation)
         layout.addLayout(columns, 1)
         layout.addWidget(self.buttons)
+        self.create_button.setDefault(True)  # in the window: or «Añadir fotos…» takes Enter
 
         self._redraw_timer = QTimer(self)
         self._redraw_timer.setSingleShot(True)

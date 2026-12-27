@@ -5,7 +5,9 @@ import pytest
 from PySide6.QtCore import QPoint, Qt
 from PySide6.QtTest import QTest
 
+from app.core import stamps
 from app.core.forms import page_fields
+from app.core.notes import TEXT_BOX
 
 LEFT = Qt.MouseButton.LeftButton
 NO_KEYS = Qt.KeyboardModifier.NoModifier
@@ -282,7 +284,9 @@ def test_marks_and_stamps_go_where_it_is_clicked(window, sample, tmp_path, wait_
     settle(view, wait_until)
     wait_until(lambda: len(view.drawings_of(0)) == 2)
     assert view.markup_tool == "stamp", "it stays in hand for the next box"
-    assert window.show_stamps() is None, "the button again leaves the stamp"
+    again = window.show_stamps().actions()  # the button again: another one, or leave it
+    assert [a.text() for a in again if a.isChecked()] == ["✓  Marca"]
+    again[0].trigger()
     assert view.markup_tool == ""
     window.show_stamps().actions()[3].trigger()  # today's date
     QTest.mouseClick(view.viewport(), LEFT, NO_KEYS, place(view, 0, 300, 400))
@@ -291,17 +295,29 @@ def test_marks_and_stamps_go_where_it_is_clicked(window, sample, tmp_path, wait_
     wait_until(lambda: [note.text for note in view.notes_of(0)] == [today])
     QTest.keyClick(view, Qt.Key.Key_Escape)
     assert view.markup_tool == ""
-    window.new_stamp_answer = "  Pagado  "
+    window.new_stamp_answer = stamps.own_stamp("  Pagado  ", stamps.GREEN, dated=True)
     assert window.new_stamp()
-    assert window.settings.get("sellos/propios") == ["Pagado"]
+    kept = {"texto": "Pagado", "color": "verde", "fecha": True}
+    assert window.settings.get("sellos/propios") == [kept]
     assert view.stamp.words == "Pagado" and view.markup_tool == "stamp"
     QTest.mouseClick(view.viewport(), LEFT, NO_KEYS, place(view, 0, 300, 500))
     settle(view, wait_until)
-    wait_until(lambda: "Pagado" in [note.text for note in view.notes_of(0)])
+    wait_until(lambda: len(view.drawings_of(0)) == 3)
     QTest.keyClick(view, Qt.Key.Key_Escape)
     assert "Pagado" in [a.text() for a in window.show_stamps().actions()]
-    window.forget_stamp("Pagado")
+    window.forget_stamp(window.new_stamp_answer)
     assert window.settings.get("sellos/propios") == []
+
+
+def test_a_stamp_with_words_is_seen_before_keeping_it(qt_app):
+    from app.ui.stamp_dialogs import WordsStampDialog
+
+    dialog = WordsStampDialog()
+    assert not dialog.save_button.isEnabled()
+    dialog.words.setPlainText("  Conforme \n\n Ana Ruiz ")
+    dialog.color.setCurrentIndex(1)
+    assert dialog.save_button.isEnabled() and not dialog.preview.pixmap().isNull()
+    assert dialog.stamp() == stamps.own_stamp("Conforme\nAna Ruiz", stamps.BLUE)
 
 
 # ---- what is written looks as it will (audit V.18) -------------------------
@@ -412,3 +428,36 @@ def test_a_reading_from_before_does_not_hide_what_was_just_written(form, wait_un
     settle(form, wait_until)
     assert form.undo()
     wait_until(lambda: value_of(form, "nombre") == "")
+
+
+def test_saving_lights_up_with_the_first_letter(window, tmp_path, wait_until):
+    """Ctrl+S did nothing while the first field was still being written in."""
+    path = tmp_path / "impreso.pdf"
+    with pymupdf.open() as doc:
+        page = doc.new_page()
+        widget = pymupdf.Widget()
+        widget.field_type, widget.field_name = pymupdf.PDF_WIDGET_TYPE_TEXT, "lugar"
+        widget.rect = pymupdf.Rect(100, 100, 300, 120)
+        page.add_widget(widget)
+        doc.save(path)
+    assert window.open_document(path)
+    view = window.pdf_view
+    wait_until(lambda: view.fields_of(0))
+    save = window.feature_actions["save"]
+    editor = view.use_field(view.fields_of(0)[0]) and view.field_editor
+    assert not save.isEnabled()
+    editor.box.setText("Bilbao")
+    assert save.isEnabled() and not view.modified
+    editor.box.setText("")
+    assert not save.isEnabled(), "as it was: nothing to save"
+    editor.box.setText("Bilbao")
+    save.trigger()
+    wait_until(lambda: not view.saving and not view.unsaved)
+    with pymupdf.open(path) as doc:
+        assert next(doc[0].widgets()).field_value == "Bilbao"
+    # The same with a text written on the page.
+    view.set_markup_tool(TEXT_BOX)
+    QTest.mouseClick(view.viewport(), LEFT, NO_KEYS, place(view, 0, 100, 300))
+    assert view.note_panel is not None and not save.isEnabled()
+    QTest.keyClicks(view.note_panel.edit, "Hola")
+    assert save.isEnabled()

@@ -5,6 +5,7 @@ import shutil
 from pyhanko.pdf_utils.reader import PdfFileReader
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QKeyEvent
+from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
 from app.core import batch_signing, certificate_settings
@@ -13,10 +14,12 @@ from app.core.signing import WindowsStoreSigner, load_p12_signer
 from app.core.windows_store import WrongPin, describe
 from app.ui import main_window as module
 from app.ui import sign_dialog
+from app.ui.features import Mode
 from app.ui.pdf_view import PLACE_TOOL
 from app.ui.sign_dialog import CertificateDialog
 from tests import certificates
 from tests.core.test_signing_review import FailingKey
+from tests.ui.test_forms_ui import place
 
 
 def _signer(sample):
@@ -259,3 +262,63 @@ def test_enter_goes_to_the_empty_field(window, tmp_path, wait_until):
     )
     assert placed == [(0, (50, 600, 250, 660))]
     assert view.placed_field == "Firma del trabajador"
+
+
+def test_a_place_ready_for_a_signature_is_signed_with_a_click(window, sample, tmp_path, wait_until):
+    """«Firmar aquí», as in Adobe Reader: no need to look for the button."""
+    from tests.core.test_signing_review import with_signature_field
+
+    window.show_problem_dialogs = False
+    source = with_signature_field(tmp_path / "contrato.pdf")
+    _open(window, source, wait_until)
+    view = window.pdf_view
+    wait_until(lambda: view._sign_places.get(0))
+    assert view._sign_places[0] == [("Firma del trabajador", (50.0, 600.0, 250.0, 660.0))]
+    window.signer_answer = _signer(sample)
+    window.sign_target_answer = lambda suggested: tmp_path / "f.pdf"
+    window.set_mode(Mode.FILL_SIGN)
+    view.show_box(0, (50, 600, 250, 660))
+    QTest.mouseClick(
+        view.viewport(),
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier,
+        place(view, 0, 100, 630),
+    )
+    with (tmp_path / "f.pdf").open("rb") as handle:
+        (signature,) = PdfFileReader(handle, strict=False).embedded_signatures
+        assert signature.field_name == "Firma del trabajador"
+    # The signed copy is in front, in the same mode; its place is signed now.
+    assert window.current_document.path == tmp_path / "f.pdf"
+    assert window._mode is Mode.FILL_SIGN and window._sign_in is None
+    signed = window.pdf_view
+    wait_until(lambda: 0 in signed._notes)
+    assert not signed._sign_places.get(0)
+
+
+def test_with_changes_they_are_saved_and_it_goes_on_in_the_same_place(
+    window, sample, tmp_path, wait_until
+):
+    from tests.core.test_signing_review import with_signature_field
+
+    window.show_problem_dialogs = False
+    source = with_signature_field(tmp_path / "contrato.pdf")
+    _open(window, source, wait_until)
+    view = window.pdf_view
+    wait_until(lambda: view._sign_places.get(0))
+    view.put_text_box(0, 100, 100, "Bilbao")
+    window.signer_answer = _signer(sample)
+    window.sign_save_answer = True
+    window.sign_target_answer = lambda suggested: tmp_path / "f.pdf"
+    view.sign_here.emit(0, *view._sign_places[0][0])
+    wait_until(lambda: (tmp_path / "f.pdf").exists() and window._sign_in is None)
+    with (tmp_path / "f.pdf").open("rb") as handle:
+        (signature,) = PdfFileReader(handle, strict=False).embedded_signatures
+        assert signature.field_name == "Firma del trabajador"
+
+
+def test_esc_works_just_after_pressing_a_button(window, sample, wait_until):
+    _open(window, sample("formulario.pdf"), wait_until)
+    window.show()
+    window.document_tabs.setFocus()
+    window.pdf_view.choose_certificate_place()
+    wait_until(lambda: window.pdf_view.hasFocus())

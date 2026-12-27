@@ -25,7 +25,7 @@ import re
 import unicodedata
 from dataclasses import dataclass
 
-from app.core import form_calc, form_detect
+from app.core import form_calc, form_detect, save_checks
 from app.core.commands import CommandError, register_reader
 from app.core.notes import MONO, SANS, SERIF
 
@@ -638,6 +638,24 @@ def unsigned_places(doc, page) -> list[int]:
             continue
         if _inherited(doc, entry[0], "V")[0] == "null":
             found.append(entry[0])
+    return found
+
+
+def sign_places(doc, number: int) -> list[tuple[str, tuple[float, float, float, float]]]:
+    """The places of a page ready for a signature that nobody has made yet
+    («Firma del trabajador»…): the name of each field and its box as shown."""
+    import pymupdf
+
+    page = doc[number]
+    empty = set(unsigned_places(doc, page))
+    if not empty or (save_checks.allows_no_changes(doc) and save_checks.has_signed_field(doc)):
+        return []  # a document closed by a signature admits no more
+    found = []
+    for widget in page.widgets(types=[pymupdf.PDF_WIDGET_TYPE_SIGNATURE]) or ():
+        box = (widget.rect * page.rotation_matrix).normalize()
+        shown = widget.xref in empty and not _hidden(doc, widget.xref)
+        if shown and widget.field_name and box.width > 2 and box.height > 2:
+            found.append((str(widget.field_name), (box.x0, box.y0, box.x1, box.y1)))
     return found
 
 

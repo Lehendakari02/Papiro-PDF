@@ -40,6 +40,11 @@ COVER = (0.0, 0.0, 0.0)
 # have what was covered.
 COVERED = "lector_covered"  # the boxes are black, as on paper
 MIN_SIDE = 1.0  # points: a box thinner than this covers nothing
+# How a letter is, in parts of its size: from the line it rests on, up and down.
+ABOVE, BELOW = 0.76, 0.22
+ROOM = 40.0  # points around a box where the line a letter rests on can be
+BRUSHED_LINE = 0.35  # less than this of the height of a line: the box went a bit too far
+BRUSHED_LETTER = 0.1  # the same with a letter at its ends
 
 
 @dataclass(frozen=True)
@@ -86,16 +91,24 @@ class CoverData:
             for number, boxes in by_page.items():
                 page = doc[number]
                 rects = [(pymupdf.Rect(box) * page.derotation_matrix).normalize() for box in boxes]
-                _take_away_what_touches(doc, page, rects)
-                page = _strings_apart(doc, page)
-                for rect in rects:
-                    page.add_redact_annot(rect, fill=COVER, cross_out=False)
+                black, letters = _fitted(page, rects)
+                _take_away_what_touches(doc, page, black)
+                page = _strings_apart(doc, page, letters)
+                for rect in letters:  # the letters, that say what is written…
+                    page.add_redact_annot(rect, fill=False, cross_out=False)
                 with real_heights(page):
                     page.apply_redactions(
-                        images=pymupdf.PDF_REDACT_IMAGE_PIXELS,
-                        graphics=pymupdf.PDF_REDACT_LINE_ART_REMOVE_IF_COVERED,
+                        images=pymupdf.PDF_REDACT_IMAGE_NONE,
+                        graphics=pymupdf.PDF_REDACT_LINE_ART_NONE,
                         text=pymupdf.PDF_REDACT_TEXT_REMOVE,
                     )
+                for rect in black:  # … and the pictures and drawings, and the box
+                    page.add_redact_annot(rect, fill=COVER, cross_out=False)
+                page.apply_redactions(
+                    images=pymupdf.PDF_REDACT_IMAGE_PIXELS,
+                    graphics=pymupdf.PDF_REDACT_LINE_ART_REMOVE_IF_COVERED,
+                    text=pymupdf.PDF_REDACT_TEXT_NONE,
+                )
                 _forget_how_it_was(doc, page.xref)
         except CommandError:
             raise
@@ -140,23 +153,145 @@ def _big(box: Box) -> bool:
     return abs(x1 - x0) >= MIN_SIDE and abs(y1 - y0) >= MIN_SIDE
 
 
-def _strings_apart(doc, page):
+def _fitted(page, rects) -> tuple[list, list]:
+    """The boxes as they fit the lines written there: (what goes black, where
+    letters are taken out). What is black and what is taken out are the same:
+
+    - The engine takes a letter out if the box as much as brushes the space
+      around it, so a box drawn a little too big emptied the line below
+      without covering it. A line that is only brushed is left as it is, and
+      the box ends where it begins.
+    - A letter taken out is black whole, not half of it.
+
+    Over a picture (a scan) or slanted text, the box stays as it was drawn:
+    there it is not known what the ink says."""
+    import pymupdf
+
+    pictures = [pymupdf.Rect(info["bbox"]) for info in page.get_image_info()]
+    lines = []  # (upright, where its letters begin and end across, [(from, to), …])
+    slanted = []
+    for block in page.get_text("rawdict", flags=pymupdf.TEXTFLAGS_RAWDICT & ~4)["blocks"]:
+        for line in block.get("lines", ()):
+            right, down = line["dir"]
+            straight = abs(right) > 0.999 or abs(down) > 0.999
+            for span in line["spans"]:
+                if not straight:
+                    slanted.append(pymupdf.Rect(span["bbox"]))
+                    continue
+                upright = abs(right) > 0.999
+                size = span["size"]
+                for char in span["chars"]:
+                    if not char["c"].strip():
+                        continue
+                    x, y = char["origin"]
+                    # From the baseline to the top of a capital, and to the foot of a «p».
+                    if upright:
+                        ends = (y - ABOVE * size * right, y + BELOW * size * right)
+                        along = (char["bbox"][0], char["bbox"][2])
+                    else:
+                        ends = (x + ABOVE * size * down, x - BELOW * size * down)
+                        along = (char["bbox"][1], char["bbox"][3])
+                    lines.append((upright, min(ends), max(ends), *along))
+    black, letters = [], []
+    for rect in rects:
+        whole = any(rect.intersects(other) for other in pictures + slanted)
+        fitted = None if whole else _fit(rect, lines)
+        if fitted is None:
+            black.append(rect)
+            letters.append(rect)
+        else:
+            black += fitted[0]
+            if fitted[1] is not None:
+                letters.append(fitted[1])
+    return black, letters
+
+
+def _fit(rect, lines) -> tuple[list, object] | None:
+    """One box fitted to the letters it touches; None to leave it as it is."""
+    import pymupdf
+
+    touched = []
+    for upright, top, foot, start, end in lines:
+        box = (rect.y0, rect.y1, rect.x0, rect.x1)
+        low, high, left, right = box if upright else (*box[2:], *box[:2])
+        if min(end, right) - max(start, left) <= BRUSHED_LETTER * (end - start):
+            continue
+        height = min(foot, high) - max(top, low)
+        if height <= -BELOW * (foot - top):
+            continue
+        middle = low <= (top + foot) / 2 <= high
+        within = top <= low and high <= foot  # a thin stroke over the letters
+        taken = middle or within or height >= BRUSHED_LINE * (foot - top)
+        touched.append((upright, top, foot, start, end, taken))
+    if len({one[0] for one in touched}) != 1:  # none, or some lines turned
+        return None
+    upright = touched[0][0]
+    low, high = (rect.y0, rect.y1) if upright else (rect.x0, rect.x1)
+    left, right = (rect.x0, rect.x1) if upright else (rect.y0, rect.y1)
+    middles = [(top + foot) / 2 for _u, top, foot, _s, _e, taken in touched if taken]
+    # (Without any taken, those above and below are told by the middle of the box.)
+    first = min(middles, default=(low + high) / 2)
+    last = max(middles, default=(low + high) / 2)
+    for _u, top, foot, _start, _end, taken in touched:
+        if taken:
+            low, high = min(low, top), max(high, foot)
+    for _u, top, foot, _start, _end, taken in touched:
+        if taken:
+            continue
+        middle = (top + foot) / 2
+        if middle < first:
+            low = max(low, foot)
+        elif middle > last:
+            high = min(high, top)
+    if high - low < MIN_SIDE:
+        return None
+
+    def as_rect(across, along):
+        (y0, y1), (x0, x1) = (across, along) if upright else (along, across)
+        return pymupdf.Rect(x0, y0, x1, y1)
+
+    boxes = [as_rect((low, high), (left, right))]
+    for _u, top, foot, start, end, taken in touched:
+        if taken and (start < left or end > right):  # a letter cut in two
+            boxes.append(as_rect((max(low, top), min(high, foot)), (start, end)))
+    return boxes, as_rect((first - 0.5, last + 0.5), (left, right)) if middles else None
+
+
+def _strings_apart(doc, page, rects):
     """Get the content of the page ready so that what is left stays in its
-    place when letters go (see ``pdf_content.strings_apart``)."""
-    with suppress(pdf_content.ContentError):
-        data = page.read_contents()
-        apart = pdf_content.strings_apart(data)
-        if apart != data:
-            xref = doc.get_new_xref()
-            doc.update_object(xref, "<<>>")
-            doc.update_stream(xref, apart)
-            doc.xref_set_key(page.xref, "Contents", f"{xref} 0 R")
-    for xref in {found[0] for found in page.get_xobjects()}:
+    place when letters go (see ``pdf_content.strings_apart`` and
+    ``letters_apart``)."""
+    fonts: dict[int, dict[bytes, int]] = {}  # by what draws with them: the page is 0
+    for font in page.get_fonts(full=True):
+        kind, name, encoding, drawn_in = font[2], font[4], font[5], font[6]
+        two = kind == "Type0" and str(encoding).startswith("Identity")
+        size = 2 if two else 0 if kind == "Type0" else 1
+        fonts.setdefault(drawn_in, {})[str(name).encode()] = size
+    rows = None
+    if not page.rotation:
+        to_pdf = ~page.transformation_matrix
+        boxes = [(rect * to_pdf).normalize() for rect in rects]
+        rows = [(box.y0 - ROOM, box.y1 + ROOM) for box in boxes]
+
+    def apart(data: bytes, drawn_in: int) -> bytes:
         with suppress(pdf_content.ContentError):
-            data = doc.xref_stream(xref) or b""
-            apart = pdf_content.strings_apart(data)
-            if apart != data:
-                doc.update_stream(xref, apart)
+            data = pdf_content.strings_apart(data)
+            names = fonts.get(drawn_in, {})
+            data = pdf_content.letters_apart(data, names, None if drawn_in else rows)
+        return data
+
+    data = page.read_contents()
+    changed = apart(data, 0)
+    if changed != data:
+        xref = doc.get_new_xref()
+        doc.update_object(xref, "<<>>")
+        doc.update_stream(xref, changed)
+        doc.xref_set_key(page.xref, "Contents", f"{xref} 0 R")
+    for xref in {found[0] for found in page.get_xobjects()}:
+        data = doc.xref_stream(xref) or b""
+        changed = apart(data, xref)
+        if changed != data:
+            doc.update_stream(xref, changed)
     return doc[page.number]
 
 

@@ -456,3 +456,24 @@ def saving_keeps(doc) -> bool:
     from app.core.saving import keeps_signatures
 
     return keeps_signatures(doc)
+
+
+def test_the_places_to_click_are_those_nobody_has_signed(signer, tmp_path):
+    """«Firmar aquí» on the page; on a turned one, where it is seen."""
+    from app.core.forms import sign_places
+
+    def places(path):
+        with pymupdf.open(path) as doc:
+            return sign_places(doc, 0)
+
+    source = with_signature_field(tmp_path / "contrato.pdf")
+    assert places(source) == [("Firma del trabajador", (50.0, 600.0, 250.0, 660.0))]
+    turned = with_signature_field(tmp_path / "girado.pdf", rotation=90)
+    ((_name, box),) = places(turned)
+    assert box == (182.0, 50.0, 242.0, 250.0)
+    (name, page, box) = signing.empty_signature_fields(source)[0]
+    here = Visible(page, box, field=name)
+    assert places(sign_pdf(source, tmp_path / "f.pdf", signer, here)) == []
+    # Signed elsewhere and closed: there is nothing more to sign.
+    closed = sign_pdf(source, tmp_path / "c.pdf", signer, close=True)
+    assert places(closed) == []

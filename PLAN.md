@@ -3756,6 +3756,17 @@ Lo decidido de cada una:
     lado: así «Mis datos», «Rellenar en serie» y «Guardar los datos» lo entienden
     (`forms.says_nothing`, `form_detect.printed_label`).
   - «Crear formulario»: «Una casilla para cada letra» para el DNI, el código postal o una cuenta.
+  - «Rellenar en serie»: se eligen las filas («2-5, 8», con el número que se ve en Excel), se ve
+    cada una antes de crear y los importes y las fechas salen como en la tabla (`series.Table`).
+  - Sellos: los de palabras (PAGADO, COPIA… o propios) llevan marco y color, y el sello o la firma
+    se ven bajo el ratón antes de ponerlos. La fecha va en la misma imagen que la firma a mano,
+    para que se muevan juntas (`my_signature.with_date`).
+  - Certificado: un hueco de firma vacío dice «Firmar aquí» y se firma con un clic. Tras firmar se
+    enseña la firma, en el mismo modo. En un documento cerrado por su firma, el aviso sale con el
+    primer cambio, no al guardar.
+  - Tapar datos: lo que queda negro y lo que se borra es lo mismo (`redaction._fitted`): una letra
+    cogida a medias se tapa entera y una línea que la caja solo roza (menos de un tercio de su
+    alto) se queda como estaba. Sobre una imagen o texto inclinado, la caja no se ajusta.
   - Errores resueltos (síntoma → causa → arreglo):
     - Lo escrito en un campo salía pequeño mientras se escribía → el estilo general de los cuadros
       de texto ganaba al tamaño pedido → el campo lleva su propio estilo.
@@ -3767,6 +3778,19 @@ Lo decidido de cada una:
       altura exacta → las filas se forman por lo que se solapan.
     - Un hueco de firma sin firmar salía con una bandera naranja «SIGN», también al imprimir → la
       pinta el motor, no está en el PDF → `forms.without_sign_flags` al dibujar.
+    - Tapar una línea vaciaba también la de debajo, sin taparla → el motor quita una letra si la caja
+      toca el espacio que la rodea → las letras y lo negro se quitan en dos pasos, cada uno con su
+      caja.
+    - Al tapar una sola letra, el resto de la línea se movía a su sitio, debajo de lo negro → el motor
+      olvida su ancho si no es la primera de su cadena → `pdf_content.letters_apart`.
+    - «Guardar» y Ctrl+S no hacían nada mientras se escribía → el cambio aún estaba en el cuadro →
+      cuenta desde la primera letra (`PdfView.has_draft`).
+    - Esc no dejaba de firmar → el teclado seguía en el botón → al elegir una herramienta pasa a la
+      página. Lo mismo con Ctrl+Z tras «Buscar y tapar».
+    - Intro en «Rellenar en serie» pulsaba «Cambiar…» → el botón principal se elige antes de estar en
+      la ventana → se elige después.
+    - En otros idiomas, «Firmar varios» prometía «-signed» y guardaba «-firmado» → el nombre estaba
+      fijo → `batch_signing.signed_copy_name` usa el del idioma.
 
 ## Después de la publicación y de la Fase 7
 Tareas que se harán cuando estén terminadas R.5 (publicación) y la Fase 7.

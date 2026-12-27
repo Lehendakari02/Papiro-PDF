@@ -685,6 +685,7 @@ msgstr "(hutsik)"
 msgid "({0} de {1})"
 msgstr "({0}/{1})"
 
+#: app/core/batch_signing.py
 #: app/ui/main_window.py
 msgid "-firmado"
 msgstr "-sinatua"
@@ -1563,6 +1564,10 @@ msgstr "Inprimaki bat egoitza batera igo aurretik, «Prestatu bidaltzeko» auker
 msgid "Antes, elige las páginas en las miniaturas; si no, se extrae la que estás leyendo."
 msgstr "Lehenik, aukeratu orrialdeak miniaturetan; bestela, irakurtzen ari zarena ateratzen da."
 
+#: app/ui/main_window.py
+msgid "ANULADO"
+msgstr "BALIOGABETUA"
+
 #: app/ui/help_topics.py
 msgid "anverso reverso escáner"
 msgstr "aurrealde atzealde eskaner"
@@ -1601,6 +1606,10 @@ msgstr "Babestu"
 msgid "Apoyar el proyecto"
 msgstr "Proiektua babestu"
 
+#: app/ui/main_window.py
+msgid "APROBADO"
+msgstr "ONARTUA"
+
 #: app/ui/search_panel.py
 msgid "Aproximada, para escaneados"
 msgstr "Gutxi gorabeherakoa, eskaneatuentzat"
@@ -1616,6 +1625,10 @@ msgstr "Hemen ez dago irakurtzeko testurik: orrialdeak irudiak dira (eskaneatuta
 #: app/ui/sign_dialog.py
 msgid "Aquí se firma con un archivo de certificado (.p12 o .pfx). Si tu certificado está en Firefox o en Chrome, expórtalo desde allí como copia de seguridad. Para firmar con el DNIe u otra tarjeta, instala OpenSC (el paquete «opensc») y vuelve a abrir esta ventana."
 msgstr "Hemen ziurtagiri-fitxategi batekin sinatzen da (.p12 edo .pfx). Zure ziurtagiria Firefoxen edo Chromen badago, esportatu hortik babeskopia gisa. NANearekin edo beste txartel batekin sinatzeko, instalatu OpenSC («opensc» paketea) eta ireki berriro leiho hau."
+
+#: app/ui/stamp_dialogs.py
+msgid "Aquí verás cómo queda."
+msgstr "Hemen ikusiko duzu nola geratzen den."
 
 #: app/ui/attachments_dialog.py
 #: app/ui/main_window.py
@@ -1919,6 +1932,7 @@ msgstr "Laguntza: zer dakien egiten programak eta nola"
 #: app/ui/page_marks_dialog.py
 #: app/ui/shape_tool.py
 #: app/ui/signature_dialog.py
+#: app/ui/stamp_dialogs.py
 #: app/ui/text_editor.py
 msgid "Azul"
 msgstr "Urdina"
@@ -2137,6 +2151,10 @@ msgstr "Zuri-beltza"
 #: app/ui/data_panel.py
 msgid "Borra de verdad lo marcado y deja una caja negra. Deshacer lo recupera."
 msgstr "Markatutakoa benetan ezabatzen du eta kutxa beltz bat uzten du. Desegin aukerak berreskuratzen du."
+
+#: app/ui/main_window.py
+msgid "BORRADOR"
+msgstr "ZIRRIBORROA"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -2489,10 +2507,6 @@ msgstr "Orrialde bakoitza handiagoa edo txikiagoa egiten da, deformatu gabe, eta
 #: app/ui/help_topics.py
 msgid "Cada párrafo se vuelve a escribir: si el texto nuevo es más largo, las líneas se acomodan. La letra es la del documento."
 msgstr "Paragrafo bakoitza berriz idazten da: testu berria luzeagoa bada, lerroak egokitu egiten dira. Letra dokumentukoa da."
-
-#: app/ui/series_dialog.py
-msgid "Cada sitio tiene ya su columna. Revísalo y pulsa «Crear»."
-msgstr "Leku bakoitzak bere zutabea du dagoeneko. Berrikusi eta sakatu «Sortu»."
 
 #: app/ui/organize_dialogs.py
 msgid "Cada tabla en una hoja, con sus números y fechas listos para sumar y ordenar."
@@ -3064,6 +3078,10 @@ msgstr "Paperaren kolorea: {0}"
 msgid "Color {0}"
 msgstr "{0} kolorea"
 
+#: app/ui/stamp_dialogs.py
+msgid "Color:"
+msgstr "Kolorea:"
+
 #: app/ui/series_dialog.py
 msgid "Columna de la tabla"
 msgstr "Taularen zutabea"
@@ -3305,6 +3323,10 @@ msgid "Con las &anotaciones (subrayados, notas y dibujos)"
 msgstr "&Oharrekin (azpimarrak, oharrak eta marrazkiak)"
 
 #: app/ui/help_topics.py
+msgid "Con las flechas ‹ › miras los datos de cada fila antes de crear nada. Para hacer solo algunas, escribe sus números en «Filas»: «2-10, 15»."
+msgstr "‹ › geziekin errenkada bakoitzaren datuak ikusten dituzu ezer sortu aurretik. Batzuk bakarrik egiteko, idatzi haien zenbakiak «Errenkadak» laukian: «2-10, 15»."
+
+#: app/ui/help_topics.py
 msgid "Con Mayús, al arrastrar va recto, y al tirar de una esquina no se deforma. Las flechas mueven poco a poco (con Mayús, más)."
 msgstr "Maius sakatuta, arrastatzean zuzen doa, eta izkina batetik tiratzean ez da deformatzen. Geziek pixkanaka mugitzen dute (Maius sakatuta, gehiago)."
 
@@ -3421,9 +3443,17 @@ msgstr "«Hautatu»-rekin, egin klik eremu batean mugitzeko, tiratu izkina batet
 msgid "Con «Traducir cada página al pasar», al cambiar de página se traduce la nueva."
 msgstr "«Itzuli orrialde bakoitza pasatzean» aukerarekin, orrialdez aldatzean berria itzultzen da."
 
+#: app/ui/main_window.py
+msgid "CONFIDENCIAL"
+msgstr "KONFIDENTZIALA"
+
 #: app/ui/command_palette.py
 msgid "configuración preferencias opciones idioma tema oscuro claro teclas atajos guardado tamaño letra"
 msgstr "ezarpenak hobespenak aukerak konfigurazioa hizkuntza gaia iluna argia teklak lasterbideak gordetzea tamaina letra"
+
+#: app/ui/main_window.py
+msgid "CONFORME"
+msgstr "ADOS"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -3514,6 +3544,10 @@ msgstr "Bihurtu PDF bat betetzen den inprimaki: idazteko laukiak, laukitxoak, au
 #: app/ui/main_window.py
 msgid "Convirtiendo «{0}»…"
 msgstr "«{0}» bihurtzen…"
+
+#: app/ui/main_window.py
+msgid "COPIA"
+msgstr "KOPIA"
 
 #: app/ui/command_palette.py
 msgid "copia antigua restaurar historial atrás"
@@ -4041,8 +4075,8 @@ msgid "Debajo de los pasos di cómo se hace cada uno: cuánto comprimir, qué n�
 msgstr "Urratsen azpian esan nola egiten den bakoitza: zenbat konprimatu, zer zenbaki jarri…"
 
 #: app/ui/help_topics.py
-msgid "Debajo se pone la fecha de hoy (se puede quitar en el menú de Firmar)."
-msgstr "Azpian gaurko data jartzen da (Sinatu menuan ken daiteke)."
+msgid "Debajo se pone la fecha de hoy, que se mueve con la firma (se puede quitar en el menú de Firmar)."
+msgstr "Azpian gaurko data jartzen da, eta sinadurarekin batera mugitzen da (Sinatu menuan kendu daiteke)."
 
 #: app/ui/scale_dialog.py
 msgid "Decimales"
@@ -4079,6 +4113,10 @@ msgstr "Utzi irakurtzeari (Esc)"
 #: app/ui/read_aloud.py
 msgid "Dejar de leer en voz alta"
 msgstr "Utzi ozen irakurtzeari"
+
+#: app/ui/main_window.py
+msgid "Dejar de poner sellos"
+msgstr "Zigiluak jartzeari utzi"
 
 #: app/ui/main_window.py
 msgid "Dejar de ver dos documentos"
@@ -4515,6 +4553,10 @@ msgid "Documento (recomendado)"
 msgstr "Dokumentua (gomendatua)"
 
 #: app/ui/main_window.py
+msgid "Documento cerrado por su firma: este cambio la anularía. Guárdalo en una copia, o deshazlo con Ctrl+Z."
+msgstr "Sinadurak itxitako dokumentua: aldaketa honek baliogabetu egingo luke. Gorde kopia batean, edo desegin Ctrl+Z sakatuta."
+
+#: app/ui/main_window.py
 msgid "Documento como estaba al abrirlo. Rehacer (Ctrl+Y) devuelve los cambios."
 msgstr "Dokumentua ireki zenean zegoen bezala. Berregin (Ctrl+Y) aukerak aldaketak itzultzen ditu."
 
@@ -4763,6 +4805,14 @@ msgstr "Editatu testua"
 #: app/ui/about_dialog.py
 msgid "Editor de PDF gratuito y libre. Tus documentos no salen de tu ordenador: sin cuentas, sin anuncios y sin enviar datos."
 msgstr "PDF editore doakoa eta librea. Zure dokumentuak ez dira zure ordenagailutik ateratzen: konturik gabe, iragarkirik gabe eta daturik bidali gabe."
+
+#: app/ui/series_dialog.py
+msgid "Ejemplo"
+msgstr "Adibidea"
+
+#: app/ui/series_dialog.py
+msgid "Ejemplo: fila {0} de la tabla"
+msgstr "Adibidea: taulako {0}. errenkada"
 
 #: app/ui/organize_dialogs.py
 msgid "El &texto, en un archivo de texto"
@@ -6892,12 +6942,24 @@ msgid "Fijar también las &notas, marcas, firmas y sellos ({0})"
 msgstr "Finkatu baita &oharrak, markak, sinadurak eta zigiluak ere ({0})"
 
 #: app/ui/series_dialog.py
-msgid "Fila 1"
-msgstr "1. errenkada"
+msgid "Fila anterior"
+msgstr "Aurreko errenkada"
+
+#: app/ui/series_dialog.py
+msgid "Fila siguiente"
+msgstr "Hurrengo errenkada"
 
 #: app/ui/main_window.py
 msgid "Fila {0} ({1})"
 msgstr "{0}. errenkada ({1})"
+
+#: app/ui/series_dialog.py
+msgid "Filas de la tabla"
+msgstr "Taulako errenkadak"
+
+#: app/ui/series_dialog.py
+msgid "Filas:"
+msgstr "Errenkadak:"
 
 #: app/ui/read_aloud.py
 msgid "Fin del documento."
@@ -7002,6 +7064,14 @@ msgstr "Sinatzen…"
 #: app/ui/main_window.py
 msgid "Firmar"
 msgstr "Sinatu"
+
+#: app/ui/pdf_view.py
+msgid "Firmar aquí"
+msgstr "Sinatu hemen"
+
+#: app/ui/pdf_view.py
+msgid "Firmar aquí con certificado"
+msgstr "Sinatu hemen ziurtagiriarekin"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -8371,6 +8441,10 @@ msgid "La barra espaciadora lo para y lo pone en marcha otra vez."
 msgstr "Zuriune-barrak gelditu eta berriro abiarazten du."
 
 #: app/ui/help_topics.py
+msgid "La caja se ajusta a las líneas: una letra tapada a medias se tapa entera, y una línea que la caja solo roza se queda como estaba."
+msgstr "Kutxa lerroetara egokitzen da: erdizka estalitako letra oso-osorik estaltzen da, eta kutxak ukitu besterik egiten ez duen lerroa zegoen bezala geratzen da."
+
+#: app/ui/help_topics.py
 msgid "La casilla «Con las anotaciones» decide si salen tus subrayados y notas."
 msgstr "«Oharrekin» laukiak erabakitzen du zure azpimarrak eta oharrak ateratzen diren."
 
@@ -8735,6 +8809,10 @@ msgstr "Sartu gabeko letrak PDFa irekitzen duen ordenagailutik hartzen dira: bes
 #: app/ui/help_topics.py
 msgid "Las líneas se rehacen solas, con la misma letra, tamaño y color, y lo que hay debajo baja o sube para dejar el hueco justo. Si prefieres que no se mueva, quita la marca de «Mover lo de debajo»."
 msgstr "Lerroak bakarrik berregiten dira, letra, tamaina eta kolore berekin, eta azpian dagoena jaitsi edo igo egiten da tarte egokia uzteko. Mugitzea nahi ez baduzu, kendu marka «Mugitu azpikoa» aukerari."
+
+#: app/ui/series_dialog.py
+msgid "Las marcas como {Nombre} se borran."
+msgstr "{Nombre} bezalako markak ezabatu egiten dira."
 
 #: app/ui/help_topics.py
 msgid "Las medidas y la escala se guardan en el PDF como las de otros programas de planos."
@@ -9181,9 +9259,13 @@ msgstr "Orri bakoitzak aldamenekotik errepikatzen duena, bata bestearen gainean 
 msgid "Lo que dejas sin guardar al cerrar sigue en Archivo → Recuperar cambios descartados durante este tiempo."
 msgstr "Ixtean gorde gabe uzten duzuna Fitxategia → Berreskuratu baztertutako aldaketak atalean dago denbora honetan."
 
-#: app/ui/main_window.py
-msgid "Lo que dirá el sello (por ejemplo, «Pagado» o «Copia»):"
-msgstr "Zigiluak esango duena (adibidez, «Ordainduta» edo «Kopia»):"
+#: app/ui/stamp_dialogs.py
+msgid "Lo que dirá el sello"
+msgstr "Zigiluak esango duena"
+
+#: app/ui/stamp_dialogs.py
+msgid "Lo que dirá el sello. La primera línea sale más grande:"
+msgstr "Zigiluak esango duena. Lehen lerroa handiagoa da:"
 
 #: app/ui/field_dialog.py
 msgid "Lo que el formulario guarda cuando está marcada (solo letras y números)"
@@ -9321,6 +9403,10 @@ msgstr "Izen bera duten eremuak batera betetzen dira; Desegin aukerak kentzen du
 #: app/ui/help_topics.py
 msgid "Los campos que ya tienen algo no se tocan."
 msgstr "Zerbait duten eremuak ez dira ukitzen."
+
+#: app/ui/series_dialog.py
+msgid "Los campos se quedan como están."
+msgstr "Eremuak dauden bezala geratzen dira."
 
 #: app/ui/my_data_dialog.py
 msgid "Los datos de otra persona: un familiar, un cliente…"
@@ -9488,8 +9574,8 @@ msgid "marca casilla sello empresa recibido"
 msgstr "marka lauki zigilu enpresa jasota"
 
 #: app/ui/help_topics.py
-msgid "marca casilla visto bueno cruz fecha"
-msgstr "marka lauki oniritzi gurutze data"
+msgid "marca casilla visto bueno cruz fecha pagado copia aprobado borrador urgente anulado"
+msgstr "marka laukia ontzat gurutzea data ordaindua kopia onartua zirriborroa premiazkoa baliogabetua"
 
 #: app/ui/page_marks_dialog.py
 msgid "Marca de agua"
@@ -10021,6 +10107,7 @@ msgstr "Lodia (Ctrl+B)"
 #: app/ui/color_menu.py
 #: app/ui/page_marks_dialog.py
 #: app/ui/shape_tool.py
+#: app/ui/stamp_dialogs.py
 #: app/ui/text_editor.py
 msgid "Negro"
 msgstr "Beltza"
@@ -10800,6 +10887,7 @@ msgid "Nuevo PDF en blanco"
 msgstr "PDF zuri berria"
 
 #: app/ui/main_window.py
+#: app/ui/stamp_dialogs.py
 msgid "Nuevo sello"
 msgstr "Zigilu berria"
 
@@ -11158,6 +11246,14 @@ msgstr "Outlook.com edo Hotmail, nabigatzailean"
 msgid "Oír el documento con una voz del ordenador, viendo por dónde va; empieza en lo seleccionado o en lo que se ve, y no necesita internet"
 msgstr "Entzun dokumentua ordenagailuaren ahots batekin, nondik doan ikusiz; hautatutakoan edo ikusten denean hasten da, eta ez du internetik behar"
 
+#: app/ui/main_window.py
+msgid "PAGADO"
+msgstr "ORDAINDUTA"
+
+#: app/ui/main_window.py
+msgid "Pagado, copia, aprobado…"
+msgstr "Ordaindua, kopia, onartua…"
+
 #: app/ui/library_window.py
 #: app/ui/search_panel.py
 msgid "Palabra completa"
@@ -11255,10 +11351,6 @@ msgstr "Dioena aldatzeko, egin klik bikoitza testuan."
 #: app/ui/help_topics.py
 msgid "Para cambiar un texto ya puesto, haz doble clic en él. Con un clic lo eliges: «Aspecto» le cambia el tipo de letra y el tamaño sin abrirlo."
 msgstr "Lehendik jarritako testu bat aldatzeko, egin klik bikoitza hartan. Klik bakarrarekin aukeratzen duzu: «Itxura» aukerak letra-tipoa eta tamaina aldatzen dizkio ireki gabe."
-
-#: app/ui/main_window.py
-msgid "Para comprobar la firma, ábrelo con Adobe Reader o súbelo a VALIDe (valide.redsara.es)."
-msgstr "Sinadura egiaztatzeko, ireki Adobe Readerrekin edo igo VALIDe-ra (valide.redsara.es)."
 
 #: app/ui/help_topics.py
 msgid "Para conservarlo, pulsa «Guardar…» y elige dónde. «Guardar todos…» los deja todos en una carpeta."
@@ -11793,6 +11885,10 @@ msgstr "iruzkina jarri; iruzkina gehitu; oharra gehitu; oharra jarri; iruzkindu;
 msgid "poner contraseña; quitar contraseña; que no se pueda imprimir; que no se pueda copiar; que no se pueda modificar; proteger pdf; proteger con contraseña; bloquear pdf; desbloquear pdf; desproteger pdf; quitar permisos; quitar restricciones; quitar protección; pdf protegido; no me deja imprimir; no me deja copiar"
 msgstr "pasahitza jarri; pasahitza kendu; ezin inprimatzeko moduan; ezin kopiatzeko moduan; ezin aldatzeko moduan; pdf-a babestu; pasahitzarekin babestu; pdf-a blokeatu; pdf-a desblokeatu; pdf-aren babesa kendu; baimenak kendu; murrizketak kendu; babesa kendu; pdf babestua; ez dit inprimatzen uzten; ez dit kopiatzen uzten"
 
+#: app/ui/stamp_dialogs.py
+msgid "Poner debajo la fecha del día en que se pone"
+msgstr "Azpian jarri zigilua jartzen den eguneko data"
+
 #: app/ui/everyday.py
 msgid "poner enlace; añadir enlace; insertar enlace; crear enlace; enlace a una web; enlace a una página; quitar enlace; cambiar enlace; poner un link; hipervínculo"
 msgstr "esteka jarri; esteka gehitu; esteka txertatu; esteka sortu; webgune baterako esteka; orrialde baterako esteka; esteka kendu; esteka aldatu; linka jarri; hiperesteka"
@@ -11976,6 +12072,10 @@ msgstr "Adibidez: 1-5, 8, 12-"
 #: app/ui/page_marks_dialog.py
 msgid "Por ejemplo: Contrato de alquiler"
 msgstr "Adibidez: Alokairu-kontratua"
+
+#: app/ui/stamp_dialogs.py
+msgid "Por ejemplo: REGISTRADO"
+msgstr "Adibidez: ERREGISTRATUA"
 
 #: app/ui/series_dialog.py
 msgid "Por ejemplo: «{0}»"
@@ -12386,10 +12486,6 @@ msgid "Pulsa «Exportar» y elige: las páginas como imagen (PNG o JPG), el text
 msgstr "Sakatu «Esportatu» eta aukeratu: orrialdeak irudi gisa (PNG edo JPG), testua .txt fitxategi batean, Word dokumentu bat edo PowerPoint aurkezpen bat editatzeko, edo haren taulak Excelen."
 
 #: app/ui/help_topics.py
-msgid "Pulsa «Firmar con certificado» y haz clic donde quieres el recuadro de la firma (si el documento trae un hueco de firma, haz clic dentro)."
-msgstr "Sakatu «Sinatu ziurtagiriarekin» eta egin klik sinaduraren laukia nahi duzun lekuan (dokumentuak sinadura-hutsune bat badu, egin klik barruan)."
-
-#: app/ui/help_topics.py
 msgid "Pulsa «Firmar varios documentos» y añade los documentos."
 msgstr "Sakatu «Sinatu hainbat dokumentu» eta gehitu dokumentuak."
 
@@ -12502,8 +12598,12 @@ msgid "Pulsa «Rotar»: gira las páginas elegidas en las miniaturas, o la que l
 msgstr "Sakatu «Biratu»: koadro txikietan aukeratutako orrialdeak biratzen ditu, edo irakurtzen ari zarena."
 
 #: app/ui/help_topics.py
-msgid "Pulsa «Sellos» y elige uno: ✓, ✗, ●, la fecha de hoy, «Recibido» o uno tuyo."
-msgstr "Sakatu «Zigiluak» eta aukeratu bat: ✓, ✗, ●, gaurko data, «Jasota» edo zurea den bat."
+msgid "Pulsa «Sellos» otra vez para cambiar de sello sin soltar el que llevas."
+msgstr "Sakatu berriro «Zigiluak» zigiluz aldatzeko, daramazuna utzi gabe."
+
+#: app/ui/help_topics.py
+msgid "Pulsa «Sellos» y elige uno: ✓, ✗, ●, la fecha de hoy, «Recibido», PAGADO, COPIA… o uno tuyo. Lo ves debajo del ratón antes de ponerlo."
+msgstr "Sakatu «Zigiluak» eta aukeratu bat: ✓, ✗, ●, gaurko data, «Jasota», ORDAINDUTA, KOPIA… edo zeurea. Saguaren azpian ikusten duzu jarri aurretik."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Sellos» → «Nuevo sello con imagen (sello de empresa, logotipo)…» y elige la imagen."
@@ -13567,13 +13667,22 @@ msgstr "Berrikusi IBANa: zenbakiak ez datoz bat."
 msgid "Revisa el número: la letra o el dígito de control no cuadra."
 msgstr "Berrikusi zenbakia: letra edo kontrol-digitua ez dator bat."
 
+#: app/ui/series_dialog.py
+msgid "Revisa las filas"
+msgstr "Berrikusi errenkadak"
+
 #: app/ui/help_topics.py
 msgid "Revisa qué columna va en cada campo o marca: las que se llaman igual ya vienen elegidas. Abajo eliges cómo se llama cada archivo y en qué carpeta se guardan."
 msgstr "Berrikusi zein zutabe doan eremu edo marka bakoitzean: izen bera dutenak aukeratuta datoz. Behean aukeratzen duzu fitxategi bakoitzak nola izena duen eta zein karpetatan gordetzen diren."
 
+#: app/ui/main_window.py
+msgid "REVISADO"
+msgstr "BERRIKUSIA"
+
 #: app/ui/color_menu.py
 #: app/ui/page_marks_dialog.py
 #: app/ui/shape_tool.py
+#: app/ui/stamp_dialogs.py
 #: app/ui/text_editor.py
 msgid "Rojo"
 msgstr "Gorria"
@@ -14254,6 +14363,10 @@ msgid "Si el documento no tiene campos, el programa busca solo sus huecos (líne
 msgstr "Dokumentuak eremurik ez badu, programak berez bilatzen ditu hutsuneak (idazteko lerroak, laukiak, taulak eta laukitxoak) eta eremu bat jartzen du bakoitzean, ondoan jartzen duenaren izenarekin («Izena:», «NAN:»). Berrikusi itzazu: kendu soberan daudenak Supr teklarekin."
 
 #: app/ui/help_topics.py
+msgid "Si el documento trae un hueco que dice «Firmar aquí», haz clic en él. Si no, pulsa «Firmar con certificado» y haz clic donde quieres el recuadro de la firma."
+msgstr "Dokumentuak «Sinatu hemen» dioen lekua badu, egin klik bertan. Bestela, sakatu «Sinatu ziurtagiriarekin» eta egin klik sinaduraren laukia nahi duzun tokian."
+
+#: app/ui/help_topics.py
 msgid "Si el documento usa una fuente que no lleva dentro y este ordenador no tiene, la copia se crea igual pero no es PDF/A, y te dice qué fuente falta."
 msgstr "Dokumentuak barruan ez daraman eta ordenagailu honek ez duen letra-tipo bat erabiltzen badu, kopia berdin sortzen da baina ez da PDF/A, eta zein letra-tipo falta den esaten dizu."
 
@@ -14602,6 +14715,10 @@ msgstr "Sistema: {0}"
 #: app/ui/batch_sign_dialog.py
 msgid "Sitio:"
 msgstr "Lekua:"
+
+#: app/ui/series_dialog.py
+msgid "Sitios sin columna: {0}."
+msgstr "Zutaberik gabeko lekuak: {0}."
 
 #: app/ui/about_dialog.py
 msgid "Software libre bajo licencia AGPL-3.0. Código fuente: {0}"
@@ -15326,6 +15443,10 @@ msgstr "Letra-tipoa"
 msgid "Todas"
 msgstr "Guztiak"
 
+#: app/ui/series_dialog.py
+msgid "todas"
+msgstr "guztiak"
+
 #: app/ui/organize_dialogs.py
 msgid "Todas ({0})"
 msgstr "Guztiak ({0})"
@@ -15407,6 +15528,10 @@ msgstr "Eremu guztiak batera geratzen dira zuriz. Oker bazabiltza, Desegin auker
 #: app/ui/help_topics.py
 msgid "Todos los documentos de una carpeta: buscar en todos a la vez y cuánto llevas de cada uno"
 msgstr "Karpeta bateko dokumentu guztiak: guztietan batera bilatu eta bakoitzean zenbat aurreratu duzun"
+
+#: app/ui/series_dialog.py
+msgid "Todos los sitios tienen su columna."
+msgstr "Leku guztiek dute beren zutabea."
 
 #: app/ui/help_topics.py
 msgid "Totales e importes que se calculan solos"
@@ -15858,6 +15983,10 @@ msgstr "Batu dokumentuak"
 msgid "Unir {0} documentos"
 msgstr "Batu {0} dokumentu"
 
+#: app/ui/main_window.py
+msgid "URGENTE"
+msgstr "PREMIAZKOA"
+
 #: app/ui/help_topics.py
 msgid "Usa el corrector de Windows, el mismo de Word, sin internet."
 msgstr "Windows-en zuzentzailea erabiltzen du, Word-ena bera, internetik gabe."
@@ -15919,6 +16048,10 @@ msgstr "hustu garbitu ezabatu kendu berrabiarazi berrezarri eremuak datuak formu
 #: app/ui/help_topics.py
 msgid "vacías escaneo"
 msgstr "hutsak eskaneatzea"
+
+#: app/ui/series_dialog.py
+msgid "Vacío, todas. Para hacer solo algunas, su número en Excel: «2», «2-10» o «2-10, 15». La fila 1 son los nombres de las columnas."
+msgstr "Hutsik, guztiak. Batzuk bakarrik egiteko, haien zenbakia Excelen: «2», «2-10» edo «2-10, 15». 1. errenkadan zutabeen izenak daude."
 
 #: app/ui/search_panel.py
 msgid "Vacío: se quita lo que encuentra"
@@ -16098,6 +16231,14 @@ msgstr "Ikusi orrialdeak binaka, liburu ireki bat bezala (ez du fitxategia aldat
 msgid "Ver los apartados del documento y saltar a ellos"
 msgstr "Ikusi dokumentuaren atalak eta haietara jauzi egin"
 
+#: app/ui/series_dialog.py
+msgid "Ver los datos de la fila anterior"
+msgstr "Ikusi aurreko errenkadaren datuak"
+
+#: app/ui/series_dialog.py
+msgid "Ver los datos de la fila siguiente"
+msgstr "Ikusi hurrengo errenkadaren datuak"
+
 #: app/ui/everyday.py
 msgid "ver mis notas; ver subrayados; lista de comentarios; ver comentarios"
 msgstr "nire oharrak ikusi; azpimarratuak ikusi; iruzkinen zerrenda; iruzkinak ikusi"
@@ -16193,6 +16334,7 @@ msgstr "Ikusi, ireki eta gorde PDFaren barruan doazen fitxategiak, edo erantsi b
 
 #: app/ui/color_menu.py
 #: app/ui/shape_tool.py
+#: app/ui/stamp_dialogs.py
 #: app/ui/text_editor.py
 msgid "Verde"
 msgstr "Berdea"
@@ -16830,10 +16972,6 @@ msgstr "{0} dokumentuan edo leihoetan mugitzeko da: aukeratu beste bat."
 msgid "{0} sitios cambiados."
 msgstr "{0} leku aldatu dira."
 
-#: app/ui/series_dialog.py
-msgid "{0} sitios no tienen una columna con su nombre: elígela tú. Los que dejes así no se tocan."
-msgstr "{0} lekuk ez dute beren izena duen zutaberik: aukeratu zuk. Horrela uzten dituzunak ez dira ukitzen."
-
 #: app/ui/data_panel.py
 msgid "{0} sitios · pág. {1}"
 msgstr "{0} leku · {1}. or."
@@ -16930,6 +17068,10 @@ msgstr "«Zeuden bezala» aukerak dokumentua irekitzean ikusten denera itzultzen
 msgid "«Comparar» te enseña qué ha cambiado entre dos versiones de un documento."
 msgstr "«Konparatu» aukerak dokumentu baten bi bertsioen artean zer aldatu den erakusten dizu."
 
+#: app/ui/main_window.py
+msgid "«Comprobar firmas» te dice si todo está bien. Para comprobarla también fuera, ábrelo con Adobe Reader o súbelo a VALIDe (valide.redsara.es)."
+msgstr "«Egiaztatu sinadurak» aukerak esaten dizu dena ondo dagoen. Kanpoan ere egiaztatzeko, ireki Adobe Reader-ekin edo igo VALIDera (valide.redsara.es)."
+
 #: app/ui/help_topics.py
 msgid "«Cuáles» imprime solo las impares o solo las pares: para las dos caras a mano, primero las impares, da la vuelta al papel y luego las pares."
 msgstr "«Horietako zeintzuk» aukerak bakoitiak edo bikoitiak bakarrik inprimatzen ditu: bi aldeak eskuz egiteko, lehenik bakoitiak, eman buelta paperari eta gero bikoitiak."
@@ -16999,8 +17141,8 @@ msgid "«Nuevo sello con imagen…» guarda el sello de tinta o el logotipo de t
 msgstr "«Zigilu berria irudiarekin…» aukerak zure enpresaren tinta-zigilua edo logotipoa gordetzen du."
 
 #: app/ui/help_topics.py
-msgid "«Nuevo sello…» guarda un sello con tus palabras. «Tamaño» elige lo grande que sale."
-msgstr "«Zigilu berria…» aukerak zure hitzekin zigilu bat gordetzen du. «Tamaina» aukerak zein handia ateratzen den aukeratzen du."
+msgid "«Nuevo sello…» guarda un sello con tus palabras, en rojo, azul, verde o negro, y con la fecha debajo si quieres. «Tamaño» elige lo grande que sale."
+msgstr "«Zigilu berria…» aukerak zure hitzekin gordetzen du zigilua, gorriz, urdinez, berdez edo beltzez, eta nahi baduzu data azpian duela. «Tamaina» aukerak zein handia den hautatzen du."
 
 #: app/ui/help_topics.py
 msgid "«Ocultar anotaciones» solo cambia lo que ves: lo que guardas sigue llevándolas. Para pasar el documento limpio, usa esta función."

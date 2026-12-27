@@ -51,6 +51,9 @@ class DocumentPage(QWidget):
         self.mode = Mode.READ  # the work mode this document is used in
         self.last_seen = time.monotonic()  # when it was last on screen (sleeping tabs)
         self.has_layers = False  # said when it was opened
+        # A signature allows no change after it («Firmar y cerrar»): said when
+        # it was opened, and with the first change, before working in vain.
+        self.closed_by_signature = False
         self.view = PdfView()
         self.search_panel = SearchPanel(self.view)
         self.search_panel.setMinimumWidth(SEARCH_PANEL_WIDTH)
