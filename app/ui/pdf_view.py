@@ -70,6 +70,7 @@ from app.core import (
     form_design,
     link_orders,
     margins,
+    measures,
     notes,
     outline_orders,
     page_images,
@@ -136,6 +137,7 @@ from app.ui import picture_input, theme
 from app.ui.conversation_panel import ConversationPanel
 from app.ui.field_editor import FieldEditor
 from app.ui.form_designer import FormDesigner
+from app.ui.measure_tool import MEASURE_TOOL, MeasureTool
 from app.ui.note_panel import NotePanel
 from app.ui.page_reader import PageReader
 from app.ui.paragraph_editor import ParagraphEditor
@@ -235,6 +237,7 @@ TOOLS = (
     CALLOUT,
     DRAW,
     SHAPE_TOOL,
+    MEASURE_TOOL,
     ERASER,
     STAMP_TOOL,
     SIGN_TOOL,
@@ -387,6 +390,9 @@ def _sketch_of(order, page_width: float) -> tuple | None:
             (),
             (order.fill, order.dashed),
         )
+    if isinstance(order, measures.AddMeasure):  # painted whole, with its number
+        points = [list(order.points)]
+        return (order.page, order.kind, points, order.color, order.width, 1.0, (), order)
     if isinstance(order, notes.AddTextBox) and order.tip is not None:
         box = arrange.bounds(order, page_width)
         return (
@@ -524,6 +530,8 @@ class PdfView(QAbstractScrollArea):
     _images_ready = Signal(int, object)
     _paragraphs_ready = Signal(int, object)
     _shapes_ready = Signal(int, object)
+    _lines_ready = Signal(int, object)
+    _scales_ready = Signal(int, object)
     _fonts_ready = Signal(object)
     _picture_ready = Signal(int, object)
     # A picture of the document asked for with the right button: whether to
@@ -669,6 +677,8 @@ class PdfView(QAbstractScrollArea):
             on_page_copy=self._copy_ready.emit,
             on_page_images=self._images_ready.emit,
             on_page_shapes=self._shapes_ready.emit,
+            on_plan_lines=self._lines_ready.emit,
+            on_scales=self._scales_ready.emit,
             on_form_design=self._design_ready.emit,
             on_page_paragraphs=self._paragraphs_ready.emit,
             on_font_families=self._fonts_ready.emit,
@@ -692,6 +702,9 @@ class PdfView(QAbstractScrollArea):
         self._paragraphs_ready.connect(self.paragraph_tool.came)
         self.shape_tool = ShapeTool(self)
         self.path_tool = PathTool(self)  # shapes drawn corner by corner
+        self.measure_tool = MeasureTool(self)  # what is measured on a plan
+        self._lines_ready.connect(self.measure_tool.lines_came)
+        self._scales_ready.connect(self.measure_tool.scales_came)
         self._callout: tuple | None = None  # of the one written: tip, colour, thickness
         self._shapes_ready.connect(self.shape_tool.came)
         self._fonts_ready.connect(self.paragraph_tool.fonts_came)
@@ -922,7 +935,9 @@ class PdfView(QAbstractScrollArea):
         if kind != TEXT_BOX:
             self.text_to_put = ""  # a datum waiting for its place is let go too
         if kind != self._markup_tool:
-            self.path_tool.finish()  # what was half drawn is put, not lost
+            self.settle_path()  # what was half drawn is put, not lost
+            if self._markup_tool == MEASURE_TOOL:
+                self.measure_tool.stop()
             if self._markup_tool == FORM_TOOL:
                 self.form_designer.stop()
             elif self._markup_tool == PARAGRAPH_TOOL:
@@ -1106,6 +1121,8 @@ class PdfView(QAbstractScrollArea):
             self.form_designer.forget()  # the fields are read again
         self.paragraph_tool.changed()
         self.shape_tool.changed()
+        if not _only_annotations(order):
+            self.measure_tool.content_changed()
         # The pictures of those pages are old: they stay on screen until the
         # new ones arrive, so nothing blinks.
         self._mark_stale(page for page in pages if 0 <= page < self.page_count)
@@ -1174,6 +1191,7 @@ class PdfView(QAbstractScrollArea):
         the page being read is gone.
         """
         self.path_tool.cancel()
+        self.measure_tool.forget()  # the pages have other numbers
         old_sizes = self._sizes
         self._sizes = list(sizes)
         place = self._place()
@@ -1360,6 +1378,7 @@ class PdfView(QAbstractScrollArea):
         self.paragraph_tool.close()
         self.shape_tool.close()
         self.path_tool.cancel()
+        self.measure_tool.forget()
         was_modified = self.modified
         if not self._annotations_shown:  # the next document opens with everything in sight
             self._annotations_shown = True
@@ -2703,6 +2722,8 @@ class PdfView(QAbstractScrollArea):
                 look = (False, True)  # a dashed frame round what is copied
             waiting.append((self._sketch[0], kind, strokes, color, width, opacity, pressed, look))
         half_drawn = self.path_tool.shown_points()
+        if self.path_tool.kind in drawing.MEASURES:
+            half_drawn = []  # (painted apart, with its number)
         if len(half_drawn) > 1:
             waiting.append(
                 (
@@ -2730,6 +2751,9 @@ class PdfView(QAbstractScrollArea):
         painter.setBrush(Qt.BrushStyle.NoBrush)
         try:
             for _page, kind, strokes, color, width, opacity, pressures, look in waiting:
+                if kind in drawing.MEASURES:
+                    self.measure_tool.paint(painter, look, target, zoom)
+                    continue
                 tone = QColor.fromRgbF(*color)
                 tone.setAlphaF(max(0.05, min(1.0, opacity)))
                 if len(pressures) == len(strokes) and all(
@@ -2768,7 +2792,9 @@ class PdfView(QAbstractScrollArea):
         finally:
             # Whatever happens above, the painter is left as it was found.
             painter.restore()
+        self.measure_tool.paint_half_drawn(painter, page, target, zoom)
         self.path_tool.paint_corners(painter, page, target, zoom)
+        self.measure_tool.paint_aim(painter, page, target, zoom)
         self._paint_frame(painter, page, target, zoom)
 
     def _callout_being_placed(self, width: float) -> list:
@@ -4201,7 +4227,7 @@ class PdfView(QAbstractScrollArea):
         its way: on a very heavy page the helper may take a while to answer
         (``unsaved`` counts the ones that are still on their way after that).
         """
-        self.path_tool.finish()  # a shape half drawn is put as it is
+        self.settle_path()  # a shape half drawn is put as it is
         if self.field_editor is not None:
             # A box of a form being written in: what it has is a change now.
             self.field_editor.finish(0)
@@ -4499,6 +4525,10 @@ class PdfView(QAbstractScrollArea):
         """What is known to be drawn or marked on a page (asked for if not yet)."""
         self._want_notes(page)
         return list(self._drawings.get(page, ()))
+
+    def measures_seen(self) -> bool:
+        """Whether something is measured in the pages read until now."""
+        return any(one.measure for drawings in self._drawings.values() for one in drawings)
 
     def _extend_sketch(self, position: QPoint, modifiers=Qt.KeyboardModifier.NoModifier) -> None:
         page, tool, points = self._sketch
@@ -4849,11 +4879,50 @@ class PdfView(QAbstractScrollArea):
         """The shape the tool in hand draws corner by corner, or ""."""
         if self._markup_tool == SHAPE_TOOL and self.shape_kind in drawing.PATH_SHAPES:
             return self.shape_kind
+        if self._markup_tool == MEASURE_TOOL:
+            return self.measure_tool.kind_now
         return ""
 
-    def path_is_whole(self, _kind: str, _corners: int) -> bool:
+    def path_is_whole(self, kind: str, corners: int) -> bool:
         """Whether a shape with so many corners cannot have more."""
-        return False
+        return kind == drawing.DISTANCE and corners >= 2
+
+    def settle_path(self) -> None:
+        """What is half drawn is put as it is, or dropped if it would need to
+        ask something first (a measure with no scale yet)."""
+        measuring = self.path_tool.kind in drawing.MEASURES
+        if measuring and not self.measure_tool.can_finish():
+            self.path_tool.cancel()
+        else:
+            self.path_tool.finish()
+
+    def item_to_pick(self, position: QPoint):
+        """What a click picks, instead of starting to draw there. Measuring,
+        only the number of a measure: a new one may start on the line, or
+        inside the area, of another."""
+        if self._markup_tool == MEASURE_TOOL:
+            return self.measure_tool.number_under(position)
+        return self.item_under(position, marks=False)
+
+    # What the tools that live in their own file need of a page.
+
+    def page_size_of(self, page: int) -> tuple[float, float]:
+        return self._page_size(page)
+
+    def point_under(self, position: QPoint) -> tuple[int, float, float] | None:
+        """The page and the point of it under a place of the window."""
+        return self._point_on_page(position)
+
+    def drawn_on(self, page: int) -> list[PageDrawing]:
+        """What is known now to be drawn on a page, if it is seen."""
+        return self._drawings.get(page, []) if self._annotations_shown else []
+
+    def read_page_again(self, page: int) -> None:
+        self._want_notes(page, again=True)
+
+    def do(self, order) -> bool:
+        """Carry an order out."""
+        return self._do(order)
 
     def zoom_of_points(self) -> float:
         """Screen units each point of the page takes now."""
@@ -4862,7 +4931,7 @@ class PdfView(QAbstractScrollArea):
     def choose_shape(self, kind: str) -> None:
         """What the shapes tool draws from now on."""
         if kind != self.shape_kind:
-            self.path_tool.finish()  # the one half drawn is put as it is
+            self.settle_path()  # the one half drawn is put as it is
             self.shape_kind = kind
 
     def draw_path(self, kind: str, page: int, points) -> bool:
@@ -4870,6 +4939,8 @@ class PdfView(QAbstractScrollArea):
         corners. False if they are too few or too near."""
         if not 0 <= page < self.page_count:
             return False
+        if kind in drawing.MEASURES:
+            return self.measure_tool.put(kind, page, points)
         order = drawing.new_path(
             kind,
             page,
@@ -5272,6 +5343,10 @@ class PdfView(QAbstractScrollArea):
             grab["moved"] = True
             self.picked_bar.hide()  # back once it is let go
         size = self._page_size(item.page)
+        if grab["handle"] is not None and item.kind in drawing.MEASURES:
+            # The corners of a measure go to the lines of the plan too.
+            stuck = self.measure_tool.snapped(item.page, (x, y), item.name)
+            x, y = stuck[0] if stuck is not None else (x, y)
         if grab["handle"] is None:
             change = arrange.moved(grab["order"], x - from_x, y - from_y, size)
         elif grab["handle"] >= NEW_CORNER:
@@ -5314,6 +5389,9 @@ class PdfView(QAbstractScrollArea):
         change = arrange.recolored(self._order_of(item), color)
         if change is None or not self._do(change):
             return False
+        if item.kind in drawing.MEASURES:  # the next ones, like this
+            self.measure_tool.color = change.new.color
+            self.measure_tool.changed.emit()
         self._place_picked_bar()
         return True
 
@@ -5329,7 +5407,11 @@ class PdfView(QAbstractScrollArea):
         page = item.page
         zoom = self._render_zoom()
         x0, y0, x1, y1 = arrange.bounds(order, self._sizes[page].width)
-        corners = [self._shown_point(page, p) for p in ((x0, y0), (x1, y1))]
+        label = (
+            order.label(self._page_size(page)) if isinstance(order, measures.AddMeasure) else None
+        )
+        numbers = label.corners() if label is not None else []  # not over what it measures
+        corners = [self._shown_point(page, p) for p in ((x0, y0), (x1, y1), *numbers)]
         left = self._page_left(page) + min(c[0] for c in corners) * zoom
         top = self._tops[page] - self._scroll_y() + min(c[1] for c in corners) * zoom
         bottom = self._tops[page] - self._scroll_y() + max(c[1] for c in corners) * zoom
@@ -5661,6 +5743,13 @@ class PdfView(QAbstractScrollArea):
             handle = self._handle_under(position)
             item = self.picked_item()
             if item is not None and (handle is not None or self.item_under(position) == item):
+                self._start_grab(item, handle, position)
+                return
+            self.pick(None)
+        if self._markup_tool == MEASURE_TOOL and self._picked is not None:
+            # The one picked (by its number) is adjusted by its corners.
+            handle, item = self._handle_under(position), self.picked_item()
+            if item is not None and (handle is not None or self.item_to_pick(position) == item):
                 self._start_grab(item, handle, position)
                 return
             self.pick(None)
@@ -6100,7 +6189,7 @@ class PdfView(QAbstractScrollArea):
     def mouseDoubleClickEvent(self, event) -> None:  # noqa: N802
         if event.button() == Qt.MouseButton.LeftButton:
             self._double_press(event.position().toPoint(), event.modifiers())
-        elif self._markup_tool in (DRAW, SHAPE_TOOL, ERASER):
+        elif self._markup_tool in (DRAW, SHAPE_TOOL, MEASURE_TOOL, ERASER):
             self.mousePressEvent(event)
 
     def _second_tap(self, position: QPoint) -> bool:
@@ -6128,7 +6217,13 @@ class PdfView(QAbstractScrollArea):
         if self.path_tool.active and self.path_tool.enough():
             self.path_tool.finish()  # the last corner was put by the first click
             return
-        if self._markup_tool in (DRAW, SHAPE_TOOL, ERASER):
+        if self._markup_tool == MEASURE_TOOL and not self.path_tool.active:
+            measured = self.measure_tool.number_under(position)
+            if measured is not None:
+                self._grab = None
+                self.measure_tool.title_wanted.emit(measured)
+                return
+        if self._markup_tool in (DRAW, SHAPE_TOOL, MEASURE_TOOL, ERASER):
             self._press(position, modifiers)  # a quick second stroke, not a double click
             return
         if not self._markup_tool and self.field_under(position) is not None:
@@ -6144,6 +6239,10 @@ class PdfView(QAbstractScrollArea):
             self.open_note(note, position)  # a double click on a text opens it
             return
         item = self.item_under(position) if note is None and not self._markup_tool else None
+        if item is not None and item.kind in drawing.MEASURES:
+            self._grab = None
+            self.measure_tool.title_wanted.emit(item)  # to say what it is
+            return
         if item is not None and self._comment_of(item):
             self._grab = None
             self.open_conversation(item, position)  # the comment of a mark
@@ -6199,8 +6298,15 @@ class PdfView(QAbstractScrollArea):
             shape = Qt.CursorShape.CrossCursor if on_page else Qt.CursorShape.ArrowCursor
             self.viewport().setCursor(shape)
             return
-        if self._markup_tool in (DRAW, SHAPE_TOOL, ERASER, REDACT_TOOL, SNAPSHOT_TOOL):
-            shaping = self._markup_tool == SHAPE_TOOL and not self.path_tool.active
+        if self._markup_tool in (
+            DRAW,
+            SHAPE_TOOL,
+            MEASURE_TOOL,
+            ERASER,
+            REDACT_TOOL,
+            SNAPSHOT_TOOL,
+        ):
+            shaping = self._markup_tool in (SHAPE_TOOL, MEASURE_TOOL) and not self.path_tool.active
             handle = self._handle_under(position) if shaping else None
             if handle is not None:
                 self.viewport().setCursor(self._handle_cursor(handle))
@@ -6327,7 +6433,21 @@ class PdfView(QAbstractScrollArea):
                 name = self.tr("Quitar la flecha y el recuadro")
             menu.addAction(name).triggered.connect(lambda _checked=False: self._do(change))
             return
-        if not isinstance(order, drawing.AddPath):
+        if isinstance(order, measures.AddMeasure):
+            menu.addAction(self.tr("Ponerle nombre…")).triggered.connect(
+                lambda _checked=False: self.measure_tool.title_wanted.emit(item)
+            )
+            for name, times in (
+                (self.tr("Número más grande"), 1.25),
+                (self.tr("Número más pequeño"), 0.8),
+            ):
+                sized = arrange.with_number_sized(order, times)
+                bigger = menu.addAction(name)
+                bigger.setEnabled(sized is not None)
+                bigger.triggered.connect(
+                    lambda _checked=False, c=sized, t=times: self.measure_tool.resize(c, t)
+                )
+        elif not isinstance(order, drawing.AddPath):
             return
         side = arrange.side_near(order, (x, y), (PICK_REACH + 4) / self._zoom + order.width)
         corner = arrange.corner_near(order, (x, y), HANDLE_REACH / self._zoom)
@@ -6440,6 +6560,8 @@ class PdfView(QAbstractScrollArea):
                     if item.kind == drawing.PICTURE
                     else self.tr("Borrar la anotación")
                     if item.kind == OTHER
+                    else self.tr("Borrar la medida")
+                    if item.kind in drawing.MEASURES
                     else self.tr("Borrar la forma")
                 )
                 menu.addAction(name).triggered.connect(lambda _checked=False: self.remove_picked())
@@ -6657,6 +6779,28 @@ def _breaks_signatures(order) -> bool:
             form_design.RemoveField,
             form_design.MoveField,
             form_design.EditField,
+        ),
+    )
+
+
+def _only_annotations(order) -> bool:
+    """Whether an order leaves what the pages themselves draw as it was."""
+    if isinstance(order, Together):
+        return all(_only_annotations(one) for one in order.orders)
+    return isinstance(
+        order,
+        (
+            notes.Replace,
+            notes.Remove,
+            notes.AddNote,
+            notes.AddTextBox,
+            AddMarkup,
+            drawing.AddInk,
+            drawing.AddShape,
+            drawing.AddPath,
+            pictures.AddPicture,
+            measures.AddMeasure,
+            measures.SetScale,
         ),
     )
 

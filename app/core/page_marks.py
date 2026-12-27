@@ -373,7 +373,11 @@ def _to_pdf(doc, page):
             min(max(box[1], box[3]), max(media[1], media[3])),
         ]
     x0, y1 = min(box[0], box[2]), max(box[1], box[3])
-    return page.derotation_matrix * pymupdf.Matrix(1, 0, 0, -1, x0, y1)
+    # Where a unit of the PDF is worth several points, it is shown that big.
+    kind, value = doc.xref_get_key(page.xref, "UserUnit")
+    unit = float(value) if kind in ("int", "float") and float(value) > 0 else 1.0
+    small = 1 / unit
+    return page.derotation_matrix * pymupdf.Matrix(small, 0, 0, -small, x0, y1)
 
 
 def page_content(page_width: float, page_height: float, marks: PageMarks, number: int) -> str:

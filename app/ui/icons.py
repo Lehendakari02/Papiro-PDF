@@ -179,6 +179,9 @@ ICONS: dict[str, str] = {
     "shapes": (
         '<rect x="3.5" y="10.5" width="10" height="10" rx="1.5"/><circle cx="15.5" cy="8.5" r="5"/>'
     ),
+    "measure": (
+        '<path d="M3 16.5L16.5 3l4.5 4.5L7.5 21z"/><path d="M7 12.5l2 2M10 9.5l3 3M13 6.5l2 2"/>'
+    ),
     "eraser": (
         '<path d="M8.5 20L4 15.5a1.5 1.5 0 0 1 0-2.1l9-9a1.5 1.5 0 0 1 2.1 0l5 5a1.5 '
         '1.5 0 0 1 0 2.1L12.5 20z"/><path d="M9 9l6.5 6.5M8.5 20H20"/>'

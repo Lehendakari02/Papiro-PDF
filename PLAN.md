@@ -3441,7 +3441,7 @@ en voz alta, medir y pasar a PowerPoint estaban descartados: los aprobó el 27/1
 | V.2 | «Editar texto»: viñetas, números automáticos y sangrías | Convierto tres párrafos en una lista numerada y la quito |✅ en main; falta probarlo en el ordenador de Julen |
 | V.3 | Pasar a PowerPoint | Un PDF de diapositivas sale en PowerPoint con sus textos editables y sus imágenes |✅ en main; falta probarlo en el ordenador de Julen |
 | V.4 | Leer en voz alta, con las voces del ordenador y sin internet | Pulso «Leer en voz alta», oigo la página y veo por dónde va |✅ en main; falta oírlo en el ordenador de Julen |
-| V.5 | Medir distancias, perímetros y superficies, con la escala del plano | Pongo la escala con una medida conocida y una pared sale en metros | ⬜ |
+| V.5 | Medir distancias, perímetros y superficies, con la escala del plano | Pongo la escala con una medida conocida y una pared sale en metros | ✅ en main; falta probarlo en el ordenador de Julen |
 | V.6 | Buscar y tapar por tipo de dato: DNI/NIE, teléfonos, correos, cuentas y tarjetas | Un clic encuentra todos los DNI de un documento, los reviso y los tapo |✅ en main; falta probarlo en el ordenador de Julen |
 | V.7 | Dividir por tamaño máximo | Un PDF de 40 MB sale en partes de menos de 10 MB | ✅ en main; falta probarlo en el ordenador de Julen |
 | V.8 | Capas: verlas, ocultarlas e imprimir lo que se ve | En un plano apago la capa de electricidad | ⬜ |
@@ -3525,10 +3525,30 @@ Lo decidido de cada una:
   aviso «No hay por dónde oír la voz». En GitHub se comprobó con voces de verdad que las tres
   dicen las palabras y su sitio (en Windows, hablando a la memoria). Las voces «naturales» del
   Narrador de Windows 11 no se dejan usar desde otros programas.
-- **V.5**: distancia, perímetro y superficie. La escala se pone midiendo algo conocido o
+- **V.5** (hecha): distancia, perímetro y superficie. La escala se pone midiendo algo conocido o
   escribiéndola (1:50), y se guarda en el PDF como manda el estándar (`/Measure` en la
   anotación y `/VP` en la página), para que otros programas la entiendan. Cada medida se puede
   mover, cambiar por sus puntos y volver a editar, y hay una lista con el total.
+  - «Medir» está en el menú de «Formas» y en «Más». Abre la pestaña «Medidas» del panel, que solo
+    sale al medir o si el documento ya tiene medidas. Con cuatro pestañas, el panel las pone en
+    dos filas cuando los nombres no caben.
+  - La primera medida de una página sin escala abre la ventana de la escala y después se pone.
+    Una escala nueva vuelve a calcular las medidas ya puestas (se puede quitar), y Deshacer lo
+    devuelve todo de una vez.
+  - El puntero va a los finales de las líneas del plano, a sus cruces y a las líneas
+    (`core/plan_lines`, que las lee una vez por página en el proceso que tiene el documento).
+    Sin eso, medir a ojo falla varios centímetros.
+  - La medida recién hecha no queda elegida: así la siguiente puede empezar en la misma esquina.
+    Se elige por su número, o por cualquier parte cuando «Medir» está soltado.
+  - Cambiar el tamaño de las páginas cambia la escala con ellas, y copiar o extraer páginas se la
+    lleva. Las medidas de otros programas se enseñan y se suman, pero no se les cambia el nombre.
+  - Comprobado con los motores de MuPDF, Poppler y PDFium: el número y las líneas salen iguales,
+    también en páginas giradas y recortadas.
+  - Errores resueltos: `1:1.000` se leía como 1:1 → el punto se tomaba por decimal → en una
+    escala, tres cifras detrás son miles. En páginas con `/UserUnit` todo caía fuera de su sitio
+    → `page_marks._to_pdf` no la contaba → ya la cuenta.
+  - Sin resolver: una página con `/UserUnit` que además está girada coloca mal cualquier
+    anotación, también en PyMuPDF solo. Es muy raro y se deja así.
 - **V.6** (hecho): «Buscar y tapar datos», en la flecha de «Tapar datos» y en el menú Editar.
   Abre un panel a la derecha, como el de buscar (`ui/data_panel.py`), que busca solo; en la
   página se ve marcado lo que se va a tapar. Encuentra DNI y NIE, teléfonos (también de otros

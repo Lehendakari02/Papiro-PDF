@@ -29,6 +29,8 @@ from app.core.outline import OutlineEntry
 from app.core.render_service import RenderedPage
 from app.ui import icons
 from app.ui.annotation_panel import AnnotationPanel
+from app.ui.measure_panel import MeasurePanel
+from app.ui.measure_tool import MEASURE_TOOL
 from app.ui.pdf_view import PdfView
 
 THUMBNAIL_WIDTH = 132  # the box every small picture fits in
@@ -44,6 +46,7 @@ class Tab(Enum):
     THUMBNAILS = "miniaturas"
     OUTLINE = "indice"
     ANNOTATIONS = "anotaciones"
+    MEASURES = "medidas"
 
     @classmethod
     def from_setting(cls, value: object) -> "Tab | None":
@@ -729,6 +732,7 @@ class SidePanel(QWidget):
         self.thumbnails = ThumbnailList(view)
         self.outline = OutlineTree(view)
         self.annotations = AnnotationPanel(view)
+        self.measures = MeasurePanel(view)
         self.no_outline = QLabel(
             self.tr(
                 "Este documento no trae índice.\n\n"
@@ -743,12 +747,14 @@ class SidePanel(QWidget):
 
         self.tab_buttons: dict[Tab, QToolButton] = {}
         group = QButtonGroup(self)
-        header = QHBoxLayout()
-        header.setSpacing(4)
+        self._tab_rows = (QHBoxLayout(), QHBoxLayout())
+        for row in self._tab_rows:
+            row.setSpacing(4)
         names = {
             Tab.THUMBNAILS: self.tr("Miniaturas"),
             Tab.OUTLINE: self.tr("Índice"),
             Tab.ANNOTATIONS: self.tr("Anotaciones"),
+            Tab.MEASURES: self.tr("Medidas"),
         }
         for tab, name in names.items():
             button = QToolButton()
@@ -759,9 +765,11 @@ class SidePanel(QWidget):
             button.clicked.connect(lambda _checked=False, t=tab: self.set_tab(t))
             button.setMinimumWidth(button.sizeHint().width())  # never cut short
             group.addButton(button)
-            header.addWidget(button)
+            self._tab_rows[0].addWidget(button)
             self.tab_buttons[tab] = button
-        header.addStretch(1)
+        self._tab_rows[0].addStretch(1)
+        self._tab_rows[1].addStretch(1)
+        self._two_rows = False
         self.close_button = QToolButton()
         self.close_button.setObjectName("iconButton")
         self.close_button.setIcon(icons.icon("close", icons.MUTED))
@@ -769,18 +777,23 @@ class SidePanel(QWidget):
         self.close_button.setAccessibleName(self.tr("Cerrar"))
         self.close_button.setToolTip(self.tr("Cerrar el panel (F4)"))
         self.close_button.clicked.connect(self.closed)
-        header.addWidget(self.close_button)
+        self._tab_rows[0].addWidget(self.close_button)
 
         self.stack = QStackedWidget()
         self.stack.addWidget(self.thumbnails)
         self.stack.addWidget(self.outline)
         self.stack.addWidget(self.no_outline)
         self.stack.addWidget(self.annotations)
+        self.stack.addWidget(self.measures)
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(8, 10, 8, 0)
         layout.setSpacing(8)
-        layout.addLayout(header)
+        tabs = QVBoxLayout()
+        tabs.setSpacing(2)
+        for row in self._tab_rows:
+            tabs.addLayout(row)
+        layout.addLayout(tabs)
         layout.addWidget(self.stack, 1)
         self.add_section_button = QToolButton()
         self.add_section_button.setObjectName("panelTab")
@@ -799,6 +812,9 @@ class SidePanel(QWidget):
 
         self._tab = Tab.THUMBNAILS
         view.outline_changed.connect(lambda: self._outline_changed())
+        view.markup_tool_changed.connect(lambda _tool: self._show_measures_tab())
+        view.annotations_listed.connect(lambda _entries: self._show_measures_tab())
+        view.notes_changed.connect(lambda _page: self._show_measures_tab())
         self.set_tab(Tab.THUMBNAILS)
 
     @property
@@ -813,18 +829,55 @@ class SidePanel(QWidget):
             self.stack.setCurrentWidget(self.thumbnails)
         elif tab is Tab.ANNOTATIONS:
             self.stack.setCurrentWidget(self.annotations)
+        elif tab is Tab.MEASURES:
+            self.stack.setCurrentWidget(self.measures)
         else:
             has_outline = self.outline.topLevelItemCount() > 0
             self.stack.setCurrentWidget(self.outline if has_outline else self.no_outline)
         self.add_section_button.setVisible(tab is Tab.OUTLINE and self.view.page_count > 0)
+        self._show_measures_tab()
         if changed:
             self.tab_changed.emit(tab)
+
+    def _show_measures_tab(self) -> None:
+        """«Medidas» is only among the tabs when there is something measured, or
+        while measuring: most documents have nothing to measure."""
+        self.tab_buttons[Tab.MEASURES].setVisible(
+            self._tab is Tab.MEASURES
+            or self.view.markup_tool == MEASURE_TOOL
+            or bool(self.measures.entries)
+            or self.view.measures_seen()
+        )
+        self._share_out_tabs()
+
+    def _share_out_tabs(self) -> None:
+        """All the tabs in one row or, when their names do not fit, in two."""
+        shown = [button for button in self.tab_buttons.values() if not button.isHidden()]
+        needed = sum(button.sizeHint().width() + 4 for button in shown)
+        needed += self.close_button.sizeHint().width() + 16  # the margins of the panel
+        two_rows = len(shown) > 3 and needed > self.width()
+        if two_rows == self._two_rows:
+            return
+        self._two_rows = two_rows
+        for place, tab in enumerate((Tab.ANNOTATIONS, Tab.MEASURES)):
+            button = self.tab_buttons[tab]
+            self._tab_rows[0 if two_rows else 1].removeWidget(button)
+            if two_rows:
+                self._tab_rows[1].insertWidget(place, button)
+            else:
+                self._tab_rows[0].insertWidget(2 + place, button)
+
+    def resizeEvent(self, event) -> None:  # noqa: N802 (Qt name)
+        super().resizeEvent(event)
+        self._share_out_tabs()
 
     def document_changed(self) -> None:
         """The view shows another document: start again."""
         self.thumbnails.rebuild()
         self._outline_changed(fresh=True)
         self.annotations.document_changed()
+        self.measures.document_changed()
+        self._show_measures_tab()
 
     def _outline_changed(self, fresh: bool = False) -> None:
         self.outline.rebuild(self.view.outline, fresh)

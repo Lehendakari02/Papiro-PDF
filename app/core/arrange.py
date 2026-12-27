@@ -18,6 +18,7 @@ from app.core.callouts import to_segment
 from app.core.commands import AddMarkup, Command, new_name
 from app.core.drawing import (
     BRACE,
+    DISTANCE,
     LINE_SHAPES,
     MIN_SHAPE,
     AddInk,
@@ -28,6 +29,7 @@ from app.core.drawing import (
     framed,
 )
 from app.core.foreign import Foreign
+from app.core.measures import MAX_TEXT, MIN_TEXT, AddMeasure
 from app.core.notes import (
     MAX_SIZE,
     MIN_BOX_WIDTH,
@@ -56,12 +58,14 @@ TIP = 6  # of a callout: the point of its arrow
 
 
 def can_move(order: Command) -> bool:
-    return isinstance(order, AddNote | AddTextBox | AddInk | AddShape | AddPath | AddPicture)
+    return isinstance(
+        order, AddNote | AddTextBox | AddInk | AddShape | AddPath | AddMeasure | AddPicture
+    )
 
 
 def can_resize(order: Command) -> bool:
     """A note is an icon of a fixed size; everything else that moves can be resized."""
-    return isinstance(order, AddTextBox | AddInk | AddShape | AddPath | AddPicture)
+    return can_move(order) and not isinstance(order, AddNote)
 
 
 def bounds(order: Command, page_width: float = 1e9) -> Rect:
@@ -86,7 +90,7 @@ def bounds(order: Command, page_width: float = 1e9) -> Rect:
         points = [point for stroke in order.strokes for point in stroke]
     elif isinstance(order, AddShape):
         points = [order.start, order.end]
-    elif isinstance(order, AddPath):
+    elif isinstance(order, AddPath | AddMeasure):
         points = order.points
     elif isinstance(order, AddMarkup):
         points = [
@@ -129,13 +133,15 @@ def handles(order: Command, page_width: float = 1e9) -> list[Point]:
 
 def corner_by_corner(order: Command) -> bool:
     """Whether each corner of a shape is moved on its own."""
+    if isinstance(order, AddMeasure):
+        return True
     return isinstance(order, AddPath) and not framed(order.points)
 
 
 def side_middles(order: Command) -> list[Point]:
     """The middle of each side of a shape of several corners: dragged, a new
     corner is born there. Empty for the rest."""
-    if not corner_by_corner(order):
+    if not corner_by_corner(order) or order.kind == DISTANCE:
         return []
     points = order.points
     after = [*points[1:], points[0]] if fewest_corners(order.kind) == 3 else points[1:]
@@ -144,7 +150,7 @@ def side_middles(order: Command) -> list[Point]:
     ]
 
 
-def with_corner(order: AddPath, side: int, point: Point, page: Size) -> Replace | None:
+def with_corner(order: AddPath | AddMeasure, side: int, point: Point, page: Size) -> Replace | None:
     """The order that puts a new corner in the side ``side`` (as in
     ``side_middles``), at ``point``."""
     if not 0 <= side < len(side_middles(order)):
@@ -182,7 +188,7 @@ def _shifted(order: Command, dx: float, dy: float, with_tip: bool = True) -> Com
         )
     if isinstance(order, AddShape):
         return replace(order, start=move(order.start), end=move(order.end))
-    if isinstance(order, AddPath):
+    if isinstance(order, AddPath | AddMeasure):
         return replace(order, points=tuple(move(point) for point in order.points))
     if isinstance(order, AddPicture):
         x0, y0, x1, y1 = order.rect
@@ -219,7 +225,9 @@ def moved(order: Command, dx: float, dy: float, page: Size) -> Replace | None:
 def can_recolor(order: Command) -> bool:
     """Everything made here has a colour that can change; what another
     program made is only taken away."""
-    return isinstance(order, AddMarkup | AddNote | AddTextBox | AddInk | AddShape | AddPath)
+    return isinstance(
+        order, AddMarkup | AddNote | AddTextBox | AddInk | AddShape | AddPath | AddMeasure
+    )
 
 
 def color_of(order: Command):
@@ -243,6 +251,10 @@ def recolored(order: Command, color) -> Replace | None:
     if isinstance(order, AddTextBox) and order.tip is not None:
         return Replace(order, replace(order, line_color=color))
     return Replace(order, replace(order, color=color))
+
+
+def _length(points) -> float:
+    return sum(math.dist(one, other) for one, other in zip(points, points[1:], strict=False))
 
 
 def _inside(point: Point, page: Size) -> Point:
@@ -269,6 +281,8 @@ def resized(order: Command, handle: int, point: Point, page: Size) -> Replace | 
     elif corner_by_corner(order):
         points = [*order.points]
         points[handle] = point
+        if isinstance(order, AddMeasure) and _length(points) < MIN_SHAPE:
+            return None
         new = replace(order, points=tuple(points))
     elif handle == TIP:
         new = replace(order, tip=point)
@@ -389,9 +403,9 @@ def copy_of(
     return copy
 
 
-def side_near(order: AddPath, point: Point, reach: float) -> int | None:
+def side_near(order: AddPath | AddMeasure, point: Point, reach: float) -> int | None:
     """The side of a shape of several corners that passes by a point, or None."""
-    if not corner_by_corner(order):
+    if not side_middles(order):
         return None
     points = order.points
     after = [*points[1:], points[0]] if fewest_corners(order.kind) == 3 else points[1:]
@@ -402,7 +416,7 @@ def side_near(order: AddPath, point: Point, reach: float) -> int | None:
     return side if away <= reach else None
 
 
-def corner_near(order: AddPath, point: Point, reach: float) -> int | None:
+def corner_near(order: AddPath | AddMeasure, point: Point, reach: float) -> int | None:
     """The corner of a shape that is at a point, or None."""
     if not corner_by_corner(order):
         return None
@@ -419,3 +433,9 @@ def with_arrow_changed(order: AddTextBox, page: Size) -> Replace:
     x = x0 - 40 if x0 >= 48 else min(page[0], x1 + 40)
     y = y1 + 40 if y1 + 44 <= page[1] else max(0.0, y0 - 40)
     return Replace(order, replace(order, tip=(x, y)))
+
+
+def with_number_sized(order: AddMeasure, times: float) -> Replace | None:
+    """The order that makes the number of a measure bigger or smaller."""
+    size = max(MIN_TEXT, min(MAX_TEXT, round(order.size * times * 2) / 2))
+    return Replace(order, replace(order, size=size)) if size != order.size else None

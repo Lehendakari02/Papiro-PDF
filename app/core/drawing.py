@@ -26,6 +26,7 @@ program, to put the stroke again just the same after moving or erasing it.
 import math
 import re
 from dataclasses import dataclass, replace
+from typing import TYPE_CHECKING
 
 from app.core.commands import (
     MARKUP_KINDS,
@@ -44,6 +45,9 @@ from app.core.foreign import OTHER, OTHER_TYPES, Foreign, families_of, foreign_o
 from app.core.pictures import AddPicture, description_of, is_image, picture_of
 from app.core.search import Rect
 
+if TYPE_CHECKING:
+    from app.core.measures import Reading
+
 INK = "ink"
 LINE = "line"
 ARROW = "arrow"
@@ -59,7 +63,12 @@ POLYGON = "polygon"
 CLOUD = "cloud"  # a polygon with the edge of a cloud, as plans are revised
 # The ones drawn corner by corner, through as many as wanted.
 PATH_SHAPES = (POLYLINE, POLYGON, CLOUD)
-CLOSED_PATHS = (POLYGON, CLOUD)
+# What is measured on a plan (``app.core.measures``), corner by corner as well.
+DISTANCE = "distance"
+PERIMETER = "perimeter"
+AREA = "area"
+MEASURES = (DISTANCE, PERIMETER, AREA)
+CLOSED_PATHS = (POLYGON, CLOUD, AREA)
 SHAPES = (
     ARROW,
     DOUBLE_ARROW,
@@ -907,6 +916,7 @@ class PageDrawing:
     slants: tuple[float, ...] = ()  # a text mark on a crooked scan (see commands.Mark)
     # Of another program, or answered: its comment (perhaps empty) and the answers.
     thread: tuple[Message, ...] = ()
+    measure: "Reading | None" = None  # what it measures (``app.core.measures``)
 
     @property
     def ours(self) -> bool:
@@ -931,6 +941,21 @@ class PageDrawing:
                 self.description,
                 signs=not self.image,
                 image=self.image,
+            )
+        if self.kind in MEASURES:
+            from app.core.measures import AddMeasure
+
+            return AddMeasure(
+                self.kind,
+                self.page,
+                self.strokes[0],
+                self.measure.scale,
+                self.color,
+                self.width,
+                self.measure.size,
+                self.name,
+                self.measure.title,
+                self.measure.comma,
             )
         if self.kind in MARKUP_KINDS:
             mark = Mark(self.page, self.rects, self.name, self.slants)
@@ -971,6 +996,11 @@ class PageDrawing:
             self.dashed,
         )
 
+    def on_label(self, x: float, y: float) -> bool:
+        """Whether a point is on the number of a measure."""
+        label = self.measure.label if self.measure is not None else ()
+        return bool(label) and _in_polygon((x, y), list(label))
+
     def touches(self, x: float, y: float, reach: float = 3.0) -> bool:
         """Whether a point of the page is on it (on its line, not in its hollow)."""
         near = reach + self.width / 2 * (THICKEST if self.pressures else 1.0)
@@ -981,6 +1011,10 @@ class PageDrawing:
             return x0 - reach <= x <= x1 + reach and y0 - reach <= y <= y1 + reach
         if not (x0 - near <= x <= x1 + near and y0 - near <= y <= y1 + near):
             return False
+        if self.kind == AREA and _in_polygon((x, y), list(self.strokes[0])):
+            return True
+        if self.on_label(x, y):  # the number of a measure counts as well
+            return True
         if self.kind == BOX:
             inside = x0 + near < x < x1 - near and y0 + near < y < y1 - near
             return self.fill or not inside
@@ -988,10 +1022,10 @@ class PageDrawing:
             return _near_oval(self.rect, x, y, near) or (
                 self.fill and _near_oval(self.rect, x, y, 0.0)
             )
-        if self.kind in (TRIANGLE, RHOMBUS, ELBOW, BRACE, *PATH_SHAPES):
+        if self.kind in (TRIANGLE, RHOMBUS, ELBOW, BRACE, *PATH_SHAPES, *MEASURES):
             if self.kind == CLOUD:
                 corners = cloud_outline(self.strokes[0], self.width)
-            elif self.kind in PATH_SHAPES:
+            elif self.kind in (*PATH_SHAPES, *MEASURES):
                 corners = list(self.strokes[0])
             else:
                 start, end = self.strokes[0]
@@ -1082,6 +1116,20 @@ def _our_shape(doc, page, annotation) -> tuple[str, tuple[Point, ...]] | None:
     return shape, (_shown(page, numbers[:2]), _shown(page, numbers[2:]))
 
 
+def _measured(doc, page, annotation, kind: str, vertices) -> "Reading | None":
+    """What an annotation measures, if it is a measure."""
+    if kind not in ("Line", "PolyLine", "Polygon"):
+        return None
+    from app.core.measures import reading_of
+
+    try:
+        return reading_of(
+            doc, page, annotation, tuple(_shown(page, point) for point in vertices or ())
+        )
+    except Exception:  # written in a strange way: a shape like any other
+        return None
+
+
 def page_drawings(doc, page_number: int) -> list[PageDrawing]:
     """What is drawn or marked on a page, by this program or by any other."""
     import pymupdf
@@ -1100,7 +1148,23 @@ def page_drawings(doc, page_number: int) -> list[PageDrawing]:
         whole = (annotation.rect * page.rotation_matrix).normalize()
         rect = (whole.x0, whole.y0, whole.x1, whole.y1)
         vertices = annotation.vertices or []
-        if kind == "Ink":
+        reading = _measured(doc, page, annotation, kind, vertices)
+        if reading is not None and reading.ours and name.startswith(NAME_PREFIX):
+            corners = tuple(_shown(page, point) for point in vertices)
+            found.append(
+                PageDrawing(
+                    reading.kind,
+                    page_number,
+                    name,
+                    rect,
+                    (corners,),
+                    color,
+                    width,
+                    opacity,
+                    measure=reading,
+                )
+            )
+        elif kind == "Ink":
             strokes = tuple(tuple(_shown(page, p) for p in stroke) for stroke in vertices)
             pressures = _read_pressures(doc, annotation.xref, strokes)
             found.append(
@@ -1217,6 +1281,8 @@ def page_drawings(doc, page_number: int) -> list[PageDrawing]:
             )
         if len(found) == before and kind in OTHER_TYPES:
             found.append(PageDrawing(OTHER, page_number, name, rect, (), color, width, opacity))
+        if len(found) > before and reading is not None:
+            found[-1] = replace(found[-1], measure=reading)
         ours = name.startswith(NAME_PREFIX)
         if len(found) > before and (not ours or annotation.xref in families.replies):
             thread = conversation_of(doc, annotation.xref, families)
