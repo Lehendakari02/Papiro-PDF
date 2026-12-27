@@ -816,6 +816,10 @@ msgstr "abaixo á esquerda"
 msgid "Abajo aparecen los mandos: pausar y seguir, párrafo anterior o siguiente, la velocidad y la voz."
 msgstr "Abaixo aparecen os mandos: pausar e seguir, parágrafo anterior ou seguinte, a velocidade e a voz."
 
+#: app/ui/help_topics.py
+msgid "Abajo eliges la velocidad, más despacio o más deprisa, sin que se pare."
+msgstr "Abaixo elixes a velocidade, máis amodo ou máis á présa, sen que se pare."
+
 #: app/ui/page_marks_dialog.py
 msgid "Abajo, a la derecha"
 msgstr "Abaixo, á dereita"
@@ -1643,6 +1647,10 @@ msgstr "Arriba de todo saen os teus marcadores («Os meus marcadores»)."
 msgid "Arriba eliges un color o un tipo (subrayados, notas, dibujos)."
 msgstr "Arriba escolles unha cor ou un tipo (subliñados, notas, debuxos)."
 
+#: app/ui/help_topics.py
+msgid "Arriba tienes los mandos: letra más pequeña o más grande, «Letra de libro» y el color del papel (blanco, sepia o noche)."
+msgstr "Arriba tes os mandos: letra máis pequena ou máis grande, «Letra de libro» e a cor do papel (branco, sepia ou noite)."
+
 #: app/ui/page_marks_dialog.py
 msgid "Arriba, a la derecha"
 msgstr "Arriba, á dereita"
@@ -1934,6 +1942,15 @@ msgstr "Aínda non hai nada subliñado nin anotado neste documento.\n\nO que sub
 msgid "Bajar"
 msgstr "Baixar"
 
+#: app/ui/help_topics.py
+msgid "bajar solo scroll velocidad teleprompter partitura manos libres"
+msgstr "baixar só scroll velocidade teleprompter partitura mans libres"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "bajar solo velocidad manos libres teleprompter partitura leer desplazar scroll"
+msgstr "baixar só velocidade mans libres teleprompter partitura ler desprazar scroll"
+
 #: app/ui/settings_dialog.py
 msgid "Barra de herramientas"
 msgstr "Barra de ferramentas"
@@ -1944,6 +1961,7 @@ msgstr "biblioteca temario temas cartafol progreso buscar en todos"
 
 #: app/ui/main_window.py
 #: app/ui/shape_tool.py
+#: app/ui/text_only.py
 msgid "Blanco"
 msgstr "Branco"
 
@@ -2568,6 +2586,14 @@ msgstr "Capturar zona"
 msgid "capítulos tabla de contenidos sumario crear apartado título"
 msgstr "capítulos táboa de contidos sumario crear apartado título"
 
+#: app/ui/word_count_dialog.py
+msgid "Caracteres, con espacios"
+msgstr "Caracteres, con espazos"
+
+#: app/ui/word_count_dialog.py
+msgid "Caracteres, sin espacios"
+msgstr "Caracteres, sen espazos"
+
 #: app/ui/my_data_dialog.py
 msgid "Cargo"
 msgstr "Cargo"
@@ -2744,6 +2770,10 @@ msgstr "Cor de {0}: {1}. A frecha do lado cámbiaa."
 #: app/ui/color_menu.py
 msgid "Color de «{0}»"
 msgstr "Cor de «{0}»"
+
+#: app/ui/text_only.py
+msgid "Color del papel: {0}"
+msgstr "Cor do papel: {0}"
 
 #: app/ui/color_menu.py
 msgid "Color {0}"
@@ -3069,6 +3099,17 @@ msgstr "configuración preferencias opcións idioma tema escuro claro teclas ata
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
+#: app/ui/word_count_dialog.py
+msgid "Contar palabras"
+msgstr "Contar palabras"
+
+#: app/ui/pdf_view.py
+#: app/ui/text_only.py
+msgid "Contar palabras…"
+msgstr "Contar palabras…"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
 #: app/ui/main_window.py
 #: app/ui/organize_dialogs.py
 msgid "Contraseña"
@@ -3188,6 +3229,7 @@ msgstr "Copia unha captura de pantalla e pégaa na páxina co botón dereito."
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/pdf_view.py
+#: app/ui/text_only.py
 msgid "Copiar"
 msgstr "Copiar"
 
@@ -3398,6 +3440,11 @@ msgstr "Cando hai unha versión nova, sae unha franxa arriba con «Actualizar ag
 msgid "Cuando se pasa de ahí, se borran las más antiguas la próxima vez que guardes."
 msgstr "Cando se pasa de aí, bórranse as máis antigas a próxima vez que gardes."
 
+#: app/ui/help_topics.py
+#: app/ui/word_count_dialog.py
+msgid "Cuenta todo lo escrito, también cabeceras, pies y números de página."
+msgstr "Conta todo o escrito, tamén cabeceiras, pés e números de páxina."
+
 #: app/ui/main_window.py
 msgid "Cuidado: es el último intento. Si el PIN no es correcto, la tarjeta se bloquea."
 msgstr "Coidado: é o último intento. Se o PIN non é correcto, a tarxeta bloquéase."
@@ -3429,6 +3476,10 @@ msgstr "Cursor de lectura desactivado"
 #: app/ui/print_dialog.py
 msgid "Cuáles de ellas"
 msgstr "Cales delas"
+
+#: app/ui/everyday.py
+msgid "cuántas palabras tiene; cuántos caracteres; cuánto se tarda en leer; límite de palabras"
+msgstr "cantas palabras ten; cantos caracteres; canto se tarda en ler; límite de palabras"
 
 #: app/ui/help_topics.py
 msgid "Cuántas se conservan se elige en Ajustes → Guardado."
@@ -3573,6 +3624,10 @@ msgstr "Debaixo ponse a data de hoxe (pódese quitar no menú de Asinar)."
 msgid "Deja esta herramienta, tal como está ahora, en la barra de favoritas"
 msgstr "Deixa esta ferramenta, tal como está agora, na barra de favoritas"
 
+#: app/ui/help_topics.py
+msgid "Deja la ventana abierta y selecciona otro trozo, o cambia de página: se cuenta solo."
+msgstr "Deixa a xanela aberta e selecciona outro anaco, ou cambia de páxina: cóntase só."
+
 #: app/ui/crop_dialog.py
 msgid "Dejar alrededor:"
 msgstr "Deixar arredor:"
@@ -3585,6 +3640,10 @@ msgstr "Deixar de crear o formulario"
 msgid "Dejar de crear y rellenar el formulario para probarlo"
 msgstr "Deixar de crear e encher o formulario para probalo"
 
+#: app/ui/auto_scroll.py
+msgid "Dejar de desplazar (Esc)"
+msgstr "Deixar de desprazar (Esc)"
+
 #: app/ui/read_aloud.py
 msgid "Dejar de leer (Esc)"
 msgstr "Deixar de ler (Esc)"
@@ -3596,6 +3655,10 @@ msgstr "Deixar de ler en voz alta"
 #: app/ui/main_window.py
 msgid "Dejar de ver dos documentos"
 msgstr "Deixar de ver dous documentos"
+
+#: app/ui/text_only.py
+msgid "Dejar de ver solo el texto (Esc)"
+msgstr "Deixar de ver só o texto (Esc)"
 
 #: app/ui/main_window.py
 #: app/ui/side_by_side.py
@@ -3749,6 +3812,12 @@ msgstr "Desfacer devólveo."
 #: app/ui/main_window.py
 msgid "Deshacer ya no podría devolver lo que has quitado"
 msgstr "Desfacer xa non podería devolver o que quitaches"
+
+#: app/ui/auto_scroll.py
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Desplazamiento automático"
+msgstr "Desprazamento automático"
 
 #: app/ui/form_bar.py
 #: app/ui/form_designer.py
@@ -4277,6 +4346,11 @@ msgstr "O dedo usa a ferramenta escollida. Con dous dedos móvese e amplíase a 
 msgid "El dedo, con una herramienta en la mano"
 msgstr "O dedo, cunha ferramenta na man"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "El documento baja solo mientras lees, a la velocidad que elijas"
+msgstr "O documento baixa só mentres les, á velocidade que elixas"
+
 #: app/ui/organize_dialogs.py
 msgid "El documento entero ya ocupa menos: {0}. No hace falta dividirlo."
 msgstr "O documento enteiro xa ocupa menos: {0}. Non fai falta dividilo."
@@ -4504,6 +4578,10 @@ msgstr "O texto que xa teñen estas páxinas substitúese por un novo. A páxina
 #: app/ui/translate_panel.py
 msgid "El texto ya está en este idioma: {0}."
 msgstr "O texto xa está neste idioma: {0}."
+
+#: app/ui/help_topics.py
+msgid "El tiempo de lectura es aproximado: unas 230 palabras por minuto."
+msgstr "O tempo de lectura é aproximado: unhas 230 palabras por minuto."
 
 #: app/ui/help_topics.py
 msgid "El título es lo que enseñan Adobe y el navegador arriba al abrirlo."
@@ -5107,6 +5185,18 @@ msgstr "En «Idioma» escolles o idioma do programa (español, inglés, catalán
 #: app/ui/help_topics.py
 msgid "En «Idioma» eliges el idioma del programa (español, inglés, catalán, euskera o gallego). Al principio es el del sistema. Se cambia al reiniciar, y tus pestañas vuelven solas."
 msgstr "En «Idioma» escolles o idioma do programa (español, inglés, catalán, éuscaro ou galego). Ao principio é o do sistema. Cámbiase ao reiniciar, e as túas lapelas volven soas."
+
+#: app/ui/help_topics.py
+msgid "En «Leer», abre la flecha de «Modo lectura» y elige «Contar palabras»."
+msgstr "En «Ler», abre a frecha de «Modo lectura» e elixe «Contar palabras»."
+
+#: app/ui/help_topics.py
+msgid "En «Leer», abre la flecha de «Modo lectura» y elige «Desplazamiento automático»: el documento empieza a bajar solo."
+msgstr "En «Ler», abre a frecha de «Modo lectura» e elixe «Desprazamento automático»: o documento empeza a baixar só."
+
+#: app/ui/help_topics.py
+msgid "En «Leer», abre la flecha de «Modo lectura» y elige «Ver solo el texto»: el documento sale con la letra grande y en una sola columna."
+msgstr "En «Ler», abre a frecha de «Modo lectura» e elixe «Ver só o texto»: o documento sae coa letra grande e nunha soa columna."
 
 #: app/ui/help_topics.py
 msgid "En «Organizar», pulsa «Números y marca de agua»."
@@ -5767,6 +5857,10 @@ msgstr "Este documento non ten nada subliñado nin anotado."
 msgid "Este documento no tiene páginas escaneadas: su texto es el suyo propio."
 msgstr "Este documento non ten páxinas escaneadas: o seu texto é o seu propio."
 
+#: app/ui/text_only.py
+msgid "Este documento no tiene texto: sus páginas son imágenes. Usa «Reconocer texto» y vuelve a probar."
+msgstr "Este documento non ten texto: as súas páxinas son imaxes. Usa «Recoñecer texto» e volve probar."
+
 #: app/ui/side_panel.py
 msgid "Este documento no trae índice.\n\nPuedes moverte con las miniaturas o escribiendo el número de página. Con Marcador (Ctrl+M) guardas aquí los sitios a los que quieras volver, y con «Añadir apartado» le haces un índice."
 msgstr "Este documento non trae índice.\n\nPodes moverte coas miniaturas ou escribindo o número de páxina. Con Marcador (Ctrl+M) gardas aquí os sitios aos que queiras volver, e con «Engadir apartado» faslle un índice."
@@ -6302,6 +6396,10 @@ msgstr "Francés"
 msgid "Fuerte: las fotos y las páginas escaneadas pierden algo de nitidez"
 msgstr "Forte: as fotos e as páxinas escaneadas perden algo de nitidez"
 
+#: app/ui/help_topics.py
+msgid "Funciona también viendo solo el texto y a pantalla completa."
+msgstr "Funciona tamén vendo só o texto e a pantalla completa."
+
 #: app/ui/main_window.py
 msgid "Funciones   Ctrl+K"
 msgstr "Funcións   Ctrl+K"
@@ -6747,6 +6845,10 @@ msgstr "facer resumo; sacar o subliñado; copiar o subliñado; imprimir só o su
 msgid "Has llegado a la página {0} de {1}"
 msgstr "Chegaches á páxina {0} de {1}"
 
+#: app/ui/main_window.py
+msgid "Has llegado al final del documento."
+msgstr "Chegaches ao final do documento."
+
 #: app/ui/page_marks_dialog.py
 msgid "hasta la"
 msgstr "ata a"
@@ -6766,6 +6868,10 @@ msgstr "Hai documentos con cambios sen gardar: úsase o que está gardado."
 #: app/ui/help_topics.py
 msgid "Hay formularios XFA que también traen campos normales. Esos se pueden rellenar aquí, pero en Adobe Reader, y para quien lo reciba, pueden salir vacíos. Si lo vas a enviar a la administración o a un banco, rellénalo en Adobe Reader."
 msgstr "Hai formularios XFA que tamén traen campos normais. Eses pódense encher aquí, pero en Adobe Reader, e para quen o reciba, poden saír baleiros. Se o vas enviar á administración ou a un banco, enchéo en Adobe Reader."
+
+#: app/ui/word_count_dialog.py
+msgid "Hay páginas escaneadas sin texto, y esas no se cuentan ({0}). Usa antes «Reconocer texto»."
+msgstr "Hai páxinas escaneadas sen texto, e esas non se contan ({0}). Usa antes «Recoñecer texto»."
 
 #: app/ui/updater.py
 msgid "Hay una versión nueva de Papiro PDF: la {0}."
@@ -7286,6 +7392,10 @@ msgid "La barra de favoritas está llena ({0}). Quita alguna con el botón derec
 msgstr "A barra de favoritas está chea ({0}). Quita algunha co botón dereito."
 
 #: app/ui/help_topics.py
+msgid "La barra espaciadora lo para y lo pone en marcha otra vez."
+msgstr "A barra espazadora párao e pono en marcha outra vez."
+
+#: app/ui/help_topics.py
 msgid "La casilla «Con las anotaciones» decide si salen tus subrayados y notas."
 msgstr "A caixa «Coas anotacións» decide se saen os teus subliñados e notas."
 
@@ -7492,6 +7602,10 @@ msgid "La velocidad se recuerda, y la voz también: una para cada idioma."
 msgstr "A velocidade lémbrase, e a voz tamén: unha para cada idioma."
 
 #: app/ui/help_topics.py
+msgid "La velocidad se recuerda. Al llegar al final, se para."
+msgstr "A velocidade lémbrase. Ao chegar ao final, párase."
+
+#: app/ui/help_topics.py
 msgid "La ventana dice lo que tiene: tus subrayados y notas, tus marcadores, los márgenes y hojas que añadiste y lo que pusieron otros programas."
 msgstr "A xanela di o que ten: os teus subliñados e notas, os teus marcadores, as marxes e follas que engadiches e o que puxeron outros programas."
 
@@ -7531,6 +7645,10 @@ msgstr "As &táboas, nun libro de Excel (.xlsx)"
 msgid "Las casillas se marcan con un clic; los desplegables enseñan sus opciones."
 msgstr "As caixas márcanse cun clic; os despregables amosan as súas opcións."
 
+#: app/ui/help_topics.py
+msgid "Las columnas se leen una detrás de otra, y no salen las cabeceras, los pies ni los números de página."
+msgstr "As columnas lense unha detrás doutra, e non saen as cabeceiras, os pés nin os números de páxina."
+
 #: app/ui/organize_dialogs.py
 msgid "Las de &detrás van de la última a la primera (diste la vuelta al montón)"
 msgstr "As de &detrás van da última á primeira (déchelle a volta ao monte)"
@@ -7562,6 +7680,10 @@ msgstr "As formas que engades ti en Anotar non son de aquí: cámbianse cun clic
 #: app/ui/help_topics.py
 msgid "Las hojas torcidas se enderezan solas y, a doble cara, se quitan las caras de detrás que estén en blanco."
 msgstr "As follas tortas endereitanse soas e, a dobre cara, quítanse as caras de detrás que estean en branco."
+
+#: app/ui/help_topics.py
+msgid "Las imágenes no se ven, y en las tablas salen las palabras seguidas: para eso, vuelve a las páginas."
+msgstr "As imaxes non se ven, e nas táboas saen as palabras seguidas: para iso, volve ás páxinas."
 
 #: app/ui/help_topics.py
 msgid "Las imágenes pueden salir con o sin tus anotaciones."
@@ -7626,6 +7748,10 @@ msgstr "as páxinas de «{0}»"
 #: app/ui/scan_dialog.py
 msgid "Las páginas escaneadas antes se conservan."
 msgstr "As páxinas escaneadas antes consérvanse."
+
+#: app/ui/help_topics.py
+msgid "Las páginas escaneadas sin texto no se cuentan: usa antes «Reconocer texto»."
+msgstr "As páxinas escaneadas sen texto non se contan: usa antes «Recoñecer texto»."
 
 #: app/ui/help_topics.py
 msgid "Las páginas escaneadas van como imagen: reconoce antes el texto para poder editarlas."
@@ -7709,6 +7835,10 @@ msgstr "Le, anota, enche e asina os teus PDF. Todo queda no teu ordenador."
 msgid "Leer"
 msgstr "Ler"
 
+#: app/ui/text_only.py
+msgid "Leer con una letra con remates, como en los libros"
+msgstr "Ler cunha letra con remates, como nos libros"
+
 #: app/ui/read_aloud.py
 msgid "Leer desde lo que se ve en la página"
 msgstr "Ler desde o que se ve na páxina"
@@ -7716,6 +7846,11 @@ msgstr "Ler desde o que se ve na páxina"
 #: app/ui/pdf_view.py
 msgid "Leer el comentario y responder…"
 msgstr "Ler o comentario e responder…"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Leer el documento con la letra grande y en una sola columna, sin ir de un lado a otro; no cambia el archivo"
+msgstr "Ler o documento coa letra grande e nunha soa columna, sen ir dun lado a outro; non cambia o ficheiro"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -7737,10 +7872,12 @@ msgid "Leer en voz alta"
 msgstr "Ler en voz alta"
 
 #: app/ui/pdf_view.py
+#: app/ui/text_only.py
 msgid "Leer en voz alta desde aquí"
 msgstr "Ler en voz alta desde aquí"
 
 #: app/ui/pdf_view.py
+#: app/ui/text_only.py
 msgid "Leer en voz alta lo seleccionado"
 msgstr "Ler en voz alta o seleccionado"
 
@@ -7768,11 +7905,25 @@ msgstr "Ler, buscar, subliñar ou imprimir un formulario XFA con campos funciona
 msgid "Letra"
 msgstr "Letra"
 
+#: app/ui/text_only.py
+msgid "Letra de libro"
+msgstr "Letra de libro"
+
+#: app/ui/help_topics.py
+msgid "letra grande columna móvil libro electrónico vista cansada baja visión reflow lector inmersivo"
+msgstr "letra grande columna móbil libro electrónico vista cansa baixa visión reflow lector inmersivo"
+
 #: app/ui/text_editor.py
+#: app/ui/text_only.py
 msgid "Letra más grande"
 msgstr "Letra máis grande"
 
+#: app/ui/everyday.py
+msgid "letra más grande; no veo la letra; leer en una columna; quitar las columnas; leer sin imágenes; leer como un libro electrónico; cambiar la letra para leer"
+msgstr "letra máis grande; non vexo a letra; ler nunha columna; quitar as columnas; ler sen imaxes; ler como un libro electrónico; cambiar a letra para ler"
+
 #: app/ui/text_editor.py
+#: app/ui/text_only.py
 msgid "Letra más pequeña"
 msgstr "Letra máis pequena"
 
@@ -7973,6 +8124,7 @@ msgid "Lo rellenado queda fijo en la página: se ve igual en cualquier programa 
 msgstr "O enchido queda fixo na páxina: vese igual en calquera programa e ninguén o cambia sen querer. Se hai que corrixir algo, cámbiao no orixinal e prepárao outra vez."
 
 #: app/ui/translate_panel.py
+#: app/ui/word_count_dialog.py
 msgid "Lo seleccionado"
 msgstr "O seleccionado"
 
@@ -8562,6 +8714,14 @@ msgstr "Máis"
 #: app/ui/shape_tool.py
 msgid "Más colores…"
 msgstr "Máis cores…"
+
+#: app/ui/auto_scroll.py
+msgid "Más deprisa"
+msgstr "Máis á présa"
+
+#: app/ui/auto_scroll.py
+msgid "Más despacio"
+msgstr "Máis amodo"
 
 #: app/ui/help_topics.py
 msgid "más grande lupa ampliar porcentaje"
@@ -9200,6 +9360,7 @@ msgid "No volver a avisar de esta versión"
 msgstr "Non volver avisar desta versión"
 
 #: app/ui/main_window.py
+#: app/ui/text_only.py
 msgid "Noche"
 msgstr "Noite"
 
@@ -9368,6 +9529,15 @@ msgstr "Número de páxina"
 #: app/ui/page_marks_dialog.py
 msgid "Número de páginas en total"
 msgstr "Número de páxinas en total"
+
+#: app/ui/help_topics.py
+msgid "número palabras caracteres letras extensión límite trabajo tiempo de lectura"
+msgstr "número palabras caracteres letras extensión límite traballo tempo de lectura"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "número palabras caracteres letras párrafos contar recuento extensión tiempo lectura"
+msgstr "número palabras caracteres letras parágrafos contar reconto extensión tempo lectura"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -9604,6 +9774,15 @@ msgstr "Oír o documento cunha voz do ordenador, vendo por onde vai; empeza no s
 msgid "Palabra completa"
 msgstr "Palabra completa"
 
+#: app/ui/word_count_dialog.py
+msgid "Palabras"
+msgstr "Palabras"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Palabras, caracteres y tiempo de lectura de lo seleccionado, de la página y de todo el documento"
+msgstr "Palabras, caracteres e tempo de lectura do seleccionado, da páxina e de todo o documento"
+
 #: app/ui/main_window.py
 msgid "Panel &lateral (miniaturas, índice y anotaciones)"
 msgstr "Panel &lateral (miniaturas, índice e anotacións)"
@@ -9789,6 +9968,10 @@ msgid "Para tapar un dato y que nadie pueda leerlo, usa «Tapar datos»."
 msgstr "Para tapar un dato e que ninguén poida lelo, usa «Tapar datos»."
 
 #: app/ui/help_topics.py
+msgid "Para terminar, cierra los mandos o pulsa Escape."
+msgstr "Para rematar, pecha os mandos ou preme Escape."
+
+#: app/ui/help_topics.py
 msgid "Para terminar, cierra los mandos o pulsa otra vez «En voz alta»."
 msgstr "Para terminar, pecha os mandos ou preme outra vez «En voz alta»."
 
@@ -9848,6 +10031,10 @@ msgstr "Para unha soa: clic dereito enriba da imaxe e «Gardar a imaxe…» ou �
 msgid "Para ver uno, elígelo y pulsa «Abrir» (o haz doble clic): se abre con su programa, por ejemplo el XML de una factura con el Bloc de notas o el navegador. Un PDF adjunto se abre aquí mismo, en otra pestaña."
 msgstr "Para ver un, escólleo e preme «Abrir» (ou fai dobre clic): ábrese co seu programa, por exemplo o XML dunha factura co Bloc de notas ou o navegador. Un PDF anexo ábrese aquí mesmo, noutra lapela."
 
+#: app/ui/help_topics.py
+msgid "Para volver, pulsa «Volver a las páginas»: sigues en el mismo sitio."
+msgstr "Para volver, preme «Volver ás páxinas»: segues no mesmo sitio."
+
 #: app/ui/library_window.py
 msgid "Parado."
 msgstr "Parado."
@@ -9868,6 +10055,10 @@ msgstr "Parando…"
 #: app/ui/main_window.py
 msgid "Parar"
 msgstr "Parar"
+
+#: app/ui/auto_scroll.py
+msgid "Parar (Espacio)"
+msgstr "Parar (Espazo)"
 
 #: app/ui/main_window.py
 msgid "Parar un momento la lectura en voz alta, o seguir desde donde iba"
@@ -10489,6 +10680,14 @@ msgid "Puedes poner más o menos páginas de las que quitas."
 msgstr "Podes poñer máis ou menos páxinas das que quitas."
 
 #: app/ui/help_topics.py
+msgid "Puedes seleccionar, copiar, subrayar, buscar, traducir y leer en voz alta igual que en la página: lo que subrayes aquí queda subrayado en el PDF."
+msgstr "Podes seleccionar, copiar, subliñar, buscar, traducir e ler en voz alta igual que na páxina: o que subliñes aquí queda subliñado no PDF."
+
+#: app/ui/help_topics.py
+msgid "Puedes subir o bajar tú con la rueda del ratón: sigue desde donde lo dejes."
+msgstr "Podes subir ou baixar ti coa roda do rato: segue desde onde o deixes."
+
+#: app/ui/help_topics.py
 msgid "Puedes subrayar o tomar notas mientras escuchas, y mirar otro documento sin que pare."
 msgstr "Podes subliñar ou tomar notas mentres escoitas, e mirar outro documento sen que pare."
 
@@ -10867,6 +11066,8 @@ msgstr "páxina liñas cuadrícula"
 #: app/ui/read_aloud.py
 #: app/ui/scan_dialog.py
 #: app/ui/side_panel.py
+#: app/ui/text_only.py
+#: app/ui/word_count_dialog.py
 msgid "Página {0}"
 msgstr "Páxina {0}"
 
@@ -10882,6 +11083,10 @@ msgstr "Páxina {0} de {1}"
 #: app/ui/main_window.py
 msgid "Página {0} de {1}…"
 msgstr "Páxina {0} de {1}…"
+
+#: app/ui/text_only.py
+msgid "Página {0}: es una imagen, no tiene texto"
+msgstr "Páxina {0}: é unha imaxe, non ten texto"
 
 #: app/ui/translate_panel.py
 msgid "Página {0}: {1}{2} → {3}."
@@ -11001,9 +11206,17 @@ msgstr "Parágrafo quitado. Desfacer (Ctrl+Z) devólveo."
 msgid "Párrafo siguiente"
 msgstr "Parágrafo seguinte"
 
+#: app/ui/word_count_dialog.py
+msgid "Párrafos"
+msgstr "Parágrafos"
+
 #: app/ui/help_topics.py
 msgid "Pártelas antes de «Reconocer texto»: lee mejor cada página por separado."
 msgstr "Párteas antes de «Recoñecer texto»: le mellor cada páxina por separado."
+
+#: app/ui/everyday.py
+msgid "que baje solo; que pase solo; leer sin tocar el ratón; bajar la página solo"
+msgstr "que baixe só; que pase só; ler sen tocar o rato; baixar a páxina só"
 
 #: app/ui/side_panel.py
 msgid "Que lleve a donde estoy ahora"
@@ -11357,8 +11570,8 @@ msgid "Reconocer texto en otros idiomas"
 msgstr "Recoñecer texto noutros idiomas"
 
 #: app/ui/features.py
-msgid "Reconocer texto, ver al lado, leer en voz alta, poner una imagen, enlazar, carpeta de documentos, márgenes y hojas"
-msgstr "Recoñecer texto, ver ao lado, ler en voz alta, poñer unha imaxe, ligar, cartafol de documentos, marxes e follas"
+msgid "Reconocer texto, ver al lado, ver solo el texto, leer en voz alta, contar palabras, poner una imagen, enlazar, carpeta de documentos, márgenes y hojas"
+msgstr "Recoñecer texto, ver ao lado, ver só o texto, ler en voz alta, contar palabras, poñer unha imaxe, ligar, cartafol de documentos, marxes e follas"
 
 #: app/ui/ocr_banner.py
 msgid "Reconociendo el texto: página {0} de {1}. Puedes seguir leyendo mientras tanto."
@@ -11601,6 +11814,7 @@ msgstr "Resaltado"
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/pdf_view.py
+#: app/ui/text_only.py
 msgid "Resaltar"
 msgstr "Resaltar"
 
@@ -11791,6 +12005,10 @@ msgstr "Sae unha franxa enriba do documento, sen interromper. Os anexos están s
 #: app/ui/settings_dialog.py
 msgid "Sale una franja encima del documento, sin interrumpir. «Reconocer texto» sigue siempre en el modo Anotar."
 msgstr "Sae unha franxa enriba do documento, sen interromper. «Recoñecer texto» segue sempre no modo Anotar."
+
+#: app/ui/help_topics.py
+msgid "Sale una tabla con las palabras, los caracteres, los párrafos y el tiempo de lectura de lo seleccionado, de la página y de todo el documento."
+msgstr "Sae unha táboa coas palabras, os caracteres, os parágrafos e o tempo de lectura do seleccionado, da páxina e de todo o documento."
 
 #: app/ui/help_topics.py
 msgid "Salen con la misma calidad que tienen dentro del PDF: las fotos JPG, idénticas; las demás, en PNG, que no pierde nada."
@@ -12092,6 +12310,10 @@ msgstr "sede electronica rexistro administracion subir anexar aplanar fixar form
 msgid "Seguir"
 msgstr "Seguir"
 
+#: app/ui/auto_scroll.py
+msgid "Seguir (Espacio)"
+msgstr "Seguir (Espazo)"
+
 #: app/ui/read_aloud.py
 msgid "Seguir leyendo desde donde iba"
 msgstr "Seguir lendo desde onde ía"
@@ -12149,6 +12371,7 @@ msgid "seleccionar pegar portapapeles word apuntes"
 msgstr "seleccionar pegar portapapeis word apuntamentos"
 
 #: app/ui/pdf_view.py
+#: app/ui/text_only.py
 msgid "Seleccionar todo"
 msgstr "Seleccionar todo"
 
@@ -12213,6 +12436,10 @@ msgstr "separar partir trocear tamaño megas MB grande pesa correo anexo límite
 #: app/ui/everyday.py
 msgid "separar pdf; dividir pdf; partir pdf; cortar pdf; separar páginas; dividir por tamaño; partir en trozos de 10 megas; el archivo es muy grande para el correo"
 msgstr "separar pdf; dividir pdf; partir pdf; cortar pdf; separar páxinas; dividir por tamaño; partir en anacos de 10 megas; o ficheiro é moi grande para o correo"
+
+#: app/ui/text_only.py
+msgid "Sepia"
+msgstr "Sepia"
 
 #: app/ui/main_window.py
 msgid "Sepia (modo lectura)"
@@ -12628,6 +12855,10 @@ msgstr "Só cambia como se ven as páxinas na pantalla, non o PDF nin o impreso"
 msgid "Solo cambia lo que ves: el PDF y lo que se imprime no cambian."
 msgstr "Só cambia o que ves: o PDF e o que se imprime non cambian."
 
+#: app/ui/help_topics.py
+msgid "Solo cambia lo que ves; el archivo no cambia. El tamaño y la letra se recuerdan."
+msgstr "Só cambia o que ves; o ficheiro non cambia. O tamaño e a letra lémbranse."
+
 #: app/ui/settings_dialog.py
 msgid "Solo catalán"
 msgstr "Só catalán"
@@ -12635,6 +12866,10 @@ msgstr "Só catalán"
 #: app/ui/settings_dialog.py
 msgid "Solo con lápices que notan la presión. Sin esto, todo el trazo tiene el grosor elegido."
 msgstr "Só con lapis que notan a presión. Sen isto, todo o trazo ten o grosor escollido."
+
+#: app/ui/text_only.py
+msgid "Solo el texto"
+msgstr "Só o texto"
 
 #: app/ui/form_bar.py
 msgid "Solo en esta página"
@@ -12725,6 +12960,7 @@ msgstr "Subliñados e resaltados"
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/pdf_view.py
+#: app/ui/text_only.py
 msgid "Subrayar"
 msgstr "Subliñar"
 
@@ -12803,6 +13039,7 @@ msgstr "Riscado"
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/pdf_view.py
+#: app/ui/text_only.py
 msgid "Tachar"
 msgstr "Riscar"
 
@@ -12922,6 +13159,10 @@ msgstr "Tamén abre documentos de Word (.docx e o antigo .doc), Excel (.xlsx, .x
 #: app/ui/help_topics.py
 msgid "También con el botón derecho sobre las miniaturas → «Extraer a un documento nuevo…»."
 msgstr "Tamén co botón dereito sobre as miniaturas → «Extraer a un documento novo…»."
+
+#: app/ui/help_topics.py
+msgid "También está al pulsar el botón derecho sobre la página."
+msgstr "Tamén está ao premer o botón dereito sobre a páxina."
 
 #: app/ui/help_topics.py
 msgid "También está en Menú → Ver, en Anotar → «Más» y con el botón derecho sobre una pestaña («Ver al lado»)."
@@ -13092,10 +13333,19 @@ msgstr "Texto de axuda"
 msgid "Texto de la marca de agua"
 msgstr "Texto da marca de auga"
 
+#: app/ui/text_only.py
+msgid "Texto del documento"
+msgstr "Texto do documento"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "texto escribir encima rellenar escaneado sin campos datos"
 msgstr "texto escribir enriba encher escaneado sen campos datos"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "texto letra grande columna reajustar reflow lector inmersivo vista cansada lectura fuente tamaño baja visión"
+msgstr "texto letra grande columna reaxustar reflow lector inmersivo vista cansa lectura fonte tamaño baixa visión"
 
 #: app/ui/main_window.py
 msgid "Texto leído. Lo que cambies se escribe en la propia foto, con una letra como la suya."
@@ -13131,6 +13381,10 @@ msgstr "texto seleccionar portapapeis pegar copiar"
 #: app/ui/main_window.py
 msgid "Texto tapado. Deshacer (Ctrl+Z) lo recupera."
 msgstr "Texto tapado. Desfacer (Ctrl+Z) recupérao."
+
+#: app/ui/word_count_dialog.py
+msgid "Tiempo de lectura"
+msgstr "Tempo de lectura"
 
 #: app/ui/settings_dialog.py
 msgid "Tiempo sin editar antes de guardar"
@@ -13234,6 +13488,10 @@ msgstr "Aínda non se usou ningún lapis: o dedo usa a ferramenta escollida. En 
 msgid "Todo"
 msgstr "Todo"
 
+#: app/ui/word_count_dialog.py
+msgid "Todo el documento"
+msgstr "Todo o documento"
+
 #: app/ui/shape_tool.py
 msgid "Todo lo unido"
 msgstr "Todo o unido"
@@ -13284,6 +13542,7 @@ msgstr "Traducindo: {0} → {1}…"
 #: app/ui/help_topics.py
 #: app/ui/pdf_view.py
 #: app/ui/settings_dialog.py
+#: app/ui/text_only.py
 #: app/ui/translate_panel.py
 msgid "Traducir"
 msgstr "Traducir"
@@ -13736,6 +13995,11 @@ msgstr "Vai ao sitio onde empeza un apartado, ou selecciona o seu título, e pre
 msgid "Velocidad de la voz"
 msgstr "Velocidade da voz"
 
+#: app/ui/auto_scroll.py
+msgid "Velocidad del desplazamiento"
+msgstr "Velocidade do desprazamento"
+
+#: app/ui/auto_scroll.py
 #: app/ui/read_aloud.py
 msgid "Velocidad:"
 msgstr "Velocidade:"
@@ -13873,6 +14137,11 @@ msgstr "Ver se hai unha versión nova do programa"
 msgid "Ver solo el documento (F11)"
 msgstr "Ver só o documento (F11)"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Ver solo el texto"
+msgstr "Ver só o texto"
+
 #: app/ui/annotation_panel.py
 msgid "Ver solo este color"
 msgstr "Ver só esta cor"
@@ -14006,6 +14275,10 @@ msgstr "Volver a onde estabas antes de saltar aquí"
 #: app/ui/keys_tab.py
 msgid "Volver a la tecla de siempre de esta función"
 msgstr "Volver á tecla de sempre desta función"
+
+#: app/ui/text_only.py
+msgid "Volver a las páginas"
+msgstr "Volver ás páxinas"
 
 #: app/ui/sign_dialog.py
 msgid "Volver a mirar los certificados (después de meter el DNIe en el lector)"
@@ -14384,6 +14657,10 @@ msgstr "{0} xiradas. Desfacer (Ctrl+Z) déixaas como estaban."
 msgid "{0} h"
 msgstr "{0} h"
 
+#: app/ui/word_count_dialog.py
+msgid "{0} h {1} min"
+msgstr "{0} h {1} min"
+
 #: app/ui/main_window.py
 msgid "{0} imágenes guardadas en «{1}»."
 msgstr "{0} imaxes gardadas en «{1}»."
@@ -14391,6 +14668,10 @@ msgstr "{0} imaxes gardadas en «{1}»."
 #: app/ui/settings_dialog.py
 msgid "{0} MB"
 msgstr "{0} MB"
+
+#: app/ui/word_count_dialog.py
+msgid "{0} min"
+msgstr "{0} min"
 
 #: app/ui/settings_dialog.py
 msgid "{0} minutos"
@@ -14675,6 +14956,10 @@ msgstr "«Varios ficheiros á vez» comprime ou converte un cartafol enteiro dun
 #: app/ui/help_topics.py
 msgid "«Ver dos», en Leer, pone dos documentos a la vez, uno al lado del otro."
 msgstr "«Ver dous», en Ler, pon dous documentos á vez, un ao lado do outro."
+
+#: app/ui/help_topics.py
+msgid "«Ver solo el texto» enseña el documento con la letra grande y en una sola columna."
+msgstr "«Ver só o texto» amosa o documento coa letra grande e nunha soa columna."
 
 #: app/ui/help_topics.py
 msgid "«Versiones anteriores» te deja volver a como estaba un PDF esta mañana."

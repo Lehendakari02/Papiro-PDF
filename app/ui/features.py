@@ -195,6 +195,30 @@ FEATURES: list[Feature] = [
         "Papel en tono cálido (sepia) para leer muchas horas; no cambia el archivo",
         "sepia noche descanso vista ojos papel color fondo",
     ),
+    _f(
+        "only_text",
+        READ,
+        "Ver solo el texto",
+        "Leer el documento con la letra grande y en una sola columna, sin ir de "
+        "un lado a otro; no cambia el archivo",
+        "texto letra grande columna reajustar reflow lector inmersivo vista cansada lectura "
+        "fuente tamaño baja visión",
+    ),
+    _f(
+        "auto_scroll",
+        READ,
+        "Desplazamiento automático",
+        "El documento baja solo mientras lees, a la velocidad que elijas",
+        "bajar solo velocidad manos libres teleprompter partitura leer desplazar scroll",
+    ),
+    _f(
+        "word_count",
+        READ,
+        "Contar palabras",
+        "Palabras, caracteres y tiempo de lectura de lo seleccionado, de la página y de todo "
+        "el documento",
+        "número palabras caracteres letras párrafos contar recuento extensión tiempo lectura",
+    ),
     _f("fullscreen", READ, "Pantalla completa", "Ver solo el documento (F11)", "completa entera"),
     _f(
         "go_to_page",
@@ -838,8 +862,8 @@ GROUPS = {
             QT_TRANSLATE_NOOP("Features", "Más"),
             QT_TRANSLATE_NOOP(
                 "Features",
-                "Reconocer texto, ver al lado, leer en voz alta, poner una imagen, enlazar, "
-                "carpeta de documentos, márgenes y hojas",
+                "Reconocer texto, ver al lado, ver solo el texto, leer en voz alta, contar "
+                "palabras, poner una imagen, enlazar, carpeta de documentos, márgenes y hojas",
             ),
             "more_tools",
         ),
@@ -864,8 +888,14 @@ GROUPS = {
 }
 
 # Functions wanted in the middle of other work: in that menu too.
-# (Studying with two documents, or listening to go over it.)
-ALSO_IN_MENU = {"beside": "more_study", "read_aloud": "more_study"}
+# (Studying with two documents, with big letters, or listening to go over it;
+# and how long what one is reading is.)
+ALSO_IN_MENU = {
+    "beside": "more_study",
+    "only_text": "more_study",
+    "read_aloud": "more_study",
+    "word_count": "more_study",
+}
 
 IN_MENU = {
     "edit_images": "edit_text",
@@ -886,6 +916,9 @@ IN_MENU = {
     "ocr": "more_study",
     "fit_comfortable": "fit_width",
     "fit_page": "fit_width",
+    "only_text": "reading_mode",
+    "auto_scroll": "reading_mode",
+    "word_count": "reading_mode",
     "beside": "two_views",
     "two_pages": "two_views",
     "add_image": "more_study",

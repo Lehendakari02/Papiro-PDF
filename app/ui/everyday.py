@@ -60,6 +60,19 @@ REQUESTS = {
     "reading_mode": QT_TRANSLATE_NOOP(
         "Everyday", "modo noche; fondo amarillo; cansancio de ojos; cansar menos la vista"
     ),
+    "only_text": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "letra más grande; no veo la letra; leer en una columna; quitar las columnas; leer sin "
+        "imágenes; leer como un libro electrónico; cambiar la letra para leer",
+    ),
+    "auto_scroll": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "que baje solo; que pase solo; leer sin tocar el ratón; bajar la página solo",
+    ),
+    "word_count": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "cuántas palabras tiene; cuántos caracteres; cuánto se tarda en leer; límite de palabras",
+    ),
     "fullscreen": QT_TRANSLATE_NOOP(
         "Everyday", "presentación a pantalla completa; proyectar; modo presentación; presentar"
     ),
