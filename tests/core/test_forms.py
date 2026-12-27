@@ -14,6 +14,7 @@ from app.core.forms import (
     field_object,
     page_fields,
 )
+from app.core.my_data import datum_for
 
 
 def fields_by_name(doc):
@@ -293,3 +294,23 @@ def test_fields_side_by_side_go_from_left_to_right():
             widget.rect = pymupdf.Rect(x, y, x + 150, y + 20)
             page.add_widget(widget)
         assert [field.name for field in page_fields(doc, 0)] == ["nombre", "apellido", "calle"]
+
+
+def test_a_field_nobody_named_is_called_what_is_printed_beside_it():
+    from app.core.forms import says_nothing
+
+    for name in ("Texto1", "undefined_2", "Casilla de verificación5", "a[0].f1_02[0]", "23"):
+        assert says_nothing(name), name
+    for name in ("DNI", "datos.nombre", "Nombre 1", "cp", "importe2"):
+        assert not says_nothing(name), name
+    with pymupdf.open() as doc:
+        page = doc.new_page()
+        for i, (name, printed) in enumerate((("Texto1", "D.N.I.:"), ("Texto2", "Código postal"))):
+            page.insert_text((50, 114 + i * 40), printed, fontsize=10)
+            widget = pymupdf.Widget()
+            widget.field_name, widget.field_type = name, pymupdf.PDF_WIDGET_TYPE_TEXT
+            widget.rect = pymupdf.Rect(150, 100 + i * 40, 300, 120 + i * 40)
+            page.add_widget(widget)
+        fields = page_fields(doc, 0)
+    assert [field.title for field in fields] == ["D.N.I", "Código postal"]
+    assert [datum_for(field.label, field.name) for field in fields] == ["id", "postcode"]

@@ -848,6 +848,7 @@ class PdfView(QAbstractScrollArea):
         self._places_forward: list[tuple[int, float]] = []
         self._search_landed: tuple[int, float] | None = None
         self._fields: dict[int, list[FormField]] = {}  # fields of a form, by page
+        self._filled: dict[str, str] = {}  # written just now, on its way to the helper
         self._form_told = False
         self.highlight_fields = True  # the boxes of a form are tinted
         self.field_editor: FieldEditor | None = None
@@ -1108,6 +1109,7 @@ class PdfView(QAbstractScrollArea):
         if not self._undo:
             return False
         self.set_annotations_shown(True)  # a change that is not seen would be a trap
+        self._filled.clear()
         order = self._undo.pop()
         self._changing[self.service.apply(order, undo=True)] = "undo"
         self.history_changed.emit()
@@ -1129,6 +1131,7 @@ class PdfView(QAbstractScrollArea):
         if not self._redo:
             return False
         self.set_annotations_shown(True)
+        self._filled.clear()
         order = self._redo.pop()
         self._changing[self.service.apply(order)] = "redo"
         self.history_changed.emit()
@@ -1277,6 +1280,7 @@ class PdfView(QAbstractScrollArea):
         self._doc_links.clear()
         self._page_links.clear()
         self._fields.clear()
+        self._filled.clear()
         self._form_told = False
         self._end_field_editing()
         if self._document is not None:
@@ -1487,6 +1491,7 @@ class PdfView(QAbstractScrollArea):
         self._page_links.clear()
         self._forget_places()
         self._fields.clear()
+        self._filled.clear()
         self._form_told = False
         self._end_field_editing()
         self._asked_notes.clear()
@@ -3597,6 +3602,15 @@ class PdfView(QAbstractScrollArea):
         if self._document is None:
             return
         fields = list(found)
+        if not self._changing:
+            self._filled.clear()  # what was read has everything
+        # Read before the last changes: what was just written is not in it.
+        fields = [
+            self._with_value(field, self._filled[field.name])
+            if field.name in self._filled
+            else field
+            for field in fields
+        ]
         if fields or page in self._fields:
             self._fields[page] = fields
             self.viewport().update()
@@ -3713,18 +3727,18 @@ class PdfView(QAbstractScrollArea):
             )
         return value
 
+    @staticmethod
+    def _with_value(field: FormField, value: str) -> FormField:
+        if field.kind in (CHECK, RADIO):
+            value = field.on if value and value == field.on else ""
+        return replace(field, value=value)
+
     def _show_filled(self, field: FormField, value: str) -> None:
         """Seen at once, before the engine answers (a second click must know it)."""
+        self._filled[field.name] = value
         for page, fields in self._fields.items():
             self._fields[page] = [
-                replace(
-                    other,
-                    value=(other.on if value and value == other.on else "")
-                    if other.kind in (CHECK, RADIO)
-                    else value,
-                )
-                if other.name == field.name
-                else other
+                self._with_value(other, value) if other.name == field.name else other
                 for other in fields
             ]
         self.viewport().update()

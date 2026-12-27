@@ -398,3 +398,17 @@ def test_tab_selects_what_a_field_had(looks, wait_until):
     looks.focus_field(+1)
     assert looks.field_editor.field.name == "libre"
     assert looks.field_editor.box.selectedText() == "Ana"
+
+
+def test_a_reading_from_before_does_not_hide_what_was_just_written(form, wait_until):
+    """Filling fast: the fields read before the last change come after it."""
+    before = form.fields_of(0)
+    click_field(form, "nombre")
+    form.field_editor.box.insert("Ana")
+    form.field_editor.finish(0)
+    assert form._changing
+    form._store_fields(0, before)
+    assert value_of(form, "nombre") == "Ana"
+    settle(form, wait_until)
+    assert form.undo()
+    wait_until(lambda: value_of(form, "nombre") == "")

@@ -21,9 +21,10 @@ running the scripts of the PDF (see ``app.core.form_calc``).
 from __future__ import annotations
 
 import re
+import unicodedata
 from dataclasses import dataclass
 
-from app.core import form_calc
+from app.core import form_calc, form_detect
 from app.core.commands import CommandError, register_reader
 from app.core.notes import MONO, SANS, SERIF
 
@@ -59,7 +60,7 @@ class FormField:
     value: str  # text or choice; for a check box or an option, its "on" name or ""
     on: str = ""  # check box and option: the name of its "on" state
     choices: tuple[str, ...] = ()
-    label: str = ""  # the description the form gives, if any
+    label: str = ""  # the description the form gives; if none, what is printed beside it
     read_only: bool = False
     multiline: bool = False
     max_length: int = 0  # 0: no limit
@@ -217,6 +218,7 @@ def page_fields(doc, number: int) -> list[FormField]:
     page = doc[number]
     found = []
     worked_out = set(form_calc.calculated_fields(doc))
+    words = None  # of the page: read once, and only if some field says nothing
     for widget in page.widgets() or ():
         kind = _kind(widget)
         if kind is None:
@@ -227,6 +229,12 @@ def page_fields(doc, number: int) -> list[FormField]:
             flags = int(widget.field_flags or 0)
             on = _on_state(widget) if kind in (CHECK, RADIO) else ""
             rect = (widget.rect * page.rotation_matrix).normalize()
+            label = str(widget.field_label or "").strip()
+            if not label and kind != RADIO and says_nothing(str(widget.field_name or "")):
+                if words is None:
+                    words = form_detect.page_words(page)
+                label = form_detect.printed_label(words, tuple(rect), kind)
+                label = label.replace("_", ".")  # it is read, not a name of the PDF
             found.append(
                 FormField(
                     page=number,
@@ -237,7 +245,7 @@ def page_fields(doc, number: int) -> list[FormField]:
                     value=_value(doc, widget, kind, on),
                     on=on,
                     choices=_choices(widget) if kind in (COMBO, LIST) else (),
-                    label=str(widget.field_label or ""),
+                    label=label,
                     read_only=bool(flags & READ_ONLY),
                     multiline=kind == TEXT and bool(flags & MULTILINE),
                     max_length=int(widget.text_maxlen or 0) if kind == TEXT else 0,
@@ -257,6 +265,26 @@ def page_fields(doc, number: int) -> list[FormField]:
         except Exception:
             continue  # a damaged field is left out; the rest are filled
     return _by_rows(found)
+
+
+# What programs call a field nobody named: "Texto1", "Text Field 3", "undefined_2",
+# "Casilla de verificación5", "fill_12", "f1_02[0]", "T7", "23".
+_NO_NAME = re.compile(
+    r"(cuadro de |campo de |field )?(texto|text|textbox|campo|field|fill|undefined|untitled"
+    r"|sin titulo|casilla( de verificacion)?|check ?box|cb|combo( ?box)?|cuadro combinado"
+    r"|lista|list( ?box)?|desplegable|dropdown|[a-z])?( ?(field|box|de texto))?( ?\d+)*",
+)
+
+
+def says_nothing(name: str) -> bool:
+    """Whether the name of a field is only a number the program gave it."""
+    last = re.sub(r"\[\d+\]$", "", name.rsplit(".", 1)[-1])
+    last = "".join(
+        char
+        for char in unicodedata.normalize("NFD", last.lower())
+        if not unicodedata.combining(char)
+    )
+    return _NO_NAME.fullmatch(re.sub(r"[^a-z0-9]+", " ", last).strip()) is not None
 
 
 def _by_rows(fields: list[FormField]) -> list[FormField]:
