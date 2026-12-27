@@ -87,6 +87,10 @@ msgstr "&Ara no"
 msgid "&Alineación:"
 msgstr "&Alineació:"
 
+#: app/ui/features.py
+msgid "&Anotar"
+msgstr "&Anotar"
+
 #: app/ui/compare_window.py
 msgid "&Anterior"
 msgstr "&Anterior"
@@ -169,6 +173,10 @@ msgstr "&Qualitat:"
 #: app/ui/organize_dialogs.py
 msgid "&Cambiar carpeta…"
 msgstr "&Canviar la carpeta…"
+
+#: app/ui/features.py
+msgid "&Cambiar el contenido"
+msgstr "&Canviar el contingut"
 
 #: app/ui/keys_tab.py
 msgid "&Cambiar tecla…"
@@ -271,6 +279,10 @@ msgstr "&Fixar el que s'ha emplenat: ja no es podrà canviar"
 msgid "&Firmar varios documentos…"
 msgstr "&Signar diversos documents…"
 
+#: app/ui/features.py
+msgid "&Firmar y sellar"
+msgstr "&Signar i segellar"
+
 #: app/ui/field_dialog.py
 #: app/ui/organize_dialogs.py
 msgid "&Formato:"
@@ -312,6 +324,10 @@ msgstr "&Desa:"
 #: app/ui/attachments_dialog.py
 msgid "&Guardar…"
 msgstr "&Desar…"
+
+#: app/ui/main_window.py
+msgid "&Herramientas"
+msgstr "&Eines"
 
 #: app/ui/scan_dialog.py
 msgid "&Hojas desde:"
@@ -356,6 +372,10 @@ msgstr "&Intercanviar"
 #: app/ui/main_window.py
 msgid "&Ir a página…"
 msgstr "&Anar a la pàgina…"
+
+#: app/ui/features.py
+msgid "&Leer y estudiar"
+msgstr "&Llegir i estudiar"
 
 #: app/ui/settings_dialog.py
 msgid "&Letra de los campos nuevos:"
@@ -454,6 +474,10 @@ msgstr "&Posar"
 msgid "&Propiedades del documento…"
 msgstr "&Propietats del document…"
 
+#: app/ui/features.py
+msgid "&Páginas"
+msgstr "&Pàgines"
+
 #: app/ui/print_dialog.py
 msgid "&Páginas por hoja:"
 msgstr "&Pàgines per full:"
@@ -503,6 +527,10 @@ msgstr "&Recuperar"
 msgid "&Rehacer"
 msgstr "&Refer"
 
+#: app/ui/features.py
+msgid "&Rellenar"
+msgstr "&Emplenar"
+
 #: app/ui/organize_dialogs.py
 msgid "&Rellenar su formulario"
 msgstr "E&mplenar-ne el formulari"
@@ -544,6 +572,10 @@ msgid "&Subir"
 msgstr "&Pujar"
 
 #: app/ui/main_window.py
+msgid "&Tamaño en pantalla"
+msgstr "&Mida a la pantalla"
+
+#: app/ui/main_window.py
 msgid "&Tema"
 msgstr "&Tema"
 
@@ -583,6 +615,10 @@ msgstr "&Totes les que són més amples que altes ({0})"
 #: app/ui/properties_dialog.py
 msgid "&Título:"
 msgstr "&Títol:"
+
+#: app/ui/features.py
+msgid "&Unir, dividir y comparar"
+msgstr "&Unir, dividir i comparar"
 
 #: app/ui/field_dialog.py
 msgid "&Valor al marcarla:"
@@ -1028,6 +1064,7 @@ msgstr "S'està obrint «{0}»…"
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/password_dialog.py
+#: app/ui/pdf_view.py
 msgid "Abrir"
 msgstr "Obrir"
 
@@ -1607,8 +1644,8 @@ msgid "Archivo → «Volver a abrir la pestaña cerrada», o clic derecho en una
 msgstr "Fitxer → «Tornar a obrir la pestanya tancada», o clic dret en una pestanya."
 
 #: app/ui/main_window.py
-msgid "Archivo, Editar, Ver y Ayuda (Alt+M)"
-msgstr "Fitxer, Edita, Visualitza i Ajuda (Alt+M)"
+msgid "Archivo, Editar, Ver, Herramientas y Ayuda (Alt+M)"
+msgstr "Fitxer, Edita, Visualitza, Eines i Ajuda (Alt+M)"
 
 #: app/ui/attachments_dialog.py
 #: app/ui/settings_dialog.py
@@ -1775,7 +1812,9 @@ msgstr "Arrossega-ho per moure-ho, estira els punts per allargar-ho, o fes servi
 msgid "artículo apartado sección capítulo ley boe tema"
 msgstr "article apartat secció capítol llei boe tema"
 
+#: app/ui/pdf_view.py
 #: app/ui/photo_scan_dialog.py
+#: app/ui/picked_bar.py
 #: app/ui/scan_dialog.py
 #: app/ui/settings_dialog.py
 msgid "Aspecto"
@@ -2363,6 +2402,10 @@ msgstr "Cercar i tapar dades"
 msgid "Buscarlo en la ayuda"
 msgstr "Cercar-ho a l'ajuda"
 
+#: app/ui/features.py
+msgid "C&onvertir y exportar"
+msgstr "C&onvertir i exportar"
+
 #: app/ui/organize_dialogs.py
 msgid "C&opiar su texto y sus imágenes"
 msgstr "C&opiar-ne el text i les imatges"
@@ -2584,6 +2627,10 @@ msgstr "Canviar la nota"
 #: app/ui/help_topics.py
 msgid "Cambiar las teclas"
 msgstr "Canviar les tecles"
+
+#: app/ui/pdf_view.py
+msgid "Cambiar lo que dice (Intro, o doble clic)"
+msgstr "Canviar el que diu (Intro, o doble clic)"
 
 #: app/ui/conversation_panel.py
 msgid "Cambiar lo que dice {0}"
@@ -3029,6 +3076,7 @@ msgstr "Columna per a {0}"
 msgid "Columna que da nombre a cada archivo"
 msgstr "Columna que dona nom a cada fitxer"
 
+#: app/ui/note_panel.py
 #: app/ui/pdf_view.py
 msgid "Comentario"
 msgstr "Comentari"
@@ -3041,6 +3089,10 @@ msgstr "comentari apunt post-it"
 #: app/ui/help_topics.py
 msgid "comentario post-it pósit adhesiva responder respuesta contestar nota de otro adobe"
 msgstr "comentari post-it adhesiva respondre resposta contestar nota d'un altre adobe"
+
+#: app/ui/pdf_view.py
+msgid "Comentario ●"
+msgstr "Comentari ●"
 
 #: app/ui/settings_dialog.py
 msgid "Como el Mac ({0})"
@@ -3285,6 +3337,7 @@ msgid "Con otro documento: elígelo (de los abiertos, de la Carpeta de documento
 msgstr "Amb un altre document: tria'l (dels oberts, de la Carpeta de documents o un altre) i, si el saps, el lloc («3.2», «capítol II»). S'obre al costat: ajusta el lloc i prem «Enllaçar aquí»."
 
 #: app/ui/main_window.py
+#: app/ui/picked_look.py
 msgid "Con remates (como Times)"
 msgstr "Amb serifs (com Times)"
 
@@ -3723,8 +3776,8 @@ msgid "Ctrl+Intro o un clic fuera lo dejan puesto. Después se puede mover."
 msgstr "Ctrl+Retorn o un clic fora el deixen posat. Després es pot moure."
 
 #: app/ui/help_topics.py
-msgid "Ctrl+Intro, «Hecho» o un clic fuera lo dejan puesto. Esc lo deja todo como estaba."
-msgstr "Ctrl+Retorn, «Fet» o un clic fora el deixen posat. Esc ho deixa tot com estava."
+msgid "Ctrl+Intro, Esc, «Hecho» o un clic fuera lo dejan puesto. Deshacer (Ctrl+Z) lo quita."
+msgstr "Ctrl+Retorn, Esc, «Fet» o un clic fora el deixen posat. Desfer (Ctrl+Z) el treu."
 
 #: app/ui/help_topics.py
 msgid "Ctrl+Tab pasa a la siguiente; la X, Ctrl+W o un clic con la rueda la cierran."
@@ -3767,6 +3820,10 @@ msgstr "Compte: és l'últim intent. Si el PIN no és correcte, la targeta es bl
 #: app/ui/attachments_dialog.py
 msgid "Cuidado: hay un programa. Ábrelo solo si confías en quien te envió el PDF."
 msgstr "Compte: hi ha un programa. Obre'l només si confies en qui t'ha enviat el PDF."
+
+#: app/ui/picked_look.py
+msgid "Cursiva"
+msgstr "Cursiva"
 
 #: app/ui/text_editor.py
 msgid "Cursiva (Ctrl+I)"
@@ -4652,6 +4709,7 @@ msgid "E&scáner:"
 msgstr "E&scàner:"
 
 #: app/ui/main_window.py
+#: app/ui/pdf_view.py
 msgid "Editar"
 msgstr "Edita"
 
@@ -6109,6 +6167,10 @@ msgstr "Escriu quant fa en realitat el que acabes de mesurar."
 msgid "Escribe cómo debe decir. Se escribe con la misma letra del documento y el resto de la línea se ajusta solo."
 msgstr "Escriu com ha de dir. S'escriu amb la mateixa lletra del document i la resta de la línia s'ajusta sola."
 
+#: app/ui/note_panel.py
+msgid "Escribe el comentario…"
+msgstr "Escriu el comentari…"
+
 #: app/ui/main_window.py
 msgid "Escribe el PIN de la tarjeta para firmar con «{0}»."
 msgstr "Escriu el PIN de la targeta per signar amb «{0}»."
@@ -6194,8 +6256,8 @@ msgid "Escribe y dibuja en una tableta o un Surface como en papel."
 msgstr "Escriu i dibuixa en una tauleta o un Surface com en paper."
 
 #: app/ui/help_topics.py
-msgid "Escribe y pulsa Guardar (o Ctrl+Intro). Esc la descarta."
-msgstr "Escriu i prem Desar (o Ctrl+Retorn). Esc la descarta."
+msgid "Escribe y pulsa Guardar (o Ctrl+Intro, Esc o un clic fuera). «Cancelar» la descarta."
+msgstr "Escriu i prem Desar (o Ctrl+Retorn, Esc o un clic fora). «Cancel·lar» la descarta."
 
 #: app/ui/main_window.py
 msgid "Escribe y pulsa Tab para pasar al siguiente campo; Esc para terminar."
@@ -6243,6 +6305,10 @@ msgstr "Escriure &amb:"
 msgid "escribir a mano; pintar; hacer un dibujo; garabatear"
 msgstr "escriure a mà; pintar; fer un dibuix; gargotejar"
 
+#: app/ui/pdf_view.py
+msgid "Escribir algo sobre esto (Intro)"
+msgstr "Escriure alguna cosa sobre això (Intro)"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "escribir apunte"
@@ -6282,6 +6348,10 @@ msgstr "escriure a sobre text sense camps"
 #: app/ui/help_topics.py
 msgid "Escribir texto sobre la página"
 msgstr "Escriure text sobre la pàgina"
+
+#: app/ui/pdf_view.py
+msgid "Escribir un comentario…"
+msgstr "Escriure un comentari…"
 
 #: app/ui/my_data_dialog.py
 msgid "Escríbelos una vez y ponlos en los formularios con un clic. Se guardan solo en este ordenador y nunca se envían a ningún sitio. Deja en blanco lo que no quieras guardar. Si rellenas papeles de una empresa, añade un perfil de empresa."
@@ -6699,6 +6769,10 @@ msgstr "Exportar"
 msgid "Exportar resumen"
 msgstr "Exportar el resum"
 
+#: app/ui/features.py
+msgid "Extraer"
+msgstr "Extreure"
+
 #: app/ui/side_panel.py
 msgid "Extraer a un documento nuevo…"
 msgstr "Extreure a un document nou…"
@@ -6830,6 +6904,7 @@ msgid "Fin del documento."
 msgstr "Final del document."
 
 #: app/ui/main_window.py
+#: app/ui/picked_look.py
 msgid "Fino"
 msgstr "Fi"
 
@@ -7089,8 +7164,8 @@ msgid "fosforito marcar color"
 msgstr "fluorescent marcar color"
 
 #: app/ui/help_topics.py
-msgid "fosforito rotulador marcar amarillo"
-msgstr "fluorescent retolador marcar groc"
+msgid "fosforito rotulador marcar amarillo comentar comentario opinar apuntar al lado"
+msgstr "fluorescent retolador marcar groc comentar comentari opinar apuntar al costat"
 
 #: app/ui/help_topics.py
 msgid "foto logo mover quitar sustituir"
@@ -7239,14 +7314,24 @@ msgid "Gris oscuro"
 msgstr "Gris fosc"
 
 #: app/ui/main_window.py
+#: app/ui/picked_look.py
 msgid "Grosor"
 msgstr "Gruix"
+
+#: app/ui/picked_look.py
+msgid "Grosor de la flecha y el recuadro"
+msgstr "Gruix de la fletxa i el requadre"
 
 #: app/ui/shape_tool.py
 msgid "Grosor de la línea"
 msgstr "Gruix de la línia"
 
+#: app/ui/picked_bar.py
+msgid "Grosor, opacidad, tipo de letra…"
+msgstr "Gruix, opacitat, tipus de lletra…"
+
 #: app/ui/main_window.py
+#: app/ui/picked_look.py
 msgid "Grueso"
 msgstr "Gruixut"
 
@@ -7594,6 +7679,10 @@ msgstr "Ha canviat de l'anterior a la nova"
 msgid "Ha ocurrido un error"
 msgstr "S'ha produït un error"
 
+#: app/ui/pdf_view.py
+msgid "Hacer así los siguientes"
+msgstr "Fer així els següents"
+
 #: app/ui/steps_box.py
 msgid "Hacer este paso antes"
 msgstr "Fer aquest pas abans"
@@ -7716,6 +7805,10 @@ msgid "Haz clic donde van: se ponen en el mismo sitio de todas las hojas."
 msgstr "Fes clic on van: es posen al mateix lloc de tots els fulls."
 
 #: app/ui/help_topics.py
+msgid "Haz clic en algo ya resaltado y sale una barra pequeña: cambia el color o la opacidad, bórralo o escribe un comentario."
+msgstr "Fes clic en una cosa ja ressaltada i surt una barra petita: canvia'n el color o l'opacitat, esborra-la o escriu-hi un comentari."
+
+#: app/ui/help_topics.py
 msgid "Haz clic en cada esquina del plano. La distancia acaba en el segundo clic; las otras, con doble clic en la última esquina."
 msgstr "Fes clic a cada cantonada del plànol. La distància acaba al segon clic; les altres, amb doble clic a l'última cantonada."
 
@@ -7746,6 +7839,18 @@ msgstr "Fes clic en un paràgraf per escriure-hi, o arrossega'l per moure'l (Esc
 #: app/ui/help_topics.py
 msgid "Haz clic en un subrayado para cambiarle el color sin hacerlo otra vez."
 msgstr "Fes clic en un subratllat per canviar-ne el color sense tornar-lo a fer."
+
+#: app/ui/help_topics.py
+msgid "Haz clic en un subrayado para cambiarle el color, borrarlo o escribir un comentario sobre él."
+msgstr "Fes clic en un subratllat per canviar-ne el color, esborrar-lo o escriure-hi un comentari."
+
+#: app/ui/help_topics.py
+msgid "Haz clic en un trazo ya dibujado para cambiarle el color, el grosor («Aspecto») o escribir un comentario."
+msgstr "Fes clic en un traç ja dibuixat per canviar-ne el color, el gruix («Aspecte») o escriure-hi un comentari."
+
+#: app/ui/help_topics.py
+msgid "Haz clic en una forma ya puesta y pulsa «Aspecto» para cambiarle el grosor, el relleno o la línea. «Hacer así los siguientes» deja la herramienta igual que ella."
+msgstr "Fes clic en una forma ja posada i prem «Aspecte» per canviar-ne el gruix, el farciment o la línia. «Fer així els següents» deixa l'eina igual que ella."
 
 #: app/ui/main_window.py
 msgid "Haz clic en una imagen para elegirla: arrástrala, tira de una esquina, Supr la quita y el botón derecho la sustituye (Esc: dejarlo)."
@@ -7929,6 +8034,7 @@ msgid "Idiomas descargados para traducir"
 msgstr "Idiomes baixats per traduir"
 
 #: app/ui/annotation_panel.py
+#: app/ui/features.py
 #: app/ui/pdf_view.py
 msgid "Imagen"
 msgstr "Imatge"
@@ -8781,6 +8887,10 @@ msgid "Leer desde lo que se ve en la página"
 msgstr "Llegir des del que es veu a la pàgina"
 
 #: app/ui/pdf_view.py
+msgid "Leer el comentario y responder (Intro)"
+msgstr "Llegir el comentari i respondre (Intro)"
+
+#: app/ui/pdf_view.py
 msgid "Leer el comentario y responder…"
 msgstr "Llegir el comentari i respondre…"
 
@@ -8829,6 +8939,18 @@ msgstr "Llegir la nota…"
 #: app/ui/settings_dialog.py
 msgid "Leer la página con el &cursor de lectura (F7)"
 msgstr "Llegir la pàgina amb el &cursor de lectura (F7)"
+
+#: app/ui/pdf_view.py
+msgid "Leer o cambiar el comentario…"
+msgstr "Llegir o canviar el comentari…"
+
+#: app/ui/pdf_view.py
+msgid "Leer o cambiar la nota (Intro)"
+msgstr "Llegir o canviar la nota (Intro)"
+
+#: app/ui/pdf_view.py
+msgid "Leer o cambiar lo que has escrito (Intro)"
+msgstr "Llegir o canviar el que has escrit (Intro)"
 
 #: app/ui/pdf_view.py
 msgid "Leer y responder…"
@@ -9035,6 +9157,10 @@ msgstr "El que s'ha fet amb altres programes no es mou: es pot esborrar, i les s
 msgid "Lo piden los juzgados (LexNET) y algunas sedes; si la sede no lo dice, no hace falta."
 msgstr "Ho demanen els jutjats (LexNET) i algunes seus; si la seu no ho diu, no cal."
 
+#: app/ui/pdf_view.py
+msgid "Lo próximo que pongas saldrá con este color y este aspecto"
+msgstr "El pròxim que posis sortirà amb aquest color i aquest aspecte"
+
 #: app/ui/help_topics.py
 msgid "Lo que abres es una copia: si la cambias, el PDF no cambia. Para cambiar un adjunto, guárdalo, cámbialo y vuelve a añadirlo. Esas copias se borran solas al día siguiente, al abrir el programa."
 msgstr "El que obres és una còpia: si la canvies, el PDF no canvia. Per canviar un adjunt, desa'l, canvia'l i torna'l a afegir. Aquestes còpies s'esborren soles l'endemà, en obrir el programa."
@@ -9110,6 +9236,10 @@ msgstr "El que es veu en passar-hi el ratolí (opcional)"
 #: app/ui/main_window.py
 msgid "Lo que tapes se borra de verdad: el texto, la parte de las imágenes y lo dibujado debajo, y también las notas y los enlaces que lo toquen. Nadie podrá copiarlo ni encontrarlo."
 msgstr "El que tapis s'esborra de debò: el text, la part de les imatges i el que està dibuixat a sota, i també les notes i els enllaços que ho toquin. Ningú no ho podrà copiar ni trobar."
+
+#: app/ui/help_topics.py
+msgid "Lo que tiene comentario lleva un globito al final: pasa el ratón para leerlo y haz clic para cambiarlo. Sale también en «Anotaciones» y en el resumen."
+msgstr "El que té comentari porta un globus petit al final: passa-hi el ratolí per llegir-lo i fes-hi clic per canviar-lo. També surt a «Anotacions» i al resum."
 
 #: app/ui/crop_dialog.py
 msgid "Lo recortado se esconde en todos los lectores, al ver y al imprimir, pero sigue dentro del archivo. Para quitar datos de verdad, usa «Tapar datos». Deshacer lo vuelve a enseñar."
@@ -9268,6 +9398,10 @@ msgstr "Els originals no es toquen mai. Si un nom ja existeix, la còpia porta u
 msgid "Los que se ponen en los huecos no lo llevan: el papel ya tiene su línea"
 msgstr "Els que es posen als buits no en porten: el paper ja té la seva línia"
 
+#: app/ui/main_window.py
+msgid "Los siguientes saldrán con este color y este aspecto."
+msgstr "Els següents sortiran amb aquest color i aquest aspecte."
+
 #: app/ui/help_topics.py
 msgid "Los totales y los importes de las facturas se calculan y se ponen con su formato, como al rellenar a mano."
 msgstr "Els totals i els imports de les factures es calculen i es posen amb el seu format, com en emplenar a mà."
@@ -9316,6 +9450,7 @@ msgid "Línea de varios tramos"
 msgstr "Línia de diversos trams"
 
 #: app/ui/main_window.py
+#: app/ui/picked_look.py
 msgid "Línea discontinua"
 msgstr "Línia discontínua"
 
@@ -9779,6 +9914,7 @@ msgid "Muy grande"
 msgstr "Molt gran"
 
 #: app/ui/main_window.py
+#: app/ui/picked_look.py
 msgid "Muy grueso"
 msgstr "Molt gruixut"
 
@@ -9795,6 +9931,7 @@ msgid "Muévete por líneas con las flechas; al cambiar de página te dice cuál
 msgstr "Mou-te per línies amb les fletxes; en canviar de pàgina et diu quina és."
 
 #: app/ui/main_window.py
+#: app/ui/picked_look.py
 msgid "Máquina de escribir (como Courier)"
 msgstr "Màquina d'escriure (com Courier)"
 
@@ -9871,6 +10008,10 @@ msgstr "Necessita el text del document: en un escanejat, primer «Reconèixer el
 
 #: app/ui/signature_dialog.py
 msgid "Negra"
+msgstr "Negreta"
+
+#: app/ui/picked_look.py
+msgid "Negrita"
 msgstr "Negreta"
 
 #: app/ui/text_editor.py
@@ -10593,6 +10734,7 @@ msgstr "Nom:"
 
 #: app/ui/main_window.py
 #: app/ui/paragraph_editor.py
+#: app/ui/picked_look.py
 msgid "Normal"
 msgstr "Normal"
 
@@ -10865,6 +11007,7 @@ msgid "Omitir esta versión"
 msgstr "Ometre aquesta versió"
 
 #: app/ui/color_menu.py
+#: app/ui/picked_look.py
 msgid "Opacidad"
 msgstr "Opacitat"
 
@@ -11106,20 +11249,12 @@ msgid "Para buscar en todos tus documentos a la vez, usa la «Carpeta de documen
 msgstr "Per cercar a tots els teus documents alhora, fes servir la «Carpeta de documents» (mode Anotar)."
 
 #: app/ui/help_topics.py
-msgid "Para cambiar el color de algo ya resaltado, haz clic en él y elige otro en la barra pequeña que sale."
-msgstr "Per canviar el color d'una cosa ja ressaltada, fes-hi clic i tria'n un altre a la barra petita que surt."
-
-#: app/ui/help_topics.py
-msgid "Para cambiar el color de un subrayado, haz clic en él y elige otro."
-msgstr "Per canviar el color d'un subratllat, fes-hi clic i tria'n un altre."
-
-#: app/ui/help_topics.py
 msgid "Para cambiar lo que dice, haz doble clic en el texto."
 msgstr "Per canviar el que diu, fes doble clic al text."
 
 #: app/ui/help_topics.py
-msgid "Para cambiar un texto ya puesto, haz doble clic en él."
-msgstr "Per canviar un text ja posat, fes-hi doble clic."
+msgid "Para cambiar un texto ya puesto, haz doble clic en él. Con un clic lo eliges: «Aspecto» le cambia el tipo de letra y el tamaño sin abrirlo."
+msgstr "Per canviar un text ja posat, fes-hi doble clic. Amb un clic el tries: «Aspecte» en canvia el tipus de lletra i la mida sense obrir-lo."
 
 #: app/ui/main_window.py
 msgid "Para comprobar la firma, ábrelo con Adobe Reader o súbelo a VALIDe (valide.redsara.es)."
@@ -12006,6 +12141,10 @@ msgid "Propiedades del documento"
 msgstr "Propietats del document"
 
 #: app/ui/features.py
+msgid "Prote&ger y enviar"
+msgstr "Prote&gir i enviar"
+
+#: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "proteger clave cifrar quitar cambiar impedir imprimir copiar permisos restringir"
 msgstr "protegir clau xifrar treure canviar impedir imprimir copiar permisos restringir"
@@ -12797,6 +12936,10 @@ msgstr "Treure el camp"
 msgid "Quitar el campo elegido (Supr)"
 msgstr "Treure el camp triat (Supr)"
 
+#: app/ui/note_panel.py
+msgid "Quitar el comentario"
+msgstr "Treure el comentari"
+
 #: app/ui/main_window.py
 msgid "Quitar el documento de la derecha, sin cerrarlo"
 msgstr "Treure el document de la dreta, sense tancar-lo"
@@ -13080,10 +13223,6 @@ msgstr "Reconèixer el text"
 msgid "Reconocer texto en otros idiomas"
 msgstr "Reconèixer text en altres idiomes"
 
-#: app/ui/features.py
-msgid "Reconocer texto, ver al lado, ver solo el texto, leer en voz alta, contar palabras, medir, poner una imagen, enlazar, carpeta de documentos, márgenes y hojas"
-msgstr "Reconèixer text, veure al costat, veure només el text, llegir en veu alta, comptar paraules, mesurar, posar una imatge, enllaçar, carpeta de documents, marges i fulls"
-
 #: app/ui/ocr_banner.py
 msgid "Reconociendo el texto: página {0} de {1}. Puedes seguir leyendo mientras tanto."
 msgstr "S'està reconeixent el text: pàgina {0} de {1}. Mentrestant pots continuar llegint."
@@ -13297,6 +13436,7 @@ msgid "relleno"
 msgstr "emplenament"
 
 #: app/ui/main_window.py
+#: app/ui/picked_look.py
 msgid "Relleno claro"
 msgstr "Emplenament clar"
 
@@ -14423,6 +14563,7 @@ msgid "Sin protección: se puede hacer todo."
 msgstr "Sense protecció: es pot fer tot."
 
 #: app/ui/main_window.py
+#: app/ui/picked_look.py
 msgid "Sin remates (como Arial)"
 msgstr "Sense serifs (com Arial)"
 
@@ -14773,6 +14914,7 @@ msgid "Tamaño de la letra: {0}"
 msgstr "Mida de la lletra: {0}"
 
 #: app/ui/main_window.py
+#: app/ui/picked_look.py
 msgid "Tamaño de letra"
 msgstr "Mida de lletra"
 
@@ -15176,6 +15318,7 @@ msgstr "Tipus d'imatge"
 
 #: app/ui/main_window.py
 #: app/ui/paragraph_editor.py
+#: app/ui/picked_look.py
 msgid "Tipo de letra"
 msgstr "Tipus de lletra"
 
@@ -15874,6 +16017,10 @@ msgstr "Veure adjunts"
 #: app/ui/main_window.py
 msgid "Ver al lado"
 msgstr "Veure al costat"
+
+#: app/ui/features.py
+msgid "Ver al lado, ver solo el texto, leer en voz alta, contar palabras, medir, enlazar, carpeta de documentos, márgenes y hojas"
+msgstr "Veure al costat, veure només el text, llegir en veu alta, comptar paraules, mesurar, enllaçar, carpeta de documents, marges i fulls"
 
 #: app/ui/command_palette.py
 msgid "Ver cómo ayudar al proyecto, si quieres"

@@ -719,7 +719,6 @@ FEATURES: list[Feature] = [
         "Extraer páginas",
         "Sacar las páginas elegidas a un documento nuevo",
         "sacar copiar separar páginas nuevo",
-        toolbar=False,
     ),
     _f(
         "new_document",
@@ -916,6 +915,8 @@ SHORT_NAMES = {
     "fit_page": QT_TRANSLATE_NOOP("Features", "Página entera"),
     "email": QT_TRANSLATE_NOOP("Features", "Correo"),
     "read_aloud": QT_TRANSLATE_NOOP("Features", "En voz alta"),
+    "add_image": QT_TRANSLATE_NOOP("Features", "Imagen"),
+    "extract_pages": QT_TRANSLATE_NOOP("Features", "Extraer"),
 }
 
 
@@ -946,9 +947,8 @@ GROUPS = {
             QT_TRANSLATE_NOOP("Features", "Más"),
             QT_TRANSLATE_NOOP(
                 "Features",
-                "Reconocer texto, ver al lado, ver solo el texto, leer en voz alta, contar "
-                "palabras, medir, poner una imagen, enlazar, carpeta de documentos, márgenes "
-                "y hojas",
+                "Ver al lado, ver solo el texto, leer en voz alta, contar palabras, medir, "
+                "enlazar, carpeta de documentos, márgenes y hojas",
             ),
             "more_tools",
         ),
@@ -981,7 +981,12 @@ ALSO_IN_MENU = {
     "read_aloud": "more_study",
     "word_count": "more_study",
     "measure": "more_study",
+    "ocr": "convert",
 }
+
+# Always in sight, in every mode, at the side of «Menú» (audit V.18): whoever
+# fills a form or moves pages makes mistakes too.
+QUICK = ("save", "undo", "redo")
 
 IN_MENU = {
     "squiggly": "underline",
@@ -994,6 +999,7 @@ IN_MENU = {
     "replace": "edit_text",
     "find_data": "redact",
     "sign_close": "sign_certificate",
+    "sign_many": "sign_certificate",
     "clear_form": "fill_form",
     "export_form": "fill_form",
     "import_form": "fill_form",
@@ -1005,11 +1011,9 @@ IN_MENU = {
     "copy_pages": "pages",
     "paste_pages": "pages",
     "replace_pages": "insert_pages",
-    "extract_pages": "pages",
     "hide_annotations": "annotations",
     "summary": "annotations",
     "clean_copy": "annotations",
-    "ocr": "more_study",
     "fit_comfortable": "fit_width",
     "fit_page": "fit_width",
     "only_text": "reading_mode",
@@ -1017,7 +1021,6 @@ IN_MENU = {
     "word_count": "reading_mode",
     "beside": "two_views",
     "two_pages": "two_views",
-    "add_image": "more_study",
     "link": "more_study",
     "library": "more_study",
     "margins": "more_study",
@@ -1043,7 +1046,9 @@ FEATURES = [
         feature,
         short=SHORT_NAMES.get(feature.id, ""),
         menu=IN_MENU.get(feature.id, ""),
-        toolbar=feature.toolbar and feature.id not in IN_MENU,
+        toolbar=feature.toolbar
+        and feature.id not in IN_MENU
+        and (feature.id not in QUICK or feature.mode is READ),
     )
     for feature in FEATURES
 ]
@@ -1075,6 +1080,137 @@ def search_features(query: str, features: list[Feature] | None = None) -> list[F
     if not query.split():
         return list(candidates)
     return _find_features(query, candidates) or everyday.nearly(query, candidates)
+
+
+# «Menú → Herramientas»: every function that changes or reads the document, by
+# what one wants to do, whatever the mode (audit V.18: nothing in one place
+# only). "-" draws a line. What Archivo, Editar and Ver have is not repeated,
+# except what one would look for here.
+TOOL_MENUS = (
+    (
+        QT_TRANSLATE_NOOP("Features", "&Leer y estudiar"),
+        (
+            "read_aloud",
+            "translate",
+            "only_text",
+            "snapshot",
+            "-",
+            "outline",
+            "thumbnails",
+            "annotations",
+            "go_to_article",
+            "-",
+            "review",
+            "summary",
+            "library",
+        ),
+    ),
+    (
+        QT_TRANSLATE_NOOP("Features", "&Anotar"),
+        (
+            "highlight",
+            "underline",
+            "squiggly",
+            "strikeout",
+            "-",
+            "note",
+            "text_box",
+            "callout",
+            "draw",
+            "shapes",
+            "measure",
+            "eraser",
+            "-",
+            "add_image",
+            "link",
+            "margins",
+            "insert_sheet",
+        ),
+    ),
+    (
+        QT_TRANSLATE_NOOP("Features", "&Rellenar"),
+        (
+            "fill_form",
+            "type_text",
+            "my_data",
+            "my_data_edit",
+            "fill_series",
+            "-",
+            "clear_form",
+            "export_form",
+            "import_form",
+            "-",
+            "create_form",
+        ),
+    ),
+    (
+        QT_TRANSLATE_NOOP("Features", "&Firmar y sellar"),
+        (
+            "sign_drawn",
+            "my_signature",
+            "initials_everywhere",
+            "-",
+            "sign_certificate",
+            "sign_close",
+            "sign_many",
+            "check_signatures",
+            "-",
+            "stamps",
+            "company_stamp",
+            "received",
+        ),
+    ),
+    (
+        QT_TRANSLATE_NOOP("Features", "&Páginas"),
+        (
+            "pages",
+            "rotate",
+            "crop_pages",
+            "resize_pages",
+            "split_pages",
+            "-",
+            "insert_pages",
+            "replace_pages",
+            "duplicate_pages",
+            "copy_pages",
+            "paste_pages",
+            "-",
+            "delete_pages",
+            "remove_blank_pages",
+            "interleave_pages",
+            "-",
+            "page_marks",
+        ),
+    ),
+    (
+        QT_TRANSLATE_NOOP("Features", "&Unir, dividir y comparar"),
+        ("merge", "split", "extract_pages", "-", "compare", "-", "edit_outline", "attachments"),
+    ),
+    (
+        QT_TRANSLATE_NOOP("Features", "&Cambiar el contenido"),
+        ("edit_text", "replace", "edit_images", "edit_shapes", "-", "ocr", "ocr_again"),
+    ),
+    (
+        QT_TRANSLATE_NOOP("Features", "C&onvertir y exportar"),
+        (
+            "to_word",
+            "to_powerpoint",
+            "to_excel",
+            "export",
+            "extract_images",
+            "-",
+            "photo_to_pdf",
+            "scan",
+            "-",
+            "many_files",
+            "task_list",
+        ),
+    ),
+    (
+        QT_TRANSLATE_NOOP("Features", "Prote&ger y enviar"),
+        ("redact", "find_data", "password", "-", "prepare_send", "compress", "clean_copy"),
+    ),
+)
 
 
 def _find_features(query: str, candidates: list[Feature]) -> list[Feature]:

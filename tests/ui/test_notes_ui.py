@@ -113,7 +113,7 @@ def test_cancelling_or_writing_nothing_puts_no_note(window, opened, wait_until):
     window.use_writing_tool(NOTE)
     click(view, place(view, 0, 300, 200))
     view.note_panel.edit.setPlainText("me arrepiento")
-    QTest.keyClick(view.note_panel.edit, Qt.Key.Key_Escape)
+    view.note_panel.cancel_button.click()
     assert view.note_panel is None
     click(view, place(view, 0, 300, 200))
     view.note_panel.edit.setPlainText("   ")
@@ -319,7 +319,7 @@ def test_the_right_click_menu_offers_to_edit_and_remove(window, opened, wait_unt
     settle(view, wait_until)
     assert view.notes_of(0) == []
     elsewhere = view.context_menu(place(view, 0, 300, 20))  # no link there
-    assert elsewhere.actions()[0].text() == "Copiar"
+    assert elsewhere.actions()[0].text() == "Seleccionar todo"
 
 
 def test_notes_come_back_after_a_power_cut(window, opened, wait_until, settings, qt_app):
