@@ -3541,6 +3541,10 @@ Lo decidido de cada una:
   - Error resuelto: las partes de «Dividir» pesaban de más (39 páginas del BOE, de 330 KB a
     2,3 MB) → cada página copiada llevaba su copia de las letras → se guarda con `garbage=4`,
     que las junta (`combine._save`).
+  - Error resuelto (de antes, lo destapó una prueba al azar): una de cada varios cientos de
+    copias protegidas salía con el final mal escrito, y otros programas y la firma no la leían →
+    el número del archivo, hecho al azar, llevaba un «]» y se cortaba ahí → `protection_apart`
+    lo pide entero.
 - **V.8**: capas del propio PDF (`/OCProperties`). Lo que se apaga no cambia el archivo hasta
   que se pide, y se imprime y se exporta lo que se ve.
 - **V.9**: anotaciones estándar (`FreeText` con `/CL`, `/BE` de nube, `Polygon`, `PolyLine`,
