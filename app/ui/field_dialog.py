@@ -28,6 +28,8 @@ from app.core import form_calc
 from app.core import form_design as design
 from app.core.form_design import CHECK, COMBO, DATE, LIST, RADIO, SIGNATURE, TEXT, FieldSpec
 
+CELLS = 9  # the cells offered to begin with: the ones of a DNI
+
 
 class FieldDialog(QDialog):
     """``spec`` holds the answer (None if cancelled).
@@ -94,6 +96,9 @@ class FieldDialog(QDialog):
         self.length_box.setSpecialValueText(self.tr("Sin límite"))
         self.length_box.setValue(spec.max_length)
         self.length_box.setAccessibleName(self.tr("Máximo de letras"))
+        self.comb_box = QCheckBox(self.tr("Una &casilla para cada letra (DNI, código postal…)"))
+        self.comb_box.setChecked(spec.comb)
+        self.comb_box.toggled.connect(self._comb_changed)
         self.align_box = QComboBox()
         self.align_box.setAccessibleName(self.tr("Alineación"))
         for value, name in (
@@ -110,6 +115,12 @@ class FieldDialog(QDialog):
             self.date_box.addItem(example, pattern)
         self.date_box.setCurrentIndex(
             max(0, self.date_box.findData(spec.date_format or design.DATE_FORMATS[0]))
+        )
+        self.multiline_box.toggled.connect(
+            lambda wanted: self.comb_box.setChecked(False) if wanted else None
+        )
+        self.length_box.valueChanged.connect(
+            lambda letters: None if letters else self.comb_box.setChecked(False)
         )
         # Lists.
         self.choices_edit = QPlainTextEdit("\n".join(spec.choices))
@@ -141,6 +152,7 @@ class FieldDialog(QDialog):
         for key, text, widget in (
             ("multiline", "", self.multiline_box),
             ("length", self.tr("&Máximo de letras:"), self.length_box),
+            ("comb", "", self.comb_box),
             ("align", self.tr("&Alineación:"), self.align_box),
             ("date", self.tr("&Formato:"), self.date_box),
             ("choices", self.tr("O&pciones:"), self.choices_edit),
@@ -176,6 +188,7 @@ class FieldDialog(QDialog):
         shown = {
             "multiline": kind == TEXT,
             "length": kind in (TEXT, DATE),
+            "comb": kind == TEXT,
             "align": kind in (TEXT, DATE),
             "date": kind == DATE,
             "choices": kind in (COMBO, LIST),
@@ -209,6 +222,14 @@ class FieldDialog(QDialog):
             )
         self.adjustSize()
 
+    def _comb_changed(self, wanted: bool) -> None:
+        """Cells ask for how many there are, and for one line."""
+        if wanted:
+            self.multiline_box.setChecked(False)
+            if not self.length_box.value():
+                self.length_box.setValue(CELLS)
+            self.border_box.setChecked(True)  # it draws the lines between cells
+
     def answer(self) -> FieldSpec | None:
         """The field as the dialog says it is, or None (saying why) when it
         cannot be so."""
@@ -240,6 +261,7 @@ class FieldDialog(QDialog):
             required=self.required_box.isChecked(),
             read_only=self.read_only_box.isChecked() and kind != SIGNATURE,
             multiline=kind == TEXT and self.multiline_box.isChecked(),
+            comb=kind == TEXT and self.comb_box.isChecked() and self.length_box.value() > 0,
             max_length=self.length_box.value() if kind in (TEXT, DATE) else 0,
             font_size=float(self.size_box.currentData() or 0) if kind != SIGNATURE else 0.0,
             align=int(self.align_box.currentData()) if kind in (TEXT, DATE) else 0,

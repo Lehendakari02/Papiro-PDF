@@ -56,7 +56,8 @@ RADIO_FLAG = 1 << 15
 PUSH_BUTTON = 1 << 16
 COMBO_FLAG = 1 << 17
 EDIT = 1 << 18
-_MANAGED = READ_ONLY | REQUIRED | MULTILINE | EDIT
+COMB = 1 << 24
+_MANAGED = READ_ONLY | REQUIRED | MULTILINE | EDIT | COMB
 
 # Size a field has when it is put with one click (points), as Acrobat does.
 DEFAULT_SIZES = {
@@ -88,6 +89,7 @@ class FieldSpec:
     read_only: bool = False
     multiline: bool = False  # text: several lines
     max_length: int = 0  # text: 0 for no limit
+    comb: bool = False  # text: a cell for each of the ``max_length`` letters
     font_size: float = 0.0  # 0: the letters fit the box
     align: int = 0  # text: 0 left, 1 centre, 2 right
     choices: tuple[str, ...] = ()  # drop-down list and list
@@ -262,6 +264,7 @@ def _spec_of(doc, page, widget, kind: str) -> FieldSpec:
         read_only=bool(flags & READ_ONLY),
         multiline=kind == TEXT and bool(flags & MULTILINE),
         max_length=int(widget.text_maxlen or 0) if kind in (TEXT, DATE) else 0,
+        comb=kind == TEXT and bool(flags & COMB) and int(widget.text_maxlen or 0) > 0,
         font_size=float(widget.text_fontsize or 0.0),
         align=int(align[1]) if align[0] == "int" and align[1] in ("0", "1", "2") else 0,
         choices=_choices(widget) if kind in (COMBO, LIST) else (),
@@ -476,6 +479,8 @@ def _flags(spec: FieldSpec, old: int = 0) -> int:
         flags |= REQUIRED
     if spec.kind == TEXT and spec.multiline:
         flags |= MULTILINE
+    elif spec.kind == TEXT and spec.comb and spec.max_length:
+        flags |= COMB
     if spec.kind == COMBO and spec.editable:
         flags |= EDIT
     return flags
@@ -576,8 +581,8 @@ def _set_on_name(doc, xref: int, name: str) -> None:
 
 
 def _signature_look(doc, xref: int, width: float, height: float, border: bool) -> None:
-    """An empty place to sign looks empty (a thin frame), not like the
-    engine's orange «SIGN» flag."""
+    """An empty place to sign looks empty (a thin frame). On the screen the
+    engine's orange «SIGN» flag is kept away by ``forms.without_sign_flags``."""
     r, g, b = BORDER_COLOR
     drawing = f"q {r} {g} {b} RG 0.8 w 0.4 0.4 {width - 0.8:.2f} {height - 0.8:.2f} re S Q"
     stream = drawing.encode() if border else b""
