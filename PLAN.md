@@ -3454,7 +3454,7 @@ en voz alta, medir y pasar a PowerPoint estaban descartados: los aprobó el 27/1
 | V.15 | Vista de solo texto, desplazamiento automático y contar palabras | Leo un PDF de dos columnas con letra grande y en una sola |✅ en main; falta probarlo en el ordenador de Julen |
 | V.16 | Encadenar varias tareas en muchos archivos | Una carpeta se reconoce, se numera y se comprime de una vez | ✅ en main; falta probarlo en el ordenador de Julen |
 | V.17 | Editar el texto de una página escaneada, imitando su letra (Acrobat Pro y FineReader lo hacen). Julen dijo que sí si sale bien; si solo sale a medias, contárselo antes | Cambio una palabra en una página escaneada y no se nota el remiendo | ✅ en main; falta probarlo en el ordenador de Julen |
-| V.18 | Auditoría completa del programa, justo antes de la Release (pedida por Julen el 27/12/2026), en un hilo propio cuando estén hechas las de arriba. Mira que todo funcione bien y, además, la interfaz de cada modo: ninguna función escondida ni en un solo sitio, todo a la vista y cómodo. Si con tantas funciones hace falta cambiar la interfaz, se cambia. Y las **interacciones**, como lo haría una persona trabajando: escribir un texto, moverlo, seleccionarlo, volver a editarlo, deshacer, cambiar de herramienta, girar la página, guardar y volver a abrir, con cada cosa que se pone en un PDF. Lo que esté hecho de forma básica se mejora | Cada función se ha probado y se encuentra sin ayuda en su modo, y lo que ha salido está arreglado | ⬜ |
+| V.18 | Auditoría completa del programa, justo antes de la Release (pedida por Julen el 27/12/2026), en un hilo propio cuando estén hechas las de arriba. Mira que todo funcione bien y, además, la interfaz de cada modo: ninguna función escondida ni en un solo sitio, todo a la vista y cómodo. Si con tantas funciones hace falta cambiar la interfaz, se cambia. Y las **interacciones**, como lo haría una persona trabajando: escribir un texto, moverlo, seleccionarlo, volver a editarlo, deshacer, cambiar de herramienta, girar la página, guardar y volver a abrir, con cada cosa que se pone en un PDF. Lo que esté hecho de forma básica se mejora | Cada función se ha probado y se encuentra sin ayuda en su modo, y lo que ha salido está arreglado | 🔶 en marcha, repartida en cuatro hilos |
 
 Notas:
 - **Dónde va lo nuevo** (Julen, 27/12/2026): cada función, bien a la vista y no en un solo sitio:
@@ -3747,6 +3747,34 @@ Lo decidido de cada una:
 - **V.18**, visto al hacer las otras y sin arreglar todavía:
   - Las partes que salen al dividir un PDF con contraseña no llevan contraseña, y no se dice.
   - El cuadro de imprimir no deja elegir el tamaño del papel: usa el de la impresora.
+- **V.18, interfaz, Leer y Anotar** (hilo principal de la auditoría):
+  - **Interfaz.** Guardar, Deshacer y Rehacer están junto a «Menú» en los cuatro modos. «Menú →
+    Herramientas» tiene todas las funciones, por temas (`features.TOOL_MENUS`). «Rellenar y firmar»
+    tiene «Proteger» (tapar datos, contraseña, preparar para enviar). Los cuatro modos quedan a la
+    vista aunque falte sitio: antes ceden la caja de buscar y «Funciones» (`ui/mode_bar.py`). Un
+    aviso que no cabe abajo se lee entero encima (`ui/long_message.py`).
+  - **Comentarios** en lo resaltado, subrayado y dibujado: se guardan en `/Contents`, donde los
+    buscan los demás lectores. Un globito, solo en la pantalla, dice que hay uno.
+  - **«Aspecto»** de lo ya puesto (grosor, opacidad, línea, relleno, letra y tamaño) y «Hacer así
+    los siguientes» (`arrange.look_of`, `ui/picked_look.py`). Las imágenes puestas se giran.
+  - El botón derecho enseña solo lo que se puede usar. Esc conserva lo que se estaba escribiendo;
+    «Cancelar» lo descarta. Cambiar de modo suelta la herramienta que no está en la barra nueva.
+  - Errores resueltos (síntoma → causa → arreglo):
+    - Al pulsar Intro en la escala del plano, «1:50» pasaba a «1:20» y se medía mal → la ayuda de
+      Qt para completar elegía la primera de la lista → `setCompleter(None)` en las cajas donde
+      se escribe (escala, marca de agua, sello, nombre de campo).
+    - Un comentario puesto en Adobe sobre un subrayado nuestro no se veía, y se perdía al cambiarle
+      el color → solo se leía en las anotaciones ajenas → va en la orden (`comment`).
+    - Escribiendo un texto, al coger otra herramienta se perdía su primer gesto → ese clic solo
+      cerraba el texto → se cierra al coger la herramienta.
+    - Un texto al pie de la página perdía sus últimas líneas → seguía por debajo de la hoja → sube
+      lo justo (`arrange.raised`).
+    - La ventana no cabía en un portátil de 768 de alto → la página de bienvenida no se
+      desplazaba → va en una zona que se desplaza. La primera vez se abre maximizada.
+    - AvPág no hacía nada al abrir un documento desde fuera → el teclado estaba en los botones →
+      va a la página.
+    - Los títulos en negrita no se distinguían en «Ver solo el texto» → no se miraba si la línea
+      iba en negrita → `PageText.bold_lines`.
 - **V.18, rellenar, firmar y proteger** (hilo aparte de la auditoría):
   - Al escribir en un campo, la letra se ve ya como va a quedar (tamaño, tipo, color y lado), con
     una letra en cada casilla si el campo las tiene (`ui/field_editor.CellsBox`). Tab selecciona lo
