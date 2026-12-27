@@ -21,7 +21,8 @@ from app.core.page_orders import copy_pages
 EVERY = "cada"  # cut every so many pages
 RANGES = "rangos"  # cut where the user says: "1-3, 4-10, 11-"
 OUTLINE = "indice"  # cut at the main sections of the outline
-WAYS = (EVERY, RANGES, OUTLINE)
+SIZE = "tamaño"  # parts of so many megabytes at most (``split_size``)
+WAYS = (EVERY, RANGES, OUTLINE, SIZE)
 
 MAX_NAME = 80  # letters of a section title used in a file name
 
@@ -67,12 +68,19 @@ def _open(source: Source):
     return doc
 
 
+def _save(doc, target: Path) -> None:
+    """Each copied page brings its own copy of the letters and the pictures it
+    shares with the others: with ``garbage=4`` they are kept once (39 pages of
+    the BOE went from 330 KB to 2,3 MB without it)."""
+    doc.save(target, garbage=4, deflate=True, deflate_fonts=True, use_objstms=1)
+
+
 def _write(doc, target: Path) -> None:
     """Write the whole file beside its place, then put it there."""
     target = Path(target)
     temporary = target.with_name(f".{target.name}.tmp")
     try:
-        doc.save(temporary, garbage=3, deflate=True)
+        _save(doc, temporary)
         os.replace(temporary, target)
     except Exception as error:
         temporary.unlink(missing_ok=True)
@@ -271,6 +279,24 @@ def _links_between(doc, part, pages: list[int]) -> None:
                 part[index].insert_link(link)
 
 
+def _pages_apart(doc, pages: list[int]):
+    """Those pages of ``doc``, in a new document in memory, with their links
+    and their part of the outline."""
+    import pymupdf
+
+    part = pymupdf.open()
+    try:
+        for page in pages:
+            copy_pages(doc, part, [page])
+        _links_between(doc, part, pages)
+        with suppress(Exception):
+            part.set_toc(_clean_outline(_outline_of(doc, pages)))
+    except Exception:
+        part.close()
+        raise
+    return part
+
+
 def split(
     source: Source,
     parts: list[list[int]],
@@ -280,8 +306,6 @@ def split(
 ) -> list[Path]:
     """One new document for each part, in ``folder``, with those names (a name
     already taken gets a number, unless ``overwrite``). Returns the files made."""
-    import pymupdf
-
     folder = Path(folder)
     for name in names:
         _not_over(folder / name, [source])
@@ -291,13 +315,11 @@ def split(
         for pages, name in zip(parts, names, strict=True):
             if not pages or min(pages) < 0 or max(pages) >= doc.page_count:
                 raise CombineError("a part with pages that are not in the document")
-            part = pymupdf.open()
             try:
-                for page in pages:
-                    copy_pages(doc, part, [page])
-                _links_between(doc, part, pages)
-                with suppress(Exception):
-                    part.set_toc(_clean_outline(_outline_of(doc, pages)))
+                part = _pages_apart(doc, pages)
+            except Exception as error:
+                raise CombineError(f"{name} cannot be made: {error}") from error
+            try:
                 target = folder / name if overwrite else free_name(folder / name)
                 _write(part, target)
             except CombineError:

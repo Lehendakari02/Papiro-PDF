@@ -1,5 +1,6 @@
 """Tests for Unir, Dividir and Extraer páginas in the window."""
 
+import random
 import shutil
 import zipfile
 
@@ -239,3 +240,56 @@ def test_changes_not_saved_are_saved_first(window, opened, tmp_path, wait_until)
     wait_until(lambda: (tmp_path / "primera.pdf").exists())
     with pymupdf.open(tmp_path / "primera.pdf") as doc:
         assert doc[0].rotation == 90
+
+
+def test_dividir_by_size(window, opened, tmp_path):
+    view, boe = opened()
+    folder = tmp_path / "partes"
+    folder.mkdir()
+
+    def fill_in(dialog):
+        assert dialog.limit is None and dialog.folder == tmp_path
+        dialog.megabytes_box.setValue(1)
+        assert dialog.weight_button.isChecked()
+        assert not dialog.split_button.isEnabled(), "it already takes less"
+        dialog.megabytes_box.setValue(0.1)
+        assert dialog.limit == 100_000 and dialog.split_button.isEnabled()
+        dialog.folder = folder
+        return True
+
+    window.split_answer = fill_in
+    window.feature_actions["split"].trigger()
+    made = sorted(folder.iterdir())
+    assert len(made) > 1 and sum(count_of(path) for path in made) == view.page_count
+    sizes = [path.stat().st_size for path in made]
+    alone = [count_of(path) == 1 for path in made]
+    assert all(size <= 100_000 or one for size, one in zip(sizes, alone, strict=True))
+    assert "Dividido en" in window.statusBar().currentMessage()
+
+    def look(dialog):
+        assert dialog.megabytes_box.value() == 0.1, "as it was left"
+        return False
+
+    window.split_answer = look
+    assert not window.split_document()
+
+
+def test_a_page_over_the_size_is_told(window, tmp_path):
+    window.show_problem_dialogs = False
+    noise = random.Random(1).randbytes(300_000)
+    with pymupdf.open() as doc:
+        for _number in range(2):
+            doc.new_page()
+        doc[1].insert_image(
+            doc[1].rect, pixmap=pymupdf.Pixmap(pymupdf.csGRAY, 500, 600, noise, False)
+        )
+        doc.save(tmp_path / "foto.pdf")
+    assert window.open_document(tmp_path / "foto.pdf")
+
+    def fill_in(dialog):
+        dialog.megabytes_box.setValue(0.2)
+        return True
+
+    window.split_answer = fill_in
+    assert window.split_document()
+    assert "La página 2 pasa de 0,2 MB" in window.statusBar().currentMessage()

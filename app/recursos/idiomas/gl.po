@@ -2555,6 +2555,10 @@ msgstr "Cancelado."
 msgid "Cancelado: no se ha creado la copia."
 msgstr "Cancelado: non se creou a copia."
 
+#: app/ui/main_window.py
+msgid "Cancelado: no se ha dividido."
+msgstr "Cancelado: non se dividiu."
+
 #: app/ui/batch_sign_dialog.py
 #: app/ui/clean_dialog.py
 #: app/ui/conversation_panel.py
@@ -3760,6 +3764,10 @@ msgstr "Deixar en branco todos os campos do formulario, para volver empezar"
 msgid "Dejar todas las páginas en A4 (o A3, A5, Carta, Legal), sin deformarlas"
 msgstr "Deixar todas as páxinas en A4 (ou A3, A5, Carta, Legal), sen deformalas"
 
+#: app/ui/main_window.py
+msgid "Dejarlo así"
+msgstr "Deixalo así"
+
 #: app/ui/settings_dialog.py
 msgid "Demuestra ante cualquiera la hora exacta de la firma. Se pide a un servidor de sellos de tiempo, al que solo se envía una huella del documento, nunca el documento. Sin él la firma vale igual."
 msgstr "Demostra ante calquera a hora exacta da sinatura. Pídese a un servidor de selos de tempo, ao que só se envía unha pegada do documento, nunca o documento. Sen el a sinatura vale igual."
@@ -4027,6 +4035,10 @@ msgstr "Distancia ao b&ordo:"
 msgid "Dividido en {0} documentos, en «{1}»."
 msgstr "Dividido en {0} documentos, en «{1}»."
 
+#: app/ui/main_window.py
+msgid "Dividiendo…"
+msgstr "Dividindo…"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
@@ -4038,6 +4050,10 @@ msgstr "Dividir"
 #: app/ui/help_topics.py
 msgid "dividir cortar mitad doble libro escaneado hoja dos páginas pliegue separar"
 msgstr "dividir cortar metade dobre libro escaneado folla dúas páxinas dobra separar"
+
+#: app/ui/main_window.py
+msgid "Dividir en partes"
+msgstr "Dividir en partes"
 
 #: app/ui/everyday.py
 msgid "dividir página en dos; partir página por la mitad; separar páginas dobles; dos páginas en una hoja; libro escaneado; cortar página por la mitad"
@@ -4417,6 +4433,10 @@ msgstr "O dedo, cunha ferramenta na man"
 msgid "El documento baja solo mientras lees, a la velocidad que elijas"
 msgstr "O documento baixa só mentres les, á velocidade que elixas"
 
+#: app/ui/organize_dialogs.py
+msgid "El documento entero ya ocupa menos: {0}. No hace falta dividirlo."
+msgstr "O documento enteiro xa ocupa menos: {0}. Non fai falta dividilo."
+
 #: app/ui/main_window.py
 msgid "El documento está dañado o no se puede leer."
 msgstr "O documento está danado ou non se pode ler."
@@ -4432,6 +4452,10 @@ msgstr "O documento está asinado"
 #: app/ui/main_window.py
 msgid "El documento nuevo no puede ocupar el lugar de uno de los que se usan para hacerlo. Elige otro nombre. No se ha cambiado nada."
 msgstr "O documento novo non pode ocupar o lugar dun dos que se usan para facelo. Escolle outro nome. Non se cambiou nada."
+
+#: app/ui/organize_dialogs.py
+msgid "El documento ocupa {0}. En cada parte van todas las páginas que caben."
+msgstr "O documento ocupa {0}. En cada parte van todas as páxinas que caben."
 
 #: app/ui/main_window.py
 msgid "El documento original no se ha tocado. Con Ayuda → «Copiar informe de error» puedes ver el detalle."
@@ -7739,6 +7763,10 @@ msgstr "A páxina {0} está danada e non se pode amosar"
 msgid "La página {0} no tiene texto: es una imagen (escaneada). «Reconocer texto», en el modo Anotar, lee sus letras."
 msgstr "A páxina {0} non ten texto: é unha imaxe (escaneada). «Recoñecer texto», no modo Anotar, le as súas letras."
 
+#: app/ui/main_window.py
+msgid "La página {0} pasa de {1} ella sola: va en un documento aparte. «Comprimir», con el nivel «Fuerte», puede hacer que quepa."
+msgstr "A páxina {0} pasa de {1} ela soa: vai nun documento á parte. «Comprimir», co nivel «Forte», pode facer que caiba."
+
 #: app/ui/help_topics.py
 msgid "La raya del medio se puede mover."
 msgstr "A raia do medio pódese mover."
@@ -7958,6 +7986,10 @@ msgstr "As páxinas volven ao seu tamaño e quítanse as follas en branco engadi
 #: app/ui/main_window.py
 msgid "Las páginas ya tienen ese tamaño."
 msgstr "As páxinas xa teñen ese tamaño."
+
+#: app/ui/main_window.py
+msgid "Las páginas {0} pasan de {1} cada una: van en documentos aparte. «Comprimir», con el nivel «Fuerte», puede hacer que quepan."
+msgstr "As páxinas {0} pasan de {1} cada unha: van en documentos á parte. «Comprimir», co nivel «Forte», pode facer que caiban."
 
 #: app/ui/help_topics.py
 msgid "Las siglas en mayúsculas (BOE, DNI) y lo que lleva números no se marcan."
@@ -10264,6 +10296,10 @@ msgid "Para traducir {0} → {1} hay que descargarlo una sola vez ({2}). Despué
 msgstr "Para traducir {0} → {1} hai que descargalo unha soa vez ({2}). Despois tradúcese sen internet e o texto nunca sae do teu ordenador."
 
 #: app/ui/organize_dialogs.py
+msgid "Para un correo o una web que no admite archivos más grandes. En cada parte van todas las páginas que caben."
+msgstr "Para un correo ou unha web que non admite ficheiros máis grandes. En cada parte van todas as páxinas que caben."
+
+#: app/ui/organize_dialogs.py
 msgid "Para un escáner que solo lee una cara: escanea las de delante, da la vuelta al montón y escanea las de detrás en el mismo documento."
 msgstr "Para un escáner que só le unha cara: escanea as de diante, dálle a volta ao monte e escanea as de detrás no mesmo documento."
 
@@ -10780,6 +10816,14 @@ msgstr "Por seguridade, as ligazóns a programas ou ficheiros do ordenador non s
 msgid "Por seguridad, los programas (.exe, .js, .bat…) no se abren desde un PDF, igual que en Adobe Reader. Se pueden guardar: pásales el antivirus antes de abrirlos."
 msgstr "Por seguridade, os programas (.exe, .js, .bat…) non se abren desde un PDF, igual que en Adobe Reader. Pódense gardar: pásalles o antivirus antes de abrilos."
 
+#: app/ui/organize_dialogs.py
+msgid "Por tamaño, cada parte de hasta"
+msgstr "Por tamaño, cada parte de ata"
+
+#: app/ui/help_topics.py
+msgid "Por tamaño: escribe los megas que admite el correo o la web. En cada parte van todas las páginas que caben, sin pasarse."
+msgstr "Por tamaño: escribe os megas que admite o correo ou a web. En cada parte van todas as páxinas que caben, sen pasarse."
+
 #: app/ui/main_window.py
 msgid "Portada &aparte"
 msgstr "Portada á &parte"
@@ -10796,6 +10840,10 @@ msgstr "powerpoint ppt pptx presentación diapositivas converter editar office i
 #: app/ui/help_topics.py
 msgid "powerpoint ppt pptx presentación diapositivas transparencias convertir editar editable office exportar libreoffice impress"
 msgstr "powerpoint ppt pptx presentación diapositivas transparencias converter editar editable office exportar libreoffice impress"
+
+#: app/ui/main_window.py
+msgid "Pregunta en la sede si admite más."
+msgstr "Pregunta na sede se admite máis."
 
 #: app/ui/settings_dialog.py
 msgid "Preguntar la primera vez"
@@ -10952,6 +11000,10 @@ msgstr "Podes capturar varias zonas seguidas; Esc ou o botón outra vez déixao.
 msgid "Puedes convertir fotos de documentos en un PDF recto y limpio."
 msgstr "Podes converter fotos de documentos nun PDF recto e limpo."
 
+#: app/ui/main_window.py
+msgid "Puedes dividirlo en partes de hasta {0} y enviarlas por separado."
+msgstr "Podes dividilo en partes de ata {0} e envialas por separado."
+
 #: app/ui/help_topics.py
 msgid "Puedes firmar con tu certificado FNMT o tu DNIe, con validez legal."
 msgstr "Podes asinar co teu certificado FNMT ou o teu DNIe, con validez legal."
@@ -11089,8 +11141,8 @@ msgid "Pulsa «Dibujar» y dibuja con el ratón pulsado, con el lápiz o con el 
 msgstr "Preme «Debuxar» e debuxa co rato premido, co lapis ou co dedo."
 
 #: app/ui/help_topics.py
-msgid "Pulsa «Dividir» y elige cómo: cada cierto número de páginas, por páginas («1-3, 4-10, 11-») o por los apartados del índice."
-msgstr "Preme «Dividir» e escolle como: cada certo número de páxinas, por páxinas («1-3, 4-10, 11-») ou polos apartados do índice."
+msgid "Pulsa «Dividir» y elige cómo: cada cierto número de páginas, por páginas («1-3, 4-10, 11-»), por tamaño o por los apartados del índice."
+msgstr "Preme «Dividir» e escolle como: cada certo número de páxinas, por páxinas («1-3, 4-10, 11-»), por tamaño ou polos apartados do índice."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Editar mis datos» para cambiar los datos guardados."
@@ -12491,8 +12543,8 @@ msgid "Se ha creado «{0}», pero no es PDF/A: el documento usa la fuente «{1}�
 msgstr "Creouse «{0}», pero non é PDF/A: o documento usa a fonte «{1}» sen levala dentro, e este ordenador non a ten. Se a sede esixe PDF/A, instala esa fonte e volve preparalo, ou pídelle o documento a quen o fixo coas fontes incluídas (en Word: «Gardar como» → PDF → Opcións → «Compatible con ISO 19005-1 (PDF/A)»)."
 
 #: app/ui/main_window.py
-msgid "Se ha creado «{0}», pero ocupa {1}: más de lo que pediste, aun con las fotos y los escaneados al mínimo que se lee bien. Divide el documento con «Dividir» y envíalo en partes, o pregunta en la sede si admite más."
-msgstr "Creouse «{0}», pero ocupa {1}: máis do que pediches, aínda coas fotos e os escaneados ao mínimo que se le ben. Divide o documento con «Dividir» e envíao en partes, ou pregunta na sede se admite máis."
+msgid "Se ha creado «{0}», pero ocupa {1}: más de lo que pediste, aun con las fotos y los escaneados al mínimo que se lee bien."
+msgstr "Creouse «{0}», pero ocupa {1}: máis do que pediches, aínda coas fotos e os escaneados ao mínimo que se le ben."
 
 #: app/ui/main_window.py
 msgid "Se ha guardado «{0}» sin tus anotaciones, pero {1} páginas siguen con el margen que les añadiste: se hizo con una versión anterior del programa, que no apuntaba cuánto era. Si molesta, quítalo en tu documento con Deshacer o «Recortar páginas» y vuelve a sacar la copia."
@@ -12746,21 +12798,21 @@ msgstr "Separadas"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "Separar el documento en varios"
-msgstr "Separar o documento en varios"
+msgid "Separar el documento en varios: por páginas, por tamaño o por el índice"
+msgstr "Separar o documento en varios: por páxinas, por tamaño ou polo índice"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "separar extraer partir"
-msgstr "separar extraer partir"
+msgid "separar extraer partir tamaño megas"
+msgstr "separar extraer partir tamaño megas"
 
 #: app/ui/help_topics.py
-msgid "separar partir trocear"
-msgstr "separar partir trocear"
+msgid "separar partir trocear tamaño megas MB grande pesa correo adjunto límite"
+msgstr "separar partir trocear tamaño megas MB grande pesa correo anexo límite"
 
 #: app/ui/everyday.py
-msgid "separar pdf; dividir pdf; partir pdf; cortar pdf; separar páginas"
-msgstr "separar pdf; dividir pdf; partir pdf; cortar pdf; separar páxinas"
+msgid "separar pdf; dividir pdf; partir pdf; cortar pdf; separar páginas; dividir por tamaño; partir en trozos de 10 megas; el archivo es muy grande para el correo"
+msgstr "separar pdf; dividir pdf; partir pdf; cortar pdf; separar páxinas; dividir por tamaño; partir en anacos de 10 megas; o ficheiro é moi grande para o correo"
 
 #: app/ui/text_only.py
 msgid "Sepia"
@@ -13051,6 +13103,10 @@ msgstr "Se un formulario sae en branco ou só di «Please wait…», está feito
 #: app/ui/help_topics.py
 msgid "Si una página corta sale en el idioma que no es, fija el idioma en los ajustes y usa «Volver a reconocer texto»."
 msgstr "Se unha páxina curta sae no idioma que non é, fixa o idioma nos axustes e usa «Volver recoñecer texto»."
+
+#: app/ui/help_topics.py
+msgid "Si una sola página ya pasa del tamaño, va aparte y te lo dice. Prueba antes con «Comprimir»."
+msgstr "Se unha soa páxina xa pasa do tamaño, vai á parte e dícheo. Proba antes con «Comprimir»."
 
 #: app/ui/help_topics.py
 msgid "Si ya llevas un registro en papel, escribe ahí el número por el que vas."
@@ -13467,6 +13523,10 @@ msgstr "Tamaño do papel"
 #: app/ui/zoom_control.py
 msgid "Tamaño inicial"
 msgstr "Tamaño inicial"
+
+#: app/ui/organize_dialogs.py
+msgid "Tamaño máximo de cada parte, en megas"
+msgstr "Tamaño máximo de cada parte, en megas"
 
 #: app/ui/prepare_dialog.py
 msgid "Tamaño máximo en megas"
