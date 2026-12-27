@@ -417,14 +417,16 @@ IMAGES = "imagenes"
 TEXT = "texto"
 WORD = "word"
 EXCEL = "excel"
+POWERPOINT = "powerpoint"
 PICTURES = "fotos"  # the pictures inside the document
 
 
 class ExportDialog(QDialog):
     """What to take out of the document and which pages. After ``exec()``
-    returns ``Accepted``: ``what`` (IMAGES, TEXT, WORD or EXCEL), ``pages`` (counting
-    from 0), ``kind``, ``resolution`` and ``annotations`` for pictures, and
-    ``word_annotations`` and ``keep_pages`` for Word."""
+    returns ``Accepted``: ``what`` (IMAGES, TEXT, WORD, POWERPOINT, EXCEL or
+    PICTURES), ``pages`` (counting from 0), ``kind``, ``resolution`` and
+    ``annotations`` for pictures, ``word_annotations``
+    and ``keep_pages`` for Word, and ``slide_annotations`` for PowerPoint."""
 
     def __init__(
         self,
@@ -443,6 +445,15 @@ class ExportDialog(QDialog):
         self.as_images = QRadioButton(self.tr("Las páginas como &imagen"))
         self.as_text = QRadioButton(self.tr("El &texto, en un archivo de texto"))
         self.as_word = QRadioButton(self.tr("Un documento de &Word (.docx) para editarlo"))
+        self.as_slides = QRadioButton(
+            self.tr("Una presentación de &PowerPoint (.pptx) para editarla")
+        )
+        self.as_slides.setToolTip(
+            self.tr(
+                "Cada página en una diapositiva, con sus textos, imágenes, tablas y dibujos "
+                "sueltos, para cambiarlos o moverlos."
+            )
+        )
         self.as_excel = QRadioButton(self.tr("Las &tablas, en un libro de Excel (.xlsx)"))
         self.as_excel.setToolTip(
             self.tr("Cada tabla en una hoja, con sus números y fechas listos para sumar y ordenar.")
@@ -456,6 +467,7 @@ class ExportDialog(QDialog):
         chosen = {
             TEXT: self.as_text,
             WORD: self.as_word,
+            POWERPOINT: self.as_slides,
             EXCEL: self.as_excel,
             PICTURES: self.as_pictures,
         }.get(remembered.get("what"))
@@ -480,6 +492,18 @@ class ExportDialog(QDialog):
         self.word_options.setLayout(word_options)
         self.as_word.toggled.connect(self.word_options.setEnabled)
         self.word_options.setEnabled(self.as_word.isChecked())
+
+        self.slide_annotations_box = QCheckBox(
+            self.tr("Con mis subrayados, textos y di&bujos de la página")
+        )
+        self.slide_annotations_box.setChecked(bool(remembered.get("slide_annotations", True)))
+        slide_options = QVBoxLayout()
+        slide_options.addWidget(self.slide_annotations_box)
+        slide_options.setContentsMargins(24, 0, 0, 0)
+        self.slide_options = QWidget()
+        self.slide_options.setLayout(slide_options)
+        self.as_slides.toggled.connect(self.slide_options.setEnabled)
+        self.slide_options.setEnabled(self.as_slides.isChecked())
 
         self.kind_box = QComboBox()
         self.kind_box.setAccessibleName(self.tr("Formato de la imagen"))
@@ -549,6 +573,7 @@ class ExportDialog(QDialog):
         what_group.addButton(self.as_images)
         what_group.addButton(self.as_text)
         what_group.addButton(self.as_word)
+        what_group.addButton(self.as_slides)
         what_group.addButton(self.as_excel)
         what_group.addButton(self.as_pictures)
         pages_group = QButtonGroup(self)
@@ -568,6 +593,8 @@ class ExportDialog(QDialog):
         layout.addWidget(self.as_text)
         layout.addWidget(self.as_word)
         layout.addWidget(self.word_options)
+        layout.addWidget(self.as_slides)
+        layout.addWidget(self.slide_options)
         layout.addWidget(self.as_excel)
         layout.addWidget(self.as_pictures)
         layout.addSpacing(8)
@@ -585,6 +612,8 @@ class ExportDialog(QDialog):
     def what(self) -> str:
         if self.as_word.isChecked():
             return WORD
+        if self.as_slides.isChecked():
+            return POWERPOINT
         if self.as_excel.isChecked():
             return EXCEL
         if self.as_pictures.isChecked():
@@ -627,6 +656,7 @@ class ExportDialog(QDialog):
             "annotations": self.annotations,
             "word_annotations": self.word_annotations_box.isChecked(),
             "keep_pages": self.keep_pages_box.isChecked(),
+            "slide_annotations": self.slide_annotations_box.isChecked(),
         }
 
     def accept(self) -> None:
