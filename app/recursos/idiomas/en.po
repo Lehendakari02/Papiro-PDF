@@ -1250,8 +1250,8 @@ msgid "Ahí hay letras de otras líneas encima: no se ha cambiado nada para no e
 msgstr "There are letters of other lines over it there: nothing has been changed so as not to spoil them."
 
 #: app/ui/main_window.py
-msgid "Ahí no hay texto. Para escribir algo nuevo, usa «Cuadro de texto»."
-msgstr "There is no text there. To write something new, use “Text box”."
+msgid "Ahí no hay texto. Doble clic para escribir algo nuevo."
+msgstr "There is no text there. Double-click to write something new."
 
 #: app/ui/help_topics.py
 msgid "Ajusta el programa a tu vista y a tu pantalla."
@@ -5521,8 +5521,8 @@ msgid "En esta página no hay líneas ni recuadros que se puedan cambiar. Los de
 msgstr "There are no lines or boxes to change on this page. The ones on a scanned page are part of the picture."
 
 #: app/ui/main_window.py
-msgid "En esta página no hay texto que editar. Para escribir algo nuevo, usa «Cuadro de texto»."
-msgstr "There is no text to edit on this page. To write something new, use “Text box”."
+msgid "En esta página no hay texto que editar. Doble clic para escribir algo nuevo."
+msgstr "There is no text to edit on this page. Double-click to write something new."
 
 #: app/ui/form_data_work.py
 msgid "En este formulario no hay campos para: {0}."
@@ -11140,6 +11140,10 @@ msgstr "To pick several things, hold Shift or Ctrl and click each one, or drag a
 #: app/ui/help_topics.py
 msgid "Para enderezar fotos de papeles, usa antes «De foto a PDF»."
 msgstr "To straighten photos of papers, use “Photo to PDF” first."
+
+#: app/ui/help_topics.py
+msgid "Para escribir algo nuevo, doble clic donde no haya nada: también en una casilla vacía. Sale con la letra del texto de al lado."
+msgstr "To write something new, double-click where there is nothing: also in an empty cell. It comes out with the font of the text next to it."
 
 #: app/ui/help_topics.py
 msgid "Para escribir m² o H₂O, selecciona el 2 y pulsa «x²» (arriba) o «x₂» (abajo). Otra vez el mismo botón lo devuelve a su sitio."

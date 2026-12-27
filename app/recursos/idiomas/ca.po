@@ -1250,8 +1250,8 @@ msgid "Ahí hay letras de otras líneas encima: no se ha cambiado nada para no e
 msgstr "Aquí hi ha lletres d'altres línies a sobre: no s'ha canviat res per no espatllar-les."
 
 #: app/ui/main_window.py
-msgid "Ahí no hay texto. Para escribir algo nuevo, usa «Cuadro de texto»."
-msgstr "Aquí no hi ha text. Per escriure alguna cosa nova, fes servir «Quadre de text»."
+msgid "Ahí no hay texto. Doble clic para escribir algo nuevo."
+msgstr "Aquí no hi ha text. Fes doble clic per escriure alguna cosa nova."
 
 #: app/ui/help_topics.py
 msgid "Ajusta el programa a tu vista y a tu pantalla."
@@ -5521,8 +5521,8 @@ msgid "En esta página no hay líneas ni recuadros que se puedan cambiar. Los de
 msgstr "En aquesta pàgina no hi ha línies ni requadres que es puguin canviar. Els d'una pàgina escanejada són part de la foto."
 
 #: app/ui/main_window.py
-msgid "En esta página no hay texto que editar. Para escribir algo nuevo, usa «Cuadro de texto»."
-msgstr "En aquesta pàgina no hi ha text per editar. Per escriure una cosa nova, fes servir «Quadre de text»."
+msgid "En esta página no hay texto que editar. Doble clic para escribir algo nuevo."
+msgstr "En aquesta pàgina no hi ha text per editar. Fes doble clic per escriure alguna cosa nova."
 
 #: app/ui/form_data_work.py
 msgid "En este formulario no hay campos para: {0}."
@@ -11140,6 +11140,10 @@ msgstr "Per triar diverses coses, fes servir Maj o Ctrl i fes clic a cadascuna, 
 #: app/ui/help_topics.py
 msgid "Para enderezar fotos de papeles, usa antes «De foto a PDF»."
 msgstr "Per redreçar fotos de papers, fes servir abans «De foto a PDF»."
+
+#: app/ui/help_topics.py
+msgid "Para escribir algo nuevo, doble clic donde no haya nada: también en una casilla vacía. Sale con la letra del texto de al lado."
+msgstr "Per escriure alguna cosa nova, fes doble clic on no hi hagi res: també en una casella buida. Surt amb la lletra del text del costat."
 
 #: app/ui/help_topics.py
 msgid "Para escribir m² o H₂O, selecciona el 2 y pulsa «x²» (arriba) o «x₂» (abajo). Otra vez el mismo botón lo devuelve a su sitio."

@@ -52,6 +52,7 @@ def drag(view, start, end, keys=Qt.KeyboardModifier.NoModifier) -> None:
     here, there = place(view, *start), place(view, *end)
     QTest.mousePress(view.viewport(), Qt.MouseButton.LeftButton, keys, pos=here)
     view.shape_tool.move((here + there) / 2, keys)
+    view.viewport().grab()  # it is drawn while it goes
     view.shape_tool.move(there, keys)
     QTest.mouseRelease(view.viewport(), Qt.MouseButton.LeftButton, keys, pos=there)
 

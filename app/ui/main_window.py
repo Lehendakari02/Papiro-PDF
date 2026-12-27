@@ -1646,11 +1646,10 @@ class MainWindow(QMainWindow):
                 "cambiar y pulsa «Editar texto»."
             )
         elif why == ELSEWHERE:
-            message = self.tr("Ahí no hay texto. Para escribir algo nuevo, usa «Cuadro de texto».")
+            message = self.tr("Ahí no hay texto. Doble clic para escribir algo nuevo.")
         else:
             message = self.tr(
-                "En esta página no hay texto que editar. Para escribir algo nuevo, usa "
-                "«Cuadro de texto»."
+                "En esta página no hay texto que editar. Doble clic para escribir algo nuevo."
             )
         self.statusBar().showMessage(message, STATUS_MESSAGE_MS * 2)
 
@@ -6243,7 +6242,8 @@ class MainWindow(QMainWindow):
         """ "Guardar" only lights up when the document in front has something to save."""
         view = self.pdf_view
         is_open = view.page_count > 0
-        can_save = is_open and view.modified and not view.saving
+        # (What is being written counts: saving keeps it first.)
+        can_save = is_open and (view.modified or view.writing) and not view.saving
         for action in (self.save_action, self.feature_actions["save"]):
             action.setEnabled(can_save)
         for action in (self.save_as_action, self.feature_actions["save_as"]):
@@ -7289,6 +7289,7 @@ class MainWindow(QMainWindow):
         page.xfa_banner.help_wanted.connect(lambda: self.open_help("xfa_forms"))
         page.attachments_banner.show_wanted.connect(lambda p=page: self.show_attachments(p))
         view.modified_changed.connect(lambda _modified, p=page: self._modified_changed(p))
+        view.writing_changed.connect(lambda p=page: self._modified_changed(p))
         view.saved.connect(lambda number, path, p=page: self._document_saved(p, number, path))
         view.save_failed.connect(
             lambda number, kind, details, p=page: self._save_failed(p, number, kind)

@@ -500,6 +500,7 @@ class PdfView(QAbstractScrollArea):
     # saved (the number of the save and the file it lives in now); it could not
     # be saved (number, one of the kinds of ``app.core.saving``, details).
     modified_changed = Signal(bool)
+    writing_changed = Signal()  # something is being written, or not any more
     # The document was changed (a mark was made, undone or made again): the
     # pages that look different now. ``edit_failed`` says a change did not work.
     pages_changed = Signal(object)
@@ -3800,6 +3801,7 @@ class PdfView(QAbstractScrollArea):
         shown = form_calc.editing_text(field.format, self._field_value(field))
         editor = FieldEditor(replace(field, value=shown), self.viewport())
         self.field_editor = editor
+        self.writing_changed.emit()
         self._field_focus = field
         editor.finished.connect(lambda text, step: self._field_written(editor, text, step))
         editor.cancelled.connect(lambda: self._field_written(editor, None, 0))
@@ -3827,6 +3829,7 @@ class PdfView(QAbstractScrollArea):
         if editor is not self.field_editor:
             return
         self.field_editor = None
+        self.writing_changed.emit()
         self._draft_timer.stop()
         editor.hide()
         editor.deleteLater()
@@ -4370,6 +4373,7 @@ class PdfView(QAbstractScrollArea):
 
     def _panel_closed(self) -> None:
         self.note_panel = None
+        self.writing_changed.emit()
         self._editor_place = None
         self._callout = None
         self._draft_timer.stop()
@@ -4418,15 +4422,24 @@ class PdfView(QAbstractScrollArea):
         return self.start_note(CALLOUT, page, x, y + 0.55 * self.text_size, near, tip)
 
     def start_note(
-        self, kind: str, page: int, x: float, y: float, near: QPoint, tip=None
+        self, kind: str, page: int, x: float, y: float, near: QPoint, tip=None, look=None
     ) -> NotePanel | TextEditor | None:
         """Start a new note or text at a point of a page (None: a datum was put).
 
         A note is written in a small panel. A text is written on the page
         itself, its first line at the height of the click. (With the pages
         turned, the text is written in the panel too.) ``tip`` is where the
-        arrow of a callout points to.
+        arrow of a callout points to. ``look``: the font, size, color, bold and
+        italic to start with, instead of the ones in use.
         """
+        look = {
+            "font": self.text_font,
+            "size": self.text_size,
+            "color": self.text_color,
+            "bold": self.text_bold,
+            "italic": self.text_italic,
+            **(look or {}),
+        }
         self.close_note_panel(keep=True)
         if kind == TEXT_BOX and self.text_to_put:
             # A datum chosen to put: it goes there at once, the middle of its
@@ -4440,13 +4453,9 @@ class PdfView(QAbstractScrollArea):
             line = {"tip": tip, "line_color": self.shape_color, "line_width": self.shape_width}
         if kind in WRITING and self._rotation == 0:
             # The click is where the middle of the first line goes.
-            x, y = self._text_origin(page, x, y - 0.55 * self.text_size, self.text_size)
+            x, y = self._text_origin(page, x, y - 0.55 * look["size"], look["size"])
             editor = TextEditor(
-                font=self.text_font,
-                size=self.text_size,
-                color=self.text_color,
-                bold=self.text_bold,
-                italic=self.text_italic,
+                **look,
                 parent=self.viewport(),
                 typed_arrows=self.typed_arrows,
                 mark_colors=self.markup_colors,
@@ -4474,8 +4483,8 @@ class PdfView(QAbstractScrollArea):
         if kind == NOTE:
             panel.saved.connect(lambda text: self.put_note(page, x, y, text))
         else:
-            panel.show_text_style(self.text_font, self.text_size, self.text_color)
-            panel.saved.connect(lambda text: self.put_text_box(page, x, y, text, **line))
+            panel.show_text_style(look["font"], look["size"], look["color"])
+            panel.saved.connect(lambda text: self.put_text_box(page, x, y, text, **look, **line))
         return self._show_panel(panel, near)
 
     def open_note(self, note: PageNote, near: QPoint | None = None) -> NotePanel | TextEditor:
@@ -4568,6 +4577,7 @@ class PdfView(QAbstractScrollArea):
 
     def _show_panel(self, panel: NotePanel | ConversationPanel, near: QPoint) -> NotePanel:
         self.note_panel = panel
+        self.writing_changed.emit()
         self._draft_timer.start()
         panel.closed.connect(self._panel_closed)
         panel.place_near(self.viewport().mapTo(self, near))
@@ -4576,6 +4586,7 @@ class PdfView(QAbstractScrollArea):
 
     def _show_editor(self, editor: TextEditor, page: int, x: float, y: float) -> TextEditor:
         self.note_panel = editor
+        self.writing_changed.emit()
         self._draft_timer.start()
         self._editor_place = (page, x, y)
         editor.closed.connect(self._panel_closed)
@@ -6305,6 +6316,8 @@ class PdfView(QAbstractScrollArea):
             return
         if self._markup_tool == RULES_TOOL:
             self.shape_tool.double_click(position)
+            return
+        if self._markup_tool == PARAGRAPH_TOOL and self.paragraph_tool.double_click(position):
             return
         if self.path_tool.active and self.path_tool.enough():
             self.path_tool.finish()  # the last corner was put by the first click

@@ -282,7 +282,7 @@ def test_a_click_where_there_is_no_text_says_what_to_use(window, opened, wait_un
     view, _path = opened
     take(window, view, wait_until)
     click(view, place(view, 200, 250))
-    assert "Cuadro de texto" in window.statusBar().currentMessage()
+    assert "Doble clic" in window.statusBar().currentMessage()
 
 
 def a_scan(path, text: str = SECOND) -> None:
@@ -444,3 +444,35 @@ def test_a_list_from_the_bar(window, opened, wait_until):
     editor.save()
     settle(view, wait_until)
     assert view.paragraph_tool.of(0)[1].marker == ""
+
+
+def test_a_double_click_where_there_is_nothing_writes_something_new(window, opened, wait_until):
+    view, _path = opened
+    take(window, view, wait_until)
+    empty = place(view, 200, 300)
+    click(view, empty)
+    assert "Doble clic" in window.statusBar().currentMessage() and view.note_panel is None
+    QTest.mouseDClick(view.viewport(), Qt.MouseButton.LeftButton, pos=empty)
+    editor = view.note_panel
+    assert editor is not None and not isinstance(editor, ParagraphEditor)
+    assert editor.size == 12 and editor.font_name == "sans", "as the text beside it"
+    write(editor, "Algo nuevo")
+    editor.save()
+    settle(view, wait_until)
+    (new,) = view.notes_of(0)
+    assert new.text == "Algo nuevo"
+    assert view.markup_tool == PARAGRAPH_TOOL, "still in hand"
+
+
+def test_saving_while_writing_keeps_what_is_written(window, opened, wait_until):
+    view, path = opened
+    take(window, view, wait_until)
+    assert not window.save_action.isEnabled()
+    click(view, middle(view, 1))
+    assert window.save_action.isEnabled(), "Ctrl+S works before leaving the writer"
+    write(view.note_panel, "Guardado sin salir.")
+    window.save_action.trigger()
+    settle(view, wait_until)
+    with pymupdf.open(path) as doc:
+        assert "Guardado sin salir." in doc[0].get_text()
+    assert not window.save_action.isEnabled()

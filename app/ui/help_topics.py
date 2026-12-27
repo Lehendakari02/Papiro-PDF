@@ -1754,6 +1754,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "También funciona en las tablas (la fila crece si hace falta), en las listas y "
             "en los textos con fondo de color.",
             "Si tienes unas palabras seleccionadas, se abre su párrafo con ellas elegidas.",
+            "Para escribir algo nuevo, doble clic donde no haya nada: también en una casilla "
+            "vacía. Sale con la letra del texto de al lado.",
             QT_TRANSLATE_NOOP(
                 "Help",
                 "Si la letra del documento no tiene alguno de los caracteres, se usa la misma "

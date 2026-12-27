@@ -1250,8 +1250,8 @@ msgid "Ahí hay letras de otras líneas encima: no se ha cambiado nada para no e
 msgstr "Hor beste lerro batzuetako letrak daude gainean: ez da ezer aldatu ez hondatzeko."
 
 #: app/ui/main_window.py
-msgid "Ahí no hay texto. Para escribir algo nuevo, usa «Cuadro de texto»."
-msgstr "Hor ez dago testurik. Zerbait berria idazteko, erabili «Testu-koadroa»."
+msgid "Ahí no hay texto. Doble clic para escribir algo nuevo."
+msgstr "Hor ez dago testurik. Egin klik bikoitza zerbait berria idazteko."
 
 #: app/ui/help_topics.py
 msgid "Ajusta el programa a tu vista y a tu pantalla."
@@ -5521,8 +5521,8 @@ msgid "En esta página no hay líneas ni recuadros que se puedan cambiar. Los de
 msgstr "Orri honetan ez dago alda daitekeen marrarik edo laukirik. Eskaneatutako orri batekoak argazkiaren parte dira."
 
 #: app/ui/main_window.py
-msgid "En esta página no hay texto que editar. Para escribir algo nuevo, usa «Cuadro de texto»."
-msgstr "Orrialde honetan ez dago editatzeko testurik. Zerbait berria idazteko, erabili «Testu-koadroa»."
+msgid "En esta página no hay texto que editar. Doble clic para escribir algo nuevo."
+msgstr "Orri honetan ez dago editatzeko testurik. Egin klik bikoitza zerbait berria idazteko."
 
 #: app/ui/form_data_work.py
 msgid "En este formulario no hay campos para: {0}."
@@ -11140,6 +11140,10 @@ msgstr "Hainbat gauza hautatzeko, erabili Maius edo Ktrl eta egin klik bakoitzea
 #: app/ui/help_topics.py
 msgid "Para enderezar fotos de papeles, usa antes «De foto a PDF»."
 msgstr "Paperen argazkiak zuzentzeko, erabili lehenago «Argazkitik PDFra»."
+
+#: app/ui/help_topics.py
+msgid "Para escribir algo nuevo, doble clic donde no haya nada: también en una casilla vacía. Sale con la letra del texto de al lado."
+msgstr "Zerbait berria idazteko, egin klik bikoitza ezer ez dagoen lekuan: baita gelaxka huts batean ere. Alboko testuaren letrarekin ateratzen da."
 
 #: app/ui/help_topics.py
 msgid "Para escribir m² o H₂O, selecciona el 2 y pulsa «x²» (arriba) o «x₂» (abajo). Otra vez el mismo botón lo devuelve a su sitio."

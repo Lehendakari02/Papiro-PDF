@@ -21,7 +21,7 @@ from collections import Counter
 from PySide6.QtCore import QObject, QPoint, QRect, QRectF, Qt, Signal
 from PySide6.QtGui import QColor, QPainter, QPen
 
-from app.core import paragraphs
+from app.core import notes, paragraphs
 from app.core.notes import TEXT_BOX
 from app.core.paragraphs import PageParagraph
 from app.core.scan_read import UNREAD
@@ -209,6 +209,44 @@ class ParagraphTool(QObject):
             "click": position,
             "by": (0.0, 0.0),
             "moved": False,
+        }
+
+    def double_click(self, position: QPoint) -> bool:
+        """Twice where there is no text: something new is written there, with
+        the letter of the text nearest to it. False if it is not the case."""
+        view = self.view
+        point = view._point_on_page(position)
+        if point is None or view._changing or view.item_under(position) is not None:
+            return False
+        page, x, y = point
+        those, why = self._known.get(page, (None, ""))
+        if those is None or why == UNREAD or page in self._reading:
+            return True  # its text is on its way: nothing yet
+        if self.at(page, x, y) is not None:
+            return False
+        self._grab = self._wanted = None
+        view.start_note(TEXT_BOX, page, x, y, position, look=self._look_near(those, x, y))
+        return True
+
+    @staticmethod
+    def _look_near(those: list[PageParagraph], x: float, y: float) -> dict:
+        """The letter of the text nearest to a point of the page."""
+
+        def away(one: PageParagraph) -> float:
+            x0, y0, x1, y1 = one.box
+            aside = max(x0 - x, 0.0, x - x1)
+            return max(y0 - y, 0.0, y - y1) + 0.25 * aside  # what is on its line, first
+
+        if not those:
+            return {}
+        near = min(those, key=away)
+        return {
+            "font": near.family,
+            "size": min(max(round(near.size * 2) / 2, notes.MIN_SIZE), notes.MAX_SIZE),
+            # (White letters are of a dark heading: here they would not be seen.)
+            "color": tuple(near.color) if min(near.color) < 0.8 else notes.TEXT_COLOR,
+            "bold": near.bold,
+            "italic": near.italic,
         }
 
     def move(self, position: QPoint) -> bool:

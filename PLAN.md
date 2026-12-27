@@ -3747,6 +3747,15 @@ Lo decidido de cada una:
 - **V.18**, visto al hacer las otras y sin arreglar todavía:
   - Las partes que salen al dividir un PDF con contraseña no llevan contraseña, y no se dice.
   - El cuadro de imprimir no deja elegir el tamaño del papel: usa el de la impresora.
+- **V.18, editar y convertir** (hilo propio, 27/12/2026). Usado con ratón y teclado de verdad:
+  - Al arrastrar una línea o un recuadro salía «Ha ocurrido un error» → el dibujo de lo que se
+    mueve se llamaba con datos de más, y las pruebas arrastraban sin pintar → arreglado, y la
+    prueba ahora pinta a mitad de camino. Regla: una prueba de arrastrar pinta la ventana.
+  - Ctrl+S no hacía nada mientras se escribía el primer cambio (párrafo, nota, texto o campo)
+    → «Guardar» solo se encendía con cambios ya hechos → también mientras se escribe
+    (`PdfView.writing_changed`).
+  - Para escribir algo nuevo había que ir a otro modo → con «Editar texto», doble clic donde no
+    hay nada escribe ahí (también en una casilla vacía), con la letra del texto de al lado.
 
 ## Después de la publicación y de la Fase 7
 Tareas que se harán cuando estén terminadas R.5 (publicación) y la Fase 7.
