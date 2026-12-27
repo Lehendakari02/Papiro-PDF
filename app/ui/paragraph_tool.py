@@ -28,7 +28,7 @@ from app.core.text_edit import SCANNED
 from app.ui import theme
 from app.ui.note_panel import NotePanel
 from app.ui.paragraph_editor import ParagraphEditor, known_fonts
-from app.ui.text_editor import FIRST_BASELINE
+from app.ui.text_editor import FIRST_BASELINE, on_paper
 
 JUST_NOW = 0.4  # seconds
 DRAG_START = 4.0  # screen units the pointer travels before a click is a drag
@@ -302,16 +302,25 @@ class ParagraphTool(QObject):
 
         def by() -> tuple[float, float]:
             x, y = view._editor_origin(origin)
-            return x - origin[0], y - origin[1]
+            return x - origin[0] - editor.indent, y - origin[1]
 
         def keep(text: str) -> None:
-            look = (editor.formats, editor.align, editor.leading)
-            if self._send(one, text, *by(), editor.width_chosen, editor.flow, *look):
+            given = {
+                "formats": editor.formats,
+                "align": editor.align,
+                "leading": editor.leading,
+                "mark": editor.mark,
+                "indent": editor.indent,
+            }
+            if self._send(one, text, *by(), editor.width_chosen, editor.flow, **given):
                 self._leave_ghost(one, editor)
 
         editor.saved.connect(keep)
         editor.removed.connect(lambda: self._send(one, "", 0.0, 0.0, 0.0, editor.flow))
         editor.closed.connect(self._closed)
+        editor.number_here = paragraphs.number_for(one, self.of(one.page) or [])
+        editor.indented.connect(lambda by: view._editor_moved(by, 0.0))
+        editor.marks_changed.connect(view.viewport().update)
         view.pick(None)
         self._cover = (one.page, one.box, paper)
         self._over = None
@@ -321,7 +330,7 @@ class ParagraphTool(QObject):
             editor.edit.selectAll()
             editor.edit.insertPlainText(kept["text"])
             editor.show_formats(kept["formats"])
-            editor.show_lines(kept["align"], kept["leading"])
+            editor.show_lines(kept["align"], kept["leading"], kept["mark"], kept["indent"])
             if kept["dx"] or kept["dy"]:
                 view._editor_moved(kept["dx"], kept["dy"])
                 editor._shift = (kept["dx"], kept["dy"])
@@ -395,11 +404,10 @@ class ParagraphTool(QObject):
         dy: float,
         width: float,
         flow: bool,
-        formats: tuple = (),
-        align: str = "",
-        leading: float = 0.0,
+        **given,
     ) -> bool:
-        order = paragraphs.edit_paragraph(one, text, dx, dy, width, flow, formats, align, leading)
+        """``given``: the looks and the lines asked for (``edit_paragraph``)."""
+        order = paragraphs.edit_paragraph(one, text, dx, dy, width, flow, **given)
         if order is None or not self.view._do(order):
             return False
         if self.view._drafting is None:
@@ -410,9 +418,12 @@ class ParagraphTool(QObject):
                 "dx": dx,
                 "dy": dy,
                 "width": width,
-                "formats": formats,
-                "align": align,
-                "leading": leading,
+                "formats": (),
+                "align": "",
+                "leading": 0.0,
+                "mark": None,
+                "indent": 0.0,
+                **given,
             }
         return True
 
@@ -428,7 +439,8 @@ class ParagraphTool(QObject):
         one = tried["paragraph"]
         written = tried["text"] and (
             tried["text"] != one.text
-            or any(tried[what] for what in ("width", "formats", "align", "leading"))
+            or any(tried[what] for what in ("width", "formats", "align", "leading", "indent"))
+            or tried["mark"] is not None
         )
         if written and self.view.note_panel is None and not self.view.rotation:
             self.open(one, kept=tried)
@@ -463,6 +475,7 @@ class ParagraphTool(QObject):
         painter.setClipRect(target)
         if self._cover is not None and self._cover[0] == page:
             painter.fillRect(frame(self._cover[1], room=0.5), self._cover[2])
+            self._paint_marks(painter, page, frame)
         elif self._ghost is not None and self._ghost[0] == page and not view.rotation:
             _page, box, place, paper, picture = self._ghost
             painter.fillRect(frame(box, room=0.5), paper)
@@ -490,3 +503,20 @@ class ParagraphTool(QObject):
             painter.setBrush(fill)
             painter.drawRect(frame(grab["paragraph"].box, grab["by"]))
         painter.restore()
+
+    def _paint_marks(self, painter: QPainter, page: int, frame) -> None:
+        """The bullets and numbers of what is being written, as they will be."""
+        editor = self.view.note_panel
+        if not isinstance(editor, ParagraphEditor) or self.view.rotation:
+            return
+        one = editor.paragraph
+        if not one.marker:
+            return  # they are drawn with its text
+        if editor.mark is not None or editor.indent:
+            x0, y0, x1 = one.marker_left, one.box[1], one.left - 0.5
+            old = (x0, y0, x1, y0 + 1.1 * one.size)
+            painter.fillRect(frame(old, room=0.5), self._cover[2])
+        painter.setPen(on_paper(one.color))
+        for text, place, font in editor.shown_marks():
+            painter.setFont(font)
+            painter.drawText(place, text)

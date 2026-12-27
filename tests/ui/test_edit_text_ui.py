@@ -329,3 +329,71 @@ def test_the_button_again_leaves_it(window, opened, wait_until):
 )  # fmt: skip
 def test_it_is_found_with_everyday_words(words):
     assert search_features(words)[0].id == "edit_text"
+
+
+def pick(editor, word: str) -> None:
+    editor.select_words(word)
+
+
+def test_the_bar_crosses_out_raises_and_spreads(window, opened, wait_until):
+    view, _path = opened
+    take(window, view, wait_until)
+    click(view, middle(view, 1))
+    editor = view.note_panel
+    pick(editor, "segundo")
+    editor.strike_button.click()
+    pick(editor, "va")
+    editor.raise_button.click()
+    assert editor.raise_button.isChecked() and not editor.lower_button.isChecked()
+    pick(editor, "debajo.")
+    editor.set_apart(0.06)
+    editor.save()
+    settle(view, wait_until)
+    one = view.paragraph_tool.of(0)[1]
+    assert one.text == SECOND
+    assert [one.text[a:b] for a, b in one.struck] == ["segundo"]
+    assert [one.text[a:b] for a, b, _kind in one.raised] == ["va"]
+    # Opened again, it is seen as it is, and the button takes it away.
+    click(view, middle(view, 1))
+    editor = view.note_panel
+    pick(editor, "va")
+    assert editor.raise_button.isChecked()
+    editor.raise_button.click()
+    editor.save()
+    settle(view, wait_until)
+    assert view.paragraph_tool.of(0)[1].raised == ()
+
+
+def test_a_list_from_the_bar(window, opened, wait_until):
+    view, _path = opened
+    take(window, view, wait_until)
+    click(view, middle(view, 1))
+    editor = view.note_panel
+    write(editor, "Uno\nDos")
+    editor.numbers_button.click()
+    assert editor.numbers_button.isChecked()
+    assert [text for text, _place, _font in editor.shown_marks()] == ["1.", "2."]
+    view.viewport().grab()  # it is painted without a problem
+    editor.save()
+    settle(view, wait_until)
+    those = view.paragraph_tool.of(0)[1:]
+    assert [(one.marker, one.text) for one in those] == [("1.", "Uno"), ("2.", "Dos")]
+    # Intro in a point: another one, and it is seen while writing.
+    click(view, middle(view, 1))
+    editor = view.note_panel
+    write(editor, "Uno\nUno y medio")
+    assert [text for text, _place, _font in editor.shown_marks()] == ["2."]
+    editor.in_button.click()
+    assert len(editor.shown_marks()) == 2, "all of it moves, with its number"
+    view.viewport().grab()
+    editor.save()
+    settle(view, wait_until)
+    those = view.paragraph_tool.of(0)[1:]
+    assert [one.text for one in those] == ["Uno", "Uno y medio", "Dos"]
+    click(view, middle(view, 1))
+    editor = view.note_panel
+    editor.numbers_button.click()
+    assert editor.mark == ""
+    editor.save()
+    settle(view, wait_until)
+    assert view.paragraph_tool.of(0)[1].marker == ""

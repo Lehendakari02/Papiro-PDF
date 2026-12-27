@@ -3429,6 +3429,109 @@ Notas de la revisión:
 - No salieron huecos grandes en firma, formularios ni organizar páginas, comparando
   funciones; no se volvió a probar cada una.
 
+## Huecos frente a los programas de pago (27/12/2026)
+Julen pidió cubrir todo lo que ofrecen los programas de pago y aquí falta, antes de publicar la
+1.4.0. Se comparó Papiro con las listas de funciones de Adobe Acrobat Pro, Foxit PDF Editor,
+PDF-XChange Editor y Power PDF. **Julen quiere todos los que encajen con los principios.** Leer
+en voz alta, medir y pasar a PowerPoint estaban descartados: los aprobó el 27/12/2026.
+
+| # | Tarea | Terminado cuando… | Estado |
+|---|-------|-------------------|--------|
+| V.1 | «Editar texto»: superíndice, subíndice, tachado y separación entre letras | Escribo «m²» y «H₂O» en un párrafo y se ven bien en Edge |✅ en main; falta probarlo en el ordenador de Julen |
+| V.2 | «Editar texto»: viñetas, números automáticos y sangrías | Convierto tres párrafos en una lista numerada y la quito |✅ en main; falta probarlo en el ordenador de Julen |
+| V.3 | Pasar a PowerPoint | Un PDF de diapositivas sale en PowerPoint con sus textos editables y sus imágenes | ⬜ |
+| V.4 | Leer en voz alta, con las voces del ordenador y sin internet | Pulso «Leer en voz alta», oigo la página y veo por dónde va | ⬜ |
+| V.5 | Medir distancias, perímetros y superficies, con la escala del plano | Pongo la escala con una medida conocida y una pared sale en metros | ⬜ |
+| V.6 | Buscar y tapar por tipo de dato: DNI/NIE, teléfonos, correos, cuentas y tarjetas | Un clic encuentra todos los DNI de un documento, los reviso y los tapo | ⬜ |
+| V.7 | Dividir por tamaño máximo | Un PDF de 40 MB sale en partes de menos de 10 MB | ⬜ |
+| V.8 | Capas: verlas, ocultarlas e imprimir lo que se ve | En un plano apago la capa de electricidad | ⬜ |
+| V.9 | Anotar: globo con flecha, nube, polígono, línea de varios tramos y subrayado ondulado | Edge enseña cada una igual | ⬜ |
+| V.10 | Formularios: vaciarlos, y sacar o meter sus datos | Saco los datos de un formulario, lo vacío y los vuelvo a meter | ⬜ |
+| V.11 | Imagen como marca de agua, color de fondo y numeración seguida entre varios documentos | Tres PDF de un expediente salen numerados del 000001 en adelante | ⬜ |
+| V.12 | Imprimir una página grande en varias hojas (póster) | Un A2 sale en cuatro A4 con solape para pegarlas | ⬜ |
+| V.13 | Firmar con certificado y cerrar el documento a cambios | Los validadores dicen que no se permiten cambios | ⬜ |
+| V.14 | Mover, borrar y cambiar de color las líneas y los recuadros del propio PDF | Quito una raya de un impreso y lo demás no se mueve | ⬜ |
+| V.15 | Vista de solo texto, desplazamiento automático y contar palabras | Leo un PDF de dos columnas con letra grande y en una sola | ⬜ |
+| V.16 | Encadenar varias tareas en muchos archivos | Una carpeta se reconoce, se numera y se comprime de una vez | ⬜ |
+| V.17 | Editar el texto de una página escaneada, imitando su letra (Acrobat Pro y FineReader lo hacen). Julen dijo que sí si sale bien; si solo sale a medias, contárselo antes | Cambio una palabra en una página escaneada y no se nota el remiendo | ⬜ |
+| V.18 | Auditoría completa del programa, justo antes de la Release (pedida por Julen el 27/12/2026), en un hilo propio cuando estén hechas las de arriba. Mira que todo funcione bien y, además, la interfaz de cada modo: ninguna función escondida ni en un solo sitio, todo a la vista y cómodo. Si con tantas funciones hace falta cambiar la interfaz, se cambia. Y las **interacciones**, como lo haría una persona trabajando: escribir un texto, moverlo, seleccionarlo, volver a editarlo, deshacer, cambiar de herramienta, girar la página, guardar y volver a abrir, con cada cosa que se pone en un PDF. Lo que esté hecho de forma básica se mejora | Cada función se ha probado y se encuentra sin ayuda en su modo, y lo que ha salido está arreglado | ⬜ |
+
+Notas:
+- **Dónde va lo nuevo** (Julen, 27/12/2026): cada función, bien a la vista y no en un solo sitio:
+  en la barra o el menú de su modo y también en el menú general o con el botón derecho.
+- **Fuera** (decidido con Julen el 27/12/2026): revisar la accesibilidad de un PDF, lo que va en
+  línea o con IA, la impresora virtual (Windows ya trae «Microsoft Print
+  to PDF», decidido por Julen el 27/12/2026), el 3D y el vídeo dentro del PDF, las carteras de
+  Adobe y la preparación para imprenta.
+- **Listón** (Julen, 27/12/2026): hay tiempo de sobra; nada básico ni a medias. Todo pulido y
+  probado como lo usaría una persona: mover, seleccionar, volver a editar, deshacer, guardar y
+  volver a abrir. Cada función se une a `main` cuando sus pruebas están en verde, sin esperar;
+  las pruebas en el ordenador de Julen y la auditoría van al final, con todo hecho.
+- **Reparto en hilos** (27/12/2026):
+
+  | Hilo | Tareas, en orden | Código que toca |
+  |---|---|---|
+  | Editar | V.1, V.2, V.3, V.17, V.14 | `paragraphs`, `paragraph_tool`, `text_edit`, `pptx_export` |
+  | A, leer | V.4, V.15 | `pdf_view`, `reading`, `page_reader`, `page_flow` |
+  | B, anotar | V.9, V.5 | `drawing`, `shape_icons`, `pdf_view`, `annotation_list` |
+  | C, proteger y formularios | V.6, V.10, V.13 | `redaction`, `forms`, `signing`, `sign_dialog` |
+  | D, organizar e imprimir | V.7, V.11, V.12, V.8, V.16 | `split_pages`, `page_marks`, `printing`, `many_files` |
+
+  A y C pueden ir a la vez, y B y D también. La auditoría (V.18), en un hilo propio al final.
+- **Archivos comunes** (`features.py`, `everyday.py`, `help_topics.py`, `icons.py`,
+  `main_window.py`, los `.po` y este plan): una pull request por función, corta; antes de unir se
+  trae `main` y se vuelve a pasar `python tools/idiomas.py`. Un choque en un `.po` se arregla
+  quedándose con el de `main` y volviendo a poner las traducciones propias. No se tocan la
+  versión, `docs/novedades-*.md` ni las capturas: es del hilo de publicación, al que se avisa al
+  terminar con una línea por función.
+- **Cada función lleva** su sitio en `features.py` y un botón o menú en su modo (lo comprueba
+  `test_every_function_is_found_without_the_finder`), otro camino más (menú general o botón
+  derecho), su icono, sus palabras de todos los días, su ayuda, consejo si ayuda, los cuatro
+  catálogos, pruebas de `core` y de `ui`, y su nota aquí. Las barras de Leer y Organizar casi no
+  tienen sitio en una pantalla de 1366: lo nuevo va en los menús que ya hay. Los nombres se
+  tienen que entender solos («Ver solo el texto», «Imprimir en varias hojas»).
+
+Lo decidido de cada una:
+- **V.1 y V.2** (hecho): viven en `core/paragraphs.py` (`Format.strike`, `raised`, `apart`;
+  `EditParagraph.mark`, `indent`) y sus botones en `ui/paragraph_editor.py`. Un párrafo sabe la
+  viñeta o el número que lleva delante (`PageParagraph.marker`) y al añadir o quitar uno se
+  corrigen los de debajo.
+- **V.3** (en marcha): `core/pptx_export.py`, escrito a mano como el de Word, sin dependencias.
+  Se elige en Exportar, en «Convertir» y en «Muchos archivos a la vez».
+- **V.4**: voces del sistema, sin internet y sin dependencias nuevas. Windows, por COM con
+  `ctypes`, como `core/windows_spelling.py`; Mac, como `core/mac_spelling.py`; Linux, con
+  speech-dispatcher si está instalado y, si no, se dice. QtTextToSpeech no viene en
+  PySide6_Essentials. Se elige la voz y la velocidad, se marca lo que se lee, se pausa, se salta
+  y se puede empezar en lo seleccionado; no lee cabeceras ni números de página y sigue el orden
+  de las columnas. Si en Mac o Linux hiciera falta una dependencia, se pregunta a Julen.
+- **V.5**: distancia, perímetro y superficie. La escala se pone midiendo algo conocido o
+  escribiéndola (1:50), y se guarda en el PDF como manda el estándar (`/Measure` en la
+  anotación y `/VP` en la página), para que otros programas la entiendan. Cada medida se puede
+  mover, cambiar por sus puntos y volver a editar, y hay una lista con el total.
+- **V.6**: dentro de «Buscar y tapar». Con comprobación de la letra del DNI/NIE, del IBAN y de
+  las tarjetas (Luhn) para no dar falsos; se enseña la lista y nada se tapa sin revisarlo. Lo
+  que falla la comprobación se enseña aparte, sin marcar.
+- **V.7**: otra forma de dividir en `combine.WAYS`. Una página que sola pasa del máximo se dice.
+- **V.8**: capas del propio PDF (`/OCProperties`). Lo que se apaga no cambia el archivo hasta
+  que se pide, y se imprime y se exporta lo que se ve.
+- **V.9**: anotaciones estándar (`FreeText` con `/CL`, `/BE` de nube, `Polygon`, `PolyLine`,
+  `Squiggly`), que se mueven, se cambian por sus puntos y se vuelven a editar como las demás.
+- **V.10**: sacar y meter los datos en CSV y en los formatos estándar FDF/XFDF; vaciar se puede
+  deshacer.
+- **V.11**: la numeración seguida entre documentos sirve para expedientes: principio, cifras,
+  texto delante y detrás. Va en «Números de página y marca de agua» y en «Muchos archivos».
+- **V.12**: en Imprimir; con solape, marcas para cortar y vista previa del reparto.
+- **V.13**: firma que certifica (DocMDP sin cambios permitidos), con pyHanko; solo si el PDF no
+  tiene ya otra firma. Decirlo con exactitud: una firma normal ya delata los cambios; esta
+  además declara que no se permite ninguno. Si costara mucho más de lo previsto, avisar a Julen.
+- **V.14**: en Editar, al lado de editar imágenes; lo que no se toca no se mueve ni cambia.
+- **V.15**: letra grande en una sola columna, con los colores de lectura; el desplazamiento
+  automático con velocidad y pausa; las palabras, de lo seleccionado, la página y el documento.
+- **V.16**: una lista de pasos que se guarda con nombre y se vuelve a usar. En pantalla se llama
+  por lo que hace («Varias tareas seguidas»), no «encadenar».
+- **V.17**: se apoya en el reconocimiento de texto que ya hay. Primero se mide la calidad con
+  escaneos limpios y malos.
+
 ## Después de la publicación y de la Fase 7
 Tareas que se harán cuando estén terminadas R.5 (publicación) y la Fase 7.
 

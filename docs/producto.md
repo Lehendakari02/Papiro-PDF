@@ -270,6 +270,11 @@ cualquier palabra, poner imágenes), el editor y el estudio (buscar y reemplazar
 escaneados, más idiomas al reconocer) y la oficina (Excel, muchos archivos a la vez,
 notas de otros programas, que ya no serán solo de borrar).
 
+### Huecos frente a los programas de pago (decidido el 27/12/2026)
+Todo lo que ofrecen los programas de pago y encaje con los principios. Tareas V.1 a V.17 de
+`PLAN.md`: entre otras, pasar a PowerPoint, **leer en voz alta** (con las voces del ordenador,
+sin internet) y **medir** en planos, que antes estaban descartadas.
+
 ### Fase 7 – Versión para Mac (y Linux)
 Decidido el 29/11/2026. Orden: terminar lo de oficina y una versión de Windows
 completa y pulida; después Mac y Linux; después Android e iPhone.
@@ -295,8 +300,8 @@ completa y pulida; después Mac y Linux; después Android e iPhone.
   «Ideas para más adelante» en `PLAN.md`).
 
 ### Descartado
-Inteligencia artificial, leer en voz alta, tarjetas de estudio/Anki, repaso espaciado,
-estadísticas y temporizador, descarga de leyes del BOE, mediciones y planos, funciones
+Inteligencia artificial, tarjetas de estudio/Anki, repaso espaciado,
+estadísticas y temporizador, descarga de leyes del BOE, impresora virtual, funciones
 de empresa o colaboración en línea. («Funciones de empresa» es gestión de empresa:
 despliegue en muchos ordenadores, licencias, cuentas; el papeleo de oficina sí entra,
 ver «Trabajo de oficina».)

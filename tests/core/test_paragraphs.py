@@ -3,6 +3,7 @@ taken away, and what lies under them makes room."""
 
 import json
 import struct
+from pathlib import Path
 
 import pymupdf
 import pytest
@@ -13,13 +14,20 @@ from app.core.paragraphs import (
     CENTRED,
     JUSTIFIED,
     LEFT,
+    LEVEL,
+    LOWERED,
+    RAISED,
     RIGHT,
     Format,
     cleaned,
+    counted,
     edit_paragraph,
+    next_marker,
+    number_for,
     page_paragraphs,
 )
 
+EJEMPLOS = Path(__file__).parents[1] / "ejemplos"
 LONG = (
     "La duración del contrato será de cinco años desde la fecha de la firma. Llegado el "
     "vencimiento, el contrato se prorrogará por plazos anuales hasta un máximo de tres años."
@@ -748,3 +756,202 @@ def test_a_wide_title_in_the_middle_is_centred():
     title = "Un título centrado casi tan ancho como el texto"
     doc = new_doc((title, 40, CENTRED), (LONG, 80, JUSTIFIED), (LONG, 200, JUSTIFIED))
     assert found(doc, "Un título").align == CENTRED
+
+
+# ---- small letters above and under the line, crossed out, apart ----------------
+
+
+def look(text, word, **what):
+    at = text.index(word)
+    return Format(at, at + len(word), **what)
+
+
+def test_letters_go_above_and_under_the_line_and_back():
+    said = "El local mide 90 m2 y usa H2O cada mes."
+    doc = new_doc((said, 60, LEFT), ("Debajo.", 90, LEFT))
+    formats = (
+        Format(said.index("m2") + 1, said.index("m2") + 2, raised=RAISED),
+        Format(said.index("H2") + 1, said.index("H2") + 2, raised=LOWERED),
+    )
+    change(doc, "El local", said, formats=formats)
+    one = found(doc, "El local")
+    assert one.text == said
+    assert [said[a:b] + kind for a, b, kind in one.raised] == ["2super", "2sub"]
+    # One turns into the other, and the other goes back to the line.
+    formats = (
+        Format(*one.raised[0][:2], raised=LEVEL),
+        Format(*one.raised[1][:2], raised=RAISED),
+    )
+    change(doc, "El local", said, formats=formats)
+    one = found(doc, "El local")
+    assert one.text == said
+    assert [said[a - 1 : b] + kind for a, b, kind in one.raised] == ["H2super"]
+    change(doc, "El local", said, formats=(Format(*one.raised[0][:2], raised=LEVEL),))
+    assert found(doc, "El local").raised == ()
+
+
+def test_words_are_crossed_out_and_not_any_more():
+    said = "El precio es de cien euros al mes."
+    doc = new_doc((said, 60, LEFT))
+    change(doc, "El precio", said, formats=(look(said, "cien euros", strike=True),))
+    one = found(doc, "El precio")
+    assert [said[a:b] for a, b in one.struck] == ["cien euros"]
+    assert one.underlined == ()
+    # Both lines, each its own way.
+    change(doc, "El precio", said, formats=(look(said, "cien", underline=True),))
+    one = found(doc, "El precio")
+    assert [said[a:b] for a, b in one.struck] == ["cien euros"]
+    assert [said[a:b] for a, b in one.underlined] == ["cien"]
+    change(doc, "El precio", said, formats=(look(said, "cien euros", strike=False),))
+    one = found(doc, "El precio")
+    assert one.struck == () and [said[a:b] for a, b in one.underlined] == ["cien"]
+
+
+@pytest.mark.parametrize("apart", [-0.05, 0.05, 0.1])
+def test_letters_go_apart_and_back(apart):
+    doc = new_doc((LONG, 60, LEFT))
+    wide = found(doc, "La duración").probe[1]
+    change(doc, "La duración", LONG, formats=(Format(0, len(LONG), apart=apart),))
+    one = found(doc, "La duración")
+    assert one.text == LONG
+    assert one.apart == pytest.approx(apart, abs=0.01)
+    # What is written now goes as far apart as the rest.
+    longer = LONG.replace("cinco años", "veinticinco años")
+    change(doc, "La duración", longer)
+    one = found(doc, "La duración")
+    assert one.text == longer
+    assert one.apart == pytest.approx(apart, abs=0.01)
+    change(doc, "La duración", LONG, formats=(Format(0, len(LONG), apart=0.0),))
+    one = found(doc, "La duración")
+    assert one.text == LONG and one.apart == 0
+    assert one.probe[1] == pytest.approx(wide, rel=0.2)
+
+
+def test_what_a_journal_says_of_a_look_is_read_back():
+    whole = Format(1, 4, strike=True, raised=RAISED, apart=0.05)
+    assert Format.from_list(json.loads(json.dumps(whole.to_list()))) == whole
+    assert Format.from_list([1, 4, True, None, None, None]) == Format(1, 4, bold=True)
+
+
+# ---- lists ---------------------------------------------------------------------
+
+
+def marks(doc) -> list[tuple[str, str]]:
+    return [(one.marker, one.text) for one in page_paragraphs(doc, 0)[0]]
+
+
+def test_the_numbers_of_a_list():
+    assert [next_marker(one) for one in ("1.", "9)", "(c)", "iv.", "i)", "IX.", "•", "z)")] == [
+        "2.",
+        "10)",
+        "(d)",
+        "v.",
+        "ii)",
+        "X.",
+        "•",
+        "27)",
+    ]
+    assert counted("•") == [] and counted("hola.") == []
+
+
+def test_lines_turn_into_a_list_and_back():
+    doc = new_doc(("Uno Dos Tres", 60, LEFT), ("Debajo.", 90, LEFT))
+    left = found(doc, "Uno").left
+    under = found(doc, "Debajo.").box[1]
+    change(doc, "Uno", "Uno\nDos\nTres", mark="1.")
+    assert marks(doc) == [("1.", "Uno"), ("2.", "Dos"), ("3.", "Tres"), ("", "Debajo.")]
+    assert found(doc, "Debajo.").box[1] > under + 20
+    first = found(doc, "Uno")
+    assert first.marker_left == pytest.approx(left, abs=0.5)
+    assert first.left > left + 10
+    # The one in the middle is taken away: the last one is the second now.
+    change(doc, "Dos", "")
+    assert marks(doc) == [("1.", "Uno"), ("2.", "Tres"), ("", "Debajo.")]
+    # Intro in a point starts another one.
+    change(doc, "Uno", "Uno\nUno y medio")
+    assert marks(doc)[:3] == [("1.", "Uno"), ("2.", "Uno y medio"), ("3.", "Tres")]
+    # Out of the list: the rest is counted without it.
+    change(doc, "Uno y medio", "Uno y medio", mark="")
+    assert marks(doc)[:3] == [("1.", "Uno"), ("", "Uno y medio"), ("2.", "Tres")]
+    assert found(doc, "Uno y medio").left == pytest.approx(left, abs=0.5)
+
+
+def test_a_long_point_keeps_its_lines_under_its_text():
+    doc = new_doc((LONG, 60, LEFT))
+    change(doc, "La duración", LONG, mark="•")
+    assert marks(doc) == [("•", LONG)]
+    lefts = {
+        round(line["bbox"][0])
+        for block in doc[0].get_text("dict")["blocks"]
+        for line in block["lines"]
+        if len(line["spans"][0]["text"]) > 3
+    }
+    assert len(lefts) <= 2
+    change(doc, "La duración", LONG, mark="–")
+    assert marks(doc) == [("–", LONG)]
+    change(doc, "La duración", LONG, mark="")
+    assert marks(doc) == [("", LONG)]
+
+
+def test_a_new_point_continues_the_list_above():
+    doc = new_doc(("Uno Dos", 60, LEFT), ("Suelto.", 90, LEFT), ("Lejos.", 300, LEFT))
+    change(doc, "Uno", "Uno\nDos", mark="a)")
+    everything = page_paragraphs(doc, 0)[0]
+    assert number_for(found(doc, "Suelto."), everything) == "c)"
+    assert number_for(found(doc, "Lejos."), everything) == "1."
+    change(doc, "Suelto.", "Suelto.", mark="c)")
+    assert marks(doc)[:3] == [("a)", "Uno"), ("b)", "Dos"), ("c)", "Suelto.")]
+
+
+def test_it_goes_further_in_and_out_with_its_bullet():
+    doc = new_doc((LONG, 60, LEFT), ("Debajo.", 150, LEFT))
+    before = found(doc, "La duración")
+    change(doc, "La duración", LONG, indent=36)
+    one = found(doc, "La duración")
+    assert one.text == LONG and one.left == pytest.approx(before.left + 36, abs=0.5)
+    assert one.box[2] <= before.left + before.width + 1
+    change(doc, "La duración", LONG, mark="•")
+    was = found(doc, "La duración")
+    order = change(doc, "La duración", LONG, indent=-18)
+    now = found(doc, "La duración")
+    assert now.marker == "•"
+    assert now.marker_left == pytest.approx(was.marker_left - 18, abs=0.5)
+    assert now.left == pytest.approx(was.left - 18, abs=0.5)
+    order.undo(doc)
+    assert found(doc, "La duración").left == pytest.approx(was.left, abs=0.5)
+    again = command_from_dict(json.loads(json.dumps(order.to_dict())))
+    assert again.indent == -18 and again.mark is None
+
+
+def test_a_justified_paragraph_made_a_list_item_is_still_one_paragraph() -> None:
+    """Its words are as far apart as the number is from the first one."""
+    with pymupdf.open(EJEMPLOS / "firmado.pdf") as doc:
+        paragraph = next(
+            one for one in page_paragraphs(doc, 0)[0] if one.text.startswith("La Administración")
+        )
+        order = paragraphs.EditParagraph(
+            0, paragraph.box, paragraph.text, paragraph.text, mark="1."
+        )
+        order.prepared(doc).apply(doc)
+        again = next(one for one in page_paragraphs(doc, 0)[0] if one.marker)
+        assert again.marker == "1."
+        assert again.text == paragraph.text
+
+
+@pytest.mark.parametrize("where", [(0, 9), (10, 19), (37, 41)])
+@pytest.mark.parametrize("way", [RAISED, LOWERED])
+def test_several_raised_letters_stay_in_their_paragraph(where, way) -> None:
+    with pymupdf.open(EJEMPLOS / "no-se-firma.pdf") as doc:
+        paragraph = next(
+            one for one in page_paragraphs(doc, 0)[0] if one.text.startswith("Texto inventado")
+        )
+        look = Format(*where, raised=way)
+        order = paragraphs.EditParagraph(
+            0, paragraph.box, paragraph.text, paragraph.text, formats=(look,)
+        )
+        order.prepared(doc).apply(doc)
+        again = next(
+            one for one in page_paragraphs(doc, 0)[0] if one.text.startswith("Texto inventado")
+        )
+        assert again.text == paragraph.text
+        assert again.raised == ((*where, way),)
