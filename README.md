@@ -26,7 +26,8 @@ Versión 1.4: **leer, estudiar, editar, rellenar, firmar, organizar y el papeleo
 
 - **Leer**: pestañas que vuelven al abrir, buscador sin tildes ni mayúsculas (la ñ
   no es una n, encuentra palabras partidas con guion), índice, miniaturas, modo
-  oscuro y papel sepia, imprimir y actualización con un clic.
+  oscuro y papel sepia, leer en voz alta con las voces del ordenador, ver solo el
+  texto con la letra grande, desplazamiento automático, contar palabras, imprimir y actualización con un clic.
 - **Anotar**: subrayar, resaltar y tachar con cualquier color, notas, texto sobre
   la página, dibujo con presión del lápiz, formas, herramientas favoritas, márgenes
   para apuntes, hojas en blanco, marcadores, panel de anotaciones, resumen, modo

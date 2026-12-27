@@ -102,13 +102,13 @@ def test_the_keys_that_move_through_the_document_cannot_be_given(window, keys):
 
 def test_any_function_with_a_combination(window, opened, keys, qt_app):
     view = opened
-    assert keys.assign("hide_annotations", "Ctrl+Shift+H")
-    press(view, "Ctrl+Shift+H")
+    assert keys.assign("hide_annotations", "Ctrl+Shift+J")
+    press(view, "Ctrl+Shift+J")
     assert not view.annotations_shown
     # A combination answers also with the keyboard somewhere else.
     window.search_box.setFocus()
     qt_app.processEvents()
-    QTest.keySequence(window.search_box, QKeySequence("Ctrl+Shift+H"))
+    QTest.keySequence(window.search_box, QKeySequence("Ctrl+Shift+J"))
     assert view.annotations_shown
 
 
