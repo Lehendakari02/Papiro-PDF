@@ -247,6 +247,8 @@ que el OCR es una pieza central y se hace antes de las herramientas de estudio.
   de la foto y lo que cambia se escribe en la propia foto, imitando su letra, su tono y
   su nitidez. Lo que no se toca no cambia. El texto viejo no se queda dentro del archivo.
   Lo escrito a mano no se edita.
+- **Líneas, recuadros y tablas dibujadas** (V.14): se mueven, se alargan, se borran o
+  cambian de color y grosor, sin tocar lo demás.
 
 ### Trabajo de oficina (decidido el 29/11/2026)
 El programa también es para quien lo usa en el trabajo (empresas, consignatarias,

@@ -324,6 +324,12 @@ REQUESTS = {
         "quitar imagen; borrar imagen; borrar foto; cambiar imagen; mover imagen; mover foto; "
         "quitar logo; editar pdf",
     ),
+    "edit_shapes": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "quitar una línea; borrar una raya; borrar una línea; quitar un recuadro; borrar un "
+        "cuadro; mover una línea; quitar una tabla; borrar los bordes; cambiar el color de una "
+        "tabla; cambiar el color de fondo; hacer una línea más gruesa; alargar una línea",
+    ),
     "redact": QT_TRANSLATE_NOOP(
         "Everyday",
         "tapar dni; tachar dni; tachar datos; borrar datos; ocultar datos; ocultar texto; "

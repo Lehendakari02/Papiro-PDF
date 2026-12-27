@@ -1385,6 +1385,31 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         ),
         "foto logo mover quitar sustituir",
     ),
+    "edit_shapes": (
+        (
+            "En Organizar, abre el menú de «Editar texto» y elige «Editar líneas y recuadros».",
+            "Haz clic en una línea, un recuadro o un fondo de color del documento.",
+            "Arrástralo para moverlo, tira de sus puntos para alargarlo, o usa la barra: color "
+            "de la línea, grosor, color de dentro y «Borrar» (o Supr).",
+        ),
+        (
+            "Doble clic elige todo lo que está unido: una tabla entera, por ejemplo. «Todo lo "
+            "unido» de la barra hace lo mismo.",
+            "Muchas líneas están hechas a trozos. El primer clic elige la línea entera; otro "
+            "clic en ella, solo ese trozo.",
+            "Para elegir varias cosas, usa Mayús o Ctrl y haz clic en cada una, o arrastra un "
+            "recuadro alrededor desde un sitio vacío.",
+            "Con Mayús, al arrastrar va recto, y al tirar de una esquina no se deforma. Las "
+            "flechas mueven poco a poco (con Mayús, más).",
+            "Una línea alargada no engorda, y lo que estaba encima sigue encima. El texto no se "
+            "mueve: para eso está «Editar texto».",
+            "Las formas que añades tú en Anotar no son de aquí: se cambian con un clic en ellas. "
+            "Las líneas de una página escaneada son parte de la foto.",
+            "Deshacer lo deja como estaba. Si el documento está firmado con certificado, al "
+            "guardar la firma deja de valer.",
+        ),
+        "raya borde marco tabla cuadrícula fondo color grosor caja vector dibujo",
+    ),
     "replace": (
         (
             "Escribe lo que hay que buscar y, debajo, el texto nuevo.",
@@ -2211,6 +2236,11 @@ TIPS: list[tuple[str, str]] = [
         "¿Un documento escaneado con un dato mal? «Editar texto» también cambia las palabras "
         "de una foto, con una letra como la suya.",
         "edit_text",
+    ),
+    (
+        "¿Sobra una línea o el borde de una tabla? «Editar líneas y recuadros» los quita, los "
+        "mueve o les cambia el color.",
+        "edit_shapes",
     ),
     (
         "«Buscar y reemplazar» cambia una palabra en todo el documento de una vez.",

@@ -710,6 +710,14 @@ FEATURES: list[Feature] = [
         "tamaño editar",
     ),
     _f(
+        "edit_shapes",
+        ORGANIZE,
+        "Editar líneas y recuadros",
+        "Mover, alargar, borrar o cambiar de color las líneas, recuadros y tablas del documento",
+        "línea líneas recuadro recuadros caja borde bordes marco tabla cuadrícula raya rayas "
+        "subrayado fondo color grosor mover quitar borrar alargar vector dibujo editar",
+    ),
+    _f(
         "redact",
         ORGANIZE,
         "Tapar datos",
@@ -845,6 +853,7 @@ ALSO_IN_MENU = {"beside": "more_study"}  # studying with two documents
 
 IN_MENU = {
     "edit_images": "edit_text",
+    "edit_shapes": "edit_text",
     "replace": "edit_text",
     "resize_pages": "crop_pages",
     "remove_blank_pages": "delete_pages",

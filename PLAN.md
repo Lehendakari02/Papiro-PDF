@@ -3450,7 +3450,7 @@ en voz alta, medir y pasar a PowerPoint estaban descartados: los aprobó el 27/1
 | V.11 | Imagen como marca de agua, color de fondo y numeración seguida entre varios documentos | Tres PDF de un expediente salen numerados del 000001 en adelante | ⬜ |
 | V.12 | Imprimir una página grande en varias hojas (póster) | Un A2 sale en cuatro A4 con solape para pegarlas | ⬜ |
 | V.13 | Firmar con certificado y cerrar el documento a cambios | Los validadores dicen que no se permiten cambios | ⬜ |
-| V.14 | Mover, borrar y cambiar de color las líneas y los recuadros del propio PDF | Quito una raya de un impreso y lo demás no se mueve | ⬜ |
+| V.14 | Mover, borrar y cambiar de color las líneas y los recuadros del propio PDF | Quito una raya de un impreso y lo demás no se mueve | ✅ en main; falta probarlo en el ordenador de Julen |
 | V.15 | Vista de solo texto, desplazamiento automático y contar palabras | Leo un PDF de dos columnas con letra grande y en una sola | ⬜ |
 | V.16 | Encadenar varias tareas en muchos archivos | Una carpeta se reconoce, se numera y se comprime de una vez | ⬜ |
 | V.17 | Editar el texto de una página escaneada, imitando su letra (Acrobat Pro y FineReader lo hacen). Julen dijo que sí si sale bien; si solo sale a medias, contárselo antes | Cambio una palabra en una página escaneada y no se nota el remiendo | ✅ en main; falta probarlo en el ordenador de Julen |
@@ -3533,7 +3533,19 @@ Lo decidido de cada una:
 - **V.13**: firma que certifica (DocMDP sin cambios permitidos), con pyHanko; solo si el PDF no
   tiene ya otra firma. Decirlo con exactitud: una firma normal ya delata los cambios; esta
   además declara que no se permite ninguno. Si costara mucho más de lo previsto, avisar a Julen.
-- **V.14**: en Editar, al lado de editar imágenes; lo que no se toca no se mueve ni cambia.
+- **V.14** (hecha): «Editar líneas y recuadros», en el menú de «Editar texto», al lado de editar
+  imágenes. `core/page_shapes` lee los trazos del contenido de la página y `ui/shape_tool` los
+  elige y los cambia.
+  - Decidido: un clic elige la línea entera aunque el PDF la tenga a trozos (Word y los
+    navegadores dibujan las tablas celda a celda), otro clic solo el trozo, y el doble clic todo
+    lo unido. Los recuadros muy finos llenos de color cuentan como líneas: su color es el de
+    dentro y su grosor, su alto.
+  - Se cambian los puntos y no la matriz: una línea alargada no engorda. Lo que no se toca se
+    escribe igual que estaba, y Deshacer pone el contenido exacto de antes.
+  - Límites: no entra en los dibujos aparte (form XObject), y en un mapa con más de 6.000 trazos
+    dice que es demasiado.
+  - Error resuelto: al borrar una línea, las siguientes perdían su color → PyMuPDF escribe el
+    color en medio del trazo → esas órdenes se guardan delante.
 - **V.15**: letra grande en una sola columna, con los colores de lectura; el desplazamiento
   automático con velocidad y pausa; las palabras, de lo seleccionado, la página y el documento.
 - **V.16**: una lista de pasos que se guarda con nombre y se vuelve a usar. En pantalla se llama

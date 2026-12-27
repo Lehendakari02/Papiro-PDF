@@ -57,7 +57,8 @@ Versión 1.4: **leer, estudiar, editar, rellenar, firmar, organizar y el papeleo
   en blanco.
 - **Editar el texto del PDF como en Word**: haces clic en un párrafo y escribes,
   lo borras o lo arrastras, y lo de debajo se recoloca; también en tablas. Con
-  tipo de letra, tamaño, color, alineación y espacio entre líneas. Y
+  tipo de letra, tamaño, color, alineación y espacio entre líneas. También en
+  páginas escaneadas, y con las líneas, los recuadros y las tablas dibujadas. Y
   mover, cambiar, quitar o poner imágenes; buscar y reemplazar en todo el documento;
   hacer y cambiar enlaces y el índice.
 - **Nunca perder trabajo**: diario de recuperación tras un apagón, versiones

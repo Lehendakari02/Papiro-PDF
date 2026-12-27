@@ -1371,6 +1371,7 @@ msgid "Alta, para imprimir (300 ppp)"
 msgstr "Alta, para imprimir (300 ppp)"
 
 #: app/ui/color_menu.py
+#: app/ui/shape_tool.py
 msgid "Amarillo"
 msgstr "Amarelo"
 
@@ -1655,6 +1656,10 @@ msgid "Arrástralo para moverlo, o usa las flechas. Los tiradores cambian el tam
 msgstr "Arrástrao para movelo, ou usa as frechas. Os tiradores cambian o tamaño."
 
 #: app/ui/help_topics.py
+msgid "Arrástralo para moverlo, tira de sus puntos para alargarlo, o usa la barra: color de la línea, grosor, color de dentro y «Borrar» (o Supr)."
+msgstr "Arrástrao para movelo, tira dos seus puntos para alongalo, ou usa a barra: cor da liña, grosor, cor de dentro e «Borrar» (ou Supr)."
+
+#: app/ui/help_topics.py
 msgid "artículo apartado sección capítulo ley boe tema"
 msgstr "artigo apartado sección capítulo lei boe tema"
 
@@ -1757,6 +1762,7 @@ msgstr "Axuda: que sabe facer o programa e como"
 
 #: app/ui/color_menu.py
 #: app/ui/page_marks_dialog.py
+#: app/ui/shape_tool.py
 #: app/ui/signature_dialog.py
 #: app/ui/text_editor.py
 msgid "Azul"
@@ -1925,6 +1931,7 @@ msgid "biblioteca temario temas carpeta progreso buscar en todos"
 msgstr "biblioteca temario temas cartafol progreso buscar en todos"
 
 #: app/ui/main_window.py
+#: app/ui/shape_tool.py
 msgid "Blanco"
 msgstr "Branco"
 
@@ -1949,6 +1956,7 @@ msgstr "Borrador"
 #: app/ui/conversation_panel.py
 #: app/ui/note_panel.py
 #: app/ui/picked_bar.py
+#: app/ui/shape_tool.py
 #: app/ui/signature_dialog.py
 #: app/ui/text_editor.py
 msgid "Borrar"
@@ -2705,6 +2713,14 @@ msgstr "Co&r:"
 msgid "Coincidencia exacta"
 msgstr "Coincidencia exacta"
 
+#: app/ui/shape_tool.py
+msgid "Color de dentro"
+msgstr "Cor de dentro"
+
+#: app/ui/shape_tool.py
+msgid "Color de la línea"
+msgstr "Cor da liña"
+
 #: app/ui/main_window.py
 msgid "Color de {0}: {1}. La flecha de al lado lo cambia."
 msgstr "Cor de {0}: {1}. A frecha do lado cámbiaa."
@@ -2926,6 +2942,10 @@ msgstr "Con Gmail ou outro correo no navegador, ábrese alí un correo novo e o 
 #: app/ui/print_dialog.py
 msgid "Con las &anotaciones (subrayados, notas y dibujos)"
 msgstr "Coas &anotacións (subliñados, notas e debuxos)"
+
+#: app/ui/help_topics.py
+msgid "Con Mayús, al arrastrar va recto, y al tirar de una esquina no se deforma. Las flechas mueven poco a poco (con Mayús, más)."
+msgstr "Con Maiús, ao arrastrar vai recto, e ao tirar dunha esquina non se deforma. As frechas moven pouco a pouco (con Maiús, máis)."
 
 #: app/ui/help_topics.py
 msgid "Con Mayús, las líneas salen rectas, los recuadros cuadrados y los óvalos redondos."
@@ -3583,6 +3603,10 @@ msgstr "Deixar todas as páxinas en A4 (ou A3, A5, Carta, Legal), sen deformalas
 msgid "Demuestra ante cualquiera la hora exacta de la firma. Se pide a un servidor de sellos de tiempo, al que solo se envía una huella del documento, nunca el documento. Sin él la firma vale igual."
 msgstr "Demostra ante calquera a hora exacta da sinatura. Pídese a un servidor de selos de tempo, ao que só se envía unha pegada do documento, nunca o documento. Sen el a sinatura vale igual."
 
+#: app/ui/shape_tool.py
+msgid "Dentro"
+msgstr "Dentro"
+
 #: app/ui/crop_dialog.py
 msgid "Derecha:"
 msgstr "Dereita:"
@@ -3877,6 +3901,10 @@ msgid "doble clic arrastrar soltar predeterminado contraseña recientes word doc
 msgstr "dobre clic arrastrar soltar predeterminado contrasinal recentes word docx doc excel xls xlsx folla de cálculo powerpoint ppt pptx presentación diapositivas office converter epub libro electrónico xps txt texto imaxe danado baleiro temporal"
 
 #: app/ui/help_topics.py
+msgid "Doble clic elige todo lo que está unido: una tabla entera, por ejemplo. «Todo lo unido» de la barra hace lo mismo."
+msgstr "O dobre clic escolle todo o que está unido: unha táboa enteira, por exemplo. «Todo o unido» da barra fai o mesmo."
+
+#: app/ui/help_topics.py
 msgid "Doble clic en una función y pulsa la tecla nueva."
 msgstr "Dobre clic nunha función e preme a tecla nova."
 
@@ -4114,6 +4142,11 @@ msgstr "Editar imaxes"
 #: app/ui/pdf_view.py
 msgid "Editar la nota…"
 msgstr "Editar a nota…"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Editar líneas y recuadros"
+msgstr "Editar liñas e recadros"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -4509,8 +4542,17 @@ msgstr "Escoller os documentos que se van unir"
 msgid "Elegir los PDF o las imágenes que se insertan"
 msgstr "Escoller os PDF ou as imaxes que se inseren"
 
+#: app/ui/shape_tool.py
+msgid "Elegir también lo que toca, como una tabla entera (doble clic)"
+msgstr "Escoller tamén o que toca, como unha táboa enteira (dobre clic)"
+
+#: app/ui/shape_tool.py
+msgid "Elegir todo lo unido"
+msgstr "Escoller todo o unido"
+
 #: app/ui/paragraph_editor.py
 #: app/ui/picked_bar.py
+#: app/ui/shape_tool.py
 msgid "Elegir un color"
 msgstr "Escoller unha cor"
 
@@ -4839,6 +4881,10 @@ msgid "En esta página no hay imágenes que se puedan cambiar (puede que formen 
 msgstr "Nesta páxina non hai imaxes que se poidan cambiar (pode que formen parte dun debuxo)."
 
 #: app/ui/main_window.py
+msgid "En esta página no hay líneas ni recuadros que se puedan cambiar. Los de una página escaneada son parte de la foto."
+msgstr "Nesta páxina non hai liñas nin recadros que se poidan cambiar. Os dunha páxina escaneada son parte da foto."
+
+#: app/ui/main_window.py
 msgid "En esta página no hay texto que editar. Para escribir algo nuevo, usa «Cuadro de texto»."
 msgstr "Nesta páxina non hai texto que editar. Para escribir algo novo, usa «Caixa de texto»."
 
@@ -4905,6 +4951,10 @@ msgstr "No seleccionado non hai texto que copiar."
 #: app/ui/print_dialog.py
 msgid "En orden &inverso"
 msgstr "En orde &inversa"
+
+#: app/ui/help_topics.py
+msgid "En Organizar, abre el menú de «Editar texto» y elige «Editar líneas y recuadros»."
+msgstr "En Organizar, abre o menú de «Editar texto» e escolle «Editar liñas e recadros»."
 
 #: app/ui/form_bar.py
 msgid "En todo el documento"
@@ -5560,6 +5610,10 @@ msgstr "Esta páxina é unha imaxe (un escaneado): non ten texto que seleccionar
 #: app/ui/translate_panel.py
 msgid "Esta página no tiene texto que se pueda leer: parece escaneada. Reconoce el texto primero y después se podrá traducir."
 msgstr "Esta páxina non ten texto que se poida ler: parece escaneada. Recoñece primeiro o texto e despois poderase traducir."
+
+#: app/ui/main_window.py
+msgid "Esta página tiene un dibujo con miles de trazos (un mapa o un plano): sus líneas no se pueden cambiar una a una."
+msgstr "Esta páxina ten un debuxo con miles de trazos (un mapa ou un plano): as súas liñas non se poden cambiar unha a unha."
 
 #: app/ui/main_window.py
 msgid "Esta tabla está en un formato antiguo de Excel (.xls) o de LibreOffice (.ods). Ábrela y usa «Archivo → Guardar como» con el tipo «Libro de Excel (.xlsx)» o «CSV»; luego elige ese archivo."
@@ -6284,9 +6338,21 @@ msgstr "Grande"
 msgid "Gris"
 msgstr "Gris"
 
+#: app/ui/shape_tool.py
+msgid "Gris claro"
+msgstr "Gris claro"
+
+#: app/ui/shape_tool.py
+msgid "Gris oscuro"
+msgstr "Gris escuro"
+
 #: app/ui/main_window.py
 msgid "Grosor"
 msgstr "Grosor"
+
+#: app/ui/shape_tool.py
+msgid "Grosor de la línea"
+msgstr "Grosor da liña"
 
 #: app/ui/main_window.py
 msgid "Grueso"
@@ -6704,6 +6770,14 @@ msgstr "Fai clic nun subliñado para cambiarlle a cor sen facelo outra vez."
 #: app/ui/main_window.py
 msgid "Haz clic en una imagen para elegirla: arrástrala, tira de una esquina, Supr la quita y el botón derecho la sustituye (Esc: dejarlo)."
 msgstr "Fai clic nunha imaxe para escollela: arrástraa, tira dunha esquina, Supr quítaa e o botón dereito substitúea (Esc: deixalo)."
+
+#: app/ui/main_window.py
+msgid "Haz clic en una línea o un recuadro del documento. Doble clic: todo lo que está unido, como una tabla (Esc: dejarlo)."
+msgstr "Fai clic nunha liña ou nun recadro do documento. Dobre clic: todo o que está unido, como unha táboa (Esc: deixalo)."
+
+#: app/ui/help_topics.py
+msgid "Haz clic en una línea, un recuadro o un fondo de color del documento."
+msgstr "Fai clic nunha liña, un recadro ou un fondo de cor do documento."
 
 #: app/ui/help_topics.py
 msgid "Haz clic en una para elegirla. Arrástrala para moverla, o tira de una esquina para hacerla más grande o más pequeña (con Mayús, sin guardar la proporción). No se sale de la página: se para en el borde."
@@ -7382,6 +7456,10 @@ msgid "Las flechas la mueven poco a poco (con Mayús, más). Esc o el botón otr
 msgstr "As frechas móvena pouco a pouco (con Maiús, máis). Esc ou o botón outra vez deixan a ferramenta."
 
 #: app/ui/help_topics.py
+msgid "Las formas que añades tú en Anotar no son de aquí: se cambian con un clic en ellas. Las líneas de una página escaneada son parte de la foto."
+msgstr "As formas que engades ti en Anotar non son de aquí: cámbianse cun clic nelas. As liñas dunha páxina escaneada son parte da foto."
+
+#: app/ui/help_topics.py
 msgid "Las hojas torcidas se enderezan solas y, a doble cara, se quitan las caras de detrás que estén en blanco."
 msgstr "As follas tortas endereitanse soas e, a dobre cara, quítanse as caras de detrás que estean en branco."
 
@@ -7918,6 +7996,7 @@ msgid "Lápiz y pantalla táctil"
 msgstr "Lapis e pantalla táctil"
 
 #: app/ui/main_window.py
+#: app/ui/shape_tool.py
 msgid "Línea"
 msgstr "Liña"
 
@@ -7929,6 +8008,11 @@ msgstr "Liña descontinua"
 #: app/ui/help_topics.py
 msgid "línea eliminar marcar"
 msgstr "liña eliminar marcar"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "línea líneas recuadro recuadros caja borde bordes marco tabla cuadrícula raya rayas subrayado fondo color grosor mover quitar borrar alargar vector dibujo editar"
+msgstr "liña liñas recadro recadros caixa bordo bordos marco táboa cuadrícula raia raias subliñado fondo cor grosor mover quitar borrar alongar vector debuxo editar"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -8235,6 +8319,7 @@ msgid "Modos de trabajo"
 msgstr "Modos de traballo"
 
 #: app/ui/color_menu.py
+#: app/ui/shape_tool.py
 msgid "Morado"
 msgstr "Morado"
 
@@ -8285,8 +8370,17 @@ msgstr "mover páxina; cambiar orde; cambiar páxinas de sitio; ordenar pdf; org
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
+msgid "Mover, alargar, borrar o cambiar de color las líneas, recuadros y tablas del documento"
+msgstr "Mover, alongar, borrar ou cambiar de cor as liñas, recadros e táboas do documento"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
 msgid "Mover, cambiar de tamaño, quitar o sustituir una imagen del propio documento"
 msgstr "Mover, cambiar de tamaño, quitar ou substituír unha imaxe do propio documento"
+
+#: app/ui/help_topics.py
+msgid "Muchas líneas están hechas a trozos. El primer clic elige la línea entera; otro clic en ella, solo ese trozo."
+msgstr "Moitas liñas están feitas a anacos. O primeiro clic escolle a liña enteira; outro clic nela, só ese anaco."
 
 #: app/ui/settings_dialog.py
 msgid "Muchos correos no admiten adjuntos de más de 20 o 25 MB."
@@ -8330,6 +8424,7 @@ msgid "Más"
 msgstr "Máis"
 
 #: app/ui/color_menu.py
+#: app/ui/shape_tool.py
 msgid "Más colores…"
 msgstr "Máis cores…"
 
@@ -8366,6 +8461,7 @@ msgid "Nada se ha cambiado desde que se firmó."
 msgstr "Non se cambiou nada desde que se asinou."
 
 #: app/ui/color_menu.py
+#: app/ui/shape_tool.py
 msgid "Naranja"
 msgstr "Laranxa"
 
@@ -8383,6 +8479,7 @@ msgstr "Negra (Ctrl+B)"
 
 #: app/ui/color_menu.py
 #: app/ui/page_marks_dialog.py
+#: app/ui/shape_tool.py
 #: app/ui/text_editor.py
 msgid "Negro"
 msgstr "Negro"
@@ -9450,6 +9547,10 @@ msgstr "Para conservalo, preme «Gardar…» e escolle onde. «Gardar todos…»
 #: app/ui/ocr_banner.py
 msgid "Para de reconocer. Las páginas ya leídas conservan su texto."
 msgstr "Deixa de recoñecer. As páxinas xa lidas conservan o seu texto."
+
+#: app/ui/help_topics.py
+msgid "Para elegir varias cosas, usa Mayús o Ctrl y haz clic en cada una, o arrastra un recuadro alrededor desde un sitio vacío."
+msgstr "Para escoller varias cousas, usa Maiús ou Ctrl e fai clic en cada unha, ou arrastra un recadro arredor desde un sitio baleiro."
 
 #: app/ui/help_topics.py
 msgid "Para enderezar fotos de papeles, usa antes «De foto a PDF»."
@@ -10768,6 +10869,10 @@ msgstr "Quitar deste documento as páxinas"
 msgid "Quitar de favoritas"
 msgstr "Quitar de favoritas"
 
+#: app/ui/shape_tool.py
+msgid "Quitar de la página"
+msgstr "Quitar da páxina"
+
 #: app/ui/command_palette.py
 msgid "Quitar de una vez todos los cambios de esta sesión"
 msgstr "Quitar dunha vez todos os cambios desta sesión"
@@ -10906,6 +11011,10 @@ msgstr "Quitar un apartado non borra ningunha páxina, e Desfacer devólveo."
 msgid "Quitar un sello"
 msgstr "Quitar un selo"
 
+#: app/ui/everyday.py
+msgid "quitar una línea; borrar una raya; borrar una línea; quitar un recuadro; borrar un cuadro; mover una línea; quitar una tabla; borrar los bordes; cambiar el color de una tabla; cambiar el color de fondo; hacer una línea más gruesa; alargar una línea"
+msgstr "quitar unha liña; borrar unha raia; borrar unha liña; quitar un recadro; borrar un cadro; mover unha liña; quitar unha táboa; borrar os bordos; cambiar a cor dunha táboa; cambiar a cor de fondo; facer unha liña máis grosa; alongar unha liña"
+
 #: app/ui/conversation_panel.py
 msgid "Quitarla de la página, con sus respuestas"
 msgstr "Quitala da páxina, coas súas respostas"
@@ -10915,6 +11024,7 @@ msgid "Quitarle el nombre"
 msgstr "Quitarlle o nome"
 
 #: app/ui/picked_bar.py
+#: app/ui/shape_tool.py
 msgid "Quitarlo de la página (Supr)"
 msgstr "Quitalo da páxina (Supr)"
 
@@ -10945,6 +11055,10 @@ msgstr "Que queres facer"
 #: app/ui/stamp_dialogs.py
 msgid "Quítalo si tu logotipo tiene un fondo de color que forma parte de él."
 msgstr "Quítao se o teu logotipo ten un fondo de cor que forma parte del."
+
+#: app/ui/help_topics.py
+msgid "raya borde marco tabla cuadrícula fondo color grosor caja vector dibujo"
+msgstr "raia bordo marco táboa cuadrícula fondo cor grosor caixa vector debuxo"
 
 #: app/ui/help_topics.py
 msgid "raya debajo"
@@ -11351,6 +11465,7 @@ msgstr "Revisa que columna vai en cada campo ou marca: as que se chaman igual xa
 
 #: app/ui/color_menu.py
 #: app/ui/page_marks_dialog.py
+#: app/ui/shape_tool.py
 #: app/ui/text_editor.py
 msgid "Rojo"
 msgstr "Vermello"
@@ -12170,6 +12285,10 @@ msgstr "sen anotacións"
 msgid "Sin cambiar: {0} (página {1}). {2}"
 msgstr "Sen cambiar: {0} (páxina {1}). {2}"
 
+#: app/ui/shape_tool.py
+msgid "Sin color"
+msgstr "Sen cor"
+
 #: app/ui/properties_dialog.py
 msgid "Sin letras: las páginas son imágenes (escaneadas)."
 msgstr "Sen letras: as páxinas son imaxes (escaneadas)."
@@ -12177,6 +12296,10 @@ msgstr "Sen letras: as páxinas son imaxes (escaneadas)."
 #: app/ui/field_dialog.py
 msgid "Sin límite"
 msgstr "Sen límite"
+
+#: app/ui/shape_tool.py
+msgid "Sin línea"
+msgstr "Sen liña"
 
 #: app/ui/help_topics.py
 msgid "Sin marcar «Cada página del PDF empieza una página de Word», el texto sigue de una página a otra y Word lo reparte al editarlo. Márcalo si quieres las mismas páginas que en el PDF."
@@ -12860,6 +12983,10 @@ msgstr "Aínda non se usou ningún lapis: o dedo usa a ferramenta escollida. En 
 msgid "Todo"
 msgstr "Todo"
 
+#: app/ui/shape_tool.py
+msgid "Todo lo unido"
+msgstr "Todo o unido"
+
 #: app/ui/help_topics.py
 msgid "Todo se hace en tu ordenador."
 msgstr "Todo se fai no teu ordenador."
@@ -13171,6 +13298,10 @@ msgstr "Unha lista á vista para escoller"
 #: app/ui/form_bar.py
 msgid "Una lista que se despliega para elegir"
 msgstr "Unha lista que se desprega para escoller"
+
+#: app/ui/help_topics.py
+msgid "Una línea alargada no engorda, y lo que estaba encima sigue encima. El texto no se mueve: para eso está «Editar texto»."
+msgstr "Unha liña alongada non engrosa, e o que estaba enriba segue enriba. O texto non se move: para iso está «Editar texto»."
 
 #: app/ui/settings_dialog.py
 msgid "Una línea roja debajo de las palabras mal escritas en tus textos, notas y formularios. Con el botón derecho ves cómo se escriben. Usa el corrector de Windows, sin internet."
@@ -13502,6 +13633,7 @@ msgid "Ver, abrir y guardar los archivos que van dentro del PDF, o añadir otros
 msgstr "Ver, abrir e gardar os ficheiros que van dentro do PDF, ou engadir outros"
 
 #: app/ui/color_menu.py
+#: app/ui/shape_tool.py
 #: app/ui/text_editor.py
 msgid "Verde"
 msgstr "Verde"
@@ -13995,6 +14127,10 @@ msgstr "{0} non teñen texto: son imaxes. Usa antes «Recoñecer texto» e volve
 #: app/ui/main_window.py
 msgid "{0} no tienen texto: van como imagen. Reconoce el texto antes para poder editarlas."
 msgstr "{0} non teñen texto: van como imaxe. Recoñece o texto antes para poder editalas."
+
+#: app/ui/shape_tool.py
+msgid "{0} pt"
+msgstr "{0} pt"
 
 #: app/ui/main_window.py
 msgid "{0} páginas"
@@ -14491,6 +14627,10 @@ msgstr "Que queres sacar?"
 #: app/ui/help_window.py
 msgid "¿Sabías que…? {0}"
 msgstr "Sabías que…? {0}"
+
+#: app/ui/help_topics.py
+msgid "¿Sobra una línea o el borde de una tabla? «Editar líneas y recuadros» los quita, los mueve o les cambia el color."
+msgstr "Sobra unha liña ou o bordo dunha táboa? «Editar liñas e recadros» quítaos, móveos ou cámbialles a cor."
 
 #: app/ui/help_topics.py
 msgid "¿Un documento escaneado con un dato mal? «Editar texto» también cambia las palabras de una foto, con una letra como la suya."

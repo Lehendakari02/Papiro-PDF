@@ -360,6 +360,12 @@ ICONS: dict[str, str] = {
         '<rect x="3" y="4" width="14" height="12" rx="1.5"/><path d="M3 13l4-4 4 4 2-2 4 4"/>'
         '<path d="M18 13.5l2.5 2.5-4.5 4.5H13.5V18z"/>'
     ),
+    "edit_shapes": (  # a box with its handles, and a line
+        '<rect x="5" y="5" width="11" height="8"/><path d="M4 18.5h16"/>'
+        '<rect x="3.6" y="3.6" width="2.8" height="2.8" fill="currentColor"/>'
+        '<rect x="14.6" y="11.6" width="2.8" height="2.8" fill="currentColor"/>'
+        '<rect x="18.6" y="17.1" width="2.8" height="2.8" fill="currentColor"/>'
+    ),
     "edit_text": (
         '<path d="M4 6.5h9M4 11h6M4 15.5h4"/>'
         '<path d="M17.5 6.5l2.5 2.5-7 7H10.5v-2.5z"/><path d="M4 20h16"/>'
