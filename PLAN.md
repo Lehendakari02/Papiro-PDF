@@ -3744,6 +3744,9 @@ Lo decidido de cada una:
     - Una palabra en rojo salía gris → la foto era de grises → pasa a color cuando hace falta.
     - Un garabato de firma se leía como letras → se compara cada palabra dudosa con su dibujo, y
       lo que no se parece se queda como dibujo.
+- **V.18**, visto al hacer las otras y sin arreglar todavía:
+  - Las partes que salen al dividir un PDF con contraseña no llevan contraseña, y no se dice.
+  - El cuadro de imprimir no deja elegir el tamaño del papel: usa el de la impresora.
 
 ## Después de la publicación y de la Fase 7
 Tareas que se harán cuando estén terminadas R.5 (publicación) y la Fase 7.
