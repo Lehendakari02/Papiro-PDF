@@ -71,7 +71,12 @@ def test_too_big_says_what_to_do(window, opened, sample, tmp_path):
     from app.core import prepare_send
 
     assert window.prepare_to_send(prepare_send.Options(max_size=10_000))
-    assert "Dividir" in window.statusBar().currentMessage()
+    assert "dividirlo en partes de hasta" in window.statusBar().currentMessage()
+
+    window.split_prepared_answer = True
+    assert window.prepare_to_send(prepare_send.Options(max_size=150_000))
+    parts = sorted(tmp_path.glob("*parte*.pdf"))
+    assert len(parts) > 1 and all(part.stat().st_size <= 150_000 for part in parts)
 
 
 def test_the_dialog_warns_and_gives_the_options(qt_app, sample):

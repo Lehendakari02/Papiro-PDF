@@ -257,7 +257,9 @@ REQUESTS = {
         "escribir un pdf nuevo; cuaderno en blanco",
     ),
     "split": QT_TRANSLATE_NOOP(
-        "Everyday", "separar pdf; dividir pdf; partir pdf; cortar pdf; separar páginas"
+        "Everyday",
+        "separar pdf; dividir pdf; partir pdf; cortar pdf; separar páginas; dividir por tamaño; "
+        "partir en trozos de 10 megas; el archivo es muy grande para el correo",
     ),
     "extract_pages": QT_TRANSLATE_NOOP(
         "Everyday",

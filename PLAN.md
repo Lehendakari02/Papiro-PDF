@@ -3443,7 +3443,7 @@ en voz alta, medir y pasar a PowerPoint estaban descartados: los aprobó el 27/1
 | V.4 | Leer en voz alta, con las voces del ordenador y sin internet | Pulso «Leer en voz alta», oigo la página y veo por dónde va | ⬜ |
 | V.5 | Medir distancias, perímetros y superficies, con la escala del plano | Pongo la escala con una medida conocida y una pared sale en metros | ⬜ |
 | V.6 | Buscar y tapar por tipo de dato: DNI/NIE, teléfonos, correos, cuentas y tarjetas | Un clic encuentra todos los DNI de un documento, los reviso y los tapo | ⬜ |
-| V.7 | Dividir por tamaño máximo | Un PDF de 40 MB sale en partes de menos de 10 MB | ⬜ |
+| V.7 | Dividir por tamaño máximo | Un PDF de 40 MB sale en partes de menos de 10 MB | ✅ en main; falta probarlo en el ordenador de Julen |
 | V.8 | Capas: verlas, ocultarlas e imprimir lo que se ve | En un plano apago la capa de electricidad | ⬜ |
 | V.9 | Anotar: globo con flecha, nube, polígono, línea de varios tramos y subrayado ondulado | Edge enseña cada una igual | ⬜ |
 | V.10 | Formularios: vaciarlos, y sacar o meter sus datos | Saco los datos de un formulario, lo vacío y los vuelvo a meter | ⬜ |
@@ -3520,7 +3520,15 @@ Lo decidido de cada una:
 - **V.6**: dentro de «Buscar y tapar». Con comprobación de la letra del DNI/NIE, del IBAN y de
   las tarjetas (Luhn) para no dar falsos; se enseña la lista y nada se tapa sin revisarlo. Lo
   que falla la comprobación se enseña aparte, sin marcar.
-- **V.7**: otra forma de dividir en `combine.WAYS`. Una página que sola pasa del máximo se dice.
+- **V.7** (hecha): `core/split_size.py`, otra forma en «Dividir». Cada parte se escribe, se mide y
+  se vuelve a escribir con más o menos páginas hasta que no cabe ni una más, porque lo que pesa
+  una página no se sabe antes (las letras y las fotos se comparten). Un MB son 1.000.000 bytes,
+  como en «Preparar para enviar». Una página que sola pasa del máximo va aparte y se dice. Va en
+  un proceso propio, con «Cancelar». También lo ofrece «Preparar para enviar» si la copia no baja
+  del máximo (salvo en PDF/A: las partes no lo serían).
+  - Error resuelto: las partes de «Dividir» pesaban de más (39 páginas del BOE, de 330 KB a
+    2,3 MB) → cada página copiada llevaba su copia de las letras → se guarda con `garbage=4`,
+    que las junta (`combine._save`).
 - **V.8**: capas del propio PDF (`/OCProperties`). Lo que se apaga no cambia el archivo hasta
   que se pide, y se imprime y se exporta lo que se ve.
 - **V.9**: anotaciones estándar (`FreeText` con `/CL`, `/BE` de nube, `Polygon`, `PolyLine`,
