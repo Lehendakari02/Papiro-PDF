@@ -11290,6 +11290,10 @@ msgstr "Para traducir {0} → {1} hai que descargalo unha soa vez ({2}). Despois
 msgid "Para un correo o una web que no admite archivos más grandes. En cada parte van todas las páginas que caben."
 msgstr "Para un correo ou unha web que non admite ficheiros máis grandes. En cada parte van todas as páxinas que caben."
 
+#: app/ui/help_topics.py
+msgid "Para un DNI, un código postal o una cuenta, marca «Una casilla para cada letra» en los datos del campo y di cuántas son."
+msgstr "Para un DNI, un código postal ou unha conta, marca «Unha casa para cada letra» nos datos do campo e di cantas son."
+
 #: app/ui/organize_dialogs.py
 msgid "Para un escáner que solo lee una cara: escanea las de delante, da la vuelta al montón y escanea las de detrás en el mismo documento."
 msgstr "Para un escáner que só le unha cara: escanea as de diante, dálle a volta ao monte e escanea as de detrás no mesmo documento."
@@ -15597,6 +15601,10 @@ msgstr "Un te&xto"
 #: app/ui/help_topics.py
 msgid "Un texto en un recuadro, con una flecha que señala lo que comenta"
 msgstr "Un texto nun recadro, cunha frecha que sinala o que comenta"
+
+#: app/ui/field_dialog.py
+msgid "Una &casilla para cada letra (DNI, código postal…)"
+msgstr "Unha &casa para cada letra (DNI, código postal…)"
 
 #: app/ui/form_bar.py
 msgid "Una caja para escribir"

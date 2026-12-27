@@ -785,7 +785,16 @@ def label_near(page_text, rect: Rect, kind: str) -> str:
     it, as Acrobat does («Nombre:» → «Nombre»); "" when there are none."""
     if page_text is None:
         return ""
-    words = words_of_text(page_text)
+    return printed_label(words_of_text(page_text), rect, kind)
+
+
+def page_words(page) -> list[_Word]:
+    """The words of a page (of the engine), for ``printed_label``."""
+    return _words(page)
+
+
+def printed_label(words: list[_Word], rect: Rect, kind: str) -> str:
+    """What is printed beside a field, or over it, tidied up to be its name."""
     if kind in (CHECK, "radio"):
         label = _row_label(words, rect, "right", 40) or _row_label(words, rect, "left", 40)
     else:
