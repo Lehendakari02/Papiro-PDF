@@ -264,6 +264,7 @@ msgstr "&Escribir o correo"
 
 #: app/ui/crop_dialog.py
 #: app/ui/print_dialog.py
+#: app/ui/rotate_dialog.py
 msgid "&Estas páginas:"
 msgstr "&Estas páxinas:"
 
@@ -324,6 +325,10 @@ msgstr "&Gardar:"
 #: app/ui/attachments_dialog.py
 msgid "&Guardar…"
 msgstr "&Gardar…"
+
+#: app/ui/rotate_dialog.py
+msgid "&Hacia dónde:"
+msgstr "&Cara a onde:"
 
 #: app/ui/main_window.py
 msgid "&Herramientas"
@@ -605,6 +610,7 @@ msgid "&Todas las páginas"
 msgstr "&Todas as páxinas"
 
 #: app/ui/organize_dialogs.py
+#: app/ui/rotate_dialog.py
 msgid "&Todas las páginas ({0})"
 msgstr "&Todas as páxinas ({0})"
 
@@ -801,6 +807,7 @@ msgstr "a ao aos á ás o os as de do da dos das un unha uns unhas en no na con 
 #: app/ui/field_dialog.py
 #: app/ui/margin_dialog.py
 #: app/ui/page_marks_dialog.py
+#: app/ui/rotate_dialog.py
 msgid "A la derecha"
 msgstr "Á dereita"
 
@@ -815,6 +822,7 @@ msgstr "Á dereita ves como queda a primeira páxina. Preme «Poñer» e garda."
 #: app/ui/field_dialog.py
 #: app/ui/margin_dialog.py
 #: app/ui/page_marks_dialog.py
+#: app/ui/rotate_dialog.py
 msgid "A la izquierda"
 msgstr "Á esquerda"
 
@@ -2411,6 +2419,7 @@ msgid "C&opiar su texto y sus imágenes"
 msgstr "C&opiar o seu texto e as súas imaxes"
 
 #: app/ui/print_dialog.py
+#: app/ui/rotate_dialog.py
 msgid "C&uáles:"
 msgstr "C&ales:"
 
@@ -2754,6 +2763,7 @@ msgstr "Cancelado: non se dividiu."
 #: app/ui/prepare_dialog.py
 #: app/ui/print_dialog.py
 #: app/ui/recognize_again_dialog.py
+#: app/ui/rotate_dialog.py
 #: app/ui/series_dialog.py
 #: app/ui/side_by_side.py
 #: app/ui/sign_dialog.py
@@ -6224,6 +6234,7 @@ msgid "Escribe lo que quieres hacer: firmar, unir, rotar…"
 msgstr "Escribe o que queres facer: asinar, unir, rotar…"
 
 #: app/ui/print_dialog.py
+#: app/ui/rotate_dialog.py
 msgid "Escribe qué páginas quieres, por ejemplo: 1-5, 8, 12-"
 msgstr "Escribe que páxinas queres, por exemplo: 1-5, 8, 12-"
 
@@ -7212,6 +7223,7 @@ msgid "General"
 msgstr "Xeral"
 
 #: app/ui/pdf_view.py
+#: app/ui/rotate_dialog.py
 msgid "Girar"
 msgstr "Xirar"
 
@@ -7246,6 +7258,14 @@ msgstr "xirar dar a volta"
 #: app/ui/help_topics.py
 msgid "Girar las páginas para leerlas del derecho (no cambia el archivo)"
 msgstr "Xirar as páxinas para lelas do dereito (non cambia o ficheiro)"
+
+#: app/ui/rotate_dialog.py
+msgid "Girar otras páginas"
+msgstr "Xirar outras páxinas"
+
+#: app/ui/main_window.py
+msgid "Girar otras páginas (un tramo, pares, impares)…"
+msgstr "Xirar outras páxinas (un tramo, pares, impares)…"
 
 #: app/ui/everyday.py
 msgid "girar página; girar pdf; poner en horizontal; poner en vertical; dar la vuelta"
@@ -9558,6 +9578,10 @@ msgstr "Marxe que se deixa arredor do impreso"
 msgid "Matemáticas"
 msgstr "Matemáticas"
 
+#: app/ui/rotate_dialog.py
+msgid "Media vuelta (180°)"
+msgstr "Media volta (180°)"
+
 #: app/ui/page_marks_dialog.py
 msgid "Mediana"
 msgstr "Mediana"
@@ -10041,6 +10065,10 @@ msgstr "NIF de empresas (CIF)"
 msgid "Ninguna"
 msgstr "Ningunha"
 
+#: app/ui/rotate_dialog.py
+msgid "Ninguna página cumple lo que has pedido."
+msgstr "Ningunha páxina cumpre o que pediches."
+
 #: app/ui/form_data_work.py
 msgid "Ningún dato es de este formulario"
 msgstr "Ningún dato é deste formulario"
@@ -10114,6 +10142,7 @@ msgid "No entiendo esas páginas. Escríbelas así: 3-5, 8."
 msgstr "Non entendo esas páxinas. Escríbeas así: 3-5, 8."
 
 #: app/ui/print_dialog.py
+#: app/ui/rotate_dialog.py
 msgid "No entiendo «{0}». Escribe, por ejemplo: 1-5, 8, 12-"
 msgstr "Non entendo «{0}». Escribe, por exemplo: 1-5, 8, 12-"
 
@@ -11978,6 +12007,7 @@ msgstr "Por exemplo: 1-3, 4-10, 11-"
 
 #: app/ui/crop_dialog.py
 #: app/ui/print_dialog.py
+#: app/ui/rotate_dialog.py
 msgid "Por ejemplo: 1-5, 8, 12-"
 msgstr "Por exemplo: 1-5, 8, 12-"
 
@@ -12732,6 +12762,14 @@ msgstr "Páxinas que recoñecer de novo"
 #: app/ui/organize_dialogs.py
 msgid "Páginas que se exportan"
 msgstr "Páxinas que se exportan"
+
+#: app/ui/rotate_dialog.py
+msgid "Páginas que se giran"
+msgstr "Páxinas que se xiran"
+
+#: app/ui/rotate_dialog.py
+msgid "Páginas que se giran: {0}"
+msgstr "Páxinas que se xiran: {0}"
 
 #: app/ui/print_dialog.py
 msgid "Páginas que se imprimen"
@@ -14697,10 +14735,12 @@ msgid "Solo las de detrás"
 msgstr "Só as de detrás"
 
 #: app/ui/print_dialog.py
+#: app/ui/rotate_dialog.py
 msgid "Solo las impares (1, 3, 5…)"
 msgstr "Só as impares (1, 3, 5…)"
 
 #: app/ui/print_dialog.py
+#: app/ui/rotate_dialog.py
 msgid "Solo las pares (2, 4, 6…)"
 msgstr "Só as pares (2, 4, 6…)"
 
@@ -15339,6 +15379,7 @@ msgid "Tipo de letra"
 msgstr "Tipo de letra"
 
 #: app/ui/print_dialog.py
+#: app/ui/rotate_dialog.py
 msgid "Todas"
 msgstr "Todas"
 
@@ -16095,6 +16136,10 @@ msgstr "ver sinatura; sinatura válida; saber se está asinado; quen asina; vali
 #: app/ui/help_topics.py
 msgid "Ver la página o lo seleccionado en otro idioma, al lado; se traduce en tu ordenador, sin enviar el texto a internet"
 msgstr "Ver a páxina ou o seleccionado noutro idioma, ao lado; tradúcese no teu ordenador, sen enviar o texto a internet"
+
+#: app/ui/main_window.py
+msgid "Ver las capas"
+msgstr "Ver as capas"
 
 #: app/ui/tool_strip.py
 msgid "Ver las herramientas de la izquierda"
@@ -16978,6 +17023,10 @@ msgstr "«Escanear» pasa todas as follas do alimentador a un PDF no que se pode
 msgid "«Folleto» pone dos páginas por cara en el orden justo: dobla las hojas por la mitad, grápalas y se leen como un libro. Se imprime por las dos caras; si tu impresora no puede, elige en «Cuáles» «Solo las caras de delante», da la vuelta al montón de hojas y luego «Solo las de detrás»."
 msgstr "«Folleto» pon dúas páxinas por cara na orde xusta: dobra as follas pola metade, grámpaas e lense coma un libro. Imprímese polas dúas caras; se a túa impresora non pode, escolle en «Cales delas» «Só as caras de diante», dálle a volta ao monte de follas e logo «Só as de detrás»."
 
+#: app/ui/help_topics.py
+msgid "«Girar otras páginas» gira un tramo, o solo las pares o las impares: va bien para un montón escaneado por las dos caras."
+msgstr "«Xirar outras páxinas» xira un tramo, ou só as pares ou as impares: vai ben para un monte escaneado polas dúas caras."
+
 #: app/ui/many_files_dialog.py
 msgid "«Guardar como PDF/A» tiene que ir después de los otros cambios: si no, lo que se hace luego lo estropea."
 msgstr "«Gardar como PDF/A» ten que ir despois dos outros cambios: se non, o que se fai logo estrágao."
@@ -17231,6 +17280,7 @@ msgid "«{0}» se llama .pdf pero es un {1}: se ha abierto como lo que es. Para 
 msgstr "«{0}» chámase .pdf pero é un {1}: abriuse como o que é. Para conservalo como PDF de verdade, «Gardar como»."
 
 #: app/ui/print_dialog.py
+#: app/ui/rotate_dialog.py
 msgid "«{0}» se sale del documento, que tiene {1} páginas."
 msgstr "«{0}» sae do documento, que ten {1} páxinas."
 

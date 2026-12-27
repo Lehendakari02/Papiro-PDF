@@ -293,6 +293,7 @@ from app.ui.properties_dialog import PropertiesDialog
 from app.ui.read_aloud import ReadAloudBar
 from app.ui.recognize_again_dialog import RecognizeAgainDialog
 from app.ui.recovery_dialog import RecoveryDialog
+from app.ui.rotate_dialog import RotateDialog
 from app.ui.scale_dialog import ScaleChoice, ScaleDialog
 from app.ui.scan_dialog import FOLDER_SETTING as SCAN_FOLDER_SETTING
 from app.ui.scan_dialog import ScanDialog
@@ -1493,6 +1494,9 @@ class MainWindow(QMainWindow):
         menu.addAction(self.tr("Girar todas las páginas a la derecha")).triggered.connect(
             lambda _checked=False: self.rotate_pages(90, every=True)
         )
+        menu.addAction(
+            self.tr("Girar otras páginas (un tramo, pares, impares)…")
+        ).triggered.connect(lambda _checked=False: self.rotate_some_pages())
         button = self.mode_toolbars[Mode.ORGANIZE].widgetForAction(self.feature_actions["rotate"])
         button.setMenu(menu)
         button.setPopupMode(QToolButton.ToolButtonPopupMode.MenuButtonPopup)
@@ -1793,12 +1797,23 @@ class MainWindow(QMainWindow):
             STATUS_MESSAGE_MS * 2,
         )
 
-    def rotate_pages(self, by: int, every: bool = False) -> bool:
+    def rotate_some_pages(self) -> bool:
+        """«Girar otras páginas»: a range, or only the odd or the even ones."""
+        if self.pdf_view.page_count == 0:
+            self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
+            return False
+        dialog = RotateDialog(self, self.pdf_view.page_count)
+        if dialog.exec() != QDialog.DialogCode.Accepted:
+            return False
+        return self.rotate_pages(dialog.by, pages=dialog.pages)
+
+    def rotate_pages(self, by: int, every: bool = False, pages: list[int] | None = None) -> bool:
         """Turn the pages picked (or the one being read) ``by`` degrees."""
         if self.pdf_view.page_count == 0:
             self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
             return False
-        pages = list(range(self.pdf_view.page_count)) if every else self._pages_to_organize()
+        if pages is None:
+            pages = list(range(self.pdf_view.page_count)) if every else self._pages_to_organize()
         if not self.pdf_view.rotate_pages(pages, by):
             return False
         if self.side_dock.isVisible():
@@ -9207,6 +9222,11 @@ class MainWindow(QMainWindow):
                 self.tr("Este documento tiene capas (menú Ver)"),
                 STATUS_MESSAGE_MS,
             )
+            self.long_message.offer(self.tr("Ver las capas"), self.show_layers)
+
+    def show_layers(self) -> None:
+        if self.pdf_view.layers:
+            self.show_side_panel(Tab.LAYERS)
 
     def toggle_layers(self) -> None:
         """«Capas»: the list of layers in the side panel, if there are any."""

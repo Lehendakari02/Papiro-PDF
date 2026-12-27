@@ -337,3 +337,33 @@ def test_insertar_from_the_miniatures_goes_after_the_page(window, opened, sample
     settle(view, wait_until)
     assert page_texts(path)[:3] == before[:3]
     assert page_texts(path)[-5:] == before[-5:]
+
+
+def test_only_the_even_pages_of_a_range_are_turned(window, opened, wait_until):
+    """Audit V.18: what a pile scanned on both sides needs."""
+    from PySide6.QtCore import QTimer
+
+    from app.ui.rotate_dialog import RotateDialog
+
+    view, path = opened()
+    dialog = RotateDialog(window, view.page_count)
+    assert len(dialog.pages) == view.page_count and dialog.ok_button.isEnabled()
+    dialog.some_button.setChecked(True)
+    assert not dialog.ok_button.isEnabled()
+    dialog.pages_edit.setText("1-900")
+    assert not dialog.ok_button.isEnabled() and "se sale" in dialog.note.text()
+
+    def fill():
+        asked = window.findChildren(RotateDialog)[-1]
+        asked.pages_edit.setText("1-5")
+        asked.some_button.setChecked(True)
+        asked.subset_box.setCurrentIndex(2)
+        asked.by_box.setCurrentIndex(2)
+        asked.accept()
+
+    QTimer.singleShot(0, fill)
+    assert window.rotate_some_pages()
+    settle(view, wait_until)
+    window.save_document()
+    settle(view, wait_until)
+    assert rotations(path)[:6] == [0, 180, 0, 180, 0, 0]

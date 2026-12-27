@@ -3757,6 +3757,9 @@ Lo decidido de cada una:
     buscan los demás lectores. Un globito, solo en la pantalla, dice que hay uno.
   - **«Aspecto»** de lo ya puesto (grosor, opacidad, línea, relleno, letra y tamaño) y «Hacer así
     los siguientes» (`arrange.look_of`, `ui/picked_look.py`). Las imágenes puestas se giran.
+  - «Rotar → Girar otras páginas»: un tramo, o solo las pares o las impares
+    (`ui/rotate_dialog.py`). El aviso de que un documento tiene capas se pulsa para verlas
+    (`LongMessage.offer`).
   - El botón derecho enseña solo lo que se puede usar. Esc conserva lo que se estaba escribiendo;
     «Cancelar» lo descarta. Cambiar de modo suelta la herramienta que no está en la barra nueva.
   - Errores resueltos (síntoma → causa → arreglo):
