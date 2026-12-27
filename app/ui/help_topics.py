@@ -1057,6 +1057,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "pasa de un campo a otro.",
             "En un escaneado, reconocer antes el texto («Reconocer texto») hace que cada "
             "campo tome el nombre que pone al lado.",
+            "Para un DNI, un código postal o una cuenta, marca «Una casilla para cada letra» "
+            "en los datos del campo y di cuántas son.",
             "Una fecha se escribe y se ve como elijas (31/03/2026…), y la firma deja un "
             "hueco donde firmar con certificado.",
             "En Ajustes → Formularios eliges si busca los huecos solo, si los campos llevan "

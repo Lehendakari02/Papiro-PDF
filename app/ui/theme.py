@@ -173,6 +173,7 @@ def build_palette(dark: bool) -> QPalette:
 def build_style_sheet(c: Colours) -> str:
     """The look of every control, written once for the whole program."""
     tick = (_IMAGES / ("marca-oscura.png" if c.dark else "marca-clara.png")).as_posix()
+    arrow_up = (_IMAGES / f"flecha-arriba-{'oscura' if c.dark else 'clara'}.png").as_posix()
     arrow = (_IMAGES / ("flecha-oscura.png" if c.dark else "flecha-clara.png")).as_posix()
     return f"""
 QWidget {{ font-size: 10pt; }}
@@ -318,7 +319,24 @@ QCheckBox::indicator:checked {{
     background: {c.accent}; border-color: {c.accent}; image: url("{tick}");
 }}
 
-QSpinBox {{ min-height: 30px; padding: 0 6px; }}
+QSpinBox, QDoubleSpinBox {{
+    background: {c.surface}; color: {c.text};
+    border: 1px solid {c.border}; border-radius: 8px; padding: 6px 28px 6px 8px; min-height: 22px;
+    selection-background-color: {c.accent}; selection-color: {c.on_accent};
+}}
+QAbstractSpinBox QLineEdit {{ border: none; background: transparent; padding: 0; }}
+QSpinBox:focus, QDoubleSpinBox:focus {{ border-color: {c.accent}; }}
+QSpinBox:disabled, QDoubleSpinBox:disabled {{ color: {c.disabled}; }}
+QAbstractSpinBox::up-button, QAbstractSpinBox::down-button {{
+    subcontrol-origin: border; width: 26px; border: none; background: transparent;
+}}
+QAbstractSpinBox::up-button {{ subcontrol-position: top right; margin-top: 2px; }}
+QAbstractSpinBox::down-button {{ subcontrol-position: bottom right; margin-bottom: 2px; }}
+QAbstractSpinBox::up-button:hover, QAbstractSpinBox::down-button:hover {{
+    background: {c.accent_soft}; border-radius: 4px;
+}}
+QAbstractSpinBox::up-arrow {{ image: url("{arrow_up}"); width: 11px; height: 11px; }}
+QAbstractSpinBox::down-arrow {{ image: url("{arrow}"); width: 11px; height: 11px; }}
 QRadioButton {{ spacing: 8px; padding: 3px 0; }}
 QProgressBar {{
     background: {c.hover}; border: none; border-radius: 5px; height: 10px; text-align: center;
@@ -501,6 +519,15 @@ QLabel#hintLabel {{ color: {c.muted}; }}
 QLabel#measureTotals, QLabel#scalePreview {{ font-weight: 600; }}
 QLabel#readAloudNote {{ color: {c.text}; font-weight: 600; }}
 QFrame#formBar QPushButton, QFrame#formBar QToolButton {{ padding: 4px 10px; }}
+QFrame#formBar QToolButton {{
+    background: {c.surface}; color: {c.text};
+    border: 1px solid {c.border}; border-radius: 8px; padding-right: 26px;
+}}
+QFrame#formBar QToolButton:hover {{ background: {c.hover}; }}
+QFrame#formBar QToolButton::menu-button {{
+    border: none; border-left: 1px solid {c.border}; width: 20px;
+}}
+QFrame#formBar QToolButton::menu-arrow {{ image: url("{arrow}"); width: 11px; height: 11px; }}
 QFrame#formBar QPushButton:checked {{
     background: {c.accent}; color: {c.on_accent}; border-color: {c.accent};
 }}
