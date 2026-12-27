@@ -458,6 +458,11 @@ class PdfView(QAbstractScrollArea):
     # «Traducir» in the right-click menu of the text selected.
     translation_wanted = Signal()
     letters_ready = Signal(int, object)  # the letters of a page (``PageText``) have come
+    count_wanted = Signal()  # «Contar palabras»
+    marks_changed = Signal()  # the results of the search that are marked are others
+    hit_shown = Signal(object)  # a result of the search (SearchHit) is brought into sight
+    spoken_changed = Signal()  # what is being read aloud is another word
+    text_only_changed = Signal(bool)  # «Ver solo el texto» on or off
     document_gone = Signal()  # the document of this view was closed
     read_aloud_wanted = Signal(object)  # from (page, letter), or None: what is selected
     # Someone tried to select on a page that is only a picture (a scan).
@@ -736,6 +741,7 @@ class PdfView(QAbstractScrollArea):
         self._reading_caret: tuple[int, int] | None = None  # (page, letter)
         self._spoken: tuple[tuple, tuple] = ((), ())  # read aloud: sentence and word
         self._spoken_word: tuple[int, int, int] | None = None
+        self.text_only = None  # the text over the pages (app.ui.text_only), when it is seen
         self.picked_bar.color_chosen.connect(self.recolor_picked)
         self.picked_bar.remove_wanted.connect(self.remove_picked)
         self.picked_changed.connect(self._place_picked_bar)
@@ -933,6 +939,8 @@ class PdfView(QAbstractScrollArea):
                 self.pick_image(None)
             if kind:
                 self.pick(None)
+                if kind not in MARKUP_KINDS:
+                    self.close_text_only()  # it works on the page itself
             self._markup_tool = kind
             if kind == FORM_TOOL:
                 self._end_field_editing()
@@ -1374,6 +1382,7 @@ class PdfView(QAbstractScrollArea):
         if was_modified:
             self.modified_changed.emit(False)
         had_document = self._document is not None
+        self.close_text_only()
         self._document = None
         self.clear_spoken()
         self._labels = ()
@@ -1654,6 +1663,7 @@ class PdfView(QAbstractScrollArea):
             if hit.next_rects:  # a result that goes on to the next page
                 self._marks.setdefault(hit.page + 1, []).append(hit)
         self.viewport().update()
+        self.marks_changed.emit()
 
     def show_search_hit(self, hit: SearchHit) -> None:
         """Make ``hit`` the current result and bring it into view."""
@@ -1669,6 +1679,7 @@ class PdfView(QAbstractScrollArea):
             self._bring_into_view(hit.page, first, last)
             self._search_landed = self._place_now()
         self.viewport().update()
+        self.hit_shown.emit(hit)
 
     def want_annotations(self) -> None:
         """Ask for every annotation of the document. They arrive in
@@ -1849,8 +1860,15 @@ class PdfView(QAbstractScrollArea):
     # ---- zoom -----------------------------------------------------------
 
     @property
+    def current_mark(self) -> SearchHit | None:
+        return self._current_mark
+
+    @property
     def zoom(self) -> float:
-        """Zoom as people understand it: 1.0 means 100 %."""
+        """Zoom as people understand it: 1.0 means 100 %. While only the text
+        is seen, the size of its letters."""
+        if self.text_only is not None:
+            return self.text_only.scale
         return self._zoom / POINT_TO_PIXEL
 
     @property
@@ -1858,6 +1876,10 @@ class PdfView(QAbstractScrollArea):
         return self._fit
 
     def set_zoom(self, zoom: float) -> None:
+        if self.text_only is not None:
+            self.text_only.set_scale(zoom)
+            self.zoom_changed.emit(self.zoom)
+            return
         self._fit = Fit.NONE
         self._apply_zoom(zoom * POINT_TO_PIXEL)
 
@@ -1913,6 +1935,7 @@ class PdfView(QAbstractScrollArea):
 
     def rotate_view(self) -> None:
         """Turn the pages a quarter turn to the right, only on screen."""
+        self.close_text_only()
         self.set_rotation(self._rotation + 90)
 
     def _shown_sizes(self) -> list[PageSize]:
@@ -1937,18 +1960,33 @@ class PdfView(QAbstractScrollArea):
             return (y0, size.width - x1, y1, size.width - x0)
         return rect
 
+    def _usual_letters(self) -> bool:
+        """While only the text is seen, its letters back to their usual size."""
+        if self.text_only is None:
+            return False
+        from app.ui.text_only import DEFAULT_SCALE
+
+        self.set_zoom(DEFAULT_SCALE)
+        return True
+
     def fit_comfortable(self) -> None:
         """Back to the size a document has when it is opened."""
+        if self._usual_letters():
+            return
         self._fit = Fit.COMFORTABLE
         self._apply_zoom(self._zoom_for_fit())
 
     def fit_width(self) -> None:
         """Make the page as wide as the window."""
+        if self._usual_letters():
+            return
         self._fit = Fit.WIDTH
         self._apply_zoom(self._zoom_to_fit_width())
 
     def fit_page(self) -> None:
         """Make a whole page visible at once."""
+        if self._usual_letters():
+            return
         self._fit = Fit.PAGE
         self._apply_zoom(self._zoom_to_fit_page())
 
@@ -2042,6 +2080,7 @@ class PdfView(QAbstractScrollArea):
     def set_two_pages(self, on: bool, cover_alone: bool | None = None) -> None:
         """Show the pages two by two, like an open book (``cover_alone``: the
         first page by itself), or one under the other."""
+        self.close_text_only()
         cover = self._cover if cover_alone is None else bool(cover_alone)
         if bool(on) == self._spread and cover == self._cover:
             return
@@ -2555,6 +2594,7 @@ class PdfView(QAbstractScrollArea):
         self._review = on
         self._uncovered.clear()
         if on:
+            self.close_text_only()
             self.set_annotations_shown(True)  # the covers go where the marks are
             self.clear_selection()
             self.pick(None)
@@ -3067,6 +3107,12 @@ class PdfView(QAbstractScrollArea):
         request = self.service.copy_text(start, stop)
         self._text_requests.add(request)
         return request
+
+    def request_whole_text(self) -> int | None:
+        """The same for the whole document."""
+        if not self.page_count:
+            return None
+        return self.request_text((0, 0), (self.page_count - 1, END_OF_PAGE))
 
     def request_page_text(self, page: int) -> int:
         """Ask for the whole text of a page (counting from 0); see ``request_text``."""
@@ -5418,11 +5464,18 @@ class PdfView(QAbstractScrollArea):
         if was_seen:
             self.show_spoken()
         self.viewport().update()
+        self.spoken_changed.emit()
 
     def clear_spoken(self) -> None:
         self._spoken = ((), ())
         self._spoken_word = None
         self.viewport().update()
+        self.spoken_changed.emit()
+
+    @property
+    def spoken(self) -> tuple[tuple, tuple]:
+        """The sentence and the word being read aloud, as ``set_spoken`` got them."""
+        return self._spoken
 
     def _spoken_box(self):
         """The page and the rectangle (as drawn) of the word being read."""
@@ -5464,6 +5517,41 @@ class PdfView(QAbstractScrollArea):
                     x0, y0, x1, y1 = self._shown_rect(page, rect)
                     mark = QRectF(x0 * zoom, y0 * zoom, (x1 - x0) * zoom, (y1 - y0) * zoom)
                     painter.fillRect(mark.translated(target.left(), target.top()), color)
+
+    def put_at_top(self, page: int, height: float) -> None:
+        """Show a page from a height of it (in points) downwards."""
+        if 0 <= page < self.page_count:
+            down = 0 if self._rotation else height * self._render_zoom()
+            self.verticalScrollBar().setValue(self._to_units(self._tops[page] + down))
+
+    def open_text_only(self, scale: float, font: str) -> None:
+        """«Ver solo el texto»: put the text of the document over its pages."""
+        from app.ui.text_only import TextOnlyView
+
+        if self.text_only is None and self.page_count:
+            self.text_only = TextOnlyView(self, scale, font)
+            self.zoom_changed.emit(self.zoom)
+            self.text_only_changed.emit(True)
+
+    @property
+    def units_a_point(self) -> float:
+        """How much the scroll bar moves for a point of the document (while
+        only the text is seen, whose lines are further apart, more)."""
+        return 2 * self.text_only.scale if self.text_only is not None else self._zoom
+
+    @property
+    def writing(self) -> bool:
+        """Whether something is being written on the page."""
+        return self.note_panel is not None or self.field_editor is not None
+
+    def close_text_only(self) -> None:
+        """Back to the pages, where the text was."""
+        if self.text_only is not None:
+            seen, self.text_only = self.text_only, None
+            seen.finish()
+            self.zoom_changed.emit(self.zoom)
+            self.text_only_changed.emit(False)
+            self.setFocus()
 
     def top_in_sight(self) -> tuple[int, float]:
         """Where what is seen begins: the page and how far down it, in points
@@ -6406,6 +6494,9 @@ class PdfView(QAbstractScrollArea):
         aloud.setEnabled(self.page_count > 0)
         start = None if self.has_selection else self._letter_near(where)
         aloud.triggered.connect(lambda _checked=False: self.read_aloud_wanted.emit(start))
+        words = menu.addAction(self.tr("Contar palabras…"))
+        words.setEnabled(self.page_count > 0)
+        words.triggered.connect(lambda _checked=False: self.count_wanted.emit())
         menu.addSeparator()
         undo = menu.addAction(self.tr("Deshacer"))
         undo.setEnabled(self.can_undo)

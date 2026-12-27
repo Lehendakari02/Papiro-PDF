@@ -142,3 +142,32 @@ def test_the_sample_documents(sample):
         assert "El candidato propuesto conforme a lo previsto en el apartado anterior" in said
     with pymupdf.open(sample("escaneado.pdf")) as scan:
         assert reading_order.passages(read_page_text(scan[0]), 0, 800) == []
+
+
+def test_the_dots_of_an_index_are_shortened_without_losing_the_place(doc):
+    page = doc.new_page()
+    write(page, (72, 100, 540, 130), "Preámbulo . . . . . . . . . . . . . . . . 3")
+    write(page, (72, 160, 540, 190), "Capítulo I.............................. 14")
+    write(page, (72, 220, 540, 250), "Un texto... que sigue.")
+    found = read(doc, 0)
+    short = [passage.without_leaders() for passage in found]
+    assert [passage.text for passage in short] == [
+        "Preámbulo … 3",
+        "Capítulo I … 14",
+        "Un texto... que sigue.",
+    ]
+    text = texts(doc)[0]
+    for passage in short:
+        assert len(passage.text) == len(passage.letters) == len(passage.pages)
+        letter = passage.letters[len(passage.text) - 1]
+        assert text.chars[letter] == passage.text[-1]
+
+
+def test_the_number_of_a_unit_in_big_letters_is_a_title_and_not_a_header(doc):
+    for number in range(3):
+        page = doc.new_page()
+        write(page, (72, 20, 300, 40), f"Apuntes, hoja {number + 1}", size=9)
+        write(page, (72, 50, 300, 90), f"Tema {number + 1}", size=20)
+        write(page, (72, 120, 500, 300), LEFT * 3)
+    found = [passage.text for passage in read(doc, 1)]
+    assert found == ["Tema 2", (LEFT * 3).strip()]

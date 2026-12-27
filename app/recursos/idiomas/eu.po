@@ -820,6 +820,10 @@ msgstr "behean ezkerrean"
 msgid "Abajo aparecen los mandos: pausar y seguir, párrafo anterior o siguiente, la velocidad y la voz."
 msgstr "Behean aginteak agertzen dira: pausatu eta jarraitu, aurreko edo hurrengo paragrafoa, abiadura eta ahotsa."
 
+#: app/ui/help_topics.py
+msgid "Abajo eliges la velocidad, más despacio o más deprisa, sin que se pare."
+msgstr "Behean abiadura aukeratzen duzu, motelago edo azkarrago, gelditu gabe."
+
 #: app/ui/page_marks_dialog.py
 msgid "Abajo, a la derecha"
 msgstr "Behean, eskuinean"
@@ -1655,6 +1659,10 @@ msgstr "Goi-goian zure laster-markak ateratzen dira («Nire laster-markak»)."
 msgid "Arriba eliges un color o un tipo (subrayados, notas, dibujos)."
 msgstr "Goian kolore bat edo mota bat aukeratzen duzu (azpimarrak, oharrak, marrazkiak)."
 
+#: app/ui/help_topics.py
+msgid "Arriba tienes los mandos: letra más pequeña o más grande, «Letra de libro» y el color del papel (blanco, sepia o noche)."
+msgstr "Goian dituzu aginteak: letra txikiagoa edo handiagoa, «Liburu-letra» eta paperaren kolorea (zuria, sepia edo gaua)."
+
 #: app/ui/page_marks_dialog.py
 msgid "Arriba, a la derecha"
 msgstr "Goian, eskuinean"
@@ -1950,6 +1958,15 @@ msgstr "Oraindik ez dago ezer azpimarratuta edo oharrekin dokumentu honetan.\n\n
 msgid "Bajar"
 msgstr "Jaitsi"
 
+#: app/ui/help_topics.py
+msgid "bajar solo scroll velocidad teleprompter partitura manos libres"
+msgstr "bakarrik jaitsi scroll abiadura teleprompter partitura eskuak libre"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "bajar solo velocidad manos libres teleprompter partitura leer desplazar scroll"
+msgstr "bakarrik jaitsi abiadura eskuak libre teleprompter partitura irakurri korritu scroll"
+
 #: app/ui/settings_dialog.py
 msgid "Barra de herramientas"
 msgstr "Tresna-barra"
@@ -1960,6 +1977,7 @@ msgstr "liburutegi gai-zerrenda gaiak karpeta aurrerapena bilatu denetan"
 
 #: app/ui/main_window.py
 #: app/ui/shape_tool.py
+#: app/ui/text_only.py
 msgid "Blanco"
 msgstr "Zuria"
 
@@ -2580,6 +2598,14 @@ msgstr "Kapturatu eremua"
 msgid "capítulos tabla de contenidos sumario crear apartado título"
 msgstr "kapituluak edukien taula laburpena sortu atala izenburua"
 
+#: app/ui/word_count_dialog.py
+msgid "Caracteres, con espacios"
+msgstr "Karaktereak, zuriuneekin"
+
+#: app/ui/word_count_dialog.py
+msgid "Caracteres, sin espacios"
+msgstr "Karaktereak, zuriunerik gabe"
+
 #: app/ui/my_data_dialog.py
 msgid "Cargo"
 msgstr "Kargua"
@@ -2756,6 +2782,10 @@ msgstr "{0}(r)en kolorea: {1}. Ondoko geziak aldatzen du."
 #: app/ui/color_menu.py
 msgid "Color de «{0}»"
 msgstr "«{0}»(r)en kolorea"
+
+#: app/ui/text_only.py
+msgid "Color del papel: {0}"
+msgstr "Paperaren kolorea: {0}"
 
 #: app/ui/color_menu.py
 msgid "Color {0}"
@@ -3085,6 +3115,17 @@ msgstr "ezarpenak hobespenak aukerak konfigurazioa hizkuntza gaia iluna argia te
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
+#: app/ui/word_count_dialog.py
+msgid "Contar palabras"
+msgstr "Zenbatu hitzak"
+
+#: app/ui/pdf_view.py
+#: app/ui/text_only.py
+msgid "Contar palabras…"
+msgstr "Zenbatu hitzak…"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
 #: app/ui/main_window.py
 #: app/ui/organize_dialogs.py
 msgid "Contraseña"
@@ -3204,6 +3245,7 @@ msgstr "Kopiatu pantaila-argazki bat eta itsatsi orrialdean eskuineko botoiareki
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/pdf_view.py
+#: app/ui/text_only.py
 msgid "Copiar"
 msgstr "Kopiatu"
 
@@ -3418,6 +3460,11 @@ msgstr "Bertsio berri bat dagoenean, goian marra bat ateratzen da «Eguneratu or
 msgid "Cuando se pasa de ahí, se borran las más antiguas la próxima vez que guardes."
 msgstr "Hortik pasatzen denean, zaharrenak ezabatzen dira gordetzen duzun hurrengo aldian."
 
+#: app/ui/help_topics.py
+#: app/ui/word_count_dialog.py
+msgid "Cuenta todo lo escrito, también cabeceras, pies y números de página."
+msgstr "Idatzitako guztia zenbatzen du, goiburuak, oinak eta orrialde-zenbakiak ere bai."
+
 #: app/ui/main_window.py
 msgid "Cuidado: es el último intento. Si el PIN no es correcto, la tarjeta se bloquea."
 msgstr "Kontuz: azken saiakera da. PINa zuzena ez bada, txartela blokeatu egiten da."
@@ -3449,6 +3496,10 @@ msgstr "Irakurketa-kurtsorea desaktibatuta"
 #: app/ui/print_dialog.py
 msgid "Cuáles de ellas"
 msgstr "Horietako zeintzuk"
+
+#: app/ui/everyday.py
+msgid "cuántas palabras tiene; cuántos caracteres; cuánto se tarda en leer; límite de palabras"
+msgstr "zenbat hitz ditu; zenbat karaktere; zenbat denbora irakurtzeko; hitz-muga"
 
 #: app/ui/help_topics.py
 msgid "Cuántas se conservan se elige en Ajustes → Guardado."
@@ -3593,6 +3644,10 @@ msgstr "Azpian gaurko data jartzen da (Sinatu menuan ken daiteke)."
 msgid "Deja esta herramienta, tal como está ahora, en la barra de favoritas"
 msgstr "Utzi tresna hau, orain dagoen bezala, gogokoen barran"
 
+#: app/ui/help_topics.py
+msgid "Deja la ventana abierta y selecciona otro trozo, o cambia de página: se cuenta solo."
+msgstr "Utzi leihoa irekita eta hautatu beste zati bat, edo aldatu orrialdez: bere kabuz zenbatzen da."
+
 #: app/ui/crop_dialog.py
 msgid "Dejar alrededor:"
 msgstr "Inguruan utzi:"
@@ -3605,6 +3660,10 @@ msgstr "Utzi inprimakia sortzeari"
 msgid "Dejar de crear y rellenar el formulario para probarlo"
 msgstr "Utzi sortzeari eta bete inprimakia probatzeko"
 
+#: app/ui/auto_scroll.py
+msgid "Dejar de desplazar (Esc)"
+msgstr "Utzi korritzeari (Esc)"
+
 #: app/ui/read_aloud.py
 msgid "Dejar de leer (Esc)"
 msgstr "Utzi irakurtzeari (Esc)"
@@ -3616,6 +3675,10 @@ msgstr "Utzi ozen irakurtzeari"
 #: app/ui/main_window.py
 msgid "Dejar de ver dos documentos"
 msgstr "Utzi bi dokumentu ikusteari"
+
+#: app/ui/text_only.py
+msgid "Dejar de ver solo el texto (Esc)"
+msgstr "Utzi testua bakarrik ikusteari (Esc)"
 
 #: app/ui/main_window.py
 #: app/ui/side_by_side.py
@@ -3769,6 +3832,12 @@ msgstr "Desegin aukerak itzultzen du."
 #: app/ui/main_window.py
 msgid "Deshacer ya no podría devolver lo que has quitado"
 msgstr "Desegin aukerak ezin izango luke itzuli kendu duzuna"
+
+#: app/ui/auto_scroll.py
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Desplazamiento automático"
+msgstr "Korritze automatikoa"
 
 #: app/ui/form_bar.py
 #: app/ui/form_designer.py
@@ -4289,6 +4358,11 @@ msgstr "Hatzak aukeratutako tresna erabiltzen du. Bi hatzekin orrialdea mugitu e
 msgid "El dedo, con una herramienta en la mano"
 msgstr "Hatza, tresna bat eskuan dela"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "El documento baja solo mientras lees, a la velocidad que elijas"
+msgstr "Dokumentua bere kabuz jaisten da irakurri ahala, zuk aukeratutako abiaduran"
+
 #: app/ui/main_window.py
 msgid "El documento está dañado o no se puede leer."
 msgstr "Dokumentua hondatuta dago edo ezin da irakurri."
@@ -4508,6 +4582,10 @@ msgstr "Orrialde hauek duten testua berri batekin ordezten da. Orrialdea berdin 
 #: app/ui/translate_panel.py
 msgid "El texto ya está en este idioma: {0}."
 msgstr "Testua hizkuntza honetan dago jada: {0}."
+
+#: app/ui/help_topics.py
+msgid "El tiempo de lectura es aproximado: unas 230 palabras por minuto."
+msgstr "Irakurtzeko denbora gutxi gorabeherakoa da: 230 hitz inguru minutuko."
 
 #: app/ui/help_topics.py
 msgid "El título es lo que enseñan Adobe y el navegador arriba al abrirlo."
@@ -5119,6 +5197,18 @@ msgstr "«Hizkuntza» atalean programaren hizkuntza aukeratzen duzu (gaztelania,
 #: app/ui/help_topics.py
 msgid "En «Idioma» eliges el idioma del programa (español, inglés, catalán, euskera o gallego). Al principio es el del sistema. Se cambia al reiniciar, y tus pestañas vuelven solas."
 msgstr "«Hizkuntza» atalean programaren hizkuntza aukeratzen duzu (gaztelania, ingelesa, katalana, euskara edo galegoa). Hasieran sistemarena da. Berrabiaraztean aldatzen da, eta zure fitxak berez itzultzen dira."
+
+#: app/ui/help_topics.py
+msgid "En «Leer», abre la flecha de «Modo lectura» y elige «Contar palabras»."
+msgstr "«Irakurri»-n, ireki «Irakurketa modua»-ren gezia eta aukeratu «Zenbatu hitzak»."
+
+#: app/ui/help_topics.py
+msgid "En «Leer», abre la flecha de «Modo lectura» y elige «Desplazamiento automático»: el documento empieza a bajar solo."
+msgstr "«Irakurri»-n, ireki «Irakurketa modua»-ren gezia eta aukeratu «Korritze automatikoa»: dokumentua bere kabuz hasten da jaisten."
+
+#: app/ui/help_topics.py
+msgid "En «Leer», abre la flecha de «Modo lectura» y elige «Ver solo el texto»: el documento sale con la letra grande y en una sola columna."
+msgstr "«Irakurri»-n, ireki «Irakurketa modua»-ren gezia eta aukeratu «Ikusi testua bakarrik»: dokumentua letra handiz eta zutabe bakarrean agertzen da."
 
 #: app/ui/help_topics.py
 msgid "En «Organizar», pulsa «Números y marca de agua»."
@@ -5779,6 +5869,10 @@ msgstr "Dokumentu honek ez du ezer azpimarratuta edo oharrekin."
 msgid "Este documento no tiene páginas escaneadas: su texto es el suyo propio."
 msgstr "Dokumentu honek ez du eskaneatutako orrialderik: bere testua berea da."
 
+#: app/ui/text_only.py
+msgid "Este documento no tiene texto: sus páginas son imágenes. Usa «Reconocer texto» y vuelve a probar."
+msgstr "Dokumentu honek ez du testurik: orrialdeak irudiak dira. Erabili «Ezagutu testua» eta saiatu berriro."
+
 #: app/ui/side_panel.py
 msgid "Este documento no trae índice.\n\nPuedes moverte con las miniaturas o escribiendo el número de página. Con Marcador (Ctrl+M) guardas aquí los sitios a los que quieras volver, y con «Añadir apartado» le haces un índice."
 msgstr "Dokumentu honek ez du aurkibiderik.\n\nKoadro txikiekin edo orrialde-zenbakia idatziz mugi zaitezke. Laster-marka (Ctrl+M) aukerarekin itzuli nahi duzun lekuak hemen gordetzen dituzu, eta «Gehitu atala» aukerarekin aurkibide bat egiten diozu."
@@ -6322,6 +6416,10 @@ msgstr "Frantsesa"
 msgid "Fuerte: las fotos y las páginas escaneadas pierden algo de nitidez"
 msgstr "Indartsua: argazkiek eta eskaneatutako orriek zorroztasun pixka bat galtzen dute"
 
+#: app/ui/help_topics.py
+msgid "Funciona también viendo solo el texto y a pantalla completa."
+msgstr "Testua bakarrik ikusita eta pantaila osoan ere badabil."
+
 #: app/ui/main_window.py
 msgid "Funciones   Ctrl+K"
 msgstr "Funtzioak   Ctrl+K"
@@ -6772,6 +6870,10 @@ msgstr "laburpena egin; azpimarratutakoa atera; azpimarratutakoa kopiatu; azpima
 msgid "Has llegado a la página {0} de {1}"
 msgstr "{1}(e)tik {0}. orrialdera iritsi zara"
 
+#: app/ui/main_window.py
+msgid "Has llegado al final del documento."
+msgstr "Dokumentuaren amaierara iritsi zara."
+
 #: app/ui/page_marks_dialog.py
 msgid "hasta la"
 msgstr "honaino:"
@@ -6791,6 +6893,10 @@ msgstr "Gorde gabeko aldaketak dituzten dokumentuak daude: gordeta dagoena erabi
 #: app/ui/help_topics.py
 msgid "Hay formularios XFA que también traen campos normales. Esos se pueden rellenar aquí, pero en Adobe Reader, y para quien lo reciba, pueden salir vacíos. Si lo vas a enviar a la administración o a un banco, rellénalo en Adobe Reader."
 msgstr "Badaude eremu arruntak ere dituzten XFA inprimakiak. Horiek hemen bete daitezke, baina Adobe Readerren, eta jasotzen duenarentzat, hutsik atera daitezke. Administraziora edo banku batera bidali behar baduzu, bete Adobe Readerren."
+
+#: app/ui/word_count_dialog.py
+msgid "Hay páginas escaneadas sin texto, y esas no se cuentan ({0}). Usa antes «Reconocer texto»."
+msgstr "Testurik gabeko orrialde eskaneatuak daude, eta horiek ez dira zenbatzen ({0}). Erabili lehenago «Ezagutu testua»."
 
 #: app/ui/updater.py
 msgid "Hay una versión nueva de Papiro PDF: la {0}."
@@ -7315,6 +7421,10 @@ msgid "La barra de favoritas está llena ({0}). Quita alguna con el botón derec
 msgstr "Gogokoen barra beteta dago ({0}). Kendu batzuk eskuineko botoiarekin."
 
 #: app/ui/help_topics.py
+msgid "La barra espaciadora lo para y lo pone en marcha otra vez."
+msgstr "Zuriune-barrak gelditu eta berriro abiarazten du."
+
+#: app/ui/help_topics.py
 msgid "La casilla «Con las anotaciones» decide si salen tus subrayados y notas."
 msgstr "«Oharrekin» laukiak erabakitzen du zure azpimarrak eta oharrak ateratzen diren."
 
@@ -7525,6 +7635,10 @@ msgid "La velocidad se recuerda, y la voz también: una para cada idioma."
 msgstr "Abiadura gogoratzen da, eta ahotsa ere bai: bat hizkuntza bakoitzeko."
 
 #: app/ui/help_topics.py
+msgid "La velocidad se recuerda. Al llegar al final, se para."
+msgstr "Abiadura gogoratzen da. Amaierara iristean, gelditu egiten da."
+
+#: app/ui/help_topics.py
 msgid "La ventana dice lo que tiene: tus subrayados y notas, tus marcadores, los márgenes y hojas que añadiste y lo que pusieron otros programas."
 msgstr "Leihoak zer duen esaten du: zure azpimarrak eta oharrak, zure laster-markak, gehitu zenituen marjinak eta orriak, eta beste programek jarri zutena."
 
@@ -7564,6 +7678,10 @@ msgstr "&Taulak, Excel liburu batean (.xlsx)"
 msgid "Las casillas se marcan con un clic; los desplegables enseñan sus opciones."
 msgstr "Laukiak klik batez markatzen dira; goitibeherakoek beren aukerak erakusten dituzte."
 
+#: app/ui/help_topics.py
+msgid "Las columnas se leen una detrás de otra, y no salen las cabeceras, los pies ni los números de página."
+msgstr "Zutabeak bata bestearen atzetik irakurtzen dira, eta ez dira agertzen goiburuak, oinak ez orrialde-zenbakiak."
+
 #: app/ui/organize_dialogs.py
 msgid "Las de &detrás van de la última a la primera (diste la vuelta al montón)"
 msgstr "&Atzekoak azkenetik lehenera doaz (pilari buelta eman zenion)"
@@ -7595,6 +7713,10 @@ msgstr "Zuk Oharrak hartu moduan gehitzen dituzun formak ez dira hemengoak: haie
 #: app/ui/help_topics.py
 msgid "Las hojas torcidas se enderezan solas y, a doble cara, se quitan las caras de detrás que estén en blanco."
 msgstr "Orri okerrak berez zuzentzen dira eta, bi aldeetatik, zuri dauden atzeko aldeak kentzen dira."
+
+#: app/ui/help_topics.py
+msgid "Las imágenes no se ven, y en las tablas salen las palabras seguidas: para eso, vuelve a las páginas."
+msgstr "Irudiak ez dira ikusten, eta tauletan hitzak bata bestearen atzetik agertzen dira: horretarako, itzuli orrialdeetara."
 
 #: app/ui/help_topics.py
 msgid "Las imágenes pueden salir con o sin tus anotaciones."
@@ -7659,6 +7781,10 @@ msgstr "«{0}»(r)en orrialdeak"
 #: app/ui/scan_dialog.py
 msgid "Las páginas escaneadas antes se conservan."
 msgstr "Lehenago eskaneatutako orrialdeak gordetzen dira."
+
+#: app/ui/help_topics.py
+msgid "Las páginas escaneadas sin texto no se cuentan: usa antes «Reconocer texto»."
+msgstr "Testurik gabeko orrialde eskaneatuak ez dira zenbatzen: erabili lehenago «Ezagutu testua»."
 
 #: app/ui/help_topics.py
 msgid "Las páginas escaneadas van como imagen: reconoce antes el texto para poder editarlas."
@@ -7738,6 +7864,10 @@ msgstr "Irakurri, ohartu, bete eta sinatu zure PDFak. Dena zure ordenagailuan ge
 msgid "Leer"
 msgstr "Irakurri"
 
+#: app/ui/text_only.py
+msgid "Leer con una letra con remates, como en los libros"
+msgstr "Irakurri erremateak dituen letra batekin, liburuetan bezala"
+
 #: app/ui/read_aloud.py
 msgid "Leer desde lo que se ve en la página"
 msgstr "Irakurri orrialdean ikusten denetik hasita"
@@ -7745,6 +7875,11 @@ msgstr "Irakurri orrialdean ikusten denetik hasita"
 #: app/ui/pdf_view.py
 msgid "Leer el comentario y responder…"
 msgstr "Irakurri iruzkina eta erantzun…"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Leer el documento con la letra grande y en una sola columna, sin ir de un lado a otro; no cambia el archivo"
+msgstr "Irakurri dokumentua letra handiz eta zutabe bakarrean, alde batetik bestera ibili gabe; ez du fitxategia aldatzen"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -7766,10 +7901,12 @@ msgid "Leer en voz alta"
 msgstr "Ozen irakurri"
 
 #: app/ui/pdf_view.py
+#: app/ui/text_only.py
 msgid "Leer en voz alta desde aquí"
 msgstr "Ozen irakurri hemendik aurrera"
 
 #: app/ui/pdf_view.py
+#: app/ui/text_only.py
 msgid "Leer en voz alta lo seleccionado"
 msgstr "Ozen irakurri hautatutakoa"
 
@@ -7797,11 +7934,25 @@ msgstr "Eremuak dituen XFA inprimaki bat irakurtzea, bilatzea, azpimarratzea edo
 msgid "Letra"
 msgstr "Letra"
 
+#: app/ui/text_only.py
+msgid "Letra de libro"
+msgstr "Liburu-letra"
+
+#: app/ui/help_topics.py
+msgid "letra grande columna móvil libro electrónico vista cansada baja visión reflow lector inmersivo"
+msgstr "letra handia zutabea mugikorra liburu elektronikoa ikusmen nekatua ikusmen urria reflow irakurgailu murgiltzailea"
+
 #: app/ui/text_editor.py
+#: app/ui/text_only.py
 msgid "Letra más grande"
 msgstr "Letra handiagoa"
 
+#: app/ui/everyday.py
+msgid "letra más grande; no veo la letra; leer en una columna; quitar las columnas; leer sin imágenes; leer como un libro electrónico; cambiar la letra para leer"
+msgstr "letra handiagoa; ez dut letra ikusten; zutabe batean irakurri; zutabeak kendu; irudirik gabe irakurri; liburu elektroniko bat bezala irakurri; irakurtzeko letra aldatu"
+
 #: app/ui/text_editor.py
+#: app/ui/text_only.py
 msgid "Letra más pequeña"
 msgstr "Letra txikiagoa"
 
@@ -8011,6 +8162,7 @@ msgid "Lo rellenado queda fijo en la página: se ve igual en cualquier programa 
 msgstr "Betetakoa orrialdean finko geratzen da: edozein programatan berdin ikusten da eta inork ez du nahi gabe aldatzen. Zerbait zuzendu behar bada, aldatu jatorrizkoan eta prestatu berriro."
 
 #: app/ui/translate_panel.py
+#: app/ui/word_count_dialog.py
 msgid "Lo seleccionado"
 msgstr "Hautatutakoa"
 
@@ -8613,6 +8765,14 @@ msgstr "Gehiago"
 #: app/ui/shape_tool.py
 msgid "Más colores…"
 msgstr "Kolore gehiago…"
+
+#: app/ui/auto_scroll.py
+msgid "Más deprisa"
+msgstr "Azkarrago"
+
+#: app/ui/auto_scroll.py
+msgid "Más despacio"
+msgstr "Motelago"
 
 #: app/ui/help_topics.py
 msgid "más grande lupa ampliar porcentaje"
@@ -9251,6 +9411,7 @@ msgid "No volver a avisar de esta versión"
 msgstr "Ez abisatu berriro bertsio honi buruz"
 
 #: app/ui/main_window.py
+#: app/ui/text_only.py
 msgid "Noche"
 msgstr "Gaua"
 
@@ -9427,6 +9588,15 @@ msgstr "Orrialde-zenbakia"
 #: app/ui/page_marks_dialog.py
 msgid "Número de páginas en total"
 msgstr "Orrialde-kopurua guztira"
+
+#: app/ui/help_topics.py
+msgid "número palabras caracteres letras extensión límite trabajo tiempo de lectura"
+msgstr "kopurua hitzak karaktereak letrak luzera muga lana irakurtzeko denbora"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "número palabras caracteres letras párrafos contar recuento extensión tiempo lectura"
+msgstr "kopurua hitzak karaktereak letrak paragrafoak zenbatu zenbaketa luzera denbora irakurketa"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -9663,6 +9833,15 @@ msgstr "Entzun dokumentua ordenagailuaren ahots batekin, nondik doan ikusiz; hau
 msgid "Palabra completa"
 msgstr "Hitz osoa"
 
+#: app/ui/word_count_dialog.py
+msgid "Palabras"
+msgstr "Hitzak"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Palabras, caracteres y tiempo de lectura de lo seleccionado, de la página y de todo el documento"
+msgstr "Hautatutakoaren, orrialdearen eta dokumentu osoaren hitzak, karaktereak eta irakurtzeko denbora"
+
 #: app/ui/main_window.py
 msgid "Panel &lateral (miniaturas, índice y anotaciones)"
 msgstr "Alboko &panela (koadro txikiak, aurkibidea eta oharrak)"
@@ -9852,6 +10031,10 @@ msgid "Para tapar un dato y que nadie pueda leerlo, usa «Tapar datos»."
 msgstr "Datu bat estaltzeko eta inork irakurri ezin dezan, erabili «Estali datuak»."
 
 #: app/ui/help_topics.py
+msgid "Para terminar, cierra los mandos o pulsa Escape."
+msgstr "Amaitzeko, itxi aginteak edo sakatu Ihes."
+
+#: app/ui/help_topics.py
 msgid "Para terminar, cierra los mandos o pulsa otra vez «En voz alta»."
 msgstr "Amaitzeko, itxi aginteak edo sakatu berriro «Ozen irakurri»."
 
@@ -9907,6 +10090,10 @@ msgstr "Bakarra ateratzeko: egin eskuineko klik irudiaren gainean eta «Irudia g
 msgid "Para ver uno, elígelo y pulsa «Abrir» (o haz doble clic): se abre con su programa, por ejemplo el XML de una factura con el Bloc de notas o el navegador. Un PDF adjunto se abre aquí mismo, en otra pestaña."
 msgstr "Bat ikusteko, aukeratu eta sakatu «Ireki» (edo egin klik bikoitza): bere programarekin irekitzen da, adibidez faktura baten XMLa Ohar-blokarekin edo nabigatzailearekin. Erantsitako PDF bat hemen bertan irekitzen da, beste fitxa batean."
 
+#: app/ui/help_topics.py
+msgid "Para volver, pulsa «Volver a las páginas»: sigues en el mismo sitio."
+msgstr "Itzultzeko, sakatu «Itzuli orrialdeetara»: leku berean jarraitzen duzu."
+
 #: app/ui/library_window.py
 msgid "Parado."
 msgstr "Geldituta."
@@ -9927,6 +10114,10 @@ msgstr "Gelditzen…"
 #: app/ui/main_window.py
 msgid "Parar"
 msgstr "Gelditu"
+
+#: app/ui/auto_scroll.py
+msgid "Parar (Espacio)"
+msgstr "Gelditu (Zuriunea)"
 
 #: app/ui/main_window.py
 msgid "Parar un momento la lectura en voz alta, o seguir desde donde iba"
@@ -10549,6 +10740,14 @@ msgid "Puedes poner más o menos páginas de las que quitas."
 msgstr "Kentzen dituzunak baino orrialde gehiago edo gutxiago jar ditzakezu."
 
 #: app/ui/help_topics.py
+msgid "Puedes seleccionar, copiar, subrayar, buscar, traducir y leer en voz alta igual que en la página: lo que subrayes aquí queda subrayado en el PDF."
+msgstr "Orrialdean bezala hauta, kopia, azpimarra, bila, itzul eta ozen irakur dezakezu: hemen azpimarratzen duzuna PDFan azpimarratuta geratzen da."
+
+#: app/ui/help_topics.py
+msgid "Puedes subir o bajar tú con la rueda del ratón: sigue desde donde lo dejes."
+msgstr "Zuk zeuk igo edo jaitsi zaitezke saguaren gurpilarekin: uzten duzun lekutik jarraitzen du."
+
+#: app/ui/help_topics.py
 msgid "Puedes subrayar o tomar notas mientras escuchas, y mirar otro documento sin que pare."
 msgstr "Entzuten duzun bitartean azpimarratu edo oharrak har ditzakezu, eta beste dokumentu bat begiratu gelditu gabe."
 
@@ -10931,6 +11130,8 @@ msgstr "orrialde marrak laukitxoak"
 #: app/ui/read_aloud.py
 #: app/ui/scan_dialog.py
 #: app/ui/side_panel.py
+#: app/ui/text_only.py
+#: app/ui/word_count_dialog.py
 msgid "Página {0}"
 msgstr "{0}. orrialdea"
 
@@ -10946,6 +11147,10 @@ msgstr "{0}/{1}. orrialdea"
 #: app/ui/main_window.py
 msgid "Página {0} de {1}…"
 msgstr "{0}/{1}. orrialdea…"
+
+#: app/ui/text_only.py
+msgid "Página {0}: es una imagen, no tiene texto"
+msgstr "{0}. orrialdea: irudi bat da, ez du testurik"
 
 #: app/ui/translate_panel.py
 msgid "Página {0}: {1}{2} → {3}."
@@ -11065,9 +11270,17 @@ msgstr "Paragrafoa kendu da. Desegin (Ctrl+Z) aukerak itzultzen du."
 msgid "Párrafo siguiente"
 msgstr "Hurrengo paragrafoa"
 
+#: app/ui/word_count_dialog.py
+msgid "Párrafos"
+msgstr "Paragrafoak"
+
 #: app/ui/help_topics.py
 msgid "Pártelas antes de «Reconocer texto»: lee mejor cada página por separado."
 msgstr "Zatitu «Ezagutu testua» erabili aurretik: hobeto irakurtzen du orrialde bakoitza bereizita."
+
+#: app/ui/everyday.py
+msgid "que baje solo; que pase solo; leer sin tocar el ratón; bajar la página solo"
+msgstr "bere kabuz jaits dadila; bakarrik pasa dadila; sagua ukitu gabe irakurri; orrialdea bere kabuz jaitsi"
 
 #: app/ui/side_panel.py
 msgid "Que lleve a donde estoy ahora"
@@ -11433,8 +11646,8 @@ msgid "Reconocer texto en otros idiomas"
 msgstr "Testua beste hizkuntza batzuetan ezagutu"
 
 #: app/ui/features.py
-msgid "Reconocer texto, ver al lado, leer en voz alta, poner una imagen, enlazar, carpeta de documentos, márgenes y hojas"
-msgstr "Testua ezagutu, alboan ikusi, ozen irakurri, irudi bat jarri, estekatu, dokumentuen karpeta, marjinak eta orriak"
+msgid "Reconocer texto, ver al lado, ver solo el texto, leer en voz alta, contar palabras, poner una imagen, enlazar, carpeta de documentos, márgenes y hojas"
+msgstr "Ezagutu testua, ikusi alboan, ikusi testua bakarrik, irakurri ozen, zenbatu hitzak, jarri irudi bat, estekatu, dokumentuen karpeta, marjinak eta orriak"
 
 #: app/ui/ocr_banner.py
 msgid "Reconociendo el texto: página {0} de {1}. Puedes seguir leyendo mientras tanto."
@@ -11677,6 +11890,7 @@ msgstr "Nabarmendua"
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/pdf_view.py
+#: app/ui/text_only.py
 msgid "Resaltar"
 msgstr "Nabarmendu"
 
@@ -11871,6 +12085,10 @@ msgstr "Dokumentuaren gainean marra bat ateratzen da, eten gabe. Eranskinak beti
 #: app/ui/settings_dialog.py
 msgid "Sale una franja encima del documento, sin interrumpir. «Reconocer texto» sigue siempre en el modo Anotar."
 msgstr "Dokumentuaren gainean marra bat ateratzen da, eten gabe. «Ezagutu testua» beti dago Oharrak hartu moduan."
+
+#: app/ui/help_topics.py
+msgid "Sale una tabla con las palabras, los caracteres, los párrafos y el tiempo de lectura de lo seleccionado, de la página y de todo el documento."
+msgstr "Taula bat agertzen da hautatutakoaren, orrialdearen eta dokumentu osoaren hitz, karaktere, paragrafo eta irakurtzeko denborarekin."
 
 #: app/ui/help_topics.py
 msgid "Salen con la misma calidad que tienen dentro del PDF: las fotos JPG, idénticas; las demás, en PNG, que no pierde nada."
@@ -12172,6 +12390,10 @@ msgstr "egoitza elektroniko erregistro administrazio igo erantsi lautu finkatu i
 msgid "Seguir"
 msgstr "Jarraitu"
 
+#: app/ui/auto_scroll.py
+msgid "Seguir (Espacio)"
+msgstr "Jarraitu (Zuriunea)"
+
 #: app/ui/read_aloud.py
 msgid "Seguir leyendo desde donde iba"
 msgstr "Jarraitu irakurtzen zegoen lekutik"
@@ -12233,6 +12455,7 @@ msgid "seleccionar pegar portapapeles word apuntes"
 msgstr "hautatu itsatsi arbel word apunteak"
 
 #: app/ui/pdf_view.py
+#: app/ui/text_only.py
 msgid "Seleccionar todo"
 msgstr "Hautatu dena"
 
@@ -12297,6 +12520,10 @@ msgstr "bereizi zatitu zatikatu"
 #: app/ui/everyday.py
 msgid "separar pdf; dividir pdf; partir pdf; cortar pdf; separar páginas"
 msgstr "pdf-a banatu; pdf-a zatitu; pdf-a moztu; orrialdeak banatu"
+
+#: app/ui/text_only.py
+msgid "Sepia"
+msgstr "Sepia"
 
 #: app/ui/main_window.py
 msgid "Sepia (modo lectura)"
@@ -12708,6 +12935,10 @@ msgstr "Orrialdeak pantailan nola ikusten diren bakarrik aldatzen du, ez PDFa ez
 msgid "Solo cambia lo que ves: el PDF y lo que se imprime no cambian."
 msgstr "Ikusten duzuna bakarrik aldatzen du: PDFa eta inprimatzen dena ez dira aldatzen."
 
+#: app/ui/help_topics.py
+msgid "Solo cambia lo que ves; el archivo no cambia. El tamaño y la letra se recuerdan."
+msgstr "Ikusten duzuna bakarrik aldatzen da; fitxategia ez. Tamaina eta letra gogoratzen dira."
+
 #: app/ui/settings_dialog.py
 msgid "Solo catalán"
 msgstr "Katalana bakarrik"
@@ -12715,6 +12946,10 @@ msgstr "Katalana bakarrik"
 #: app/ui/settings_dialog.py
 msgid "Solo con lápices que notan la presión. Sin esto, todo el trazo tiene el grosor elegido."
 msgstr "Presioa nabaritzen duten arkatzekin bakarrik. Hau gabe, trazu osoak aukeratutako lodiera du."
+
+#: app/ui/text_only.py
+msgid "Solo el texto"
+msgstr "Testua bakarrik"
 
 #: app/ui/form_bar.py
 msgid "Solo en esta página"
@@ -12817,6 +13052,7 @@ msgstr "Azpimarrak eta nabarmentzeak"
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/pdf_view.py
+#: app/ui/text_only.py
 msgid "Subrayar"
 msgstr "Azpimarratu"
 
@@ -12899,6 +13135,7 @@ msgstr "Marratua"
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/pdf_view.py
+#: app/ui/text_only.py
 msgid "Tachar"
 msgstr "Marratu"
 
@@ -13014,6 +13251,10 @@ msgstr "Word dokumentuak (.docx eta .doc zaharra), Excel (.xlsx, .xls), PowerPoi
 #: app/ui/help_topics.py
 msgid "También con el botón derecho sobre las miniaturas → «Extraer a un documento nuevo…»."
 msgstr "Baita eskuineko botoiarekin miniaturen gainean ere → «Atera dokumentu berri batera…»."
+
+#: app/ui/help_topics.py
+msgid "También está al pulsar el botón derecho sobre la página."
+msgstr "Orrialdean eskuineko botoia sakatzean ere hor dago."
 
 #: app/ui/help_topics.py
 msgid "También está en el botón derecho, sobre el texto seleccionado, y en la barra pequeña que sale al escribir un cuadro de texto."
@@ -13196,10 +13437,19 @@ msgstr "Laguntza-testua"
 msgid "Texto de la marca de agua"
 msgstr "Ur-markaren testua"
 
+#: app/ui/text_only.py
+msgid "Texto del documento"
+msgstr "Dokumentuaren testua"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "texto escribir encima rellenar escaneado sin campos datos"
 msgstr "testua idatzi gainean bete eskaneatua eremurik gabe datuak"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "texto letra grande columna reajustar reflow lector inmersivo vista cansada lectura fuente tamaño baja visión"
+msgstr "testua letra handia zutabea egokitu reflow irakurgailu murgiltzailea ikusmen nekatua irakurketa letra-tipoa tamaina ikusmen urria"
 
 #: app/ui/main_window.py
 msgid "Texto leído. Lo que cambies se escribe en la propia foto, con una letra como la suya."
@@ -13235,6 +13485,10 @@ msgstr "testua hautatu arbela itsatsi kopiatu"
 #: app/ui/main_window.py
 msgid "Texto tapado. Deshacer (Ctrl+Z) lo recupera."
 msgstr "Testua estali da. Desegin (Ctrl+Z) aukerak berreskuratzen du."
+
+#: app/ui/word_count_dialog.py
+msgid "Tiempo de lectura"
+msgstr "Irakurtzeko denbora"
 
 #: app/ui/settings_dialog.py
 msgid "Tiempo sin editar antes de guardar"
@@ -13338,6 +13592,10 @@ msgstr "Oraindik ez da arkatzik erabili: hatzak aukeratutako tresna erabiltzen d
 msgid "Todo"
 msgstr "Dena"
 
+#: app/ui/word_count_dialog.py
+msgid "Todo el documento"
+msgstr "Dokumentu osoa"
+
 #: app/ui/shape_tool.py
 msgid "Todo lo unido"
 msgstr "Elkartutako guztia"
@@ -13388,6 +13646,7 @@ msgstr "Itzultzen: {0} → {1}…"
 #: app/ui/help_topics.py
 #: app/ui/pdf_view.py
 #: app/ui/settings_dialog.py
+#: app/ui/text_only.py
 #: app/ui/translate_panel.py
 msgid "Traducir"
 msgstr "Itzuli"
@@ -13849,6 +14108,11 @@ msgstr "Joan atal bat hasten den lekura, edo hautatu haren izenburua, eta sakatu
 msgid "Velocidad de la voz"
 msgstr "Ahotsaren abiadura"
 
+#: app/ui/auto_scroll.py
+msgid "Velocidad del desplazamiento"
+msgstr "Korritze-abiadura"
+
+#: app/ui/auto_scroll.py
 #: app/ui/read_aloud.py
 msgid "Velocidad:"
 msgstr "Abiadura:"
@@ -13986,6 +14250,11 @@ msgstr "Ikusi programaren bertsio berririk dagoen"
 msgid "Ver solo el documento (F11)"
 msgstr "Ikusi dokumentua bakarrik (F11)"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Ver solo el texto"
+msgstr "Ikusi testua bakarrik"
+
 #: app/ui/annotation_panel.py
 msgid "Ver solo este color"
 msgstr "Ikusi kolore hau bakarrik"
@@ -14119,6 +14388,10 @@ msgstr "Itzuli hona jauzi egin aurretik zeunden lekura"
 #: app/ui/keys_tab.py
 msgid "Volver a la tecla de siempre de esta función"
 msgstr "Itzuli funtzio honen betiko teklara"
+
+#: app/ui/text_only.py
+msgid "Volver a las páginas"
+msgstr "Itzuli orrialdeetara"
 
 #: app/ui/sign_dialog.py
 msgid "Volver a mirar los certificados (después de meter el DNIe en el lector)"
@@ -14497,6 +14770,10 @@ msgstr "{0} biratuta. Desegin (Ctrl+Z) aukerak lehen bezala uzten ditu."
 msgid "{0} h"
 msgstr "{0} h"
 
+#: app/ui/word_count_dialog.py
+msgid "{0} h {1} min"
+msgstr "{0} h {1} min"
+
 #: app/ui/main_window.py
 msgid "{0} imágenes guardadas en «{1}»."
 msgstr "{0} irudi gorde dira «{1}» karpetan."
@@ -14504,6 +14781,10 @@ msgstr "{0} irudi gorde dira «{1}» karpetan."
 #: app/ui/settings_dialog.py
 msgid "{0} MB"
 msgstr "{0} MB"
+
+#: app/ui/word_count_dialog.py
+msgid "{0} min"
+msgstr "{0} min"
 
 #: app/ui/settings_dialog.py
 msgid "{0} minutos"
@@ -14788,6 +15069,10 @@ msgstr "«Hainbat fitxategi batera» aukerak karpeta oso bat aldi berean konprim
 #: app/ui/help_topics.py
 msgid "«Ver dos», en Leer, pone dos documentos a la vez, uno al lado del otro."
 msgstr "«Ikusi bi» aukerak, Irakurri moduan, bi dokumentu batera jartzen ditu, bata bestearen ondoan."
+
+#: app/ui/help_topics.py
+msgid "«Ver solo el texto» enseña el documento con la letra grande y en una sola columna."
+msgstr "«Ikusi testua bakarrik» aukerak dokumentua letra handiz eta zutabe bakarrean erakusten du."
 
 #: app/ui/help_topics.py
 msgid "«Versiones anteriores» te deja volver a como estaba un PDF esta mañana."
