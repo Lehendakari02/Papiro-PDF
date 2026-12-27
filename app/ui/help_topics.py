@@ -430,6 +430,28 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         ),
         "papel impresora pares impares folleto libro varias por hoja inverso dos caras poster",
     ),
+    "layers": (
+        (
+            "Elige «Capas» (en la flecha de «Miniaturas», en Leer, o en el menú Ver). Se abre la "
+            "lista a la izquierda.",
+            "Quita la marca de lo que no quieras ver y vuelve a ponerla para verlo otra vez. Un "
+            "título marca o quita todo lo que tiene debajo.",
+            "Para ver una sola, haz clic derecho en ella y elige «Ver solo esta capa».",
+            "«Como estaban» vuelve a lo que se ve al abrir el documento.",
+        ),
+        (
+            "Solo tienen capas algunos documentos, sobre todo planos y mapas hechos con "
+            "programas de dibujo. En los demás la pestaña «Capas» no sale.",
+            "Ocultar una capa no la borra ni cambia el archivo. Al imprimir, al exportar y al "
+            "extraer o dividir páginas sale lo que estás viendo.",
+            "¿Quieres que el documento se abra siempre así, también en otros programas? Pulsa "
+            "«Que se abra así» y guarda.",
+            "Quien reciba el archivo puede volver a ver las capas ocultas. Lo que nadie deba "
+            "ver, déjalo a la vista y bórralo con «Tapar datos».",
+        ),
+        "capa plano mapa autocad cad instalaciones muebles cotas ocultar mostrar activar "
+        "desactivar niveles",
+    ),
     "print_poster": (
         (
             "Ve a la página y elige «Imprimir en póster» (en la flecha de «Imprimir», en Leer, o "
@@ -2519,6 +2541,11 @@ TIPS: list[tuple[str, str]] = [
         "¿Una copia para entregar? «Números y marca de agua» numera las páginas y le pone "
         "«COPIA» en diagonal.",
         "page_marks",
+    ),
+    (
+        "¿Un plano con demasiadas cosas a la vez? En «Capas» puedes ocultar las que no "
+        "necesites, sin cambiar el archivo.",
+        "layers",
     ),
     (
         "¿Un plano o un cartel y solo tienes impresora de A4? «Imprimir en póster» lo saca en "

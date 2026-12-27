@@ -29,7 +29,7 @@ from multiprocessing.connection import Connection
 from pathlib import Path
 from weakref import WeakSet
 
-from app.core import attachments, computer
+from app.core import attachments, computer, layers
 from app.core.annotation_list import Entry, document_entries
 from app.core.blank_pages import blank_pages
 from app.core.bookmarks import changes_outline
@@ -640,6 +640,7 @@ def _serve(connection: Connection) -> None:
     filling: int | None = None
     slow_pages: set[int] = set()  # those that take long are drawn in strips
     waiting: deque = deque()  # messages read while a page was being drawn
+    seen_layers: layers.Shown = ()  # as they are being looked at, once someone chose
     # Only for the automatic tests: pages that "kill" the helper when drawn.
     crash_pages = {int(n) for n in os.environ.get(TEST_CRASH_PAGES, "").split(",") if n.strip()}
     while True:
@@ -667,6 +668,7 @@ def _serve(connection: Connection) -> None:
                 _, token, path, password = message
                 wanted, prints, thumbnails, search, readings = [], [], [], None, []
                 place = filling = None
+                seen_layers = ()
                 slow_pages.clear()
                 page_texts.clear()
                 if doc is not None:
@@ -760,6 +762,23 @@ def _serve(connection: Connection) -> None:
                 if list_token == token and doc is not None:
                     listed = document_entries(doc, None) if whole else document_entries(doc)
                     connection.send(("annotations", token, list_id, listed))
+            elif kind == "layers":
+                # Which layers there are, after seeing or hiding some (only here:
+                # the document stays as it was).
+                _, list_token, wished = message
+                if list_token == token and doc is not None:
+                    turned = False
+                    try:
+                        turned = layers.show(doc, wished)
+                        found = layers.listed(doc)
+                        if wished:
+                            seen_layers = layers.shown(doc)
+                    except Exception:
+                        found = ()
+                    if turned:  # other letters are seen now
+                        page_texts.clear()
+                        slow_pages.clear()
+                    connection.send(("layers", token, found, turned))
             elif kind == "attachments":
                 _, list_token, list_id = message
                 if list_token == token and doc is not None:
@@ -936,7 +955,13 @@ def _serve(connection: Connection) -> None:
                     except Exception as exc:
                         connection.send(("change_failed", token, change_id, str(exc)))
                     else:
+                        if seen_layers:  # they are looked at as before the change
+                            with contextlib.suppress(Exception):
+                                layers.show(doc, seen_layers)
                         connection.send(("changed", token, change_id, order, pages, undo))
+                        if hasattr(order, "layout") or getattr(order, "layers_change", False):
+                            with contextlib.suppress(Exception):
+                                connection.send(("layers", token, layers.listed(doc), False))
                         if changes_outline(order):
                             connection.send(("outline", token, read_outline(doc)))
                         if getattr(order, "text_change", False):
@@ -978,6 +1003,9 @@ def _serve(connection: Connection) -> None:
                         error = failed.error
                         connection.send(("save_failed", token, save_id, error.kind, error.details))
                     else:
+                        if seen_layers:  # it may have been opened again
+                            with contextlib.suppress(Exception):
+                                layers.show(doc, seen_layers)
                         doc_path = target
                         connection.send(("saved", token, save_id, target))
             elif kind == "close":
@@ -1119,6 +1147,7 @@ class RenderService:
         on_annotations: Callable[[int, list[Entry]], None] | None = None,
         on_place: Callable[[int, Place | None], None] | None = None,
         on_attachments: Callable[[int, list], None] | None = None,
+        on_layers: Callable[[tuple, bool], None] | None = None,
         on_attachments_exported: Callable[[int, list, str], None] | None = None,
         on_properties: Callable[[int, object], None] | None = None,
         on_crop_boxes: Callable[[int, object], None] | None = None,
@@ -1159,6 +1188,8 @@ class RenderService:
         self._on_properties = on_properties or (lambda ask_id, found: None)
         self._properties_id = 0
         self._on_attachments = on_attachments or (lambda list_id, found: None)
+        self._on_layers = on_layers or (lambda found, turned: None)
+        self._layers: layers.Shown = ()  # as they are looked at, for a new helper
         self._on_attachments_exported = on_attachments_exported or (
             lambda out_id, paths, error: None
         )
@@ -1236,8 +1267,10 @@ class RenderService:
             self._unsaved = []
             self._in_flight.clear()
             self._readings.clear()
+            self._layers = ()
             self._ensure_started()
             self._send(("open", self._token, str(self._path), password))
+            self._send(("layers", self._token, ()))
 
     def warm_up(self) -> None:
         """Start the helper before any document is opened, so the first one is quicker."""
@@ -1400,6 +1433,17 @@ class RenderService:
                 self._reopen()
             self._send(("annotations", self._token, self._list_id, whole))
             return self._list_id
+
+    def show_layers(self, wished: layers.Shown) -> None:
+        """See or hide some layers (``app.core.layers``), only to look at the
+        document: nothing of it changes. How they are then arrives in
+        ``on_layers``, with whether the pages look different."""
+        with self._lock:
+            if self._path is None:
+                return
+            if self._ensure_started():
+                self._reopen()
+            self._send(("layers", self._token, tuple(wished)))
 
     def list_attachments(self) -> int:
         """Ask for the files attached inside the document, as it is at that
@@ -1632,6 +1676,8 @@ class RenderService:
         self._send(("open", self._token, str(self._path), self._password))
         for order, undo in self._unsaved:
             self._send(("apply", self._token, 0, order, undo))
+        if self._layers:
+            self._send(("layers", self._token, self._layers))
 
     def mark_text(
         self,
@@ -1927,6 +1973,12 @@ class RenderService:
                     self._tell(self._on_place, message[2], message[3])
             elif kind == "annotations":
                 self._tell(self._on_annotations, message[2], message[3])
+            elif kind == "layers":
+                found = message[2]
+                self._layers = tuple(
+                    (layer.key, layer.on) for layer in found if layer.kind != layers.GROUP
+                )
+                self._tell(self._on_layers, found, message[3])
             elif kind == "attachments":
                 self._tell(self._on_attachments, message[2], message[3])
             elif kind == "properties":

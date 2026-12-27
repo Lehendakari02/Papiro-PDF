@@ -139,6 +139,10 @@ ICONS: dict[str, str] = {
         '<path d="M7 17H6a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-1"/>'
         '<path d="M7 14h10v6H7z"/>'
     ),
+    "layers": (
+        '<path d="M12 3.5l9 4.8-9 4.8-9-4.8z"/><path d="M4.5 12.2L12 16.2l7.5-4"/>'
+        '<path d="M4.5 16L12 20l7.5-4"/>'
+    ),
     "print_poster": (
         '<path d="M4 3h16v18H4z"/><path d="M12 3v18M4 12h16"/>'
         '<path d="M7 17.5l3.5-4 3.5 4.5 2-2 2 2"/>'

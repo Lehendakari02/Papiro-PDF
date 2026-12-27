@@ -106,6 +106,11 @@ REQUESTS = {
         "imprimir dos páginas por hoja; varias páginas por hoja; imprimir en blanco y negro; "
         "sacar por la impresora",
     ),
+    "layers": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "quitar cosas de un plano; ver solo una parte del plano; ocultar los muebles; "
+        "ocultar las cotas; ver las instalaciones; activar y desactivar capas",
+    ),
     "print_poster": QT_TRANSLATE_NOOP(
         "Everyday",
         "imprimir en grande; imprimir un cartel; imprimir un plano en varias hojas; "

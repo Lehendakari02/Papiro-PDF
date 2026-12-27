@@ -835,6 +835,7 @@ class MainWindow(QMainWindow):
             "outline": lambda: self.toggle_side_panel(Tab.OUTLINE),
             "edit_outline": self.edit_outline,
             "annotations": lambda: self.toggle_side_panel(Tab.ANNOTATIONS),
+            "layers": lambda: self.toggle_layers(),
             "reading_mode": self.toggle_reading_mode,
             "print": self.print_document,
             "print_poster": lambda: self.print_document(poster=True),
@@ -1869,7 +1870,8 @@ class MainWindow(QMainWindow):
 
     def _source_of(self, page: DocumentPage) -> combine.Source:
         document = page.view._document
-        return combine.Source(page.path, document.password if document is not None else None)
+        password = document.password if document is not None else None
+        return combine.Source(page.path, password, page.view.layers_seen())
 
     def _organize_target(self, suggested: Path, title: str) -> Path | None:
         """Where a new document goes: asked, with a proposal."""
@@ -2115,7 +2117,12 @@ class MainWindow(QMainWindow):
         if self._file_work is not None and not self._file_work.finished:
             return False
         work = file_work.FileWork(
-            file_work.SPLIT_SIZE, source.path, source.password, folder, str(limit)
+            file_work.SPLIT_SIZE,
+            source.path,
+            source.password,
+            folder,
+            str(limit),
+            source.layers,
         )
         self._file_work = work
         progress = QProgressDialog(self.tr("Dividiendo…"), self.tr("Cancelar"), 0, 0, self)
@@ -3577,6 +3584,7 @@ class MainWindow(QMainWindow):
             source.password,
             Path(plan.folder),
             plan.as_text(table),
+            source.layers,
         )
         self._file_work = work
         total = len(table.rows) if plan.rows is None else len(plan.rows)
@@ -3965,7 +3973,7 @@ class MainWindow(QMainWindow):
                 self.tr("La copia no puede ir encima del documento. Elige otro nombre."),
             )
             return False
-        work = file_work.FileWork(what, source.path, source.password, target, extra)
+        work = file_work.FileWork(what, source.path, source.password, target, extra, source.layers)
         self._file_work = work
         progress = QProgressDialog(label, self.tr("Cancelar"), 0, 0, self)
         progress.setWindowTitle(
@@ -4819,6 +4827,7 @@ class MainWindow(QMainWindow):
         self.cover_alone_action.triggered.connect(self.toggle_cover_alone)
         view_menu.addAction(self.cover_alone_action)
         view_menu.addAction(self.feature_actions["hide_annotations"])
+        view_menu.addAction(self.feature_actions["layers"])
         theme_menu = view_menu.addMenu(self.tr("&Tema"))
         theme_group = QActionGroup(self)
         names = {
@@ -5581,6 +5590,7 @@ class MainWindow(QMainWindow):
             "outline": panel_open and self.side_panel.tab is Tab.OUTLINE,
             "annotations": panel_open and self.side_panel.tab is Tab.ANNOTATIONS,
             "measure": opened and view.markup_tool == MEASURE_TOOL,
+            "layers": panel_open and self.side_panel.tab is Tab.LAYERS,
             "reading_mode": self._paper is Paper.SEPIA,
             "translate": opened and not self.translate_panel.isHidden(),
             "read_aloud": opened and self.read_aloud_bar.is_open,
@@ -7258,6 +7268,7 @@ class MainWindow(QMainWindow):
         view.text_style_chosen.connect(self.text_style_used)
         view.page_changed.connect(self._update_position)
         view.page_changed.connect(lambda *_args: self._place_timer.start())
+        view.layers_changed.connect(lambda p=page: self._layers_came(p))
         view.zoom_changed.connect(self._update_position)
         view.page_drawn.connect(lambda number, seconds, p=page: self._page_drawn(p, seconds))
         view.document_failed.connect(self._document_failed)
@@ -9032,9 +9043,30 @@ class MainWindow(QMainWindow):
             self.side_panel.set_tab(tab)
         self.current_document.show_side_panel()
         self.side_panel_action.setChecked(True)
-        if remember:
+        if remember and self.side_panel.tab is not Tab.LAYERS:  # few documents have them
             self.settings.set(SIDE_PANEL_SETTING, self.side_panel.tab.value)
         self._refresh_toggles()
+
+    def _layers_came(self, page: DocumentPage) -> None:
+        """A document with layers has just been opened: say where they are."""
+        first = bool(page.view.layers) and not page.has_layers
+        page.has_layers = bool(page.view.layers)
+        if first and page is self.current_document:
+            self.statusBar().showMessage(
+                self.tr("Este documento tiene capas (menú Ver)"),
+                STATUS_MESSAGE_MS,
+            )
+
+    def toggle_layers(self) -> None:
+        """«Capas»: the list of layers in the side panel, if there are any."""
+        if self.pdf_view.page_count and not self.pdf_view.layers:
+            self.statusBar().showMessage(
+                self.tr("Este documento no tiene capas. Las tienen algunos planos y mapas."),
+                STATUS_MESSAGE_MS,
+            )
+            self._refresh_toggles()
+            return
+        self.toggle_side_panel(Tab.LAYERS)
 
     def close_side_panel(self) -> None:
         self.side_dock.hide()
@@ -9079,7 +9111,7 @@ class MainWindow(QMainWindow):
             self.show_side_panel(tab)
 
     def _side_tab_changed(self, tab: Tab) -> None:
-        if self.side_dock.isVisible():
+        if self.side_dock.isVisible() and tab is not Tab.LAYERS:
             self.settings.set(SIDE_PANEL_SETTING, tab.value)
         self._refresh_toggles()
 

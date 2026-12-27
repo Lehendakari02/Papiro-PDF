@@ -17,6 +17,7 @@ import base64
 import contextlib
 from dataclasses import dataclass
 
+from app.core import layers
 from app.core.commands import CommandError, register_reader
 
 Size = tuple[float, float]
@@ -625,6 +626,7 @@ def copy_pages(source, target, pages=None, at: int = -1) -> None:
         _unpack_answers(target, place)
         if scales[place - first] != "null":
             target.xref_set_key(target.page_xref(place), "VP", scales[place - first])
+    layers.carry(source, target, [(page, first + index) for index, page in enumerate(pages)])
 
 
 def _outline_keys(doc) -> tuple[dict, ...]:
@@ -760,10 +762,14 @@ class InsertPages:
         return list(range(self.at, doc.page_count))
 
     def undo(self, doc) -> list[int]:
+        import pymupdf
+
         last = self.at + len(self.sizes) - 1
         if last >= doc.page_count or len(self.sizes) >= doc.page_count:
             raise CommandError("the pages put are not there")
         doc.delete_pages(from_page=self.at, to_page=last)
+        with contextlib.suppress(Exception), pymupdf.open("pdf", self.kept) as source:
+            layers.drop_unused(doc, source)
         return list(range(self.at, doc.page_count))
 
     def to_dict(self) -> dict:

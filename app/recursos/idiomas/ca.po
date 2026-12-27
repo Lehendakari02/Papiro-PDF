@@ -2700,6 +2700,25 @@ msgstr "Cancel·lat: no s'ha dividit."
 msgid "Cancelar"
 msgstr "Cancel·lar"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "capa ocultar mostrar activar desactivar plano mapa autocad cad nivel ocg"
+msgstr "capa amagar mostrar encendre apagar plànol mapa autocad cad nivell ocg"
+
+#: app/ui/help_topics.py
+msgid "capa plano mapa autocad cad instalaciones muebles cotas ocultar mostrar activar desactivar niveles"
+msgstr "capa plànol mapa autocad cad instal·lacions mobles cotes amagar mostrar encendre apagar nivells"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+#: app/ui/side_panel.py
+msgid "Capas"
+msgstr "Capes"
+
+#: app/ui/layer_panel.py
+msgid "Capas del documento"
+msgstr "Capes del document"
+
 #: app/ui/everyday.py
 msgid "captura de pantalla; hacer captura; copiar imagen; copiar tabla; copiar un trozo de página; recortar un trozo"
 msgstr "captura de pantalla; fer captura; copiar imatge; copiar taula; copiar un tros de pàgina; retallar un tros"
@@ -3042,6 +3061,10 @@ msgstr "Com a l'Edge: un document que fa estona que no mires deixa de gastar mem
 #: app/ui/versions_dialog.py
 msgid "Como estaba {0}  ·  {1}"
 msgstr "Com estava {0}  ·  {1}"
+
+#: app/ui/layer_panel.py
+msgid "Como estaban"
+msgstr "Com estaven"
 
 #: app/ui/page_marks_dialog.py
 msgid "Como si el papel fuera de ese color. Vale también en las páginas escaneadas: el blanco toma el color y las letras no cambian. Se imprime. Si solo quieres leer más cómodo en la pantalla, usa «Modo lectura»."
@@ -3887,6 +3910,10 @@ msgstr "De cada &document es conserven:"
 msgid "de cada documento"
 msgstr "de cada document"
 
+#: app/ui/layer_panel.py
+msgid "De estas capas se ve una cada vez"
+msgstr "D'aquestes capes se'n veu una cada vegada"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
@@ -4726,6 +4753,10 @@ msgstr "El document està signat"
 msgid "El documento está firmado y cerrado"
 msgstr "El document està signat i tancat"
 
+#: app/ui/layer_panel.py
+msgid "El documento no deja cambiar esta capa"
+msgstr "El document no deixa canviar aquesta capa"
+
 #: app/ui/main_window.py
 msgid "El documento nuevo no puede ocupar el lugar de uno de los que se usan para hacerlo. Elige otro nombre. No se ha cambiado nada."
 msgstr "El document nou no pot ocupar el lloc d'un dels que es fan servir per fer-lo. Tria un altre nom. No s'ha canviat res."
@@ -5290,6 +5321,10 @@ msgstr "Tria una diferència de la llista: es marca a les dues versions i totes 
 #: app/ui/stamp_dialogs.py
 msgid "Elige una foto o un escaneado del sello de tinta de tu empresa, o su logotipo. El papel blanco se quita solo y el sello queda guardado en este ordenador para ponerlo con un clic."
 msgstr "Tria una foto o un escanejat del segell de tinta de la teva empresa, o el seu logotip. El paper blanc es treu sol i el segell queda desat en aquest ordinador per posar-lo amb un clic."
+
+#: app/ui/help_topics.py
+msgid "Elige «Capas» (en la flecha de «Miniaturas», en Leer, o en el menú Ver). Se abre la lista a la izquierda."
+msgstr "Tria «Capes» (a la fletxa de «Miniatures», a Llegir, o al menú Veure). S'obre la llista a l'esquerra."
 
 #: app/ui/help_topics.py
 msgid "Elige «Editar imágenes»: cada imagen del documento sale con un marco."
@@ -6385,6 +6420,10 @@ msgstr "Aquest document no té camps de formulari."
 msgid "Este documento no tiene campos que rellenar ni marcas como {Nombre} en el texto. Escribe las marcas donde van los datos (con «Escribir» o en Word antes de pasarlo a PDF), con el nombre de la columna entre llaves, y vuelve a probar."
 msgstr "Aquest document no té camps per emplenar ni marques com {Nom} al text. Escriu les marques on van les dades (amb «Escriure» o al Word abans de passar-lo a PDF), amb el nom de la columna entre claus, i torna-ho a provar."
 
+#: app/ui/main_window.py
+msgid "Este documento no tiene capas. Las tienen algunos planos y mapas."
+msgstr "Aquest document no té capes. En tenen alguns plànols i mapes."
+
 #: app/ui/signatures_dialog.py
 msgid "Este documento no tiene firmas con certificado."
 msgstr "Aquest document no té signatures amb certificat."
@@ -6408,6 +6447,10 @@ msgstr "Aquest document no porta índex.\n\nPots moure't amb les miniatures o es
 #: app/ui/organize_dialogs.py
 msgid "Este documento pide contraseña al abrirlo. Se crea una copia con lo que elijas; el documento no cambia."
 msgstr "Aquest document demana contrasenya en obrir-lo. Es crea una còpia amb el que triïs; el document no canvia."
+
+#: app/ui/main_window.py
+msgid "Este documento tiene capas (menú Ver)"
+msgstr "Aquest document té capes (menú Veure)"
 
 #: app/ui/main_window.py
 msgid "Este documento ya ocupa casi lo mínimo ({0}): comprimido apenas cambiaría, así que no se ha creado la copia."
@@ -7297,6 +7340,10 @@ msgstr "Desar el lloc que llegeixes per tornar-hi amb un clic; surt a l'Índex (
 #: app/ui/main_window.py
 msgid "Guardar el texto como"
 msgstr "Desar el text com a"
+
+#: app/ui/layer_panel.py
+msgid "Guardar en el documento qué capas se ven al abrirlo, también en otros programas. Se puede deshacer"
+msgstr "Desar al document quines capes es veuen en obrir-lo, també en altres programes. Es pot desfer"
 
 #: app/ui/main_window.py
 msgid "Guardar en el mismo"
@@ -8878,6 +8925,10 @@ msgstr "El que fa en realitat"
 #: app/ui/help_topics.py
 msgid "Lo que no se puede cambiar (una foto que se lee mal, una casilla sin sitio) se queda como estaba, y te dice en qué página está."
 msgstr "El que no es pot canviar (una foto que es llegeix malament, una casella sense lloc) es queda com estava, i et diu en quina pàgina és."
+
+#: app/ui/layer_panel.py
+msgid "Lo que ocultas no se borra. Se imprime y se exporta lo que ves."
+msgstr "El que amagues no s'esborra. S'imprimeix i s'exporta el que veus."
 
 #: app/ui/poster_box.py
 msgid "Lo que quepa en estas hojas"
@@ -10571,10 +10622,26 @@ msgstr "Amagar les anotacions"
 msgid "ocultar censurar"
 msgstr "amagar censurar"
 
+#: app/ui/layer_panel.py
+msgid "Ocultar esta capa"
+msgstr "Amagar aquesta capa"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Ocultar o mostrar anotaciones"
 msgstr "Amagar o mostrar les anotacions"
+
+#: app/ui/layer_panel.py
+msgid "Ocultar todas"
+msgstr "Amagar-les totes"
+
+#: app/ui/layer_panel.py
+msgid "Ocultar todas las capas: se ve solo lo que no está en ninguna"
+msgstr "Amagar totes les capes: només es veu el que no és a cap"
+
+#: app/ui/help_topics.py
+msgid "Ocultar una capa no la borra ni cambia el archivo. Al imprimir, al exportar y al extraer o dividir páginas sale lo que estás viendo."
+msgstr "Amagar una capa no l'esborra ni canvia el fitxer. En imprimir, en exportar i en extreure o dividir pàgines surt el que estàs veient."
 
 #: app/ui/settings_dialog.py
 msgid "Ocupan {0} en total."
@@ -11032,6 +11099,10 @@ msgstr "Per a una seu electrònica o per treure dades ocultes abans d'enviar-lo,
 #: app/ui/help_topics.py
 msgid "Para una sola: clic derecho encima de la imagen y «Guardar la imagen…» o «Copiar la imagen»."
 msgstr "Per a una de sola: clic dret damunt de la imatge i «Desar la imatge…» o «Copiar la imatge»."
+
+#: app/ui/help_topics.py
+msgid "Para ver una sola, haz clic derecho en ella y elige «Ver solo esta capa»."
+msgstr "Per veure'n només una, fes-hi clic dret i tria «Veure només aquesta capa»."
 
 #: app/ui/help_topics.py
 msgid "Para ver uno, elígelo y pulsa «Abrir» (o haz doble clic): se abre con su programa, por ejemplo el XML de una factura con el Bloc de notas o el navegador. Un PDF adjunto se abre aquí mismo, en otra pestaña."
@@ -12366,6 +12437,10 @@ msgstr "Que no ocupi més de"
 msgid "Que pida la contraseña para &abrirla"
 msgstr "Que demani la contrasenya per &obrir-la"
 
+#: app/ui/layer_panel.py
+msgid "Que se abra así"
+msgstr "Que s'obri així"
+
 #: app/ui/organize_dialogs.py
 msgid "Que se abra sin contraseña, pero no &deje:"
 msgstr "Que s'obri sense contrasenya, però que no &deixi:"
@@ -12387,6 +12462,10 @@ msgid "Quien hizo este PDF lo protegió para que no se pueda rellenar ni firmar.
 msgstr "Qui va fer aquest PDF el va protegir perquè no es pugui emplenar ni signar."
 
 #: app/ui/help_topics.py
+msgid "Quien reciba el archivo puede volver a ver las capas ocultas. Lo que nadie deba ver, déjalo a la vista y bórralo con «Tapar datos»."
+msgstr "Qui rebi el fitxer pot tornar a veure les capes amagades. El que ningú no hagi de veure, deixa-ho a la vista i esborra-ho amb «Tapar dades»."
+
+#: app/ui/help_topics.py
 msgid "Quita de una vez todos los cambios de esta sesión."
 msgstr "Treu d'una vegada tots els canvis d'aquesta sessió."
 
@@ -12406,6 +12485,10 @@ msgstr "Treu la marca del que no vulguis tapar. Fes clic en un per veure'l."
 #: app/ui/help_topics.py
 msgid "Quita la marca de lo que no quieras tapar: uno, un tipo entero o todos los sitios donde sale el mismo dato."
 msgstr "Treu la marca del que no vulguis tapar: un, un tipus sencer o tots els llocs on surt la mateixa dada."
+
+#: app/ui/help_topics.py
+msgid "Quita la marca de lo que no quieras ver y vuelve a ponerla para verlo otra vez. Un título marca o quita todo lo que tiene debajo."
+msgstr "Treu la marca del que no vulguis veure i torna-la a posar per veure-ho altre cop. Un títol marca o treu tot el que té a sota."
 
 #: app/ui/page_marks_dialog.py
 msgid "Quita los números, el encabezado, el pie, la marca de agua y el color de fondo puestos con este programa."
@@ -12442,6 +12525,10 @@ msgstr "Treure l'apartat"
 #: app/ui/side_panel.py
 msgid "Quitar apartado, con los de dentro"
 msgstr "Treure l'apartat, amb els de dins"
+
+#: app/ui/everyday.py
+msgid "quitar cosas de un plano; ver solo una parte del plano; ocultar los muebles; ocultar las cotas; ver las instalaciones; activar y desactivar capas"
+msgstr "treure coses d'un plànol; veure només una part del plànol; amagar els mobles; amagar les cotes; veure les instal·lacions; encendre i apagar capes"
 
 #: app/ui/organize_dialogs.py
 msgid "Quitar de este documento las páginas"
@@ -14068,6 +14155,7 @@ msgid "Sin nada seleccionado, se queda en la mano hasta que pulses Esc."
 msgstr "Sense res seleccionat, es queda a la mà fins que premis Esc."
 
 #: app/ui/conversation_panel.py
+#: app/ui/layer_panel.py
 msgid "Sin nombre"
 msgstr "Sense nom"
 
@@ -14215,6 +14303,10 @@ msgstr "Només mou la pàgina"
 #: app/ui/signatures_dialog.py
 msgid "Solo permite rellenar campos y añadir firmas."
 msgstr "Només permet emplenar camps i afegir signatures."
+
+#: app/ui/help_topics.py
+msgid "Solo tienen capas algunos documentos, sobre todo planos y mapas hechos con programas de dibujo. En los demás la pestaña «Capas» no sale."
+msgstr "Només alguns documents tenen capes, sobretot plànols i mapes fets amb programes de dibuix. En els altres la pestanya «Capes» no surt."
 
 #: app/ui/form_data_work.py
 msgid "Son los datos de un formulario"
@@ -15555,6 +15647,10 @@ msgstr "Veure el document més gran"
 msgid "Ver el documento más pequeño"
 msgstr "Veure el document més petit"
 
+#: app/ui/layer_panel.py
+msgid "Ver esta capa"
+msgstr "Veure aquesta capa"
+
 #: app/ui/everyday.py
 msgid "ver firma; firma válida; saber si está firmado; quién firma; validar firma"
 msgstr "veure signatura; signatura vàlida; saber si està signat; qui signa; validar signatura"
@@ -15636,9 +15732,21 @@ msgstr "Veure només el document (F11)"
 msgid "Ver solo el texto"
 msgstr "Veure només el text"
 
+#: app/ui/layer_panel.py
+msgid "Ver solo esta capa"
+msgstr "Veure només aquesta capa"
+
 #: app/ui/annotation_panel.py
 msgid "Ver solo este color"
 msgstr "Veure només aquest color"
+
+#: app/ui/layer_panel.py
+msgid "Ver todas"
+msgstr "Veure-les totes"
+
+#: app/ui/layer_panel.py
+msgid "Ver todas las capas"
+msgstr "Veure totes les capes"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -15648,6 +15756,11 @@ msgstr "Veure totes les pàgines en petit"
 #: app/ui/annotation_panel.py
 msgid "Ver todos los colores"
 msgstr "Veure tots els colors"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Ver u ocultar las capas de un plano o un mapa (instalaciones, muebles, cotas…)"
+msgstr "Veure o amagar les capes d'un plànol o un mapa (instal·lacions, mobles, cotes…)"
 
 #: app/ui/everyday.py
 msgid "ver índice; tabla de contenidos; sumario; ir a un capítulo; ver capítulos"
@@ -15803,6 +15916,10 @@ msgstr "Tornar a reconèixer text"
 #: app/ui/translate_panel.py
 msgid "Volver a traducir con los idiomas elegidos"
 msgstr "Tornar a traduir amb els idiomes triats"
+
+#: app/ui/layer_panel.py
+msgid "Volver a ver las capas con las que se abre el documento"
+msgstr "Tornar a veure les capes amb què s'obre el document"
 
 #: app/ui/main_window.py
 msgid "Volver a ver tus subrayados, notas y dibujos"
@@ -16361,6 +16478,10 @@ msgid "«casa» no encuentra «casas»"
 msgstr "«casa» no troba «cases»"
 
 #: app/ui/help_topics.py
+msgid "«Como estaban» vuelve a lo que se ve al abrir el documento."
+msgstr "«Com estaven» torna al que es veu en obrir el document."
+
+#: app/ui/help_topics.py
 msgid "«Comparar» te enseña qué ha cambiado entre dos versiones de un documento."
 msgstr "«Comparar» t'ensenya què ha canviat entre dues versions d'un document."
 
@@ -16776,6 +16897,10 @@ msgstr "Vols canviar el text d'un PDF com si fos un Word? «Editar el text», fe
 msgid "¿Quieres guardar los cambios de «{0}»?"
 msgstr "Vols desar els canvis de «{0}»?"
 
+#: app/ui/help_topics.py
+msgid "¿Quieres que el documento se abra siempre así, también en otros programas? Pulsa «Que se abra así» y guarda."
+msgstr "Vols que el document s'obri sempre així, també en altres programes? Prem «Que s'obri així» i desa."
+
 #: app/ui/main_window.py
 msgid "¿Quitar tu firma guardada? Los documentos ya firmados no cambian."
 msgstr "Vols treure la teva signatura desada? Els documents ja signats no canvien."
@@ -16827,6 +16952,10 @@ msgstr "Un llibre escanejat obert? «Partir pàgines dobles» deixa cada pàgina
 #: app/ui/help_topics.py
 msgid "¿Un PDF largo sin índice? Selecciona cada título, pulsa «Añadir apartado» y le haces uno."
 msgstr "Un PDF llarg sense índex? Selecciona cada títol, prem «Afegir apartat» i li'n fas un."
+
+#: app/ui/help_topics.py
+msgid "¿Un plano con demasiadas cosas a la vez? En «Capas» puedes ocultar las que no necesites, sin cambiar el archivo."
+msgstr "Un plànol amb massa coses alhora? A «Capes» pots amagar les que no necessitis, sense canviar el fitxer."
 
 #: app/ui/help_topics.py
 msgid "¿Un plano o un cartel y solo tienes impresora de A4? «Imprimir en póster» lo saca en varias hojas para pegarlas."

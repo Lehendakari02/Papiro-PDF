@@ -3444,7 +3444,7 @@ en voz alta, medir y pasar a PowerPoint estaban descartados: los aprobó el 27/1
 | V.5 | Medir distancias, perímetros y superficies, con la escala del plano | Pongo la escala con una medida conocida y una pared sale en metros | ✅ en main; falta probarlo en el ordenador de Julen |
 | V.6 | Buscar y tapar por tipo de dato: DNI/NIE, teléfonos, correos, cuentas y tarjetas | Un clic encuentra todos los DNI de un documento, los reviso y los tapo |✅ en main; falta probarlo en el ordenador de Julen |
 | V.7 | Dividir por tamaño máximo | Un PDF de 40 MB sale en partes de menos de 10 MB | ✅ en main; falta probarlo en el ordenador de Julen |
-| V.8 | Capas: verlas, ocultarlas e imprimir lo que se ve | En un plano apago la capa de electricidad | ⬜ |
+| V.8 | Capas: verlas, ocultarlas e imprimir lo que se ve | En un plano apago la capa de electricidad | ✅ en main; falta probarlo en el ordenador de Julen |
 | V.9 | Anotar: globo con flecha, nube, polígono, línea de varios tramos y subrayado ondulado | Edge enseña cada una igual | ✅ en main; falta probarlo en el ordenador de Julen |
 | V.10 | Formularios: vaciarlos, y sacar o meter sus datos | Saco los datos de un formulario, lo vacío y los vuelvo a meter | ✅ en main; falta probarlo en el ordenador de Julen |
 | V.11 | Imagen como marca de agua, color de fondo y numeración seguida entre varios documentos | Tres PDF de un expediente salen numerados del 000001 en adelante | ✅ en main; falta probarlo en el ordenador de Julen |
@@ -3575,8 +3575,18 @@ Lo decidido de cada una:
     copias protegidas salía con el final mal escrito, y otros programas y la firma no la leían →
     el número del archivo, hecho al azar, llevaba un «]» y se cortaba ahí → `protection_apart`
     lo pide entero.
-- **V.8**: capas del propio PDF (`/OCProperties`). Lo que se apaga no cambia el archivo hasta
-  que se pide, y se imprime y se exporta lo que se ve.
+- **V.8** (hecha): `core/layers.py` y la pestaña «Capas» del panel de la izquierda
+  (`ui/layer_panel.py`), que solo sale en los documentos que las tienen.
+  - Decidido: ver u ocultar no toca el archivo y se recuerda mientras está abierto, también al
+    dormir la pestaña. «Que se abra así» lo guarda en el PDF y se puede deshacer. Se imprime, se
+    extrae, se divide y se exporta lo que se ve (`combine.Source.layers`).
+  - Una capa se conoce por su nombre y su puesto entre las que se llaman igual, porque su número
+    cambia al guardar. Quien copie páginas usa `page_orders.copy_pages`, que lleva las capas.
+  - Error resuelto: al dividir, extraer, unir o insertar páginas de un plano salía a la vista lo
+    que estaba oculto → al copiar páginas se perdía la lista de capas del documento, y sin ella
+    se ve todo → `layers.carry` la lleva con las páginas.
+  - Error resuelto: con cuatro pestañas en el panel sus nombres se cortaban → el ancho se medía
+    antes de tener su letra → se mide al enseñarlo, y las que no caben van en una segunda fila.
 - **V.9** (hecha): anotaciones estándar (`FreeText` con `/CL`, `/BE` de nube, `Polygon`,
   `PolyLine`, `Squiggly`), que se mueven, se cambian por sus puntos y se vuelven a editar como
   las demás.

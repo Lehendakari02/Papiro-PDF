@@ -445,6 +445,7 @@ QToolButton#panelTab {{
 }}
 QToolButton#panelTab:hover {{ background: {c.hover}; color: {c.text}; }}
 QToolButton#panelTab:checked {{ background: {c.accent_soft}; color: {c.accent}; }}
+QToolButton#panelTab:disabled {{ color: {c.disabled}; font-weight: 400; }}
 QLabel#panelEmpty {{ color: {c.muted}; padding: 8px; }}
 QLabel#welcomeRecentTitle {{
     color: {c.muted}; font-size: 9pt; font-weight: 600; padding: 0 0 4px 8px;
