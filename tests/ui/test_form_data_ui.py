@@ -71,7 +71,7 @@ def test_out_emptied_and_back(window, form, wait_until, tmp_path, kind):
         "Yes",
         "dos",
     ]
-    assert "Ctrl+Z" in said(window)
+    assert "lo deshace" in said(window)  # with Ctrl+Z, or ⌘Z on a Mac
 
 
 def test_what_is_being_written_counts(window, form, wait_until, tmp_path):
