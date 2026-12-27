@@ -315,7 +315,7 @@ from app.ui.side_panel import SidePanel, Tab
 from app.ui.sign_dialog import CertificateDialog
 from app.ui.signature_dialog import SignatureDialog
 from app.ui.signatures_dialog import SignaturesDialog
-from app.ui.stamp_dialogs import PictureStampDialog, ReceivedDialog
+from app.ui.stamp_dialogs import PictureStampDialog, ReceivedDialog, WordsStampDialog
 from app.ui.steps_box import step_name
 from app.ui.text_recognition import TextRecognition
 from app.ui.theme import PAPER_SETTING, THEME_SETTING, Paper, Theme, apply_theme
@@ -735,6 +735,8 @@ class MainWindow(QMainWindow):
 
             linux_card.ask_pin = self._ask_card_pin
         self._sign_when_saved: DocumentPage | None = None
+        # «Firmar aquí»: the place clicked, until the certificate is asked for.
+        self._sign_in: tuple[DocumentPage, int, str, object] | None = None
         self._closing = False  # the signature being made closes the document
         # For the tests, Unir / Dividir / Extraer: whether to save first, the
         # documents to join, how to cut (parts, titles, folder; or a function that
@@ -795,7 +797,7 @@ class MainWindow(QMainWindow):
         self._file_work: file_work.FileWork | None = None
         self._then_when_saved = None  # (page, what to do) once it is saved
         self.save_as_answer = None
-        self.new_stamp_answer: str | None = None  # the tests answer without asking
+        self.new_stamp_answer: Stamp | None = None  # the tests answer without asking
         # The files of «Poner imagen», for the tests.
         self.add_image_answer: list[str] | None = None
         # (name, picture) of a new stamp made of a picture, and the settings of
@@ -3832,7 +3834,7 @@ class MainWindow(QMainWindow):
             )
         details = []
         for problem in report.problems[:30]:
-            row = self.tr("Fila {0} ({1})").format(problem.row + 2, problem.label)
+            row = self.tr("Fila {0} ({1})").format(table.number(problem.row), problem.label)
             if problem.what == series.NOT_FITTING:
                 text = self.tr(
                     "no se ha creado: «{0}» no cabe donde está {1}. Deja más sitio en el "
@@ -3980,14 +3982,20 @@ class MainWindow(QMainWindow):
             dialog.deleteLater()
             if not go_on:
                 return False
+        # What the name of the document says of its password is no longer so:
+        # not «carta (con contraseña) (sin contraseña)».
+        said = [self.tr("{0} (con contraseña)"), self.tr("{0} (sin contraseña)")]
+        name = page.path.stem
+        for ending in (one.format("") for one in [*said, self.tr("{0} (protegido)")]):
+            name = name.removesuffix(ending) or name
         if forbidden:
-            stem = self.tr("{0} (protegido)").format(page.path.stem)
+            stem = self.tr("{0} (protegido)").format(name)
             title = self.tr("Guardar la copia protegida como")
         elif password:
-            stem = self.tr("{0} (con contraseña)").format(page.path.stem)
+            stem = self.tr("{0} (con contraseña)").format(name)
             title = self.tr("Guardar la copia con contraseña como")
         else:
-            stem = self.tr("{0} (sin contraseña)").format(page.path.stem)
+            stem = self.tr("{0} (sin contraseña)").format(name)
             title = self.tr("Guardar la copia sin contraseña como")
         target = self._organize_target(free_name_beside(page.path, stem), title)
         if target is None:
@@ -6671,7 +6679,8 @@ class MainWindow(QMainWindow):
         """ "Guardar" only lights up when the document in front has something to save."""
         view = self.pdf_view
         is_open = view.page_count > 0
-        can_save = is_open and view.modified and not view.saving
+        pending = is_open and (view.modified or view.has_draft)
+        can_save = pending and not view.saving
         for action in (self.save_action, self.feature_actions["save"]):
             action.setEnabled(can_save)
         for action in (self.save_as_action, self.feature_actions["save_as"]):
@@ -6682,14 +6691,21 @@ class MainWindow(QMainWindow):
             state = ""
         elif view.saving:
             state = self.tr("Guardando…")
-        elif view.modified:
+        elif pending:
             state = self.tr("Cambios sin guardar")
         else:
             state = self.tr("Guardado")
         self.save_state_label.setText(state)
-        self.save_state_label.setProperty("pending", is_open and view.modified)
+        self.save_state_label.setProperty("pending", pending)
         self.save_state_label.style().unpolish(self.save_state_label)
         self.save_state_label.style().polish(self.save_state_label)
+
+    def _writing_changed(self, page: DocumentPage) -> None:
+        if page in self.documents and page is self.current_document:
+            pending = page.view.has_draft or page.view.modified
+            if pending != bool(self.save_state_label.property("pending")):
+                self._refresh_save_actions()
+                self._tell_if_closed(page, pending)
 
     def _modified_changed(self, page: DocumentPage) -> None:
         if page in self.documents:
@@ -6698,6 +6714,23 @@ class MainWindow(QMainWindow):
             self.document_tabs.setTabText(index, self._tab_title(page))
         if page is self.current_document:
             self._refresh_save_actions()
+            self._tell_if_closed(page, page.view.modified)
+
+    def _tell_if_closed(self, page: DocumentPage, changed: bool) -> None:
+        """With the first change of a document closed by a signature, not after
+        an hour of work, when saving it."""
+        if (
+            changed
+            and page.closed_by_signature
+            and save_checks.SIGNED not in page.accepted_warnings
+        ):
+            self.statusBar().showMessage(
+                self.tr(
+                    "Documento cerrado por su firma: este cambio la anularía. Guárdalo en una "
+                    "copia, o deshazlo con Ctrl+Z."
+                ),
+                STATUS_MESSAGE_MS * 2,
+            )
 
     @staticmethod
     def _tab_title(page: DocumentPage) -> str:
@@ -7721,6 +7754,7 @@ class MainWindow(QMainWindow):
         page.xfa_banner.help_wanted.connect(lambda: self.open_help("xfa_forms"))
         page.attachments_banner.show_wanted.connect(lambda p=page: self.show_attachments(p))
         view.modified_changed.connect(lambda _modified, p=page: self._modified_changed(p))
+        view.writing_changed.connect(lambda p=page: self._writing_changed(p))
         view.saved.connect(lambda number, path, p=page: self._document_saved(p, number, path))
         view.save_failed.connect(
             lambda number, kind, details, p=page: self._save_failed(p, number, kind)
@@ -7806,6 +7840,9 @@ class MainWindow(QMainWindow):
         page.form_bar.try_wanted.connect(self.try_form)
         page.form_bar.help_wanted.connect(lambda: self.open_help("create_form"))
         page.form_bar.done_wanted.connect(self._refresh_edit_actions)
+        view.sign_here.connect(
+            lambda number, name, rect, p=page: self._sign_in_place(p, number, name, rect)
+        )
         view.certificate_place.connect(
             lambda number, rect, p=page: self._certificate_placed(p, number, rect)
         )
@@ -7947,7 +7984,8 @@ class MainWindow(QMainWindow):
         if remembered is not None and not self._full_screen:
             self.show_side_panel(remembered, remember=False)
         self._save_session()
-        if save_checks.is_closed(page.path, document.password):
+        page.closed_by_signature = save_checks.is_closed(page.path, document.password)
+        if page.closed_by_signature:
             self.statusBar().showMessage(
                 self.tr(
                     "Este documento está firmado y cerrado: su firma no permite cambios. Para "
@@ -8798,11 +8836,21 @@ class MainWindow(QMainWindow):
             self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
             self._refresh_edit_actions()
             return None
-        if view.markup_tool == "stamp":
-            view.use_stamp(None)  # pressed again: leave it
-            self._refresh_edit_actions()
-            return None
         menu = QMenu(self)
+        in_hand = view.stamp if view.markup_tool == "stamp" else None
+        if in_hand is not None:  # pressed again: another one, or leave it
+            menu.addAction(self.tr("Dejar de poner sellos")).triggered.connect(
+                lambda _checked=False: self.leave_stamps()
+            )
+            menu.addSeparator()
+
+        def offer(where: QMenu, stamp: Stamp, name: str):
+            action = where.addAction(name)
+            action.setCheckable(stamp == in_hand)
+            action.setChecked(stamp == in_hand)
+            action.triggered.connect(lambda _checked=False, s=stamp: self.use_stamp(s))
+            return action
+
         today = Stamp(stamps.TODAY).text()
         for stamp, name in (
             (Stamp(stamps.CHECK), self.tr("✓  Marca")),
@@ -8811,16 +8859,25 @@ class MainWindow(QMainWindow):
             (Stamp(stamps.TODAY), self.tr("Fecha de hoy ({0})").format(today)),
             (Stamp(stamps.RECEIVED, self.tr("Recibido")), self._received_label()),
         ):
-            menu.addAction(name).triggered.connect(
-                lambda _checked=False, s=stamp: self.use_stamp(s)
-            )
+            offer(menu, stamp, name)
+        ready = menu.addMenu(self.tr("Pagado, copia, aprobado…"))
+        for words, color in (
+            (self.tr("PAGADO"), stamps.GREEN),
+            (self.tr("APROBADO"), stamps.GREEN),
+            (self.tr("CONFORME"), stamps.GREEN),
+            (self.tr("REVISADO"), stamps.GREEN),
+            (self.tr("COPIA"), stamps.BLUE),
+            (self.tr("BORRADOR"), stamps.BLUE),
+            (self.tr("URGENTE"), stamps.RED),
+            (self.tr("CONFIDENCIAL"), stamps.RED),
+            (self.tr("ANULADO"), stamps.RED),
+        ):
+            offer(ready, stamps.own_stamp(words, color), words)
         own = stamps.own_stamps(self.settings.get(stamps.OWN_SETTING))
         if own:
             menu.addSeparator()
-            for words in own:
-                menu.addAction(words).triggered.connect(
-                    lambda _checked=False, w=words: self.use_stamp(Stamp(stamps.OWN, w))
-                )
+            for stamp in own:
+                offer(menu, stamp, stamp.name)
         with_picture = self.picture_stamps
         if with_picture:
             menu.addSeparator()
@@ -8828,15 +8885,9 @@ class MainWindow(QMainWindow):
                 png = stamps.load_picture(self.stamps_folder, file)
                 if png is None:
                     continue
-                action = menu.addAction(name)
                 picture = QPixmap()
                 picture.loadFromData(png, "PNG")
-                action.setIcon(QIcon(picture))
-                action.triggered.connect(
-                    lambda _checked=False, n=name, p=png: self.use_stamp(
-                        Stamp(stamps.PICTURE, n, p)
-                    )
-                )
+                offer(menu, Stamp(stamps.PICTURE, name, png), name).setIcon(QIcon(picture))
         menu.addSeparator()
         menu.addAction(self.tr("Nuevo sello…")).triggered.connect(
             lambda _checked=False: self.new_stamp()
@@ -8849,9 +8900,9 @@ class MainWindow(QMainWindow):
         )
         if own or with_picture:
             forget = menu.addMenu(self.tr("Quitar un sello"))
-            for words in own:
-                forget.addAction(words).triggered.connect(
-                    lambda _checked=False, w=words: self.forget_stamp(w)
+            for stamp in own:
+                forget.addAction(stamp.name).triggered.connect(
+                    lambda _checked=False, s=stamp: self.forget_stamp(s)
                 )
             for name, file in with_picture:
                 forget.addAction(name).triggered.connect(
@@ -8866,17 +8917,26 @@ class MainWindow(QMainWindow):
             action = sizes.addAction(name)
             action.setCheckable(True)
             action.setChecked(size == self.stamp_size)
-            action.triggered.connect(
-                lambda _checked=False, s=size: self.settings.set(stamps.SIZE_SETTING, s)
-            )
+            action.triggered.connect(lambda _checked=False, s=size: self.set_stamp_size(s))
         self.stamps_menu = menu  # the tests pick from it
+        self._refresh_edit_actions()  # the button says whether one is in hand
         menu.popup(QCursor.pos())
         return menu
+
+    def set_stamp_size(self, size: float) -> None:
+        """How big they are put, also the one in hand."""
+        self.settings.set(stamps.SIZE_SETTING, size)
+        self.pdf_view.stamp_size = self.stamp_size
+
+    def leave_stamps(self) -> None:
+        self.pdf_view.use_stamp(None)
+        self._refresh_edit_actions()
 
     def use_stamp(self, stamp: Stamp) -> None:
         view = self.pdf_view
         view.stamp_size = self.stamp_size
         view.received_maker = self.make_received
+        view.received_look = lambda: self.make_received(give_number=False)
         view.use_stamp(stamp)
         self.statusBar().showMessage(
             self.tr("Haz clic donde quieras ponerlo; cada clic pone otro (Esc: dejarlo)."),
@@ -8886,28 +8946,27 @@ class MainWindow(QMainWindow):
 
     def new_stamp(self) -> bool:
         """A stamp with words of one's own («Pagado», «Copia»…), kept for next time."""
-        words = self.new_stamp_answer
-        if words is None:
-            words, ok = QInputDialog.getText(
-                self,
-                self.tr("Nuevo sello"),
-                self.tr("Lo que dirá el sello (por ejemplo, «Pagado» o «Copia»):"),
-            )
-            if not ok:
+        stamp = self.new_stamp_answer
+        if stamp is None:
+            dialog = WordsStampDialog(self)
+            if not dialog.exec():
                 return False
-        words = " ".join(words.split())[:60]
-        if not words:
+            stamp = dialog.stamp()
+        if not stamp.words:
             return False
         own = stamps.own_stamps(self.settings.get(stamps.OWN_SETTING))
-        if words not in own:
-            self.settings.set(stamps.OWN_SETTING, [*own, words][-stamps.MOST_OWN :])
+        if stamp not in own:
+            self._keep_own_stamps([*own, stamp][-stamps.MOST_OWN :])
         if self.pdf_view.page_count:
-            self.use_stamp(Stamp(stamps.OWN, words))
+            self.use_stamp(stamp)
         return True
 
-    def forget_stamp(self, words: str) -> None:
+    def forget_stamp(self, stamp: Stamp) -> None:
         own = stamps.own_stamps(self.settings.get(stamps.OWN_SETTING))
-        self.settings.set(stamps.OWN_SETTING, [kept for kept in own if kept != words])
+        self._keep_own_stamps([kept for kept in own if kept != stamp])
+
+    def _keep_own_stamps(self, own: list[Stamp]) -> None:
+        self.settings.set(stamps.OWN_SETTING, [stamp.to_setting() for stamp in own])
 
     # ---- stamps made of a picture (company seal, logo) and «Recibido» -----------
 
@@ -8998,9 +9057,9 @@ class MainWindow(QMainWindow):
         self.settings.set(stamps.RECEIVED_SETTING, chosen.to_setting())
         return True
 
-    def make_received(self) -> tuple[bytes, str] | None:
+    def make_received(self, give_number: bool = True) -> tuple[bytes, str] | None:
         """The picture of the next «Recibido» and its words; its number is
-        given (the next one will be one more)."""
+        given (the next one will be one more), unless it is only to see it."""
         received = self.received
         now = datetime.now()
         lines = stamps.received_lines(received, now, self.tr("RECIBIDO"))
@@ -9008,7 +9067,7 @@ class MainWindow(QMainWindow):
             png = stamps.received_picture(lines, 1 if received.heading else 0)
         except Exception:
             return None
-        if received.numbered:
+        if received.numbered and give_number:
             self.settings.set(stamps.RECEIVED_SETTING, received.given(now).to_setting())
         return png, " ".join(lines)
 
@@ -9185,6 +9244,8 @@ class MainWindow(QMainWindow):
         return menu
 
     def _form_found(self, page: DocumentPage) -> None:
+        if page.closed_by_signature:
+            return  # nothing to fill: it was told on opening it
         if page is self.current_document and page.view.markup_tool != FORM_TOOL:
             self.statusBar().showMessage(
                 self.tr(
@@ -9826,6 +9887,9 @@ class MainWindow(QMainWindow):
                 self._sign_when_saved = None
                 return False
             return True
+        chosen, self._sign_in = self._sign_in, None
+        if chosen is not None and chosen[0] is page:
+            return self._sign_at(page, self._visible(*chosen[1:]))
         if certificate_settings.visible_wanted(self.settings):
             password = view._document.password if view._document is not None else None
             fields = empty_signature_fields(page.path, password)
@@ -9836,7 +9900,7 @@ class MainWindow(QMainWindow):
                     "para firmar en él, o en otro sitio de la página (Intro: en el hueco). "
                     "Esc para cancelar."
                 )
-                view.scroll_to_page(fields[0][1])
+                view.show_box(*fields[0][1:])
             else:
                 text = self.tr(
                     "Haz clic en la página donde quieres la firma (Intro: abajo a la "
@@ -9852,11 +9916,25 @@ class MainWindow(QMainWindow):
             # Changed after «Firmar con certificado» was pressed: start again.
             self.sign_with_certificate(self._closing)
             return False
+        field = page.view.placed_field  # an empty signature field, if it was clicked
+        return self._sign_at(page, self._visible(number, field, rect))
+
+    def _visible(self, number: int, field: str, rect) -> Visible:
         png = None
         if certificate_settings.handwritten_wanted(self.settings):
             png = self.saved_signature(my_signature.SIGNATURE)
-        field = page.view.placed_field  # an empty signature field, if it was clicked
-        return self._sign_at(page, Visible(number, tuple(rect), png, field))
+        return Visible(number, tuple(rect), png, field)
+
+    def _sign_in_place(self, page: DocumentPage, number: int, name: str, rect) -> bool:
+        """«Firmar aquí»: a place ready for a signature was clicked. The place
+        is already said, so it asks for the certificate at once."""
+        if page is not self.current_document:
+            return False
+        self._sign_in = (page, number, name, rect)
+        started = self.sign_with_certificate()
+        if self._sign_when_saved is None:
+            self._sign_in = None  # done or let go: the next one starts afresh
+        return started
 
     def _cannot_sign(self, page: DocumentPage) -> bool:
         """Say so at once, before asking for anything, when the document
@@ -9910,6 +9988,8 @@ class MainWindow(QMainWindow):
         self._sign_when_saved = None
         if worked and page is self.current_document:
             QTimer.singleShot(0, lambda: self.sign_with_certificate(self._closing))
+        else:
+            self._sign_in = None
 
     def check_signatures(self) -> SignaturesDialog | None:
         """«Comprobar firmas»: who signed the document in front, and whether it holds."""
@@ -10176,7 +10256,19 @@ class MainWindow(QMainWindow):
                 )
         self.batch_summary = "\n".join(lines)  # the tests read it
         if self.show_problem_dialogs:
-            QMessageBox.information(self, self.tr("Firmar varios documentos"), self.batch_summary)
+            box = QMessageBox(self)
+            box.setIcon(QMessageBox.Icon.Information)
+            box.setWindowTitle(self.tr("Firmar varios documentos"))
+            box.setText(self.batch_summary)
+            show = None
+            if signed:
+                show = box.addButton(self.tr("Abrir la carpeta"), QMessageBox.ButtonRole.ActionRole)
+            box.setDefaultButton(
+                box.addButton(self.tr("Cerrar"), QMessageBox.ButtonRole.RejectRole)
+            )
+            box.exec()
+            if show is not None and box.clickedButton() is show:
+                show_in_folder(signed[0].target)
 
     def _sign_without_timestamp(self) -> bool:
         if self.timestamp_failed_answer is not None:
@@ -10286,7 +10378,11 @@ class MainWindow(QMainWindow):
 
     def _signed_target(self, source: Path) -> Path | None:
         """Where the signed document goes: asked, «-firmado» proposed."""
-        suggested = source if source.stem.lower().endswith("-firmado") else signed_name(source)
+        suggested = (
+            source
+            if source.stem.lower().endswith(("-firmado", signed_suffix()))
+            else signed_name(source)
+        )
         if self.sign_target_answer is not None:
             chosen = self.sign_target_answer(suggested)
         else:
@@ -10413,8 +10509,12 @@ class MainWindow(QMainWindow):
             return False
         if in_place and not self._put_signed_in_place(written, target):
             return False
+        mode = self._mode
         if self.index_of_document(target) < 0:
             self.open_document(target)
+        self.set_mode(mode)  # go on where one was, with the signature in sight
+        if visible is not None:
+            self.pdf_view.show_box(visible.page, visible.rect)
         who = getattr(getattr(signer, "signing_cert", None), "subject", None)
         name = ""
         if who is not None:
@@ -10434,8 +10534,8 @@ class MainWindow(QMainWindow):
                 message
                 + "\n\n"
                 + self.tr(
-                    "Para comprobar la firma, ábrelo con Adobe Reader o súbelo a VALIDe "
-                    "(valide.redsara.es)."
+                    "«Comprobar firmas» te dice si todo está bien. Para comprobarla también "
+                    "fuera, ábrelo con Adobe Reader o súbelo a VALIDe (valide.redsara.es)."
                 ),
             )
         return True

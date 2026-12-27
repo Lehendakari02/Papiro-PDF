@@ -254,18 +254,18 @@ def test_names_of_the_copies(tmp_path):
     plan = Plan((), (), str(tmp_path), "Carta", 0)
     assert series.file_names(table, plan) == [
         "Carta - Ana B C.pdf",
-        "Carta - fila 2.pdf",
+        "Carta - fila 3.pdf",
         "Carta - Ana B C (2).pdf",
     ]
-    (tmp_path / "Carta - fila 2.pdf").write_bytes(b"already there")
+    (tmp_path / "Carta - fila 3.pdf").write_bytes(b"already there")
     doc = pymupdf.open()
     doc.new_page().insert_text((50, 50), "{x}")
     doc.save(tmp_path / "Carta.pdf")
     source = Source(tmp_path / "Carta.pdf")
     plan = plan_for(series.look(source), table, tmp_path, stem="Carta", name_column=0)
     report = series.fill(source, table, plan)
-    assert (tmp_path / "Carta - fila 2 (2).pdf") in report.written, "nothing is written over"
-    assert (tmp_path / "Carta - fila 2.pdf").read_bytes() == b"already there"
+    assert (tmp_path / "Carta - fila 3 (2).pdf") in report.written, "nothing is written over"
+    assert (tmp_path / "Carta - fila 3.pdf").read_bytes() == b"already there"
 
 
 def test_a_hybrid_xfa_form_loses_its_old_xfa_copy(sample, tmp_path):
@@ -385,7 +385,7 @@ def test_an_excel_book_is_read_as_excel_shows_it(tmp_path):
     )
     table = series.read_table(path)
     assert table.columns == ("Nombre", "DNI", "Socio", "Importe", "IVA", "Fecha", "Fórmula")
-    assert table.rows[0][:6] == ("José Núñez", "12345678", "Sí", "1234,50", "21%", "31/12/2026")
+    assert table.rows[0][:6] == ("José Núñez", "12345678", "Sí", "1.234,50", "21%", "31/12/2026")
     assert table.rows[1][:3] == ("Ana", "1X", "No")
     assert len(table.rows) == 2, "the empty row is left out"
     assert table.name == "clientes.xlsx (Clientes)", "several sheets: it says which one"
@@ -454,3 +454,31 @@ def test_a_book_with_a_cell_typed_far_away_is_read_quickly(tmp_path):
     table = series.read_book(data, "lejos")
     assert table.columns[:2] == ("Nombre", "DNI")
     assert table.rows[0][:2] == ("Ana", "1X")
+
+
+def test_money_and_long_dates_as_excel_shows_them():
+    import datetime
+
+    euros = '#,##0.00\\ "€"'
+    assert series.cell_text(1234.5, euros) == "1.234,50 €"
+    assert series.cell_text(1000000, euros) == "1.000.000,00 €"
+    assert series.cell_text(99, "#,##0.00\\ [$€-C0A]") == "99,00 €"
+    assert series.cell_text(-1234.5, "[$$-409]#,##0.00") == "-$1.234,50"
+    assert series.cell_text(1500, "#,##0") == "1.500"
+    day = datetime.datetime(2026, 3, 1)
+    assert series.cell_text(day, 'd" de "mmmm" de "yyyy') == "1 de marzo de 2026"
+
+
+def test_the_rows_asked_for_have_the_numbers_of_excel():
+    from app.core.printing import PageRangeError
+
+    table = series.parse_table("Nombre\nAna\n\nJon\nMiren\n")
+    assert [table.number(row) for row in range(3)] == [2, 4, 5]
+    assert series.chosen_rows(table, " ") is None
+    assert series.chosen_rows(table, "3-5") == (1, 2)
+    assert series.chosen_rows(table, "2, 5") == (0, 2)
+    for wrong in ("1", "3", "9", "Ana"):  # the names of the columns, an empty row…
+        with pytest.raises(PageRangeError):
+            series.chosen_rows(table, wrong)
+    plan = Plan((), (), "", "", rows=(1,))
+    assert Plan.from_text(plan.as_text(table))[1].numbers == table.numbers

@@ -1156,6 +1156,8 @@ class ProtectDialog(QDialog):
         )
         warning.setWordWrap(True)
         self.to_restrict.toggled.connect(warning.setHidden)
+        warning.setHidden(has_password)  # taking it off, there is none to write down
+        self.change.toggled.connect(warning.setVisible)
         self.signed_note = QLabel(
             self.tr(
                 "Este documento está firmado con certificado: en la copia las firmas ya "
