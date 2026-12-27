@@ -456,7 +456,7 @@ def test_looking_does_not_keep_the_file_open(tmp_path):
     """On Windows nothing could be saved over it: what the tests there said."""
     path = tmp_path / "hoja.pdf"
     with pymupdf.open() as doc:
-        doc.new_page().insert_text((72, 72), "Hola")
+        doc.new_page().insert_text((60, 68), "Hola")
         doc.save(path)
     look = page_marks.PageLook(path, None)
     path.write_bytes(b"another file")
