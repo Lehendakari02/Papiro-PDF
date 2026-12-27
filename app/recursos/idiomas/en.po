@@ -723,6 +723,10 @@ msgid "A la derecha"
 msgstr "On the right"
 
 #: app/ui/help_topics.py
+msgid "A la derecha salen los DNI y NIE, teléfonos, correos, cuentas, tarjetas, números de la Seguridad Social y NIF de empresas del documento. Haz clic en uno para verlo en su página."
+msgstr "On the right you see the DNI and NIE numbers, phone numbers, emails, accounts, cards, Spanish Social Security numbers and company tax numbers of the document. Click one to see it on its page."
+
+#: app/ui/help_topics.py
 msgid "A la derecha ves cómo queda la primera página. Pulsa «Poner» y guarda."
 msgstr "On the right you see how the first page looks. Press “Put” and save."
 
@@ -1978,6 +1982,10 @@ msgstr "blank empty scan delete remove extra sheets"
 msgid "Blanco y negro"
 msgstr "Black and white"
 
+#: app/ui/data_panel.py
+msgid "Borra de verdad lo marcado y deja una caja negra. Deshacer lo recupera."
+msgstr "Really deletes what is ticked and leaves a black box. Undo brings it back."
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Borrador"
@@ -2108,6 +2116,7 @@ msgstr "Looking for blank pages…"
 msgid "Buscando versiones nuevas…"
 msgstr "Looking for new versions…"
 
+#: app/ui/data_panel.py
 #: app/ui/search_panel.py
 msgid "Buscando…"
 msgstr "Searching…"
@@ -2130,6 +2139,10 @@ msgstr "Check for new &versions…"
 #: app/ui/main_window.py
 msgid "Buscar cualquier función por su nombre"
 msgstr "Find any function by its name"
+
+#: app/ui/everyday.py
+msgid "buscar dni; buscar y tapar; tapar todos los dni; tapar teléfonos; tapar correos; tapar emails; tapar cuentas; tapar iban; tapar tarjetas; ocultar datos personales; tapar datos personales; borrar datos personales; quitar datos personales; encontrar datos personales; tapar un nombre en todo el documento; tapar cif; anonimizar un documento; rgpd"
+msgstr "find id numbers; find and redact; redact all id numbers; redact phone numbers; redact emails; redact email addresses; redact accounts; redact iban; redact cards; hide personal data; redact personal data; delete personal data; remove personal data; find personal data; redact a name in the whole document; redact tax numbers; anonymize a document; gdpr"
 
 #: app/ui/main_window.py
 #: app/ui/search_panel.py
@@ -2191,6 +2204,10 @@ msgstr "find search replace substitute change all name word everywhere places ed
 msgid "buscar sustituir cambiar todos nombre contrato palabra repetida"
 msgstr "find substitute change all name contract repeated word"
 
+#: app/ui/data_panel.py
+msgid "Buscar también un nombre, una dirección…"
+msgstr "Also look for a name, an address…"
+
 #: app/ui/command_palette.py
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
@@ -2210,13 +2227,11 @@ msgstr "Find a function…"
 msgid "Buscar y reemplazar"
 msgstr "Find and replace"
 
-#: app/ui/main_window.py
-msgid "Buscar y tapar"
-msgstr "Find and cover"
-
-#: app/ui/main_window.py
-msgid "Buscar y tapar en todo el documento…"
-msgstr "Find and cover in the whole document…"
+#: app/ui/data_panel.py
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Buscar y tapar datos"
+msgstr "Find and redact data"
 
 #: app/ui/command_palette.py
 msgid "Buscarlo en la ayuda"
@@ -2667,6 +2682,7 @@ msgstr "Centre"
 #: app/ui/attachments_dialog.py
 #: app/ui/compare_window.py
 #: app/ui/conversation_panel.py
+#: app/ui/data_panel.py
 #: app/ui/error_reporting.py
 #: app/ui/help_window.py
 #: app/ui/main_window.py
@@ -2705,6 +2721,10 @@ msgstr "Close the others"
 #: app/ui/main_window.py
 msgid "Cerrar pestaña (Ctrl+W)"
 msgstr "Close tab (Ctrl+W)"
+
+#: app/ui/data_panel.py
+msgid "Cerrar sin tapar nada más (Esc)"
+msgstr "Close without redacting anything else (Esc)"
 
 #: app/ui/signatures_dialog.py
 msgid "Certificado emitido por: {0}"
@@ -2908,6 +2928,10 @@ msgstr "Compress, convert or recognize the text of many files or of a whole fold
 #: app/ui/help_topics.py
 msgid "Comprobar firmas"
 msgstr "Check signatures"
+
+#: app/ui/help_topics.py
+msgid "Comprueba la letra de los DNI y los números de control de las cuentas y las tarjetas. Lo que se parece pero no cuadra sale en «Por comprobar», sin marcar: puede ser una errata o un número cualquiera."
+msgstr "It checks the letter of the DNI numbers and the check digits of accounts and cards. What looks like one but does not match appears in “To check”, not ticked: it may be a typo or just another number."
 
 #: app/ui/field_dialog.py
 msgid "Con &borde"
@@ -3320,6 +3344,10 @@ msgstr "Email used to send documents"
 msgid "Correo electrónico"
 msgstr "Email"
 
+#: app/ui/data_panel.py
+msgid "Correos electrónicos"
+msgstr "Email addresses"
+
 #: app/ui/help_topics.py
 msgid "Corrige una nota, un dibujo o un subrayado sin hacerlo otra vez."
 msgstr "Correct a note, a drawing or an underline without doing it again."
@@ -3445,6 +3473,10 @@ msgstr "When it goes over that, the oldest ones are deleted the next time you sa
 msgid "Cuenta todo lo escrito, también cabeceras, pies y números de página."
 msgstr "It counts everything written, headers, footers and page numbers too."
 
+#: app/ui/data_panel.py
+msgid "Cuentas bancarias"
+msgstr "Bank accounts"
+
 #: app/ui/main_window.py
 msgid "Cuidado: es el último intento. Si el PIN no es correcto, la tarjeta se bloquea."
 msgstr "Careful: this is the last try. If the PIN is wrong, the card locks itself."
@@ -3568,6 +3600,10 @@ msgstr "turn over flip sideways"
 #: app/ui/prepare_dialog.py
 msgid "datos de otros programas"
 msgstr "data from other programs"
+
+#: app/ui/data_panel.py
+msgid "Datos encontrados"
+msgstr "Data found"
 
 #: app/ui/help_topics.py
 msgid "Datos ocultos son lo que el PDF guarda sin que se vea: quién lo hizo, con qué programa, fechas y versiones anteriores del archivo guardadas dentro. Los adjuntos (como el XML de una factura electrónica) se quedan, salvo que pidas quitarlos."
@@ -4000,6 +4036,14 @@ msgstr "ID of the representative"
 #: app/ui/help_topics.py
 msgid "dni nie dirección teléfono correo nombre empresa cif nif razón social iban cuenta domicilio fiscal representante perfil"
 msgstr "id dni nie address phone email name company tax id cif nif company name iban account registered address representative profile"
+
+#: app/ui/help_topics.py
+msgid "dni nif nie cif iban teléfono correo email cuenta tarjeta seguridad social datos personales anonimizar rgpd protección ocultar censurar"
+msgstr "dni nif nie cif iban id phone email account card social security personal data anonymize gdpr privacy protection hide censor redact"
+
+#: app/ui/data_panel.py
+msgid "DNI y NIE"
+msgstr "DNI and NIE"
 
 #: app/ui/help_topics.py
 msgid "Doble clic abre un documento."
@@ -4563,6 +4607,10 @@ msgstr "The text on this page is turned: select the words you want to change and
 msgid "El texto elegido ya no está ahí: vuelve a seleccionarlo."
 msgstr "The chosen text is no longer there: select it again."
 
+#: app/ui/data_panel.py
+msgid "El texto escrito arriba"
+msgstr "The text typed above"
+
 #: app/core/replace_text.py
 msgid "El texto nuevo no cabe ahí."
 msgstr "The new text does not fit there."
@@ -5063,6 +5111,10 @@ msgid "En las miniaturas también está con el clic derecho. Deshacer quita la c
 msgstr "In the thumbnails it is also on the right-click. Undo removes the copy."
 
 #: app/ui/help_topics.py
+msgid "En las páginas escaneadas hay que reconocer antes el texto."
+msgstr "On scanned pages, the text has to be recognized first."
+
+#: app/ui/help_topics.py
 msgid "En Linux, el DNIe y otras tarjetas se leen con OpenSC (el paquete «opensc»): mete la tarjeta y pulsa «Actualizar» en la ventana del certificado. Si tu certificado está en Firefox o en Chrome, expórtalo desde allí como copia de seguridad (.p12)."
 msgstr "On Linux, the DNIe and other cards are read with OpenSC (the “opensc” package): put the card in and press “Update” in the certificate window. If your certificate is in Firefox or Chrome, export it from there as a backup (.p12)."
 
@@ -5199,6 +5251,10 @@ msgid "En «Leer», abre la flecha de «Modo lectura» y elige «Ver solo el tex
 msgstr "In “Read”, open the arrow of “Reading mode” and choose “See only the text”: the document appears with large letters and in a single column."
 
 #: app/ui/help_topics.py
+msgid "En «Organizar», en la flecha de «Tapar datos», elige «Buscar y tapar datos» (también está en el menú Editar)."
+msgstr "In “Organize”, in the arrow of “Redact”, choose “Find and redact data” (it is also in the Edit menu)."
+
+#: app/ui/help_topics.py
 msgid "En «Organizar», pulsa «Números y marca de agua»."
 msgstr "In “Organize”, press “Numbers and watermark”."
 
@@ -5237,6 +5293,19 @@ msgstr "Above “RECEIVED”:"
 #: app/ui/help_topics.py
 msgid "Encima sale una barra pequeña: letra más grande o más pequeña (A+, A−), negrita (N), cursiva (I), resaltar (ab), subrayar (S), tachar (T) y colores."
 msgstr "A small bar appears above it: bigger or smaller letters (A+, A−), bold (N), italics (I), highlight (ab), underline (S), strikethrough (T) and colours."
+
+#: app/ui/data_panel.py
+msgid "Encontrados: {0}"
+msgstr "Found: {0}"
+
+#: app/ui/data_panel.py
+msgid "Encontrados: {0}. Marcados: {1}."
+msgstr "Found: {0}. Ticked: {1}."
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Encontrar los DNI, teléfonos, correos, cuentas y tarjetas del documento, revisarlos y taparlos"
+msgstr "Find the DNI numbers, phone numbers, emails, accounts and cards of the document, look them over and redact them"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -5520,10 +5589,6 @@ msgstr "Type what you want to do and it takes you to the function, wherever it i
 #: app/ui/command_palette.py
 msgid "Escribe lo que quieres hacer: firmar, unir, rotar…"
 msgstr "Type what you want to do: sign, join, rotate…"
-
-#: app/ui/main_window.py
-msgid "Escribe lo que quieres tapar en todo el documento (por ejemplo, tu DNI o tu número de cuenta):"
-msgstr "Type what you want to cover in the whole document (for example, your ID or your account number):"
 
 #: app/ui/print_dialog.py
 msgid "Escribe qué páginas quieres, por ejemplo: 1-5, 8, 12-"
@@ -6853,6 +6918,10 @@ msgstr "You have reached the end of the document."
 msgid "hasta la"
 msgstr "to the"
 
+#: app/ui/data_panel.py
+msgid "Hay 1 página escaneada: lo que pone en ella no se puede buscar todavía."
+msgstr "There is 1 scanned page: what it says cannot be searched yet."
+
 #: app/ui/organize_dialogs.py
 msgid "Hay documentos con cambios sin guardar: guárdalos antes si los quieres."
 msgstr "There are documents with unsaved changes: save them first if you want them."
@@ -6869,6 +6938,10 @@ msgstr "Some documents have unsaved changes: what is saved is used."
 msgid "Hay formularios XFA que también traen campos normales. Esos se pueden rellenar aquí, pero en Adobe Reader, y para quien lo reciba, pueden salir vacíos. Si lo vas a enviar a la administración o a un banco, rellénalo en Adobe Reader."
 msgstr "Some XFA forms also have normal fields. Those can be filled in here, but in Adobe Reader, and for whoever receives it, they may come out empty. If you are going to send it to the administration or a bank, fill it in in Adobe Reader."
 
+#: app/ui/data_panel.py
+msgid "Hay más: tapa estos y saldrán los demás."
+msgstr "There are more: redact these and the others will appear."
+
 #: app/ui/word_count_dialog.py
 msgid "Hay páginas escaneadas sin texto, y esas no se cuentan ({0}). Usa antes «Reconocer texto»."
 msgstr "There are scanned pages without text, and those are not counted ({0}). Use “Recognize text” first."
@@ -6880,6 +6953,10 @@ msgstr "There is a new version of Papiro PDF: {0}."
 #: app/ui/main_window.py
 msgid "Hay {0} en blanco: {1}.\n\n¿Las quito? Deshacer (Ctrl+Z) las devuelve."
 msgstr "There are {0} blank: {1}.\n\nShall I remove them? Undo (Ctrl+Z) brings them back."
+
+#: app/ui/data_panel.py
+msgid "Hay {0} páginas escaneadas: lo que pone en ellas no se puede buscar todavía."
+msgstr "There are {0} scanned pages: what they say cannot be searched yet."
 
 #: app/ui/main_window.py
 msgid "Haz clic donde quieras escribir (Esc: dejarlo)."
@@ -7468,8 +7545,8 @@ msgid "La flecha ofrece otras direcciones y «todas las páginas»."
 msgstr "The arrow offers other directions and “all pages”."
 
 #: app/ui/help_topics.py
-msgid "La flecha ofrece tapar el texto seleccionado o «Buscar y tapar en todo el documento…» (un DNI, una cuenta)."
-msgstr "The arrow offers to cover the selected text or “Find and cover in the whole document…” (an ID, an account)."
+msgid "La flecha ofrece tapar el texto seleccionado o «Buscar y tapar datos», que encuentra solo los DNI, teléfonos, cuentas y demás."
+msgstr "The arrow offers to redact the selected text or “Find and redact data”, which finds the DNI numbers, phone numbers, accounts and the rest by itself."
 
 #: app/ui/help_topics.py
 msgid "La forma recién hecha queda elegida: puedes ajustarla con sus tiradores sin soltar la herramienta."
@@ -7813,6 +7890,10 @@ msgstr "Screen reader (Orca)"
 msgid "Lector de pantalla (VoiceOver)"
 msgstr "Screen reader (VoiceOver)"
 
+#: app/ui/data_panel.py
+msgid "Lee el texto de las páginas escaneadas, para poder buscar en ellas"
+msgstr "Reads the text of the scanned pages, to be able to search them"
+
 #: app/ui/help_topics.py
 msgid "Lee español, inglés, catalán, euskera y gallego: cada página en su idioma."
 msgstr "It reads Spanish, English, Catalan, Basque and Galician: each page in its own language."
@@ -8087,6 +8168,10 @@ msgstr "What the form keeps when it is ticked (only letters and numbers)"
 msgid "Lo que es cada archivo se mira por dentro, no por el nombre: un Word que alguien ha llamado «.pdf» se abre igual."
 msgstr "What each file is, is checked inside, not by its name: a Word file someone has called “.pdf” opens all the same."
 
+#: app/ui/data_panel.py
+msgid "Lo que escribas aquí se busca en todo el documento y se puede tapar"
+msgstr "What you type here is looked for in the whole document and can be redacted"
+
 #: app/ui/help_topics.py
 msgid "Lo que estaba encima de la imagen sigue encima, y el texto no se toca."
 msgstr "What was over the image is still over it, and the text is not touched."
@@ -8227,6 +8312,10 @@ msgstr "Amounts, percentages and dates come out as Excel numbers and dates, read
 #: app/ui/crop_dialog.py
 msgid "Los márgenes &blancos (hasta lo impreso)"
 msgstr "The &white margins (up to what is printed)"
+
+#: app/ui/help_topics.py
+msgid "Los nombres y las direcciones no se encuentran solos: repasa el documento antes de enviarlo."
+msgstr "Names and addresses are not found by themselves: look the document over before sending it."
 
 #: app/ui/help_topics.py
 msgid "Los números 1 a 9 cogen las favoritas en su orden."
@@ -8755,6 +8844,10 @@ msgstr "Entry no.: {0}"
 msgid "Nada se ha cambiado desde que se firmó."
 msgstr "Nothing has been changed since it was signed."
 
+#: app/ui/help_topics.py
+msgid "Nada se tapa hasta que lo pides, y Deshacer lo recupera mientras el documento esté abierto."
+msgstr "Nothing is redacted until you ask for it, and Undo brings it back while the document is open."
+
 #: app/ui/color_menu.py
 #: app/ui/shape_tool.py
 msgid "Naranja"
@@ -8778,6 +8871,10 @@ msgstr "Bold (Ctrl+B)"
 #: app/ui/text_editor.py
 msgid "Negro"
 msgstr "Black"
+
+#: app/ui/data_panel.py
+msgid "NIF de empresas (CIF)"
+msgstr "Company tax numbers (CIF)"
 
 #: app/ui/scan_dialog.py
 msgid "Ningún escáner"
@@ -9054,6 +9151,10 @@ msgstr "It has not been found in any document."
 #: app/ui/many_files_dialog.py
 msgid "no se ha encontrado ninguna tabla."
 msgstr "no table was found."
+
+#: app/ui/data_panel.py
+msgid "No se ha encontrado ningún dato de estos."
+msgstr "No data of these kinds was found."
 
 #: app/ui/main_window.py
 msgid "No se ha encontrado «{0}»: ve tú al sitio."
@@ -9752,6 +9853,10 @@ msgstr "another program has changed the file"
 msgid "Otro programa tiene abierto «{0}» (o se está sincronizando con la nube). Ciérralo en el otro programa y vuelve a guardar."
 msgstr "Another program has “{0}” open (or it is syncing with the cloud). Close it in the other program and save again."
 
+#: app/ui/data_panel.py
+msgid "Otro texto que tapar"
+msgstr "Other text to redact"
+
 #: app/ui/help_window.py
 msgid "Otro truco"
 msgstr "Another tip"
@@ -9964,6 +10069,10 @@ msgid "Para quitarla, pulsa Supr. Para poner otra en su lugar, clic derecho y «
 msgstr "To remove it, press Delete. To put another one in its place, right-click and “Replace the image…”: the new one goes straight and the same size, without being distorted."
 
 #: app/ui/help_topics.py
+msgid "Para tapar también un nombre o una dirección, escríbelo en la casilla de arriba."
+msgstr "To redact a name or an address too, type it in the box at the top."
+
+#: app/ui/help_topics.py
 msgid "Para tapar un dato y que nadie pueda leerlo, usa «Tapar datos»."
 msgstr "To cover something so that nobody can read it, use “Redact”."
 
@@ -10063,6 +10172,30 @@ msgstr "Stop (Space)"
 #: app/ui/main_window.py
 msgid "Parar un momento la lectura en voz alta, o seguir desde donde iba"
 msgstr "Stop reading aloud for a moment, or go on from where it was"
+
+#: app/ui/data_panel.py
+msgid "Parece de la Seguridad Social, pero sus números no cuadran"
+msgstr "Looks like a Social Security number, but its digits do not match"
+
+#: app/ui/data_panel.py
+msgid "Parece el NIF de una empresa, pero no cuadra"
+msgstr "Looks like a company tax number, but it does not match"
+
+#: app/ui/data_panel.py
+msgid "Parece un DNI sin la letra"
+msgstr "Looks like a DNI without its letter"
+
+#: app/ui/data_panel.py
+msgid "Parece un DNI, pero la letra no cuadra"
+msgstr "Looks like a DNI, but the letter does not match"
+
+#: app/ui/data_panel.py
+msgid "Parece una cuenta, pero sus números no cuadran"
+msgstr "Looks like an account, but its digits do not match"
+
+#: app/ui/data_panel.py
+msgid "Parece una tarjeta, pero sus números no cuadran"
+msgstr "Looks like a card, but its digits do not match"
 
 #: app/ui/organize_dialogs.py
 msgid "Partir"
@@ -10216,6 +10349,11 @@ msgstr "profile company add remove"
 #: app/ui/my_data_dialog.py
 msgid "Perfiles"
 msgstr "Profiles"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "personales nif nie cif iban seguridad social email ocultar censurar anonimizar protección"
+msgstr "personal id nif nie cif iban social security email hide censor anonymize protection privacy"
 
 #: app/ui/main_window.py
 msgid "Pestaña &siguiente"
@@ -10417,6 +10555,10 @@ msgstr "Put “Received” with the date, the time and the entry number"
 #: app/ui/color_menu.py
 msgid "Ponerle nombre a este color…"
 msgstr "Give this colour a name…"
+
+#: app/ui/data_panel.py
+msgid "Por comprobar"
+msgstr "To check"
 
 #: app/ui/organize_dialogs.py
 msgid "por ejemplo 1-3, 7"
@@ -10643,6 +10785,10 @@ msgstr "Try another name or another folder. ({0})"
 msgid "Puede que se haya movido o cambiado de nombre, o que este documento se haya compartido sin él. Lo subrayado y las notas se siguen viendo."
 msgstr "It may have been moved or renamed, or this document may have been shared without it. The underlines and notes can still be seen."
 
+#: app/ui/data_panel.py
+msgid "Puede ser un teléfono partido en dos líneas"
+msgstr "May be a phone number split across two lines"
+
 #: app/ui/help_topics.py
 msgid "Puedes añadir margen a las páginas para escribir tus apuntes."
 msgstr "You can add a margin to the pages to write your notes."
@@ -10690,10 +10836,6 @@ msgstr "You can go up or down yourself with the mouse wheel: it goes on from whe
 #: app/ui/help_topics.py
 msgid "Puedes subrayar o tomar notas mientras escuchas, y mirar otro documento sin que pare."
 msgstr "You can highlight or take notes while you listen, and look at another document without it stopping."
-
-#: app/ui/help_topics.py
-msgid "Puedes tapar un DNI de verdad antes de enviar un documento."
-msgstr "You can really cover an ID number before sending a document."
 
 #: app/ui/help_topics.py
 msgid "Puedes unir varios PDF en uno, o dividir uno en partes."
@@ -10984,6 +11126,10 @@ msgid "Pulsa «Tapar datos» y arrastra un recuadro sobre lo que quieres borrar.
 msgstr "Press “Redact” and drag a box over what you want to delete."
 
 #: app/ui/help_topics.py
+msgid "Pulsa «Tapar lo marcado» y guarda."
+msgstr "Press “Redact what is ticked” and save."
+
+#: app/ui/help_topics.py
 msgid "Pulsa «Terminar» y guarda: cualquiera puede rellenarlo en Adobe Reader, Edge, el navegador o este programa."
 msgstr "Press “Done” and save: anyone can fill it in in Adobe Reader, Edge, the browser or this program."
 
@@ -11025,6 +11171,7 @@ msgid "Pág. {0}"
 msgstr "P. {0}"
 
 #: app/ui/annotation_panel.py
+#: app/ui/data_panel.py
 msgid "Pág. {0} · {1}"
 msgstr "P. {0} · {1}"
 
@@ -11262,6 +11409,14 @@ msgstr "It removes whole what it touches (a stroke, a shape, an underline, a not
 #: app/ui/xfa_banner.py
 msgid "Quita este aviso"
 msgstr "Remove this notice"
+
+#: app/ui/data_panel.py
+msgid "Quita la marca de lo que no quieras tapar. Haz clic en uno para verlo."
+msgstr "Untick what you do not want to redact. Click one to see it."
+
+#: app/ui/help_topics.py
+msgid "Quita la marca de lo que no quieras tapar: uno, un tipo entero o todos los sitios donde sale el mismo dato."
+msgstr "Untick what you do not want to redact: one, a whole kind or all the places where the same data appears."
 
 #: app/ui/page_marks_dialog.py
 msgid "Quita los números, el encabezado, el pie y la marca de agua puestos con este programa."
@@ -11557,6 +11712,7 @@ msgstr "Recognize the text of scans"
 msgid "Reconocer las páginas escaneadas sin texto"
 msgstr "Recognize scanned pages without text"
 
+#: app/ui/data_panel.py
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/ocr_banner.py
@@ -12245,6 +12401,10 @@ msgstr "It is moved and resized like any drawing."
 msgid "Se mueve y se cambia de tamaño como tu firma. «Tamaño» elige lo grande que sale."
 msgstr "It is moved and resized like your signature. “Size” chooses how big it comes out."
 
+#: app/ui/data_panel.py
+msgid "Se parecen a un dato, pero no pasan la comprobación. Míralos."
+msgstr "They look like personal data, but do not pass the check. Look at them."
+
 #: app/ui/many_files_dialog.py
 msgid "Se paró antes de terminar; los demás no se han hecho."
 msgstr "It was stopped before the end; the others have not been done."
@@ -12321,6 +12481,10 @@ msgstr "Go on reading from where it was"
 #: app/ui/properties_dialog.py
 msgid "Seguridad"
 msgstr "Security"
+
+#: app/ui/data_panel.py
+msgid "Seguridad Social"
+msgstr "Social Security"
 
 #: app/ui/help_topics.py
 msgid "Según el certificado, Windows pide el PIN una vez o en cada firma."
@@ -13200,6 +13364,18 @@ msgstr "It also goes back after going to a section, a page, a bookmark or a sear
 msgid "tampón cuño logo membrete"
 msgstr "rubber stamp seal logo letterhead"
 
+#: app/ui/data_panel.py
+msgid "Tapado 1 sitio. Guarda para que quede borrado en el archivo."
+msgstr "1 place redacted. Save so that it is deleted in the file."
+
+#: app/ui/data_panel.py
+msgid "Tapados {0} sitios. Guarda para que queden borrados en el archivo."
+msgstr "{0} places redacted. Save so that they are deleted in the file."
+
+#: app/ui/data_panel.py
+msgid "Tapando…"
+msgstr "Redacting…"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/main_window.py
@@ -13214,6 +13390,14 @@ msgstr "hide id number; black out; black out text; cross out data; delete data; 
 msgid "Tapar el texto seleccionado"
 msgstr "Cover the selected text"
 
+#: app/ui/data_panel.py
+msgid "Tapar lo marcado"
+msgstr "Redact what is ticked"
+
+#: app/ui/data_panel.py
+msgid "Tapar lo marcado ({0})"
+msgstr "Redact what is ticked ({0})"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Tapar lo resaltado y subrayado para intentar recordarlo; un clic lo destapa"
@@ -13222,6 +13406,10 @@ msgstr "Cover what is highlighted and underlined to try to remember it; one clic
 #: app/ui/main_window.py
 msgid "Tapar una zona (arrastrando)"
 msgstr "Cover an area (dragging)"
+
+#: app/ui/data_panel.py
+msgid "Tarjetas"
+msgstr "Cards"
 
 #: app/ui/help_topics.py
 msgid "Te dice cuánto ocupaba y cuánto ocupa ahora. Si apenas reduce, no crea la copia y te lo dice."
@@ -13282,6 +13470,10 @@ msgstr "Keys of each function"
 #: app/ui/my_data_dialog.py
 msgid "Teléfono"
 msgstr "Phone"
+
+#: app/ui/data_panel.py
+msgid "Teléfonos"
+msgstr "Phone numbers"
 
 #: app/ui/settings_dialog.py
 msgid "Tema"
@@ -14741,6 +14933,10 @@ msgstr "{0} places changed."
 msgid "{0} sitios no tienen una columna con su nombre: elígela tú. Los que dejes así no se tocan."
 msgstr "{0} places have no column with their name: choose it yourself. Those you leave like that are not touched."
 
+#: app/ui/data_panel.py
+msgid "{0} sitios · pág. {1}"
+msgstr "{0} places · p. {1}"
+
 #: app/ui/settings_dialog.py
 msgid "{0} versiones"
 msgstr "{0} versions"
@@ -14808,6 +15004,10 @@ msgstr "“Search in all the documents” searches all of them at once, with the
 #: app/ui/help_topics.py
 msgid "«Buscar y reemplazar» cambia una palabra en todo el documento de una vez."
 msgstr "“Find and replace” changes a word in the whole document in one go."
+
+#: app/ui/help_topics.py
+msgid "«Buscar y tapar datos» encuentra solo los DNI, teléfonos y cuentas de un documento, para taparlos de verdad antes de enviarlo."
+msgstr "“Find and redact data” finds the DNI numbers, phone numbers and accounts of a document by itself, to really redact them before sending it."
 
 #: app/ui/search_panel.py
 msgid "«casa» no encuentra «casas»"
@@ -15084,10 +15284,6 @@ msgstr "“{0}” is still as it was. Another program may have it open."
 #: app/ui/main_window.py
 msgid "«{0}» sigue como estaba: otro programa lo tiene abierto. Ciérralo y vuelve a firmar, o firma una copia con otro nombre."
 msgstr "“{0}” is still as it was: another program has it open. Close it and sign again, or sign a copy with another name."
-
-#: app/ui/main_window.py
-msgid "«{0}» tapado en todo el documento. Deshacer (Ctrl+Z) lo recupera."
-msgstr "“{0}” covered in the whole document. Undo (Ctrl+Z) brings it back."
 
 #: app/ui/main_window.py
 msgid "«{0}» tiene cambios sin guardar. Para que entren en la firma, primero se guardan."
