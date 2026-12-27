@@ -272,5 +272,6 @@ def _copy(passage: Passage, start: int = 0, stop: int | None = None) -> Passage:
         passage.letters[start:stop],
         passage.size,
         passage.lines,
+        passage.bold,
         passage.heading,
     )

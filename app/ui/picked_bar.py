@@ -2,11 +2,12 @@
 
 It shows what can be done with a mark, a drawing, a shape, a note or a text
 once a click has picked it, without looking for it in a menu: another colour
-with one click, any colour with "Más colores…", and taking it away (Supr
-does the same).
+with one click, any colour with "Más…", its thickness, its letter… with
+"Aspecto", what is written in it (or about it), and taking it away (Supr does
+the same).
 """
 
-from PySide6.QtCore import QSize, Qt, Signal
+from PySide6.QtCore import QPoint, QSize, Qt, Signal
 from PySide6.QtWidgets import QColorDialog, QFrame, QHBoxLayout, QPushButton, QWidget
 
 from app.core.commands import Color
@@ -21,6 +22,8 @@ class PickedBar(QFrame):
 
     color_chosen = Signal(object)
     remove_wanted = Signal()
+    look_wanted = Signal(QPoint)  # where its menu goes, on the screen
+    words_wanted = Signal()
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -49,6 +52,11 @@ class PickedBar(QFrame):
         self.more_button.clicked.connect(self.pick_other)
         row.addSpacing(4)
         row.addWidget(self.more_button)
+        self.look_button = self._button(self.tr("Aspecto") + " ▾", self._ask_look)
+        self.look_button.setToolTip(self.tr("Grosor, opacidad, tipo de letra…"))
+        row.addWidget(self.look_button)
+        self.words_button = self._button("", self.words_wanted.emit)
+        row.addWidget(self.words_button)
         row.addSpacing(6)
         self.remove_button = QPushButton(self.tr("Borrar"))
         self.remove_button.setToolTip(self.tr("Quitarlo de la página (Supr)"))
@@ -57,14 +65,36 @@ class PickedBar(QFrame):
         row.addWidget(self.remove_button)
         self.hide()
 
-    def show_for(self, color: Color | None, recolorable: bool) -> None:
-        """Get ready for what was picked: its colour, and whether it can change."""
+    def _button(self, text: str, action) -> QPushButton:
+        button = QPushButton(text)
+        button.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        button.clicked.connect(lambda _checked=False: action())
+        return button
+
+    def _ask_look(self) -> None:
+        corner = self.look_button.rect().bottomLeft()
+        self.look_wanted.emit(self.look_button.mapToGlobal(corner))
+
+    def show_for(
+        self,
+        color: Color | None,
+        recolorable: bool,
+        look: bool = False,
+        words: tuple[str, str] = ("", ""),
+    ) -> None:
+        """Get ready for what was picked: its colour and whether it can change,
+        whether something else of its look can, and what the button of its
+        words says (its name and its hint; empty: it has none)."""
         if color is not None:
             self._color = tuple(color)
         for swatch in self.swatches:
             swatch.setVisible(recolorable)
             swatch.setChecked(recolorable and same_color(swatch.color, self._color))
         self.more_button.setVisible(recolorable)
+        self.look_button.setVisible(look)
+        self.words_button.setVisible(bool(words[0]))
+        self.words_button.setText(words[0])
+        self.words_button.setToolTip(words[1])
         self.adjustSize()
 
     def _pick(self, color: Color) -> None:

@@ -417,7 +417,13 @@ def test_the_right_button_offers_what_can_be_done(window, with_box, wait_until):
     view, _ = with_box
     menu = view.context_menu(place(view, 0, 100, 130))
     names = [action.text() for action in menu.actions() if action.text()]
-    assert names[:3] == ["Copiar la anotación", "Duplicar", "Borrar la forma"]
+    assert names[:5] == [
+        "Escribir un comentario…",
+        "Copiar la anotación",
+        "Duplicar",
+        "Aspecto",
+        "Borrar la forma",
+    ]
     assert "Pegar aquí" not in names
     assert view.picked_item() is not None
     next(a for a in menu.actions() if a.text() == "Copiar la anotación").trigger()
@@ -515,3 +521,66 @@ def test_the_bar_goes_away_while_a_drawing_is_dragged(window, with_box, wait_unt
     assert not view.picked_bar.isVisible()
     QTest.mouseRelease(view.viewport(), LEFT, NO_KEYS, spots[-1])
     assert view.picked_bar.isVisible()
+
+
+# ---- its look and a comment about it (V.18) ----------------------------------------
+
+
+def entry(menu, *names):
+    """The entry of a menu, going down its submenus by their names."""
+    for name in names:
+        (action,) = [action for action in menu.actions() if action.text() == name]
+        menu = action.menu() or action
+    return action
+
+
+def test_the_look_of_a_shape_already_put_is_changed(window, with_box, wait_until):
+    view, _ = with_box
+    click(view, 0, 100, 130)
+    assert view.picked_bar.look_button.isVisible()
+    entry(view.look_menu(view), "Grosor", "Grueso").trigger()
+    settle(view, wait_until)
+    entry(view.look_menu(view), "Línea discontinua").trigger()
+    settle(view, wait_until)
+    menu = view.context_menu(place(view, 0, 100, 130))
+    assert entry(menu, "Aspecto", "Grosor", "Grueso").isChecked()
+    entry(menu, "Aspecto", "Relleno claro").trigger()
+    settle(view, wait_until)
+    (box,) = view.drawings_of(0)
+    assert (box.width, box.dashed, box.fill) == (4.0, True, True)
+    assert view.picked_item() is not None, "still picked"
+    entry(view.look_menu(view), "Hacer así los siguientes").trigger()
+    styles = window.marker_styles
+    assert (styles.width_of("shapes"), styles.shape_dashed, styles.shape_fill) == (4.0, True, True)
+    assert view.markup_tool != "shapes", "it only remembers: nothing is taken in the hand"
+
+
+def test_a_comment_is_written_on_a_mark_and_opened_from_its_balloon(
+    window, opened, wait_until, capsys
+):
+    view, _ = opened()
+    wait_until(lambda: 0 in view._texts)
+    view.select((0, 0), (0, 12))
+    view.mark_selection(HIGHLIGHT)
+    settle(view, wait_until)
+    (mark,) = view.drawings_of(0)
+    x0, y0, x1, y1 = mark.rects[0]
+    click(view, 0, (x0 + x1) / 2, (y0 + y1) / 2)
+    assert view.picked_bar.words_button.text() == "Comentario"
+    view.picked_bar.words_button.click()
+    view.note_panel.edit.setPlainText("Preguntar el lunes")
+    view.note_panel.save()
+    settle(view, wait_until)
+    (mark,) = view.drawings_of(0)
+    assert mark.comment == "Preguntar el lunes"
+    view.viewport().grab()
+    assert "Traceback" not in capsys.readouterr().err
+    ((_item, balloon),) = view._comment_signs(0)
+    QTest.mouseClick(view.viewport(), LEFT, NO_KEYS, balloon.center().toPoint())
+    assert view.note_panel.edit.toPlainText() == "Preguntar el lunes"
+    view.note_panel.remove()
+    settle(view, wait_until)
+    assert view.drawings_of(0)[0].comment == "" and not view._comment_signs(0)
+    window.undo()
+    settle(view, wait_until)
+    assert view.drawings_of(0)[0].comment == "Preguntar el lunes"

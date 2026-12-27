@@ -465,6 +465,7 @@ def main(argv: list[str] | None = None) -> int:
     window = MainWindow(settings)
     window.interface_size = interface_size
     window.reporter.install(window)
+    window.fit_the_first_time()
     window.show()
 
     if autoclose:

@@ -165,7 +165,7 @@ def test_the_menus_live_behind_the_menu_button(window):
     assert not window.menuBar().isVisible()
     assert window.menu_button.isVisible()
     names = [action.text().replace("&", "") for action in window.main_menu.actions()]
-    assert names == ["Archivo", "Editar", "Ver", "Ayuda"]
+    assert names == ["Archivo", "Editar", "Ver", "Herramientas", "Ayuda"]
     assert all(action.menu() is not None for action in window.main_menu.actions())
     assert window.menu_button.accessibleName() and window.menu_button.toolTip()
 
@@ -332,3 +332,34 @@ def test_a_tool_reached_with_the_keyboard_comes_into_view(window, qt_app):
 
     strip.eventFilter(last, QFocusEvent(QEvent.Type.FocusIn))
     assert strip.bar.value() > 0
+
+
+def test_the_first_time_on_a_laptop_the_window_fills_the_screen(window, settings, monkeypatch):
+    """Audit V.18: 1240 × 800 on a screen of 1366 × 768 left the zoom and the
+    page number below the edge of the screen."""
+    from PySide6.QtCore import QRect
+    from PySide6.QtGui import QScreen
+
+    from app.ui.main_window import WINDOW_SETTING
+
+    monkeypatch.setattr(QScreen, "availableGeometry", lambda _screen: QRect(0, 0, 1920, 1040))
+    window.fit_the_first_time()
+    assert not window.isMaximized()
+    monkeypatch.setattr(QScreen, "availableGeometry", lambda _screen: QRect(0, 0, 1366, 728))
+    settings.set(WINDOW_SETTING, "where it was left")
+    window.fit_the_first_time()
+    assert not window.isMaximized()
+    settings.set(WINDOW_SETTING, "")
+    window.fit_the_first_time()
+    assert window.isMaximized()
+
+
+def test_the_window_fits_on_a_small_laptop(window, sample):
+    """Audit V.18: the least height of the window was over 800, more with the
+    panels open: at 1366 × 768 the bar with the page and the zoom was never seen."""
+    assert window.minimumSizeHint().height() <= 640
+    window.open_document(sample("boe.pdf"))
+    window.toggle_side_panel()
+    window.show_search()
+    window.read_aloud_bar.show()
+    assert window.minimumSizeHint().height() <= 700

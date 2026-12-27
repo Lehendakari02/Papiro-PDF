@@ -131,6 +131,17 @@ def test_titles_are_known_by_their_size(doc):
     assert [passage.heading for passage in found] == [1, 2, 0]
 
 
+def test_titles_in_bold_are_known_too(sample):
+    """Audit V.18: in «Ver solo el texto» the articles of a law looked like the rest."""
+    with pymupdf.open(sample("boe.pdf")) as boe:
+        found = reading_order.passages(read_page_text(boe[13]), 13, boe[13].rect.height)
+    reading_order.mark_headings(found)
+    titles = [passage.text for passage in found if passage.heading]
+    assert {"Artículo 66.", "De las Cortes Generales", "De las Cámaras"} <= set(titles)
+    assert all(len(title) < 80 for title in titles)
+    assert next(p for p in found if p.text.startswith("1. Las Cortes")).heading == 0
+
+
 def test_the_sample_documents(sample):
     with pymupdf.open(sample("boe.pdf")) as boe:
         pages = {number: read_page_text(boe[number]) for number in range(18, 23)}

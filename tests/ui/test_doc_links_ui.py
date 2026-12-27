@@ -74,7 +74,7 @@ def test_the_menu_of_the_right_button_offers_it(window, folders, wait_until):
     view = window.pdf_view
     wait_until(lambda: 0 in view._texts)
     names = {action.text(): action for action in view.context_menu(view.rect().center()).actions()}
-    assert not names["Enlazar a…"].isEnabled()
+    assert "Enlazar a…" not in names, "with nothing selected there is nothing to link"
     view.select((0, 0), (0, 12))
     names = {action.text(): action for action in view.context_menu(view.rect().center()).actions()}
     assert names["Enlazar a…"].isEnabled()

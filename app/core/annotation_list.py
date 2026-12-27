@@ -118,6 +118,8 @@ def page_entries(doc, page_number: int, longest: int | None = LONGEST_TEXT) -> l
             said = drawn.thread[0].text
             text = f"{text} ↳ {said}" if text and said else text or said
             text += as_text(drawn.thread)
+        elif drawn.comment:
+            text = f"{text} ↳ {drawn.comment}" if text else drawn.comment
         entries.append(
             Entry(
                 page_number,

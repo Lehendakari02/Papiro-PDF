@@ -19,6 +19,7 @@ from app.core.commands import AddMarkup, Command, new_name
 from app.core.drawing import (
     BRACE,
     DISTANCE,
+    FILLABLE,
     LINE_SHAPES,
     MIN_SHAPE,
     AddInk,
@@ -251,6 +252,50 @@ def recolored(order: Command, color) -> Replace | None:
     if isinstance(order, AddTextBox) and order.tip is not None:
         return Replace(order, replace(order, line_color=color))
     return Replace(order, replace(order, color=color))
+
+
+def with_comment(order: Command, comment: str) -> Replace | None:
+    """The order that writes something about a mark or a drawing (or, with "",
+    takes it away). None if it says that already."""
+    comment = comment.strip()
+    if not hasattr(order, "comment") or order.comment == comment:
+        return None
+    return Replace(order, replace(order, comment=comment))
+
+
+def look_of(order: Command) -> dict:
+    """What can be chosen of how something on a page looks, besides its colour:
+    each choice, by its name in the order, and how it is now."""
+    if isinstance(order, AddMarkup):
+        names = ("opacity",)
+    elif isinstance(order, AddInk):
+        names = ("width", "opacity")
+    elif isinstance(order, AddShape | AddPath):
+        names = ("width", "opacity", "dashed")
+        if order.kind in FILLABLE:
+            names = (*names, "fill")
+    elif isinstance(order, AddMeasure):
+        names = ("width",)
+    elif isinstance(order, AddTextBox):
+        names = ("font", "size", "bold", "italic")
+        if order.tip is not None:
+            names = (*names, "line_width")
+    else:
+        return {}
+    return {name: getattr(order, name) for name in names}
+
+
+def with_look(order: Command, page: Size, **wanted) -> Replace | None:
+    """The order that changes how something looks (see ``look_of``), in its
+    place. None if nothing would change."""
+    now = look_of(order)
+    wanted = {name: value for name, value in wanted.items() if name in now}
+    if all(now[name] == value for name, value in wanted.items()):
+        return None
+    new = replace(order, **wanted)
+    if isinstance(new, AddTextBox):  # it may take more room now
+        new = _shifted(new, *_kept_inside(new, 0.0, 0.0, page), with_tip=False)
+    return Replace(order, new)
 
 
 def _length(points) -> float:

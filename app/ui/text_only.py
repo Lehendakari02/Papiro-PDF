@@ -272,7 +272,7 @@ class TextOnlyView(QFrame):
             made.setFont(font)
             made.setForeground(QColor(faint))
             return made
-        font.setPointSizeF(size * {0: 1.0, 1: 1.45, 2: 1.18}[passage.heading])
+        font.setPointSizeF(size * {0: 1.0, 1: 1.45, 2: 1.18, 3: 1.0}[passage.heading])
         font.setBold(passage.heading > 0)
         made.setFont(font)
         made.setForeground(QColor(ink))
