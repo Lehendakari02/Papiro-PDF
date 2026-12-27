@@ -1606,8 +1606,15 @@ class MainWindow(QMainWindow):
         return True
 
     def _correct_words(self) -> None:
-        """Turned or slanted text: the words selected are changed in a window."""
-        self.pdf_view.set_markup_tool("")
+        """Slanted text: the words selected are changed in a window."""
+        view = self.pdf_view
+        if view.selected_line() is None:  # (all the page, for one): the tool stays in hand
+            page = view.selected_place()[0] if view.has_selection else view.current_page
+            view.clear_selection()
+            if not view.paragraph_tool.of(page):
+                self._no_paragraph_here(view.paragraph_tool.why_none(page))
+            return
+        view.set_markup_tool("")
         self._refresh_edit_actions()
         self.correct_text()
 

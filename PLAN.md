@@ -3773,6 +3773,8 @@ Lo decidido de cada una:
     sin poder editarse.
   - Una línea del BOE, al moverla, desaparecía → la misma causa que las imágenes: cada una va
     por una ventana de su tamaño → `page_shapes` la saca de esa ventana (`_cut_there`).
+  - «Editar texto» con Ctrl+A soltaba la herramienta sin decir nada → ahora sigue en la mano y
+    explica que hay que pulsar un párrafo. El tamaño «10,6» se leía «0,6» → casilla más ancha.
 
 ## Después de la publicación y de la Fase 7
 Tareas que se harán cuando estén terminadas R.5 (publicación) y la Fase 7.

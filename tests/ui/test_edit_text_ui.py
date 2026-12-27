@@ -501,3 +501,25 @@ def test_words_up_the_side_are_written_in_a_panel(window, tmp_path, wait_until):
     settle(view, wait_until)
     assert "Referencia 2025" in texts(view)
     assert view.rotation == 0
+
+
+def test_a_selection_that_cannot_be_opened_leaves_the_tool_in_hand(window, tmp_path, wait_until):
+    """Everything selected on a page of slanting text: the tool was dropped
+    without a word."""
+    path = tmp_path / "inclinado.pdf"
+    with pymupdf.open() as doc:
+        page = doc.new_page(width=400, height=300)
+        for y in (150, 200):
+            pivot = pymupdf.Point(100, y)
+            page.insert_text(pivot, "Borrador", morph=(pivot, pymupdf.Matrix(30)))
+        doc.save(path)
+    window.show_problem_dialogs = False
+    assert window.open_document(path)
+    view = window.pdf_view
+    wait_until(lambda: 0 in view.cached_pages() and 0 in view._texts)
+    window.set_mode(Mode.ORGANIZE)
+    view.select_all()
+    window.feature_actions["edit_text"].trigger()
+    wait_until(lambda: view.paragraph_tool.of(0) is not None)
+    wait_until(lambda: "inclinado" in window.statusBar().currentMessage())
+    assert view.markup_tool == PARAGRAPH_TOOL and not view.has_selection
