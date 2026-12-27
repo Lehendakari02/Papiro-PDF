@@ -812,6 +812,10 @@ msgstr "Abaixo á esquerda"
 msgid "abajo a la izquierda"
 msgstr "abaixo á esquerda"
 
+#: app/ui/help_topics.py
+msgid "Abajo aparecen los mandos: pausar y seguir, párrafo anterior o siguiente, la velocidad y la voz."
+msgstr "Abaixo aparecen os mandos: pausar e seguir, parágrafo anterior ou seguinte, a velocidade e a voz."
+
 #: app/ui/page_marks_dialog.py
 msgid "Abajo, a la derecha"
 msgstr "Abaixo, á dereita"
@@ -1476,6 +1480,10 @@ msgstr "Aproximada, para escaneados"
 msgid "Apúntala en un sitio seguro: si se olvida, nadie puede abrir la copia, tampoco este programa."
 msgstr "Anótao nun sitio seguro: se se esquece, ninguén pode abrir a copia, tampouco este programa."
 
+#: app/ui/read_aloud.py
+msgid "Aquí no hay texto que leer: las páginas son imágenes (un documento escaneado). Con «Reconocer texto» se podrán leer."
+msgstr "Aquí non hai texto que ler: as páxinas son imaxes (un documento escaneado). Con «Recoñecer texto» poderanse ler."
+
 #: app/ui/sign_dialog.py
 msgid "Aquí se firma con un archivo de certificado (.p12 o .pfx). Si tu certificado está en Firefox o en Chrome, expórtalo desde allí como copia de seguridad. Para firmar con el DNIe u otra tarjeta, instala OpenSC (el paquete «opensc») y vuelve a abrir esta ventana."
 msgstr "Aquí asínase cun ficheiro de certificado (.p12 ou .pfx). Se o teu certificado está en Firefox ou en Chrome, expórtao desde alí como copia de seguridade. Para asinar co DNIe ou outra tarxeta, instala OpenSC (o paquete «opensc») e volve abrir esta xanela."
@@ -1900,6 +1908,10 @@ msgstr "Engadir un &cartafol…"
 #: app/ui/help_topics.py
 msgid "Añadir una hoja en blanco, de rayas o cuadriculada"
 msgstr "Engadir unha folla en branco, de liñas ou cuadriculada"
+
+#: app/ui/help_topics.py
+msgid "Añadir voces para leer en voz alta"
+msgstr "Engadir voces para ler en voz alta"
 
 #: app/ui/spelling.py
 msgid "Añadir «{0}» al diccionario"
@@ -3454,6 +3466,10 @@ msgstr "cómic"
 msgid "Cómo"
 msgstr "Como"
 
+#: app/ui/read_aloud.py
+msgid "Cómo añadir voces"
+msgstr "Como engadir voces"
+
 #: app/ui/field_dialog.py
 msgid "Cómo es el campo"
 msgstr "Como é o campo"
@@ -3568,6 +3584,14 @@ msgstr "Deixar de crear o formulario"
 #: app/ui/form_bar.py
 msgid "Dejar de crear y rellenar el formulario para probarlo"
 msgstr "Deixar de crear e encher o formulario para probalo"
+
+#: app/ui/read_aloud.py
+msgid "Dejar de leer (Esc)"
+msgstr "Deixar de ler (Esc)"
+
+#: app/ui/read_aloud.py
+msgid "Dejar de leer en voz alta"
+msgstr "Deixar de ler en voz alta"
 
 #: app/ui/main_window.py
 msgid "Dejar de ver dos documentos"
@@ -4968,9 +4992,17 @@ msgstr "En Linux, o DNIe e outras tarxetas lense con OpenSC (o paquete «opensc�
 msgid "En Linux, el programa se cambia solo si puedes cambiar su archivo .AppImage (por ejemplo, si está en tu carpeta personal)."
 msgstr "En Linux, o programa cámbiase só se podes cambiar o seu ficheiro .AppImage (por exemplo, se está no teu cartafol persoal)."
 
+#: app/ui/help_topics.py
+msgid "En Linux: instala los paquetes «speech-dispatcher» y «espeak-ng» con el programa de software de tu sistema. «RHVoice», si lo tiene, suena más natural."
+msgstr "En Linux: instala os paquetes «speech-dispatcher» e «espeak-ng» co programa de software do teu sistema. «RHVoice», se o ten, soa máis natural."
+
 #: app/ui/main_window.py
 msgid "En lo seleccionado no hay texto que copiar."
 msgstr "No seleccionado non hai texto que copiar."
+
+#: app/ui/help_topics.py
+msgid "En Mac: Ajustes del Sistema → Accesibilidad → la parte del contenido leído en voz alta → Voz del sistema → «Gestionar voces». Las «mejoradas» y «premium» suenan mejor."
+msgstr "En Mac: Axustes do Sistema → Accesibilidade → a parte do contido lido en voz alta → Voz do sistema → «Xestionar voces». As «melloradas» e «premium» soan mellor."
 
 #: app/ui/print_dialog.py
 msgid "En orden &inverso"
@@ -5043,6 +5075,14 @@ msgstr "Nunha páxina escaneada non hai texto que copiar: primeiro «Recoñecer 
 #: app/ui/help_topics.py
 msgid "En una página escaneada, pasa el rotulador por encima de los renglones: se marcan aunque no haya texto que seleccionar. Con Ctrl, también sobre una imagen dentro de un texto."
 msgstr "Nunha páxina escaneada, pasa o rotulador por riba das liñas: márcanse aínda que non haxa texto que seleccionar. Con Ctrl, tamén sobre unha imaxe dentro dun texto."
+
+#: app/ui/features.py
+msgid "En voz alta"
+msgstr "En voz alta"
+
+#: app/ui/help_topics.py
+msgid "En Windows: Configuración → Hora e idioma → Voz → «Agregar voces», y elige el idioma."
+msgstr "En Windows: Configuración → Hora e idioma → Voz → «Engadir voces», e elixe o idioma."
 
 #: app/ui/print_dialog.py
 msgid "En {0} hojas de papel."
@@ -5779,6 +5819,10 @@ msgstr "Este Mac non deixa usar os escáneres desde aquí. Escanea coa app «Cap
 msgid "Este ordenador no conoce la autoridad que emitió el certificado. No significa que sea falsa: compruébala en VALIDe."
 msgstr "Este ordenador non coñece a autoridade que emitiu o certificado. Non significa que sexa falsa: compróbaa en VALIDe."
 
+#: app/ui/read_aloud.py
+msgid "Este ordenador no tiene ninguna voz instalada."
+msgstr "Este ordenador non ten ningunha voz instalada."
+
 #: app/ui/attachments_banner.py
 msgid "Este PDF lleva un archivo adjunto: {0}."
 msgstr "Este PDF leva un ficheiro anexo: {0}."
@@ -5993,6 +6037,10 @@ msgstr "Fila 1"
 #: app/ui/main_window.py
 msgid "Fila {0} ({1})"
 msgstr "Fila {0} ({1})"
+
+#: app/ui/read_aloud.py
+msgid "Fin del documento."
+msgstr "Fin do documento."
 
 #: app/ui/main_window.py
 msgid "Fino"
@@ -7105,6 +7153,10 @@ msgstr "Inserir páxinas despois…"
 msgid "Instalando. El programa se abrirá solo en un momento…"
 msgstr "Instalando. O programa abrirase só nun momento…"
 
+#: app/ui/help_topics.py
+msgid "instalar voz descargar voces idioma catalán euskera gallego inglés hablar narrador speech dispatcher espeak rhvoice"
+msgstr "instalar voz descargar voces idioma catalán éuscaro galego inglés falar narrador speech dispatcher espeak rhvoice"
+
 #: app/ui/page_marks_dialog.py
 msgid "Intensidad de la marca de agua"
 msgstr "Intensidade da marca de auga"
@@ -7144,6 +7196,10 @@ msgstr "Invisible: só se ve no panel de sinaturas do lector"
 #: app/ui/help_topics.py
 msgid "Ir a apartado"
 msgstr "Ir ao apartado"
+
+#: app/ui/read_aloud.py
+msgid "Ir a donde va la voz"
+msgstr "Ir a onde vai a voz"
 
 #: app/ui/updater.py
 msgid "Ir a la descarga"
@@ -7387,6 +7443,10 @@ msgstr "A páxina faise máis grande con espazo en branco para escribir. O que h
 msgid "La página se sigue viendo igual: el texto va invisible encima."
 msgstr "A páxina segue véndose igual: o texto vai invisible enriba."
 
+#: app/ui/help_topics.py
+msgid "La página sigue a la voz. Si te vas a mirar otra parte, te deja allí: para volver, pulsa el número de página que hay en los mandos."
+msgstr "A páxina segue a voz. Se vas mirar outra parte, déixate alí: para volver, preme o número de páxina que hai nos mandos."
+
 #: app/ui/pdf_view.py
 msgid "La página {0} está dañada y no se puede mostrar"
 msgstr "A páxina {0} está danada e non se pode amosar"
@@ -7428,12 +7488,24 @@ msgid "La tarjeta no ha dejado firmar. Comprueba que está bien metida en el lec
 msgstr "A tarxeta non deixou asinar. Comproba que está ben metida no lector e proba outra vez, ou asina coa copia do certificado nun ficheiro .p12 ou .pfx."
 
 #: app/ui/help_topics.py
+msgid "La velocidad se recuerda, y la voz también: una para cada idioma."
+msgstr "A velocidade lémbrase, e a voz tamén: unha para cada idioma."
+
+#: app/ui/help_topics.py
 msgid "La ventana dice lo que tiene: tus subrayados y notas, tus marcadores, los márgenes y hojas que añadiste y lo que pusieron otros programas."
 msgstr "A xanela di o que ten: os teus subliñados e notas, os teus marcadores, as marxes e follas que engadiches e o que puxeron outros programas."
 
 #: app/ui/compare_window.py
 msgid "La versión anterior es la otra: compararlas al revés"
 msgstr "A versión anterior é a outra: comparalas ao revés"
+
+#: app/ui/read_aloud.py
+msgid "La voz del ordenador no ha respondido. Pulsa «Seguir» para probar otra vez, o elige otra voz."
+msgstr "A voz do ordenador non respondeu. Preme «Seguir» para probar outra vez, ou elixe outra voz."
+
+#: app/ui/read_aloud.py
+msgid "La voz que lee. Son las de tu ordenador; se recuerda una para cada idioma."
+msgstr "A voz que le. Son as do teu ordenador; lémbrase unha para cada idioma."
 
 #: app/ui/help_topics.py
 msgid "La X de la barra del de la derecha deja de verlo al lado sin cerrarlo."
@@ -7591,6 +7663,14 @@ msgstr "As siglas en maiúsculas (BOE, DNI) e o que leva números non se marcan.
 msgid "Las teclas sin Ctrl ni Alt solo valen con el documento delante: en el buscador o escribiendo un texto, una letra sigue siendo una letra. Quien pulse teclas sin querer puede quitarlas aquí."
 msgstr "As teclas sen Ctrl nin Alt só valen co documento diante: no buscador ou escribindo un texto, unha letra segue sendo unha letra. Quen prema teclas sen querer pode quitalas aquí."
 
+#: app/ui/help_topics.py
+msgid "Las voces son las de tu ordenador: el texto no sale de él y no hace falta internet."
+msgstr "As voces son as do teu ordenador: o texto non sae del e non fai falta internet."
+
+#: app/ui/help_topics.py
+msgid "Las voces «naturales» del Narrador de Windows 11 solo las puede usar el Narrador."
+msgstr "As voces «naturais» do Narrador de Windows 11 só as pode usar o Narrador."
+
 #: app/ui/organize_dialogs.py
 msgid "Las {0} páginas elegidas en las miniaturas"
 msgstr "As {0} páxinas escollidas nas miniaturas"
@@ -7625,8 +7705,13 @@ msgstr "Le, anota, enche e asina os teus PDF. Todo queda no teu ordenador."
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
+#: app/ui/read_aloud.py
 msgid "Leer"
 msgstr "Ler"
+
+#: app/ui/read_aloud.py
+msgid "Leer desde lo que se ve en la página"
+msgstr "Ler desde o que se ve na páxina"
 
 #: app/ui/pdf_view.py
 msgid "Leer el comentario y responder…"
@@ -7644,6 +7729,20 @@ msgstr "Ler o texto das páxinas escaneadas para poder traducilo"
 #: app/ui/pdf_view.py
 msgid "Leer el texto…"
 msgstr "Ler o texto…"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+#: app/ui/read_aloud.py
+msgid "Leer en voz alta"
+msgstr "Ler en voz alta"
+
+#: app/ui/pdf_view.py
+msgid "Leer en voz alta desde aquí"
+msgstr "Ler en voz alta desde aquí"
+
+#: app/ui/pdf_view.py
+msgid "Leer en voz alta lo seleccionado"
+msgstr "Ler en voz alta o seleccionado"
 
 #: app/ui/everyday.py
 msgid "leer en voz alta; que me lo lea; escuchar pdf; pdf a voz"
@@ -7796,6 +7895,10 @@ msgstr "Descóbreo só, páxina a páxina"
 #: app/ui/help_topics.py
 msgid "Lo copiado sale como texto seguido: las líneas de un párrafo se unen y las palabras partidas con guion vuelven a estar enteras."
 msgstr "O copiado sae como texto seguido: as liñas dun parágrafo únense e as palabras partidas con guión volven estar enteiras."
+
+#: app/ui/read_aloud.py
+msgid "Lo deprisa que lee"
+msgstr "O rápido que le"
 
 #: app/ui/prepare_dialog.py
 msgid "Lo escrito en el formulario pasa a ser parte de la página: se ve igual en cualquier programa y nadie lo cambia sin querer."
@@ -8688,6 +8791,10 @@ msgstr "Non hai ningunha páxina en branco."
 msgid "No hay ninguna tarjeta con certificado en el lector. Si usas el DNIe u otra tarjeta, métela en el lector y pulsa «Actualizar». También puedes firmar con un archivo de certificado (.p12 o .pfx)."
 msgstr "Non hai ningunha tarxeta con certificado no lector. Se usas o DNIe ou outra tarxeta, métea no lector e preme «Actualizar». Tamén podes asinar cun ficheiro de certificado (.p12 ou .pfx)."
 
+#: app/ui/read_aloud.py
+msgid "No hay ninguna voz en {0} en este ordenador: lee {1}, en {2}."
+msgstr "Non hai ningunha voz en {0} neste ordenador: le {1}, en {2}."
+
 #: app/ui/sign_dialog.py
 msgid "No hay ningún certificado con clave en el Llavero del Mac. Para tenerlo ahí, abre con doble clic tu archivo de certificado (.p12 o .pfx) y pulsa «Actualizar». Si usas el DNIe u otra tarjeta, métela en el lector y pulsa «Actualizar». También puedes firmar directamente con el archivo."
 msgstr "Non hai ningún certificado con clave no Chaveiro do Mac. Para telo aí, abre con dobre clic o teu ficheiro de certificado (.p12 ou .pfx) e preme «Actualizar». Se usas o DNIe ou outra tarxeta, métea no lector e preme «Actualizar». Tamén podes asinar directamente co ficheiro."
@@ -8704,6 +8811,10 @@ msgstr "Non hai ningún PDF neste cartafol."
 msgid "No hay ningún salto al que volver en este documento."
 msgstr "Non hai ningún salto do que volver neste documento."
 
+#: app/ui/read_aloud.py
+msgid "No hay por dónde oír la voz: conecta o enciende los altavoces o los auriculares y pulsa «Seguir»."
+msgstr "Non hai por onde oír a voz: conecta ou acende os altofalantes ou os auriculares e preme «Seguir»."
+
 #: app/ui/help_topics.py
 msgid "No importan las mayúsculas ni las tildes: {direccion} es la columna «Dirección»."
 msgstr "Non importan as maiúsculas nin os tiles: {direccion} é a columna «Dirección»."
@@ -8711,6 +8822,10 @@ msgstr "Non importan as maiúsculas nin os tiles: {direccion} é a columna «Dir
 #: app/ui/properties_dialog.py
 msgid "no incluida"
 msgstr "non incluída"
+
+#: app/ui/help_topics.py
+msgid "No lee cabeceras, pies ni números de página, y en las páginas con columnas lee una columna y después la otra."
+msgstr "Non le cabeceiras, pés nin números de páxina, e nas páxinas con columnas le unha columna e despois a outra."
 
 #: app/ui/many_files_dialog.py
 msgid "no lleva ninguna imagen."
@@ -9479,6 +9594,11 @@ msgstr "Outlook do traballo ou de clase (Microsoft 365), no navegador"
 msgid "Outlook.com o Hotmail, en el navegador"
 msgstr "Outlook.com ou Hotmail, no navegador"
 
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "Oír el documento con una voz del ordenador, viendo por dónde va; empieza en lo seleccionado o en lo que se ve, y no necesita internet"
+msgstr "Oír o documento cunha voz do ordenador, vendo por onde vai; empeza no seleccionado ou no que se ve, e non necesita internet"
+
 #: app/ui/library_window.py
 #: app/ui/search_panel.py
 msgid "Palabra completa"
@@ -9531,6 +9651,10 @@ msgstr "Papel en ton cálido (sepia) para ler moitas horas; non cambia o ficheir
 #: app/ui/help_topics.py
 msgid "papel impresora pares impares folleto libro varias por hoja inverso dos caras"
 msgstr "papel impresora pares impares folleto libro varias por folla inverso dúas caras"
+
+#: app/ui/help_topics.py
+msgid "Papiro lee con las voces de tu ordenador; se pueden añadir más, gratis, de otros idiomas."
+msgstr "Papiro le coas voces do teu ordenador; pódense engadir máis, gratis, doutros idiomas."
 
 #: app/ui/main_window.py
 msgid "Papiro PDF es gratis y lo seguirá siendo. Abre en el navegador cómo ayudar, si quieres: una donación, contarlo o avisar de un fallo"
@@ -9596,6 +9720,10 @@ msgstr "Para escribir m² ou H₂O, selecciona o 2 e preme «x²» (arriba) ou �
 msgid "Para imprimir por las dos caras a mano: primero las impares, das la vuelta al papel y luego las pares"
 msgstr "Para imprimir polas dúas caras a man: primeiro as impares, dás a volta ao papel e logo as pares"
 
+#: app/ui/read_aloud.py
+msgid "Para leer en voz alta, tu Linux necesita el programa de voces «Speech Dispatcher», que es gratis. Instala los paquetes «speech-dispatcher» y «espeak-ng» y pulsa «Seguir»."
+msgstr "Para ler en voz alta, o teu Linux necesita o programa de voces «Speech Dispatcher», que é gratis. Instala os paquetes «speech-dispatcher» e «espeak-ng» e preme «Seguir»."
+
 #: app/ui/help_topics.py
 msgid "Para leer página a página, elige «Ver página entera»: Av Pág, Re Pág y la barra espaciadora pasan a la página siguiente o a la anterior entera (o a las dos siguientes)."
 msgstr "Para ler páxina a páxina, escolle «Ver páxina enteira»: Av Páx, Re Páx e a barra de espazo pasan á páxina seguinte ou á anterior enteira (ou ás dúas seguintes)."
@@ -9623,6 +9751,10 @@ msgstr "Para non numerar a portada, escolle «Desde a 2» e que a primeira leve 
 #: app/ui/help_topics.py
 msgid "Para ordenarlos, arrástralos. Si sueltas uno encima de otro, queda dentro de él."
 msgstr "Para ordenalos, arrástraos. Se soltas un enriba doutro, queda dentro del."
+
+#: app/ui/help_topics.py
+msgid "Para oír solo un trozo, selecciónalo antes. Para empezar en un punto, pulsa ahí con el botón derecho y elige «Leer en voz alta desde aquí»."
+msgstr "Para oír só un anaco, selecciónao antes. Para empezar nun punto, preme aí co botón dereito e elixe «Ler en voz alta desde aquí»."
 
 #: app/ui/settings_dialog.py
 msgid "Para pantallas táctiles y lápices. No hace falta tocar nada: con dos dedos se mueve y se amplía la página, y el lápiz dibuja con la herramienta elegida."
@@ -9655,6 +9787,10 @@ msgstr "Para quitala, preme Supr. Para poñer outra no seu lugar, clic dereito e
 #: app/ui/help_topics.py
 msgid "Para tapar un dato y que nadie pueda leerlo, usa «Tapar datos»."
 msgstr "Para tapar un dato e que ninguén poida lelo, usa «Tapar datos»."
+
+#: app/ui/help_topics.py
+msgid "Para terminar, cierra los mandos o pulsa otra vez «En voz alta»."
+msgstr "Para terminar, pecha os mandos ou preme outra vez «En voz alta»."
 
 #: app/ui/help_topics.py
 msgid "Para textos largos es más cómodo un programa de escribir: guárdalo desde allí en PDF o abre aquí el Word."
@@ -9733,6 +9869,10 @@ msgstr "Parando…"
 msgid "Parar"
 msgstr "Parar"
 
+#: app/ui/main_window.py
+msgid "Parar un momento la lectura en voz alta, o seguir desde donde iba"
+msgstr "Parar un momento a lectura en voz alta, ou seguir desde onde ía"
+
 #: app/ui/organize_dialogs.py
 msgid "Partir"
 msgstr "Partir"
@@ -9786,6 +9926,18 @@ msgstr "pasar mover outro documento lapela"
 #: app/ui/main_window.py
 msgid "Pasar tablas a Excel"
 msgstr "Pasar táboas a Excel"
+
+#: app/ui/read_aloud.py
+msgid "Pausar"
+msgstr "Pausar"
+
+#: app/ui/read_aloud.py
+msgid "Pausar la lectura"
+msgstr "Pausar a lectura"
+
+#: app/ui/main_window.py
+msgid "Pausar o seguir le&yendo"
+msgstr "Pausar ou seguir l&endo"
 
 #: app/ui/everyday.py
 msgid "pdf a excel; pasar pdf a excel; convertir pdf a excel; copiar una tabla; sacar una tabla; extraer tablas; pasar una tabla a excel; extracto del banco a excel"
@@ -10337,6 +10489,10 @@ msgid "Puedes poner más o menos páginas de las que quitas."
 msgstr "Podes poñer máis ou menos páxinas das que quitas."
 
 #: app/ui/help_topics.py
+msgid "Puedes subrayar o tomar notas mientras escuchas, y mirar otro documento sin que pare."
+msgstr "Podes subliñar ou tomar notas mentres escoitas, e mirar outro documento sen que pare."
+
+#: app/ui/help_topics.py
 msgid "Puedes tapar un DNI de verdad antes de enviar un documento."
 msgstr "Podes tapar un DNI de verdade antes de enviar un documento."
 
@@ -10459,6 +10615,10 @@ msgstr "Preme «Editar os meus datos» para cambiar os datos gardados."
 #: app/ui/help_topics.py
 msgid "Pulsa «Editar texto» (en Organizar, o con el botón derecho): cada párrafo del documento sale con un marco."
 msgstr "Preme «Editar texto» (en Organizar, ou co botón dereito): cada parágrafo do documento sae cun marco."
+
+#: app/ui/help_topics.py
+msgid "Pulsa «En voz alta»: la voz empieza por lo que se ve arriba en la página y se marcan la frase y la palabra que está leyendo."
+msgstr "Preme «En voz alta»: a voz empeza polo que se ve arriba na páxina e márcanse a frase e a palabra que está lendo."
 
 #: app/ui/help_topics.py
 msgid "Pulsa «Enviar por correo» (en Leer, junto a «Imprimir», o en el menú Archivo)."
@@ -10704,6 +10864,7 @@ msgstr "páxina liñas cuadrícula"
 #: app/ui/main_window.py
 #: app/ui/page_marks_dialog.py
 #: app/ui/pdf_view.py
+#: app/ui/read_aloud.py
 #: app/ui/scan_dialog.py
 #: app/ui/side_panel.py
 msgid "Página {0}"
@@ -10820,6 +10981,10 @@ msgstr "Páxinas {0}-{1}"
 msgid "Páginas:"
 msgstr "Páxinas:"
 
+#: app/ui/read_aloud.py
+msgid "Párrafo anterior"
+msgstr "Parágrafo anterior"
+
 #: app/ui/paragraph_editor.py
 msgid "Párrafo del documento"
 msgstr "Parágrafo do documento"
@@ -10832,6 +10997,10 @@ msgstr "Parágrafo movido. Desfacer (Ctrl+Z) devólveo ao seu sitio."
 msgid "Párrafo quitado. Deshacer (Ctrl+Z) lo devuelve."
 msgstr "Parágrafo quitado. Desfacer (Ctrl+Z) devólveo."
 
+#: app/ui/read_aloud.py
+msgid "Párrafo siguiente"
+msgstr "Parágrafo seguinte"
+
 #: app/ui/help_topics.py
 msgid "Pártelas antes de «Reconocer texto»: lee mejor cada página por separado."
 msgstr "Párteas antes de «Recoñecer texto»: le mellor cada páxina por separado."
@@ -10839,6 +11008,10 @@ msgstr "Párteas antes de «Recoñecer texto»: le mellor cada páxina por separ
 #: app/ui/side_panel.py
 msgid "Que lleve a donde estoy ahora"
 msgstr "Que leve a onde estou agora"
+
+#: app/ui/everyday.py
+msgid "que me lo lea; escuchar pdf; oír el pdf; leer en alto; voz que lee; audiolibro; pasar a audio; narrador; texto a voz"
+msgstr "que mo lea; escoitar pdf; oír o pdf; ler en alto; voz que le; audiolibro; pasar a audio; narrador; texto a voz"
 
 #: app/ui/prepare_dialog.py
 msgid "Que no ocupe más de"
@@ -11174,6 +11347,7 @@ msgstr "Recoñecer as páxinas escaneadas sen texto"
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/ocr_banner.py
+#: app/ui/read_aloud.py
 #: app/ui/translate_panel.py
 msgid "Reconocer texto"
 msgstr "Recoñecer texto"
@@ -11183,8 +11357,8 @@ msgid "Reconocer texto en otros idiomas"
 msgstr "Recoñecer texto noutros idiomas"
 
 #: app/ui/features.py
-msgid "Reconocer texto, ver al lado, poner una imagen, enlazar, carpeta de documentos, márgenes y hojas"
-msgstr "Recoñecer texto, ver ao lado, poñer unha imaxe, ligar, cartafol de documentos, marxes e follas"
+msgid "Reconocer texto, ver al lado, leer en voz alta, poner una imagen, enlazar, carpeta de documentos, márgenes y hojas"
+msgstr "Recoñecer texto, ver ao lado, ler en voz alta, poñer unha imaxe, ligar, cartafol de documentos, marxes e follas"
 
 #: app/ui/ocr_banner.py
 msgid "Reconociendo el texto: página {0} de {1}. Puedes seguir leyendo mientras tanto."
@@ -11644,6 +11818,10 @@ msgstr "Saltar a un apartado, capítulo ou artigo escribindo o seu número («3.
 msgid "Saltar a un número de página"
 msgstr "Saltar a un número de páxina"
 
+#: app/ui/read_aloud.py
+msgid "Saltar al párrafo siguiente"
+msgstr "Saltar ao parágrafo seguinte"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "saltar número apartado capítulo título sección artículo disposición ley boe tema"
@@ -11785,6 +11963,10 @@ msgstr "Creouse «{0}», pero ocupa {1}: máis do que pediches, aínda coas foto
 msgid "Se ha guardado «{0}» sin tus anotaciones, pero {1} páginas siguen con el margen que les añadiste: se hizo con una versión anterior del programa, que no apuntaba cuánto era. Si molesta, quítalo en tu documento con Deshacer o «Recortar páginas» y vuelve a sacar la copia."
 msgstr "Gardouse «{0}» sen as túas anotacións, pero {1} páxinas seguen coa marxe que lles engadiches: fíxose cunha versión anterior do programa, que non anotaba canto era. Se molesta, quítaa no teu documento con Desfacer ou «Recortar páxinas» e volve sacar a copia."
 
+#: app/ui/read_aloud.py
+msgid "Se ha leído todo lo seleccionado."
+msgstr "Leuse todo o seleccionado."
+
 #: app/ui/scan_dialog.py
 msgid "Se ha quitado 1 cara en blanco."
 msgstr "Quitouse 1 cara en branco."
@@ -11906,8 +12088,13 @@ msgid "sede electronica registro administracion subir adjuntar aplanar fijar for
 msgstr "sede electronica rexistro administracion subir anexar aplanar fixar formulario metadatos autor limpar tamaño maximo megas rexeita non acepta pdf/a pdfa pdf-a arquivar arquivo lexnet xulgado procurador avogado iso 19005"
 
 #: app/ui/link_dialog.py
+#: app/ui/read_aloud.py
 msgid "Seguir"
 msgstr "Seguir"
+
+#: app/ui/read_aloud.py
+msgid "Seguir leyendo desde donde iba"
+msgstr "Seguir lendo desde onde ía"
 
 #: app/ui/properties_dialog.py
 msgid "Seguridad"
@@ -12192,6 +12379,10 @@ msgstr "Se o escribes outra vez, lévate ao seguinte con ese número."
 #: app/ui/help_topics.py
 msgid "Si luego añades o quitas páginas, vuelve a ponerlos: los de antes se cambian por los nuevos, no se escriben encima."
 msgstr "Se logo engades ou quitas páxinas, volve poñelos: os de antes cámbianse polos novos, non se escriben enriba."
+
+#: app/ui/help_topics.py
+msgid "Si no hay voz en el idioma del documento, lee la de otro parecido y lo dice."
+msgstr "Se non hai voz no idioma do documento, le a doutro parecido e dío."
 
 #: app/ui/unsaved_dialog.py
 msgid "Si no los guardas, el PDF se queda como estaba. Los cambios se conservan {0} en Archivo → Recuperar cambios descartados."
@@ -13407,6 +13598,10 @@ msgstr "Unha páxina escaneada non ten texto: usa antes «Recoñecer texto»."
 msgid "Una que se repite, como un logotipo, sale una sola vez. Los puntos y rayitas no salen."
 msgstr "Unha que se repite, como un logotipo, sae unha soa vez. Os puntos e raíñas non saen."
 
+#: app/ui/help_topics.py
+msgid "Una vez añadida, la voz funciona sin internet."
+msgstr "Unha vez engadida, a voz funciona sen internet."
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Unas palabras que llevan a una web, a un correo, a otra página o a otro documento"
@@ -13536,6 +13731,14 @@ msgstr "Vai ao sitio ao que queres ligar «{0}» e preme «Ligar aquí»."
 #: app/ui/help_topics.py
 msgid "Ve al sitio donde empieza un apartado, o selecciona su título, y pulsa «Añadir apartado…». Se coloca solo en el orden de las páginas."
 msgstr "Vai ao sitio onde empeza un apartado, ou selecciona o seu título, e preme «Engadir apartado…». Colócase só na orde das páxinas."
+
+#: app/ui/read_aloud.py
+msgid "Velocidad de la voz"
+msgstr "Velocidade da voz"
+
+#: app/ui/read_aloud.py
+msgid "Velocidad:"
+msgstr "Velocidade:"
 
 #: app/ui/main_window.py
 msgid "Ver"
@@ -13834,6 +14037,10 @@ msgstr "Volver traducir cos idiomas escollidos"
 msgid "Volver a ver tus subrayados, notas y dibujos"
 msgstr "Volver ver os teus subliñados, notas e debuxos"
 
+#: app/ui/read_aloud.py
+msgid "Volver al principio del párrafo; otra vez, al anterior"
+msgstr "Volver ao principio do parágrafo; outra vez, ao anterior"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "Volver al tamaño con el que se abrió el documento (Ctrl+0)"
@@ -13843,9 +14050,30 @@ msgstr "Volver ao tamaño co que se abriu o documento (Ctrl+0)"
 msgid "volver atrás; página anterior; volver al sitio"
 msgstr "volver atrás; páxina anterior; volver ao sitio"
 
+#: app/ui/read_aloud.py
+msgid "Voz"
+msgstr "Voz"
+
+#: app/ui/help_topics.py
+msgid "voz audio escuchar oír altavoz narrador audiolibro velocidad repasar leer en alto text to speech tts"
+msgstr "voz audio escoitar oír altofalante narrador audiolibro velocidade repasar ler en alto text to speech tts"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "voz audio escuchar oír altavoz narrador lectura sonido hablar pronunciar repasar"
+msgstr "voz audio escoitar oír altofalante narrador lectura son falar pronunciar repasar"
+
+#: app/ui/read_aloud.py
+msgid "Voz:"
+msgstr "Voz:"
+
 #: app/ui/help_topics.py
 msgid "Vuelve a como estaba el PDF antes de guardarlo."
 msgstr "Volve a como estaba o PDF antes de gardalo."
+
+#: app/ui/help_topics.py
+msgid "Vuelve a pulsar «En voz alta»: la voz nueva sale en la lista «Voz» de los mandos."
+msgstr "Volve premer «En voz alta»: a voz nova sae na lista «Voz» dos mandos."
 
 #: app/ui/help_topics.py
 msgid "Vuelve en la página donde estaba. Lo que no se guardó al cerrar está en Archivo → «Recuperar cambios descartados»."
@@ -14252,6 +14480,10 @@ msgstr "{0} · {1}"
 msgid "{0} → {1} ({2})"
 msgstr "{0} → {1} ({2})"
 
+#: app/ui/read_aloud.py
+msgid "{0}, página {1}"
+msgstr "{0}, páxina {1}"
+
 #: app/ui/main_window.py
 msgid "{0}: selecciona texto y queda marcado. Esc para dejarlo."
 msgstr "{0}: selecciona texto e queda marcado. Esc para deixalo."
@@ -14319,6 +14551,10 @@ msgstr "«Editar imaxes» move, cambia ou quita unha foto que xa estaba no PDF."
 #: app/ui/help_topics.py
 msgid "«En orden inverso» saca la última primero, para impresoras que dejan las hojas boca arriba."
 msgstr "«En orde inversa» saca a última primeiro, para impresoras que deixan as follas boca arriba."
+
+#: app/ui/help_topics.py
+msgid "«En voz alta» te lee el documento mientras lo sigues con la vista, sin internet."
+msgstr "«En voz alta» leche o documento mentres o segues coa vista, sen internet."
 
 #: app/ui/help_topics.py
 msgid "«Enviar por correo» abre un correo nuevo con el PDF adjunto: solo escribes a quién."

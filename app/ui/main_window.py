@@ -257,6 +257,7 @@ from app.ui.prepare_dialog import PrepareDialog
 from app.ui.print_dialog import PrintChoices, PrintDialog
 from app.ui.print_run import PrintRun
 from app.ui.properties_dialog import PropertiesDialog
+from app.ui.read_aloud import ReadAloudBar
 from app.ui.recognize_again_dialog import RecognizeAgainDialog
 from app.ui.recovery_dialog import RecoveryDialog
 from app.ui.scan_dialog import FOLDER_SETTING as SCAN_FOLDER_SETTING
@@ -555,6 +556,18 @@ class MainWindow(QMainWindow):
         self.halves.setStretchFactor(2, 0)
         self.translate_panel.hide()
         central_layout.addWidget(self.halves, 1)
+        # «Leer en voz alta» (task V.4): its controls, under the documents.
+        self.read_aloud_bar = ReadAloudBar(self.settings)
+        self.read_aloud_bar.closed.connect(lambda: self.pdf_view.setFocus())
+        self.read_aloud_bar.state_changed.connect(self._refresh_toggles)
+        self.read_aloud_bar.closed.connect(self._refresh_toggles)
+        self.read_aloud_bar.recognise_wanted.connect(self._recognise_to_read)
+        self.read_aloud_bar.help_wanted.connect(lambda: self.open_help("read_aloud_voices"))
+        self.read_aloud_bar.show_wanted.connect(self._bring_view)
+        self.read_aloud_bar.went_wrong.connect(
+            lambda error: self.reporter.log.record(type(error), error, None, "leer en voz alta")
+        )
+        central_layout.addWidget(self.read_aloud_bar)
         self.setCentralWidget(central)
         # A click in one half makes the tools act on its document.
         QApplication.instance().focusChanged.connect(self._focus_moved)
@@ -784,6 +797,7 @@ class MainWindow(QMainWindow):
             "print": self.print_document,
             "email": lambda: self.send_by_mail(),
             "translate": lambda: self.toggle_translation(),
+            "read_aloud": lambda: self.toggle_read_aloud(),
             "highlight": lambda: self.use_marker(HIGHLIGHT),
             "underline": lambda: self.use_marker(UNDERLINE),
             "strikeout": lambda: self.use_marker(STRIKEOUT),
@@ -987,6 +1001,7 @@ class MainWindow(QMainWindow):
             ("go_back", self.go_back_action, view_group),
             ("go_forward", self.go_forward_action, view_group),
             ("rotate_view", self.rotate_view_action, view_group),
+            ("read_aloud_pause", self.read_aloud_pause_action, view_group),
             ("side_panel", self.side_panel_action, view_group),
             ("help", self.help_action, self.tr("Ayuda")),
             ("finder", self.finder_action, self.tr("Ayuda")),
@@ -3190,6 +3205,44 @@ class MainWindow(QMainWindow):
         )
         self.statusBar().showMessage(message.format(attached.name), STATUS_MESSAGE_MS * 2)
 
+    # ---- reading aloud (task V.4) ----------------------------------------------
+
+    def toggle_read_aloud(self) -> bool:
+        """«Leer en voz alta»: read what is selected, or from what is seen; or
+        stop reading."""
+        bar = self.read_aloud_bar
+        if bar.is_open:
+            bar.close_bar()
+            return False
+        return self.read_aloud()
+
+    def read_aloud(self, view: PdfView | None = None, start=None) -> bool:
+        """Read ``view`` (the document in front) aloud from the letter
+        ``start`` (page, letter), if it is given."""
+        view = view or self.pdf_view
+        if view.page_count == 0:
+            self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
+            return False
+        self.read_aloud_bar.read(view, start)
+        return True
+
+    def pause_read_aloud(self) -> None:
+        """The key to pause and go on. If nothing is being read, begin."""
+        if self.read_aloud_bar.is_open:
+            self.read_aloud_bar.play_or_pause()
+        else:
+            self.read_aloud()
+
+    def _bring_view(self, view: PdfView) -> None:
+        """Show the document of ``view``, if it is behind another one."""
+        for index, page in enumerate(self.documents):
+            if page.view is view and not view.isVisible():
+                self.document_tabs.setCurrentIndex(index)
+
+    def _recognise_to_read(self, view: PdfView) -> None:
+        self._bring_view(view)
+        self.recognize_text()
+
     # ---- translating (task R.11) ----------------------------------------------
 
     def toggle_translation(self) -> bool:
@@ -4589,6 +4642,18 @@ class MainWindow(QMainWindow):
             view_menu.addAction(action)
 
         view_menu.addSeparator()
+        view_menu.addAction(self.feature_actions["read_aloud"])
+        self.read_aloud_pause_action = QAction(self.tr("Pausar o seguir le&yendo"), self)
+        self.read_aloud_pause_action.setStatusTip(
+            self.tr("Parar un momento la lectura en voz alta, o seguir desde donde iba")
+        )
+        self.read_aloud_pause_action.setShortcutContext(Qt.ShortcutContext.ApplicationShortcut)
+        self.read_aloud_pause_action.triggered.connect(
+            lambda _checked=False: self.pause_read_aloud()
+        )
+        self.addAction(self.read_aloud_pause_action)
+        view_menu.addAction(self.read_aloud_pause_action)
+        view_menu.addSeparator()
         view_menu.addAction(self.feature_actions["translate"])
         view_menu.addSeparator()
         view_menu.addAction(self.feature_actions["beside"])
@@ -5206,7 +5271,7 @@ class MainWindow(QMainWindow):
         («Ocultar anotaciones») changes its name to the way it goes now
         («Mostrar anotaciones»).
         """
-        if not hasattr(self, "_paper") or not hasattr(self, "translate_panel"):
+        if not hasattr(self, "_paper") or not hasattr(self, "read_aloud_bar"):
             return  # still being built
         view = self.pdf_view
         opened = bool(self.documents) and view.page_count > 0
@@ -5217,6 +5282,7 @@ class MainWindow(QMainWindow):
             "annotations": panel_open and self.side_panel.tab is Tab.ANNOTATIONS,
             "reading_mode": self._paper is Paper.SEPIA,
             "translate": opened and not self.translate_panel.isHidden(),
+            "read_aloud": opened and self.read_aloud_bar.is_open,
             "fullscreen": self._full_screen,
         }
         for feature_id, on in pressed.items():
@@ -6224,8 +6290,8 @@ class MainWindow(QMainWindow):
         now = time.monotonic() if now is None else now
         slept = 0
         for page in self.documents:
-            if page.isVisible():
-                page.last_seen = now
+            if page.isVisible() or page.view is self.read_aloud_bar.view:
+                page.last_seen = now  # seen, or being read aloud
             elif not page.asleep and tab_sleep.time_to_sleep(self.settings, now - page.last_seen):
                 slept += page.sleep()
         return slept
@@ -6936,6 +7002,7 @@ class MainWindow(QMainWindow):
         view.paragraph_tool.nothing_here.connect(self._no_paragraph_here)
         view.paragraph_tool.scan_read.connect(self._scan_is_read)
         view.translation_wanted.connect(lambda: self.translate_selection())
+        view.read_aloud_wanted.connect(lambda start, v=view: self.read_aloud(v, start))
         view.text_corrected.connect(self._text_corrected)
         view.doc_link_clicked.connect(lambda link, p=page: self.follow_doc_link(p, link))
         view.address_clicked.connect(self.follow_address)
@@ -7569,6 +7636,7 @@ class MainWindow(QMainWindow):
         self.zoom_control.set_view(page.view)
         self._refresh_places()
         self.translate_panel.set_view(page.view if self.documents else None)
+        self.read_aloud_bar.front_changed(page.view)
         # The box at the top shows what is being searched in this document.
         searching = page.search_panel.isVisible()
         self.search_box.setText(page.search_panel.box.text() if searching else "")
@@ -8833,6 +8901,7 @@ class MainWindow(QMainWindow):
             page.search_panel.search_now()  # what is found may be more now
         if written:
             self.translate_panel.text_recognised(page.view)
+            self.read_aloud_bar.text_recognised(page.view)
 
     def cancel_text_recognition(self, page: DocumentPage | None = None) -> None:
         page = page or self.current_document
@@ -9727,7 +9796,9 @@ class MainWindow(QMainWindow):
             self.restoreGeometry(QByteArray.fromBase64(geometry.encode("ascii")))
 
     def shutdown_documents(self) -> None:
-        """Stop the helper processes of every tab. Safe to call more than once."""
+        """Stop the helper processes of every tab, and the voice. Safe to call
+        more than once."""
+        self.read_aloud_bar.shutdown()
         for page in [*self.documents, self._spare]:
             page.shutdown()
 

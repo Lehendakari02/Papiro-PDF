@@ -129,6 +129,14 @@ FEATURES: list[Feature] = [
         "euskera gallego english translate lengua extranjera",
     ),
     _f(
+        "read_aloud",
+        READ,
+        "Leer en voz alta",
+        "Oír el documento con una voz del ordenador, viendo por dónde va; empieza en lo "
+        "seleccionado o en lo que se ve, y no necesita internet",
+        "voz audio escuchar oír altavoz narrador lectura sonido hablar pronunciar repasar",
+    ),
+    _f(
         "zoom_in",
         READ,
         "Acercar",
@@ -799,6 +807,7 @@ SHORT_NAMES = {
     "snapshot": QT_TRANSLATE_NOOP("Features", "Capturar"),
     "fit_page": QT_TRANSLATE_NOOP("Features", "Página entera"),
     "email": QT_TRANSLATE_NOOP("Features", "Correo"),
+    "read_aloud": QT_TRANSLATE_NOOP("Features", "En voz alta"),
 }
 
 
@@ -829,8 +838,8 @@ GROUPS = {
             QT_TRANSLATE_NOOP("Features", "Más"),
             QT_TRANSLATE_NOOP(
                 "Features",
-                "Reconocer texto, ver al lado, poner una imagen, enlazar, carpeta de documentos, "
-                "márgenes y hojas",
+                "Reconocer texto, ver al lado, leer en voz alta, poner una imagen, enlazar, "
+                "carpeta de documentos, márgenes y hojas",
             ),
             "more_tools",
         ),
@@ -855,7 +864,8 @@ GROUPS = {
 }
 
 # Functions wanted in the middle of other work: in that menu too.
-ALSO_IN_MENU = {"beside": "more_study"}  # studying with two documents
+# (Studying with two documents, or listening to go over it.)
+ALSO_IN_MENU = {"beside": "more_study", "read_aloud": "more_study"}
 
 IN_MENU = {
     "edit_images": "edit_text",
@@ -875,6 +885,7 @@ IN_MENU = {
     "clean_copy": "annotations",
     "ocr": "more_study",
     "fit_comfortable": "fit_width",
+    "fit_page": "fit_width",
     "beside": "two_views",
     "two_pages": "two_views",
     "add_image": "more_study",

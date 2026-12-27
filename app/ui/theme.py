@@ -477,6 +477,9 @@ QLabel#paletteHint, QLabel#paletteEmpty {{ color: {c.muted}; font-size: 9pt; }}
 QFrame#updateBanner, QFrame#ocrBanner, QFrame#tipBanner, QFrame#formBar {{
     background: {c.accent_soft}; border-bottom: 1px solid {c.border};
 }}
+QFrame#readAloudBar {{ background: {c.accent_soft}; border-top: 1px solid {c.border}; }}
+QFrame#readAloudBar QPushButton {{ padding: 4px 10px; }}
+QLabel#readAloudNote {{ color: {c.text}; font-weight: 600; }}
 QFrame#formBar QPushButton, QFrame#formBar QToolButton {{ padding: 4px 10px; }}
 QFrame#formBar QPushButton:checked {{
     background: {c.accent}; color: {c.on_accent}; border-color: {c.accent};
