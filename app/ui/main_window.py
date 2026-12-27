@@ -6271,6 +6271,7 @@ class MainWindow(QMainWindow):
             pending = page.view.has_draft or page.view.modified
             if pending != bool(self.save_state_label.property("pending")):
                 self._refresh_save_actions()
+                self._tell_if_closed(page, pending)
 
     def _modified_changed(self, page: DocumentPage) -> None:
         if page in self.documents:
@@ -6279,6 +6280,23 @@ class MainWindow(QMainWindow):
             self.document_tabs.setTabText(index, self._tab_title(page))
         if page is self.current_document:
             self._refresh_save_actions()
+            self._tell_if_closed(page, page.view.modified)
+
+    def _tell_if_closed(self, page: DocumentPage, changed: bool) -> None:
+        """With the first change of a document closed by a signature, not after
+        an hour of work, when saving it."""
+        if (
+            changed
+            and page.closed_by_signature
+            and save_checks.SIGNED not in page.accepted_warnings
+        ):
+            self.statusBar().showMessage(
+                self.tr(
+                    "Documento cerrado por su firma: este cambio la anularía. Guárdalo en una "
+                    "copia, o deshazlo con Ctrl+Z."
+                ),
+                STATUS_MESSAGE_MS * 2,
+            )
 
     @staticmethod
     def _tab_title(page: DocumentPage) -> str:
@@ -7524,7 +7542,8 @@ class MainWindow(QMainWindow):
         if remembered is not None and not self._full_screen:
             self.show_side_panel(remembered, remember=False)
         self._save_session()
-        if save_checks.is_closed(page.path, document.password):
+        page.closed_by_signature = save_checks.is_closed(page.path, document.password)
+        if page.closed_by_signature:
             self.statusBar().showMessage(
                 self.tr(
                     "Este documento está firmado y cerrado: su firma no permite cambios. Para "
@@ -8781,6 +8800,8 @@ class MainWindow(QMainWindow):
         return menu
 
     def _form_found(self, page: DocumentPage) -> None:
+        if page.closed_by_signature:
+            return  # nothing to fill: it was told on opening it
         if page is self.current_document and page.view.markup_tool != FORM_TOOL:
             self.statusBar().showMessage(
                 self.tr(
@@ -9791,7 +9812,19 @@ class MainWindow(QMainWindow):
                 )
         self.batch_summary = "\n".join(lines)  # the tests read it
         if self.show_problem_dialogs:
-            QMessageBox.information(self, self.tr("Firmar varios documentos"), self.batch_summary)
+            box = QMessageBox(self)
+            box.setIcon(QMessageBox.Icon.Information)
+            box.setWindowTitle(self.tr("Firmar varios documentos"))
+            box.setText(self.batch_summary)
+            show = None
+            if signed:
+                show = box.addButton(self.tr("Abrir la carpeta"), QMessageBox.ButtonRole.ActionRole)
+            box.setDefaultButton(
+                box.addButton(self.tr("Cerrar"), QMessageBox.ButtonRole.RejectRole)
+            )
+            box.exec()
+            if show is not None and box.clickedButton() is show:
+                show_in_folder(signed[0].target)
 
     def _sign_without_timestamp(self) -> bool:
         if self.timestamp_failed_answer is not None:

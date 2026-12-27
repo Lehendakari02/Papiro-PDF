@@ -27,6 +27,7 @@ from app.core.batch_signing import (
     TOP_RIGHT,
     Placement,
 )
+from app.ui.organize_dialogs import _FileList
 from app.ui.sign_dialog import closing_explained
 
 INVISIBLE = "invisible"
@@ -59,12 +60,12 @@ class BatchSignDialog(QDialog):
         )
         explanation.setWordWrap(True)
 
-        self.list = QListWidget()
+        self.list = _FileList(self.add)  # they can also be dropped here
         self.list.setAccessibleName(self.tr("Documentos que se van a firmar"))
         self.list.setSelectionMode(QListWidget.SelectionMode.ExtendedSelection)
         self.list.itemSelectionChanged.connect(self._update_buttons)
 
-        add = QPushButton(self.tr("&Añadir documentos…"))
+        self.add_button = add = QPushButton(self.tr("&Añadir documentos…"))
         add.clicked.connect(self.choose_files)
         self.add_open_button = QPushButton(self.tr("Añadir los &abiertos"))
         self.add_open_button.setEnabled(bool(self.open_documents))
@@ -183,8 +184,10 @@ class BatchSignDialog(QDialog):
     def _update_buttons(self) -> None:
         count = self.list.count()
         self.sign_button.setEnabled(count > 0)
+        # What Enter does, and what stands out: the next step.
+        (self.sign_button if count else self.add_button).setDefault(True)
         self.sign_button.setText(
-            self.tr("Firmar {0} documentos").format(count) if count != 1 else self.tr("Firmar")
+            self.tr("Firmar {0} documentos").format(count) if count > 1 else self.tr("Firmar")
         )
         self.remove_button.setEnabled(bool(self.list.selectedItems()))
         self.corner_box.setEnabled(self.where_box.currentData() != INVISIBLE)

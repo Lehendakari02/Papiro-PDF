@@ -25,7 +25,7 @@ import re
 import unicodedata
 from dataclasses import dataclass
 
-from app.core import form_calc, form_detect
+from app.core import form_calc, form_detect, save_checks
 from app.core.commands import CommandError, register_reader
 from app.core.notes import MONO, SANS, SERIF
 
@@ -648,8 +648,8 @@ def sign_places(doc, number: int) -> list[tuple[str, tuple[float, float, float, 
 
     page = doc[number]
     empty = set(unsigned_places(doc, page))
-    if not empty:
-        return []
+    if not empty or (save_checks.allows_no_changes(doc) and save_checks.has_signed_field(doc)):
+        return []  # a document closed by a signature admits no more
     found = []
     for widget in page.widgets(types=[pymupdf.PDF_WIDGET_TYPE_SIGNATURE]) or ():
         box = (widget.rect * page.rotation_matrix).normalize()
