@@ -125,3 +125,134 @@ def test_a_picture_already_past_the_edge_keeps_its_size_but_does_not_grow():
     box = (500.0, 100.0, 700.0, 200.0)  # sticks out on the right
     same = page_images.resized_box(box, (500, 100), (800, 200), PAGE)
     assert same == (500, 100, 700, 200)
+
+
+# ---- through a window, as Word draws them ------------------------------------------
+
+
+def _through_a_window(window: str = "50 490 100 50", inside: str = "") -> pymupdf.Document:
+    """A red picture at (50, 60)-(150, 110), drawn as Word does."""
+    doc = _doc()
+    page = doc[0]
+    page.clean_contents()
+    name = next(one[7] for one in page.get_images(full=True) if one[2:4] == (40, 20))
+    start = f"1 1 1 rg 0 0 400 600 re f\nq {window} re W* n {inside} "
+    draw = f"100 0 0 50 50 490 cm /{name} Do Q\n"
+    text = "BT /helv 12 Tf 0 g 50 560 Td (Encima y debajo) Tj ET\n"
+    xref = page.get_contents()[0]
+    doc.update_stream(xref, (start + draw + text).encode())
+    return doc
+
+
+def _red(doc, *places) -> list[bool]:
+    pixmap = doc[0].get_pixmap()
+    return [pixmap.pixel(x, y)[:3] == (200, 0, 0) for x, y in places]
+
+
+def test_a_picture_with_a_window_is_seen_whole_where_it_goes():
+    with _through_a_window(inside="/Nothing gs") as doc:
+        image = page_images.page_images(doc, 0)[0]
+        assert image.box == pytest.approx((50, 60, 150, 110)) and not image.whole
+        order = page_images.move_image(image, 0, (200, 300, 400, 400)).prepared(doc)
+        order.apply(doc)
+        assert _red(doc, (100, 80), (205, 305), (395, 395)) == [False, True, True]
+        assert b"/Nothing gs" in doc[0].read_contents().split(b"Do")[0].split(b"Q")[-1]
+        (moved,) = page_images.page_images(doc, 0)
+        page_images.move_image(moved, 0, (50, 200, 100, 225)).prepared(doc).apply(doc)
+        assert _red(doc, (300, 350), (55, 205), (95, 220)) == [False, True, True]
+        assert "Encima y debajo" in doc[0].get_text()
+
+
+def test_a_cropped_picture_keeps_its_crop_when_it_moves():
+    with _through_a_window("50 490 50 50") as doc:  # only its left half
+        image = page_images.page_images(doc, 0)[0]
+        assert image.box == pytest.approx((50, 60, 100, 110))
+        assert image.whole == pytest.approx((50, 60, 150, 110))
+        page_images.move_image(image, 0, (200, 300, 250, 350)).prepared(doc).apply(doc)
+        assert _red(doc, (205, 325), (245, 325), (255, 325)) == [True, True, False]
+
+
+def test_a_browser_window_round_the_page_changes_nothing_of_the_order():
+    with _through_a_window("0 0 400 600") as doc:
+        image = page_images.page_images(doc, 0)[0]
+        page_images.move_image(image, 0, (200, 300, 300, 350)).prepared(doc).apply(doc)
+        data = doc[0].read_contents()
+        assert data.index(b" Do") < data.index(b"BT"), "still under the text"
+        assert _red(doc, (100, 80), (250, 325)) == [False, True]
+
+
+@pytest.mark.parametrize("window", ["50 490 100 50", "0 0 400 600"])
+def test_a_picture_is_cropped_and_the_rest_can_come_back(window):
+    with _through_a_window(window) as doc:
+        image = page_images.page_images(doc, 0)[0]
+        order = page_images.crop_image(image, 0, (75, 0, 125, 600)).prepared(doc)
+        assert command_from_dict(order.to_dict()) == order
+        order.apply(doc)
+        assert _red(doc, (70, 80), (80, 80), (120, 80), (130, 80)) == [False, True, True, False]
+        cropped = page_images.page_images(doc, 0)[0]
+        assert cropped.box == pytest.approx((75, 60, 125, 110))
+        page_images.crop_image(cropped, 0, cropped.whole).prepared(doc).apply(doc)
+        assert _red(doc, (55, 80), (145, 80)) == [True, True]
+        assert not page_images.page_images(doc, 0)[0].whole
+        assert page_images.crop_image(cropped, 0, (0, 0, 10, 10)) is None
+
+
+@pytest.mark.parametrize("rotation", [0, 90])
+def test_a_picture_is_turned_and_mirrored(rotation):
+    with _doc() as doc:
+        two = pymupdf.Pixmap(pymupdf.csRGB, pymupdf.IRect(0, 0, 40, 20), False)
+        two.set_rect(two.irect, (0, 0, 200))
+        two.set_rect(pymupdf.IRect(0, 0, 20, 20), (200, 0, 0))  # its left half, red
+        doc[0].insert_image(pymupdf.Rect(100, 200, 200, 250), stream=two.tobytes("png"))
+        doc[0].set_rotation(rotation)
+        size = (doc[0].rect.width, doc[0].rect.height)
+
+        def corners():
+            """Whether it is red up left, up right, down right and down left."""
+            image = page_images.page_images(doc, 0)[2]
+            x0, y0, x1, y1 = (round(value) for value in image.box)
+            places = ((x0 + 5, y0 + 5), (x1 - 5, y0 + 5), (x1 - 5, y1 - 5), (x0 + 5, y1 - 5))
+            return image, _red(doc, *places)
+
+        image, (a, b, c, d) = corners()
+        assert sorted((a, b, c, d)) == [False, False, True, True]
+        for how, wanted in (
+            (page_images.RIGHT, [d, a, b, c]),
+            (page_images.LEFT, [b, c, d, a]),
+            (page_images.MIRROR, [b, a, d, c]),
+            (page_images.UPSIDE, [d, c, b, a]),
+        ):
+            order, box = page_images.turn_image(image, 0, how, size)
+            order = order.prepared(doc)
+            order.apply(doc)
+            new, now = corners()
+            assert new.box == pytest.approx(box, abs=0.01) and now == wanted, how
+            order.undo(doc)
+
+
+def test_a_long_picture_turned_still_fits_on_the_page():
+    with _doc() as doc:
+        image = page_images.page_images(doc, 0)[0]
+        tall = page_images.move_image(image, 0, (10, 50, 110, 590)).prepared(doc)
+        tall.apply(doc)
+        image = page_images.page_images(doc, 0)[0]
+        order, box = page_images.turn_image(image, 0, page_images.RIGHT, (400, 600))
+        assert box[0] >= -0.01 and box[2] <= 400.01 and box[3] <= 600
+        order.prepared(doc).apply(doc)
+        assert page_images.page_images(doc, 0)[0].box == pytest.approx(box, abs=0.01)
+
+
+def test_to_the_front_and_to_the_back():
+    with _through_a_window() as doc:
+        page = doc[0]
+        page.draw_rect((50, 60, 100, 110), color=(0, 0, 1), fill=(0, 0, 1))
+        assert _red(doc, (70, 80), (120, 80)) == [False, True]
+        image = page_images.page_images(doc, 0)[0]
+        front = page_images.order_image(image, 0, page_images.FRONT).prepared(doc)
+        front.apply(doc)
+        assert _red(doc, (70, 80), (120, 80)) == [True, True]
+        image = page_images.page_images(doc, 0)[0]
+        page_images.order_image(image, 0, page_images.BACK).prepared(doc).apply(doc)
+        # Under the blue square, but not under the white the page is painted with.
+        assert _red(doc, (70, 80), (120, 80)) == [False, True]
+        assert "Encima y debajo" in doc[0].get_text()

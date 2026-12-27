@@ -5742,8 +5742,8 @@ class MainWindow(QMainWindow):
         view.set_markup_tool(IMAGE_TOOL)
         self.statusBar().showMessage(
             self.tr(
-                "Haz clic en una imagen para elegirla: arrástrala, tira de una esquina, Supr "
-                "la quita y el botón derecho la sustituye (Esc: dejarlo)."
+                "Haz clic en una imagen para elegirla: arrástrala, tira de una esquina o usa "
+                "su barra para girarla, recortarla o sustituirla (Esc: dejarlo)."
             ),
             STATUS_MESSAGE_MS * 2,
         )
@@ -5792,7 +5792,7 @@ class MainWindow(QMainWindow):
         picked one is. A phone photo is put as it is seen (turned by its
         note, EXIF)."""
         view = self.pdf_view
-        if view.picked_image() is None:
+        if view.image_tool.picked() is None:
             return False
         if path is None:
             path = self.swap_image_answer
@@ -5813,7 +5813,7 @@ class MainWindow(QMainWindow):
                 self.tr("No se ha podido leer esa imagen."), STATUS_MESSAGE_MS
             )
             return False
-        if not view.swap_picked_image(picture):
+        if not view.image_tool.swap(picture):
             return False
         self.statusBar().showMessage(
             self.tr("Imagen sustituida. Deshacer (Ctrl+Z) la deja como estaba."),
@@ -7357,9 +7357,9 @@ class MainWindow(QMainWindow):
         view.cropped.connect(self._cropped)
         view.blank_pages_found.connect(lambda found, v=view: self._blank_pages_found(v, found))
         view.pages_copied.connect(lambda found, v=view: self._pages_copied(v, found))
-        view.image_swap_wanted.connect(lambda: self.swap_picked_image())
+        view.image_tool.swap_wanted.connect(lambda: self.swap_picked_image())
         view.picture_came.connect(self._picture_taken)
-        view.no_image_here.connect(self._no_image_here)
+        view.image_tool.nothing_here.connect(self._no_image_here)
         view.shape_tool.nothing_here.connect(self._no_shape_here)
         designer = view.form_designer
         designer.told.connect(

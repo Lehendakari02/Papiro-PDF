@@ -1371,6 +1371,10 @@ msgstr "Amaitzean zenbat egin dituen esaten dizu, eta egin ez dituenak banan-ban
 msgid "Al terminar una palabra mal escrita, sale subrayada en rojo."
 msgstr "Gaizki idatzitako hitz bat amaitzean, gorriz azpimarratuta ateratzen da."
 
+#: app/ui/help_topics.py
+msgid "Al tirar de una esquina no se deforma; con Mayús, sí. Al arrastrarla con Mayús va recta. No se sale de la página: se para en el borde."
+msgstr "Izkina batetik tiratzean ez da deformatzen; Maius-ekin, bai. Maius-ekin arrastatzean zuzen doa. Ez da orritik ateratzen: ertzean gelditzen da."
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/zoom_control.py
@@ -2105,6 +2109,7 @@ msgid "Borrador"
 msgstr "Borragoma"
 
 #: app/ui/conversation_panel.py
+#: app/ui/image_tool.py
 #: app/ui/measure_panel.py
 #: app/ui/note_panel.py
 #: app/ui/picked_bar.py
@@ -3547,6 +3552,7 @@ msgstr "Kopiatu oharra"
 msgid "Copiar la dirección"
 msgstr "Kopiatu helbidea"
 
+#: app/ui/image_tool.py
 #: app/ui/pdf_view.py
 msgid "Copiar la imagen"
 msgstr "Irudia kopiatu"
@@ -5369,10 +5375,6 @@ msgid "Elige «Capas» (en la flecha de «Miniaturas», en Leer, o en el menú V
 msgstr "Aukeratu «Geruzak» («Koadro txikiak» botoiaren gezian, Irakurri moduan, edo Ikusi menuan). Zerrenda ezkerrean irekitzen da."
 
 #: app/ui/help_topics.py
-msgid "Elige «Editar imágenes»: cada imagen del documento sale con un marco."
-msgstr "Aukeratu «Editatu irudiak»: dokumentuko irudi bakoitza marko batekin ateratzen da."
-
-#: app/ui/help_topics.py
 msgid "Elige «Intercalar caras escaneadas» y pulsa «Ordenar»: quedan delante, detrás, delante, detrás…"
 msgstr "Aukeratu «Tartekatu eskaneatutako aldeak» eta sakatu «Ordenatu»: aurrean, atzean, aurrean, atzean… geratzen dira."
 
@@ -5611,6 +5613,10 @@ msgstr "Mac-en: Sistemaren ezarpenak → Irisgarritasuna → ozen irakurritako e
 #: app/ui/print_dialog.py
 msgid "En orden &inverso"
 msgstr "&Alderantzizko ordenan"
+
+#: app/ui/help_topics.py
+msgid "En Organizar, abre el menú de «Editar texto» y elige «Editar imágenes»: cada imagen del documento sale con un marco."
+msgstr "Antolatu atalean, ireki «Editatu testua» menua eta aukeratu «Editatu irudiak»: dokumentuko irudi bakoitza marko batekin agertzen da."
 
 #: app/ui/help_topics.py
 msgid "En Organizar, abre el menú de «Editar texto» y elige «Editar líneas y recuadros»."
@@ -7093,8 +7099,8 @@ msgid "fosforito rotulador marcar amarillo"
 msgstr "fluoreszente errotuladore markatu hori"
 
 #: app/ui/help_topics.py
-msgid "foto logo mover quitar sustituir"
-msgstr "argazki logo mugitu kendu ordeztu"
+msgid "foto logo mover quitar sustituir girar voltear recortar delante detrás copiar guardar"
+msgstr "argazki logo mugitu kendu ordeztu biratu irauli moztu aurrean atzean kopiatu gorde"
 
 #: app/ui/photo_scan_dialog.py
 msgid "Foto sin retocar"
@@ -7149,11 +7155,13 @@ msgstr "Biratu &eskuinera"
 msgid "Girar a la &izquierda"
 msgstr "Biratu e&zkerrera"
 
+#: app/ui/image_tool.py
 #: app/ui/main_window.py
 #: app/ui/side_panel.py
 msgid "Girar a la derecha"
 msgstr "Biratu eskuinera"
 
+#: app/ui/image_tool.py
 #: app/ui/main_window.py
 #: app/ui/side_panel.py
 msgid "Girar a la izquierda"
@@ -7485,6 +7493,7 @@ msgstr "Gorde pasahitzik gabeko kopia honela"
 msgid "Guardar la imagen"
 msgstr "Irudia gorde"
 
+#: app/ui/image_tool.py
 #: app/ui/pdf_view.py
 msgid "Guardar la imagen…"
 msgstr "Irudia gorde…"
@@ -7748,8 +7757,8 @@ msgid "Haz clic en un subrayado para cambiarle el color sin hacerlo otra vez."
 msgstr "Egin klik azpimarra batean kolorea aldatzeko berriro egin gabe."
 
 #: app/ui/main_window.py
-msgid "Haz clic en una imagen para elegirla: arrástrala, tira de una esquina, Supr la quita y el botón derecho la sustituye (Esc: dejarlo)."
-msgstr "Egin klik irudi batean aukeratzeko: arrastatu, tiratu izkina batetik, Supr-ek kentzen du eta eskuineko botoiak ordezten du (Esc: utzi)."
+msgid "Haz clic en una imagen para elegirla: arrástrala, tira de una esquina o usa su barra para girarla, recortarla o sustituirla (Esc: dejarlo)."
+msgstr "Egin klik irudi batean aukeratzeko: arrastatu, tiratu izkina batetik edo erabili bere barra biratzeko, mozteko edo ordezteko (Esc: utzi)."
 
 #: app/ui/main_window.py
 msgid "Haz clic en una línea o un recuadro del documento. Doble clic: todo lo que está unido, como una tabla (Esc: dejarlo)."
@@ -7760,8 +7769,8 @@ msgid "Haz clic en una línea, un recuadro o un fondo de color del documento."
 msgstr "Egin klik dokumentuko marra, lauki edo koloretako hondo batean."
 
 #: app/ui/help_topics.py
-msgid "Haz clic en una para elegirla. Arrástrala para moverla, o tira de una esquina para hacerla más grande o más pequeña (con Mayús, sin guardar la proporción). No se sale de la página: se para en el borde."
-msgstr "Egin klik batean aukeratzeko. Arrastatu mugitzeko, edo tiratu izkina batetik handiago edo txikiago egiteko (Maius-ekin, proportzioa gorde gabe). Ez da orrialdetik ateratzen: ertzean gelditzen da."
+msgid "Haz clic en una para elegirla. Arrástrala para moverla, o tira de una esquina para hacerla más grande o más pequeña."
+msgstr "Egin klik batean aukeratzeko. Arrastatu mugitzeko, edo tiratu izkina batetik handiago edo txikiago egiteko."
 
 #: app/ui/help_topics.py
 msgid "Haz clic en uno y escribe directamente en la página: cambia, añade o borra lo que quieras."
@@ -8265,6 +8274,10 @@ msgid "La barra espaciadora lo para y lo pone en marcha otra vez."
 msgstr "Zuriune-barrak gelditu eta berriro abiarazten du."
 
 #: app/ui/help_topics.py
+msgid "La barra que sale encima la sustituye por otra, la gira, le da la vuelta, la recorta, la pone delante o detrás de lo demás, la copia, la guarda en un archivo o la borra."
+msgstr "Gainean agertzen den barrak beste batekin ordezten du, biratzen du, iraultzen du, mozten du, gainerakoaren aurrean edo atzean jartzen du, kopiatzen du, fitxategi batean gordetzen du edo ezabatzen du."
+
+#: app/ui/help_topics.py
 msgid "La casilla «Con las anotaciones» decide si salen tus subrayados y notas."
 msgstr "«Oharrekin» laukiak erabakitzen du zure azpimarrak eta oharrak ateratzen diren."
 
@@ -8375,6 +8388,10 @@ msgstr "Arkatzaren borragomak, edo bere botoiak, ezabatzen dute."
 #: app/ui/many_files_dialog.py
 msgid "La imagen de la marca de agua («{0}») ya no está donde estaba: pulsa «Elegir…»."
 msgstr "Ur-markaren irudia («{0}») ez dago jada zegoen tokian: sakatu «Aukeratu…»."
+
+#: app/ui/help_topics.py
+msgid "La imagen nueva se pone derecha y del mismo tamaño, sin deformarse."
+msgstr "Irudi berria zuzen eta tamaina berean jartzen da, deformatu gabe."
 
 #: app/ui/help_topics.py
 msgid "La imagen sale en la página que ves: arrástrala a su sitio y tira de una esquina para cambiar el tamaño."
@@ -8599,8 +8616,8 @@ msgid "las fechas en que se creó y se cambió"
 msgstr "sortu eta aldatu zen datak"
 
 #: app/ui/help_topics.py
-msgid "Las flechas la mueven poco a poco (con Mayús, más). Esc o el botón otra vez dejan la herramienta."
-msgstr "Geziek poliki-poliki mugitzen dute (Maius-ekin, gehiago). Esc-ek edo botoiak berriro tresna uzten dute."
+msgid "Las flechas la mueven poco a poco (con Mayús, más) y Supr la quita. Esc o el botón otra vez dejan la herramienta. El botón derecho ofrece lo mismo que la barra."
+msgstr "Geziek poliki-poliki mugitzen dute (Maius-ekin, gehiago) eta Supr teklak kentzen du. Esc-ek edo botoiak berriro tresna uzten dute. Eskuineko botoiak barrak eskaintzen duen bera eskaintzen du."
 
 #: app/ui/help_topics.py
 msgid "Las formas que añades tú en Anotar no son de aquí: se cambian con un clic en ellas. Las líneas de una página escaneada son parte de la foto."
@@ -9006,6 +9023,10 @@ msgstr "Taula 1 dauka."
 #: app/ui/main_window.py
 msgid "Lleva {0} tablas, cada una en su hoja."
 msgstr "{0} taula dauzka, bakoitza bere orrian."
+
+#: app/ui/image_tool.py
+msgid "Llevar detrás de todo"
+msgstr "Eraman guztiaren atzera"
 
 #: app/ui/settings_dialog.py
 msgid "Lo averigua solo, página a página"
@@ -11230,8 +11251,8 @@ msgid "Para quitar esa protección, pulsa «Contraseña» y escribe la del autor
 msgstr "Babes hori kentzeko, sakatu «Pasahitza» eta idatzi egilearena."
 
 #: app/ui/help_topics.py
-msgid "Para quitarla, pulsa Supr. Para poner otra en su lugar, clic derecho y «Sustituir la imagen…»: la nueva se pone derecha y del mismo tamaño, sin deformarse."
-msgstr "Kentzeko, sakatu Supr. Haren ordez beste bat jartzeko, eskuineko klik eta «Ordeztu irudia…»: berria zuzen eta tamaina berean jartzen da, deformatu gabe."
+msgid "Para recortarla, pulsa «Recortar», arrastra los puntos del marco hasta dejar dentro lo que quieres que se vea y pulsa Intro (Esc: dejarla como estaba)."
+msgstr "Mozteko, sakatu «Moztu», arrastatu markoaren puntuak ikusi nahi duzuna barruan utzi arte eta sakatu Sartu (Esc: zegoen bezala utzi)."
 
 #: app/ui/help_topics.py
 msgid "Para tapar también un nombre o una dirección, escríbelo en la casilla de arriba."
@@ -11722,6 +11743,10 @@ msgstr "Jarri sarrera-zenbakia (bat gehiago aldi bakoitzean)"
 #: app/ui/measure_panel.py
 msgid "Poner o cambiar la escala: escribiéndola o midiendo algo conocido"
 msgstr "Eskala jarri edo aldatu: idatzita edo ezaguna den zerbait neurtuta"
+
+#: app/ui/image_tool.py
+msgid "Poner otra imagen en su lugar, sin deformarla"
+msgstr "Beste irudi bat jarri haren lekuan, deformatu gabe"
 
 #: app/ui/everyday.py
 msgid "poner sello; poner tic; marcar casilla; poner visto bueno; sello de pagado"
@@ -12848,14 +12873,14 @@ msgid "Quitar este párrafo"
 msgstr "Kendu paragrafo hau"
 
 #: app/ui/everyday.py
-msgid "quitar imagen; borrar imagen; borrar foto; cambiar imagen; mover imagen; mover foto; quitar logo; editar pdf"
-msgstr "irudia kendu; irudia ezabatu; argazkia ezabatu; irudia aldatu; irudia mugitu; argazkia mugitu; logoa kendu; pdf-a editatu"
+msgid "quitar imagen; borrar imagen; borrar foto; cambiar imagen; mover imagen; mover foto; quitar logo; girar imagen; voltear imagen; recortar imagen; recortar foto; traer al frente; enviar al fondo; editar pdf"
+msgstr "irudia kendu; irudia ezabatu; argazkia ezabatu; irudia aldatu; irudia mugitu; argazkia mugitu; logoa kendu; irudia biratu; irudia irauli; irudia moztu; argazkia moztu; aurrera ekarri; atzera bidali; pdf-a editatu"
 
 #: app/ui/pdf_view.py
 msgid "Quitar la flecha y el recuadro"
 msgstr "Kendu gezia eta laukia"
 
-#: app/ui/pdf_view.py
+#: app/ui/image_tool.py
 msgid "Quitar la imagen"
 msgstr "Kendu irudia"
 
@@ -12944,6 +12969,10 @@ msgstr "Kendu zigilu bat"
 #: app/ui/everyday.py
 msgid "quitar una línea; borrar una raya; borrar una línea; quitar un recuadro; borrar un cuadro; mover una línea; quitar una tabla; borrar los bordes; cambiar el color de una tabla; cambiar el color de fondo; hacer una línea más gruesa; alargar una línea"
 msgstr "marra bat kendu; lerro bat ezabatu; marra bat ezabatu; lauki bat kendu; koadro bat ezabatu; marra bat mugitu; taula bat kendu; ertzak ezabatu; taula baten kolorea aldatu; hondoko kolorea aldatu; marra bat lodiagoa egin; marra bat luzatu"
+
+#: app/ui/image_tool.py
+msgid "Quitarla de la página (Supr)"
+msgstr "Orritik kendu (Supr)"
 
 #: app/ui/conversation_panel.py
 msgid "Quitarla de la página, con sus respuestas"
@@ -13117,6 +13146,10 @@ msgstr "Mozten…"
 msgid "Recortar"
 msgstr "Moztu"
 
+#: app/ui/image_tool.py
+msgid "Recortar la imagen"
+msgstr "Moztu irudia"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "recortar márgenes bordes cortar cuadro escaneo blanco negro zona visible"
@@ -13127,6 +13160,10 @@ msgstr "moztu marjinak ertzak ebaki koadro eskaneatze zuri beltz eremu ikusgai"
 #: app/ui/help_topics.py
 msgid "Recortar páginas"
 msgstr "Moztu orrialdeak"
+
+#: app/ui/image_tool.py
+msgid "Recortar: elegir qué parte de la imagen se ve"
+msgstr "Moztu: aukeratu irudiaren zein zati ikusten den"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -14659,7 +14696,7 @@ msgstr "Supr teklak ezabatzen du; Ctrl+C, Ctrl+V eta Ctrl+D teklek kopiatu, itsa
 msgid "Sustituir"
 msgstr "Ordeztu"
 
-#: app/ui/pdf_view.py
+#: app/ui/image_tool.py
 msgid "Sustituir la imagen…"
 msgstr "Ordeztu irudia…"
 
@@ -14668,6 +14705,10 @@ msgstr "Ordeztu irudia…"
 #: app/ui/organize_dialogs.py
 msgid "Sustituir páginas"
 msgstr "Ordeztu orrialdeak"
+
+#: app/ui/image_tool.py
+msgid "Sustituir…"
+msgstr "Ordeztu…"
 
 #: app/ui/properties_dialog.py
 msgid "Sí"
@@ -15337,6 +15378,10 @@ msgstr "pdf-a itzuli; euskarara itzuli; ingelesetik itzuli; beste hizkuntza bate
 msgid "Traer datos"
 msgstr "Ekarri datuak"
 
+#: app/ui/image_tool.py
+msgid "Traer delante de todo"
+msgstr "Ekarri guztiaren aurrera"
+
 #: app/ui/help_topics.py
 msgid "Tras un apagón o un cierre inesperado"
 msgstr "Itzalaldi baten edo ustekabeko itxiera baten ondoren"
@@ -15619,6 +15664,10 @@ msgstr "Orri lau bat"
 #: app/ui/page_marks_dialog.py
 msgid "Una ima&gen (un logotipo)"
 msgstr "Irudi ba&t (logotipo bat)"
+
+#: app/ui/help_topics.py
+msgid "Una imagen recortada no pierde lo que se tapa: pulsa «Recortar» otra vez y estira el marco. Si no debe verlo nadie, cúbrelo con «Tapar datos» antes de recortar."
+msgstr "Moztutako irudi batek ez du ezkutatutakoa galtzen: sakatu «Moztu» berriro eta luzatu markoa. Inork ikusi behar ez badu, estali «Estali datuak» tresnarekin moztu aurretik."
 
 #: app/ui/form_bar.py
 msgid "Una lista a la vista para elegir"
@@ -16112,6 +16161,14 @@ msgstr "Ikusgai, azken orrialdean"
 #: app/ui/settings_dialog.py
 msgid "Visible: un recuadro con el nombre y la fecha, donde hagas clic"
 msgstr "Ikusgai: izena eta data dituen lauki bat, klik egiten duzun lekuan"
+
+#: app/ui/image_tool.py
+msgid "Voltear: lo de arriba, abajo"
+msgstr "Irauli: goikoa, behera"
+
+#: app/ui/image_tool.py
+msgid "Voltear: lo de la izquierda, a la derecha"
+msgstr "Irauli: ezkerrekoa, eskuinera"
 
 #: app/ui/main_window.py
 msgid "Volver"

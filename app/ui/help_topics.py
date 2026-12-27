@@ -1663,23 +1663,29 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     ),
     "edit_images": (
         (
-            "Elige «Editar imágenes»: cada imagen del documento sale con un marco.",
+            "En Organizar, abre el menú de «Editar texto» y elige «Editar imágenes»: cada imagen "
+            "del documento sale con un marco.",
             "Haz clic en una para elegirla. Arrástrala para moverla, o tira de una esquina "
-            "para hacerla más grande o más pequeña (con Mayús, sin guardar la proporción). "
-            "No se sale de la página: se para en el borde.",
-            "Para quitarla, pulsa Supr. Para poner otra en su lugar, clic derecho y "
-            "«Sustituir la imagen…»: la nueva se pone derecha y del mismo tamaño, sin "
-            "deformarse.",
+            "para hacerla más grande o más pequeña.",
+            "La barra que sale encima la sustituye por otra, la gira, le da la vuelta, la recorta, "
+            "la pone delante o detrás de lo demás, la copia, la guarda en un archivo o la borra.",
+            "Para recortarla, pulsa «Recortar», arrastra los puntos del marco hasta dejar dentro "
+            "lo que quieres que se vea y pulsa Intro (Esc: dejarla como estaba).",
         ),
         (
-            "Las flechas la mueven poco a poco (con Mayús, más). Esc o el botón otra vez "
-            "dejan la herramienta.",
+            "Una imagen recortada no pierde lo que se tapa: pulsa «Recortar» otra vez y estira "
+            "el marco. Si no debe verlo nadie, cúbrelo con «Tapar datos» antes de recortar.",
+            "Al tirar de una esquina no se deforma; con Mayús, sí. Al arrastrarla con Mayús va "
+            "recta. No se sale de la página: se para en el borde.",
+            "Las flechas la mueven poco a poco (con Mayús, más) y Supr la quita. Esc o el botón "
+            "otra vez dejan la herramienta. El botón derecho ofrece lo mismo que la barra.",
+            "La imagen nueva se pone derecha y del mismo tamaño, sin deformarse.",
             "Lo que estaba encima de la imagen sigue encima, y el texto no se toca.",
             "Algunas imágenes forman parte de un dibujo y no se pueden elegir.",
             "Deshacer lo deja como estaba. Si el documento está firmado con certificado, al "
             "guardar la firma deja de valer.",
         ),
-        "foto logo mover quitar sustituir",
+        "foto logo mover quitar sustituir girar voltear recortar delante detrás copiar guardar",
     ),
     "edit_shapes": (
         (

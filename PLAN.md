@@ -3756,6 +3756,15 @@ Lo decidido de cada una:
     (`PdfView.writing_changed`).
   - Para escribir algo nuevo había que ir a otro modo → con «Editar texto», doble clic donde no
     hay nada escribe ahí (también en una casilla vacía), con la letra del texto de al lado.
+  - Al mover una imagen de un PDF hecho con Word, LibreOffice o Chrome, desaparecía o salía
+    cortada → esos programas la dibujan dentro de una ventana (`re W n`) que no se movía con
+    ella → `page_images` la saca de las ventanas que la cortarían y respeta las que son un
+    recorte de verdad (`_Window`, `_drawn_again`).
+  - «Editar imágenes» solo tenía el botón derecho → una barra encima de la elegida
+    (`ui/image_tool.py`): sustituir, girar, voltear, recortar, delante, detrás, copiar,
+    guardar y borrar. Al arrastrar se ve la imagen, y sigue elegida después de cada cambio.
+    El recorte es una ventana del propio PDF: la imagen sigue entera en el archivo, se puede
+    volver a estirar y la ayuda lo avisa.
 
 ## Después de la publicación y de la Fase 7
 Tareas que se harán cuando estén terminadas R.5 (publicación) y la Fase 7.

@@ -1371,6 +1371,10 @@ msgstr "Ao rematar diche cantos fixo e ensina un a un os que non: con contrasina
 msgid "Al terminar una palabra mal escrita, sale subrayada en rojo."
 msgstr "Ao rematar unha palabra mal escrita, sae subliñada en vermello."
 
+#: app/ui/help_topics.py
+msgid "Al tirar de una esquina no se deforma; con Mayús, sí. Al arrastrarla con Mayús va recta. No se sale de la página: se para en el borde."
+msgstr "Ao tirar dunha esquina non se deforma; con Maiús, si. Ao arrastrala con Maiús vai recta. Non sae da páxina: para no bordo."
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 #: app/ui/zoom_control.py
@@ -2105,6 +2109,7 @@ msgid "Borrador"
 msgstr "Borrador"
 
 #: app/ui/conversation_panel.py
+#: app/ui/image_tool.py
 #: app/ui/measure_panel.py
 #: app/ui/note_panel.py
 #: app/ui/picked_bar.py
@@ -3547,6 +3552,7 @@ msgstr "Copiar a anotación"
 msgid "Copiar la dirección"
 msgstr "Copiar o enderezo"
 
+#: app/ui/image_tool.py
 #: app/ui/pdf_view.py
 msgid "Copiar la imagen"
 msgstr "Copiar a imaxe"
@@ -5369,10 +5375,6 @@ msgid "Elige «Capas» (en la flecha de «Miniaturas», en Leer, o en el menú V
 msgstr "Escolle «Capas» (na frecha de «Miniaturas», en Ler, ou no menú Ver). Ábrese a lista á esquerda."
 
 #: app/ui/help_topics.py
-msgid "Elige «Editar imágenes»: cada imagen del documento sale con un marco."
-msgstr "Escolle «Editar imaxes»: cada imaxe do documento sae cun marco."
-
-#: app/ui/help_topics.py
 msgid "Elige «Intercalar caras escaneadas» y pulsa «Ordenar»: quedan delante, detrás, delante, detrás…"
 msgstr "Escolle «Intercalar caras escaneadas» e preme «Ordenar»: quedan diante, detrás, diante, detrás…"
 
@@ -5611,6 +5613,10 @@ msgstr "En Mac: Axustes do Sistema → Accesibilidade → a parte do contido lid
 #: app/ui/print_dialog.py
 msgid "En orden &inverso"
 msgstr "En orde &inversa"
+
+#: app/ui/help_topics.py
+msgid "En Organizar, abre el menú de «Editar texto» y elige «Editar imágenes»: cada imagen del documento sale con un marco."
+msgstr "En Organizar, abre o menú de «Editar texto» e elixe «Editar imaxes»: cada imaxe do documento sae cun marco."
 
 #: app/ui/help_topics.py
 msgid "En Organizar, abre el menú de «Editar texto» y elige «Editar líneas y recuadros»."
@@ -7093,8 +7099,8 @@ msgid "fosforito rotulador marcar amarillo"
 msgstr "marcador fluorescente rotulador marcar amarelo"
 
 #: app/ui/help_topics.py
-msgid "foto logo mover quitar sustituir"
-msgstr "foto logo mover quitar substituír"
+msgid "foto logo mover quitar sustituir girar voltear recortar delante detrás copiar guardar"
+msgstr "foto logo mover quitar substituír xirar voltear recortar diante detrás copiar gardar"
 
 #: app/ui/photo_scan_dialog.py
 msgid "Foto sin retocar"
@@ -7149,11 +7155,13 @@ msgstr "Xirar á &dereita"
 msgid "Girar a la &izquierda"
 msgstr "Xirar á &esquerda"
 
+#: app/ui/image_tool.py
 #: app/ui/main_window.py
 #: app/ui/side_panel.py
 msgid "Girar a la derecha"
 msgstr "Xirar á dereita"
 
+#: app/ui/image_tool.py
 #: app/ui/main_window.py
 #: app/ui/side_panel.py
 msgid "Girar a la izquierda"
@@ -7485,6 +7493,7 @@ msgstr "Gardar a copia sen contrasinal como"
 msgid "Guardar la imagen"
 msgstr "Gardar a imaxe"
 
+#: app/ui/image_tool.py
 #: app/ui/pdf_view.py
 msgid "Guardar la imagen…"
 msgstr "Gardar a imaxe…"
@@ -7748,8 +7757,8 @@ msgid "Haz clic en un subrayado para cambiarle el color sin hacerlo otra vez."
 msgstr "Fai clic nun subliñado para cambiarlle a cor sen facelo outra vez."
 
 #: app/ui/main_window.py
-msgid "Haz clic en una imagen para elegirla: arrástrala, tira de una esquina, Supr la quita y el botón derecho la sustituye (Esc: dejarlo)."
-msgstr "Fai clic nunha imaxe para escollela: arrástraa, tira dunha esquina, Supr quítaa e o botón dereito substitúea (Esc: deixalo)."
+msgid "Haz clic en una imagen para elegirla: arrástrala, tira de una esquina o usa su barra para girarla, recortarla o sustituirla (Esc: dejarlo)."
+msgstr "Fai clic nunha imaxe para elixila: arrástraa, tira dunha esquina ou usa a súa barra para xirala, recortala ou substituíla (Esc: deixalo)."
 
 #: app/ui/main_window.py
 msgid "Haz clic en una línea o un recuadro del documento. Doble clic: todo lo que está unido, como una tabla (Esc: dejarlo)."
@@ -7760,8 +7769,8 @@ msgid "Haz clic en una línea, un recuadro o un fondo de color del documento."
 msgstr "Fai clic nunha liña, un recadro ou un fondo de cor do documento."
 
 #: app/ui/help_topics.py
-msgid "Haz clic en una para elegirla. Arrástrala para moverla, o tira de una esquina para hacerla más grande o más pequeña (con Mayús, sin guardar la proporción). No se sale de la página: se para en el borde."
-msgstr "Fai clic nunha para escollela. Arrástraa para movela, ou tira dunha esquina para facela máis grande ou máis pequena (con Maiús, sen gardar a proporción). Non se sae da páxina: párase no bordo."
+msgid "Haz clic en una para elegirla. Arrástrala para moverla, o tira de una esquina para hacerla más grande o más pequeña."
+msgstr "Fai clic nunha para elixila. Arrástraa para movela, ou tira dunha esquina para facela máis grande ou máis pequena."
 
 #: app/ui/help_topics.py
 msgid "Haz clic en uno y escribe directamente en la página: cambia, añade o borra lo que quieras."
@@ -8265,6 +8274,10 @@ msgid "La barra espaciadora lo para y lo pone en marcha otra vez."
 msgstr "A barra espazadora párao e pono en marcha outra vez."
 
 #: app/ui/help_topics.py
+msgid "La barra que sale encima la sustituye por otra, la gira, le da la vuelta, la recorta, la pone delante o detrás de lo demás, la copia, la guarda en un archivo o la borra."
+msgstr "A barra que sae enriba substitúea por outra, xíraa, dálle a volta, recórtaa, pona diante ou detrás do demais, cópiaa, gárdaa nun ficheiro ou bórraa."
+
+#: app/ui/help_topics.py
 msgid "La casilla «Con las anotaciones» decide si salen tus subrayados y notas."
 msgstr "A caixa «Coas anotacións» decide se saen os teus subliñados e notas."
 
@@ -8375,6 +8388,10 @@ msgstr "A goma do lapis, ou o seu botón, borran."
 #: app/ui/many_files_dialog.py
 msgid "La imagen de la marca de agua («{0}») ya no está donde estaba: pulsa «Elegir…»."
 msgstr "A imaxe da marca de auga («{0}») xa non está onde estaba: preme «Escoller…»."
+
+#: app/ui/help_topics.py
+msgid "La imagen nueva se pone derecha y del mismo tamaño, sin deformarse."
+msgstr "A imaxe nova ponse dereita e do mesmo tamaño, sen deformarse."
 
 #: app/ui/help_topics.py
 msgid "La imagen sale en la página que ves: arrástrala a su sitio y tira de una esquina para cambiar el tamaño."
@@ -8599,8 +8616,8 @@ msgid "las fechas en que se creó y se cambió"
 msgstr "as datas en que se creou e se cambiou"
 
 #: app/ui/help_topics.py
-msgid "Las flechas la mueven poco a poco (con Mayús, más). Esc o el botón otra vez dejan la herramienta."
-msgstr "As frechas móvena pouco a pouco (con Maiús, máis). Esc ou o botón outra vez deixan a ferramenta."
+msgid "Las flechas la mueven poco a poco (con Mayús, más) y Supr la quita. Esc o el botón otra vez dejan la herramienta. El botón derecho ofrece lo mismo que la barra."
+msgstr "As frechas móvena pouco a pouco (con Maiús, máis) e Supr quítaa. Esc ou o botón outra vez deixan a ferramenta. O botón dereito ofrece o mesmo ca a barra."
 
 #: app/ui/help_topics.py
 msgid "Las formas que añades tú en Anotar no son de aquí: se cambian con un clic en ellas. Las líneas de una página escaneada son parte de la foto."
@@ -9006,6 +9023,10 @@ msgstr "Leva 1 táboa."
 #: app/ui/main_window.py
 msgid "Lleva {0} tablas, cada una en su hoja."
 msgstr "Leva {0} táboas, cada unha na súa folla."
+
+#: app/ui/image_tool.py
+msgid "Llevar detrás de todo"
+msgstr "Levar detrás de todo"
 
 #: app/ui/settings_dialog.py
 msgid "Lo averigua solo, página a página"
@@ -11230,8 +11251,8 @@ msgid "Para quitar esa protección, pulsa «Contraseña» y escribe la del autor
 msgstr "Para quitar esa protección, preme «Contrasinal» e escribe o do autor."
 
 #: app/ui/help_topics.py
-msgid "Para quitarla, pulsa Supr. Para poner otra en su lugar, clic derecho y «Sustituir la imagen…»: la nueva se pone derecha y del mismo tamaño, sin deformarse."
-msgstr "Para quitala, preme Supr. Para poñer outra no seu lugar, clic dereito e «Substituír a imaxe…»: a nova ponse dereita e do mesmo tamaño, sen deformarse."
+msgid "Para recortarla, pulsa «Recortar», arrastra los puntos del marco hasta dejar dentro lo que quieres que se vea y pulsa Intro (Esc: dejarla como estaba)."
+msgstr "Para recortala, preme «Recortar», arrastra os puntos do marco ata deixar dentro o que queres que se vexa e preme Intro (Esc: deixala como estaba)."
 
 #: app/ui/help_topics.py
 msgid "Para tapar también un nombre o una dirección, escríbelo en la casilla de arriba."
@@ -11722,6 +11743,10 @@ msgstr "Poñer número de entrada (un máis cada vez)"
 #: app/ui/measure_panel.py
 msgid "Poner o cambiar la escala: escribiéndola o midiendo algo conocido"
 msgstr "Poñer ou cambiar a escala: escribíndoa ou medindo algo coñecido"
+
+#: app/ui/image_tool.py
+msgid "Poner otra imagen en su lugar, sin deformarla"
+msgstr "Poñer outra imaxe no seu lugar, sen deformala"
 
 #: app/ui/everyday.py
 msgid "poner sello; poner tic; marcar casilla; poner visto bueno; sello de pagado"
@@ -12848,14 +12873,14 @@ msgid "Quitar este párrafo"
 msgstr "Quitar este parágrafo"
 
 #: app/ui/everyday.py
-msgid "quitar imagen; borrar imagen; borrar foto; cambiar imagen; mover imagen; mover foto; quitar logo; editar pdf"
-msgstr "quitar imaxe; borrar imaxe; borrar foto; cambiar imaxe; mover imaxe; mover foto; quitar logo; editar pdf"
+msgid "quitar imagen; borrar imagen; borrar foto; cambiar imagen; mover imagen; mover foto; quitar logo; girar imagen; voltear imagen; recortar imagen; recortar foto; traer al frente; enviar al fondo; editar pdf"
+msgstr "quitar imaxe; borrar imaxe; borrar foto; cambiar imaxe; mover imaxe; mover foto; quitar logo; xirar imaxe; voltear imaxe; recortar imaxe; recortar foto; traer á fronte; enviar ao fondo; editar pdf"
 
 #: app/ui/pdf_view.py
 msgid "Quitar la flecha y el recuadro"
 msgstr "Quitar a frecha e o recadro"
 
-#: app/ui/pdf_view.py
+#: app/ui/image_tool.py
 msgid "Quitar la imagen"
 msgstr "Quitar a imaxe"
 
@@ -12944,6 +12969,10 @@ msgstr "Quitar un selo"
 #: app/ui/everyday.py
 msgid "quitar una línea; borrar una raya; borrar una línea; quitar un recuadro; borrar un cuadro; mover una línea; quitar una tabla; borrar los bordes; cambiar el color de una tabla; cambiar el color de fondo; hacer una línea más gruesa; alargar una línea"
 msgstr "quitar unha liña; borrar unha raia; borrar unha liña; quitar un recadro; borrar un cadro; mover unha liña; quitar unha táboa; borrar os bordos; cambiar a cor dunha táboa; cambiar a cor de fondo; facer unha liña máis grosa; alongar unha liña"
+
+#: app/ui/image_tool.py
+msgid "Quitarla de la página (Supr)"
+msgstr "Quitala da páxina (Supr)"
 
 #: app/ui/conversation_panel.py
 msgid "Quitarla de la página, con sus respuestas"
@@ -13117,6 +13146,10 @@ msgstr "Recortando…"
 msgid "Recortar"
 msgstr "Recortar"
 
+#: app/ui/image_tool.py
+msgid "Recortar la imagen"
+msgstr "Recortar a imaxe"
+
 #: app/ui/features.py
 #: app/ui/help_topics.py
 msgid "recortar márgenes bordes cortar cuadro escaneo blanco negro zona visible"
@@ -13127,6 +13160,10 @@ msgstr "recortar marxes bordos cortar cadro escaneo branco negro zona visible"
 #: app/ui/help_topics.py
 msgid "Recortar páginas"
 msgstr "Recortar páxinas"
+
+#: app/ui/image_tool.py
+msgid "Recortar: elegir qué parte de la imagen se ve"
+msgstr "Recortar: elixir que parte da imaxe se ve"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -14659,7 +14696,7 @@ msgstr "Supr bórrao; Ctrl+C, Ctrl+V e Ctrl+D cópiano, pégano e duplícano."
 msgid "Sustituir"
 msgstr "Substituír"
 
-#: app/ui/pdf_view.py
+#: app/ui/image_tool.py
 msgid "Sustituir la imagen…"
 msgstr "Substituír a imaxe…"
 
@@ -14668,6 +14705,10 @@ msgstr "Substituír a imaxe…"
 #: app/ui/organize_dialogs.py
 msgid "Sustituir páginas"
 msgstr "Substituír páxinas"
+
+#: app/ui/image_tool.py
+msgid "Sustituir…"
+msgstr "Substituír…"
 
 #: app/ui/properties_dialog.py
 msgid "Sí"
@@ -15337,6 +15378,10 @@ msgstr "traducir pdf; traducir ao galego; traducir do inglés; pasar a outro idi
 msgid "Traer datos"
 msgstr "Traer datos"
 
+#: app/ui/image_tool.py
+msgid "Traer delante de todo"
+msgstr "Traer diante de todo"
+
 #: app/ui/help_topics.py
 msgid "Tras un apagón o un cierre inesperado"
 msgstr "Tras un apagamento ou un peche inesperado"
@@ -15619,6 +15664,10 @@ msgstr "Unha folla lisa"
 #: app/ui/page_marks_dialog.py
 msgid "Una ima&gen (un logotipo)"
 msgstr "Unha ima&xe (un logotipo)"
+
+#: app/ui/help_topics.py
+msgid "Una imagen recortada no pierde lo que se tapa: pulsa «Recortar» otra vez y estira el marco. Si no debe verlo nadie, cúbrelo con «Tapar datos» antes de recortar."
+msgstr "Unha imaxe recortada non perde o que se tapa: preme «Recortar» outra vez e estira o marco. Se non debe velo ninguén, cúbreo con «Tapar datos» antes de recortar."
 
 #: app/ui/form_bar.py
 msgid "Una lista a la vista para elegir"
@@ -16112,6 +16161,14 @@ msgstr "Visible, na última páxina"
 #: app/ui/settings_dialog.py
 msgid "Visible: un recuadro con el nombre y la fecha, donde hagas clic"
 msgstr "Visible: un recadro co nome e a data, onde fagas clic"
+
+#: app/ui/image_tool.py
+msgid "Voltear: lo de arriba, abajo"
+msgstr "Voltear: o de arriba, abaixo"
+
+#: app/ui/image_tool.py
+msgid "Voltear: lo de la izquierda, a la derecha"
+msgstr "Voltear: o da esquerda, á dereita"
 
 #: app/ui/main_window.py
 msgid "Volver"
