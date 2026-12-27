@@ -1,8 +1,6 @@
 """Tests for «Editar texto» in the window: click in a paragraph and write,
 drag it, take it away, and what is said when it cannot be done."""
 
-import shutil
-
 import pymupdf
 import pytest
 from PySide6.QtCore import QPoint, Qt
@@ -287,16 +285,65 @@ def test_a_click_where_there_is_no_text_says_what_to_use(window, opened, wait_un
     assert "Cuadro de texto" in window.statusBar().currentMessage()
 
 
-def test_a_scanned_page_recommends_word(window, sample, tmp_path, wait_until):
-    path = tmp_path / "escaneado.pdf"
-    shutil.copy(sample("escaneado.pdf"), path)
+def a_scan(path, text: str = SECOND) -> None:
+    """A page as a scanner gives it: a picture and nothing else."""
+    with pymupdf.open() as doc:
+        page = doc.new_page(width=400, height=300)
+        if text:
+            page.insert_textbox((50, 60, 350, 200), FIRST, fontsize=12)
+            page.insert_text((50, 130), text, fontsize=12)
+        seen = page.get_pixmap(dpi=150)
+        with pymupdf.open() as scan:
+            scan.new_page(width=400, height=300).insert_image((0, 0, 400, 300), pixmap=seen)
+            scan.save(path)
+
+
+def open_scan(window, path, wait_until):
+    window.show_problem_dialogs = False
     assert window.open_document(path)
     view = window.pdf_view
     wait_until(lambda: 0 in view.cached_pages())
+    window.set_mode(Mode.ORGANIZE)
     window.feature_actions["edit_text"].trigger()
     wait_until(lambda: view.paragraph_tool.of(0) == [])
-    click(view, place(view, 200, 200))
-    assert "Pasar a Word" in window.statusBar().currentMessage()
+    return view
+
+
+def test_a_scanned_page_is_read_and_written(window, tmp_path, wait_until):
+    path = tmp_path / "escaneado.pdf"
+    a_scan(path)
+    view = open_scan(window, path, wait_until)
+    click(view, place(view, 100, 127))
+    assert "leyendo su texto" in window.statusBar().currentMessage()
+    wait_until(lambda: isinstance(view.note_panel, ParagraphEditor), seconds=60)
+    editor = view.note_panel
+    assert editor.text == SECOND, "what was clicked, ready to be written"
+    write(editor, "El segundo párrafo es otro.")
+    editor.save()
+    settle(view, wait_until)
+    assert texts(view) == [FIRST, "El segundo párrafo es otro."]
+    # Once read, a click opens it at once.
+    click(view, middle(view, 0))
+    wait_until(lambda: isinstance(view.note_panel, ParagraphEditor))
+    assert view.note_panel.text == FIRST
+    view.close_note_panel()
+    assert view.undo()
+    wait_until(lambda: not view._changing)
+    assert view.redo()
+    wait_until(lambda: not view._changing)
+    assert window.save_document()
+    settle(view, wait_until)
+    with pymupdf.open(path) as doc:
+        assert "es otro" in doc[0].get_text() and "va debajo" not in doc[0].get_text()
+
+
+def test_a_scan_without_text_says_so(window, tmp_path, wait_until):
+    path = tmp_path / "escaneado.pdf"
+    a_scan(path, text="")
+    view = open_scan(window, path, wait_until)
+    click(view, place(view, 100, 127))
+    wait_until(lambda: "no se ha podido leer" in window.statusBar().currentMessage(), seconds=60)
+    assert view.note_panel is None
 
 
 def test_what_is_being_written_survives_a_power_cut(window, opened, wait_until):

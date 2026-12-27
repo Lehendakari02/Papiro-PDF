@@ -1371,6 +1371,7 @@ msgid "Alta, para imprimir (300 ppp)"
 msgstr "Altua, inprimatzeko (300 ppp)"
 
 #: app/ui/color_menu.py
+#: app/ui/shape_tool.py
 msgid "Amarillo"
 msgstr "Horia"
 
@@ -1655,6 +1656,10 @@ msgid "Arrástralo para moverlo, o usa las flechas. Los tiradores cambian el tam
 msgstr "Arrastatu mugitzeko, edo erabili geziak. Heldulekuek tamaina aldatzen dute."
 
 #: app/ui/help_topics.py
+msgid "Arrástralo para moverlo, tira de sus puntos para alargarlo, o usa la barra: color de la línea, grosor, color de dentro y «Borrar» (o Supr)."
+msgstr "Arrastatu mugitzeko, tiratu puntuetatik luzatzeko, edo erabili barra: marraren kolorea, lodiera, barruko kolorea eta «Ezabatu» (edo Ezabatu tekla)."
+
+#: app/ui/help_topics.py
 msgid "artículo apartado sección capítulo ley boe tema"
 msgstr "artikulu atal sekzio kapitulu lege boe gai"
 
@@ -1757,6 +1762,7 @@ msgstr "Laguntza: zer dakien egiten programak eta nola"
 
 #: app/ui/color_menu.py
 #: app/ui/page_marks_dialog.py
+#: app/ui/shape_tool.py
 #: app/ui/signature_dialog.py
 #: app/ui/text_editor.py
 msgid "Azul"
@@ -1925,6 +1931,7 @@ msgid "biblioteca temario temas carpeta progreso buscar en todos"
 msgstr "liburutegi gai-zerrenda gaiak karpeta aurrerapena bilatu denetan"
 
 #: app/ui/main_window.py
+#: app/ui/shape_tool.py
 msgid "Blanco"
 msgstr "Zuria"
 
@@ -1949,6 +1956,7 @@ msgstr "Borragoma"
 #: app/ui/conversation_panel.py
 #: app/ui/note_panel.py
 #: app/ui/picked_bar.py
+#: app/ui/shape_tool.py
 #: app/ui/signature_dialog.py
 #: app/ui/text_editor.py
 msgid "Borrar"
@@ -2443,8 +2451,8 @@ msgstr "Aldatu orrialde batzuk beste PDF batekoengatik, sinatutako eta eskaneatu
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "Cambiar, borrar o mover el texto del propio documento, como en Word"
-msgstr "Aldatu, ezabatu edo mugitu dokumentuaren beraren testua, Word-en bezala"
+msgid "Cambiar, borrar o mover el texto del propio documento, también en páginas escaneadas"
+msgstr "Dokumentuaren beraren testua aldatu, ezabatu edo mugitu, baita eskaneatutako orrietan ere"
 
 #: app/ui/form_bar.py
 #: app/ui/series_dialog.py
@@ -2705,6 +2713,14 @@ msgstr "&Kolorea:"
 msgid "Coincidencia exacta"
 msgstr "Bat etortze zehatza"
 
+#: app/ui/shape_tool.py
+msgid "Color de dentro"
+msgstr "Barruko kolorea"
+
+#: app/ui/shape_tool.py
+msgid "Color de la línea"
+msgstr "Marraren kolorea"
+
 #: app/ui/main_window.py
 msgid "Color de {0}: {1}. La flecha de al lado lo cambia."
 msgstr "{0}(r)en kolorea: {1}. Ondoko geziak aldatzen du."
@@ -2926,6 +2942,10 @@ msgstr "Gmail edo nabigatzaileko beste posta batekin, mezu berri bat irekitzen d
 #: app/ui/print_dialog.py
 msgid "Con las &anotaciones (subrayados, notas y dibujos)"
 msgstr "&Oharrekin (azpimarrak, oharrak eta marrazkiak)"
+
+#: app/ui/help_topics.py
+msgid "Con Mayús, al arrastrar va recto, y al tirar de una esquina no se deforma. Las flechas mueven poco a poco (con Mayús, más)."
+msgstr "Maius sakatuta, arrastatzean zuzen doa, eta izkina batetik tiratzean ez da deformatzen. Geziek pixkanaka mugitzen dute (Maius sakatuta, gehiago)."
 
 #: app/ui/help_topics.py
 msgid "Con Mayús, las líneas salen rectas, los recuadros cuadrados y los óvalos redondos."
@@ -3583,6 +3603,10 @@ msgstr "Utzi orrialde guztiak A4 tamainan (edo A3, A5, Letter, Legal), deformatu
 msgid "Demuestra ante cualquiera la hora exacta de la firma. Se pide a un servidor de sellos de tiempo, al que solo se envía una huella del documento, nunca el documento. Sin él la firma vale igual."
 msgstr "Sinaduraren ordu zehatza frogatzen du edonoren aurrean. Denbora-zigiluen zerbitzari bati eskatzen zaio, eta hari dokumentuaren aztarna bat bakarrik bidaltzen zaio, inoiz ez dokumentua. Hura gabe sinadurak berdin balio du."
 
+#: app/ui/shape_tool.py
+msgid "Dentro"
+msgstr "Barrua"
+
 #: app/ui/crop_dialog.py
 msgid "Derecha:"
 msgstr "Eskuinean:"
@@ -3877,6 +3901,10 @@ msgid "doble clic arrastrar soltar predeterminado contraseña recientes word doc
 msgstr "klik bikoitza arrastatu askatu lehenetsi pasahitz azkenak word docx doc excel xls xlsx kalkulu-orri powerpoint ppt pptx aurkezpen diapositiba office bihurtu epub liburu elektroniko xps txt testu irudi hondatua hutsik behin-behineko"
 
 #: app/ui/help_topics.py
+msgid "Doble clic elige todo lo que está unido: una tabla entera, por ejemplo. «Todo lo unido» de la barra hace lo mismo."
+msgstr "Klik bikoitzak elkartuta dagoen guztia hautatzen du: taula oso bat, adibidez. Barrako «Elkartutako guztia» botoiak gauza bera egiten du."
+
+#: app/ui/help_topics.py
 msgid "Doble clic en una función y pulsa la tecla nueva."
 msgstr "Klik bikoitza funtzio batean eta sakatu tekla berria."
 
@@ -4117,6 +4145,11 @@ msgstr "Editatu oharra…"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
+msgid "Editar líneas y recuadros"
+msgstr "Editatu marrak eta laukiak"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
 msgid "Editar mis datos"
 msgstr "Editatu nire datuak"
 
@@ -4126,16 +4159,16 @@ msgstr "Editatu nire datuak…"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
-msgid "editar pdf cambiar modificar corregir texto original párrafo palabra frase errata error sustituir reemplazar borrar quitar eliminar mover escribir word negrita cursiva tamaño color letra tipo de letra fuente alinear centrar justificar interlineado"
-msgstr "editatu pdf aldatu zuzendu jatorrizko testu paragrafo hitz esaldi akats errore ordeztu ordezkatu ezabatu kendu mugitu idatzi word lodi etzan tamaina kolore letra letra-tipo lerrokatu zentratu justifikatu lerroarte"
+msgid "editar pdf cambiar modificar corregir texto original párrafo palabra frase errata error sustituir reemplazar borrar quitar eliminar mover escribir word negrita cursiva tamaño color letra tipo de letra fuente alinear centrar justificar interlineado escaneado foto imagen"
+msgstr "editatu pdf aldatu zuzendu jatorrizko testu paragrafo hitz esaldi akats errore ordeztu ordezkatu ezabatu kendu mugitu idatzi word lodi etzan tamaina kolore letra letra-tipo lerrokatu zentratu justifikatu lerroarte eskaneatua argazkia irudia"
 
 #: app/ui/help_topics.py
-msgid "editar pdf cambiar palabra párrafo errata error fecha nombre modificar sustituir reemplazar borrar quitar eliminar mover word negrita cursiva tamaño color letra fuente tipografía alinear centrar justificar interlineado subrayado"
-msgstr "editatu pdf aldatu hitz paragrafo akats errore data izen ordeztu ordezkatu ezabatu kendu mugitu word lodi etzan tamaina kolore letra letra-tipo tipografia lerrokatu zentratu justifikatu lerroarte azpimarra"
+msgid "editar pdf cambiar palabra párrafo errata error fecha nombre modificar sustituir reemplazar borrar quitar eliminar mover word negrita cursiva tamaño color letra fuente tipografía alinear centrar justificar interlineado subrayado escaneado foto"
+msgstr "editatu pdf aldatu hitz paragrafo akats errore data izen ordeztu ordezkatu ezabatu kendu mugitu word lodi etzan tamaina kolore letra letra-tipo tipografia lerrokatu zentratu justifikatu lerroarte azpimarra eskaneatua argazkia"
 
 #: app/ui/everyday.py
-msgid "editar pdf; editar texto; cambiar texto; modificar texto; modificar pdf; borrar texto; quitar texto; eliminar texto; borrar palabra; cambiar palabra; sustituir palabra; corregir error; corregir errata; superíndice; subíndice; letra pequeña arriba; metros cuadrados; poner viñetas; hacer una lista; lista numerada; numerar una lista; sangría; tachar una palabra del texto; separar las letras"
-msgstr "pdf editatu; testua editatu; testua aldatu; pdf aldatu; testua ezabatu; testua kendu; testua borratu; hitza ezabatu; hitza aldatu; hitza ordeztu; akatsa zuzendu; errata zuzendu; goi-indizea; azpiindizea; letra txikia goian; metro karratuak; buletak jarri; zerrenda egin; zerrenda zenbakitua; zerrenda zenbakitu; koska; testuko hitz bat marratu; letrak bereizi"
+msgid "editar pdf; editar texto; cambiar texto; modificar texto; modificar pdf; borrar texto; quitar texto; eliminar texto; borrar palabra; cambiar palabra; sustituir palabra; corregir error; corregir errata; superíndice; subíndice; letra pequeña arriba; metros cuadrados; poner viñetas; hacer una lista; lista numerada; numerar una lista; sangría; tachar una palabra del texto; separar las letras; editar un pdf escaneado; editar escaneado; cambiar el texto de una foto; cambiar texto de una imagen; corregir un documento escaneado"
+msgstr "pdf editatu; testua editatu; testua aldatu; pdf aldatu; testua ezabatu; testua kendu; testua borratu; hitza ezabatu; hitza aldatu; hitza ordeztu; akatsa zuzendu; errata zuzendu; goi-indizea; azpiindizea; letra txikia goian; metro karratuak; buletak jarri; zerrenda egin; zerrenda zenbakitua; zerrenda zenbakitu; koska; testuko hitz bat marratu; letrak bereizi; eskaneatutako pdf bat editatu; eskaneatua editatu; argazki bateko testua aldatu; irudi bateko testua aldatu; eskaneatutako dokumentu bat zuzendu"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -4509,8 +4542,17 @@ msgstr "Aukeratu batuko diren dokumentuak"
 msgid "Elegir los PDF o las imágenes que se insertan"
 msgstr "Aukeratu txertatuko diren PDFak edo irudiak"
 
+#: app/ui/shape_tool.py
+msgid "Elegir también lo que toca, como una tabla entera (doble clic)"
+msgstr "Hautatu ukitzen duena ere, taula oso bat adibidez (klik bikoitza)"
+
+#: app/ui/shape_tool.py
+msgid "Elegir todo lo unido"
+msgstr "Hautatu elkartutako guztia"
+
 #: app/ui/paragraph_editor.py
 #: app/ui/picked_bar.py
+#: app/ui/shape_tool.py
 msgid "Elegir un color"
 msgstr "Aukeratu kolore bat"
 
@@ -4839,6 +4881,10 @@ msgid "En esta página no hay imágenes que se puedan cambiar (puede que formen 
 msgstr "Orrialde honetan ez dago aldatu daitekeen irudirik (agian marrazki baten zati dira)."
 
 #: app/ui/main_window.py
+msgid "En esta página no hay líneas ni recuadros que se puedan cambiar. Los de una página escaneada son parte de la foto."
+msgstr "Orri honetan ez dago alda daitekeen marrarik edo laukirik. Eskaneatutako orri batekoak argazkiaren parte dira."
+
+#: app/ui/main_window.py
 msgid "En esta página no hay texto que editar. Para escribir algo nuevo, usa «Cuadro de texto»."
 msgstr "Orrialde honetan ez dago editatzeko testurik. Zerbait berria idazteko, erabili «Testu-koadroa»."
 
@@ -4906,6 +4952,10 @@ msgstr "Hautatutakoan ez dago kopiatzeko testurik."
 msgid "En orden &inverso"
 msgstr "&Alderantzizko ordenan"
 
+#: app/ui/help_topics.py
+msgid "En Organizar, abre el menú de «Editar texto» y elige «Editar líneas y recuadros»."
+msgstr "Antolatu moduan, ireki «Editatu testua» menua eta aukeratu «Editatu marrak eta laukiak»."
+
 #: app/ui/form_bar.py
 msgid "En todo el documento"
 msgstr "Dokumentu osoan"
@@ -4921,6 +4971,10 @@ msgstr "Ziurtagiriz sinatutako dokumentu batean, eranskinak gehitzea edo kentzea
 #: app/ui/help_topics.py
 msgid "En un documento firmado con certificado, ponerlos quita la validez de las firmas (el programa avisa al guardar): ponlos antes de firmar."
 msgstr "Ziurtagiriz sinatutako dokumentu batean, haiek jartzeak sinaduren baliozkotasuna kentzen du (programak abisatzen du gordetzean): jarri sinatu aurretik."
+
+#: app/ui/help_topics.py
+msgid "En un escaneado con el texto reconocido, cambia las palabras en la propia foto."
+msgstr "Testua ezagututa duen eskaneatu batean, argazkian bertan aldatzen ditu hitzak."
 
 #: app/ui/help_topics.py
 msgid "En un escaneado, reconocer antes el texto («Reconocer texto») hace que cada campo tome el nombre que pone al lado."
@@ -4949,6 +5003,14 @@ msgstr "Lauki edo obalo batean ertza ukitu behar da."
 #: app/ui/help_topics.py
 msgid "En una casilla, «sí», «x» o «1» la marcan; vacío o «no» la dejan sin marcar. En una lista, escribe la opción tal como sale en ella."
 msgstr "Lauki batean, «bai», «x» edo «1» markatzen dute; hutsik edo «ez» markatu gabe uzten dute. Zerrenda batean, idatzi aukera bertan ateratzen den bezala."
+
+#: app/ui/help_topics.py
+msgid "En una foto, lo que no toques se queda tal cual, aunque se haya leído mal alguna palabra. Lo escrito a mano no se puede cambiar, y si la página está tumbada o del revés, gírala primero."
+msgstr "Argazki batean, ukitzen ez duzuna bere horretan geratzen da, hitzen bat gaizki irakurri bada ere. Eskuz idatzitakoa ezin da aldatu, eta orria etzanda edo buruz behera badago, biratu lehenik."
+
+#: app/ui/help_topics.py
+msgid "En una página escaneada (una foto), haz clic en el texto: tarda unos segundos en leerlo y se cambia igual. Lo nuevo se escribe en la propia foto, con una letra y un tono como los suyos."
+msgstr "Eskaneatutako orri batean (argazki bat), egin klik testuan: segundo batzuk behar ditu irakurtzeko, eta berdin aldatzen da. Berria argazkian bertan idazten da, bertakoen antzeko letra eta tonuarekin."
 
 #: app/ui/help_topics.py
 msgid "En una página escaneada no hay texto que copiar: primero «Reconocer texto» (modo Anotar)."
@@ -5154,8 +5216,8 @@ msgid "Es un formulario de Adobe (XFA): en las copias, también Adobe mostrará 
 msgstr "Adoberen inprimaki bat da (XFA): kopietan, Adobek ere hemen ikusten dena erakutsiko du."
 
 #: app/core/replace_text.py
-msgid "Es una foto: su texto no se puede cambiar."
-msgstr "Argazki bat da: haren testua ezin da aldatu."
+msgid "Es una foto y ahí no se lee bien: cámbialo a mano con «Editar texto»."
+msgstr "Argazki bat da eta hor ez da ondo irakurtzen: aldatu eskuz «Editatu testua» erabiliz."
 
 #: app/ui/organize_dialogs.py
 msgid "Es una protección débil: Adobe Reader y los navegadores la respetan, pero hay programas que no, y siempre se puede hacer una foto. Para algo privado, usa la de arriba. La contraseña sirve para quitarla después."
@@ -5182,8 +5244,8 @@ msgid "Esa no es la contraseña de autor de este documento."
 msgstr "Hori ez da dokumentu honen egilearen pasahitza."
 
 #: app/ui/main_window.py
-msgid "Esa página es una foto (escaneada): su texto no se puede cambiar. Puedes taparlo o escribir encima."
-msgstr "Orrialde hori argazki bat da (eskaneatua): bere testua ezin da aldatu. Estali edo gainean idatzi dezakezu."
+msgid "Esa página es una foto (escaneada) y no se ha podido leer su texto. Puedes taparlo o escribir encima."
+msgstr "Orri hori argazki bat da (eskaneatua) eta ezin izan da haren testua irakurri. Estali edo gainean idatz dezakezu."
 
 #: app/ui/help_topics.py
 msgid "Esas copias se hacen en la carpeta temporal de Windows y el programa las borra solo al abrirse, cuando llevan un día sin usarse (nunca si tienen cambios sin guardar que se pueden recuperar)."
@@ -5530,8 +5592,16 @@ msgid "Esta página"
 msgstr "Orrialde hau"
 
 #: app/ui/main_window.py
-msgid "Esta página es una foto (escaneada): su texto no se puede editar aquí. Reconoce el texto y usa «Pasar a Word», o tapa lo que sobra y escribe encima."
-msgstr "Orrialde hau argazki bat da (eskaneatua): bertako testua ezin da hemen editatu. Ezagutu testua eta erabili «Word-era pasatu», edo estali soberan dagoena eta idatzi gainean."
+msgid "Esta página es una foto (escaneada) y no se ha podido leer su texto. Puedes tapar lo que sobra y escribir encima."
+msgstr "Orri hau argazki bat da (eskaneatua) eta ezin izan da haren testua irakurri. Soberan dagoena estali eta gainean idatz dezakezu."
+
+#: app/ui/main_window.py
+msgid "Esta página es una foto (escaneada): leyendo su texto para poder cambiarlo. Tarda unos segundos…"
+msgstr "Orri hau argazki bat da (eskaneatua): testua irakurtzen ari da, aldatu ahal izateko. Segundo batzuk behar ditu…"
+
+#: app/ui/main_window.py
+msgid "Esta página es una foto y está tumbada o del revés: gírala primero (en Organizar) y podrás cambiar su texto."
+msgstr "Orri hau argazki bat da, eta etzanda edo buruz behera dago: biratu lehenik (Antolatu moduan) eta testua aldatu ahal izango duzu."
 
 #: app/ui/main_window.py
 msgid "Esta página es una imagen (un escaneado): no tiene texto que seleccionar. Prueba «Reconocer texto» en el modo Anotar."
@@ -5540,6 +5610,10 @@ msgstr "Orrialde hau irudi bat da (eskaneatu bat): ez du hautatzeko testurik. Pr
 #: app/ui/translate_panel.py
 msgid "Esta página no tiene texto que se pueda leer: parece escaneada. Reconoce el texto primero y después se podrá traducir."
 msgstr "Orrialde honek ez du irakur daitekeen testurik: eskaneatua dirudi. Ezagutu lehenik testua, eta gero itzuli ahal izango da."
+
+#: app/ui/main_window.py
+msgid "Esta página tiene un dibujo con miles de trazos (un mapa o un plano): sus líneas no se pueden cambiar una a una."
+msgstr "Orri honek milaka trazu dituen marrazki bat du (mapa edo plano bat): bere marrak ezin dira banan-banan aldatu."
 
 #: app/ui/main_window.py
 msgid "Esta tabla está en un formato antiguo de Excel (.xls) o de LibreOffice (.ods). Ábrela y usa «Archivo → Guardar como» con el tipo «Libro de Excel (.xlsx)» o «CSV»; luego elige ese archivo."
@@ -6264,9 +6338,21 @@ msgstr "Handia"
 msgid "Gris"
 msgstr "Grisa"
 
+#: app/ui/shape_tool.py
+msgid "Gris claro"
+msgstr "Gris argia"
+
+#: app/ui/shape_tool.py
+msgid "Gris oscuro"
+msgstr "Gris iluna"
+
 #: app/ui/main_window.py
 msgid "Grosor"
 msgstr "Lodiera"
+
+#: app/ui/shape_tool.py
+msgid "Grosor de la línea"
+msgstr "Marraren lodiera"
 
 #: app/ui/main_window.py
 msgid "Grueso"
@@ -6684,6 +6770,14 @@ msgstr "Egin klik azpimarra batean kolorea aldatzeko berriro egin gabe."
 #: app/ui/main_window.py
 msgid "Haz clic en una imagen para elegirla: arrástrala, tira de una esquina, Supr la quita y el botón derecho la sustituye (Esc: dejarlo)."
 msgstr "Egin klik irudi batean aukeratzeko: arrastatu, tiratu izkina batetik, Supr-ek kentzen du eta eskuineko botoiak ordezten du (Esc: utzi)."
+
+#: app/ui/main_window.py
+msgid "Haz clic en una línea o un recuadro del documento. Doble clic: todo lo que está unido, como una tabla (Esc: dejarlo)."
+msgstr "Egin klik dokumentuko marra edo lauki batean. Klik bikoitza: elkartuta dagoen guztia, taula bat adibidez (Esc: utzi)."
+
+#: app/ui/help_topics.py
+msgid "Haz clic en una línea, un recuadro o un fondo de color del documento."
+msgstr "Egin klik dokumentuko marra, lauki edo koloretako hondo batean."
 
 #: app/ui/help_topics.py
 msgid "Haz clic en una para elegirla. Arrástrala para moverla, o tira de una esquina para hacerla más grande o más pequeña (con Mayús, sin guardar la proporción). No se sale de la página: se para en el borde."
@@ -7362,6 +7456,10 @@ msgid "Las flechas la mueven poco a poco (con Mayús, más). Esc o el botón otr
 msgstr "Geziek poliki-poliki mugitzen dute (Maius-ekin, gehiago). Esc-ek edo botoiak berriro tresna uzten dute."
 
 #: app/ui/help_topics.py
+msgid "Las formas que añades tú en Anotar no son de aquí: se cambian con un clic en ellas. Las líneas de una página escaneada son parte de la foto."
+msgstr "Zuk Oharrak hartu moduan gehitzen dituzun formak ez dira hemengoak: haietan klik eginda aldatzen dira. Eskaneatutako orri bateko marrak argazkiaren parte dira."
+
+#: app/ui/help_topics.py
 msgid "Las hojas torcidas se enderezan solas y, a doble cara, se quitan las caras de detrás que estén en blanco."
 msgstr "Orri okerrak berez zuzentzen dira eta, bi aldeetatik, zuri dauden atzeko aldeak kentzen dira."
 
@@ -7428,10 +7526,6 @@ msgstr "«{0}»(r)en orrialdeak"
 #: app/ui/scan_dialog.py
 msgid "Las páginas escaneadas antes se conservan."
 msgstr "Lehenago eskaneatutako orrialdeak gordetzen dira."
-
-#: app/ui/help_topics.py
-msgid "Las páginas escaneadas son una foto: su texto no se puede editar aquí. Reconócelo y usa «Pasar a Word»."
-msgstr "Eskaneatutako orrialdeak argazkiak dira: haien testua ezin da hemen editatu. Ezagutu eta erabili «Word-era pasatu»."
 
 #: app/ui/help_topics.py
 msgid "Las páginas escaneadas van como imagen: reconoce antes el texto para poder editarlas."
@@ -7716,8 +7810,8 @@ msgid "Lo que hay debajo baja o sube para dejar el hueco justo, como en Word"
 msgstr "Azpian dagoena jaitsi edo igo egiten da tarte egokia uzteko, Word-en bezala"
 
 #: app/ui/help_topics.py
-msgid "Lo que no se puede cambiar (un escaneado, una casilla sin sitio) se queda como estaba, y te dice en qué página está."
-msgstr "Aldatu ezin dena (eskaneatua, lekurik gabeko gelaxka) zegoen bezala geratzen da, eta zein orritan dagoen esaten dizu."
+msgid "Lo que no se puede cambiar (una foto que se lee mal, una casilla sin sitio) se queda como estaba, y te dice en qué página está."
+msgstr "Aldatu ezin dena (gaizki irakurtzen den argazki bat, lekurik gabeko lauki bat) zegoen bezala geratzen da, eta zein orritan dagoen esaten dizu."
 
 #: app/ui/signature_dialog.py
 msgid "Lo que se escribe"
@@ -7902,6 +7996,7 @@ msgid "Lápiz y pantalla táctil"
 msgstr "Arkatza eta ukipen-pantaila"
 
 #: app/ui/main_window.py
+#: app/ui/shape_tool.py
 msgid "Línea"
 msgstr "Lerroa"
 
@@ -7913,6 +8008,11 @@ msgstr "Lerro etena"
 #: app/ui/help_topics.py
 msgid "línea eliminar marcar"
 msgstr "lerro ezabatu markatu"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
+msgid "línea líneas recuadro recuadros caja borde bordes marco tabla cuadrícula raya rayas subrayado fondo color grosor mover quitar borrar alargar vector dibujo editar"
+msgstr "marra marrak lauki laukiak kutxa ertza ertzak markoa taula sareta lerroa azpimarra hondoa kolorea lodiera mugitu kendu ezabatu luzatu bektorea marrazkia editatu"
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
@@ -8219,6 +8319,7 @@ msgid "Modos de trabajo"
 msgstr "Lan-moduak"
 
 #: app/ui/color_menu.py
+#: app/ui/shape_tool.py
 msgid "Morado"
 msgstr "Morea"
 
@@ -8269,8 +8370,17 @@ msgstr "orrialdea mugitu; ordena aldatu; orrialdeak lekuz aldatu; pdf-a ordenatu
 
 #: app/ui/features.py
 #: app/ui/help_topics.py
+msgid "Mover, alargar, borrar o cambiar de color las líneas, recuadros y tablas del documento"
+msgstr "Dokumentuko marrak, laukiak eta taulak mugitu, luzatu, ezabatu edo kolorez aldatu"
+
+#: app/ui/features.py
+#: app/ui/help_topics.py
 msgid "Mover, cambiar de tamaño, quitar o sustituir una imagen del propio documento"
 msgstr "Mugitu, tamainaz aldatu, kendu edo ordeztu dokumentuko bertako irudi bat"
+
+#: app/ui/help_topics.py
+msgid "Muchas líneas están hechas a trozos. El primer clic elige la línea entera; otro clic en ella, solo ese trozo."
+msgstr "Marra asko zatika eginda daude. Lehen klikak marra osoa hautatzen du; bertan beste klik batek, zati hori bakarrik."
 
 #: app/ui/settings_dialog.py
 msgid "Muchos correos no admiten adjuntos de más de 20 o 25 MB."
@@ -8314,6 +8424,7 @@ msgid "Más"
 msgstr "Gehiago"
 
 #: app/ui/color_menu.py
+#: app/ui/shape_tool.py
 msgid "Más colores…"
 msgstr "Kolore gehiago…"
 
@@ -8350,6 +8461,7 @@ msgid "Nada se ha cambiado desde que se firmó."
 msgstr "Ez da ezer aldatu sinatu zenetik."
 
 #: app/ui/color_menu.py
+#: app/ui/shape_tool.py
 msgid "Naranja"
 msgstr "Laranja"
 
@@ -8367,6 +8479,7 @@ msgstr "Lodia (Ctrl+B)"
 
 #: app/ui/color_menu.py
 #: app/ui/page_marks_dialog.py
+#: app/ui/shape_tool.py
 #: app/ui/text_editor.py
 msgid "Negro"
 msgstr "Beltza"
@@ -9434,6 +9547,10 @@ msgstr "Gordetzeko, sakatu «Gorde…» eta aukeratu non. «Gorde guztiak…» a
 #: app/ui/ocr_banner.py
 msgid "Para de reconocer. Las páginas ya leídas conservan su texto."
 msgstr "Ezagutzeari uzten dio. Irakurritako orrialdeek beren testua gordetzen dute."
+
+#: app/ui/help_topics.py
+msgid "Para elegir varias cosas, usa Mayús o Ctrl y haz clic en cada una, o arrastra un recuadro alrededor desde un sitio vacío."
+msgstr "Hainbat gauza hautatzeko, erabili Maius edo Ktrl eta egin klik bakoitzean, edo arrastatu lauki bat inguruan leku huts batetik."
 
 #: app/ui/help_topics.py
 msgid "Para enderezar fotos de papeles, usa antes «De foto a PDF»."
@@ -10752,6 +10869,10 @@ msgstr "Kendu dokumentu honetatik orrialde hauek"
 msgid "Quitar de favoritas"
 msgstr "Kendu gogokoetatik"
 
+#: app/ui/shape_tool.py
+msgid "Quitar de la página"
+msgstr "Kendu orritik"
+
 #: app/ui/command_palette.py
 msgid "Quitar de una vez todos los cambios de esta sesión"
 msgstr "Kendu saio honetako aldaketa guztiak batera"
@@ -10890,6 +11011,10 @@ msgstr "Atal bat kentzeak ez du orrialderik ezabatzen, eta Desegin aukerak itzul
 msgid "Quitar un sello"
 msgstr "Kendu zigilu bat"
 
+#: app/ui/everyday.py
+msgid "quitar una línea; borrar una raya; borrar una línea; quitar un recuadro; borrar un cuadro; mover una línea; quitar una tabla; borrar los bordes; cambiar el color de una tabla; cambiar el color de fondo; hacer una línea más gruesa; alargar una línea"
+msgstr "marra bat kendu; lerro bat ezabatu; marra bat ezabatu; lauki bat kendu; koadro bat ezabatu; marra bat mugitu; taula bat kendu; ertzak ezabatu; taula baten kolorea aldatu; hondoko kolorea aldatu; marra bat lodiagoa egin; marra bat luzatu"
+
 #: app/ui/conversation_panel.py
 msgid "Quitarla de la página, con sus respuestas"
 msgstr "Kendu orritik, bere erantzunekin"
@@ -10899,6 +11024,7 @@ msgid "Quitarle el nombre"
 msgstr "Kendu izena"
 
 #: app/ui/picked_bar.py
+#: app/ui/shape_tool.py
 msgid "Quitarlo de la página (Supr)"
 msgstr "Kendu orrialdetik (Supr)"
 
@@ -10929,6 +11055,10 @@ msgstr "Zer egin nahi duzu"
 #: app/ui/stamp_dialogs.py
 msgid "Quítalo si tu logotipo tiene un fondo de color que forma parte de él."
 msgstr "Kendu zure logotipoak bere zati den kolorezko hondo bat badu."
+
+#: app/ui/help_topics.py
+msgid "raya borde marco tabla cuadrícula fondo color grosor caja vector dibujo"
+msgstr "marra ertza markoa taula sareta hondoa kolorea lodiera kutxa bektorea marrazkia"
 
 #: app/ui/help_topics.py
 msgid "raya debajo"
@@ -11335,6 +11465,7 @@ msgstr "Berrikusi zein zutabe doan eremu edo marka bakoitzean: izen bera dutenak
 
 #: app/ui/color_menu.py
 #: app/ui/page_marks_dialog.py
+#: app/ui/shape_tool.py
 #: app/ui/text_editor.py
 msgid "Rojo"
 msgstr "Gorria"
@@ -12154,6 +12285,10 @@ msgstr "oharrik gabe"
 msgid "Sin cambiar: {0} (página {1}). {2}"
 msgstr "Aldatu gabe: {0} ({1}. orria). {2}"
 
+#: app/ui/shape_tool.py
+msgid "Sin color"
+msgstr "Kolorerik gabe"
+
 #: app/ui/properties_dialog.py
 msgid "Sin letras: las páginas son imágenes (escaneadas)."
 msgstr "Letrarik gabe: orrialdeak irudiak dira (eskaneatuak)."
@@ -12161,6 +12296,10 @@ msgstr "Letrarik gabe: orrialdeak irudiak dira (eskaneatuak)."
 #: app/ui/field_dialog.py
 msgid "Sin límite"
 msgstr "Mugarik gabe"
+
+#: app/ui/shape_tool.py
+msgid "Sin línea"
+msgstr "Marrarik gabe"
 
 #: app/ui/help_topics.py
 msgid "Sin marcar «Cada página del PDF empieza una página de Word», el texto sigue de una página a otra y Word lo reparte al editarlo. Márcalo si quieres las mismas páginas que en el PDF."
@@ -12707,6 +12846,10 @@ msgstr "Ur-markaren testua"
 msgid "texto escribir encima rellenar escaneado sin campos datos"
 msgstr "testua idatzi gainean bete eskaneatua eremurik gabe datuak"
 
+#: app/ui/main_window.py
+msgid "Texto leído. Lo que cambies se escribe en la propia foto, con una letra como la suya."
+msgstr "Testua irakurrita. Aldatzen duzuna argazkian bertan idazten da, bertakoaren antzeko letrarekin."
+
 #: app/ui/note_panel.py
 #: app/ui/search_panel.py
 #: app/ui/text_editor.py
@@ -12839,6 +12982,10 @@ msgstr "Oraindik ez da arkatzik erabili: hatzak aukeratutako tresna erabiltzen d
 #: app/ui/annotation_panel.py
 msgid "Todo"
 msgstr "Dena"
+
+#: app/ui/shape_tool.py
+msgid "Todo lo unido"
+msgstr "Elkartutako guztia"
 
 #: app/ui/help_topics.py
 msgid "Todo se hace en tu ordenador."
@@ -13151,6 +13298,10 @@ msgstr "Aukeratzeko zerrenda bat, bistan"
 #: app/ui/form_bar.py
 msgid "Una lista que se despliega para elegir"
 msgstr "Aukeratzeko zabaltzen den zerrenda bat"
+
+#: app/ui/help_topics.py
+msgid "Una línea alargada no engorda, y lo que estaba encima sigue encima. El texto no se mueve: para eso está «Editar texto»."
+msgstr "Luzatutako marra bat ez da loditzen, eta gainean zegoenak gainean jarraitzen du. Testua ez da mugitzen: horretarako dago «Editatu testua»."
 
 #: app/ui/settings_dialog.py
 msgid "Una línea roja debajo de las palabras mal escritas en tus textos, notas y formularios. Con el botón derecho ves cómo se escriben. Usa el corrector de Windows, sin internet."
@@ -13482,6 +13633,7 @@ msgid "Ver, abrir y guardar los archivos que van dentro del PDF, o añadir otros
 msgstr "Ikusi, ireki eta gorde PDFaren barruan doazen fitxategiak, edo erantsi beste batzuk"
 
 #: app/ui/color_menu.py
+#: app/ui/shape_tool.py
 #: app/ui/text_editor.py
 msgid "Verde"
 msgstr "Berdea"
@@ -13975,6 +14127,10 @@ msgstr "{0}: ez dute testurik, irudiak dira. Erabili lehenago «Ezagutu testua»
 #: app/ui/main_window.py
 msgid "{0} no tienen texto: van como imagen. Reconoce el texto antes para poder editarlas."
 msgstr "{0}: ez dute testurik, irudi gisa doaz. Ezagutu testua lehenago, editatu ahal izateko."
+
+#: app/ui/shape_tool.py
+msgid "{0} pt"
+msgstr "{0} pt"
 
 #: app/ui/main_window.py
 msgid "{0} páginas"
@@ -14471,6 +14627,14 @@ msgstr "Zer atera nahi duzu?"
 #: app/ui/help_window.py
 msgid "¿Sabías que…? {0}"
 msgstr "Ba al zenekien…? {0}"
+
+#: app/ui/help_topics.py
+msgid "¿Sobra una línea o el borde de una tabla? «Editar líneas y recuadros» los quita, los mueve o les cambia el color."
+msgstr "Marra bat edo taula baten ertza soberan? «Editatu marrak eta laukiak» aukerak kendu, mugitu edo kolorez aldatzen ditu."
+
+#: app/ui/help_topics.py
+msgid "¿Un documento escaneado con un dato mal? «Editar texto» también cambia las palabras de una foto, con una letra como la suya."
+msgstr "Datu oker bat duen dokumentu eskaneatu bat? «Editatu testua» aukerak argazki bateko hitzak ere aldatzen ditu, bertakoaren antzeko letrarekin."
 
 #: app/ui/help_topics.py
 msgid "¿Un impreso en papel o en PDF sin campos? «Crear formulario» le pone cajas, casillas y listas para que otros lo rellenen en cualquier lector."

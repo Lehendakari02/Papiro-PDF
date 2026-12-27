@@ -160,6 +160,7 @@ from app.core.paragraphs import NO_ROOM, EditParagraph
 from app.core.paths import data_dir, is_portable
 from app.core.printing import BOOKLET
 from app.core.replace_text import ACROSS, NOWHERE, ReplaceText, reason_said
+from app.core.scan_read import LYING, UNREAD
 from app.core.search import SearchHit
 from app.core.settings import Settings
 from app.core.signing_base import (
@@ -244,6 +245,7 @@ from app.ui.pdf_view import (
     IMAGE_TOOL,
     PARAGRAPH_TOOL,
     REDACT_TOOL,
+    RULES_TOOL,
     SIGN_TOOL,
     SNAPSHOT_TOOL,
     PdfView,
@@ -261,6 +263,7 @@ from app.ui.search_panel import SearchPanel
 from app.ui.series_dialog import SeriesDialog
 from app.ui.settings_dialog import SettingsDialog
 from app.ui.shape_icons import shape_icon
+from app.ui.shape_tool import MANY
 from app.ui.side_by_side import BesideArea
 from app.ui.side_panel import SidePanel, Tab
 from app.ui.sign_dialog import CertificateDialog
@@ -843,6 +846,7 @@ class MainWindow(QMainWindow):
             "edit_text": self.edit_text,
             "replace": self.show_replace,
             "edit_images": self.take_image_tool,
+            "edit_shapes": self.take_shape_editor,
             "redact": lambda: self.cover_data(),
             "snapshot": self.take_snapshot_tool,
             "prepare_send": lambda: self.prepare_to_send(),
@@ -1540,12 +1544,34 @@ class MainWindow(QMainWindow):
         self._refresh_edit_actions()
         self.correct_text()
 
+    def _scan_is_read(self) -> None:
+        self.statusBar().showMessage(
+            self.tr(
+                "Texto leído. Lo que cambies se escribe en la propia foto, con una letra como "
+                "la suya."
+            ),
+            STATUS_MESSAGE_MS * 2,
+        )
+
     def _no_paragraph_here(self, why: str) -> None:
         """A click with «Editar texto» on a page without text to write in."""
+        if why == UNREAD:
+            self.statusBar().showMessage(
+                self.tr(
+                    "Esta página es una foto (escaneada): leyendo su texto para poder "
+                    "cambiarlo. Tarda unos segundos…"
+                )
+            )
+            return
         if why == text_edit.SCANNED:
             message = self.tr(
-                "Esta página es una foto (escaneada): su texto no se puede editar aquí. "
-                "Reconoce el texto y usa «Pasar a Word», o tapa lo que sobra y escribe encima."
+                "Esta página es una foto (escaneada) y no se ha podido leer su texto. Puedes "
+                "tapar lo que sobra y escribir encima."
+            )
+        elif why == LYING:
+            message = self.tr(
+                "Esta página es una foto y está tumbada o del revés: gírala primero (en "
+                "Organizar) y podrás cambiar su texto."
             )
         elif why == text_edit.NOT_LEVEL:
             message = self.tr(
@@ -5041,6 +5067,9 @@ class MainWindow(QMainWindow):
         imaging = self.feature_actions["edit_images"]
         imaging.setCheckable(True)
         imaging.setChecked(view.markup_tool == IMAGE_TOOL)
+        ruling = self.feature_actions["edit_shapes"]
+        ruling.setCheckable(True)
+        ruling.setChecked(view.markup_tool == RULES_TOOL)
         writing = self.feature_actions["edit_text"]
         writing.setCheckable(True)
         writing.setChecked(view.markup_tool == PARAGRAPH_TOOL)
@@ -5232,6 +5261,43 @@ class MainWindow(QMainWindow):
         )
         self._refresh_edit_actions()
         return True
+
+    def take_shape_editor(self) -> bool:
+        """«Editar líneas y recuadros»: the ones of the document itself are
+        picked with a click, and moved, stretched, recoloured or taken away.
+        The button again (or Esc) leaves it."""
+        view = self.pdf_view
+        if view.page_count == 0:
+            self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
+            return False
+        if view.markup_tool == RULES_TOOL:
+            view.set_markup_tool("")
+            self._refresh_edit_actions()
+            return False
+        view.clear_selection()
+        view.set_markup_tool(RULES_TOOL)
+        self.statusBar().showMessage(
+            self.tr(
+                "Haz clic en una línea o un recuadro del documento. Doble clic: todo lo que "
+                "está unido, como una tabla (Esc: dejarlo)."
+            ),
+            STATUS_MESSAGE_MS * 2,
+        )
+        self._refresh_edit_actions()
+        return True
+
+    def _no_shape_here(self, why: str) -> None:
+        if why == MANY:
+            message = self.tr(
+                "Esta página tiene un dibujo con miles de trazos (un mapa o un plano): sus "
+                "líneas no se pueden cambiar una a una."
+            )
+        else:
+            message = self.tr(
+                "En esta página no hay líneas ni recuadros que se puedan cambiar. Los de una "
+                "página escaneada son parte de la foto."
+            )
+        self.statusBar().showMessage(message, STATUS_MESSAGE_MS * 2)
 
     def swap_picked_image(self, path=None) -> bool:
         """«Sustituir la imagen…»: choose a picture file and put it where the
@@ -5649,7 +5715,7 @@ class MainWindow(QMainWindow):
             ),
             text_edit.NOT_ONE_LINE: self.tr("Elige texto de una sola línea."),
             text_edit.SCANNED: self.tr(
-                "Esa página es una foto (escaneada): su texto no se puede cambiar. Puedes "
+                "Esa página es una foto (escaneada) y no se ha podido leer su texto. Puedes "
                 "taparlo o escribir encima."
             ),
             text_edit.NOT_LEVEL: self.tr(
@@ -6724,6 +6790,7 @@ class MainWindow(QMainWindow):
         view.image_swap_wanted.connect(lambda: self.swap_picked_image())
         view.picture_came.connect(self._picture_taken)
         view.no_image_here.connect(self._no_image_here)
+        view.shape_tool.nothing_here.connect(self._no_shape_here)
         designer = view.form_designer
         designer.told.connect(
             lambda text: self.statusBar().showMessage(text, STATUS_MESSAGE_MS * 2)
@@ -6761,6 +6828,7 @@ class MainWindow(QMainWindow):
         view.link_wanted.connect(lambda area, words, p=page: self._link_asked(p, area, words))
         view.correction_wanted.connect(lambda: self.edit_text(leave=False))
         view.paragraph_tool.nothing_here.connect(self._no_paragraph_here)
+        view.paragraph_tool.scan_read.connect(self._scan_is_read)
         view.translation_wanted.connect(lambda: self.translate_selection())
         view.text_corrected.connect(self._text_corrected)
         view.doc_link_clicked.connect(lambda link, p=page: self.follow_doc_link(p, link))

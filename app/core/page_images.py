@@ -254,28 +254,10 @@ class ChangeImage:
     def undo(self, doc) -> list[int]:
         if self.contents is None or not 0 <= self.page < doc.page_count:
             raise CommandError("the page as it was is not known")
-        doc.xref_set_key(doc[self.page].xref, "Contents", self._contents_back(doc))
+        doc.xref_set_key(
+            doc[self.page].xref, "Contents", contents_back(doc, self.contents, self.streams)
+        )
         return [self.page]
-
-    def _contents_back(self, doc) -> str:
-        """The /Contents to put back. The parts still in the document as they
-        were are used again; the others (dropped when saving) are written anew."""
-        if self.streams is None:
-            return self.contents
-        parts, all_there = [], True
-        for xref, content in self.streams:
-            if not _still_says(doc, xref, content):
-                all_there = False
-                xref = doc.get_new_xref()
-                doc.update_object(xref, "<<>>")
-                doc.update_stream(xref, content)
-            parts.append(f"{xref} 0 R")
-        if len(parts) == 1:
-            return parts[0]
-        # Written as it was when it can be: as a list, or as nothing at all.
-        if all_there and not self.contents.endswith("R"):
-            return self.contents
-        return "[" + " ".join(parts) + "]"
 
     def to_dict(self) -> dict:
         return {
@@ -315,6 +297,27 @@ class ChangeImage:
             ),
             str(data.get("name") or ""),
         )
+
+
+def contents_back(doc, contents: str, streams) -> str:
+    """The /Contents to put back. The parts still in the document as they
+    were are used again; the others (dropped when saving) are written anew."""
+    if streams is None:
+        return contents
+    parts, all_there = [], True
+    for xref, content in streams:
+        if not _still_says(doc, xref, content):
+            all_there = False
+            xref = doc.get_new_xref()
+            doc.update_object(xref, "<<>>")
+            doc.update_stream(xref, content)
+        parts.append(f"{xref} 0 R")
+    if len(parts) == 1:
+        return parts[0]
+    # Written as it was when it can be: as a list, or as nothing at all.
+    if all_there and not contents.endswith("R"):
+        return contents
+    return "[" + " ".join(parts) + "]"
 
 
 def _still_says(doc, xref: int, content: bytes) -> bool:
