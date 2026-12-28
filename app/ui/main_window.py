@@ -568,6 +568,7 @@ class MainWindow(QMainWindow):
         # the tools go first and never hear about actions already gone.
         self.tools_bar = QToolBar(self.tr("Herramientas"), self)
         self.tool_strip = ToolStrip(self.tools_bar)
+        self.tool_strip.keys_left.connect(self._keys_to_the_page)
         self._build_feature_actions()
         self._build_tool_keys()
         self._build_mode_bar()
@@ -2993,11 +2994,13 @@ class MainWindow(QMainWindow):
             )
             if choice is None and preset and preset.get("what") == WORD:
                 dialog.setWindowTitle(self.tr("Pasar a Word"))
+                dialog.choose_all_pages()
             elif preset and preset.get("what") == POWERPOINT:
                 dialog.setWindowTitle(self.tr("Pasar a PowerPoint"))
                 dialog.choose_all_pages()
             elif preset and preset.get("what") == EXCEL:
                 dialog.setWindowTitle(self.tr("Pasar tablas a Excel"))
+                dialog.choose_all_pages()
             elif preset and preset.get("what") == PICTURES:
                 dialog.setWindowTitle(self.tr("Sacar las imágenes"))
                 dialog.choose_all_pages()
@@ -3194,13 +3197,24 @@ class MainWindow(QMainWindow):
                 else self.tr("Lleva {0} tablas, cada una en su hoja.").format(tables)
             )
         if empty and (word or slides):
-            message += " " + self.tr(
-                "{0} no tienen texto: van como imagen. Reconoce el texto antes para "
-                "poder editarlas."
+            message += " " + (
+                self.tr(
+                    "{0} no tiene texto: va como imagen. Reconoce el texto antes para "
+                    "poder editarla."
+                )
+                if len(empty) == 1
+                else self.tr(
+                    "{0} no tienen texto: van como imagen. Reconoce el texto antes para "
+                    "poder editarlas."
+                )
             ).format(pages_text(empty, self.tr))
         elif empty:
-            message += " " + self.tr(
-                "{0} no tienen texto: son imágenes. Reconoce el texto antes de exportarlo."
+            message += " " + (
+                self.tr("{0} no tiene texto: es una imagen. Reconoce el texto antes de exportarlo.")
+                if len(empty) == 1
+                else self.tr(
+                    "{0} no tienen texto: son imágenes. Reconoce el texto antes de exportarlo."
+                )
             ).format(pages_text(empty, self.tr))
         self.statusBar().showMessage(message, STATUS_MESSAGE_MS)
         if empty and (word or slides) and self.open_exported:
@@ -3218,8 +3232,16 @@ class MainWindow(QMainWindow):
             "ningún archivo."
         )
         if empty:
-            text += " " + self.tr(
-                "{0} no tienen texto: son imágenes. Usa antes «Reconocer texto» y vuelve a probar."
+            text += " " + (
+                self.tr(
+                    "{0} no tiene texto: es una imagen. Usa antes «Reconocer texto» y vuelve "
+                    "a probar."
+                )
+                if len(empty) == 1
+                else self.tr(
+                    "{0} no tienen texto: son imágenes. Usa antes «Reconocer texto» y vuelve "
+                    "a probar."
+                )
             ).format(pages_text(empty, self.tr))
         self._show_problem(self.tr("No se han encontrado tablas"), text)
 
@@ -7734,6 +7756,11 @@ class MainWindow(QMainWindow):
             ),
             STATUS_MESSAGE_MS,
         )
+
+    def _keys_to_the_page(self) -> None:
+        """A click on the row of tools: AvPág, the arrows… move the page."""
+        if self.pdf_view.page_count:
+            self.pdf_view.setFocus()
 
     def _back_to_the_page(self) -> None:
         """After the window of a tool the keys are for the page again (arrows,

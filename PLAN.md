@@ -3098,6 +3098,13 @@ Notas de R.5 «Preparar la publicación» (15/12/2026):
     imprimir apretada con «Póster», botones que se quedaban encendidos tras su menú y el
     aviso largo cortado cuando crecía lo de al lado. Tras Escape, el cuadro de texto queda
     elegido (Ctrl+C, flechas, Supr), y tras una ventana las teclas vuelven a la página.
+  - *Repaso de los arreglos en su ordenador con el programa de la PR 251*: todos bien. Salieron
+    tres detalles más. «Pasar a Word» y «Pasar tablas a Excel» empezaban con «La página que
+    estás leyendo» y salía una sola página → solo PowerPoint e imágenes elegían todas → ahora
+    los cuatro (`choose_all_pages`). Tras pulsar una herramienta o abrir su menú, AvPág y
+    las flechas no movían la página → la fila de herramientas se quedaba con las teclas → las
+    devuelve a la página (`ToolStrip.keys_left`).
+    «Página 2 no tienen texto» → frase aparte para una sola página.
   - Falta con sus manos: «Firmar y cerrar» con su certificado e imprimir en papel.
 - **Aviso de virus al descargar (28/12/2026, visto por Julen):** Firefox decía que el
   programa de prueba de la PR 249 «contiene un virus» → no era Papiro: Firefox pregunta a

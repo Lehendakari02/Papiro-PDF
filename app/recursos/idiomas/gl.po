@@ -17459,6 +17459,18 @@ msgid "{0} no se han podido leer."
 msgstr "{0} non se puideron ler."
 
 #: app/ui/main_window.py
+msgid "{0} no tiene texto: es una imagen. Reconoce el texto antes de exportarlo."
+msgstr "{0} non ten texto: é unha imaxe. Recoñece o texto antes de exportalo."
+
+#: app/ui/main_window.py
+msgid "{0} no tiene texto: es una imagen. Usa antes «Reconocer texto» y vuelve a probar."
+msgstr "{0} non ten texto: é unha imaxe. Usa antes «Recoñecer texto» e volve probar."
+
+#: app/ui/main_window.py
+msgid "{0} no tiene texto: va como imagen. Reconoce el texto antes para poder editarla."
+msgstr "{0} non ten texto: vai como imaxe. Recoñece o texto antes para poder editala."
+
+#: app/ui/main_window.py
 msgid "{0} no tienen texto: son imágenes. Reconoce el texto antes de exportarlo."
 msgstr "{0} non teñen texto: son imaxes. Recoñece o texto antes de exportalo."
 

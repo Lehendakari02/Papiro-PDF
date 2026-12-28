@@ -17459,6 +17459,18 @@ msgid "{0} no se han podido leer."
 msgstr "{0} ezin izan dira irakurri."
 
 #: app/ui/main_window.py
+msgid "{0} no tiene texto: es una imagen. Reconoce el texto antes de exportarlo."
+msgstr "{0}: ez du testurik, irudi bat da. Ezagutu testua esportatu aurretik."
+
+#: app/ui/main_window.py
+msgid "{0} no tiene texto: es una imagen. Usa antes «Reconocer texto» y vuelve a probar."
+msgstr "{0}: ez du testurik, irudi bat da. Erabili lehenago «Ezagutu testua» eta saiatu berriro."
+
+#: app/ui/main_window.py
+msgid "{0} no tiene texto: va como imagen. Reconoce el texto antes para poder editarla."
+msgstr "{0}: ez du testurik, irudi gisa doa. Ezagutu testua lehenago, editatu ahal izateko."
+
+#: app/ui/main_window.py
 msgid "{0} no tienen texto: son imágenes. Reconoce el texto antes de exportarlo."
 msgstr "{0}: ez dute testurik, irudiak dira. Ezagutu testua esportatu aurretik."
 
