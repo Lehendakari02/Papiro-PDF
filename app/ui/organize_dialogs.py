@@ -15,7 +15,6 @@ from PySide6.QtWidgets import (
     QDialogButtonBox,
     QDoubleSpinBox,
     QFileDialog,
-    QFormLayout,
     QGridLayout,
     QHBoxLayout,
     QLabel,
@@ -37,6 +36,8 @@ from app.core.export import IMAGE_KINDS, JPEG, PNG, RESOLUTIONS
 from app.core.printing import PageRangeError, parse_pages
 from app.core.protection import CHANGE, COPY, FILL, MIN_LENGTH, PRINT
 from app.core.split_size import MEGABYTE, megabytes_text
+from app.ui.form_layout import FormLayout
+from app.ui.number_box import DecimalBox, NumberBox
 from app.ui.pages_dialog import PageChooser, password_box, show_as
 
 PATH_ROLE = Qt.ItemDataRole.UserRole
@@ -371,7 +372,7 @@ class SplitDialog(QDialog):
 
         self.way = QButtonGroup(self)
         self.every_button = QRadioButton(self.tr("Cada"))
-        self.size_box = QSpinBox()
+        self.size_box = NumberBox()
         self.size_box.setRange(1, max(1, count))
         self.size_box.setValue(max(1, min(size, count)))
         self._name_size()
@@ -394,7 +395,7 @@ class SplitDialog(QDialog):
                 "van todas las páginas que caben."
             )
         )
-        self.megabytes_box = QDoubleSpinBox()
+        self.megabytes_box = DecimalBox()
         self.megabytes_box.setDecimals(1)
         self.megabytes_box.setRange(0.1, 2000)
         self.megabytes_box.setStepType(QDoubleSpinBox.StepType.AdaptiveDecimalStepType)
@@ -424,6 +425,8 @@ class SplitDialog(QDialog):
         self.folder_label = QLabel()
         self.folder_label.setWordWrap(True)
         change = QPushButton(self.tr("&Cambiar carpeta…"))
+        change.setAutoDefault(False)  # the main one is «Dividir»
+        change.setMinimumWidth(change.sizeHint().width())
         change.clicked.connect(self.choose_folder)
         folder_row = QHBoxLayout()
         folder_row.addWidget(self.folder_label, 1)
@@ -576,7 +579,7 @@ class InsertWhereDialog(QDialog):
         self.last = QRadioButton(self.tr("Al final"))
         self.last.setProperty("at", count)
         self.after_page = QRadioButton(self.tr("Después de la página:"))
-        self.page_box = QSpinBox()
+        self.page_box = NumberBox()
         self.page_box.setRange(1, max(1, count))
         self.page_box.setValue(max(1, current + 1))
         self.page_box.setAccessibleName(self.tr("Número de página"))
@@ -1277,7 +1280,7 @@ class ReplaceDialog(QDialog):
         layout.addWidget(buttons)
 
     def _page_box(self, count: int, value: int, name: str) -> QSpinBox:
-        box = QSpinBox()
+        box = NumberBox()
         box.setRange(1, max(1, count))
         box.setValue(max(1, min(value, count)))
         box.setAccessibleName(name)
@@ -1468,7 +1471,7 @@ class ResizeDialog(QDialog):
             millimetres = f"{round(width * 25.4 / 72)} × {round(height * 25.4 / 72)} mm"
             self.paper_box.addItem(f"{name} ({millimetres})", (float(width), float(height)))
         self.paper_box.addItem(self.tr("Otro tamaño…"), None)
-        self.width_box, self.height_box = QDoubleSpinBox(), QDoubleSpinBox()
+        self.width_box, self.height_box = DecimalBox(), DecimalBox()
         for box, name, value in (
             (self.width_box, self.tr("Ancho"), 21.0),
             (self.height_box, self.tr("Alto"), 29.7),
@@ -1501,7 +1504,7 @@ class ResizeDialog(QDialog):
         )
         note.setObjectName("dialogNote")
         note.setWordWrap(True)
-        form = QFormLayout()
+        form = FormLayout()
         form.addRow(self.tr("&Papel:"), self.paper_box)
         form.addRow(self.tr("Medidas:"), self.own_size)
         buttons = QDialogButtonBox()

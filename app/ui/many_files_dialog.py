@@ -15,7 +15,6 @@ from PySide6.QtWidgets import (
     QDialog,
     QDialogButtonBox,
     QFileDialog,
-    QFormLayout,
     QHBoxLayout,
     QLabel,
     QLineEdit,
@@ -30,6 +29,7 @@ from app.core import compress, export, many_files, other_formats
 from app.core.many_files import Options, Outcome, Task
 from app.core.page_marks import PageMarks
 from app.core.protection import MIN_LENGTH
+from app.ui.form_layout import FormLayout
 from app.ui.organize_dialogs import _FileList
 from app.ui.page_marks_dialog import PageMarksDialog
 from app.ui.steps_box import StepsBox, step_name
@@ -161,7 +161,7 @@ class ManyFilesDialog(QDialog):
         self.steps.changed.connect(self._update)
         self.steps.list_chosen.connect(self._use_choices)
 
-        self.form = QFormLayout()
+        self.form = FormLayout()
         self.form.addRow(self.tr("&Qué hacer:"), self.work_box)
         self.form.addRow(self.tr("Pasos:"), self.steps)
         self.form.addRow(self.tr("Qué poner:"), self.marks_row)

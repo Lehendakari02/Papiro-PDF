@@ -477,3 +477,13 @@ def test_a_printer_that_says_nothing_uses_the_paper_it_has(qt_app):
     printer = QPrinter()
     assert put_paper(printer, None)
     assert not put_paper(printer, "Raro|Raro")
+
+
+def test_the_window_grows_for_the_poster(big):
+    """Its half squeezed the other one: the names of the boxes were not seen."""
+    dialog, _asked = big if isinstance(big, tuple) else (big, None)
+    dialog.show()
+    choose_poster(dialog)
+    room = dialog.screen().availableGeometry().width()
+    assert dialog.width() >= min(room, dialog.sizeHint().width())
+    dialog.hide()

@@ -1803,8 +1803,9 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "La primera fila de la barra cambia el tipo de letra, el tamaño, la negrita, la "
             "cursiva, el subrayado, el tachado, la separación entre letras y el color: de lo que "
             "tengas seleccionado o, si no hay nada, de todo el párrafo.",
-            "Para escribir m² o H₂O, selecciona el 2 y pulsa «x²» (arriba) o «x₂» (abajo). Otra "
-            "vez el mismo botón lo devuelve a su sitio.",
+            "Para escribir m² o H₂O, pulsa «x²» (arriba) o «x₂» (abajo), escribe el 2 y púlsalo "
+            "otra vez para seguir como antes. Si ya está escrito, selecciona el 2 y pulsa el "
+            "botón.",
             "La segunda fila es para el párrafo entero: alinearlo a la izquierda, al centro o a "
             "la derecha, justificarlo, separar o juntar sus líneas, hacer una lista y moverlo "
             "hacia dentro o hacia fuera (sangría).",

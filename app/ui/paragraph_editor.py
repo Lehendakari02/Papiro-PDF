@@ -12,6 +12,8 @@ bold, italics or another colour are seen so, and stay so where they are not
 touched.
 """
 
+import re
+
 from PySide6.QtCore import QPoint, QPointF, QSize, Qt, Signal
 from PySide6.QtGui import (
     QActionGroup,
@@ -173,6 +175,13 @@ def _indent_icon(inwards: bool) -> QIcon:
     painter.drawLine(QPointF(tip, 8), QPointF((tip + tail) / 2, 10))
     painter.end()
     return QIcon(picture)
+
+
+def family_names(name: str) -> list[str]:
+    """What the font of a document may be called on this computer: «Calibri
+    Regular» is «Calibri»."""
+    plain = re.sub(r"[\s-]+(Regular|Normal)$", "", name)
+    return [name] if plain == name else [name, plain]
 
 
 class ParagraphEditor(TextEditor):
@@ -655,6 +664,17 @@ class ParagraphEditor(TextEditor):
             cursor.select(QTextCursor.SelectionType.Document)
         return cursor
 
+    def _for_what_comes(self, what) -> bool:
+        """With nothing selected, small letters above or under the line are
+        only for what is written next (never a whole paragraph), and so are
+        bold, italics and lines once something has been written, as in any
+        word processor."""
+        if self.edit.textCursor().hasSelection():
+            return False
+        return what == RAISE or (
+            what in (BOLD, ITALIC, LINE, STRIKE) and self.text != self.paragraph.text
+        )
+
     def _now(self, what):
         """How the letters are at the caret (or where the selection starts)."""
         cursor = self.edit.textCursor()
@@ -715,11 +735,14 @@ class ParagraphEditor(TextEditor):
             size = self.size * self._now(SCALE) * self._zoom
             look.setFontLetterSpacing((value - self.paragraph.apart) * size)
         elif what == FONT:
-            look.setFontFamilies([value, *SCREEN_FAMILIES[self.font_name]])
+            look.setFontFamilies([*family_names(value), *SCREEN_FAMILIES[self.font_name]])
             look.setFontLetterSpacingType(QFont.SpacingType.PercentageSpacing)
             # (The one of the document is drawn as wide as it is on the page.)
             look.setFontLetterSpacing(100.0 if value != self._real_font else self._apart)
-        self._stretch().mergeCharFormat(look)
+        if self._for_what_comes(what):
+            self.edit.mergeCurrentCharFormat(look)
+        else:
+            self._stretch().mergeCharFormat(look)
         if what == SCALE:
             self._drawn_zoom = 0.0
             self._arrange()
@@ -865,7 +888,7 @@ class ParagraphEditor(TextEditor):
 
     def _screen_font(self) -> QFont:
         font = QFont()
-        font.setFamilies([self._real_font, *SCREEN_FAMILIES[self.font_name]])
+        font.setFamilies([*family_names(self._real_font), *SCREEN_FAMILIES[self.font_name]])
         font.setPixelSize(max(1, round(self.size * self._zoom)))
         font.setBold(self.bold)
         font.setItalic(self.paragraph.italic)

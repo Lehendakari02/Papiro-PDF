@@ -22,7 +22,6 @@ from PySide6.QtWidgets import (
     QComboBox,
     QDialog,
     QDialogButtonBox,
-    QFormLayout,
     QHBoxLayout,
     QLabel,
     QListWidget,
@@ -36,6 +35,7 @@ from app.core import scanner
 from app.core.i18n import N_
 from app.core.scanner import ScanError, ScannedPage, Scanner
 from app.core.settings import Settings
+from app.ui.form_layout import FormLayout
 from app.ui.photo_scan_dialog import LOOK_NAMES
 
 SCANNER_SETTING = "escaner/dispositivo"
@@ -166,7 +166,7 @@ class ScanDialog(QDialog):
         self.recognize_box = QCheckBox(self.tr("&Reconocer el texto para poder buscar en él"))
         self.recognize_box.setChecked(settings.get(RECOGNIZE_SETTING, True) is not False)
 
-        form = QFormLayout()
+        form = FormLayout()
         for text, box, field in (
             (N_("E&scáner:"), self.scanner_box, scanner_row),
             (N_("&Hojas desde:"), self.source_box, self.source_box),

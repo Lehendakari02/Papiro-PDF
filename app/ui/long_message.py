@@ -100,4 +100,8 @@ class LongMessage(QLabel):
             and self.text()
         ):
             self._place()
+        elif watched is self._bar and event.type() == QEvent.Type.LayoutRequest and self.text():
+            # What stands in the bar («Guardado», the page…) grows or shrinks
+            # after the message came, and may cut it now.
+            QTimer.singleShot(0, self, self._place)
         return super().eventFilter(watched, event)

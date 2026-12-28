@@ -42,6 +42,8 @@ class SearchPanel(QWidget):
         self._searching = False
         self._too_many = False
         self._start_page = 0
+        self._closed = False  # with Esc or its button, until it is wanted again
+        self._still = False  # what is found is marked, and the page stays where it is
 
         title = QLabel(self.tr("Buscar"))
         title.setObjectName("panelTitle")
@@ -167,7 +169,7 @@ class SearchPanel(QWidget):
         self._pause = QTimer(self)
         self._pause.setSingleShot(True)
         self._pause.setInterval(TYPING_PAUSE_MS)
-        self._pause.timeout.connect(self.search_now)
+        self._pause.timeout.connect(lambda: self.search_now())
 
         self.box.textChanged.connect(lambda _text: self._pause.start())
         self.box.returnPressed.connect(self.enter_pressed)
@@ -192,7 +194,7 @@ class SearchPanel(QWidget):
         view.search_finished.connect(self._finished)
         view.text_corrected.connect(self._replaced)
         view.edit_failed.connect(self._replace_failed)
-        view.pages_reshaped.connect(self.document_changed)  # the pages have other numbers
+        view.pages_reshaped.connect(self.pages_changed)  # the pages have other numbers
         self._update_status()
 
     def eventFilter(self, watched, event) -> bool:  # noqa: N802 (Qt naming)
@@ -228,6 +230,7 @@ class SearchPanel(QWidget):
 
     def start(self) -> None:
         """Called when the panel is opened: ready to type."""
+        self._again()
         self.box.setFocus()
         self.box.selectAll()
 
@@ -248,9 +251,16 @@ class SearchPanel(QWidget):
             self.replace_button.setChecked(False)
         self.search_now()
 
-    def search_now(self) -> None:
-        """Search what is in the box, without waiting for the typing pause."""
+    def _again(self) -> None:
+        """Opened after it was closed: what it had found is marked again."""
+        if self._closed and self.box.text():
+            self.search_now(still=True)
+
+    def search_now(self, still: bool = False) -> None:
+        """Search what is in the box, without waiting for the typing pause.
+        ``still``: the page being read stays where it is."""
         self._pause.stop()
+        self._closed, self._still = False, still
         self.hits = []
         self.current = -1
         self._too_many = False
@@ -273,6 +283,7 @@ class SearchPanel(QWidget):
         self._pause.stop()
         self.view.service.cancel_search()
         self._searching = False
+        self._closed = True
         self.view.set_search_marks([])
         self.closed.emit()
 
@@ -286,6 +297,16 @@ class SearchPanel(QWidget):
         if self.box.text():
             self.search_now()
 
+    def pages_changed(self) -> None:
+        """The pages have other numbers, or another shape. What is looked for
+        is found again without moving the page; closed, it stays closed."""
+        if self._closed:
+            self.hits, self.current = [], -1
+            self.results.clear()
+            self._update_status()
+        elif self.box.text():
+            self.search_now(still=True)
+
     def go_next(self) -> None:
         self._go(1)
 
@@ -293,7 +314,10 @@ class SearchPanel(QWidget):
         self._go(-1)
 
     def _go(self, step: int) -> None:
-        if self.hits:
+        if self.hits and self._still:
+            self._still = False  # the one that is marked has not been seen yet
+            self._select(max(self.current, 0))
+        elif self.hits:
             self._select((self.current + step) % len(self.hits))
 
     def enter_pressed(self) -> None:
@@ -307,6 +331,7 @@ class SearchPanel(QWidget):
     def start_replacing(self) -> None:
         """«Buscar y reemplazar»: ready to type what to look for, or what to
         put if that is known."""
+        self._again()
         self.approximate.setChecked(False)
         self.replace_button.setChecked(True)
         box = self.replace_box if self.box.text() else self.box
@@ -445,12 +470,13 @@ class SearchPanel(QWidget):
 
     def _row_chosen(self, row: int) -> None:
         if 0 <= row < len(self.hits) and row != self.current:
+            self._still = False
             self._select(row)
 
     def _select(self, index: int) -> None:
         self.current = index
         self.results.setCurrentRow(index)
-        self.view.show_search_hit(self.hits[index])
+        self.view.show_search_hit(self.hits[index], move=not self._still)
         self._update_status()
 
     def _update_status(self) -> None:

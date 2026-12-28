@@ -18,6 +18,8 @@ import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
+import pymupdf
+
 from app.core.search import read_page_text
 
 ADDED = "added"
@@ -98,6 +100,7 @@ def read_words(doc) -> Words:
     for number in range(doc.page_count):
         text = read_page_text(doc[number], own=False)  # only what the document says
         chars, lines, hyphens = text.chars, text.lines, text.split_hyphens
+        ticked = _ticks(doc[number])
         letters: list[str] = []
         rects: list[list[float]] = []
         line = -1
@@ -125,9 +128,17 @@ def read_words(doc) -> Words:
                 last[0], last[1] = min(last[0], box[0]), min(last[1], box[1])
                 last[2], last[3] = max(last[2], box[2]), max(last[3], box[3])
             line = lines[index]
-            letters.append(char)
+            middle = ((box[0] + box[2]) / 2, (box[1] + box[3]) / 2)
+            letters.append("✓" if any(middle in square for square in ticked) else char)
         _finish(words, number, letters, rects)
     return words
+
+
+def _ticks(page) -> list[pymupdf.Rect]:
+    """The squares and circles of a form: what is written in them is a tick,
+    which the font of the signs calls «3» or «4»."""
+    kinds = (pymupdf.PDF_WIDGET_TYPE_CHECKBOX, pymupdf.PDF_WIDGET_TYPE_RADIOBUTTON)
+    return [widget.rect for widget in page.widgets(types=kinds)]
 
 
 def _finish(words: Words, page: int, letters: list[str], rects: list[list[float]]) -> None:

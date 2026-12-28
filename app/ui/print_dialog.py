@@ -11,12 +11,10 @@ from PySide6.QtWidgets import (
     QComboBox,
     QDialog,
     QDialogButtonBox,
-    QFormLayout,
     QHBoxLayout,
     QLabel,
     QLineEdit,
     QRadioButton,
-    QSpinBox,
     QVBoxLayout,
     QWidget,
 )
@@ -39,6 +37,8 @@ from app.core.printing import (
     sheets,
 )
 from app.core.settings import Settings
+from app.ui.form_layout import FormLayout
+from app.ui.number_box import NumberBox
 from app.ui.poster_box import PosterBox
 from app.ui.printer_papers import A4, PaperChoice, PrinterPaper
 from app.ui.sheet_preview import SheetPreview
@@ -127,7 +127,7 @@ class PrintDialog(QDialog):
         self.sheet_box.setVisible(bool(page_sizes))
         self.sheet_box.pictures_wanted.connect(self.pictures_wanted)
         halves.addWidget(self.sheet_box, 1)
-        form = QFormLayout()
+        form = FormLayout()
         form.setHorizontalSpacing(14)
         form.setVerticalSpacing(10)
 
@@ -204,10 +204,10 @@ class PrintDialog(QDialog):
 
         # ---- how ----
         layout.addWidget(self._heading(self.tr("Cómo")))
-        how = QFormLayout()
+        how = FormLayout()
         how.setHorizontalSpacing(14)
         how.setVerticalSpacing(10)
-        self.copies_box = QSpinBox()
+        self.copies_box = NumberBox()
         self.copies_box.setRange(1, MAX_COPIES)
         self.copies_box.setFixedWidth(90)
         self.copies_box.setAccessibleName(self.tr("Copias"))
@@ -220,7 +220,7 @@ class PrintDialog(QDialog):
         self.scaling_box.addItem(self.tr("Agrandar o encoger"), Scaling.PERCENT)
         scaling = Scaling.from_setting(remembered.get("escala"))
         self.scaling_box.setCurrentIndex(self.scaling_box.findData(scaling))
-        self.percent_box = QSpinBox()
+        self.percent_box = NumberBox()
         self.percent_box.setRange(MIN_PERCENT, MAX_PERCENT)
         self.percent_box.setSuffix(" %")
         percent = remembered.get("porcentaje")
@@ -398,8 +398,6 @@ class PrintDialog(QDialog):
         self.both_sides_box.setEnabled(not self._poster())
         self.poster_box.setVisible(self._poster())
         self.sheet_box.setVisible(self._has_sizes and not self._poster())
-        if not self._poster():
-            self.adjustSize()  # as narrow as before
         # Several pages a side are always fitted to their part of the paper.
         alone = self.per_sheet_box.currentData() == 1
         self.scaling_box.setEnabled(alone)
@@ -407,6 +405,19 @@ class PrintDialog(QDialog):
         self.way_box.setEnabled(not self._booklet() and not self._poster())
         self.frame_box.setVisible(not alone and not self._booklet() and not self._poster())
         self.refresh()
+        self._fit()
+
+    def showEvent(self, event) -> None:  # noqa: N802 (Qt naming)
+        super().showEvent(event)
+        if not event.spontaneous():
+            self._fit()
+
+    def _fit(self) -> None:
+        """As wide as what is chosen needs: a poster has a side of its own."""
+        self.layout().activate()
+        wanted = self.sizeHint()
+        room = self.screen().availableGeometry().size() if self.screen() else wanted
+        self.resize(wanted.boundedTo(room))
 
     def chosen_pages(self) -> list[int]:
         """The pages asked for, before odd/even and order. Raises ``PageRangeError``."""

@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 
-from app.core import i18n
+from app.core import i18n, page_dress
 from app.core.combine import CombineError, Source, _open, free_name
 from app.core.export import ExportError, Progress, _check, _replace
 from app.core.word_export import (
@@ -412,7 +412,7 @@ def page_grids(doc, number: int, running, annotations: bool = True) -> tuple[lis
     matrix = page.rotation_matrix
     height = page.rect.height
     try:
-        drawings = page.get_drawings()
+        drawings = page_dress.drawings_of(page)
     except Exception:  # an odd page: only its text
         drawings = []
     tables = _tables(page, matrix, drawings)

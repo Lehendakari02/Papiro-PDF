@@ -405,7 +405,8 @@ class TextEditor(QWidget):
             self._shortcut(keys, self.save)
         # As in Acrobat, Word or PowerPoint: Esc ends the writing, and what was
         # written stays (Deshacer takes it away). It used to be lost.
-        self._shortcut("Esc", self.save)
+        self.escaped = False  # left with Esc: the box stays picked
+        self._shortcut("Esc", self._escape)
         self._shortcut("Ctrl+B", lambda: self.set_bold(not self.bold))
         self._shortcut("Ctrl+I", lambda: self.set_italic(not self.italic))
         self._show_style()
@@ -872,6 +873,10 @@ class TextEditor(QWidget):
             return bool(self.text)
         original = (self._original[0].strip(), *self._original[1:])
         return self._look() != original or self.was_moved
+
+    def _escape(self) -> None:
+        self.escaped = True
+        self.save()
 
     def save(self) -> None:
         """Keep what is written. Emptied, an existing one is taken away."""

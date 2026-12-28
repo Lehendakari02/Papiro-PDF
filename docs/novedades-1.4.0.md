@@ -82,6 +82,9 @@ Si la página ya tenía numeración, encabezado o marca de agua puestos con Papi
 - **Guardar y cerrar**: un cambio hecho justo antes de cerrar o guardar ya no se pierde, y Ctrl+S guarda también lo que estás escribiendo.
 - **Notas hechas con otros programas**: sus respuestas ya no se pierden al deshacer, al duplicar o añadir páginas ni al unir o dividir PDF.
 - **Imágenes, firmas y sellos**: Edge ya no les pone encima un globito rojo de comentario. Los PDF guardados antes conservan el suyo.
+- **Goma**: borra todo lo que toca aunque muevas el ratón deprisa.
+- **Buscar**: si cierras la búsqueda, ya no vuelve sola al añadir un margen o una hoja.
+- **Pasar a Word**: un párrafo con varios subrayados sigue siendo texto, y los títulos que caen al principio de cada página ya no se pierden.
 - **Mac y Linux**: guardar un PDF abierto desde un enlace simbólico cambia el archivo de verdad.
 
 Si ya tienes Papiro PDF, pulsa «Actualizar ahora» cuando te lo ofrezca: se actualiza solo y vuelve con tus pestañas.

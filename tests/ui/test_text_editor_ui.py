@@ -123,6 +123,8 @@ def test_esc_keeps_what_was_written_and_undo_takes_it_away(window, opened, wait_
     # Audit V.18: Esc threw the text away, with no way to get it back.
     assert view.note_panel is None and [box.text for box in view.notes_of(0)] == ["me arrepiento"]
     assert view.markup_tool == TEXT_BOX, "the tool stays in hand"
+    # It stays picked, as in Word: Ctrl+C, the arrows and Supr are for it.
+    assert view.picked_item() is view.notes_of(0)[0]
     window.undo()
     settle(view, wait_until)
     assert view.notes_of(0) == []

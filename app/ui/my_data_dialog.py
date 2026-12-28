@@ -9,7 +9,6 @@ from __future__ import annotations
 from PySide6.QtWidgets import (
     QDialog,
     QDialogButtonBox,
-    QFormLayout,
     QHBoxLayout,
     QLabel,
     QLineEdit,
@@ -46,6 +45,7 @@ from app.core.my_data import (
     id_looks_wrong,
     keys_of,
 )
+from app.ui.form_layout import FormLayout
 
 
 def datum_names(widget: QWidget, kind: str = PERSON) -> dict[str, str]:
@@ -91,7 +91,7 @@ class ProfilePage(QWidget):
     def __init__(self, profile: MyData, own: bool, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.kind = profile.kind
-        form = QFormLayout(self)
+        form = FormLayout(self)
         form.setContentsMargins(0, 0, 0, 0)
         self.title: QLineEdit | None = None
         if not own:

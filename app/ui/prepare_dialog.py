@@ -6,7 +6,6 @@ from PySide6.QtWidgets import (
     QDialogButtonBox,
     QHBoxLayout,
     QLabel,
-    QSpinBox,
     QVBoxLayout,
     QWidget,
 )
@@ -14,6 +13,7 @@ from PySide6.QtWidgets import (
 from app.core import prepare_send
 from app.core.compress import size_text
 from app.core.prepare_send import MEGABYTE, Findings, Options
+from app.ui.number_box import NumberBox
 
 DEFAULT_MAX_MB = 5  # a usual limit of e-government portals
 MAX_MB = 100
@@ -77,7 +77,7 @@ class PrepareDialog(QDialog):
 
         self.limit = QCheckBox(self.tr("Que no ocupe más de"))
         self.limit.setChecked(remembered.get("limite", True) is not False)
-        self.megabytes = QSpinBox()
+        self.megabytes = NumberBox()
         self.megabytes.setRange(1, MAX_MB)
         self.megabytes.setSuffix(" MB")
         megabytes = remembered.get("mb", DEFAULT_MAX_MB)

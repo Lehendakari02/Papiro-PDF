@@ -955,3 +955,59 @@ def test_several_raised_letters_stay_in_their_paragraph(where, way) -> None:
         )
         assert again.text == paragraph.text
         assert again.raised == ((*where, way),)
+
+
+# ---- pages as other programs leave them --------------------------------------
+
+
+def test_a_letter_the_font_no_longer_draws_is_known():
+    """A font kept with only the letters in use still names the others: written
+    with them nothing was seen (the number of the second point of a list)."""
+    import app
+
+    file = Path(app.__file__).parent / "recursos" / "letras" / "simbolos.ttf"
+    font = pymupdf.Font(fontbuffer=file.read_bytes())
+    used, gone = "→", "⇒"
+    doc = pymupdf.open()
+    page = doc.new_page()
+    page.insert_font(fontname="Signos", fontbuffer=file.read_bytes())
+    page.insert_text((80, 60), used, fontname="Signos", fontsize=12)
+    doc.subset_fonts()
+    doc = pymupdf.open("pdf", doc.tobytes(garbage=3))
+    fonts = text_edit._PageFonts(doc, doc[0], *text_edit._read_trace(doc[0]))
+    xref = doc[0].get_fonts()[0][0]
+    assert not fonts._blank(xref, font.has_glyph(ord(used)).to_bytes(2, "big"))
+    assert fonts._blank(xref, font.has_glyph(ord(gone)).to_bytes(2, "big"))
+
+
+def inside_a_form(pieces):
+    """A page all in one piece (a form), as many programs write them."""
+    inner = new_doc(*pieces)
+    doc = pymupdf.open()
+    page = doc.new_page(width=400, height=400)
+    page.show_pdf_page(page.rect, inner, 0)
+    return pymupdf.open("pdf", doc.tobytes())
+
+
+def test_what_is_inside_a_form_can_be_edited_too():
+    doc = inside_a_form([("Un párrafo suelto.", 60, LEFT), ("Otro que va debajo.", 120, LEFT)])
+    before = doc[0].get_pixmap().samples
+    order = change(doc, "Un párrafo", "Un párrafo suelto y más largo.\nCon otra línea.")
+    assert "Con otra línea" in " ".join(texts(doc))
+    assert "Otro que va debajo." in texts(doc)
+    order.undo(doc)
+    assert doc[0].get_pixmap().samples == before
+
+
+def test_another_point_goes_as_far_as_the_others():
+    doc = new_doc(("Un texto aparte.", 200, LEFT))
+    for at, text in enumerate(("Uno de la lista.", "Dos de la lista.", "Tres de la lista.")):
+        doc[0].insert_text((50, 60 + 13 * at), f"{at + 1}.", fontsize=11)
+        doc[0].insert_text((68, 60 + 13 * at), text, fontsize=11)
+    # Two lines far apart of the same size, which are not a list.
+    doc[0].insert_text((250, 60), "600 123 456", fontsize=11)
+    doc[0].insert_text((250, 84), "ana@ejemplo.com", fontsize=11)
+    change(doc, "Dos", "Dos de la lista.\nDos y medio.")
+    tops = [one.box[1] for one in page_paragraphs(doc, 0)[0] if one.marker]
+    steps = [b - a for a, b in zip(tops, tops[1:], strict=False)]
+    assert len(steps) == 3 and max(steps) - min(steps) < 0.5

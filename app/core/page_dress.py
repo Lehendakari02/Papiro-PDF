@@ -91,6 +91,35 @@ def _is_box(items) -> bool:
     )
 
 
+def drawings_of(page) -> list[dict]:
+    """The drawings of the page without the marks somebody put over it: three
+    highlights in a paragraph are not a diagram. The boxes of a form stay."""
+    found = page.get_drawings()
+    if not found or page.first_annot is None:
+        return found
+    from pymupdf import mupdf
+
+    from app.core import text_edit
+
+    # They come in the order they are drawn: the page, the marks, the fields.
+    with text_edit._unturned(page) as inner:
+        own = _count(inner, mupdf.fz_run_page_contents)
+        marks = _count(inner, mupdf.fz_run_page_annots)
+    return found[:own] + found[own + marks :]
+
+
+def _count(inner, run) -> int:
+    import pymupdf
+    from pymupdf import mupdf
+
+    found: list[dict] = []
+    device = pymupdf.JM_new_lineart_device_Device(found, False, None)
+    device.ptm = mupdf.FzMatrix(1, 0, 0, -1, 0, mupdf.fz_bound_page(inner).y1)
+    run(inner, device, mupdf.FzMatrix(), mupdf.FzCookie())
+    mupdf.fz_close_device(device)
+    return len(found)
+
+
 def rules_of(drawings) -> list[Rule]:
     """The straight lines of a page, also the ones drawn as thin rectangles
     and the sides of the frames. A white line is one only over a colour."""

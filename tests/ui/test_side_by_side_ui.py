@@ -1,5 +1,7 @@
 """Tests for seeing two documents at once, side by side."""
 
+from PySide6.QtCore import Qt
+
 from app.core.commands import HIGHLIGHT
 
 
@@ -96,3 +98,23 @@ def test_with_three_open_it_offers_the_others(window, sample):
     window.beside_menu.actions()[1].trigger()
     window.beside_menu.close()
     assert window.beside_page is window.documents[1]
+
+
+def test_the_one_beside_shows_no_boxes_of_a_tool(window, sample, wait_until):
+    open_samples(window, sample, "boe.pdf", "largo.pdf")
+    tema, _ley = window.documents
+    tema.view.set_markup_tool("edit_text")
+    window.show_beside(tema)
+    assert tema.view.markup_tool == ""
+
+
+def test_after_the_window_of_a_tool_the_keys_are_for_the_page(window, sample, wait_until):
+    open_samples(window, sample, "boe.pdf")
+    window._been_away = False
+    window.tool_strip.content.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+    window.tool_strip.content.setFocus()
+    window._back_to_the_page()
+    assert window.focusWidget() is not window.pdf_view, "no window was opened"
+    window._been_away = True
+    window._back_to_the_page()
+    assert window.focusWidget() is window.pdf_view

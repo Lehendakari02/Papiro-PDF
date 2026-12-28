@@ -29,6 +29,21 @@ def test_pages_go_side_by_side_with_the_cover_alone(window, sample, wait_until):
     assert view._tops[0] < view._tops[1] < view._tops[2]
 
 
+def test_a_document_of_two_pages_is_seen_whole(window, tmp_path, wait_until):
+    import pymupdf
+
+    path = tmp_path / "dos.pdf"
+    with pymupdf.open() as doc:
+        doc.new_page()
+        doc.new_page()
+        doc.save(path)
+    assert window.open_document(path)
+    view = window.pdf_view
+    window.toggle_two_pages()
+    assert view.two_pages and view.cover_alone
+    assert view._tops[0] == view._tops[1]
+
+
 def test_fitting_the_width_fits_both_pages(window, sample, wait_until):
     view = _open(window, sample, wait_until)
     view.fit_width()

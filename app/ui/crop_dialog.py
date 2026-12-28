@@ -25,6 +25,7 @@ from PySide6.QtWidgets import (
 from app.core.crop import SMALLEST, white_room
 from app.core.printing import PageRangeError, Subset, choose_pages, parse_pages
 from app.ui.crop_preview import CropPreview
+from app.ui.number_box import DecimalBox
 
 SETTING = "recortar"  # the way and the measures chosen last time
 POINTS_PER_MM = 72 / 25.4
@@ -269,7 +270,7 @@ class CropDialog(QDialog):
         row = QHBoxLayout()
         row.setContentsMargins(28, 0, 0, 4)
         label = QLabel(self.tr("Dejar alrededor:"))
-        self.air_box = QDoubleSpinBox()
+        self.air_box = DecimalBox()
         self.air_box.setRange(0, 100)
         self.air_box.setDecimals(0)
         self.air_box.setSuffix(" mm")
@@ -298,7 +299,7 @@ class CropDialog(QDialog):
             ("abajo", self.tr("Abajo:")),
         )
         for index, (key, name) in enumerate(sides):
-            box = QDoubleSpinBox()
+            box = DecimalBox()
             box.setRange(0, 1000)
             box.setDecimals(1)
             box.setSuffix(" mm")

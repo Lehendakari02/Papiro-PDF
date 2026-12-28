@@ -788,9 +788,21 @@ class _Page:
             self._finish(paragraph, limit)
         steps = [(one.size, one.step) for one in done if len(one.lines) > 1]
         for paragraph in done:
-            alike = [step for size, step in steps if abs(size - paragraph.size) <= 0.3]
-            if len(paragraph.lines) == 1 and alike:
-                paragraph.pitch = min(median(alike), 1.6 * paragraph.size)
+            if len(paragraph.lines) > 1:
+                continue
+            size = paragraph.size
+            # The points of its list, one under another, say it best.
+            alike = [
+                abs(other.lines[0].y - paragraph.lines[0].y)
+                for other in done
+                if other.lines[0].marker
+                and paragraph.lines[0].marker
+                and abs(other.lines[0].left - paragraph.left) <= 1.0
+            ]
+            alike = sorted(gap for gap in alike if 0.9 * size <= gap <= 1.6 * size)[:1]
+            alike = alike or [step for other, step in steps if abs(other - size) <= 0.3]
+            if alike:
+                paragraph.pitch = min(median(alike), 1.6 * size)
         return done
 
     def _goes_on(self, paragraph: _Paragraph, line: _Line, limit: float) -> bool:
@@ -2166,6 +2178,24 @@ class EditParagraph:
     def apply(self, doc) -> list[int]:
         if not 0 <= self.page < doc.page_count:
             raise CommandError(f"{NOT_THERE}: there is no page {self.page + 1}")
+        try:
+            self._apply_once(doc)
+        except CommandError:
+            # Its letters may be in a piece kept apart from the page: with it
+            # written in the page itself they can be moved. (Undo brings back
+            # the page as it was.)
+            from app.core import page_forms
+
+            if self.scan or not page_forms.unfold(doc, self.page):
+                raise
+            try:
+                self._apply_once(doc)
+            except CommandError:
+                self._put_back(doc)
+                raise
+        return [self.page]
+
+    def _apply_once(self, doc) -> None:
         begun = False
         try:
             if self.scan:
@@ -2182,7 +2212,6 @@ class EditParagraph:
             if begun:
                 self._put_back(doc)
             raise CommandError(f"text_edit: cannot change the paragraph: {error}") from error
-        return [self.page]
 
     def steps(self, doc):
         """Do it in two steps: once it is worked out (how its letters look is
@@ -3073,7 +3102,7 @@ class _Change:
                 past = min(near)
                 firsts.append((past, run))
         for (first, run), (after, _next) in zip(
-            firsts, [*firsts[1:], (len(glyphs), None)], strict=True
+            firsts, [*firsts, (len(glyphs), None)][1:], strict=True
         ):
             own = glyphs[first:after]
             if len(own) <= 2000:

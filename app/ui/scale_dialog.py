@@ -22,7 +22,6 @@ from PySide6.QtWidgets import (
     QLineEdit,
     QPushButton,
     QRadioButton,
-    QSpinBox,
     QVBoxLayout,
     QWidget,
 )
@@ -39,6 +38,7 @@ from app.core.measures import (
     scale_from_known,
 )
 from app.core.properties import known_paper
+from app.ui.number_box import NumberBox
 
 USUAL = ("1:20", "1:25", "1:50", "1:75", "1:100", "1:200", "1:500", "1:1000", "1:2000")
 WRITTEN, KNOWN, NONE = "written", "known", "none"
@@ -142,7 +142,7 @@ class ScaleDialog(QDialog):
         row.addWidget(label)
         row.addWidget(self.unit_box)
         self.decimals_label = QLabel(self.tr("&con"))
-        self.decimals_box = QSpinBox()
+        self.decimals_box = NumberBox()
         self.decimals_box.setRange(0, MAX_DECIMALS)
         self.decimals_box.setSuffix(self.tr(" decimales"))
         self.decimals_box.setAccessibleName(self.tr("Decimales"))
