@@ -14,9 +14,7 @@ from PySide6.QtWidgets import (
     QComboBox,
     QDialog,
     QDialogButtonBox,
-    QDoubleSpinBox,
     QFileDialog,
-    QFormLayout,
     QGridLayout,
     QGroupBox,
     QHBoxLayout,
@@ -26,7 +24,6 @@ from PySide6.QtWidgets import (
     QPushButton,
     QRadioButton,
     QSlider,
-    QSpinBox,
     QTabWidget,
     QToolButton,
     QVBoxLayout,
@@ -49,6 +46,8 @@ from app.core.page_marks import (
     Watermark,
 )
 from app.ui.color_box import ColorBox
+from app.ui.form_layout import FormLayout
+from app.ui.number_box import DecimalBox, NumberBox
 from app.ui.picture_input import from_file
 
 SETTING = "numeros_y_marca"  # what was chosen last time
@@ -328,7 +327,7 @@ class PageMarksDialog(QDialog):
         for figures in range(2, 9):
             self.digits.addItem("1".zfill(figures), figures)
         self._select(self.digits, remembered.get("cifras", SIX if self.several else 0))
-        self.start = QSpinBox()
+        self.start = NumberBox()
         self.start.setRange(0, 99_999_999)
         self.start.setValue(1)
         self.start.setAccessibleName(self.tr("Número de la primera página"))
@@ -338,7 +337,7 @@ class PageMarksDialog(QDialog):
         self.continuous_box.setChecked(remembered.get("seguida", True) is not False)
         self.continuous_box.setVisible(self.several)
         numbers_box = QGroupBox(self.tr("Números de página"))
-        form = QFormLayout(numbers_box)
+        form = FormLayout(numbers_box)
         form.addRow(self.numbers)
         form.addRow(self.tr("&Dónde:"), self.number_place)
         form.addRow(self.tr("&Cómo:"), self.number_style)
@@ -379,7 +378,7 @@ class PageMarksDialog(QDialog):
         texts_grid.setColumnStretch(1, 1)
 
         # ---- letters
-        self.font_size = QSpinBox()
+        self.font_size = NumberBox()
         self.font_size.setRange(6, 36)
         self.font_size.setSuffix(" pt")
         self.font_size.setValue(self._number(remembered.get("letra"), 10, 6, 36))
@@ -389,7 +388,7 @@ class PageMarksDialog(QDialog):
             remembered.get("color_letra", "negro"),
         )
         self.text_color.setAccessibleName(self.tr("Color de la letra"))
-        self.distance = QDoubleSpinBox()
+        self.distance = DecimalBox()
         self.distance.setRange(0.3, 5.0)
         self.distance.setSingleStep(0.1)
         self.distance.setDecimals(1)
@@ -494,7 +493,7 @@ class PageMarksDialog(QDialog):
         self.behind.setChecked(remembered.get("detras_del_texto", False) is True)
 
         page = QWidget()
-        form = QFormLayout(page)
+        form = FormLayout(page)
         form.addRow(self.watermark)
         kinds = QHBoxLayout()
         kinds.addWidget(self.with_text)
@@ -536,7 +535,7 @@ class PageMarksDialog(QDialog):
         note.setObjectName("dialogNote")
         note.setWordWrap(True)
         page = QWidget()
-        form = QFormLayout(page)
+        form = FormLayout(page)
         form.addRow(self.paper)
         form.addRow(self.tr("Co&lor:"), self.paper_color)
         form.addRow(note)
@@ -550,9 +549,9 @@ class PageMarksDialog(QDialog):
         pages_group.addButton(self.every_page)
         pages_group.addButton(self.some_pages)
         self.every_page.setChecked(True)
-        self.first_page = QSpinBox()
+        self.first_page = NumberBox()
         self.first_page.setRange(1, most)
-        self.last_page = QSpinBox()
+        self.last_page = NumberBox()
         self.last_page.setRange(1, most)
         self.last_page.setValue(most)
         self.first_page.setAccessibleName(self.tr("Primera página"))
@@ -650,6 +649,7 @@ class PageMarksDialog(QDialog):
         """«Añadir»: the number of the page, the total, today's date or the
         name of the document, put where the cursor is."""
         button = QToolButton()
+        button.setObjectName("insertButton")
         button.setText(self.tr("Añadir"))
         button.setToolTip(self.tr("Añadir el número de página, la fecha o el nombre"))
         button.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)

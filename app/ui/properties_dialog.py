@@ -10,7 +10,6 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QDialog,
     QDialogButtonBox,
-    QFormLayout,
     QLabel,
     QLineEdit,
     QPlainTextEdit,
@@ -21,6 +20,7 @@ from PySide6.QtWidgets import (
 
 from app.core.compress import size_text
 from app.core.properties import INFO_KEYS, Properties, SetInfo
+from app.ui.form_layout import FormLayout
 
 
 class PropertiesDialog(QDialog):
@@ -44,7 +44,7 @@ class PropertiesDialog(QDialog):
 
         # ---- Descripción: what can be changed ----
         described = QWidget()
-        form = QFormLayout(described)
+        form = FormLayout(described)
         self.boxes: dict[str, QLineEdit] = {}
         names = {
             "title": self.tr("&Título:"),
@@ -68,7 +68,7 @@ class PropertiesDialog(QDialog):
 
         # ---- Archivo y PDF ----
         about = QWidget()
-        form = QFormLayout(about)
+        form = FormLayout(about)
         if path is not None:
             form.addRow(self.tr("Nombre:"), self._value(path.name))
             form.addRow(self.tr("Carpeta:"), self._value(str(path.parent)))
@@ -102,7 +102,7 @@ class PropertiesDialog(QDialog):
 
         # ---- Seguridad ----
         safety = QWidget()
-        form = QFormLayout(safety)
+        form = FormLayout(safety)
         if not facts.encrypted:
             form.addRow(self._note(self.tr("Sin protección: se puede hacer todo.")))
         else:

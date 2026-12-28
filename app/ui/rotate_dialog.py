@@ -4,9 +4,10 @@ A pile scanned on both sides often comes with every other page upside down:
 picking them one by one in the miniatures is no way to mend it.
 """
 
-from PySide6.QtWidgets import QComboBox, QFormLayout, QWidget
+from PySide6.QtWidgets import QComboBox, QWidget
 
 from app.core.printing import Subset, choose_pages
+from app.ui.form_layout import FormLayout
 from app.ui.pages_dialog import PageChooser, _PagesDialog
 
 
@@ -28,7 +29,7 @@ class RotateDialog(_PagesDialog):
         self.by_box.addItem(self.tr("A la izquierda"), -90)
         self.by_box.addItem(self.tr("Media vuelta (180°)"), 180)
         options = QWidget()
-        form = QFormLayout(options)
+        form = FormLayout(options)
         form.setContentsMargins(0, 0, 0, 0)
         form.addRow(self.tr("C&uáles:"), self.subset_box)
         form.addRow(self.tr("&Hacia dónde:"), self.by_box)

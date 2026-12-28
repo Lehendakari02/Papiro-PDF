@@ -15,11 +15,9 @@ from PySide6.QtWidgets import (
     QComboBox,
     QDialog,
     QDialogButtonBox,
-    QFormLayout,
     QLabel,
     QLineEdit,
     QPlainTextEdit,
-    QSpinBox,
     QVBoxLayout,
     QWidget,
 )
@@ -27,6 +25,8 @@ from PySide6.QtWidgets import (
 from app.core import form_calc
 from app.core import form_design as design
 from app.core.form_design import CHECK, COMBO, DATE, LIST, RADIO, SIGNATURE, TEXT, FieldSpec
+from app.ui.form_layout import FormLayout
+from app.ui.number_box import NumberBox
 
 CELLS = 9  # the cells offered to begin with: the ones of a DNI
 
@@ -56,7 +56,7 @@ class FieldDialog(QDialog):
         layout = QVBoxLayout(self)
         layout.setContentsMargins(22, 18, 22, 18)
         layout.setSpacing(10)
-        form = QFormLayout()
+        form = FormLayout()
         form.setSpacing(8)
 
         self.kind_box = QComboBox()
@@ -92,7 +92,7 @@ class FieldDialog(QDialog):
         # Text and dates.
         self.multiline_box = QCheckBox(self.tr("&Varias líneas"))
         self.multiline_box.setChecked(spec.multiline)
-        self.length_box = QSpinBox()
+        self.length_box = NumberBox()
         self.length_box.setRange(0, 9999)
         self.length_box.setSpecialValueText(self.tr("Sin límite"))
         self.length_box.setValue(spec.max_length)

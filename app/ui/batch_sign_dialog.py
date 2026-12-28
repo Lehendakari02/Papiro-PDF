@@ -8,7 +8,6 @@ from PySide6.QtWidgets import (
     QDialog,
     QDialogButtonBox,
     QFileDialog,
-    QFormLayout,
     QHBoxLayout,
     QLabel,
     QListWidget,
@@ -27,6 +26,7 @@ from app.core.batch_signing import (
     TOP_RIGHT,
     Placement,
 )
+from app.ui.form_layout import FormLayout
 from app.ui.organize_dialogs import _FileList
 from app.ui.sign_dialog import closing_explained
 
@@ -97,7 +97,7 @@ class BatchSignDialog(QDialog):
             self.corner_box.addItem(name, value)
         self.corner_box.setCurrentIndex(max(0, self.corner_box.findData(corner)))
         self.where_box.currentIndexChanged.connect(lambda _index: self._update_buttons())
-        form = QFormLayout()
+        form = FormLayout()
         form.addRow(self.tr("La firma:"), self.where_box)
         form.addRow(self.tr("Sitio:"), self.corner_box)
 

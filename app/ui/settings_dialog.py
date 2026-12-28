@@ -17,7 +17,6 @@ from PySide6.QtWidgets import (
     QComboBox,
     QDialog,
     QDialogButtonBox,
-    QFormLayout,
     QFrame,
     QHBoxLayout,
     QLabel,
@@ -54,6 +53,7 @@ from app.core.paths import is_portable
 from app.core.updates import CHECK_SETTING
 from app.ui import help_topics
 from app.ui import spelling as spell_marks
+from app.ui.form_layout import FormLayout
 from app.ui.keys_tab import KeysTab
 from app.ui.language import restart_needed as language_restart_needed
 from app.ui.language import system_languages
@@ -95,7 +95,7 @@ class SettingsDialog(QDialog):
 
         # ---- appearance ----
         layout.addWidget(self._heading(self.tr("Aspecto")))
-        form = QFormLayout()
+        form = FormLayout()
         form.setHorizontalSpacing(14)
         form.setVerticalSpacing(10)
         form.setLabelAlignment(Qt.AlignmentFlag.AlignLeft)
@@ -746,7 +746,7 @@ class SettingsDialog(QDialog):
         note.setObjectName("dialogNote")
         note.setWordWrap(True)
         layout.addWidget(note)
-        row = QFormLayout()
+        row = FormLayout()
         self.server_edit = QLineEdit(certificate_settings.timestamp_server(settings))
         self.server_edit.setAccessibleName(self.tr("Servidor de sellos de tiempo"))
         self.server_edit.editingFinished.connect(self._server_chosen)
@@ -785,7 +785,7 @@ class SettingsDialog(QDialog):
             lambda on: settings.set(form_design.BORDER_SETTING, on)
         )
         layout.addWidget(self.field_border_box)
-        rows = QFormLayout()
+        rows = FormLayout()
         self.field_size_box = QComboBox()
         self.field_size_box.setAccessibleName(self.tr("Tamaño de la letra de los campos nuevos"))
         for size in form_design.FONT_SIZES:
@@ -893,7 +893,7 @@ class SettingsDialog(QDialog):
         self.autosave_box.setChecked(save_settings.autosave_wanted(settings))
         self.autosave_box.toggled.connect(lambda on: self._set(save_settings.AUTOSAVE_SETTING, on))
         layout.addWidget(self.autosave_box)
-        form = QFormLayout()
+        form = FormLayout()
         form.setHorizontalSpacing(14)
         form.setVerticalSpacing(10)
         form.setLabelAlignment(Qt.AlignmentFlag.AlignLeft)
@@ -918,7 +918,7 @@ class SettingsDialog(QDialog):
         layout.addLayout(form)
 
         layout.addWidget(self._heading(self.tr("Versiones anteriores")))
-        form = QFormLayout()
+        form = FormLayout()
         form.setHorizontalSpacing(14)
         form.setVerticalSpacing(10)
         form.setLabelAlignment(Qt.AlignmentFlag.AlignLeft)
@@ -958,7 +958,7 @@ class SettingsDialog(QDialog):
         layout.addWidget(versions_note)
 
         layout.addWidget(self._heading(self.tr("Cambios descartados")))
-        form = QFormLayout()
+        form = FormLayout()
         form.setHorizontalSpacing(14)
         form.setLabelAlignment(Qt.AlignmentFlag.AlignLeft)
         self.discarded_days_box = QComboBox()

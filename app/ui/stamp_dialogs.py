@@ -13,19 +13,19 @@ from PySide6.QtWidgets import (
     QDialog,
     QDialogButtonBox,
     QFileDialog,
-    QFormLayout,
     QHBoxLayout,
     QLabel,
     QLineEdit,
     QPlainTextEdit,
     QPushButton,
-    QSpinBox,
     QVBoxLayout,
 )
 
 from app.core import stamps
 from app.core.my_signature import SignatureError
 from app.core.stamps import Received
+from app.ui.form_layout import FormLayout
+from app.ui.number_box import NumberBox
 from app.ui.signature_dialog import preview_pixmap, upright_picture
 
 PREVIEW_SIZE = (420, 200)
@@ -50,7 +50,7 @@ class WordsStampDialog(QDialog):
         layout.addWidget(self.words)
         self.dated = QCheckBox(self.tr("Poner debajo la fecha del día en que se pone"))
         layout.addWidget(self.dated)
-        form = QFormLayout()
+        form = FormLayout()
         self.color = QComboBox()
         for key, name in (
             (stamps.RED, self.tr("Rojo")),
@@ -137,7 +137,7 @@ class PictureStampDialog(QDialog):
         )
         self.no_background.toggled.connect(self._clean)
         layout.addWidget(self.no_background)
-        form = QFormLayout()
+        form = FormLayout()
         self.name = QLineEdit(suggested_name or self.tr("Sello de empresa"))
         self.name.setMaxLength(60)
         self.name.textChanged.connect(self._refresh)
@@ -215,8 +215,8 @@ class ReceivedDialog(QDialog):
         self.with_time = QCheckBox(self.tr("Poner la hora además de la fecha"))
         self.with_time.setChecked(received.with_time)
         layout.addWidget(self.with_time)
-        form = QFormLayout()
-        self.next_number = QSpinBox()
+        form = FormLayout()
+        self.next_number = NumberBox()
         self.next_number.setRange(1, 9_999_999)
         self.next_number.setValue(received.number_now(datetime.now()))
         self.next_number.setToolTip(

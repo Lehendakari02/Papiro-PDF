@@ -651,6 +651,7 @@ class MainWindow(QMainWindow):
         self.setCentralWidget(central)
         # A click in one half makes the tools act on its document.
         QApplication.instance().focusChanged.connect(self._focus_moved)
+        self._been_away = False
         # A page kept ready for the next document that is opened. While nothing
         # is open it also stands in as "the current document" (an empty one).
         self._spare = self._new_page()
@@ -1346,6 +1347,7 @@ class MainWindow(QMainWindow):
         self._build_rotate_menu()
         self._build_cover_menu()
         self._build_favourites_bar()
+        self._free_buttons_with_menu()
         self.set_toolbar_icons_only(
             self.settings.get(TOOLBAR_SETTING) == TOOLBAR_ICONS, remember=False
         )
@@ -2364,7 +2366,11 @@ class MainWindow(QMainWindow):
     def _tell_split(self, made: list[Path], folder: Path, more: str = "", note: str = "") -> None:
         """Say how «Dividir» went, with a way to the folder. ``more`` is a
         problem to look at; ``note``, only something to know."""
-        message = self.tr("Dividido en {0} documentos, en «{1}».").format(len(made), folder.name)
+        message = (
+            self.tr("Ha salido 1 documento, en «{0}».").format(folder.name)
+            if len(made) == 1
+            else self.tr("Dividido en {0} documentos, en «{1}».").format(len(made), folder.name)
+        )
         said = " ".join(filter(None, (more, note)))
         self.statusBar().showMessage(f"{message} {said}".strip(), STATUS_MESSAGE_MS * 2)
         if self.show_problem_dialogs:
@@ -2372,7 +2378,9 @@ class MainWindow(QMainWindow):
             box.setIcon(QMessageBox.Icon.Warning if more else QMessageBox.Icon.Information)
             box.setWindowTitle(self.tr("Dividir"))
             box.setText(
-                self.tr("Se han creado {0} documentos en {1}, empezando por «{2}».").format(
+                self.tr("Se ha creado 1 documento en {0}: «{1}».").format(folder, made[0].name)
+                if len(made) == 1
+                else self.tr("Se han creado {0} documentos en {1}, empezando por «{2}».").format(
                     len(made), folder, made[0].name
                 )
             )
@@ -3870,7 +3878,11 @@ class MainWindow(QMainWindow):
     def _series_done(self, report: series.Report, table) -> None:
         """Say how «Rellenar en serie» went, with the problems row by row."""
         made = len(report.written)
-        lines = [self.tr("Se han creado {0} PDF.").format(made)]
+        lines = [
+            self.tr("Se ha creado 1 PDF.")
+            if made == 1
+            else self.tr("Se han creado {0} PDF.").format(made)
+        ]
         if report.together is not None:
             lines.append(self.tr("Y «{0}», con todos juntos.").format(report.together.name))
         if report.left_out:
@@ -7711,8 +7723,10 @@ class MainWindow(QMainWindow):
     def run_feature(self, feature: Feature) -> None:
         handler = self.feature_handlers.get(feature.id)
         if handler is not None:
+            self._been_away = False
             handler()
             self._refresh_toggles()  # pressed only if it really went on
+            self._back_to_the_page()
             return
         self.statusBar().showMessage(
             self.tr("«{0}» todavía no está disponible. {1}.").format(
@@ -7720,6 +7734,32 @@ class MainWindow(QMainWindow):
             ),
             STATUS_MESSAGE_MS,
         )
+
+    def _back_to_the_page(self) -> None:
+        """After the window of a tool the keys are for the page again (arrows,
+        Supr…), not for the button that opened it."""
+        if not self._been_away or not self.pdf_view.page_count:
+            return
+        holder = self.focusWidget()
+        if holder is None or holder is self or self.tool_strip.isAncestorOf(holder):
+            self.pdf_view.setFocus()
+
+    def _free_buttons_with_menu(self) -> None:
+        """While a menu is open nobody tells its button that the pointer left:
+        once closed it would stay lit."""
+
+        def let_go(button: QToolButton) -> None:
+            if not button.rect().contains(button.mapFromGlobal(QCursor.pos())):
+                button.setAttribute(Qt.WidgetAttribute.WA_UnderMouse, False)
+                button.setDown(False)
+                button.update()
+
+        for button in self.tool_strip.findChildren(QToolButton):
+            menu = button.menu() or (button.defaultAction() and button.defaultAction().menu())
+            if menu:
+                menu.aboutToHide.connect(
+                    lambda b=button: QTimer.singleShot(0, b, lambda: let_go(b))
+                )
 
     def copy_error_report(self) -> None:
         self.reporter.copy_report()
@@ -8649,6 +8689,7 @@ class MainWindow(QMainWindow):
                 return False
             self.document_tabs.setCurrentIndex(self.documents.index(others[0]))
         self.pages.removeWidget(page)
+        page.view.set_markup_tool("")  # it is there to be read: no boxes of a tool over it
         self.beside.put(page)
         self.beside.show()
         width = max(2, self.halves.width())
@@ -8966,7 +9007,11 @@ class MainWindow(QMainWindow):
             action.triggered.connect(lambda _checked=False, s=size: self.set_stamp_size(s))
         self.stamps_menu = menu  # the tests pick from it
         self._refresh_edit_actions()  # the button says whether one is in hand
-        menu.popup(QCursor.pos())
+        button = self.mode_toolbars[Mode.FILL].widgetForAction(self.feature_actions["stamps"])
+        if button is not None and button.isVisible() and button.underMouse():
+            menu.popup(button.mapToGlobal(QPoint(0, button.height())))  # not over the bar
+        else:
+            menu.popup(QCursor.pos())
         return menu
 
     def set_stamp_size(self, size: float) -> None:
@@ -9883,7 +9928,7 @@ class MainWindow(QMainWindow):
                 message += " " + self.tr("{0} no se han podido leer.").format(failed)
         self.statusBar().showMessage(message, STATUS_MESSAGE_LONG_MS)
         if written and page.search_panel.box.text():
-            page.search_panel.search_now()  # what is found may be more now
+            page.search_panel.pages_changed()  # what is found may be more now
         if written:
             self.translate_panel.text_recognised(page.view)
             self.read_aloud_bar.text_recognised(page.view)
@@ -10866,6 +10911,8 @@ class MainWindow(QMainWindow):
 
     def changeEvent(self, event) -> None:  # noqa: N802
         super().changeEvent(event)
+        if event.type() == QEvent.Type.ActivationChange and not self.isActiveWindow():
+            self._been_away = True  # another window (a dialog, too) is in front
         if event.type() == QEvent.Type.DevicePixelRatioChange and hasattr(self, "welcome_logo"):
             # Moved to a screen with another scale: draw the logo sharp again.
             self.welcome_logo.setPixmap(icons.logo_pixmap(84, self.devicePixelRatioF()))

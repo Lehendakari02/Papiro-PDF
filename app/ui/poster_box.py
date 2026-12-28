@@ -11,12 +11,9 @@ from PySide6.QtGui import QColor, QFont, QImage, QPainter, QPainterPath, QPen
 from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
-    QDoubleSpinBox,
-    QFormLayout,
     QHBoxLayout,
     QLabel,
     QSizePolicy,
-    QSpinBox,
     QToolButton,
     QVBoxLayout,
     QWidget,
@@ -31,6 +28,8 @@ from app.core.printing import (
     PosterSize,
     plan_poster,
 )
+from app.ui.form_layout import FormLayout
+from app.ui.number_box import DecimalBox, NumberBox
 from app.ui.printer_papers import A4, PrinterPaper
 
 MAX_SIDE = 20  # sheets across or down
@@ -148,7 +147,7 @@ class PosterBox(QWidget):
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(8)
-        self.form = QFormLayout()
+        self.form = FormLayout()
         self.form.setHorizontalSpacing(14)
         self.form.setVerticalSpacing(8)
         self.size_box = QComboBox()
@@ -161,11 +160,11 @@ class PosterBox(QWidget):
         self.size_box.setCurrentIndex(self.size_box.findData(wanted))
         self.form.addRow(self.tr("Tamaño del póster:"), self.size_box)
 
-        self.columns_box = QSpinBox()
+        self.columns_box = NumberBox()
         self.columns_box.setRange(1, MAX_SIDE)
         self.columns_box.setValue(int(number("ancho_hojas", 1, MAX_SIDE, 2)))
         self.columns_box.setAccessibleName(self.tr("Hojas de ancho"))
-        self.rows_box = QSpinBox()
+        self.rows_box = NumberBox()
         self.rows_box.setRange(1, MAX_SIDE)
         self.rows_box.setValue(int(number("alto_hojas", 1, MAX_SIDE, 2)))
         self.rows_box.setAccessibleName(self.tr("Hojas de alto"))
@@ -179,14 +178,14 @@ class PosterBox(QWidget):
         row.addStretch(1)
         self.form.addRow(self.tr("Hojas:"), self.sheets_row)
 
-        self.width_box = QDoubleSpinBox()
+        self.width_box = DecimalBox()
         self.width_box.setRange(5, 1000)
         self.width_box.setDecimals(1)
         self.width_box.setSuffix(" cm")
         self.width_box.setValue(number("ancho_cm", 5, 1000, 60.0))
         self.width_box.setAccessibleName(self.tr("Ancho del póster"))
         self.form.addRow(self.tr("Ancho del póster:"), self.width_box)
-        self.percent_box = QSpinBox()
+        self.percent_box = NumberBox()
         self.percent_box.setRange(10, 2000)
         self.percent_box.setSuffix(" %")
         self.percent_box.setValue(int(number("porcentaje", 10, 2000, 200)))
@@ -194,7 +193,7 @@ class PosterBox(QWidget):
         self.percent_box.setToolTip(self.tr("100 % es el tamaño real; 200 %, el doble de ancho"))
         self.form.addRow(self.tr("Tanto por ciento:"), self.percent_box)
 
-        self.overlap_box = QSpinBox()
+        self.overlap_box = NumberBox()
         self.overlap_box.setRange(0, int(MAX_OVERLAP_MM))
         self.overlap_box.setSuffix(" mm")
         self.overlap_box.setValue(int(number("solape", 0, MAX_OVERLAP_MM, 10)))

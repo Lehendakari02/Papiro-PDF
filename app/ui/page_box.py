@@ -9,6 +9,8 @@ from PySide6.QtWidgets import QHBoxLayout, QLabel, QLineEdit, QSizePolicy, QWidg
 
 from app.ui.pdf_view import PdfView
 
+PAGE_WIDTH = 72
+PLACE_WIDTH = 190  # while a part is being written
 MAX_TYPED = 60  # letters: "disposición transitoria decimotercera" fits
 
 
@@ -25,7 +27,7 @@ class PageBox(QWidget):
         self.edit = QLineEdit()
         self.edit.setObjectName("pageEdit")
         self.edit.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.edit.setFixedWidth(72)
+        self.edit.setFixedWidth(PAGE_WIDTH)
         self.edit.setMaxLength(MAX_TYPED)
         self.edit.setAccessibleName(self.tr("Página o apartado"))
         self.edit.setToolTip(
@@ -47,6 +49,7 @@ class PageBox(QWidget):
         self.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Preferred)
 
         self.edit.returnPressed.connect(self._go)
+        self.edit.textEdited.connect(self._typed)
         self.edit.editingFinished.connect(self.refresh)  # left without Enter: show the truth
         self.set_view(view)
 
@@ -71,7 +74,13 @@ class PageBox(QWidget):
             if place:
                 self.edit.clear()
                 self.edit.setPlaceholderText(self.tr("3.2"))
+                self.edit.setFixedWidth(PLACE_WIDTH)
             self.edit.selectAll()
+
+    def _typed(self, text: str) -> None:
+        """«artículo 14» does not fit where a page number does."""
+        if len(text) > 6:
+            self.edit.setFixedWidth(PLACE_WIDTH)
 
     def _go(self) -> None:
         text = self.edit.text().strip()
@@ -105,6 +114,7 @@ class PageBox(QWidget):
         page = self.view.current_page
         label = self.view.page_label(page)
         if not self.edit.hasFocus():
+            self.edit.setFixedWidth(PAGE_WIDTH)
             self.edit.setPlaceholderText("")
             self.edit.setText(label or str(page + 1))
         if label and label != str(page + 1):

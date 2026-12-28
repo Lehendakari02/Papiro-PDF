@@ -386,3 +386,44 @@ def test_no_page_analysis_with_trained_models(sample, tmp_path):
     )
     assert done.returncode == 0, done.stderr
     assert done.stdout.strip() == "[]"
+
+
+def _exported(doc, tmp_path) -> dict[str, bytes]:
+    source, target = tmp_path / "origen.pdf", tmp_path / "salida.docx"
+    doc.save(source)
+    export_word(Source(source), list(range(doc.page_count)), target)
+    return _parts(target)
+
+
+def test_several_highlights_are_not_a_picture(tmp_path):
+    doc = pymupdf.open()
+    page = doc.new_page()
+    page.insert_textbox(pymupdf.Rect(72, 80, 523, 260), TEXT * 2, fontsize=11)
+    for word in ("objetividad", "eficacia", "coordinación", "sometimiento"):
+        for place in page.search_for(word):
+            page.add_highlight_annot(place)
+    parts = _exported(doc, tmp_path)
+    body = parts["word/document.xml"]
+    assert b"<w:drawing>" not in body and "objetividad" in "".join(_paragraphs(body))
+
+
+def test_places_to_fill_in_a_row_stay_as_they_are(tmp_path):
+    doc = pymupdf.open()
+    page = doc.new_page()
+    page.insert_text((72, 100), "En Bilbao, a ____ de __________ de 20__", fontsize=11)
+    parts = _exported(doc, tmp_path)
+    said = "".join(_paragraphs(parts["word/document.xml"]))
+    assert "a ____ de __________ de 20__" in said
+
+
+def test_articles_at_the_top_of_each_page_are_not_headers(tmp_path):
+    doc = pymupdf.open()
+    for number in (1, 6):
+        page = doc.new_page()
+        page.insert_text((72, 60), f"Artículo {number}. De lo que trata.", fontsize=11)
+        page.insert_textbox(pymupdf.Rect(72, 90, 523, 300), TEXT, fontsize=11)
+        page.insert_text((280, 810), f"Página {doc.page_count}", fontsize=9)
+    parts = _exported(doc, tmp_path)
+    said = "".join(_paragraphs(parts["word/document.xml"]))
+    assert "Artículo 1." in said and "Artículo 6." in said
+    assert "Página 1" not in said, "the number of the page is a footer"

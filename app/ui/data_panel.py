@@ -57,6 +57,7 @@ class DataPanel(QWidget):
         self._search_id = 0
         self._searching = False
         self._too_many = False
+        self._to_save = False  # it is asking for the document to be saved
         self._covering = 0  # places being covered now
         self._filling = False
         self._current: DataHit | None = None
@@ -156,6 +157,7 @@ class DataPanel(QWidget):
         view.pages_changed.connect(lambda _pages: self._document_changed())
         view.pages_reshaped.connect(self._document_changed)
         view.edit_failed.connect(self._failed)
+        view.modified_changed.connect(self._saved)
         view.scanned_found.connect(lambda _pages, _count: self._update())
         self._update()
 
@@ -203,7 +205,8 @@ class DataPanel(QWidget):
                 if done == 1
                 else self.tr(
                     "Tapados {0} sitios. Guarda para que queden borrados en el archivo."
-                ).format(done)
+                ).format(done),
+                to_save=True,
             )
             self.search_now()
         else:
@@ -410,7 +413,15 @@ class DataPanel(QWidget):
             self._say("")
             self._update()
 
-    def _say(self, text: str) -> None:
+    def _saved(self, modified: bool) -> None:
+        """Saved: what was asked for is done."""
+        if not modified and self._to_save:
+            self._say(
+                self.tr("Guardado: lo tapado ya está borrado en el archivo."),
+            )
+
+    def _say(self, text: str, to_save: bool = False) -> None:
+        self._to_save = to_save
         self.outcome.setText(text)
         self.outcome.setVisible(bool(text))
 

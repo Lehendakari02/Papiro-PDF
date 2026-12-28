@@ -3075,6 +3075,30 @@ Notas de R.5 «Preparar la publicación» (15/12/2026):
   menús con marca. Al revisarlos todos salió otro: los dibujos de «Medir» se quedaban oscuros
   si se cambiaba al tema oscuro con el panel hecho → eran una foto fija → se pintan cada vez
   (`shape_icons`). Lo vigila `test_a_button_that_is_on_can_still_be_seen`, en los dos temas.
+- **Ronda en el ordenador de Julen con la 1.4.0 (28/12/2026).** Probado con el ratón todo lo
+  nuevo y un trabajo de verdad mezclando herramientas, con Word, Excel y PowerPoint de
+  verdad. Lo que falló, por qué y cómo se arregló:
+  - *Editar texto* no podía con currículos y páginas de algunos programas → la página entera
+    iba dentro de una pieza (Form XObject) → se pasa a la página, y solo si se ve igual
+    (`page_forms.unfold`). El segundo número de una lista no se veía → se escribía con la
+    letra del documento, que ya no tenía ese dibujo aunque lo nombrara → se mira si dibuja
+    algo (`_PageFonts._blank`). «x²» sin seleccionar cambiaba lo ya escrito → vale para lo
+    que se escribe después. Un punto nuevo quedaba más separado → usa la distancia de los demás.
+  - *Pasar a Word*: un párrafo con varios subrayados salía como imagen → contaban como un
+    dibujo → solo cuentan los de la página (`page_dress.drawings_of`). Letras sueltas
+    pequeñas en escaneados → el tesseract las daba por superíndices → se comparan con las de
+    su línea. «Artículo 1», «Artículo 6» desaparecían → parecían un encabezado numerado →
+    el número tiene que subir con la página. «____» se volvía una línea de puntos → se deja.
+  - *Goma* dejaba trazos al ir deprisa → solo miraba los puntos que da el ratón → recorre el
+    camino. *Buscar* reaparecía y movía la página al cambiar las hojas → no recordaba que se
+    había cerrado → `SearchPanel.pages_changed`. *Dos páginas* no hacía nada con dos hojas →
+    la portada iba sola → con dos van juntas.
+  - *Aspecto*: opciones redondas casi invisibles en oscuro, números pegados al borde
+    (`number_box`), nombres y casillas a distinta altura (`form_layout`), la ventana de
+    imprimir apretada con «Póster», botones que se quedaban encendidos tras su menú y el
+    aviso largo cortado cuando crecía lo de al lado. Tras Escape, el cuadro de texto queda
+    elegido (Ctrl+C, flechas, Supr), y tras una ventana las teclas vuelven a la página.
+  - Falta con sus manos: «Firmar y cerrar» con su certificado e imprimir en papel.
 - Cuando winget acepte el paquete, añadir al README `winget install PapiroPDF.PapiroPDF`
   y, cuando salgan, los enlaces de AlternativeTo y Uptodown.
 

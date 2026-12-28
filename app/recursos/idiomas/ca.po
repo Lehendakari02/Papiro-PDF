@@ -7628,6 +7628,10 @@ msgstr "S'ha desat «{0}»."
 msgid "Guardado:"
 msgstr "Desat:"
 
+#: app/ui/data_panel.py
+msgid "Guardado: lo tapado ya está borrado en el archivo."
+msgstr "Desat: el que has tapat ja està esborrat del fitxer."
+
 #: app/ui/attachments_dialog.py
 msgid "Guardados {0} archivos en «{1}»."
 msgstr "S'han desat {0} fitxers a «{1}»."
@@ -7915,6 +7919,10 @@ msgstr "Ha canviat de l'anterior a la nova"
 #: app/ui/error_reporting.py
 msgid "Ha ocurrido un error"
 msgstr "S'ha produït un error"
+
+#: app/ui/main_window.py
+msgid "Ha salido 1 documento, en «{0}»."
+msgstr "N'ha sortit 1 document, a «{0}»."
 
 #: app/ui/pdf_view.py
 msgid "Hacer así los siguientes"
@@ -11691,8 +11699,8 @@ msgid "Para escribir algo nuevo, doble clic donde no haya nada: también en una 
 msgstr "Per escriure alguna cosa nova, fes doble clic on no hi hagi res: també en una casella buida. Surt amb la lletra del text del costat."
 
 #: app/ui/help_topics.py
-msgid "Para escribir m² o H₂O, selecciona el 2 y pulsa «x²» (arriba) o «x₂» (abajo). Otra vez el mismo botón lo devuelve a su sitio."
-msgstr "Per escriure m² o H₂O, selecciona el 2 i prem «x²» (a dalt) o «x₂» (a baix). El mateix botó un altre cop el torna al seu lloc."
+msgid "Para escribir m² o H₂O, pulsa «x²» (arriba) o «x₂» (abajo), escribe el 2 y púlsalo otra vez para seguir como antes. Si ya está escrito, selecciona el 2 y pulsa el botón."
+msgstr "Per escriure m² o H₂O, prem «x²» (a dalt) o «x₂» (a baix), escriu el 2 i torna'l a prémer per continuar com abans. Si ja està escrit, selecciona el 2 i prem el botó."
 
 #: app/ui/print_dialog.py
 msgid "Para imprimir por las dos caras a mano: primero las impares, das la vuelta al papel y luego las pares"
@@ -14393,6 +14401,14 @@ msgstr "S'ha canviat alguna cosa que aquesta signatura no permet"
 #: app/ui/signatures_dialog.py
 msgid "Se ha cambiado, y esta firma lo cerró a cualquier cambio"
 msgstr "S'ha canviat, i aquesta signatura l'havia tancat a qualsevol canvi"
+
+#: app/ui/main_window.py
+msgid "Se ha creado 1 documento en {0}: «{1}»."
+msgstr "S'ha creat 1 document a {0}: «{1}»."
+
+#: app/ui/main_window.py
+msgid "Se ha creado 1 PDF."
+msgstr "S'ha creat 1 PDF."
 
 #: app/ui/main_window.py
 msgid "Se ha creado «{0}», pero no es PDF/A: el documento usa la fuente «{1}» sin llevarla dentro, y este ordenador no la tiene. Si la sede exige PDF/A, instala esa fuente y vuelve a prepararlo, o pide el documento a quien lo hizo con las fuentes incluidas (en Word: «Guardar como» → PDF → Opciones → «Compatible con ISO 19005-1 (PDF/A)»)."

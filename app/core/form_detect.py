@@ -27,6 +27,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
+from app.core import page_dress
 from app.core.form_design import CHECK, DATE, SIGNATURE, TEXT, FieldSpec, _Names
 
 Rect = tuple[float, float, float, float]
@@ -673,7 +674,7 @@ def _fill_gaps(page, words: list[_Word]) -> list[Gap]:
 
     gaps = []
     try:
-        drawings = page.get_drawings()
+        drawings = page_dress.drawings_of(page)
     except Exception:
         return gaps
     turn = page.rotation_matrix

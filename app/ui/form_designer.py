@@ -687,7 +687,10 @@ class FormDesigner(QObject):
                 pen.setStyle(Qt.PenStyle.DashLine)
             painter.setPen(pen)
             painter.drawRect(box)
-            if box.height() >= font.pixelSize() + 2 and box.width() >= 3 * font.pixelSize():
+            # (Over what the field already says, neither could be read.)
+            free = not field.spec.value or field.spec.kind in (CHECK, RADIO)
+            tall = box.height() >= font.pixelSize() + 2
+            if free and tall and box.width() >= 3 * font.pixelSize():
                 painter.setPen(colour)
                 painter.drawText(
                     box.adjusted(3 * scale, 1, -2, -1),

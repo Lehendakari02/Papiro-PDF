@@ -14,14 +14,12 @@ from PySide6.QtWidgets import (
     QDialog,
     QDialogButtonBox,
     QFileDialog,
-    QFormLayout,
     QLabel,
     QLineEdit,
     QListWidget,
     QListWidgetItem,
     QPushButton,
     QRadioButton,
-    QSpinBox,
     QStackedWidget,
     QVBoxLayout,
     QWidget,
@@ -31,6 +29,8 @@ from app.core.doc_links import DocLink
 from app.core.link_orders import address_written
 from app.core.outline import OutlineEntry
 from app.core.page_links import PageLink
+from app.ui.form_layout import FormLayout
+from app.ui.number_box import NumberBox
 
 PATH_ROLE = Qt.ItemDataRole.UserRole
 WEB, PAGE, DOCUMENT = range(3)
@@ -139,9 +139,9 @@ class LinkDialog(QDialog):
 
     def _page_place(self, pages: int, outline: list[OutlineEntry] | None) -> QWidget:
         place = QWidget()
-        form = QFormLayout(place)
+        form = FormLayout(place)
         form.setContentsMargins(22, 6, 0, 0)
-        self.page = QSpinBox()
+        self.page = NumberBox()
         self.page.setRange(1, max(1, pages))
         self.page.setSuffix(self.tr(" de {0}").format(max(1, pages)))
         form.addRow(self.tr("Página:"), self.page)

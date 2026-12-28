@@ -1164,6 +1164,8 @@ class _PageFonts:
         self.page_fonts = page.get_fonts(full=True)
         self._other_pages_read = False
         self._pieces: dict[int, None] | None = None
+        self._blanks: dict[tuple[int, bytes], bool] = {}
+        self._files: dict[int, object] = {}
         for xref, _ext, _type, _base, refname, _enc, referencer in self.page_fonts:
             if referencer == 0 and refname:
                 self.resources.setdefault(xref, refname)
@@ -1234,9 +1236,38 @@ class _PageFonts:
                     for glyph, code in zip(letters, codes, strict=True)
                 )
                 score -= strange / max(1, len(letters))
+            if len(candidates) > 1 and font.gid_codes:
+                # Two of the same name: the document's own, kept with only some
+                # letters, and the one put in to write the others.
+                blank = sum(
+                    not glyph.space and not glyph.rider and self._blank(xref, code)
+                    for glyph, code in zip(letters, codes, strict=True)
+                )
+                if blank:
+                    score -= 1 + blank / len(letters)
             if score > best_score:
                 best, best_score = font, score
         return best
+
+    def _blank(self, xref: int, code: bytes) -> bool:
+        """Whether the font kept in the file has no drawing for that number:
+        the letters it does not use are emptied, though it still names them."""
+        import pymupdf
+
+        key = (xref, code)
+        if key not in self._blanks:
+            blank = False
+            with contextlib.suppress(Exception):  # (a font that cannot be read)
+                if xref not in self._files:
+                    self._files[xref] = pymupdf.Font(fontbuffer=self.doc.extract_font(xref)[3])
+                tools, same = pymupdf.mupdf, pymupdf.mupdf.FzMatrix()
+                gid = int.from_bytes(code, "big")
+                path = tools.fz_outline_glyph(self._files[xref].this, gid, same)
+                if path.m_internal:
+                    box = tools.fz_bound_path(path, tools.FzStrokeState(), same)
+                    blank = box.x1 <= box.x0 and box.y1 <= box.y0
+            self._blanks[key] = blank
+        return self._blanks[key]
 
     @cached_property
     def _upside_down(self) -> set[tuple[int, int]]:

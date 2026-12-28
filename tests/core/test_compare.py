@@ -166,3 +166,16 @@ def test_taking_out_a_clause_does_not_mix_it_with_the_next_ones():
     assert len(removed) == 3
     assert all(change.kind == REMOVED for change in removed)
     assert all("fianza" not in change.old_text for change in changes)
+
+
+def test_a_ticked_square_of_a_form_is_a_tick(tmp_path):
+    form = Path(__file__).parents[1] / "ejemplos" / "formulario.pdf"
+    ticked = tmp_path / "marcado.pdf"
+    with pymupdf.open(form) as doc:
+        page = doc[0]
+        square = next(w for w in page.widgets() if w.field_type == pymupdf.PDF_WIDGET_TYPE_CHECKBOX)
+        square.field_value = True
+        square.update()
+        doc.save(ticked)
+        said = compare.read_words(doc).texts
+    assert "✓" in said and "3" not in said and "4" not in said

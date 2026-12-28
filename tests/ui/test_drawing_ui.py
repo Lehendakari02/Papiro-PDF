@@ -339,6 +339,20 @@ def test_passing_the_eraser_over_several_takes_them_all(window, opened, wait_unt
     assert len(view.drawings_of(0)) == 3
 
 
+def test_a_quick_hand_leaves_nothing_behind(window, opened, wait_until):
+    """Between two places the mouse tells there may be a lot of page."""
+    view, _ = opened()
+    window.use_writing_tool(SHAPE_TOOL)
+    window.set_shape(LINE)
+    for x in (100, 150, 200):
+        drag(view, 0, (x, 100), (x, 200))
+    settle(view, wait_until)
+    window.use_writing_tool(ERASER)
+    drag(view, 0, (80, 150), (230, 150))
+    settle(view, wait_until)
+    assert view.drawings_of(0) == []
+
+
 def test_the_eraser_next_to_a_line_leaves_it(window, opened, wait_until):
     view, _ = opened()
     window.use_writing_tool(SHAPE_TOOL)

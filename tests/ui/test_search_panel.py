@@ -169,6 +169,31 @@ def test_escape_closes_the_search_and_removes_the_marks(window, opened, wait_unt
     assert panel.box.text() == "articulo"
 
 
+def test_a_closed_search_stays_closed_when_the_pages_change(window, opened, wait_until):
+    panel = opened("boe.pdf")
+    view = window.pdf_view
+    search(panel, "articulo", wait_until)
+    assert panel.hits
+    panel.close_search()
+    view.scroll_to_page(3)
+    view._resize({0: (20.0, 0.0)})
+    assert not panel._searching and view.search_marks() == {} and view.current_page == 3
+    # Opened again it is marked, and the page stays until a result is wanted.
+    window.show_search()
+    wait_until(lambda: not panel._searching)
+    assert view.search_marks() and view.current_page == 3
+    # With it open, the same: found again, without moving.
+    view._resize({0: (20.0, 0.0)})
+    assert panel._searching
+    wait_until(lambda: not panel._searching)
+    assert panel.hits and view.current_page == 3
+    now = panel.current
+    panel.go_next()
+    assert panel.current == now, "the one that was marked is seen first"
+    panel.go_next()
+    assert panel.current != now
+
+
 def test_opening_another_document_searches_it_again(window, opened, sample, wait_until):
     panel = opened()
     search(panel, "articulo 27", wait_until)

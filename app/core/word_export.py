@@ -479,6 +479,8 @@ def _split_line(line: dict, matrix, marks: _Marks, tables=()) -> list[Line]:
     previous_space = True
     top, bottom = [], []
     lowered, raised = _off_line(line)
+    # (The words of a scan that is not quite level go up too, but at full size.)
+    largest = max((span["size"] for span in line["spans"]), default=1) or 1
     cells: list[tuple | None] = []  # the cell of each piece
     if (marks.rules or marks.behind) and matrix is None:
         size = max((span["size"] for span in line["spans"]), default=1) or 1
@@ -499,7 +501,8 @@ def _split_line(line: dict, matrix, marks: _Marks, tables=()) -> list[Line]:
             bold=_is_bold(span),
             italic=_is_italic(span),
             color=_hex(span.get("color")),
-            sup=(bool(span["flags"] & 1) or number in raised) and number not in lowered,
+            sup=number not in lowered
+            and (number in raised or (bool(span["flags"] & 1) and size < 0.87 * largest)),
             sub=number in lowered,
         )
         for char in span["chars"]:
@@ -722,11 +725,11 @@ class _Running:
 def _find_running(doc, pages: list[int]) -> _Running:
     """Lines repeated at the top or the bottom of most pages."""
     found = _Running()
-    if len(pages) < 3:
+    if len(pages) < 2:
         return found
     seen: Counter = Counter()
     first: dict[str, tuple[Line, int, str]] = {}
-    texts: dict[str, set[str]] = {}
+    texts: dict[str, dict[int, str]] = {}  # what it says on each page
     sample = pages if len(pages) <= 60 else pages[:: max(1, len(pages) // 60)]
     for number in sample:
         page = doc[number]
@@ -745,15 +748,15 @@ def _find_running(doc, pages: list[int]) -> _Running:
                 continue  # one or two letters (a lonely page number is kept)
             keys.add(key)
             first.setdefault(key, (line, number, where))
-            texts.setdefault(key, set()).add(line.text)
+            texts.setdefault(key, {})[number] = line.text
         seen.update(keys)
-    least = max(3, (len(sample) + 1) // 2)
+    least = max(3, (len(sample) + 1) // 2) if len(pages) > 2 else 2
     for key, count in seen.items():
-        if count < least:
+        numbered = len(set(texts[key].values())) > 1
+        if count < least or (numbered and not _counts_pages(texts[key])):
             continue
         found.keys.add(key)
         line, number, where = first[key]
-        numbered = len(texts[key]) > 1
         (found.header if where == "top" else found.footer).append((line, number, numbered))
         found.page_width = doc[number].rect.width
     if found.keys:
@@ -763,10 +766,20 @@ def _find_running(doc, pages: list[int]) -> _Running:
     return found
 
 
+def _counts_pages(texts: dict[int, str]) -> bool:
+    """One of the numbers goes up with the pages: «Página 3 de 20» does, but
+    «Artículo 1», «Artículo 6», «Artículo 11» are the headings of a text."""
+    steps: Counter = Counter()
+    for page, text in texts.items():
+        numbers = re.findall(r"\d+", text)
+        steps.update({(place, int(number) - page) for place, number in enumerate(numbers)})
+    return bool(steps) and max(steps.values()) > len(texts) / 2
+
+
 def _running_rules(page, found: _Running) -> None:
     """The lines across that go with the header and the footer."""
     try:
-        rules = page_dress.rules_of([] if page.rotation % 360 else page.get_drawings())
+        rules = page_dress.rules_of([] if page.rotation % 360 else page_dress.drawings_of(page))
     except Exception:  # an odd page: no lines
         return
     height = page.rect.height
@@ -1166,7 +1179,7 @@ def _row_line(row: list[Line], right: float) -> tuple[Line, tuple]:
         leader = ""
         if index < len(row) - 1 and pieces:
             match = _LEADER.search(pieces[-1].text)
-            if match:
+            if match and pieces[-1].text.strip(" _"):  # (only a line to write on stays)
                 pieces[-1].text = pieces[-1].text[: match.start()].rstrip()
                 leader = "dot"
                 if not pieces[-1].text:
@@ -1229,9 +1242,11 @@ def _marker_row(group) -> bool:
 def _new_paragraph(group, line: Line, previous: Line, right: float) -> bool:
     size = max(previous.size, line.size, 1)
     gap = line.y0 - previous.y1
+    ended = previous.text.rstrip().endswith(SENTENCE_END)
     if len(group) >= 2:
         pitch = statistics.median(b[0].y1 - a[0].y1 for a, b in zip(group, group[1:], strict=False))
-        if line.y1 - previous.y1 > pitch * 1.35 + 0.5:
+        # (A little room is enough after a full stop.)
+        if line.y1 - previous.y1 > pitch * (1.2 if ended else 1.35) + 0.5:
             return True
     elif gap > 0.6 * size or gap < -0.3 * size:
         return True
@@ -1242,7 +1257,6 @@ def _new_paragraph(group, line: Line, previous: Line, right: float) -> bool:
     text = line.text
     if LIST_START.match(text):
         return True
-    ended = previous.text.rstrip().endswith(SENTENCE_END)
     edge = max(item[0].x1 for item in group[:-1]) if len(group) > 1 else right
     span = right - min(previous.x0, line.x0)
     short = previous.x1 < edge - max(2 * size, 0.12 * span)
@@ -1755,6 +1769,8 @@ def _even_sizes(lines: list[Line]) -> None:
 
     if not lines:
         return
+    for run in (run for line in lines for run in line.runs):
+        run.look = replace(run.look, sup=False, sub=False)  # its height was guessed too
     letters = pymupdf.Font("helv")
     sizes: list[tuple[float, int]] = []
     for line in lines:
@@ -1845,7 +1861,7 @@ def layout_page(
     rect = page.rect
     marks = _marks(page, matrix, annotations)
     try:
-        drawings = page.get_drawings()
+        drawings = page_dress.drawings_of(page)
     except Exception:
         drawings = []
     tables = _tables(page, matrix, drawings)

@@ -777,6 +777,7 @@ class PdfView(QAbstractScrollArea):
         self._drawings: dict[int, list[PageDrawing]] = {}
         self._erased: dict[int, set[str]] = {}  # taken away, until the page is read again
         self._erasing = False
+        self._rubbed = QPoint()  # where the eraser was last
         # The annotation picked to move, resize, copy or remove: (page, name).
         self._picked: tuple[int, str] | None = None
         # While it is dragged: what it was, from where, by which handle, and
@@ -1800,9 +1801,13 @@ class PdfView(QAbstractScrollArea):
         self.viewport().update()
         self.marks_changed.emit()
 
-    def show_search_hit(self, hit: SearchHit) -> None:
-        """Make ``hit`` the current result and bring it into view."""
+    def show_search_hit(self, hit: SearchHit, move: bool = True) -> None:
+        """Make ``hit`` the current result and bring it into view (``move``
+        False: it is only marked, the page stays where it is)."""
         self._current_mark = hit
+        if not move:
+            self.viewport().update()
+            return
         if 0 <= hit.page < self.page_count and hit.rects:
             first = self._shown_rect(hit.page, hit.rects[0])
             last = self._shown_rect(hit.page, hit.rects[-1])
@@ -2233,7 +2238,7 @@ class PdfView(QAbstractScrollArea):
             return [[page] for page in range(count)]
         rows: list[list[int]] = []
         page = 0
-        if self._cover and count:
+        if self._cover and count > 2:  # two pages alone are always seen together
             rows.append([0])
             page = 1
         while page < count:
@@ -4450,7 +4455,17 @@ class PdfView(QAbstractScrollArea):
         marks = look.get("marks", ())
         if marks:
             order = replace(order, marks=notes.tidy_marks(marks, len(order.text)))
-        return self._do(arrange.raised(order, self._page_size(page)))
+        done = self._do(arrange.raised(order, self._page_size(page)))
+        if done and look.get("picked"):
+            self._leave_picked(page, order.name)
+        return done
+
+    def _leave_picked(self, page: int, name: str) -> None:
+        """What has just been written stays picked, as in Word or PowerPoint:
+        the arrows move it, Ctrl+C copies it and Supr takes it away."""
+        self._picked = (page, name)
+        self.picked_changed.emit()
+        self.viewport().update()
 
     def _text_origin(self, page: int, x: float, y: float, size: float) -> tuple[float, float]:
         """Where a text can start so that it begins inside its page."""
@@ -4659,6 +4674,7 @@ class PdfView(QAbstractScrollArea):
                     bold=editor.bold,
                     italic=editor.italic,
                     marks=editor.marks,
+                    picked=editor.escaped,
                     **line,
                 )
             )
@@ -4710,6 +4726,9 @@ class PdfView(QAbstractScrollArea):
                 )
             )
             editor.removed.connect(lambda: self.remove_note(note))
+            editor.closed.connect(
+                lambda: editor.escaped and editor.text and self._leave_picked(note.page, now.name)
+            )
             self.pick(None)
             if now.tip is not None:
                 self._callout = (now.tip, now.line_color, now.line_width)
@@ -5320,6 +5339,16 @@ class PdfView(QAbstractScrollArea):
                 gone.add(item.name)
                 return self._do(notes.Remove(item.order()))
         return False
+
+    def _erase_to(self, position: QPoint) -> None:
+        """The eraser goes on to ``position``, over all there is on the way: a
+        quick hand leaves the points the mouse tells far from one another."""
+        start = self._rubbed
+        way = position - start
+        steps = max(1, math.ceil(math.hypot(way.x(), way.y()) / ERASER_REACH))
+        for step in range(1, steps + 1):
+            self.erase_at(start + way * step / steps)
+        self._rubbed = position
 
     # ---- the pictures of the document itself («Editar imágenes»: image_tool) -
 
@@ -6008,7 +6037,7 @@ class PdfView(QAbstractScrollArea):
                 self._sketch_pressures = [self._pen_pressure] if feels else None
             return
         if self._markup_tool == ERASER:
-            self._erasing = True
+            self._erasing, self._rubbed = True, position
             self.erase_at(position)
             return
         if not self._markup_tool:
@@ -6109,7 +6138,7 @@ class PdfView(QAbstractScrollArea):
             self._update_pointer(position)
             return
         if self._erasing:
-            self.erase_at(position)
+            self._erase_to(position)
             return
         if self._grab is not None:
             self._drag_grab(position)
@@ -6237,7 +6266,7 @@ class PdfView(QAbstractScrollArea):
                 self._pen_down = True
                 if rubber and self.note_panel is None and self.page_count:
                     self.setFocus()
-                    self._erasing = True
+                    self._erasing, self._rubbed = True, position
                     self.erase_at(position)
                 else:
                     self._pen_pressure = event.pressure()

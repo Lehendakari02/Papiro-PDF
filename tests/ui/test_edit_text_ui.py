@@ -10,7 +10,7 @@ from app.core import text_edit
 from app.core.paragraphs import CENTRED, LEFT, RIGHT, EditParagraph
 from app.ui.features import search_features
 from app.ui.main_window import Mode
-from app.ui.paragraph_editor import ParagraphEditor
+from app.ui.paragraph_editor import ParagraphEditor, family_names
 from app.ui.paragraph_tool import SETTING, ParagraphTool
 from app.ui.pdf_view import PARAGRAPH_TOOL
 
@@ -409,6 +409,42 @@ def test_the_bar_crosses_out_raises_and_spreads(window, opened, wait_until):
     editor.save()
     settle(view, wait_until)
     assert view.paragraph_tool.of(0)[1].raised == ()
+
+
+def test_small_letters_are_only_for_what_is_written_next(window, opened, wait_until):
+    view, _path = opened
+    take(window, view, wait_until)
+    click(view, middle(view, 1))
+    editor = view.note_panel
+    caret = editor.edit.textCursor()
+    caret.movePosition(caret.MoveOperation.End)
+    editor.edit.setTextCursor(caret)
+    editor.edit.insertPlainText(" Son 20 m")
+    editor.raise_button.click()
+    assert editor.raise_button.isChecked()
+    editor.edit.insertPlainText("2")
+    editor.raise_button.click()
+    editor.bold_button.click()
+    assert editor.bold_button.isChecked()
+    editor.edit.insertPlainText(" justos")
+    editor.save()
+    settle(view, wait_until)
+    one = view.paragraph_tool.of(0)[1]
+    assert one.text == SECOND + " Son 20 m2 justos"
+    assert [one.text[a:b] for a, b, _kind in one.raised] == ["2"]
+    assert [one.text[a:b].strip() for a, b, bold, *_ in one.looks if bold] == ["justos"]
+
+
+@pytest.mark.parametrize(
+    ("name", "names"),
+    [
+        ("Calibri Regular", ["Calibri Regular", "Calibri"]),
+        ("Arial", ["Arial"]),
+        ("Times New Roman", ["Times New Roman"]),
+    ],
+)
+def test_the_font_is_found_with_its_plain_name(name, names):
+    assert family_names(name) == names
 
 
 def test_a_list_from_the_bar(window, opened, wait_until):
