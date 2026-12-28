@@ -3111,7 +3111,17 @@ Notas de R.5 «Preparar la publicación» (15/12/2026):
     firma escribía dentro → se quita antes de firmar (`signing._without_nulls`), también en
     los PDF de otros programas. Lo encontró Julen con «Firmar y cerrar».
   - Imprimir dos por hoja y en póster: Julen no tiene impresora; mandarlo no da error.
-  - Falta con sus manos: repetir «Firmar y cerrar» con su certificado.
+  - *«Firmar y cerrar» con su certificado (FNMT)*: hecho por Julen el 28/12/2026 con el
+    programa de la PR 252, bien.
+  - *Búsqueda a fondo de más fallos como el de la firma* (todas las pruebas con PDF llenos de
+    «null», y firmar tras cada orden y cada deshacer de las pruebas). Salieron dos:
+    - Un PDF de otro programa con «null» en el documento (p. ej. «/Metadata null») no se podía
+      firmar → solo se quitaban tres de ellos, y después del ensayo → se quitan todos los del
+      documento, el formulario y la página, también en el ensayo.
+    - En un PDF ya firmado, si un guardado fallaba (disco lleno, archivo ocupado), el
+      siguiente perdía lo hecho antes del fallo → el motor da por guardado lo que ha escrito
+      aunque el archivo no llegue a su sitio → se sigue desde la copia escrita
+      (`saving.written_again_from`).
 - **Aviso de virus al descargar (28/12/2026, visto por Julen):** Firefox decía que el
   programa de prueba de la PR 249 «contiene un virus» → no era Papiro: Firefox pregunta a
   Google, y Google tenía marcado el almacén de GitHub Actions del que salía

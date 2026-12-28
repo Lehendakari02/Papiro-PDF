@@ -265,3 +265,62 @@ def test_the_seal_is_told_before_the_file_changes_and_the_place_after(sample, tm
     )
     doc.close()
     assert told == [(True, True), "placed"]
+
+
+@pytest.mark.parametrize("name", ["firmado.pdf", "largo.pdf"])
+@pytest.mark.parametrize("step", ["writing", "placing"])
+def test_nothing_is_lost_after_a_save_that_failed(copy_of, tmp_path, monkeypatch, name, step):
+    """In a signed document the engine took as saved what it had written, and
+    the next save came without the notes made before the failure."""
+    from pyhanko.pdf_utils.reader import PdfFileReader
+
+    from app.core.notes import new_note
+
+    path = copy_of(name)
+    before = path.read_bytes()
+    doc = pymupdf.open(path)
+    new_note(0, (100, 100), "antes").apply(doc)
+
+    def full(*_args, **_more):
+        raise OSError(28, "no space left")
+
+    def held(*_args, **_more):
+        raise saving.SaveError(saving.LOCKED)
+
+    with monkeypatch.context() as patched:
+        if step == "writing":
+            patched.setattr(saving.disk, "flush", full)
+        else:
+            patched.setattr("app.core.render_service.put_in_place", held)
+        with pytest.raises(_SaveFailed) as failure:
+            _save_document(doc, str(path), None, str(tmp_path / "otro.pdf"))
+    doc = failure.value.doc
+    new_note(0, (100, 200), "después").apply(doc)
+    doc = _save_document(doc, str(path), None, str(path))
+    assert [note.info["content"] for note in doc[0].annots()] == ["antes", "después"]
+    doc.close()
+    if name == "firmado.pdf":
+        assert path.read_bytes().startswith(before)
+        with path.open("rb") as handle:
+            assert len(PdfFileReader(handle, strict=False).embedded_signatures) == 1
+
+
+def test_covering_undone_after_a_failed_save_loses_nothing(copy_of, tmp_path, monkeypatch):
+    from app.core.notes import new_note
+
+    path = copy_of("firmado.pdf")
+    doc = pymupdf.open(path)
+    new_note(0, (100, 100), "antes").apply(doc)
+    doc.lector_covered = 1  # something is covered: it is written whole
+    with monkeypatch.context() as patched:
+        patched.setattr(
+            "app.core.render_service.put_in_place",
+            lambda *_args: (_ for _ in ()).throw(saving.SaveError(saving.LOCKED)),
+        )
+        with pytest.raises(_SaveFailed) as failure:
+            _save_document(doc, str(path), None, str(tmp_path / "otro.pdf"))
+    doc = failure.value.doc
+    doc.lector_covered = 0  # and it is undone
+    doc = _save_document(doc, str(path), None, str(path))
+    assert [note.info["content"] for note in doc[0].annots()] == ["antes"]
+    doc.close()

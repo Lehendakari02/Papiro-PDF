@@ -67,6 +67,20 @@ def _kind_of(error: OSError, target: Path) -> str:
     return FAILED
 
 
+# What the open document carries once it has been written, whether or not the
+# file got to its place. The PDF engine counts as saved what it has written: the
+# next «changes at the end» of that same document would come without them.
+ADDED = "lector_added"  # the bytes written adding the changes at the end
+WHOLE = "lector_whole"  # it was written whole
+
+
+def written_again_from(doc) -> bytes | None:
+    """After a save that failed: the document has to be opened again from these
+    bytes, which have every change, or the next save would lose them. None: it
+    can go on as it is."""
+    return getattr(doc, ADDED, None)
+
+
 def keeps_signatures(doc) -> bool:
     """Whether ``doc`` is signed with a certificate and can be saved adding the
     changes at the end, which keeps its signatures. Never after covering data:
@@ -74,7 +88,7 @@ def keeps_signatures(doc) -> bool:
     from app.core.redaction import has_covered
     from app.core.save_checks import has_signed_field
 
-    if has_covered(doc):
+    if has_covered(doc) or getattr(doc, WHOLE, False):
         return False
 
     try:
@@ -129,11 +143,13 @@ def write_copy(doc, target: str | Path, password: str | None = None) -> Path:
         # not renumbered, and the open document keeps them for Deshacer.
         if keeps_signatures(doc):
             data = _added_at_the_end(doc)
+            setattr(doc, ADDED, data)
             with open(temp, "wb") as written:
                 written.write(data)
                 written.flush()
                 disk.flush(written.fileno())
         else:
+            setattr(doc, WHOLE, True)
             doc.save(str(temp), garbage=1, deflate=True, encryption=pymupdf.PDF_ENCRYPT_KEEP)
             with open(temp, "rb+") as written:
                 disk.flush(written.fileno())
