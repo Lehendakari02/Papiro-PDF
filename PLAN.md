@@ -3068,6 +3068,13 @@ Notas de R.5 «Preparar la publicación» (15/12/2026):
   («Medir planos» y «Buscar y tapar datos»). Al hacerlas se vio que los cuatro modos quedaban
   un poco más altos que el resto de la fila de arriba → la pestaña era más baja que su barra →
   mide lo mismo (`theme`, `modeTabs`). Queda la ronda en el ordenador de Julen y la Release.
+- **«Dos páginas» no se podía quitar (28/12/2026, visto por Julen):** el botón de abajo
+  desaparecía al encenderlo → los iconos encendidos se pintaban con el color que va sobre un
+  fondo de color fuerte, y ese botón no lo tiene → ahora se pintan con el color principal y el
+  botón encendido tiene fondo; solo los cuatro modos piden el otro color. Pasaba igual en otros
+  menús con marca. Al revisarlos todos salió otro: los dibujos de «Medir» se quedaban oscuros
+  si se cambiaba al tema oscuro con el panel hecho → eran una foto fija → se pintan cada vez
+  (`shape_icons`). Lo vigila `test_a_button_that_is_on_can_still_be_seen`, en los dos temas.
 - Cuando winget acepte el paquete, añadir al README `winget install PapiroPDF.PapiroPDF`
   y, cuando salgan, los enlaces de AlternativeTo y Uptodown.
 

@@ -549,10 +549,10 @@ def _renderer(name: str, colour: str) -> QSvgRenderer:
     return _renderers[key]
 
 
-class _LineIconEngine(QIconEngine):
+class LineIconEngine(QIconEngine):
     """Paints one icon with the colours in use at the moment of painting."""
 
-    def __init__(self, name: str, role: str, chosen: str = "on_accent") -> None:
+    def __init__(self, name: str, role: str, chosen: str = "accent") -> None:
         super().__init__()
         self.name = name
         self.role = role
@@ -580,19 +580,20 @@ class _LineIconEngine(QIconEngine):
         return pixmap
 
     def clone(self) -> QIconEngine:
-        return _LineIconEngine(self.name, self.role, self.chosen)
+        return LineIconEngine(self.name, self.role, self.chosen)
 
 
-def icon(name: str, role: str = TEXT, chosen: str = "on_accent") -> QIcon:
+def icon(name: str, role: str = TEXT, chosen: str = "accent") -> QIcon:
     """The icon called ``name``, painted with the ``role`` colour of the theme,
-    and with ``chosen`` while its button is pressed (a mode tab is then filled
-    with the accent colour; a tool only has a pale background)."""
+    and with ``chosen`` while its button is on: a button that is on has a pale
+    background, and only what is filled with the accent colour (a mode tab)
+    needs "on_accent", which cannot be seen on any other background."""
     if name not in ICONS:
         raise KeyError(f"there is no icon called {name!r}")
-    return QIcon(_LineIconEngine(name, role, chosen))
+    return QIcon(LineIconEngine(name, role, chosen))
 
 
-class _MarkerIconEngine(_LineIconEngine):
+class _MarkerIconEngine(LineIconEngine):
     """An icon with a strip under it, of the colour the tool paints with."""
 
     def __init__(self, name: str, role: str, strip: tuple[float, float, float]) -> None:

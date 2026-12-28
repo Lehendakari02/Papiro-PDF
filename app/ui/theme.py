@@ -299,6 +299,7 @@ QToolButton#iconButton {{
 }}
 QToolButton#iconButton:hover {{ background: {c.hover}; }}
 QToolButton#iconButton:pressed {{ background: {c.accent_soft}; }}
+QToolButton#iconButton:checked {{ background: {c.accent_soft}; border-color: {c.accent}; }}
 QToolButton#iconButton:focus {{ border-color: {c.accent}; }}
 
 /* ---- text boxes and lists ---- */

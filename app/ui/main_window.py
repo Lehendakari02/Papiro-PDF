@@ -1201,7 +1201,8 @@ class MainWindow(QMainWindow):
         self.mode_tabs.setCursor(Qt.CursorShape.PointingHandCursor)
         for number, mode in enumerate(MODES, start=1):
             index = self.mode_tabs.addTab(
-                icons.icon(f"mode_{mode.name.lower()}", icons.MUTED), translate(mode.value)
+                icons.icon(f"mode_{mode.name.lower()}", icons.MUTED, chosen="on_accent"),
+                translate(mode.value),
             )
             self.mode_tabs.setTabToolTip(
                 index, self.tr("Modo {0} (Ctrl+{1})").format(translate(mode.value), number)
