@@ -3105,7 +3105,13 @@ Notas de R.5 «Preparar la publicación» (15/12/2026):
     las flechas no movían la página → la fila de herramientas se quedaba con las teclas → las
     devuelve a la página (`ToolStrip.keys_left`).
     «Página 2 no tienen texto» → frase aparte para una sola página.
-  - Falta con sus manos: «Firmar y cerrar» con su certificado e imprimir en papel.
+  - *Firmar con certificado* daba «No se ha podido firmar» («'NullObject' object has no
+    attribute 'append'») en un PDF guardado tras deshacer un cambio → deshacer deja
+    «/Annots null» en la página, que en un PDF es lo mismo que no tenerlo, y la librería de
+    firma escribía dentro → se quita antes de firmar (`signing._without_nulls`), también en
+    los PDF de otros programas. Lo encontró Julen con «Firmar y cerrar».
+  - Imprimir dos por hoja y en póster: Julen no tiene impresora; mandarlo no da error.
+  - Falta con sus manos: repetir «Firmar y cerrar» con su certificado.
 - **Aviso de virus al descargar (28/12/2026, visto por Julen):** Firefox decía que el
   programa de prueba de la PR 249 «contiene un virus» → no era Papiro: Firefox pregunta a
   Google, y Google tenía marcado el almacén de GitHub Actions del que salía
