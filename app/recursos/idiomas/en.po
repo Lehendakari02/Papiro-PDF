@@ -17459,6 +17459,18 @@ msgid "{0} no se han podido leer."
 msgstr "{0} could not be read."
 
 #: app/ui/main_window.py
+msgid "{0} no tiene texto: es una imagen. Reconoce el texto antes de exportarlo."
+msgstr "{0} has no text: it is an image. Recognize the text before exporting it."
+
+#: app/ui/main_window.py
+msgid "{0} no tiene texto: es una imagen. Usa antes «Reconocer texto» y vuelve a probar."
+msgstr "{0} has no text: it is a picture. Use “Recognize text” first and try again."
+
+#: app/ui/main_window.py
+msgid "{0} no tiene texto: va como imagen. Reconoce el texto antes para poder editarla."
+msgstr "{0} has no text: it goes in as a picture. Recognize the text first to be able to edit it."
+
+#: app/ui/main_window.py
 msgid "{0} no tienen texto: son imágenes. Reconoce el texto antes de exportarlo."
 msgstr "{0} have no text: they are images. Recognize the text before exporting it."
 

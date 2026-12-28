@@ -63,6 +63,27 @@ def test_a_real_boe_document_can_be_signed(sample, signer, tmp_path):
         assert "Constitución" in doc.metadata["title"]
 
 
+@pytest.mark.parametrize("close", [False, True])
+@pytest.mark.parametrize("visible", [False, True])
+def test_a_page_with_null_instead_of_notes_can_be_signed(sample, signer, tmp_path, close, visible):
+    """Julen's round with 1.4.0: undoing a change leaves «/Annots null»."""
+    import pymupdf
+
+    source = tmp_path / "deshecho.pdf"
+    with pymupdf.open(sample("largo.pdf")) as doc:
+        for page in doc:
+            doc.xref_set_key(page.xref, "Annots", "null")
+            doc.xref_set_key(page.xref, "CropBox", "null")
+        doc.xref_set_key(doc.pdf_catalog(), "AcroForm", "null")
+        doc.save(source)
+    place = signing.Visible(1, (100, 100, 300, 180), None, "") if visible else None
+    target = sign_pdf(source, tmp_path / "firmado.pdf", signer, place, close=close)
+    ((signature, status),) = check_signatures(target, signer.signing_cert)
+    assert status.intact and status.valid and status.trusted
+    assert target.read_bytes().startswith(source.read_bytes())
+    assert (signature.docmdp_level == MDPPerm.NO_CHANGES) is close
+
+
 def test_signing_a_signed_document_keeps_the_first_signature(sample, signer, tmp_path):
     target = sign_pdf(sample("firmado.pdf"), tmp_path / "dos-firmas.pdf", signer)
     results = check_signatures(target, signer.signing_cert)

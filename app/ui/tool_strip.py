@@ -10,7 +10,16 @@ always comes into view.
 
 from __future__ import annotations
 
-from PySide6.QtCore import QEasingCurve, QEvent, QObject, QPropertyAnimation, QSize, Qt, QTimer
+from PySide6.QtCore import (
+    QEasingCurve,
+    QEvent,
+    QObject,
+    QPropertyAnimation,
+    QSize,
+    Qt,
+    QTimer,
+    Signal,
+)
 from PySide6.QtWidgets import (
     QFrame,
     QHBoxLayout,
@@ -31,6 +40,8 @@ SLIDE_MS = 180
 
 class ToolStrip(QFrame):
     """Holds the tool bars of every mode; only the visible one takes room."""
+
+    keys_left = Signal()  # a click on the row: the keys belong to the page
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -61,6 +72,10 @@ class ToolStrip(QFrame):
         self.area = QScrollArea()
         self.area.setObjectName("toolStripArea")
         self.area.setFrameShape(QFrame.Shape.NoFrame)
+        # The click on a tool ends here (a tool takes the keys only with Tab):
+        # what was being typed is finished and the keys go back to the page.
+        self.area.setFocusPolicy(Qt.FocusPolicy.ClickFocus)
+        self.area.installEventFilter(self)
         self.area.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         self.area.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         self.area.setWidgetResizable(False)
@@ -179,6 +194,8 @@ class ToolStrip(QFrame):
                 self._animation.stop()
                 self.bar.setValue(self.bar.value() - amount)
                 return True
+        elif watched is self.area and kind == QEvent.Type.FocusIn:
+            self.keys_left.emit()
         elif kind == QEvent.Type.FocusIn and isinstance(watched, QWidget):
             # A tool reached with Tab comes into view.
             if self.content.isAncestorOf(watched):

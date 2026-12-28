@@ -7,7 +7,7 @@ import pytest
 
 from app.core.export import JPEG
 from app.ui.main_window import EXPORT_SETTING, Mode
-from app.ui.organize_dialogs import TEXT, ExportDialog
+from app.ui.organize_dialogs import EXCEL, POWERPOINT, TEXT, WORD, ExportDialog
 from app.ui.side_panel import Tab
 
 
@@ -130,8 +130,6 @@ def test_changes_not_saved_are_saved_first(window, opened, tmp_path, wait_until)
 def test_pass_to_word_makes_a_docx_of_the_whole_document(window, opened, tmp_path):
     import zipfile
 
-    from app.ui.organize_dialogs import WORD
-
     view, _path = opened()
     window.open_exported = False
     seen = []
@@ -154,8 +152,6 @@ def test_pass_to_word_makes_a_docx_of_the_whole_document(window, opened, tmp_pat
 
 
 def test_the_word_choices_come_back(qt_app):
-    from app.ui.organize_dialogs import WORD
-
     dialog = ExportDialog(
         None, 5, 0, [], {"what": WORD, "keep_pages": True, "word_annotations": False}
     )
@@ -169,8 +165,6 @@ def test_the_word_choices_come_back(qt_app):
 
 def test_the_tables_go_to_an_excel_book(window, tmp_path):
     import openpyxl
-
-    from app.ui.organize_dialogs import EXCEL
 
     path = tmp_path / "cuentas.pdf"
     with pymupdf.open() as doc:
@@ -209,8 +203,6 @@ def test_the_tables_go_to_an_excel_book(window, tmp_path):
 
 def test_pass_to_powerpoint_makes_the_slides_of_the_whole_document(window, opened, tmp_path):
     import zipfile
-
-    from app.ui.organize_dialogs import POWERPOINT
 
     view, _path = opened()
     window.open_exported = False
@@ -252,3 +244,17 @@ def test_a_scan_without_text_makes_no_empty_file(window, sample, tmp_path):
     window.export_target_answer = lambda proposal: proposal
     assert not window.export_pages()
     assert not (tmp_path / "escaneado.txt").exists()
+
+
+@pytest.mark.parametrize("what", [WORD, EXCEL, POWERPOINT])
+def test_to_office_starts_with_the_whole_document(window, opened, what):
+    opened()
+    offered = []
+
+    def look(dialog):
+        offered.append((dialog.all_pages.isChecked(), len(dialog.pages)))
+        return False
+
+    window.export_answer = look
+    window.export_pages(preset={"what": what})
+    assert offered == [(True, window.pdf_view.page_count)]

@@ -1,8 +1,10 @@
 """Tests for seeing two documents at once, side by side."""
 
 from PySide6.QtCore import Qt
+from PySide6.QtTest import QTest
 
 from app.core.commands import HIGHLIGHT
+from app.ui.features import MODES
 
 
 def open_samples(window, sample, *names):
@@ -118,3 +120,25 @@ def test_after_the_window_of_a_tool_the_keys_are_for_the_page(window, sample, wa
     window._been_away = True
     window._back_to_the_page()
     assert window.focusWidget() is window.pdf_view
+
+
+def test_a_click_on_the_bars_leaves_the_keys_to_the_page(window, sample, wait_until):
+    """The strip of the tools took them: after a menu AvPág moved nothing."""
+    open_samples(window, sample, "boe.pdf")
+    window.show()
+    window.pdf_view.setFocus()
+    seen = 0
+    for mode in MODES:
+        QTest.mouseClick(
+            window.mode_tabs,
+            Qt.MouseButton.LeftButton,
+            pos=window.mode_tabs.tabRect(MODES.index(mode)).center(),
+        )
+        assert window.mode is mode
+        assert window.focusWidget() is window.pdf_view
+        # The bar itself, between two buttons: where the click of a button ends too.
+        area = window.tool_strip.area
+        QTest.mouseClick(area.viewport(), Qt.MouseButton.LeftButton)
+        assert window.focusWidget() is window.pdf_view, mode
+        seen += 1
+    assert seen == 4

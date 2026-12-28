@@ -367,6 +367,24 @@ def _unlock(writer: IncrementalPdfFileWriter, password: str | None) -> None:
         writer._encrypt = writer.add_object(writer._encrypt)
 
 
+def _without_nulls(writer: IncrementalPdfFileWriter, page: int) -> None:
+    """Take away the «null» where the signature goes: the notes of a page and
+    the form. In a PDF it is the same as not being there (it is what undoing
+    leaves in a page), but the signing library tries to write inside it."""
+    form = _dropped_null(writer.root, "/AcroForm")
+    if isinstance(form, generic.DictionaryObject):
+        _dropped_null(form, "/Fields")
+    _dropped_null(writer.find_page_for_modification(page)[0].get_object(), "/Annots")
+
+
+def _dropped_null(holder: generic.DictionaryObject, key: str):
+    value = holder.get(key)
+    if isinstance(value, generic.NullObject):
+        del holder[key]
+        return None
+    return value
+
+
 def _open_for_signing(data: bytes, password: str | None = None) -> IncrementalPdfFileWriter:
     """Prepare the document and check that the signing library can write it."""
     writer = IncrementalPdfFileWriter(io.BytesIO(data), strict=False)
@@ -475,6 +493,7 @@ def sign_pdf(
             raise
         except Exception:
             writer = _open_for_signing(_rewritten(data))
+        _without_nulls(writer, visible.page if visible is not None else 0)
         locks = _check_not_closed(writer.prev) and close  # others signed before
         field_name = next_field_name(writer.prev)
         if visible is not None and visible.field:
