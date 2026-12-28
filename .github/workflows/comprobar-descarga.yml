@@ -1,0 +1,47 @@
+name: Comprobar la descarga
+
+# Asks a real Firefox whether it shows a virus warning for the Windows files of
+# the latest Release (packaging/check_download.py). In red: do not share the link
+# yet, see «Aviso de virus al descargar» in PLAN.md, R.5.
+# - Runs by itself when "Crear programa" has attached the files to a Release,
+#   and by hand from the Actions tab ("Run workflow").
+# - Apart from "Crear programa": Google's opinion never holds back a version.
+on:
+  workflow_run:
+    workflows: ["Crear programa"]
+    types: [completed]
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - packaging/check_download.py
+      - .github/workflows/comprobar-descarga.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: comprobar-descarga-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  firefox:
+    name: Descargar con Firefox
+    # Also when a build failed: the Windows files may be published without the Mac ones.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.event == 'release'
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Install Selenium
+        run: python -m pip install selenium==4.55.0
+      - name: Download the published files with Firefox
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $urls = gh api "repos/$env:GITHUB_REPOSITORY/releases/latest" --jq '.assets[].browser_download_url' |
+            Where-Object { $_ -match '\.(exe|zip)$' }
+          if (-not $urls) { throw "The latest Release has no Windows files." }
+          python packaging/check_download.py $urls

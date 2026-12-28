@@ -9007,7 +9007,7 @@ class MainWindow(QMainWindow):
             action.triggered.connect(lambda _checked=False, s=size: self.set_stamp_size(s))
         self.stamps_menu = menu  # the tests pick from it
         self._refresh_edit_actions()  # the button says whether one is in hand
-        button = self.mode_toolbars[Mode.FILL].widgetForAction(self.feature_actions["stamps"])
+        button = self.mode_toolbars[Mode.FILL_SIGN].widgetForAction(self.feature_actions["stamps"])
         if button is not None and button.isVisible() and button.underMouse():
             menu.popup(button.mapToGlobal(QPoint(0, button.height())))  # not over the bar
         else:
