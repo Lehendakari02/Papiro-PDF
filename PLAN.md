@@ -3037,6 +3037,17 @@ Notas de R.5 «Preparar la publicación» (15/12/2026):
   numeradas tiene que volver a taparlos. Orden: Release `v1.4.0` (la crea Julen) → winget,
   AlternativeTo y Uptodown. Capturas rehechas con esta versión, a doble tamaño, y una nueva
   de «Editar texto».
+- **Aviso de virus al descargar (28/12/2026, visto por Julen):** Firefox decía que el
+  programa de prueba de la PR 249 «contiene un virus» → no era Papiro: Firefox pregunta a
+  Google, y Google tenía marcado el almacén de GitHub Actions del que salía
+  (`productionresultssa15.blob.core.windows.net`, compartido con otros proyectos). Con un
+  Firefox de verdad, un zip solo con capturas del mismo almacén también salía como virus,
+  y el mismo programa desde otra dirección, los de otros almacenes y la Release 1.3.1, no.
+  El antivirus de Windows no encuentra nada → si pasa con un programa de prueba, se vuelve
+  a crear (suele tocar otro almacén). Para lo que se publica, `comprobar-descarga.yml`
+  baja con Firefox los archivos de Windows de cada Release: **si sale en rojo, no se
+  comparte el enlace** hasta mirarlo y pedir a Google que lo revise. La alerta azul de
+  Windows («Windows protegió su PC») es otra cosa: falta la firma de código.
 - Cuando winget acepte el paquete, añadir al README `winget install PapiroPDF.PapiroPDF`
   y, cuando salgan, los enlaces de AlternativeTo y Uptodown.
 
