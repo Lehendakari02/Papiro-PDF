@@ -31,6 +31,7 @@ from app.core.many_files import (
     do_one,
     documents_in,
 )
+from app.core.page_marks import PAGE, TOTAL, PageMarks, Watermark
 
 SAMPLES = Path(__file__).parents[1] / "ejemplos"
 
@@ -121,7 +122,11 @@ def test_a_photo_with_letters_becomes_a_pdf_with_text(folder):
 
 def test_to_other_formats(folder):
     boe = Task(folder / "boe.pdf")
-    for work, name in ((TO_WORD, "boe.docx"), (TO_TEXT, "boe.txt")):
+    for work, name in (
+        (TO_WORD, "boe.docx"),
+        (many_files.TO_POWERPOINT, "boe.pptx"),
+        (TO_TEXT, "boe.txt"),
+    ):
         outcome = do_one(boe, Options(work))
         assert outcome.result == DONE and outcome.targets == (folder / name,)
         assert outcome.targets[0].stat().st_size
@@ -201,3 +206,56 @@ def test_stopping_the_batch(folder):
     finish(work, 30)
     assert work.stopped and len(work.outcomes) < 5
     assert not left_over(folder)
+
+
+# ---- numbers that go on from one document to the next (task V.11) ----
+
+
+def pages(path, count):
+    with pymupdf.open() as doc:
+        for number in range(count):
+            doc.new_page().insert_text((72, 72), f"{path.stem} {number + 1}")
+        doc.save(path)
+    return path
+
+
+def run_all(tasks, options):
+    work = many_files.ManyFiles(tasks, options)
+    deadline = time.monotonic() + 90
+    while not work.finished and time.monotonic() < deadline:
+        work.poll()
+        time.sleep(0.02)
+    assert work.finished
+    return work.outcomes
+
+
+def test_a_file_numbered_from_one_document_to_the_next(tmp_path, sample):
+    one, two = pages(tmp_path / "uno.pdf", 3), pages(tmp_path / "dos.pdf", 2)
+    locked = tmp_path / "cerrado.pdf"
+    locked.write_bytes(sample("con-contrasena.pdf").read_bytes())
+    out = tmp_path / "copias"
+    marks = PageMarks(texts=(("bottom-center", f"EXP-{PAGE} de {TOTAL}"),), digits=6, start=1)
+    outcomes = run_all(
+        [Task(one), Task(locked), Task(two)],
+        Options(many_files.MARKS, folder=out, marks=marks, continuous=True),
+    )
+    assert [outcome.numbers for outcome in outcomes] == [(1, 3), None, (4, 5)]
+    assert outcomes[1].result == many_files.PASSWORD
+    with pymupdf.open(out / "dos.pdf") as doc:
+        assert "EXP-000004 de 5" in doc[0].get_text() and "EXP-000005 de 5" in doc[1].get_text()
+    with pymupdf.open(one) as doc:
+        assert "EXP" not in doc[0].get_text(), "the original is as it was"
+
+
+def test_each_one_from_its_second_page_on_its_own(tmp_path):
+    one, single = pages(tmp_path / "uno.pdf", 3), pages(tmp_path / "suelta.pdf", 1)
+    marks = PageMarks(texts=(("bottom-center", f"{PAGE}/{TOTAL}"),), first=1)
+    outcomes = run_all([Task(one), Task(single)], Options(many_files.MARKS, marks=marks))
+    assert outcomes[0].targets == (tmp_path / "uno (numerado).pdf",)
+    with pymupdf.open(outcomes[0].targets[0]) as doc:
+        assert "/" not in doc[0].get_text() and "2/2" in doc[2].get_text()
+    assert outcomes[1].notes == (many_files.SHORT,) and outcomes[1].numbers is None
+    mark = PageMarks(watermark=Watermark("COPIA"))
+    copy = do_one(Task(one), Options(many_files.MARKS, marks=mark))
+    assert copy.targets == (tmp_path / "uno (con marca).pdf",) and copy.numbers is None
+    assert do_one(Task(one), Options(many_files.MARKS, marks=PageMarks())).result == "fallo"

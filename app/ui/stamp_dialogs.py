@@ -6,6 +6,7 @@ from __future__ import annotations
 from datetime import datetime
 
 from PySide6.QtCore import Qt
+from PySide6.QtGui import QColor, QIcon, QPixmap
 from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
@@ -16,6 +17,7 @@ from PySide6.QtWidgets import (
     QHBoxLayout,
     QLabel,
     QLineEdit,
+    QPlainTextEdit,
     QPushButton,
     QSpinBox,
     QVBoxLayout,
@@ -27,6 +29,73 @@ from app.core.stamps import Received
 from app.ui.signature_dialog import preview_pixmap, upright_picture
 
 PREVIEW_SIZE = (420, 200)
+
+
+class WordsStampDialog(QDialog):
+    """A stamp with words of one's own: what it says, its colour and whether
+    the date goes under it, seen as it will be."""
+
+    def __init__(self, parent=None) -> None:
+        super().__init__(parent)
+        self.setWindowTitle(self.tr("Nuevo sello"))
+        layout = QVBoxLayout(self)
+        label = QLabel(self.tr("Lo que dirá el sello. La primera línea sale más grande:"))
+        layout.addWidget(label)
+        self.words = QPlainTextEdit()
+        self.words.setPlaceholderText(self.tr("Por ejemplo: REGISTRADO"))
+        self.words.setAccessibleName(self.tr("Lo que dirá el sello"))
+        self.words.setTabChangesFocus(True)
+        self.words.setFixedHeight(84)
+        label.setBuddy(self.words)
+        layout.addWidget(self.words)
+        self.dated = QCheckBox(self.tr("Poner debajo la fecha del día en que se pone"))
+        layout.addWidget(self.dated)
+        form = QFormLayout()
+        self.color = QComboBox()
+        for key, name in (
+            (stamps.RED, self.tr("Rojo")),
+            (stamps.BLUE, self.tr("Azul")),
+            (stamps.GREEN, self.tr("Verde")),
+            (stamps.BLACK, self.tr("Negro")),
+        ):
+            swatch = QPixmap(16, 16)
+            swatch.fill(QColor.fromRgbF(*stamps.COLORS[key]))
+            self.color.addItem(QIcon(swatch), name, key)
+        form.addRow(self.tr("Color:"), self.color)
+        layout.addLayout(form)
+        self.preview = QLabel()
+        self.preview.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.preview.setMinimumSize(PREVIEW_SIZE[0], 130)
+        self.preview.setStyleSheet("QLabel { background: white; color: #444; }")
+        self.preview.setAccessibleName(self.tr("Cómo queda el sello"))
+        layout.addWidget(self.preview)
+        self.buttons = QDialogButtonBox(
+            QDialogButtonBox.StandardButton.Save | QDialogButtonBox.StandardButton.Cancel
+        )
+        self.save_button = self.buttons.button(QDialogButtonBox.StandardButton.Save)
+        self.save_button.setText(self.tr("Guardar"))
+        self.buttons.button(QDialogButtonBox.StandardButton.Cancel).setText(self.tr("Cancelar"))
+        self.buttons.accepted.connect(self.accept)
+        self.buttons.rejected.connect(self.reject)
+        layout.addWidget(self.buttons)
+        self.words.textChanged.connect(self._refresh)
+        self.dated.toggled.connect(self._refresh)
+        self.color.currentIndexChanged.connect(self._refresh)
+        self._refresh()
+
+    def stamp(self) -> stamps.Stamp:
+        return stamps.own_stamp(
+            self.words.toPlainText(), self.color.currentData(), self.dated.isChecked()
+        )
+
+    def _refresh(self, *_args) -> None:
+        stamp = self.stamp()
+        self.save_button.setEnabled(bool(stamp.words))
+        if stamp.words:
+            png, _words = stamps.own_picture(stamp)
+            self.preview.setPixmap(preview_pixmap(png, PREVIEW_SIZE[0] - 20, 110))
+        else:
+            self.preview.setText(self.tr("Aquí verás cómo queda."))
 
 
 class PictureStampDialog(QDialog):
@@ -156,6 +225,7 @@ class ReceivedDialog(QDialog):
         form.addRow(self.tr("Siguiente número:"), self.next_number)
         self.heading = QComboBox()
         self.heading.setEditable(True)
+        self.heading.setCompleter(None)  # what is written is what counts
         self.heading.addItem("")
         for name in headings:
             if name and self.heading.findText(name) < 0:

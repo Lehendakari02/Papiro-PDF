@@ -1,16 +1,20 @@
 """Tests for Unir, Dividir and Extraer páginas in the window."""
 
+import random
 import shutil
 import zipfile
 
 import pymupdf
 import pytest
+from PySide6.QtCore import Qt
+from PySide6.QtTest import QTest
 
 from app.core import combine, sheets
 from app.core.combine import RANGES
 from app.core.document import PdfDocument
 from app.ui.main_window import Mode
 from app.ui.organize_dialogs import MergeDialog, SplitDialog
+from app.ui.pages_dialog import DeletePagesDialog, ExtractPagesDialog
 from app.ui.side_panel import Tab
 
 
@@ -95,6 +99,33 @@ def test_the_merge_dialog_orders_the_documents(qt_app, tmp_path):
     assert dialog.paths == [a, c, b]
     dialog.remove_selected()
     assert dialog.paths == [a, b]
+    dialog.deleteLater()
+
+
+def test_the_merge_dialog_sorts_by_name_and_takes_only_some_pages(qt_app, tmp_path):
+    paths = []
+    for name, count in (("Tema 10.pdf", 3), ("Tema 2.pdf", 1), ("anexo.pdf", 4)):
+        with pymupdf.open() as doc:
+            for _number in range(count):
+                doc.new_page()
+            doc.save(tmp_path / name)
+        paths.append(tmp_path / name)
+    dialog = MergeDialog(None, [], paths)
+    assert "3 páginas" in dialog.list.item(0).text() and "1 página " in dialog.list.item(1).text()
+    dialog.by_name_button.click()
+    assert [path.name for path in dialog.paths] == ["anexo.pdf", "Tema 2.pdf", "Tema 10.pdf"]
+    assert dialog.pages == [None, None, None]
+    dialog.list.clearSelection()
+    assert not dialog.pages_edit.isEnabled()
+    dialog.list.item(2).setSelected(True)
+    QTest.keyClicks(dialog.pages_edit, "3, 1")
+    assert dialog.pages == [None, None, [2, 0]]
+    assert "solo las páginas 3, 1" in dialog.list.item(2).text()
+    QTest.keyClicks(dialog.pages_edit, "-9")
+    assert not dialog.merge_button.isEnabled() and "Tema 10.pdf" in dialog.note.text()
+    dialog.pages_edit.selectAll()
+    QTest.keyClick(dialog.pages_edit, Qt.Key.Key_Delete)
+    assert dialog.pages == [None, None, None] and dialog.merge_button.isEnabled()
     dialog.deleteLater()
 
 
@@ -239,3 +270,136 @@ def test_changes_not_saved_are_saved_first(window, opened, tmp_path, wait_until)
     wait_until(lambda: (tmp_path / "primera.pdf").exists())
     with pymupdf.open(tmp_path / "primera.pdf") as doc:
         assert doc[0].rotation == 90
+
+
+def test_dividir_by_size(window, opened, tmp_path):
+    view, boe = opened()
+    folder = tmp_path / "partes"
+    folder.mkdir()
+
+    def fill_in(dialog):
+        assert dialog.limit is None and dialog.folder == tmp_path
+        dialog.megabytes_box.setValue(1)
+        assert dialog.weight_button.isChecked()
+        assert not dialog.split_button.isEnabled(), "it already takes less"
+        dialog.megabytes_box.setValue(0.1)
+        assert dialog.limit == 100_000 and dialog.split_button.isEnabled()
+        dialog.folder = folder
+        return True
+
+    window.split_answer = fill_in
+    window.feature_actions["split"].trigger()
+    made = sorted(folder.iterdir())
+    assert len(made) > 1 and sum(count_of(path) for path in made) == view.page_count
+    sizes = [path.stat().st_size for path in made]
+    alone = [count_of(path) == 1 for path in made]
+    assert all(size <= 100_000 or one for size, one in zip(sizes, alone, strict=True))
+    assert "Dividido en" in window.statusBar().currentMessage()
+
+    def look(dialog):
+        assert dialog.megabytes_box.value() == 0.1, "as it was left"
+        return False
+
+    window.split_answer = look
+    assert not window.split_document()
+
+
+def test_a_page_over_the_size_is_told(window, tmp_path):
+    window.show_problem_dialogs = False
+    noise = random.Random(1).randbytes(300_000)
+    with pymupdf.open() as doc:
+        for _number in range(2):
+            doc.new_page()
+        doc[1].insert_image(
+            doc[1].rect, pixmap=pymupdf.Pixmap(pymupdf.csGRAY, 500, 600, noise, False)
+        )
+        doc.save(tmp_path / "foto.pdf")
+    assert window.open_document(tmp_path / "foto.pdf")
+
+    def fill_in(dialog):
+        dialog.megabytes_box.setValue(0.2)
+        return True
+
+    window.split_answer = fill_in
+    assert window.split_document()
+    assert "La página 2 pasa de 0,2 MB" in window.statusBar().currentMessage()
+
+
+def test_the_parts_of_a_document_with_a_password_have_it_too(window, sample, tmp_path):
+    """Audit V.18: they were left open to anybody and nothing said so."""
+    window.show_problem_dialogs = False
+    path = tmp_path / "cerrado.pdf"
+    shutil.copy(sample("con-contrasena.pdf"), path)
+    window.ask_password = lambda asked: PdfDocument(asked, "lector")
+    assert window.open_document(path)
+    dialog = SplitDialog(window, "cerrado", 3, tmp_path, has_password=True)
+    assert dialog.keep_password, "it is what is expected"
+    assert dialog.password_box.isVisibleTo(dialog)
+    window.organize_target_answer = lambda suggested: str(tmp_path / "suelta.pdf")
+    window.ask_password = lambda asked: PdfDocument(asked, "lector")
+    assert window.extract_pages([0])
+    with pymupdf.open(tmp_path / "suelta.pdf") as doc:
+        assert doc.needs_pass and doc.authenticate("lector")
+    window.open_document(path)
+    window.organize_target_answer = lambda suggested: str(tmp_path / "libre.pdf")
+    assert window.extract_pages([0], {"keep_password": False})
+    with pymupdf.open(tmp_path / "libre.pdf") as doc:
+        assert not doc.needs_pass
+    dialog.deleteLater()
+
+
+def test_each_page_taken_out_into_its_own_document(window, opened, tmp_path, wait_until):
+    view, _boe = opened()
+    before = view.page_count
+    folder = tmp_path / "sueltas"
+    folder.mkdir()
+    window._export_target = lambda *_rest: folder
+    assert window.extract_pages([2, 0], {"one_each": True, "take_away": True})
+    assert [count_of(path) for path in sorted(folder.iterdir())] == [1, 1]
+    assert "uno por página" in window.statusBar().currentMessage()
+    wait_until(lambda: view.page_count == before - 2)
+    settle(view, wait_until)
+    assert view.undo()
+    wait_until(lambda: view.page_count == before)
+
+
+def test_the_dialogs_that_choose_pages(qt_app):
+    dialog = ExtractPagesDialog(None, 10, 3, [1, 2])
+    assert dialog.pages == [1, 2], "those picked in the miniatures"
+    assert not dialog.one_each and not dialog.take_away and not dialog.keep_password
+    dialog.one_each_box.setChecked(True)
+    assert "2 documentos" in dialog.note.text()
+    dialog.chooser.type_pages("4, 1-2")
+    assert dialog.pages == [3, 0, 1], "in the order typed"
+    dialog.chooser.type_pages("4-20")
+    assert not dialog.go_button.isEnabled() and "10 páginas" in dialog.note.text()
+    dialog.chooser.type_pages("7")
+    assert not dialog.one_each, "a single page has nothing to be told apart"
+    dialog.chooser.all_button.setChecked(True)
+    assert dialog.go_button.isEnabled()
+    dialog.take_away_box.setChecked(True)
+    assert not dialog.go_button.isEnabled(), "the document would be left empty"
+    dialog.deleteLater()
+
+    dialog = DeletePagesDialog(None, 5, 4, [])
+    assert dialog.pages == [4] and not dialog.chooser.picked_button.isVisibleTo(dialog)
+    dialog.chooser.type_pages("2-")
+    assert dialog.pages == [1, 2, 3, 4] and "4 páginas" in dialog.note.text()
+    dialog.chooser.type_pages("1-")
+    assert not dialog.go_button.isEnabled()
+    dialog.deleteLater()
+
+
+def test_a_heavy_work_goes_apart_and_can_be_cancelled(window, opened, tmp_path, monkeypatch):
+    from app.ui import main_window
+
+    monkeypatch.setattr(main_window, "LIGHT_WORK_BYTES", 0)
+    _view, boe = opened()
+    window.organize_target_answer = lambda suggested: str(tmp_path / "una.pdf")
+    assert window.extract_pages([0])
+    assert count_of(tmp_path / "una.pdf") == 1
+    window._wait_for = lambda work, *_rest: work.stop()  # «Cancelar»
+    window.merge_answer = [boe, boe]
+    window.organize_target_answer = lambda suggested: str(tmp_path / "junto.pdf")
+    assert not window.merge_documents()
+    assert not [path for path in tmp_path.iterdir() if "junto" in path.name]

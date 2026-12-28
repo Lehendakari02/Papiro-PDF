@@ -21,14 +21,15 @@ from collections import Counter
 from PySide6.QtCore import QObject, QPoint, QRect, QRectF, Qt, Signal
 from PySide6.QtGui import QColor, QPainter, QPen
 
-from app.core import paragraphs
+from app.core import notes, paragraphs
 from app.core.notes import TEXT_BOX
 from app.core.paragraphs import PageParagraph
+from app.core.scan_read import UNREAD
 from app.core.text_edit import SCANNED
 from app.ui import theme
 from app.ui.note_panel import NotePanel
 from app.ui.paragraph_editor import ParagraphEditor, known_fonts
-from app.ui.text_editor import FIRST_BASELINE
+from app.ui.text_editor import FIRST_BASELINE, on_paper
 
 JUST_NOW = 0.4  # seconds
 DRAG_START = 4.0  # screen units the pointer travels before a click is a drag
@@ -46,6 +47,7 @@ class ParagraphTool(QObject):
     """The state of «Editar texto» for one view."""
 
     nothing_here = Signal(str)  # why a page has no paragraphs to write in
+    scan_read = Signal()  # the text of a scanned page is known now
     fonts: list[str] | None = None  # the ones of the computer (the same for every view)
 
     def __init__(self, view) -> None:
@@ -56,6 +58,8 @@ class ParagraphTool(QObject):
         self._known: dict[int, tuple[list[PageParagraph], str]] = {}
         self._asked: set[int] = set()
         self._over: tuple[int, int] | None = None  # (page, index) under the pointer
+        self._reading: set[int] = set()  # scanned pages whose text is being recognised
+        self._deep: set[int] = set()  # and the ones read to the last word
         self._grab: dict | None = None
         self._wanted: dict | None = None  # a paragraph to open once it is known
         self._cover: tuple[int, tuple, QColor] | None = None  # the text being rewritten
@@ -86,6 +90,8 @@ class ParagraphTool(QObject):
         """The pages may be different: they are read again when needed."""
         self._known.clear()
         self._asked.clear()
+        self._reading.clear()
+        self._deep.clear()
         self._over = None
 
     def close(self) -> None:
@@ -109,13 +115,30 @@ class ParagraphTool(QObject):
             self._asked.add(page)
             self.view.service.ask_page_paragraphs(page)
 
+    def _read_scan(self, wanted: dict) -> None:
+        """A click on a page that is a picture: its text is read now, and what
+        was asked for is done as soon as it is known."""
+        page = wanted["page"]
+        self._wanted = wanted
+        if page not in self._reading:
+            self._reading.add(page)
+            self._asked.add(page)
+            self.view.service.ask_page_paragraphs(page, recognise=True)
+            self.nothing_here.emit(UNREAD)
+
     def came(self, _ask_id: int, found: object) -> None:
         if not isinstance(found, tuple) or not self.view.page_count:
             return
         page, those, why = found
         if page not in self._asked:
             return  # asked before a change: it is asked again
+        if page in self._reading and why == UNREAD:
+            return  # the answer from before the click
         self._asked.discard(page)
+        if page in self._reading:
+            self._reading.discard(page)
+            self._deep.add(page)
+            self.scan_read.emit()
         self._known[page] = (list(those), why)
         wanted = self._wanted
         if wanted is not None and wanted["page"] == page and not self.view._changing:
@@ -169,7 +192,12 @@ class ParagraphTool(QObject):
             return
         index = self.at(page, x, y)
         if index is None:
-            if not self.of(page):
+            if self.why_none(page) == UNREAD:
+                self._read_scan({"page": page, "point": (x, y), "click": position})
+            elif any(one.scan for one in self.of(page) or ()) and page not in self._deep:
+                # The recognised text may lack some of what is in the picture.
+                self._read_scan({"page": page, "point": (x, y), "click": position})
+            elif not self.of(page):
                 self.nothing_here.emit(self.why_none(page))
             elif time.monotonic() - self._left > JUST_NOW:  # not a click to leave the writer
                 self.nothing_here.emit(ELSEWHERE)
@@ -181,6 +209,44 @@ class ParagraphTool(QObject):
             "click": position,
             "by": (0.0, 0.0),
             "moved": False,
+        }
+
+    def double_click(self, position: QPoint) -> bool:
+        """Twice where there is no text: something new is written there, with
+        the letter of the text nearest to it. False if it is not the case."""
+        view = self.view
+        point = view._point_on_page(position)
+        if point is None or view._changing or view.item_under(position) is not None:
+            return False
+        page, x, y = point
+        those, why = self._known.get(page, (None, ""))
+        if those is None or why == UNREAD or page in self._reading:
+            return True  # its text is on its way: nothing yet
+        if self.at(page, x, y) is not None:
+            return False
+        self._grab = self._wanted = None
+        view.start_note(TEXT_BOX, page, x, y, position, look=self._look_near(those, x, y))
+        return True
+
+    @staticmethod
+    def _look_near(those: list[PageParagraph], x: float, y: float) -> dict:
+        """The letter of the text nearest to a point of the page."""
+
+        def away(one: PageParagraph) -> float:
+            x0, y0, x1, y1 = one.box
+            aside = max(x0 - x, 0.0, x - x1)
+            return max(y0 - y, 0.0, y - y1) + 0.25 * aside  # what is on its line, first
+
+        if not those:
+            return {}
+        near = min(those, key=away)
+        return {
+            "font": near.family,
+            "size": min(max(round(near.size * 2) / 2, notes.MIN_SIZE), notes.MAX_SIZE),
+            # (White letters are of a dark heading: here they would not be seen.)
+            "color": tuple(near.color) if min(near.color) < 0.8 else notes.TEXT_COLOR,
+            "bold": near.bold,
+            "italic": near.italic,
         }
 
     def move(self, position: QPoint) -> bool:
@@ -261,10 +327,15 @@ class ParagraphTool(QObject):
             index = self.at(page, *wanted["point"])
             if index is None:
                 why = self.why_none(page)
+                if why == UNREAD:
+                    self._read_scan(wanted)
+                    return
                 if wanted.get("missing") is not None and why != SCANNED:
                     wanted["missing"]()
                 elif not self.of(page):
                     self.nothing_here.emit(why)
+                elif page in self._deep:
+                    self.nothing_here.emit(ELSEWHERE)
                 return
             one = self._known[page][0][index]
         if one is None:
@@ -289,8 +360,10 @@ class ParagraphTool(QObject):
         view = self.view
         view.close_note_panel(keep=True)
         view.clear_selection()
-        if view.rotation:  # turned to read: it is written in a panel
+        if view.rotation or one.turned:  # not level on the screen: it is written in a panel
             panel = NotePanel(TEXT_BOX, one.text, existing=True, parent=view)
+            if kept is not None:
+                panel.edit.setPlainText(kept["text"])
             panel.saved.connect(lambda text: self._send(one, text, 0.0, 0.0, 0.0, self.flow))
             panel.removed.connect(lambda: self._send(one, "", 0.0, 0.0, 0.0, self.flow))
             return view._show_panel(panel, click if click is not None else QPoint(40, 40))
@@ -302,16 +375,25 @@ class ParagraphTool(QObject):
 
         def by() -> tuple[float, float]:
             x, y = view._editor_origin(origin)
-            return x - origin[0], y - origin[1]
+            return x - origin[0] - editor.indent, y - origin[1]
 
         def keep(text: str) -> None:
-            look = (editor.formats, editor.align, editor.leading)
-            if self._send(one, text, *by(), editor.width_chosen, editor.flow, *look):
+            given = {
+                "formats": editor.formats,
+                "align": editor.align,
+                "leading": editor.leading,
+                "mark": editor.mark,
+                "indent": editor.indent,
+            }
+            if self._send(one, text, *by(), editor.width_chosen, editor.flow, **given):
                 self._leave_ghost(one, editor)
 
         editor.saved.connect(keep)
         editor.removed.connect(lambda: self._send(one, "", 0.0, 0.0, 0.0, editor.flow))
         editor.closed.connect(self._closed)
+        editor.number_here = paragraphs.number_for(one, self.of(one.page) or [])
+        editor.indented.connect(lambda by: view._editor_moved(by, 0.0))
+        editor.marks_changed.connect(view.viewport().update)
         view.pick(None)
         self._cover = (one.page, one.box, paper)
         self._over = None
@@ -321,7 +403,7 @@ class ParagraphTool(QObject):
             editor.edit.selectAll()
             editor.edit.insertPlainText(kept["text"])
             editor.show_formats(kept["formats"])
-            editor.show_lines(kept["align"], kept["leading"])
+            editor.show_lines(kept["align"], kept["leading"], kept["mark"], kept["indent"])
             if kept["dx"] or kept["dy"]:
                 view._editor_moved(kept["dx"], kept["dy"])
                 editor._shift = (kept["dx"], kept["dy"])
@@ -395,11 +477,10 @@ class ParagraphTool(QObject):
         dy: float,
         width: float,
         flow: bool,
-        formats: tuple = (),
-        align: str = "",
-        leading: float = 0.0,
+        **given,
     ) -> bool:
-        order = paragraphs.edit_paragraph(one, text, dx, dy, width, flow, formats, align, leading)
+        """``given``: the looks and the lines asked for (``edit_paragraph``)."""
+        order = paragraphs.edit_paragraph(one, text, dx, dy, width, flow, **given)
         if order is None or not self.view._do(order):
             return False
         if self.view._drafting is None:
@@ -410,9 +491,12 @@ class ParagraphTool(QObject):
                 "dx": dx,
                 "dy": dy,
                 "width": width,
-                "formats": formats,
-                "align": align,
-                "leading": leading,
+                "formats": (),
+                "align": "",
+                "leading": 0.0,
+                "mark": None,
+                "indent": 0.0,
+                **given,
             }
         return True
 
@@ -428,9 +512,10 @@ class ParagraphTool(QObject):
         one = tried["paragraph"]
         written = tried["text"] and (
             tried["text"] != one.text
-            or any(tried[what] for what in ("width", "formats", "align", "leading"))
+            or any(tried[what] for what in ("width", "formats", "align", "leading", "indent"))
+            or tried["mark"] is not None
         )
-        if written and self.view.note_panel is None and not self.view.rotation:
+        if written and self.view.note_panel is None:
             self.open(one, kept=tried)
 
     # ---- the menu and the painting ---------------------------------------------------------
@@ -463,6 +548,7 @@ class ParagraphTool(QObject):
         painter.setClipRect(target)
         if self._cover is not None and self._cover[0] == page:
             painter.fillRect(frame(self._cover[1], room=0.5), self._cover[2])
+            self._paint_marks(painter, page, frame)
         elif self._ghost is not None and self._ghost[0] == page and not view.rotation:
             _page, box, place, paper, picture = self._ghost
             painter.fillRect(frame(box, room=0.5), paper)
@@ -490,3 +576,20 @@ class ParagraphTool(QObject):
             painter.setBrush(fill)
             painter.drawRect(frame(grab["paragraph"].box, grab["by"]))
         painter.restore()
+
+    def _paint_marks(self, painter: QPainter, page: int, frame) -> None:
+        """The bullets and numbers of what is being written, as they will be."""
+        editor = self.view.note_panel
+        if not isinstance(editor, ParagraphEditor) or self.view.rotation:
+            return
+        one = editor.paragraph
+        if not one.marker:
+            return  # they are drawn with its text
+        if editor.mark is not None or editor.indent:
+            x0, y0, x1 = one.marker_left, one.box[1], one.left - 0.5
+            old = (x0, y0, x1, y0 + 1.1 * one.size)
+            painter.fillRect(frame(old, room=0.5), self._cover[2])
+        painter.setPen(on_paper(one.color))
+        for text, place, font in editor.shown_marks():
+            painter.setFont(font)
+            painter.drawText(place, text)

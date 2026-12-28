@@ -4,7 +4,17 @@ import pymupdf
 import pytest
 
 from app.core.commands import CommandError, command_from_dict
-from app.core.forms import CHECK, COMBO, LIST, RADIO, TEXT, FillField, page_fields
+from app.core.forms import (
+    CHECK,
+    COMBO,
+    LIST,
+    RADIO,
+    TEXT,
+    FillField,
+    field_object,
+    page_fields,
+)
+from app.core.my_data import datum_for
 
 
 def fields_by_name(doc):
@@ -119,8 +129,6 @@ def test_boxes_with_one_name_are_one_answer():
 
 
 def _list_with_codes(doc, page):
-    from app.core.forms import field_object
-
     widget = pymupdf.Widget()
     widget.field_type = pymupdf.PDF_WIDGET_TYPE_COMBOBOX
     widget.field_name = "prov"
@@ -178,11 +186,131 @@ def test_password_fields_and_lists_with_several_taken_are_known():
     widget.field_flags = 1 << 21
     widget.rect = pymupdf.Rect(50, 100, 200, 160)
     page.add_widget(widget)
-    from app.core.forms import field_object
-
     days = field_object(doc, next(w for w in page.widgets() if w.field_name == "dias").xref)
     doc.xref_set_key(days, "V", "[(lunes) (jueves)]")
     doc.reload_page(page)
     found = {field.name: field for field in page_fields(doc, 0)}
     assert found["clave"].password and not found["dias"].password
     assert found["dias"].several
+
+
+def _list(names=("lunes", "martes", "jueves"), height=60, flags=1 << 21):
+    doc = pymupdf.open()
+    page = doc.new_page()
+    widget = pymupdf.Widget()
+    widget.field_type = pymupdf.PDF_WIDGET_TYPE_LISTBOX
+    widget.field_name = "dias"
+    widget.choice_values = [(str(n), name) for n, name in enumerate(names)]
+    widget.field_flags = flags
+    widget.text_fontsize = 10
+    widget.rect = pymupdf.Rect(50, 100, 200, 100 + height)
+    page.add_widget(widget)
+    return doc
+
+
+def _marked(doc):
+    """The choices of the list with the colour of the ones taken under them."""
+    pix = doc[0].get_pixmap()
+    found = []
+    for x0, y0, _x1, y1, word, *_rest in doc[0].get_text("words"):
+        if pix.pixel(int(x0) + 80, int((y0 + y1) / 2)) != (255, 255, 255):
+            found.append(word)
+    return found
+
+
+def test_the_choices_taken_of_a_list_are_seen():
+    """It was left blank: the engine does not find choices kept above the box."""
+    doc = _list()
+    order = FillField(0, "dias", LIST, "", "lunes\njueves")
+    order.apply(doc)
+    found = page_fields(doc, 0)[0]
+    assert found.value == "lunes\njueves" and found.taken == ("lunes", "jueves")
+    assert doc[0].get_text().split() == ["lunes", "martes", "jueves"]
+    assert _marked(doc) == ["lunes", "jueves"]
+    owner = field_object(doc, found.xref)
+    assert doc.xref_get_key(owner, "V") == ("array", "[(0)(2)]")
+    assert doc.xref_get_key(owner, "I") == ("array", "[0 2]")
+    FillField(0, "dias", LIST, "lunes\njueves", "martes").apply(doc)
+    assert _marked(doc) == ["martes"]
+    assert doc.xref_get_key(owner, "I") == ("array", "[1]")
+    order.undo(doc)
+    assert page_fields(doc, 0)[0].value == "" and _marked(doc) == []
+
+
+def test_a_long_list_is_moved_to_the_choice_taken():
+    names = [f"opcion{n}" for n in range(30)]
+    doc = _list(names, flags=0)
+    assert not page_fields(doc, 0)[0].several
+    FillField(0, "dias", LIST, "", "opcion20").apply(doc)
+    box = pymupdf.Rect(50, 100, 200, 160)
+    inside = [word[4] for word in doc[0].get_text("words", clip=box)]
+    assert "opcion20" in inside and _marked(doc) == ["opcion20"]
+
+
+@pytest.mark.parametrize("state", ["S#ED", "S#C3#AD", "1#2F2"])
+def test_an_on_state_with_an_accent_can_be_ticked(state):
+    """«Sí» as the name of a box, as many Spanish forms have, was refused or
+    never shown as ticked."""
+    doc = pymupdf.open()
+    parent, kids = _boxes_with_one_name(doc, doc.new_page(), states=(state, "No"))
+    assert page_fields(doc, 0)[0].on == state
+    FillField(0, "sexo", CHECK, "", state).apply(doc)
+    assert [f.checked for f in page_fields(doc, 0)] == [True, False]
+    assert f"/AS /{state}" in doc.xref_object(kids[0])
+    assert f"/V /{state}" in doc.xref_object(parent)
+    FillField(0, "sexo", CHECK, state, "No").apply(doc)
+    assert [f.checked for f in page_fields(doc, 0)] == [False, True]
+
+
+def test_the_side_said_by_the_field_above_is_kept_when_filling():
+    """The engine only looks for /Q in the box: amounts went to the left."""
+    with pymupdf.open() as doc:
+        page = doc.new_page()
+        widget = pymupdf.Widget()
+        widget.field_name, widget.field_type = "a", pymupdf.PDF_WIDGET_TYPE_TEXT
+        widget.rect, widget.text_fontsize = pymupdf.Rect(100, 100, 300, 120), 11
+        page.add_widget(widget)
+        above = doc.get_new_xref()
+        doc.update_object(above, f"<</FT/Tx/T(importe)/Q 2/Kids[{widget.xref} 0 R]>>")
+        for key in ("T", "FT"):
+            doc.xref_set_key(widget.xref, key, "null")
+        doc.xref_set_key(widget.xref, "Parent", f"{above} 0 R")
+        doc.xref_set_key(doc.pdf_catalog(), "AcroForm/Fields", f"[{above} 0 R]")
+        data = doc.tobytes(garbage=1)
+    with pymupdf.open("pdf", data) as doc:
+        (field,) = page_fields(doc, 0)
+        assert field.align == 2
+        FillField(0, field.name, TEXT, "", "1500").apply(doc)
+        assert doc[0].get_text("words")[0][0] > 250
+
+
+def test_fields_side_by_side_go_from_left_to_right():
+    """Drawn by hand, the ones of a row are never at exactly the same height."""
+    with pymupdf.open() as doc:
+        page = doc.new_page()
+        for name, x, y in (("apellido", 250, 99), ("nombre", 50, 101), ("calle", 50, 140)):
+            widget = pymupdf.Widget()
+            widget.field_name, widget.field_type = name, pymupdf.PDF_WIDGET_TYPE_TEXT
+            widget.rect = pymupdf.Rect(x, y, x + 150, y + 20)
+            page.add_widget(widget)
+        assert [field.name for field in page_fields(doc, 0)] == ["nombre", "apellido", "calle"]
+
+
+def test_a_field_nobody_named_is_called_what_is_printed_beside_it():
+    from app.core.forms import says_nothing
+
+    for name in ("Texto1", "undefined_2", "Casilla de verificación5", "a[0].f1_02[0]", "23"):
+        assert says_nothing(name), name
+    for name in ("DNI", "datos.nombre", "Nombre 1", "cp", "importe2"):
+        assert not says_nothing(name), name
+    with pymupdf.open() as doc:
+        page = doc.new_page()
+        for i, (name, printed) in enumerate((("Texto1", "D.N.I.:"), ("Texto2", "Código postal"))):
+            page.insert_text((50, 114 + i * 40), printed, fontsize=10)
+            widget = pymupdf.Widget()
+            widget.field_name, widget.field_type = name, pymupdf.PDF_WIDGET_TYPE_TEXT
+            widget.rect = pymupdf.Rect(150, 100 + i * 40, 300, 120 + i * 40)
+            page.add_widget(widget)
+        fields = page_fields(doc, 0)
+    assert [field.title for field in fields] == ["D.N.I", "Código postal"]
+    assert [datum_for(field.label, field.name) for field in fields] == ["id", "postcode"]

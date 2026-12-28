@@ -205,3 +205,50 @@ def test_the_tables_go_to_an_excel_book(window, tmp_path):
     assert not window.export_pages({"what": EXCEL, "pages": [1]})
     assert told[0][0] == "No se han encontrado tablas" and "Reconocer texto" in told[0][1]
     assert set(tmp_path.iterdir()) == before
+
+
+def test_pass_to_powerpoint_makes_the_slides_of_the_whole_document(window, opened, tmp_path):
+    import zipfile
+
+    from app.ui.organize_dialogs import POWERPOINT
+
+    view, _path = opened()
+    window.open_exported = False
+    seen = []
+
+    def answer(dialog):
+        seen.append((dialog.what, dialog.windowTitle(), dialog.pages == list(range(dialog.count))))
+        assert dialog.slide_options.isEnabled() and not dialog.word_options.isEnabled()
+        dialog.slide_annotations_box.setChecked(False)
+        return True
+
+    window.export_answer = answer
+    window.export_target_answer = lambda proposal: proposal
+    window.set_mode(Mode.ORGANIZE)
+    window.feature_actions["to_powerpoint"].trigger()
+    assert seen == [(POWERPOINT, "Pasar a PowerPoint", True)]
+    with zipfile.ZipFile(tmp_path / "boe.pptx") as package:
+        slides = [name for name in package.namelist() if name.startswith("ppt/slides/slide")]
+        assert len(slides) == view.page_count
+        assert "Constitución Española" in package.read("ppt/slides/slide1.xml").decode()
+    assert "boe.pptx" in window.statusBar().currentMessage()
+    kept = window.settings.get(EXPORT_SETTING)
+    assert kept["what"] == POWERPOINT and kept["slide_annotations"] is False
+
+
+def test_a_scan_without_text_makes_no_empty_file(window, sample, tmp_path):
+    """Audit V.18: it wrote a file with nothing but the headings of the pages."""
+    window.show_problem_dialogs = False
+    path = tmp_path / "escaneado.pdf"
+    path.write_bytes(sample("escaneado.pdf").read_bytes())
+    assert window.open_document(path)
+
+    def answer(dialog):
+        dialog.as_text.setChecked(True)
+        dialog.all_pages.setChecked(True)
+        return True
+
+    window.export_answer = answer
+    window.export_target_answer = lambda proposal: proposal
+    assert not window.export_pages()
+    assert not (tmp_path / "escaneado.txt").exists()

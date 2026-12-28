@@ -7,10 +7,11 @@ draw the pages, so a document that gives trouble never disturbs the others.
 import time
 from pathlib import Path
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QEvent, Qt
 from PySide6.QtWidgets import QSplitter, QVBoxLayout, QWidget
 
 from app.ui.attachments_banner import AttachmentsBanner
+from app.ui.data_panel import DataPanel
 from app.ui.features import Mode
 from app.ui.form_bar import FormBar
 from app.ui.ocr_banner import OcrBanner
@@ -49,9 +50,16 @@ class DocumentPage(QWidget):
         self.slowest_page = 0.0  # seconds, for the drawing figure of test builds
         self.mode = Mode.READ  # the work mode this document is used in
         self.last_seen = time.monotonic()  # when it was last on screen (sleeping tabs)
+        self.has_layers = False  # said when it was opened
+        # A signature allows no change after it («Firmar y cerrar»): said when
+        # it was opened, and with the first change, before working in vain.
+        self.closed_by_signature = False
         self.view = PdfView()
         self.search_panel = SearchPanel(self.view)
         self.search_panel.setMinimumWidth(SEARCH_PANEL_WIDTH)
+        # «Buscar y tapar datos»: in the place of the search, one or the other.
+        self.data_panel = DataPanel(self.view)
+        self.data_panel.setMinimumWidth(SEARCH_PANEL_WIDTH)
         self.side_panel = SidePanel(self.view)
         self.side_panel.setMinimumWidth(SIDE_PANEL_WIDTH)
 
@@ -59,12 +67,20 @@ class DocumentPage(QWidget):
         self.splitter.setObjectName("documentSplitter")
         self.splitter.setChildrenCollapsible(False)
         self.splitter.setHandleWidth(1)
-        for widget, stretch in ((self.side_panel, 0), (self.view, 1), (self.search_panel, 0)):
+        for widget, stretch in (
+            (self.side_panel, 0),
+            (self.view, 1),
+            (self.search_panel, 0),
+            (self.data_panel, 0),
+        ):
             self.splitter.addWidget(widget)
             self.splitter.setStretchFactor(self.splitter.count() - 1, stretch)
         self.side_panel.hide()
         self.search_panel.hide()
+        self.data_panel.hide()
+        self.search_panel.installEventFilter(self)
         self._side_panel_sized = False
+        self._width_before: int | None = None  # of the side panel, while «Ordenar» widens it
 
         # Offers to recognise the text when the document turns out to be scanned.
         self.ocr_banner = OcrBanner()
@@ -121,7 +137,39 @@ class DocumentPage(QWidget):
             self._side_panel_sized = True
             sizes = self.splitter.sizes()
             extra = sizes[0] - SIDE_PANEL_WIDTH
-            self.splitter.setSizes([SIDE_PANEL_WIDTH, sizes[1] + extra, sizes[2]])
+            self.splitter.setSizes([SIDE_PANEL_WIDTH, sizes[1] + extra, *sizes[2:]])
+
+    def widen_side_panel(self, wanted: int) -> None:
+        """Room to see many miniatures at once, as «Ordenar» needs: up to
+        ``wanted``, leaving the document at least a third of the width."""
+        sizes = self.splitter.sizes()
+        room = sizes[0] + sizes[1]
+        width = min(wanted, room * 2 // 3)
+        if width <= sizes[0]:
+            return
+        if self._width_before is None:
+            self._width_before = sizes[0]
+        self.splitter.setSizes([width, room - width, *sizes[2:]])
+
+    def narrow_side_panel(self) -> None:
+        """As it was before ``widen_side_panel``."""
+        before, self._width_before = self._width_before, None
+        if before is None or self.side_panel.isHidden():
+            return
+        sizes = self.splitter.sizes()
+        self.splitter.setSizes([before, sizes[1] + sizes[0] - before, *sizes[2:]])
+
+    def eventFilter(self, watched, event) -> bool:  # noqa: N802 (Qt naming)
+        if watched is self.search_panel and event.type() == QEvent.Type.Show:
+            self.data_panel.hide()  # both mark what they find on the pages
+        return super().eventFilter(watched, event)
+
+    def show_data_panel(self) -> None:
+        """«Buscar y tapar datos», in the place of the search."""
+        self.search_panel.forget()
+        self.search_panel.hide()
+        self.data_panel.show()
+        self.data_panel.start()
 
     @property
     def asleep(self) -> bool:

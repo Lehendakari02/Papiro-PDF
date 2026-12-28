@@ -30,11 +30,12 @@ import difflib
 import re
 import unicodedata
 from bisect import bisect_left
+from collections import Counter
 from dataclasses import dataclass, field, replace
 from functools import cached_property
 from statistics import median
 
-from app.core import page_flow, pdf_content, text_edit
+from app.core import page_flow, page_level, pdf_content, scan_read, text_edit
 from app.core.commands import CommandError, register_reader
 from app.core.font_heights import real_heights
 from app.core.page_orders import MAX_JOURNAL_COPY, DeletePages, copy_of_pages, put_back_pages
@@ -63,11 +64,127 @@ _NUMBERED = re.compile(r"^\(?([0-9]{1,3}|[A-Za-z]|[ivxlcdm]{1,6})([.)º:ª]|\.[0
 _HYPHENS = "-\u00ad\u2010"
 TOKENS = re.compile(r"\n|[^\S\n]+|\S+")
 
+# What can start a line of a list here, and how far its text goes from it.
+BULLET, DASH, FIRST_NUMBER = "•", "–", "1."
+HANG = 1.6  # sizes of the letter
+INDENT = 18.0  # points: one step to the right or to the left
+_COUNTED = re.compile(r"^(\(?)([0-9]{1,3}|[A-Za-z]|[ivxlcdm]{1,7}|[IVXLCDM]{1,7})([.)º:ª]+)$")
+_ROMAN = (
+    (100, "c"),
+    (90, "xc"),
+    (50, "l"),
+    (40, "xl"),
+    (10, "x"),
+    (9, "ix"),
+    (5, "v"),
+    (4, "iv"),
+    (1, "i"),
+)
+
 SMALLEST_WIDTH = 30.0  # points: a paragraph is never made narrower than this
+# A letter raised or lowered (m², H₂O): how big it is and how far from the line,
+# in sizes of the letter it was.
+RAISED, LOWERED, LEVEL = "super", "sub", "level"
+SMALL_LETTER = 0.62
+HEIGHTS = {RAISED: 0.34, LOWERED: -0.14}
+# Room added between letters, in sizes of the letter. Not more: from there on
+# every reader would take each letter for a word.
+MOST_APART = 0.12
+
 FOOT = 0.92  # what starts lower than this (of the page) is its foot: it stays
 PAGE_EDGE = 20.0  # points kept free at the bottom of the page
 BIG_GAP = 1.6  # a blank gap wider than this (in letters) takes the change
 MANY_DRAWINGS = 20000
+
+
+# ---- numbers of a list ----
+
+
+def _roman(number: int) -> str:
+    out = ""
+    for value, letters in _ROMAN:
+        while number >= value:
+            out += letters
+            number -= value
+    return out
+
+
+def counted(marker: str) -> list[tuple[tuple, int]]:
+    """The ways to read a number that starts a line of a list: (its kind, how
+    much it is). «i)» may be a letter or a Roman number; «•» is none."""
+    found = _COUNTED.match(marker)
+    if not found:
+        return []
+    before, said, after = found.groups()
+    if said.isdigit():
+        return [((before, "1", after), int(said))]
+    small = said.lower()
+    case = "a" if said == small else "A"
+    ways = []
+    if len(said) == 1:
+        ways.append(((before, case, after), ord(small) - ord("a") + 1))
+    for number in range(1, 200):
+        if _roman(number) == small:
+            way = ((before, "i" if case == "a" else "I", after), number)
+            # («i)» alone is where Roman numbers start; «c)» goes after «b)».)
+            ways.insert(0 if small == "i" or len(said) > 1 else len(ways), way)
+            break
+    return ways
+
+
+def number_text(kind: tuple, number: int) -> str:
+    """The ``number``-th marker of a kind of list: «3.», «c)», «(iv)»…"""
+    before, what, after = kind
+    if what in "aA" and number > 26:
+        what = "1"
+    said = str(number)
+    if what in "aA":
+        said = chr(ord(what) + number - 1)
+    elif what in "iI":
+        said = _roman(number) if what == "i" else _roman(number).upper()
+    return f"{before}{said}{after}"
+
+
+def _goes_after(before: str, after: str) -> tuple | None:
+    """The kind of list in which ``after`` comes right after ``before``."""
+    for kind, number in counted(before):
+        for other, following in counted(after):
+            if kind == other and following == number + 1:
+                return kind
+    return None
+
+
+def next_marker(marker: str, steps: int = 1) -> str:
+    """What starts the line ``steps`` after the one of ``marker``."""
+    ways = counted(marker)
+    return number_text(ways[0][0], max(1, ways[0][1] + steps)) if ways else marker
+
+
+def number_for(paragraph: PageParagraph, others: list[PageParagraph]) -> str:
+    """The number a paragraph would get: the one after the list right above
+    it, or the first."""
+    others = [one for one in others if one.turned == paragraph.turned]
+    above = [
+        one
+        for one in others
+        if one.marker
+        and one.baseline < paragraph.baseline - 1
+        and counted(one.marker)
+        and abs(one.marker_left - (paragraph.marker_left if paragraph.marker else paragraph.left))
+        <= 1.5 * paragraph.size
+    ]
+    if not above:
+        return FIRST_NUMBER
+    last = max(above, key=lambda one: one.baseline)
+    between = [
+        one
+        for one in others
+        if last.baseline < one.baseline < paragraph.baseline
+        and one.left <= last.marker_left + 1
+        and one.left + one.width > last.marker_left
+    ]
+    far = paragraph.baseline - last.box[3] > 4 * paragraph.size
+    return FIRST_NUMBER if between or far else next_marker(last.marker)
 
 
 # ---- reading the paragraphs ------------------------------------------------
@@ -97,9 +214,34 @@ class PageParagraph:
     # letters of the screen are made as wide.
     probe: tuple[str, float] = ("", 0.0)
     underlined: tuple[tuple[int, int], ...] = ()  # its underlined parts, in ``text``
+    struck: tuple[tuple[int, int], ...] = ()  # the ones crossed out
+    raised: tuple[tuple[int, int, str], ...] = ()  # (start, end, RAISED or LOWERED)
+    apart: float = 0.0  # room added between its letters, in sizes
+    marker: str = ""  # the bullet or number of a list it has before it
+    marker_left: float = 0.0  # and where that is
+    # In a scanned page, its place on the straightened picture: the change is
+    # worked out there (``app.core.scan_edit``).
+    scan: tuple = ()
+    # Words that need the page turned to be level (``app.core.page_level``):
+    # how much, how they look on the screen (turned to the right) and, if they
+    # are not level there, their box on the page put level, as the measures
+    # above are.
+    level: int = 0
+    turned: int = 0
+    lies: tuple = ()
 
 
-LOOKS = ("bold", "italic", "color", "scale", "font", "underline")
+LOOKS = (
+    "bold",
+    "italic",
+    "color",
+    "scale",
+    "font",
+    "underline",
+    "strike",
+    "raised",
+    "apart",
+)
 
 
 @dataclass(frozen=True)
@@ -115,6 +257,9 @@ class Format:
     scale: float | None = None
     font: str | None = None
     underline: bool | None = None
+    strike: bool | None = None  # crossed out
+    raised: str | None = None  # RAISED, LOWERED or LEVEL
+    apart: float | None = None  # room between its letters, in sizes (0: the usual)
 
     @property
     def empty(self) -> bool:
@@ -123,12 +268,14 @@ class Format:
     def to_list(self) -> list:
         color = list(self.color) if self.color is not None else None
         look = [self.bold, self.italic, color, self.scale, self.font, self.underline]
+        look += [self.strike, self.raised, self.apart]
         return [self.start, self.end, *look]
 
     @classmethod
     def from_list(cls, data) -> Format:
-        # (The journals written before 1.4 have neither font nor underline.)
-        start, end, bold, italic, color, scale, font, underline = [*data, None, None][:8]
+        # (The journals written before 1.4 have only the first ones.)
+        whole = [*data, *[None] * 5][:11]
+        start, end, bold, italic, color, scale, font, underline, strike, raised, apart = whole
         return cls(
             int(start),
             int(end),
@@ -138,6 +285,9 @@ class Format:
             None if scale is None else float(scale),
             None if font is None else str(font),
             None if underline is None else bool(underline),
+            None if strike is None else bool(strike),
+            raised if raised in (RAISED, LOWERED, LEVEL) else None,
+            None if apart is None else float(apart),
         )
 
 
@@ -275,18 +425,32 @@ class _Rule:
 class _Page:
     """What a page says and draws, gathered for editing it."""
 
-    def __init__(self, page) -> None:
+    starts: list[float] = []  # where the lines seen so far start, in order
+
+    def __init__(self, page, turn: int = 0, trace: tuple | None = None) -> None:
+        """``turn``: read the words that are level when the page is turned
+        so. ``trace``: its letters, if they were read before."""
         self.page = page
-        self.spans, self.glyphs = text_edit._read_trace(page)
+        self.width, self.height = page.cropbox.width, page.cropbox.height
+        self.spans, self.glyphs = trace or text_edit._read_trace(page)
+        seen = None
+        if turn:
+            seen = page_level.seen_turned(turn, (self.width, self.height))
+            self.spans, self.glyphs = _turned_trace(self.spans, self.glyphs, turn, seen)
+            if turn in (90, 270):
+                self.width, self.height = self.height, self.width
         self.scanned = any(
             self.spans[g.span].kind == INVISIBLE and not g.space for g in self.glyphs if g.letter
         )
-        self.across, self.upright, self.frames, self.thin = _rules(page)
-        letters = self._letters()
-        self.lines = [
-            line for row in self._rows(letters) for line in self._pieces(row) if line.letters
-        ]
+        self.across, self.upright, self.frames, self.thin = _rules(page, seen)
+        rows = self._rows(self._letters())
+        self.lines = [line for row in rows for line in self._pieces(row) if line.letters]
+        # Cells side by side without a line between them, closer than usual:
+        # the other rows of the table say where each column starts.
+        self.starts = sorted(line.left for line in self.lines)
+        self.lines = [line for row in rows for line in self._pieces(row) if line.letters]
         self.lines.sort(key=lambda line: (line.y, line.left))
+        self._hanging()
         self.paragraphs = self._gather()
 
     # -- letters
@@ -376,15 +540,10 @@ class _Page:
                 away = abs(other[0] - row[0])
                 if other is row or row[1] >= 0.85 * other[1] or away > 0.6 * other[1]:
                     continue
-                stay = []
+                stay: list[_Letter] = []
+                joined = _touching(row[2], other[2], away)
                 for letter in row[2]:
-                    beside = any(
-                        letter.height < 0.85 * one.height
-                        and away <= 0.6 * one.height
-                        and -0.15 * one.height <= letter.x - one.end <= 1.2 * one.height
-                        for one in other[2]
-                    )
-                    (other[2] if beside else stay).append(letter)
+                    (other[2] if id(letter) in joined else stay).append(letter)
                 row[2] = stay
         whole = [row for row in rows if row[2]]
         return [sorted(row[2], key=lambda one: one.x) for row in whole]
@@ -413,10 +572,14 @@ class _Page:
         if not even and len(gaps) >= 4:
             limit = min(limit, max(3.2 * median(gaps), 0.9 * height))
         pieces, piece = [], [row[0]]
+        wide = max(1.6 * (median(gaps) if len(gaps) >= 3 else 0.28 * height), 0.45 * height)
         for before, after in zip(row, row[1:], strict=False):
             gap = after.x - max(one.end for one in piece[-3:])
-            if gap > limit or (
-                gap > -0.2 * height and self._wall(before.end, after.x, after.y, height)
+            column = gap > wide and self._starting_at(after.x) >= 3
+            if (
+                column
+                or gap > limit
+                or (gap > -0.2 * height and self._wall(before.end, after.x, after.y, height))
             ):
                 pieces.append(piece)
                 piece = []
@@ -438,6 +601,35 @@ class _Page:
                 joined.pop()
             joined.append(line)
         return joined
+
+    def _hanging(self) -> None:
+        """The numbers of a justified list, as far from their text as any word
+        from the next: the line below starts where that text does."""
+        for at, line in enumerate(self.lines):
+            if line.marker:
+                continue
+            words = _words_of(line.letters[:12])
+            if len(words) < 2 or not _is_marker("".join(one.text for one in words[0]), far=True):
+                continue
+            start = words[1][0].x
+            if start - line.left < 0.8 * line.size:
+                continue
+            for below in self.lines[at + 1 : at + 8]:
+                down = below.y - line.y
+                if down > 2.2 * line.size:
+                    break
+                if (
+                    down > 0.8 * line.size
+                    and abs(below.left - start) < 0.08 * line.size
+                    and abs(below.size - line.size) < 0.1 * line.size
+                ):
+                    whole = line.letters
+                    fresh = _Line(whole[len(words[0]) :], line.y, line.size, words[0])
+                    self.lines[at] = fresh  # (a line remembers where it started)
+                    break
+
+    def _starting_at(self, x: float) -> int:
+        return bisect_left(self.starts, x + 0.6) - bisect_left(self.starts, x - 0.6)
 
     def _line(self, letters: list[_Letter]) -> _Line:
         sizes = [letter.height for letter in letters]
@@ -483,11 +675,13 @@ class _Page:
             at += 1
         return False
 
-    def _edges(self) -> dict[int, float]:
-        """For each line, how far right the ones that start as it does go."""
+    def _edges(self) -> tuple[dict[int, float], dict[int, bool]]:
+        """For each line, how far right the ones that start as it does go,
+        and whether there is something beside it."""
         starts = sorted(range(len(self.lines)), key=lambda at: self.lines[at].left)
         lefts = [self.lines[at].left for at in starts]
-        found = {}
+        found: dict[int, float] = {}
+        besides: dict[int, bool] = {}
         for number, line in enumerate(self.lines):
             low = bisect_left(lefts, line.left - 2)
             high = bisect_left(lefts, line.left + 2)
@@ -508,7 +702,44 @@ class _Page:
                 beside = min(beside, rule.x0 + 0.3 * line.size)
             # Another column, or the side of its cell, is where its own ends.
             found[number] = max(line.right, min(max(alike), beside - 0.5 * line.size))
-        return found
+            besides[number] = beside < 1e9
+        return found, besides
+
+    def _full(self, edges: dict[int, float], besides: dict[int, bool]) -> dict[int, float]:
+        """How far right a line goes when no other word fits in it."""
+        # A narrow column with others beside it ends where its lines do: the
+        # blank between columns is not room for one more word.
+        full = dict(edges)
+        run: list[int] = []
+        for at in [*sorted(range(len(self.lines)), key=self._place), None]:
+            line = self.lines[at] if at is not None else None
+            last = self.lines[run[-1]] if run else None
+            if last is not None and not (
+                line is not None
+                and abs(line.left - last.left) <= 2
+                and 0.7 * last.size <= line.y - last.y <= 1.8 * last.size
+                and abs(line.size - last.size) <= 0.12 * last.size
+            ):
+                self._narrow(run, besides, full)
+                run = []
+            if at is not None:
+                run.append(at)
+        return full
+
+    def _place(self, at: int) -> tuple[int, float]:
+        line = self.lines[at]
+        return round(line.left / 3), line.y
+
+    def _narrow(self, run: list[int], besides: dict[int, bool], full: dict[int, float]) -> None:
+        """The lines of a run end where the longest does, if two of them do."""
+        lines = [self.lines[at] for at in run]
+        if len(lines) < 4 or not any(besides[at] for at in run):
+            return
+        size = lines[0].size
+        rights = sorted((line.right for line in lines), reverse=True)
+        if rights[0] - lines[0].left >= 12 * size and rights[2] >= rights[0] - 2.5 * size:
+            for at in run:
+                full[at] = min(full[at], rights[0])
 
     def _walls_right(self, line: _Line):
         middle = line.y - 0.3 * line.size
@@ -529,9 +760,11 @@ class _Page:
             at += 1
 
     def _gather(self) -> list[_Paragraph]:
-        edges = self._edges()
+        edges, besides = self._edges()
+        full = self._full(edges, besides)
         done: list[_Paragraph] = []
         limits: list[float] = []
+        fulls: list[float] = []
         open_: list[int] = []
         for number, line in enumerate(self.lines):
             open_ = [
@@ -539,16 +772,18 @@ class _Page:
             ]
             chosen = None
             for at in reversed(open_):
-                if self._goes_on(done[at], line, max(limits[at], edges[number])):
+                if self._goes_on(done[at], line, max(fulls[at], full[number])):
                     chosen = at
                     break
             if chosen is None:
                 done.append(_Paragraph([line]))
                 limits.append(edges[number])
+                fulls.append(full[number])
                 open_.append(len(done) - 1)
             else:
                 done[chosen].lines.append(line)
                 limits[chosen] = max(limits[chosen], edges[number])
+                fulls[chosen] = max(fulls[chosen], full[number])
         for paragraph, limit in zip(done, limits, strict=True):
             self._finish(paragraph, limit)
         steps = [(one.size, one.step) for one in done if len(one.lines) > 1]
@@ -581,7 +816,11 @@ class _Page:
         if (
             self._all_bold(last) != self._all_bold(line)
             and all(self._all_bold(one) == self._all_bold(last) for one in paragraph.lines)
-            and (self._all_bold(last) or len(paragraph.lines) > 1)
+            and (
+                self._all_bold(last)
+                or len(paragraph.lines) > 1
+                or last.letters[-1].text in ".:;!?…"
+            )
         ):
             return False  # a title and its text
         first_word = _words_of(line.letters)[0]
@@ -632,7 +871,7 @@ class _Page:
     @cached_property
     def _wide(self) -> float:
         """What reaches this far has the look of a full line of the page."""
-        return self.page.cropbox.width - 1.35 * self._margin()
+        return self.width - 1.35 * self._margin()
 
     @cached_property
     def _flush_right(self) -> set[int]:
@@ -681,7 +920,7 @@ class _Page:
         )
         if same_start:
             return False
-        if self._edge - line.right <= 2 and line.left > 0.4 * self.page.cropbox.width:
+        if self._edge - line.right <= 2 and line.left > 0.4 * self.width:
             return True
         ragged = sum(abs(one.left - line.left) > 2 for one in alike)
         return ragged >= 2 and line.right - line.left < 12 * size
@@ -707,7 +946,7 @@ class _Page:
     def _finish(self, paragraph: _Paragraph, limit: float) -> None:
         """Its words, how it is aligned and how wide it can be."""
         lines = paragraph.lines
-        width = self.page.cropbox.width
+        width = self.width
         size = paragraph.size
         if all(self._at_the_right(line) for line in lines):
             paragraph.align = RIGHT
@@ -761,7 +1000,10 @@ class _Page:
         right = max(one.right for one in self.lines)
         middle = (left + right) / 2 if right - left > 0.5 * width else width / 2
         far = line.left > max(0.15 * width, left + 0.08 * width)
-        return far and min(abs(line.middle - width / 2), abs(line.middle - middle)) <= 2.5
+        off = min(abs(line.middle - width / 2), abs(line.middle - middle))
+        # A title almost as wide as the page: nothing else starts where it does.
+        alone = all(one is line or abs(one.left - line.left) > 1.5 for one in self.lines)
+        return (far and off <= 2.5) or (alone and len(self.lines) > 3 and off <= 1.0)
 
     def _stretched(self, line: _Line) -> bool:
         words = _words_of(line.letters)
@@ -769,12 +1011,19 @@ class _Page:
             after[0].x - max(one.end for one in before)
             for before, after in zip(words, words[1:], strict=False)
         ]
-        return bool(gaps) and not 0.2 * line.size <= median(gaps) <= 0.3 * line.size
+        # Letters written apart leave their own room at both sides of a space.
+        inside = [
+            after.x - before.end
+            for word in words
+            for before, after in zip(word, word[1:], strict=False)
+        ]
+        apart = min(max(median(inside), 0.0), 0.3 * line.size) if len(inside) >= 6 else 0.0
+        return bool(gaps) and not (0.2 * line.size <= median(gaps) - 2 * apart <= 0.3 * line.size)
 
     def _margin(self) -> float:
         """The left margin of the page (the right one is taken to be the same)."""
         lefts = [line.left for line in self.lines]
-        width = self.page.cropbox.width
+        width = self.width
         return min(max(min(lefts, default=36.0), 18.0), 0.2 * width)
 
     def _keep_clear(self, paragraph: _Paragraph) -> None:
@@ -825,6 +1074,34 @@ class _Page:
             paragraph.start = min(start, paragraph.left)
 
 
+def _touching(small: list[_Letter], big: list[_Letter], away: float) -> set[int]:
+    """Which of the ``small`` letters, on a baseline ``away`` from the one of
+    the ``big`` ones, are raised or lowered beside them: the ones that touch a
+    big one and the ones that follow those."""
+    found: set[int] = set()
+    small = sorted(small, key=lambda one: one.x)
+    for way in (1, -1):
+        before = None
+        for letter in small[::way]:
+            beside = any(
+                letter.height < 0.85 * one.height
+                and away <= 0.6 * one.height
+                and (
+                    -0.15 * one.height <= letter.x - one.end <= 1.2 * one.height
+                    if way > 0
+                    else -0.15 * one.height <= one.x - letter.end <= 0.35 * one.height
+                )
+                for one in big
+            )
+            if not beside and before is not None:
+                gap = letter.x - before.end if way > 0 else before.x - letter.end
+                beside = gap <= 0.6 * letter.height
+            before = letter if beside else None
+            if beside:
+                found.add(id(letter))
+    return found
+
+
 def _accented(letter: _Letter, glyph, room: float) -> str:
     """The letter with the accent that ``glyph`` draws over it, which takes
     (almost) no ``room`` of its own. "" if it is not that."""
@@ -862,6 +1139,29 @@ def _words_of(letters: list[_Letter]) -> list[list[_Letter]]:
     return words
 
 
+def _turned_trace(spans: list, glyphs: list, turn: int, seen: tuple) -> tuple[list, list]:
+    """The letters of a page as they are when it is turned."""
+    a, b, c, d, e, f = seen
+    out = []
+    tall: dict[int, list[float]] = {}
+    for glyph in glyphs:
+        box = page_level.through(seen, glyph.box)
+        tall.setdefault(glyph.span, []).append(box[3] - box[1])
+        x, y = glyph.x * a + glyph.y * c + e, glyph.x * b + glyph.y * d + f
+        out.append(replace(glyph, x=x, y=y, box=box))
+    turned = []
+    for at, span in enumerate(spans):
+        height = span.height
+        if turn in (90, 270) and at in tall:
+            height = float(median(tall[at]))
+        turned.append(replace(span, turn=_less(span.turn, turn), height=height))
+    return turned, out
+
+
+def _less(turn: int | None, done: int) -> int | None:
+    return None if turn is None else (turn - done) % 360
+
+
 def _own_drawings(page) -> list[dict]:
     """The page's own drawings: a mark or a note over it is not one of them."""
     drawings = page.get_cdrawings()
@@ -879,9 +1179,10 @@ def _own_drawings(page) -> list[dict]:
     return found
 
 
-def _rules(page):
+def _rules(page, seen: tuple | None = None):
     """The straight lines drawn on the page: across and upright, the boxes
-    drawn, and every thin drawing (what may be an underline)."""
+    drawn, and every thin drawing (what may be an underline). ``seen``: the
+    turn that puts the page level."""
     across: list[_Rule] = []
     upright: list[_Rule] = []
     frames: list[_Rule] = []
@@ -894,6 +1195,8 @@ def _rules(page):
         drawings = []
 
     def add(x0, y0, x1, y1) -> None:
+        if seen is not None:
+            x0, y0, x1, y1 = page_level.through(seen, (x0, y0, x1, y1))
         x0, x1 = min(x0, x1), max(x0, x1)
         y0, y1 = min(y0, y1), max(y0, y1)
         if y1 - y0 <= 2.5 and x1 - x0 > 3:
@@ -915,9 +1218,14 @@ def _rules(page):
                     add(x0, y1, x1, y1)
                     add(x0, y0, x0, y1)
                     add(x1, y0, x1, y1)
+                    if seen is not None:
+                        x0, y0, x1, y1 = page_level.through(seen, (x0, y0, x1, y1))
                     frames.append(_Rule(x0, y0, x1, y1))
         if len(items) == 1 and items[0][0] in ("l", "re"):
             box = drawing["rect"]
+            if seen is not None:
+                box = page_level.through(seen, box)
+                drawing = {**drawing, "rect": box}
             if box[3] - box[1] <= 3 and box[2] - box[0] > 1:
                 thin.append(drawing)
     across.sort(key=lambda rule: rule.y0)
@@ -987,27 +1295,69 @@ def _lines_drawn(read, paragraph, still=frozenset()) -> list[dict]:
     return found
 
 
-def _underlined(read, paragraph) -> tuple[tuple[int, int], ...]:
-    """The stretches of its text with a line under them."""
-    under: set[int] = set()
-    for line in _lines_drawn(read, paragraph):
-        if line["under"]:
-            under |= line["letters"]
-    if not under:
-        return ()
-    found: list[list[int]] = []
+def _stretches(paragraph, kind_of) -> tuple[tuple, ...]:
+    """The stretches of its text whose letters are of a kind: (start, end,
+    kind). ``kind_of`` says the one of each letter (None: none)."""
+    found: list[list] = []
     at = 0
     for word in paragraph.words:
         for letter in word.letters:
             end = at + len(letter.text)
-            if id(letter) in under:
-                if found and found[-1][1] >= at - 1:
+            kind = kind_of(letter)
+            if kind is not None:
+                if found and found[-1][1] >= at - 1 and found[-1][2] == kind:
                     found[-1][1] = end
                 else:
-                    found.append([at, end])
+                    found.append([at, end, kind])
             at = end
         at += 1
     return tuple(tuple(one) for one in found)
+
+
+def _ruled(read, paragraph) -> tuple[tuple, tuple]:
+    """The stretches of its text with a line under them, and with one through."""
+    under: set[int] = set()
+    through: set[int] = set()
+    for line in _lines_drawn(read, paragraph):
+        (under if line["under"] else through).update(line["letters"])
+    return tuple(
+        tuple(
+            one[:2]
+            for one in _stretches(paragraph, lambda x, w=which: True if id(x) in w else None)
+        )
+        if which
+        else ()
+        for which in (under, through)
+    )
+
+
+def _raised(paragraph) -> tuple[tuple[int, int, str], ...]:
+    """The stretches of its text written small above or under the line."""
+    base = {id(letter): line.y for line in paragraph.lines for letter in line.letters}
+    return _stretches(
+        paragraph, lambda letter: _height_of(letter, base.get(id(letter)), paragraph.size)
+    )
+
+
+def _height_of(letter: _Letter, base: float | None, size: float) -> str | None:
+    if base is None or letter.height >= 0.85 * size:
+        return None
+    up = base - letter.y
+    return RAISED if up > 0.12 * size else LOWERED if up < -0.04 * size else None
+
+
+def _apart_now(paragraph) -> float:
+    """The room its letters have between them besides their own, in sizes: 0
+    unless it is seen that they were written apart (or close) on purpose."""
+    gaps = [
+        (after.x - before.end) / before.height
+        for word in paragraph.words
+        if word.cut is None
+        for before, after in zip(word.letters, word.letters[1:], strict=False)
+        if abs(before.y - after.y) < 0.1
+    ]
+    usual = median(gaps) if len(gaps) >= 4 else 0.0
+    return usual if abs(usual) >= 0.012 else 0.0
 
 
 def _looks(read, paragraph, bold: bool, italic: bool, color: tuple) -> tuple:
@@ -1030,16 +1380,84 @@ def _looks(read, paragraph, bold: bool, italic: bool, color: tuple) -> tuple:
     return tuple(tuple(one) for one in found)
 
 
-def page_paragraphs(doc, number: int) -> tuple[list[PageParagraph], str]:
+def page_paragraphs(
+    doc, number: int, recognise: bool | None = False
+) -> tuple[list[PageParagraph], str]:
     """The paragraphs of a page that can be edited, and why there are none
-    ("" if there are; SCANNED or NOT_LEVEL if that is the reason)."""
-    import pymupdf
-
+    ("" if there are; SCANNED or NOT_LEVEL if that is the reason, or
+    ``scan_read.UNREAD`` if it is a picture whose text has to be recognised:
+    that takes some seconds, and is done with ``recognise``; None: only if
+    the text it has is not what the picture says)."""
     if not 0 <= number < doc.page_count:
         return [], NOT_THERE
+    found, why = _paragraphs_of(doc, number)
+    if scan_read.is_scan(doc[number]):
+        read = _scanned_paragraphs(doc, number, recognise)
+        if isinstance(read, str):  # (what was put on it can be edited all the same)
+            return found, read
+        return read + found, "" if read or found else SCANNED
+    return found, why
+
+
+def _scanned_paragraphs(doc, number: int, recognise: bool | None) -> list[PageParagraph] | str:
+    """The paragraphs of a scanned page, where the picture has them, or why
+    it has none."""
+    import pymupdf
+
+    scan = scan_read.read_scan(doc, number, recognise)
+    if isinstance(scan, str):
+        return scan
+    with scan.sheet() as sheet:
+        found, _why = _paragraphs_of(sheet, 0)
+    there = pymupdf.Matrix(*scan.matrix)
+    out = []
+    for one in found:
+        start = pymupdf.Point(one.left, one.baseline) * there
+        mark = pymupdf.Point(one.marker_left, one.baseline) * there
+        out.append(
+            replace(
+                one,
+                page=number,
+                box=tuple(pymupdf.Rect(one.box) * there),
+                left=start.x,
+                baseline=start.y,
+                marker_left=mark.x,
+                scan=one.box,
+            )
+        )
+    return out
+
+
+def _paragraphs_of(doc, number: int) -> tuple[list[PageParagraph], str]:
     page = doc[number]
-    read = _Page(page)
-    turn = page.rotation_matrix
+    trace = text_edit._read_trace(page)
+    spans, glyphs = trace
+    # The ones that are level on the screen, first.
+    ways = Counter(
+        spans[glyph.span].turn
+        for glyph in glyphs
+        if glyph.letter.strip() and spans[glyph.span].kind != INVISIBLE
+    )
+    slanted = ways.pop(None, 0)
+    found: list[PageParagraph] = []
+    for turn in sorted(ways, key=lambda one: (one - page.rotation) % 360):
+        found += _written_so(page, number, turn, trace)
+    if found:
+        return found, ""
+    scanned = any(span.kind == INVISIBLE for span in spans) or page.get_images()
+    if scanned:
+        return [], SCANNED
+    return [], NOT_LEVEL if slanted else NOT_THERE
+
+
+def _written_so(page, number: int, turn: int, trace: tuple) -> list[PageParagraph]:
+    """The paragraphs whose words are level when the page is turned so."""
+    import pymupdf
+
+    read = _Page(page, turn, trace)
+    turned = (page.rotation - turn) % 360
+    size = (page.cropbox.width, page.cropbox.height)
+    seen = page_level.from_level(turn, size, page.rotation)
     found = []
     for paragraph in read.paragraphs:
         lines = paragraph.lines
@@ -1054,7 +1472,7 @@ def page_paragraphs(doc, number: int) -> tuple[list[PageParagraph], str]:
         found.append(
             PageParagraph(
                 number,
-                tuple((box * turn).normalize()),
+                page_level.through(seen, box) if turned else tuple(box),
                 paragraph.text,
                 round(paragraph.size, 2),
                 _color(span),
@@ -1072,18 +1490,17 @@ def page_paragraphs(doc, number: int) -> tuple[list[PageParagraph], str]:
                     "".join(letter.text for letter in lines[0].letters),
                     sum(max(0.0, letter.end - letter.x) for letter in lines[0].letters),
                 ),
-                _underlined(read, paragraph),
+                *_ruled(read, paragraph),
+                _raised(paragraph),
+                round(_apart_now(paragraph), 3),
+                "".join(letter.text for letter in lines[0].marker),
+                lines[0].marker[0].x if lines[0].marker else 0.0,
+                level=turn,
+                turned=turned,
+                lies=tuple(box) if turned else (),
             )
         )
-    if found and not page.rotation:
-        return found, ""
-    if page.rotation and any(glyph.letter.strip() for glyph in read.glyphs):
-        return [], NOT_LEVEL
-    if read.scanned or page.get_images():
-        return [], SCANNED
-    if any(glyph.letter.strip() for glyph in read.glyphs):
-        return [], NOT_LEVEL
-    return [], NOT_THERE
+    return found
 
 
 # ---- writing it again ----------------------------------------------------------
@@ -1101,6 +1518,7 @@ class _Piece:
     source: _Letter | None = None  # the letter of the page it was
     text: str = ""
     underline: bool | None = None  # None: as it was
+    strike: bool | None = None
 
 
 @dataclass
@@ -1109,6 +1527,8 @@ class _NewWord:
     word: _Word | None = None  # the word of the page it is, untouched
     scale: float = 1.0  # how many times bigger it was made
     blank: float = 0.0  # how wide its font has the space, if it was given another
+    wider: float = 0.0  # room added between its letters: the spaces beside get it too
+    broken: bool = False  # it goes on in the next line: it is wider than one
 
     @property
     def width(self) -> float:
@@ -1121,6 +1541,7 @@ class _NewLine:
     y: float
     same: int | None = None  # the line of the page it repeats
     shifted: bool = False  # not at the height the lines of the page have
+    starts: bool = False  # it is the first one, or a line was broken before it
 
     def tallest(self, size: float) -> float:
         return max((piece.style[5] for piece, _x in self.items if piece.style), default=size)
@@ -1136,6 +1557,8 @@ class _Fonts:
         self.look = ""
         self.plain = None  # the span of most of the paragraph
         self.others: dict = {}  # a letter of the page in each look asked for
+        self.size = 0.0  # of most letters of the paragraph
+        self.apart = 0.0  # room its letters have between them, in sizes
 
     def dress(self, letter: _Letter) -> None:
         riders = "".join(glyph.letter for glyph in letter.riders)
@@ -1155,7 +1578,7 @@ class _Fonts:
         base = 0.0
         for glyph, style in written:
             pieces.append(_Piece(glyph, style, x, x + glyph.width, base, None, glyph.letter))
-            x += glyph.width
+            x += glyph.width + self.apart * style[5]
         return pieces
 
     def restyled(self, piece: _Piece, look: Format, span) -> list[_Piece]:
@@ -1163,6 +1586,14 @@ class _Fonts:
         joined in one («fi») come out apart if they get another font."""
         font_key, kind, space, color, stroke, height, size = piece.style
         scale = look.scale or 1.0
+        up = piece.up * scale
+        if look.raised is not None:
+            if height < 0.85 * self.size and abs(piece.up) > 0.04 * self.size:  # it was one
+                scale *= self.size / height
+            up = 0.0
+            if look.raised in HEIGHTS:
+                up = HEIGHTS[look.raised] * height * scale
+                scale *= SMALL_LETTER
         glyph = piece.glyph
         width = piece.end - piece.dx
         now = self._look_of(span)
@@ -1200,16 +1631,20 @@ class _Fonts:
             if look.font is not None:  # nor is it like the one it was
                 flags &= ~(MONO | text_edit.SERIF)
             flags |= (BOLD if wanted[1] else 0) | (ITALIC if wanted[2] else 0)
-            written, _look, borrowed = text_edit._new_letters(
-                text,
-                like if like is not None and like.style else None,
-                replace(span, font_name=name, flags=flags, size=size),
-                self.fonts,
-                0.0,
-            )
-            # (Which font it is is not told: another look was asked for.)
-            self.borrowed.update(borrowed)
-            letters = [(one, style[0], one.width) for one, style in written]
+            try:
+                written, _look, borrowed = text_edit._new_letters(
+                    text,
+                    like if like is not None and like.style else None,
+                    replace(span, font_name=name, flags=flags, size=size),
+                    self.fonts,
+                    0.0,
+                )
+            except CommandError:
+                pass  # a sign of its own that no other font has: it stays as it is
+            else:
+                # (Which font it is is not told: another look was asked for.)
+                self.borrowed.update(borrowed)
+                letters = [(one, style[0], one.width) for one, style in written]
         if look.color is not None:
             space, color = 3, look.color
             stroke = stroke if kind == text_edit.STROKE else 0.0
@@ -1222,9 +1657,10 @@ class _Fonts:
                     style=(key, kind, space, color, stroke, height * scale, size * scale),
                     dx=at,
                     end=at + wide * scale,
-                    up=piece.up * scale,
+                    up=up,
                     text=one.letter if len(letters) > 1 else piece.text,
                     underline=look.underline,
+                    strike=look.strike,
                 )
             )
             at += wide * scale
@@ -1323,7 +1759,7 @@ def _changed_word(fonts: _Fonts, word: _Word, new: str, lines: list[_Line]) -> _
             piece.dx += at
             piece.end += at
         pieces.extend(more)
-        at = max((piece.end for piece in more), default=at)
+        at = max((piece.end + fonts.apart * piece.style[5] for piece in more), default=at)
 
     def keep(some: list[_Letter]) -> None:
         if not some:
@@ -1410,6 +1846,7 @@ def _with_looks(fonts: _Fonts, words: list, text: str, formats: tuple) -> list:
         pieces: list[_Piece] = []
         at = place = token.start()
         was = now = shift = 0.0  # where the letter before ended, before and after
+        wider = 0.0  # what its last letter leaves besides
         for piece in word.pieces:
             if piece.text:
                 place = at
@@ -1417,6 +1854,7 @@ def _with_looks(fonts: _Fonts, words: list, text: str, formats: tuple) -> list:
             twin = not piece.text  # the same letter drawn again, to look bolder
             new = [piece]
             here = [look for look in looks if look.start <= place < look.end]
+            extra = 0.0
             if here:
                 look = _together(here)
                 if twin and look.bold is False:
@@ -1424,9 +1862,13 @@ def _with_looks(fonts: _Fonts, words: list, text: str, formats: tuple) -> list:
                 source = piece.source.glyph.span if piece.source else piece.glyph.span
                 span = fonts.read.spans[source] if source >= 0 else fonts.plain
                 new = fonts.restyled(piece, look, span)
+                if look.apart is not None and new:
+                    apart = max(-MOST_APART, min(MOST_APART, look.apart))
+                    extra = (apart - fonts.apart) * new[-1].style[5]
             if not twin:
                 shift = now - was
-                was, now = piece.end, new[-1].end + shift
+                was, now = piece.end, new[-1].end + shift + extra
+                wider = extra
             pieces += [replace(one, dx=one.dx + shift, end=one.end + shift) for one in new]
         whole = [
             one.scale
@@ -1441,6 +1883,7 @@ def _with_looks(fonts: _Fonts, words: list, text: str, formats: tuple) -> list:
                 pieces,
                 scale=whole[-1] if whole else 1.0,
                 blank=fonts.blank_of(pieces[0]) if in_font and pieces else 0.0,
+                wider=wider,
             )
         )
     return out
@@ -1474,9 +1917,12 @@ class _Shape:
 
     def between(self, one: _NewWord, other: _NewWord) -> float:
         """Between these two: as wide as their font has it if both got another."""
+        more = 0.0
+        if one.wider and other.wider:
+            more = one.wider + other.wider
         if one.blank and other.blank:
-            return min(one.blank, other.blank)
-        return self.space * min(one.scale, other.scale)
+            return min(one.blank, other.blank) + more
+        return max(self.space * min(one.scale, other.scale) + more, 0.05)
 
 
 def _space_of(fonts: _Fonts, paragraph: _Paragraph) -> float:
@@ -1502,9 +1948,31 @@ def _space_of(fonts: _Fonts, paragraph: _Paragraph) -> float:
     return 0.25 * size
 
 
-def _wrapped(words: list, paragraph: _Paragraph, shape: _Shape, reshape: bool) -> list[_NewLine]:
+def _broken(words: list, room: float) -> list:
+    """A word wider than the line (in a narrow cell) goes on in the next one,
+    instead of over what is beside it."""
+    out: list = []
+    for word in words:
+        if word == "\n" or word.width <= room:
+            out.append(word)
+            continue
+        part: list[_Piece] = []
+        start = 0.0
+        for piece in word.pieces:
+            if part and piece.text and piece.end - start > room:
+                out.append(replace(word, pieces=part, word=None, broken=True))
+                part, start = [], piece.dx
+            part.append(replace(piece, dx=piece.dx - start, end=piece.end - start))
+        out.append(replace(word, pieces=part, word=None))
+    return out
+
+
+def _wrapped(
+    words: list, paragraph: _Paragraph, shape: _Shape, reshape: bool, listed: bool = False
+) -> list[_NewLine]:
     """The words in lines. A line that would say the same as one of the page
-    is that line, untouched."""
+    is that line, untouched. ``listed``: each line broken on purpose starts
+    another point of a list."""
     lines = paragraph.lines
     old = paragraph.words
     order = {id(word): number for number, word in enumerate(old)}
@@ -1565,9 +2033,11 @@ def _wrapped(words: list, paragraph: _Paragraph, shape: _Shape, reshape: bool) -
                 return None
         return line, last - line + 1, at + count
 
+    starts_here = True
     while at < len(words):
         if words[at] == "\n":
             at += 1
+            starts_here = True
             if at < len(words) and words[at] == "\n":  # an empty line
                 out.append(_NewLine([], height(len(out))))
             continue
@@ -1575,14 +2045,15 @@ def _wrapped(words: list, paragraph: _Paragraph, shape: _Shape, reshape: bool) -
         if again is not None:
             first, count, at = again
             for number in range(first, first + count):
-                out.append(_NewLine([], height(len(out)), number))
+                out.append(_NewLine([], height(len(out)), number, starts=starts_here))
+                starts_here = False
             continue
-        left = shape.first if not out else shape.body
+        left = shape.first if not out or (listed and starts_here) else shape.body
         room = shape.right - left
         chosen = [words[at]]
         wide = words[at].width
         at += 1
-        while at < len(words) and words[at] != "\n":
+        while at < len(words) and words[at] != "\n" and not chosen[-1].broken:
             more = shape.between(chosen[-1], words[at]) + words[at].width
             if wide + more > room + 0.3:
                 break
@@ -1603,7 +2074,8 @@ def _wrapped(words: list, paragraph: _Paragraph, shape: _Shape, reshape: bool) -
             items += [(piece, x + piece.dx) for piece in word.pieces]
             if following is not None:
                 x += word.width + shape.between(word, following) + spare
-        out.append(_NewLine(items, height(len(out))))
+        out.append(_NewLine(items, height(len(out)), starts=starts_here))
+        starts_here = False
     return out
 
 
@@ -1640,8 +2112,11 @@ class EditParagraph:
     is) or, with no text, take it away. ``flow``: what lies under it makes
     room or comes up. ``align`` ("" as it is) puts its lines against another
     side, and ``leading`` (0: as they are) says how far apart they go, in sizes
-    of its letter. ``copy`` keeps the page as it was; ``look`` says which
-    font had to be borrowed."""
+    of its letter. ``mark`` puts before it a bullet or a number («•», «1.»),
+    or takes away the one it has (""; None leaves it), and ``indent`` moves it
+    to the right (or to the left) that many points, its right side where it is.
+    ``copy`` keeps the page as it was; ``look`` says which font had to be
+    borrowed."""
 
     page: int
     box: Box
@@ -1656,13 +2131,23 @@ class EditParagraph:
     formats: tuple[Format, ...] = ()  # other looks for parts of ``text``
     align: str = ""
     leading: float = 0.0
+    mark: str | None = None
+    indent: float = 0.0
+    scan: tuple = ()  # its place on the straightened picture of a scanned page
+    level: int = 0  # the turn that puts its words level (``page_level``); ``box`` and
+    # the way it moves are the ones of the page turned so
 
     text_change = True  # the letters of this page are different afterwards
 
     @property
+    def same_look(self) -> bool:
+        """Nothing changes but, maybe, its text, its place and its width."""
+        given = self.formats or self.align or self.leading or self.indent
+        return not given and self.mark is None
+
+    @property
     def only_moves(self) -> bool:
-        same = self.text == self.old and not (self.formats or self.align or self.leading)
-        return same and bool(self.dx or self.dy)
+        return self.text == self.old and self.same_look and bool(self.dx or self.dy)
 
     def pages(self) -> list[int]:
         return [self.page]
@@ -1670,22 +2155,58 @@ class EditParagraph:
     def prepared(self, doc) -> EditParagraph:
         if not 0 <= self.page < doc.page_count:
             raise CommandError(f"{NOT_THERE}: there is no page {self.page + 1}")
-        look = _Change(doc, self).look  # it fails here, before touching anything
+        # (Without a change on a scan: its look is in the picture.) Otherwise
+        # it fails here, before touching anything.
+        look = ""
+        if not self.scan:
+            with contextlib.closing(self.steps(doc)) as steps:
+                look = next(steps)
         return replace(self, copy=copy_of_pages(doc, [self.page]), look=look)
 
     def apply(self, doc) -> list[int]:
         if not 0 <= self.page < doc.page_count:
             raise CommandError(f"{NOT_THERE}: there is no page {self.page + 1}")
-        change = _Change(doc, self)
+        begun = False
         try:
-            change.carry_out()
+            if self.scan:
+                begun = True
+                self._on_the_scan(doc)
+            else:
+                for _look in self.steps(doc):
+                    begun = True
         except CommandError:
-            self._put_back(doc)
+            if begun:
+                self._put_back(doc)
             raise
         except Exception as error:  # PyMuPDF raises several unrelated error types
-            self._put_back(doc)
+            if begun:
+                self._put_back(doc)
             raise CommandError(f"text_edit: cannot change the paragraph: {error}") from error
         return [self.page]
+
+    def steps(self, doc):
+        """Do it in two steps: once it is worked out (how its letters look is
+        given then, and nothing is touched yet), going on writes it."""
+        with page_level.levelled(doc, self.page, self.level) as lent:
+            change = _Change(doc, self)
+            yield change.look
+            change.carry_out()
+            lent.redraw |= change.redrawn
+
+    def _on_the_scan(self, doc) -> None:
+        import pymupdf
+
+        from app.core import scan_edit
+
+        scan = scan_read.read_scan(doc, self.page)
+        if isinstance(scan, str):
+            raise CommandError(f"{scan}: its text could not be read")
+        # The way it was dragged, as the straightened picture sees it.
+        back = ~pymupdf.Matrix(*scan.matrix)
+        dx = self.dx * back.a + self.dy * back.c
+        dy = self.dx * back.b + self.dy * back.d
+        order = replace(self, page=0, box=self.scan, dx=dx, dy=dy, copy=None, scan=())
+        scan_edit.edit(doc, self.page, order)
 
     def _put_back(self, doc) -> None:
         if self.copy is not None and self.copy.kept:
@@ -1714,6 +2235,10 @@ class EditParagraph:
             "formats": [one.to_list() for one in self.formats],
             "align": self.align,
             "leading": self.leading,
+            "mark": self.mark,
+            "indent": self.indent,
+            "scan": list(self.scan),
+            "level": self.level,
         }
 
     @classmethod
@@ -1733,6 +2258,10 @@ class EditParagraph:
             tuple(Format.from_list(one) for one in data.get("formats") or ()),
             str(data.get("align") or ""),
             float(data.get("leading") or 0),
+            None if data.get("mark") is None else str(data["mark"]),
+            float(data.get("indent") or 0),
+            tuple(float(value) for value in data.get("scan") or ()),
+            int(data.get("level") or 0),
         )
 
 
@@ -1769,6 +2298,8 @@ def edit_paragraph(
     formats: tuple[Format, ...] = (),
     align: str = "",
     leading: float = 0.0,
+    mark: str | None = None,
+    indent: float = 0.0,
 ) -> EditParagraph | None:
     """The order that leaves ``paragraph`` saying ``text``, there and that
     wide. None if nothing changes."""
@@ -1780,21 +2311,31 @@ def edit_paragraph(
         align = ""
     if leading and len(paragraph.text) and abs(leading * paragraph.size - paragraph.step) < 0.05:
         leading = 0.0
-    same = text == paragraph.text and not (formats or align or leading)
+    if mark == paragraph.marker:
+        mark = None
+    if (align or paragraph.align) in (CENTRED, RIGHT):
+        indent = 0.0
+    same = text == paragraph.text and mark is None
+    same = same and not (formats or align or leading or indent)
     if same and not moved and not reshaped:
         return None
+    dx, dy = page_level.way(paragraph.turned, float(dx), float(dy))
     return EditParagraph(
         paragraph.page,
-        paragraph.box,
+        paragraph.lies or paragraph.box,
         paragraph.text,
         text,
-        float(dx) if moved else 0.0,
-        float(dy) if moved else 0.0,
+        dx if moved else 0.0,
+        dy if moved else 0.0,
         max(float(width), SMALLEST_WIDTH) if reshaped else 0.0,
         bool(flow),
         formats=formats,
         align=align,
         leading=min(max(float(leading), CLOSEST), FARTHEST) if leading else 0.0,
+        mark=mark,
+        indent=float(indent),
+        scan=tuple(paragraph.scan),
+        level=paragraph.level,
     )
 
 
@@ -1803,6 +2344,7 @@ class _Change:
 
     def __init__(self, doc, order: EditParagraph) -> None:
         self.doc, self.order = doc, order
+        self.redrawn: set[int] = set()  # marks that changed
         self.number = order.page
         page = doc[order.page]
         if page.rotation:
@@ -1810,12 +2352,17 @@ class _Change:
         self.read = read = _Page(page)
         self.paragraph = paragraph = self._find()
         self.fonts = _Fonts(doc, read)
+        self.fonts.size = paragraph.size
+        self.fonts.apart = _apart_now(paragraph)
         self.moved = bool(order.dx or order.dy)
         self.letters = paragraph.everything()
         self.deleted = not order.text
-        self.untouched = order.text == order.old and not (
-            order.width or order.formats or order.align or order.leading
-        )
+        self.untouched = order.text == order.old and not order.width and order.same_look
+        had = paragraph.lines[0].marker
+        self.had_mark = "".join(letter.text for letter in had)
+        # Every line broken on purpose is another point of the list.
+        self.listed = not self.deleted and bool(self.had_mark if order.mark is None else order.mark)
+        self.remarked = order.mark is not None or bool(order.indent)
         if self.deleted:
             self.lines: list[_NewLine] = []
         else:
@@ -1830,6 +2377,7 @@ class _Change:
         self.things: list = []
         self.stretched: list = []  # rules and boxes made longer, and how much
         self._make_room()
+        self.counted = self._count_again()
 
     def _find(self) -> _Paragraph:
         order = self.order
@@ -1872,12 +2420,33 @@ class _Change:
             align = order.align
             if align in (CENTRED, RIGHT):
                 first = body = min(first, body)  # neither of them is indented
+        marker = paragraph.lines[0].marker
+        self.mark_left = marker[0].x if marker else min(first, body)
+        if order.mark is not None:
+            if align in (CENTRED, RIGHT):
+                align = LEFT
+                first = body = self.mark_left = paragraph.left
+            if not order.mark:  # its text goes where the bullet was
+                first = body = self.mark_left
+            elif not marker:
+                items = 1 + order.text.count("\n")
+                widest = max(self._mark_width(next_marker(order.mark, n)) for n in {0, items - 1})
+                hang = max(HANG * paragraph.size, widest + 0.5 * paragraph.size)
+                first = body = self.mark_left + hang
+        if order.indent:
+            by = order.indent
+            by = max(by, 4.0 - min(self.mark_left, first, body))
+            by = min(by, right - max(first, body) - SMALLEST_WIDTH)
+            first, body, self.mark_left = first + by, body + by, self.mark_left + by
         shape = _Shape(first, body, right, _space_of(self.fonts, paragraph), align)
         words = _new_words(self.fonts, paragraph, order.text)
         if order.formats:
             self.fonts.plain = self.read.spans[self.letters[0].glyph.span]
             words = _with_looks(self.fonts, words, order.text, order.formats)
-        lines = _wrapped(words, paragraph, shape, bool(order.width or order.align))
+        words = _broken(words, right - max(first, body) + 0.45 * paragraph.size)
+        reshaped = bool(order.width or order.align or order.indent)
+        reshaped = reshaped or order.mark is not None
+        lines = _wrapped(words, paragraph, shape, reshaped, self.listed)
         step = order.leading * paragraph.size if order.leading else paragraph.step
         if order.leading:
             _apart(lines, paragraph, step)
@@ -1891,6 +2460,64 @@ class _Change:
         ):
             raise CommandError(f"{NO_ROOM}: a word is wider than the page")
         return lines
+
+    # -- bullets and numbers
+
+    def _mark_width(self, text: str) -> float:
+        model = self.paragraph.lines[0].letters[0]
+        return max((piece.end for piece in self.fonts.new(text, model)), default=0.0)
+
+    def _marks(self) -> list[tuple[str, float]]:
+        """What starts each point of the list, and at what height: only what
+        has to be written."""
+        if not self.listed:
+            return []
+        first = self.order.mark if self.order.mark is not None else self.had_mark
+        heights = [line.y for line in self.lines if line.starts]
+        marks = [(next_marker(first, at), y) for at, y in enumerate(heights)]
+        return marks if self.remarked else marks[1:]
+
+    def _count_again(self) -> list[tuple[_Line, str]]:
+        """The numbers of the rest of the list, if they are others now: the
+        lines and what each one starts with afterwards."""
+        order, mine = self.order, self.paragraph
+        if self.moved or not (self.had_mark or order.mark):
+            return []
+        now = "" if self.deleted else self.had_mark if order.mark is None else order.mark
+        points = sum(line.starts for line in self.lines) if now else 0
+        left = mine.lines[0].marker[0].x if self.had_mark else self.mark_left
+        after: list[_Line] = []
+        said = self.had_mark
+        kind = None
+        for paragraph in sorted(self.read.paragraphs, key=lambda one: one.lines[0].y):
+            line = paragraph.lines[0]
+            if line.y <= mine.lines[-1].y + 0.5 or paragraph is mine:
+                continue
+            start = line.marker[0].x if line.marker else line.left
+            if start > left + 3 or paragraph.right < left:
+                continue  # what is inside a point, or in another column
+            if abs(start - left) > 3 or not line.marker:
+                break
+            text = "".join(letter.text for letter in line.marker)
+            if said:
+                follows = _goes_after(said, text)
+            else:  # it was no part of the list: the next one says what it says
+                follows = next((way for way, _n in counted(text) if text == now), None)
+            if follows is None or (kind is not None and follows != kind):
+                break
+            kind, said = follows, text
+            after.append(line)
+        if kind is None:
+            return []
+        number = dict(counted(now)).get(kind)
+        if number is None:  # it is not in the list any more: the rest starts there
+            number, points = dict(counted(self.had_mark))[kind], 0
+        found = []
+        for at, line in enumerate(after):
+            text = number_text(kind, number + points + at)
+            if text != "".join(letter.text for letter in line.marker):
+                found.append((line, text))
+        return found
 
     # -- the room
 
@@ -2206,6 +2833,7 @@ class _Change:
             for number, line in enumerate(self.paragraph.lines)
             for letter in self._leaving(number, line)
         ]
+        removed += [letter for line, _text in self.counted for letter in line.marker]
         glyphs = [glyph for letter in removed for glyph in letter.all()]
         gone = {id(glyph) for glyph in glyphs}
         # The spaces between them go too.
@@ -2238,9 +2866,10 @@ class _Change:
         return page_flow.background(things, text_edit._pdf_point(page, first.x, first.y))
 
     def _leaving(self, number: int, line: _Line) -> list[_Letter]:
+        gone = self.deleted or self.moved or self.remarked
         if number in self.still:
-            return []
-        marker = line.marker if self.deleted or self.moved else []
+            return line.marker if gone else []
+        marker = line.marker if gone else []
         return [*marker, *line.letters]
 
     def _spaces(self, removed: list[_Letter]) -> list:
@@ -2422,6 +3051,34 @@ class _Change:
                 (other.left for other in order[low:high] if other.left > run.left + 0.5),
                 default=1e9,
             )
+        # And no further than its own letters go: the last ones of a column
+        # do not reach the next one, where the lines are at other heights.
+        starts: dict[tuple[int, int], list[int]] = {}
+        glyphs = self.read.glyphs
+        for at, glyph in enumerate(glyphs):
+            if not glyph.rider:
+                starts.setdefault((round(glyph.x), round(glyph.y)), []).append(at)
+        firsts, past = [], -1
+        for run in runs:
+            near = [
+                at
+                for dx in (0, -1, 1)
+                for dy in (0, -1, 1)
+                for at in starts.get((round(run.left) + dx, round(run.y) + dy), ())
+                if at > past
+                and abs(glyphs[at].x - run.left) <= 0.3
+                and abs(glyphs[at].y - run.y) <= 0.3
+            ]
+            if near:
+                past = min(near)
+                firsts.append((past, run))
+        for (first, run), (after, _next) in zip(
+            firsts, [*firsts[1:], (len(glyphs), None)], strict=True
+        ):
+            own = glyphs[first:after]
+            if len(own) <= 2000:
+                end = max(g.box[2] for g in own if abs(g.y - run.y) <= 1.0)
+                run.right = min(run.right, end)
         return runs
 
     def _matched(self, flow: list) -> tuple[list, dict[int, float]]:
@@ -2481,9 +3138,11 @@ class _Change:
         order = self.order
         rows: dict[float, list] = {}
         self.placed: dict[int, tuple[float, float, float]] = {}
-        self.bare: set[int] = set()  # letters that lose the line under them
-        self.ruled: list[tuple] = []  # and the ones that get one: (y, from, to, style)
-        had = {key for line in self.drawn_lines if line["under"] for key in line["letters"]}
+        # Letters that lose the line under them (True) or through them (False),
+        # and the ones that get one: (under, y, from, to, style).
+        self.bare: set[tuple[bool, int]] = set()
+        self.ruled: list[tuple] = []
+        had = {(line["under"], key) for line in self.drawn_lines for key in line["letters"]}
 
         def put(piece: _Piece, x: float, y: float) -> None:
             x, y = x + order.dx, y + order.dy
@@ -2491,10 +3150,11 @@ class _Change:
             end = x + piece.end - piece.dx
             if piece.source is not None:
                 self.placed[id(piece.source)] = (x, y, end)
-            if piece.underline is False and piece.source is not None:
-                self.bare.add(id(piece.source))
-            elif piece.underline and piece.text and id(piece.source) not in had:
-                self.ruled.append((y, x, end, piece.style))
+            for under, wanted in ((True, piece.underline), (False, piece.strike)):
+                if wanted is False and piece.source is not None:
+                    self.bare.add((under, id(piece.source)))
+                elif wanted and piece.text and (under, id(piece.source)) not in had:
+                    self.ruled.append((under, y, x, end, piece.style))
 
         for number, line in enumerate(self.lines):
             if line.same is None:
@@ -2505,12 +3165,34 @@ class _Change:
                 for letter in source.letters:
                     for piece in self.fonts.again(letter, 0.0, source.y):
                         put(piece, piece.dx, line.y)
-        if self.moved:
+        for text, y in self._marks():
+            for piece in self._mark_pieces(text):
+                put(piece, self.mark_left + piece.dx, y)
+        order = replace(order, dx=0.0, dy=0.0)  # (what follows does not go with it)
+        for line, text in self.counted:
+            down = self.lifted.get(id(line.marker[0].glyph), 0.0)
+            pieces = self.fonts.new(text, line.marker[0])
+            wide = max(piece.end for piece in pieces)
+            had = line.marker[-1].end - line.marker[0].x
+            x = line.marker[0].x - max(0.0, wide - had)
+            for piece in pieces:
+                put(piece, x + piece.dx, line.y + down)
+        order = self.order
+        if self.moved and not self.remarked:
             for line in self.paragraph.lines:
                 for letter in line.marker:
                     for piece in self.fonts.again(letter, 0.0, line.y):
                         put(piece, piece.dx, line.y)
         return sorted(rows.items())
+
+    def _mark_pieces(self, text: str) -> list[_Piece]:
+        """A bullet or a number written as the ones it goes with."""
+        line = self.paragraph.lines[0]
+        if line.marker and text == self.had_mark:
+            start = line.marker[0].x
+            return [p for one in line.marker for p in self.fonts.again(one, start, line.y)]
+        model = line.marker[0] if line.marker and counted(self.had_mark) else line.letters[0]
+        return self.fonts.new(text, model)
 
     def _underline_content(self, page, underlines: list[dict]) -> bytes:
         out = []
@@ -2520,7 +3202,7 @@ class _Change:
             places = sorted(
                 (self.placed[key][1], self.placed[key][0], self.placed[key][2])
                 for key in line["letters"]
-                if key in self.placed and not (line["under"] and key in self.bare)
+                if key in self.placed and (line["under"], key) not in self.bare
             )
             runs: list[list[float]] = []
             for y, x0, x1 in places:
@@ -2536,16 +3218,18 @@ class _Change:
                 box = " ".join(pdf_content.number(value) for value in numbers)
                 out.append(f"q {color} {paint} {box} re f Q\n")
         rows: list[list] = []
-        for y, x0, x1, style in sorted(self.ruled, key=lambda one: one[:3]):
+        for under, y, x0, x1, style in sorted(self.ruled, key=lambda one: one[:4]):
             last = rows[-1] if rows else None
-            if last and abs(last[0] - y) < 0.01 and x0 - last[2] < style[5] and last[3] == style[3]:
-                last[2] = max(last[2], x1)
-                last[5] = max(last[5], style[5])
+            goes_on = last and last[0] == under and abs(last[1] - y) < 0.01
+            if goes_on and x0 - last[3] < style[5] and last[4] == style[3]:
+                last[3] = max(last[3], x1)
+                last[6] = max(last[6], style[5])
             else:
-                rows.append([y, x0, x1, style[3], style[2], style[5]])
-        for y, x0, x1, tone, space, size in rows:
+                rows.append([under, y, x0, x1, style[3], style[2], style[5]])
+        for under, y, x0, x1, tone, space, size in rows:
             thick = max(0.4, 0.05 * size)
-            px, py = text_edit._pdf_point(page, x0, y + 0.12 * size + thick / 2)
+            middle = y + (0.12 if under else -0.28) * size
+            px, py = text_edit._pdf_point(page, x0, middle + thick / 2)
             box = " ".join(pdf_content.number(value) for value in (px, py, x1 - x0, thick))
             out.append(f"q {text_edit._color(space, tone, False)} {box} re f Q\n")
         return "".join(out).encode()
@@ -2656,6 +3340,7 @@ class _Change:
         ]
         self.doc.xref_set_key(xref, "QuadPoints", "[" + " ".join(points) + "]")
         annot.update()
+        self.redrawn.add(xref)
 
     def _link_to_words(self, page, xref: int, box: Box) -> None:
         """A link goes where the words it lay on are now."""
@@ -2694,6 +3379,10 @@ class _Change:
         """Every letter that was to stay is there, and the ones that move
         have moved exactly as much as they had to."""
         _spans, after = text_edit._read_trace(page)
+        unknown = [sum(g.letter == "\ufffd" for g in some) for some in (self.read.glyphs, after)]
+        if unknown[1] > unknown[0] + self.order.text.count("\ufffd"):
+            # (A font that lacks it leaves a hole where the letter was.)
+            raise CommandError(f"{text_edit.NO_LETTER}: a letter was not written")
         places: dict[tuple, list] = {}
         for glyph in after:
             if glyph.letter.strip():
@@ -2755,33 +3444,13 @@ def _row_content(page, y: float, row: list, names: dict) -> bytes:
     return text_edit._content(page, plan, names)
 
 
-_POINTS = ("QuadPoints", "Vertices", "L", "CL", "InkList")
-
-
 def _move_annotation(doc, xref: int, right: float, up: float) -> None:
     """Move an annotation (a link, a mark, a note, a field) by so many points."""
-
-    def moved(text: str) -> str:
-        numbers = re.split(r"([\[\]\s]+)", text)
-        at = 0
-        out = []
-        for part in numbers:
-            try:
-                value = float(part)
-            except ValueError:
-                out.append(part)
-                continue
-            out.append(pdf_content.number(value + (right if at % 2 == 0 else up)))
-            at += 1
-        return "".join(out)
-
-    for key in ("Rect", *_POINTS):
-        kind, value = doc.xref_get_key(xref, key)
-        if kind == "xref":
-            value = doc.xref_object(int(value.split()[0]), compressed=True)
-            kind = "array"
-        if kind == "array" and "R" not in value:
-            doc.xref_set_key(xref, key, moved(value))
+    for key in ("Rect", *page_level.POINTS):
+        value = page_level.points_of(doc, xref, key)
+        if value is not None:
+            moved = page_level.changed_points(value, lambda x, y: (x + right, y + up))
+            doc.xref_set_key(xref, key, moved)
 
 
 register_reader("edit_paragraph", EditParagraph.from_dict)

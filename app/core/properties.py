@@ -24,6 +24,9 @@ INFO_KEYS = ("title", "author", "subject", "keywords")
 
 # Paper sizes people know by name, in points (width × height, upright).
 PAPER = {
+    "A0": (2384, 3370),
+    "A1": (1684, 2384),
+    "A2": (1191, 1684),
     "A3": (842, 1191),
     "A4": (595, 842),
     "A5": (420, 595),
@@ -74,15 +77,23 @@ def pdf_date(text: str | None) -> str:
     return shown
 
 
-def paper_name(width: float, height: float) -> str:
-    """«A4 vertical, 210 × 297 mm», «Carta horizontal, 279 × 216 mm», «150 × 100 mm»."""
-    millimetres = f"{round(width * 25.4 / 72)} × {round(height * 25.4 / 72)} mm"
+def known_paper(width: float, height: float) -> str:
+    """The name of a paper size, whichever way it lies, or "" if it has none."""
     short, long = sorted((width, height))
     for name, (paper_short, paper_long) in PAPER.items():
         if abs(short - paper_short) <= PAPER_SLACK and abs(long - paper_long) <= PAPER_SLACK:
-            way = "vertical" if height >= width else "horizontal"
-            return f"{name} {way}, {millimetres}"
-    return millimetres
+            return name
+    return ""
+
+
+def paper_name(width: float, height: float) -> str:
+    """«A4 vertical, 210 × 297 mm», «Carta horizontal, 279 × 216 mm», «150 × 100 mm»."""
+    millimetres = f"{round(width * 25.4 / 72)} × {round(height * 25.4 / 72)} mm"
+    name = known_paper(width, height)
+    if not name:
+        return millimetres
+    way = "vertical" if height >= width else "horizontal"
+    return f"{name} {way}, {millimetres}"
 
 
 def _font_name(name: str) -> str:

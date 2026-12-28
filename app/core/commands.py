@@ -21,8 +21,9 @@ from app.core.selection import selection_rects
 
 HIGHLIGHT = "highlight"
 UNDERLINE = "underline"
+SQUIGGLY = "squiggly"  # a wavy underline
 STRIKEOUT = "strikeout"
-MARKUP_KINDS = (HIGHLIGHT, UNDERLINE, STRIKEOUT)
+MARKUP_KINDS = (HIGHLIGHT, UNDERLINE, SQUIGGLY, STRIKEOUT)
 
 Color = tuple[float, float, float]  # red, green, blue, each from 0 to 1
 
@@ -30,6 +31,7 @@ Color = tuple[float, float, float]  # red, green, blue, each from 0 to 1
 DEFAULT_COLORS: dict[str, Color] = {
     HIGHLIGHT: (1.0, 0.92, 0.23),  # marker yellow
     UNDERLINE: (0.85, 0.15, 0.15),  # pen red
+    SQUIGGLY: (0.85, 0.15, 0.15),
     STRIKEOUT: (0.85, 0.15, 0.15),
 }
 
@@ -90,14 +92,29 @@ def find_annotation(page, name: str):
     return None
 
 
+def write_comment(doc, xref: int, comment: str) -> None:
+    """The words of a mark or a drawing, where every reader looks for them."""
+    if comment:
+        import pymupdf
+
+        doc.xref_set_key(xref, "Contents", pymupdf.get_pdf_str(comment))
+
+
+def comment_of(annotation) -> str:
+    """What is written on an annotation ("" if nothing is)."""
+    said = str(annotation.info.get("content") or "")
+    return said.replace("\r\n", "\n").replace("\r", "\n").strip()
+
+
 @dataclass(frozen=True)
 class AddMarkup:
-    """Highlight, underline or strike out text. One order may span several pages."""
+    """Highlight, underline (straight or wavy) or strike out text, on one page or several."""
 
     kind: str
     marks: tuple[Mark, ...]
     color: Color
     opacity: float = 1.0
+    comment: str = ""  # what its owner writes about it: it is read over the mark
 
     def pages(self) -> list[int]:
         return sorted({mark.page for mark in self.marks})
@@ -125,6 +142,7 @@ class AddMarkup:
                 add = {
                     HIGHLIGHT: page.add_highlight_annot,
                     UNDERLINE: page.add_underline_annot,
+                    SQUIGGLY: page.add_squiggly_annot,
                     STRIKEOUT: page.add_strikeout_annot,
                 }[self.kind]
                 annotation = add(quads=quads)
@@ -134,6 +152,7 @@ class AddMarkup:
                 if self.kind == HIGHLIGHT:
                     _square_ends(doc, annotation.xref, mark)
                 doc.xref_set_key(annotation.xref, "NM", f"({mark.name})")
+                write_comment(doc, annotation.xref, self.comment)
                 done.append(mark)
         except CommandError:
             raise
@@ -175,7 +194,7 @@ class AddMarkup:
                 }
                 for mark in self.marks
             ],
-        }
+        } | ({"comment": self.comment} if self.comment else {})
 
     @classmethod
     def from_dict(cls, data: dict) -> "AddMarkup":
@@ -189,7 +208,13 @@ class AddMarkup:
             for mark in data["marks"]
         )
         color = tuple(float(v) for v in data["color"])
-        return cls(str(data["kind"]), marks, color, float(data.get("opacity", 1.0)))
+        return cls(
+            str(data["kind"]),
+            marks,
+            color,
+            float(data.get("opacity", 1.0)),
+            str(data.get("comment", "")),
+        )
 
 
 class Command(Protocol):
@@ -272,11 +297,14 @@ def command_from_dict(data: dict) -> Command:
     import app.core.foreign  # noqa: F401
     import app.core.form_design  # noqa: F401
     import app.core.forms  # noqa: F401
+    import app.core.layers  # noqa: F401
     import app.core.margins  # noqa: F401
+    import app.core.measures  # noqa: F401
     import app.core.notes  # noqa: F401
     import app.core.page_images  # noqa: F401
     import app.core.page_marks  # noqa: F401
     import app.core.page_orders  # noqa: F401
+    import app.core.page_shapes  # noqa: F401
     import app.core.page_size  # noqa: F401
     import app.core.paragraphs  # noqa: F401
     import app.core.pictures  # noqa: F401

@@ -17,8 +17,9 @@ jobs:
   windows:
     name: Pruebas en Windows
     runs-on: windows-latest
-    # The whole suite takes about 14 minutes on the Windows runner (24/11/2026).
-    timeout-minutes: 30
+    # The whole suite takes between 19 and 30 minutes on the Windows runner, by
+    # how fast the machine GitHub gives is (27/12/2026).
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
@@ -87,7 +88,7 @@ jobs:
           - name: Linux
             os: ubuntu-24.04
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+    timeout-minutes: 50  # slow machines passed 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0

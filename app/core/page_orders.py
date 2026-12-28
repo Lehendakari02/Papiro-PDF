@@ -17,6 +17,7 @@ import base64
 import contextlib
 from dataclasses import dataclass
 
+from app.core import layers, page_numbers
 from app.core.commands import CommandError, register_reader
 
 Size = tuple[float, float]
@@ -148,7 +149,8 @@ class MovePages:
         changed = [place for place, old in enumerate(order) if place != old]
         if changed:
             try:
-                _rearrange(doc, order)
+                with page_numbers.going_with_pages(doc):
+                    _rearrange(doc, order)
             except Exception as error:
                 raise CommandError(f"cannot move the pages: {error}") from error
         return changed
@@ -315,7 +317,8 @@ class DeletePages:
             raise CommandError("a document cannot be left without pages")
         try:
             taken = _field_roots(doc, pages)
-            doc.delete_pages(list(pages))
+            with page_numbers.going_with_pages(doc):
+                doc.delete_pages(list(pages))
             # The engine leaves their fields in the form, belonging to no page:
             # a form that still asks for them. Those of no other page go too.
             _drop_fields(doc, taken - _field_roots(doc, range(doc.page_count)))
@@ -335,7 +338,7 @@ class DeletePages:
         if copy.page_count != len(self.pages_):
             raise CommandError("the copy does not have those pages")
         try:
-            with copy:
+            with copy, page_numbers.going_with_pages(doc, page_numbers.read(copy)):
                 for index, page in enumerate(self.pages_):  # in order: each at its place
                     copy_pages(copy, doc, [index], page)
             self._mend(doc)
@@ -423,6 +426,7 @@ def copy_of_pages(doc, pages) -> DeletePages:
         for page in pages:
             with _keys_packed(doc, page):
                 copy_pages(doc, copy, [page])
+        page_numbers.carry(doc, copy, pages)
         # Not garbage=3: it makes one of two streams that say the same, and
         # the marks of a page are told from its content by their numbers.
         kept = copy.tobytes(garbage=2, deflate=True)
@@ -459,7 +463,7 @@ _PACKED = "LectorPDFKeys"
 
 
 def _own_keys() -> tuple[str, ...]:
-    from app.core import margins, page_marks, sheets, split_pages, text_layer
+    from app.core import margins, page_marks, scan_read, sheets, split_pages, text_layer
 
     return (
         margins.MARGINS_KEY,
@@ -471,7 +475,9 @@ def _own_keys() -> tuple[str, ...]:
         text_layer.LAYER_KEY,
         text_layer.BEFORE_KEY,
         text_layer.ID_KEY,
+        scan_read.RECORD_KEY,
         split_pages.HALF_KEY,
+        "VP",  # the scale of a plan
         "Group",  # how the page mixes its transparent parts
     )
 
@@ -604,20 +610,48 @@ def _unpack_answers(doc, number: int) -> None:
         doc.xref_set_key(note, "Popup", f"{popup} 0 R")
 
 
+def _runs(pages: list[int]) -> list[tuple[int, int]]:
+    """The pages in stretches of one after the other: (first, last)."""
+    found: list[tuple[int, int]] = []
+    for page in pages:
+        if found and page == found[-1][1] + 1:
+            found[-1] = (found[-1][0], page)
+        else:
+            found.append((page, page))
+    return found
+
+
 def copy_pages(source, target, pages=None, at: int = -1) -> None:
-    """Copy pages of ``source`` (from 0, one after the other; None: all) into
+    """Copy pages of ``source`` (from 0, in the order given; None: all) into
     ``target`` at place ``at`` (-1: the end), with everything written on them,
-    also the replies to the notes and their pop-ups."""
+    also the replies to the notes and their pop-ups, and the links from some
+    of them to the others."""
     pages = list(range(source.page_count)) if pages is None else list(pages)
     if not pages:
         return
+    from app.core import carried_links
+    from app.core.measures import viewports_written
+
     first = target.page_count if at < 0 else at
+    scales = [viewports_written(source, source[page]) for page in pages]  # of a plan
+    links_here = all(carried_links.can_carry(source, page) for page in pages)
     with contextlib.ExitStack() as stack:
-        for page in pages:
+        for page in dict.fromkeys(pages):
             stack.enter_context(_answers_packed(source, page))
-        target.insert_pdf(source, from_page=pages[0], to_page=pages[-1], start_at=at)
+        place = first
+        for start, end in _runs(pages):
+            target.insert_pdf(
+                source, from_page=start, to_page=end, start_at=place, links=not links_here
+            )
+            place += end - start + 1
     for place in range(first, first + len(pages)):
         _unpack_answers(target, place)
+        if scales[place - first] != "null":
+            target.xref_set_key(target.page_xref(place), "VP", scales[place - first])
+    pairs = [(page, first + index) for index, page in enumerate(pages)]
+    if links_here:
+        carried_links.carry(source, target, pairs)
+    layers.carry(source, target, pairs)
 
 
 def _outline_keys(doc) -> tuple[dict, ...]:
@@ -680,7 +714,7 @@ def put_back_pages(doc, copy: "DeletePages | None") -> list[int]:
     if kept.page_count != len(copy.pages_):
         raise CommandError("the copy does not have those pages")
     try:
-        with kept:
+        with kept, page_numbers.going_with_pages(doc):
             roots: set[int] = set()
             # Each copy goes after its page, which then becomes what it was.
             for index in reversed(range(len(copy.pages_))):
@@ -745,7 +779,9 @@ class InsertPages:
             with pymupdf.open("pdf", self.kept) as source:
                 if source.page_count != len(self.sizes):
                     raise CommandError("the pages to put are not all there")
-                copy_pages(source, doc, at=self.at)
+                numbers = page_numbers.read(source)
+                with page_numbers.going_with_pages(doc, numbers):
+                    copy_pages(source, doc, at=self.at)
         except CommandError:
             raise
         except Exception as error:
@@ -753,10 +789,15 @@ class InsertPages:
         return list(range(self.at, doc.page_count))
 
     def undo(self, doc) -> list[int]:
+        import pymupdf
+
         last = self.at + len(self.sizes) - 1
         if last >= doc.page_count or len(self.sizes) >= doc.page_count:
             raise CommandError("the pages put are not there")
-        doc.delete_pages(from_page=self.at, to_page=last)
+        with page_numbers.going_with_pages(doc):
+            doc.delete_pages(from_page=self.at, to_page=last)
+        with contextlib.suppress(Exception), pymupdf.open("pdf", self.kept) as source:
+            layers.drop_unused(doc, source)
         return list(range(self.at, doc.page_count))
 
     def to_dict(self) -> dict:
@@ -807,6 +848,7 @@ def insert_pages(at: int, sources) -> InsertPages:
     import pymupdf
 
     result = pymupdf.open()
+    numbers: list[tuple[int, list | None]] = []  # those of the pages of each source
     try:
         for source in sources:
             parts = list(source) if isinstance(source, tuple) else [source]
@@ -816,6 +858,7 @@ def insert_pages(at: int, sources) -> InsertPages:
                     _image_page(result, path)
                 except Exception as error:
                     raise CommandError(f"{path} cannot be read: {error}") from error
+                numbers.append((1, None))
                 continue
             try:
                 doc = pymupdf.open(path, filetype="pdf")
@@ -824,12 +867,15 @@ def insert_pages(at: int, sources) -> InsertPages:
             with doc:
                 if doc.needs_pass and not (password and doc.authenticate(password)):
                     raise SourceNeedsPassword(path)
-                pages = list(range(doc.page_count)) if chosen is None else list(chosen)
-                for page in pages:
-                    if 0 <= page < doc.page_count:
-                        copy_pages(doc, result, [page])
+                pages = range(doc.page_count) if chosen is None else chosen
+                pages = [page for page in pages if 0 <= page < doc.page_count]
+                copy_pages(doc, result, pages)
+                numbers.append((len(pages), page_numbers.of_pages(doc, pages)))
         if result.page_count == 0:
             raise CommandError("no pages to put")
+        if any(labels for _count, labels in numbers):
+            own = [labels or [page_numbers.NONE] * count for count, labels in numbers]
+            page_numbers.write(result, [label for labels in own for label in labels])
         sizes = tuple((page.rect.width, page.rect.height) for page in result)
         kept = result.tobytes(garbage=3, deflate=True)
     finally:
@@ -848,11 +894,11 @@ def kept_pages(doc, pages) -> tuple[bytes, tuple[Size, ...]]:
 
     result = pymupdf.open()
     try:
-        for page in pages:
-            if 0 <= page < doc.page_count:
-                copy_pages(doc, result, [page])
+        pages = [page for page in pages if 0 <= page < doc.page_count]
+        copy_pages(doc, result, pages)
         if result.page_count == 0:
             raise CommandError("no pages to copy")
+        page_numbers.carry(doc, result, pages)
         sizes = tuple((page.rect.width, page.rect.height) for page in result)
         return result.tobytes(garbage=3, deflate=True), sizes
     finally:
@@ -1014,9 +1060,17 @@ class ReplacePages:
         return ReplacePages(self.remove.prepared(doc), self.put)
 
     def apply(self, doc) -> list[int]:
+        before = page_numbers.of_pages(doc, self.remove.pages())
         self.remove.apply(doc)
         try:
             self.put.apply(doc)
+            # Page 7 changed for a new one that says nothing is still page 7.
+            now = page_numbers.read(doc) if before else None
+            if now:
+                for page, label in zip(self.put.pages(), before, strict=False):
+                    if now[page] == page_numbers.NONE:
+                        now[page] = label
+                page_numbers.write(doc, now)
         except CommandError:
             self.remove.undo(doc)  # all or nothing
             raise

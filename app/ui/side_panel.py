@@ -2,9 +2,20 @@
 and the list of what was put on it."""
 
 from enum import Enum
+from pathlib import Path
 
-from PySide6.QtCore import QEvent, QSize, Qt, QTimer, Signal
-from PySide6.QtGui import QColor, QIcon, QImage, QKeySequence, QPainter, QPen, QPixmap
+from PySide6.QtCore import QEvent, QPoint, QRect, QSize, Qt, QTimer, Signal
+from PySide6.QtGui import (
+    QColor,
+    QDrag,
+    QIcon,
+    QImage,
+    QKeySequence,
+    QPainter,
+    QPalette,
+    QPen,
+    QPixmap,
+)
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QButtonGroup,
@@ -24,15 +35,21 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from app.core import outline_orders, page_orders
+from app.core import other_formats, outline_orders, page_orders
 from app.core.outline import OutlineEntry
 from app.core.render_service import RenderedPage
 from app.ui import icons
 from app.ui.annotation_panel import AnnotationPanel
+from app.ui.layer_panel import LayerPanel
+from app.ui.measure_panel import MeasurePanel
+from app.ui.measure_tool import MEASURE_TOOL
 from app.ui.pdf_view import PdfView
 
 THUMBNAIL_WIDTH = 132  # the box every small picture fits in
 THUMBNAIL_HEIGHT = 176
+DRAG_EDGE = 48  # near the edges, the list moves by itself while dragging
+DRAG_SCROLL_MS = 16
+MAX_COLUMNS = 8  # «Ordenar» opens the panel so wide at most
 CELL = QSize(THUMBNAIL_WIDTH + 28, THUMBNAIL_HEIGHT + 36)
 PICTURES_AHEAD = 12  # drawn before they are scrolled into sight
 PICTURES_BEHIND = 6
@@ -44,6 +61,8 @@ class Tab(Enum):
     THUMBNAILS = "miniaturas"
     OUTLINE = "indice"
     ANNOTATIONS = "anotaciones"
+    MEASURES = "medidas"
+    LAYERS = "capas"  # only in documents that have them
 
     @classmethod
     def from_setting(cls, value: object) -> "Tab | None":
@@ -65,6 +84,7 @@ class ThumbnailList(QListWidget):
     duplicate_wanted = Signal(object)  # a copy of those pages after them
     copy_wanted = Signal(object)  # keep a copy of those pages to paste them
     paste_wanted = Signal(int)  # put the pages copied at that place
+    files_dropped = Signal(object, int)  # files of the computer to insert, and where
 
     def __init__(self, view: PdfView, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -79,9 +99,13 @@ class ThumbnailList(QListWidget):
         self.setSelectionMode(QListView.SelectionMode.ExtendedSelection)
         self.setDragEnabled(True)
         self.setAcceptDrops(True)
-        self.setDropIndicatorShown(True)
+        self.setDropIndicatorShown(False)  # ``landing_line`` says it better
         self.setDragDropMode(QListView.DragDropMode.InternalMove)
         self.setDefaultDropAction(Qt.DropAction.MoveAction)
+        # ``setMovement(Static)`` closes the door to whatever is dragged over
+        # the list, and it is the inside of the list who gets it.
+        self.viewport().setAcceptDrops(True)
+        self.setAutoScroll(False)  # done here: ``_scroll_dragging``
         self.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.customContextMenuRequested.connect(self._menu)
         self.setUniformItemSizes(True)
@@ -94,6 +118,11 @@ class ThumbnailList(QListWidget):
         self._picked_after: list[int] = []  # picked again once the list is made again
         self.can_paste = lambda: False  # whether there are pages copied (the window says)
         self._blank: dict[tuple[int, int], QIcon] = {}
+        self._landing: int | None = None  # where what is being dragged would go
+        self._dragged_at = QPoint()
+        self._scrolling = QTimer(self)
+        self._scrolling.setInterval(DRAG_SCROLL_MS)
+        self._scrolling.timeout.connect(self._scroll_dragging)
         self._pause = QTimer(self)
         self._pause.setSingleShot(True)
         self._pause.setInterval(REQUEST_PAUSE_MS)
@@ -184,21 +213,166 @@ class ThumbnailList(QListWidget):
             if 0 <= page < self.count():
                 self.item(page).setSelected(True)
 
+    def width_for_all(self) -> int:
+        """How wide the panel would have to be to see every page without
+        scrolling, or a good number of them."""
+        rows = max(1, self.viewport().height() // CELL.height())
+        columns = min(MAX_COLUMNS, max(1, -(-self.count() // rows)))
+        return columns * CELL.width() + 40  # the scroll bar and the margins
+
+    def _columns(self) -> int:
+        return max(1, self.viewport().width() // CELL.width())
+
     def drop_place(self, position) -> int:
         """Before which page the pages dropped at that point go (the number
-        of pages: at the end)."""
-        index = self.indexAt(position)
-        if not index.isValid():
-            return self.count()
-        box = self.visualRect(index)
-        return index.row() + (1 if position.x() > box.center().x() else 0)
+        of pages: at the end). In one column, the upper or the lower half of a
+        page decides; in several, its left or its right."""
+        if not self.count():
+            return 0
+        columns = self._columns()
+        first = self.visualItemRect(self.item(0))
+        row = (position.y() - first.top()) // CELL.height()
+        if row < 0:
+            return 0
+        if columns == 1:
+            below = (position.y() - first.top()) % CELL.height() > CELL.height() / 2
+            return min(self.count(), row + below)
+        column = min(columns - 1, max(0, (position.x() - first.left()) // CELL.width()))
+        after = position.x() - first.left() - column * CELL.width() > CELL.width() / 2
+        return min(self.count(), row * columns + column + after)
+
+    def landing_line(self, place: int) -> QRect:
+        """The bar that says where the pages would go."""
+        thick = 4
+        columns = self._columns()
+        before = place == 0 or (place < self.count() and place % columns != 0)
+        # At the end of a row the bar goes after its last page, unless the
+        # pointer is already on the next row.
+        if not before and place < self.count():
+            box = self.visualItemRect(self.item(place))
+            before = columns > 1 and box.top() <= self._dragged_at.y()
+        box = self.visualItemRect(self.item(place if before else place - 1))
+        if columns == 1:
+            y = box.top() if before else box.bottom()
+            return QRect(box.left() + 6, max(0, y - thick // 2), box.width() - 12, thick)
+        x = box.left() if before else box.right()
+        return QRect(max(0, x - thick // 2), box.top() + 4, thick, box.height() - 12)
+
+    @staticmethod
+    def _files(event) -> list[Path]:
+        endings = tuple(other_formats.open_suffixes())
+        return [
+            Path(url.toLocalFile())
+            for url in event.mimeData().urls()
+            if url.isLocalFile() and url.toLocalFile().lower().endswith(endings)
+        ]
+
+    def startDrag(self, _actions) -> None:  # noqa: N802
+        """A small see-through picture, so that where it lands is seen."""
+        pages = self.picked_pages()
+        if not pages:
+            return
+        drag = QDrag(self)
+        drag.setMimeData(self.model().mimeData(self.selectedIndexes()))
+        picture = self._dragged_picture(pages)
+        drag.setPixmap(picture)
+        drag.setHotSpot(QPoint(-10, -10))
+        drag.exec(Qt.DropAction.MoveAction)
+        self._dragging_over(None)
+
+    def _dragged_picture(self, pages: list[int]) -> QPixmap:
+        ratio = self.devicePixelRatioF()
+        size = QSize(THUMBNAIL_WIDTH // 2, THUMBNAIL_HEIGHT // 2)
+        picture = QPixmap(size * ratio)
+        picture.setDevicePixelRatio(ratio)
+        picture.fill(Qt.GlobalColor.transparent)
+        painter = QPainter(picture)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        painter.setOpacity(0.8)
+        self.item(pages[0]).icon().paint(painter, QRect(QPoint(0, 0), size))
+        painter.setOpacity(1.0)
+        if len(pages) > 1:  # how many go
+            colors = self.palette()
+            badge = QRect(0, 0, 14 + 8 * len(str(len(pages))), 20)
+            painter.setPen(Qt.PenStyle.NoPen)
+            painter.setBrush(colors.color(QPalette.ColorRole.Highlight))
+            painter.drawRoundedRect(badge, 10, 10)
+            painter.setPen(colors.color(QPalette.ColorRole.HighlightedText))
+            painter.drawText(badge, Qt.AlignmentFlag.AlignCenter, str(len(pages)))
+        painter.end()
+        return picture
+
+    def dragEnterEvent(self, event) -> None:  # noqa: N802
+        if event.source() is self or (self.count() and self._files(event)):
+            event.acceptProposedAction()
+            self._dragging_over(event.position().toPoint())
+        else:
+            event.ignore()  # the window opens it
+
+    def dragMoveEvent(self, event) -> None:  # noqa: N802
+        if self._landing is None:
+            event.ignore()
+            return
+        event.acceptProposedAction()
+        self._dragging_over(event.position().toPoint())
+
+    def dragLeaveEvent(self, _event) -> None:  # noqa: N802
+        self._dragging_over(None)
+
+    def _dragging_over(self, position: QPoint | None) -> None:
+        """Show where it would land, and move the list near its edges."""
+        if position is None:
+            self._landing = None
+            self._scrolling.stop()
+        else:
+            self._dragged_at = position
+            self._landing = self.drop_place(position)
+            if self._drag_speed():
+                if not self._scrolling.isActive():
+                    self._scrolling.start()
+            else:
+                self._scrolling.stop()
+        self.viewport().update()
+
+    def _drag_speed(self) -> int:
+        """How far to move the list each time: more the nearer the edge."""
+        y, height = self._dragged_at.y(), self.viewport().height()
+        edge = min(DRAG_EDGE, height // 4)
+        if y < edge:
+            return -max(2, (edge - y) // 2)
+        if y > height - edge:
+            return max(2, (y - height + edge) // 2)
+        return 0
+
+    def _scroll_dragging(self) -> None:
+        bar = self.verticalScrollBar()
+        bar.setValue(bar.value() + self._drag_speed())
+        self._landing = self.drop_place(self._dragged_at)
+        self.viewport().update()
+
+    def paintEvent(self, event) -> None:  # noqa: N802
+        super().paintEvent(event)
+        if self._landing is None or not self.count():
+            return
+        painter = QPainter(self.viewport())
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        painter.setPen(Qt.PenStyle.NoPen)
+        painter.setBrush(self.palette().color(QPalette.ColorRole.Highlight))
+        painter.drawRoundedRect(self.landing_line(self._landing), 2, 2)
 
     def dropEvent(self, event) -> None:  # noqa: N802
+        to = self.drop_place(event.position().toPoint())
+        self._dragging_over(None)
+        files = self._files(event) if event.source() is not self else []
+        if files:
+            event.acceptProposedAction()
+            # Once the other program is free: questions may come (a password).
+            QTimer.singleShot(0, lambda: self.files_dropped.emit(files, to))
+            return
         if event.source() is not self:
             event.ignore()
             return
         pages = self.picked_pages()
-        to = self.drop_place(event.position().toPoint())
         # The list is not changed here (Qt would move the items by itself):
         # the document is, and the list is made again from it.
         event.setDropAction(Qt.DropAction.IgnoreAction)
@@ -729,6 +903,8 @@ class SidePanel(QWidget):
         self.thumbnails = ThumbnailList(view)
         self.outline = OutlineTree(view)
         self.annotations = AnnotationPanel(view)
+        self.measures = MeasurePanel(view)
+        self.layers = LayerPanel(view)
         self.no_outline = QLabel(
             self.tr(
                 "Este documento no trae índice.\n\n"
@@ -743,12 +919,15 @@ class SidePanel(QWidget):
 
         self.tab_buttons: dict[Tab, QToolButton] = {}
         group = QButtonGroup(self)
-        header = QHBoxLayout()
-        header.setSpacing(4)
+        self._tab_rows = (QHBoxLayout(), QHBoxLayout())
+        for row in self._tab_rows:
+            row.setSpacing(4)
         names = {
             Tab.THUMBNAILS: self.tr("Miniaturas"),
             Tab.OUTLINE: self.tr("Índice"),
             Tab.ANNOTATIONS: self.tr("Anotaciones"),
+            Tab.MEASURES: self.tr("Medidas"),
+            Tab.LAYERS: self.tr("Capas"),
         }
         for tab, name in names.items():
             button = QToolButton()
@@ -757,11 +936,12 @@ class SidePanel(QWidget):
             button.setCheckable(True)
             button.setMinimumHeight(36)
             button.clicked.connect(lambda _checked=False, t=tab: self.set_tab(t))
-            button.setMinimumWidth(button.sizeHint().width())  # never cut short
             group.addButton(button)
-            header.addWidget(button)
+            self._tab_rows[0].addWidget(button)
             self.tab_buttons[tab] = button
-        header.addStretch(1)
+        self._tab_rows[0].addStretch(1)
+        self._tab_rows[1].addStretch(1)
+        self._two_rows = False
         self.close_button = QToolButton()
         self.close_button.setObjectName("iconButton")
         self.close_button.setIcon(icons.icon("close", icons.MUTED))
@@ -769,18 +949,24 @@ class SidePanel(QWidget):
         self.close_button.setAccessibleName(self.tr("Cerrar"))
         self.close_button.setToolTip(self.tr("Cerrar el panel (F4)"))
         self.close_button.clicked.connect(self.closed)
-        header.addWidget(self.close_button)
+        self._tab_rows[0].addWidget(self.close_button)
 
         self.stack = QStackedWidget()
         self.stack.addWidget(self.thumbnails)
         self.stack.addWidget(self.outline)
         self.stack.addWidget(self.no_outline)
         self.stack.addWidget(self.annotations)
+        self.stack.addWidget(self.measures)
+        self.stack.addWidget(self.layers)
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(8, 10, 8, 0)
         layout.setSpacing(8)
-        layout.addLayout(header)
+        tabs = QVBoxLayout()
+        tabs.setSpacing(2)
+        for row in self._tab_rows:
+            tabs.addLayout(row)
+        layout.addLayout(tabs)
         layout.addWidget(self.stack, 1)
         self.add_section_button = QToolButton()
         self.add_section_button.setObjectName("panelTab")
@@ -799,6 +985,11 @@ class SidePanel(QWidget):
 
         self._tab = Tab.THUMBNAILS
         view.outline_changed.connect(lambda: self._outline_changed())
+        view.markup_tool_changed.connect(lambda _tool: self._show_measures_tab())
+        view.annotations_listed.connect(lambda _entries: self._show_measures_tab())
+        view.notes_changed.connect(lambda _page: self._show_measures_tab())
+        view.layers_changed.connect(self._layers_changed)
+        self._layers_changed()
         self.set_tab(Tab.THUMBNAILS)
 
     @property
@@ -813,18 +1004,76 @@ class SidePanel(QWidget):
             self.stack.setCurrentWidget(self.thumbnails)
         elif tab is Tab.ANNOTATIONS:
             self.stack.setCurrentWidget(self.annotations)
+        elif tab is Tab.MEASURES:
+            self.stack.setCurrentWidget(self.measures)
+        elif tab is Tab.LAYERS:
+            self.stack.setCurrentWidget(self.layers)
         else:
             has_outline = self.outline.topLevelItemCount() > 0
             self.stack.setCurrentWidget(self.outline if has_outline else self.no_outline)
         self.add_section_button.setVisible(tab is Tab.OUTLINE and self.view.page_count > 0)
+        self._show_measures_tab()
         if changed:
             self.tab_changed.emit(tab)
+
+    def _show_measures_tab(self) -> None:
+        """«Medidas» is only among the tabs when there is something measured, or
+        while measuring: most documents have nothing to measure."""
+        self.tab_buttons[Tab.MEASURES].setVisible(
+            self._tab is Tab.MEASURES
+            or self.view.markup_tool == MEASURE_TOOL
+            or bool(self.measures.entries)
+            or self.view.measures_seen()
+        )
+        self._share_out_tabs()
+
+    def _share_out_tabs(self) -> None:
+        """All the tabs in one row or, when their names do not fit, in two."""
+        shown = [button for button in self.tab_buttons.values() if not button.isHidden()]
+        needed = sum(button.sizeHint().width() + 4 for button in shown)
+        needed += self.close_button.sizeHint().width() + 16  # the margins of the panel
+        two_rows = len(shown) > 3 and needed > self.width()
+        if two_rows == self._two_rows:
+            return
+        self._two_rows = two_rows
+        for place, tab in enumerate((Tab.ANNOTATIONS, Tab.MEASURES, Tab.LAYERS)):
+            button = self.tab_buttons[tab]
+            self._tab_rows[0 if two_rows else 1].removeWidget(button)
+            if two_rows:
+                self._tab_rows[1].insertWidget(place, button)
+            else:
+                self._tab_rows[0].insertWidget(2 + place, button)
+
+    def resizeEvent(self, event) -> None:  # noqa: N802 (Qt name)
+        super().resizeEvent(event)
+        self._share_out_tabs()
 
     def document_changed(self) -> None:
         """The view shows another document: start again."""
         self.thumbnails.rebuild()
         self._outline_changed(fresh=True)
         self.annotations.document_changed()
+        self.measures.document_changed()
+        self._show_measures_tab()
+
+    def showEvent(self, event) -> None:  # noqa: N802 (Qt name)
+        super().showEvent(event)
+        self._fit_tabs()
+
+    def _fit_tabs(self) -> None:
+        """No name cut short: those that do not fit go in a second row."""
+        for button in self.tab_buttons.values():
+            button.ensurePolished()  # as wide as with its own letter
+            button.setMinimumWidth(button.sizeHint().width())
+        self._share_out_tabs()
+
+    def _layers_changed(self) -> None:
+        """«Capas» is there only for the documents with layers."""
+        some = bool(self.view.layers)
+        self.tab_buttons[Tab.LAYERS].setVisible(some)
+        self._fit_tabs()
+        if not some and self._tab is Tab.LAYERS:
+            self.set_tab(Tab.THUMBNAILS)
 
     def _outline_changed(self, fresh: bool = False) -> None:
         self.outline.rebuild(self.view.outline, fresh)

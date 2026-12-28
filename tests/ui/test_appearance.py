@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 from PySide6.QtCore import QMimeData, QPointF, QSize, Qt, QUrl
-from PySide6.QtGui import QColor, QDragEnterEvent, QDropEvent, QIcon, QImage
+from PySide6.QtGui import QAction, QColor, QDragEnterEvent, QDropEvent, QIcon, QImage
 from PySide6.QtWidgets import QToolButton
 
 from app.ui import icons, theme
@@ -342,3 +342,53 @@ def test_qt_s_own_buttons_are_in_spanish(qt_app):
     shown = QKeySequence("Ctrl+S").toString(QKeySequence.SequenceFormat.NativeText)
     assert shown == ("⌘S" if sys.platform == "darwin" else "Ctrl+S")  # a Mac shows its symbols
     assert QCoreApplication.translate("MainWindow", "&Deshacer") == "&Deshacer"
+
+
+def _contrast(one: QColor, other: QColor) -> float:
+    """How well one colour is told from another (WCAG, from 1 to 21)."""
+
+    def light(colour: QColor) -> float:
+        parts = (colour.redF(), colour.greenF(), colour.blueF())
+        r, g, b = (p / 12.92 if p <= 0.03928 else ((p + 0.055) / 1.055) ** 2.4 for p in parts)
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+    lights = sorted((light(one), light(other)))
+    return (lights[1] + 0.05) / (lights[0] + 0.05)
+
+
+def _strongest(image: QImage, ground: QColor) -> float:
+    places = ((x, y) for x in range(image.width()) for y in range(image.height()))
+    solid = (image.pixelColor(x, y) for x, y in places)
+    return max((_contrast(c, ground) for c in solid if c.alpha() > 200), default=0.0)
+
+
+@pytest.mark.parametrize("look", [Theme.LIGHT, Theme.DARK])
+def test_a_button_that_is_on_can_still_be_seen(window, look):
+    """«Dos páginas», at the foot, vanished when it was on: nobody knew how to
+    turn it off. Every button and menu entry that stays on is looked at."""
+    window.set_theme(look)
+    c = theme.colours()
+    soft, plain = QColor(c.accent_soft), QColor(c.surface)
+    on = (QIcon.Mode.Normal, QIcon.State.On)
+    seen = 0
+    for thing in (*window.findChildren(QToolButton), *window.findChildren(QAction)):
+        if not thing.isCheckable() or thing.icon().isNull():
+            continue
+        if thing.objectName().startswith("qt_"):  # Qt's own «more», never in sight here
+            continue
+        image = thing.icon().pixmap(QSize(32, 32), *on).toImage()
+        name = f"{thing.objectName()} {thing.text()} {thing.toolTip()}"
+        assert _strongest(image, soft) > 3, name
+        if isinstance(thing, QAction):  # also in a menu, without its pale background
+            assert _strongest(image, plain) > 3, name
+        seen += 1
+    assert seen > 10
+
+    # And what is painted: the button tells whether it is on.
+    button = window.zoom_control.pages_button
+    window.zoom_control.setEnabled(True)
+    button.setChecked(True)
+    image = button.grab().toImage()
+    ground = image.pixelColor(image.width() // 2, 4)
+    assert ground == soft
+    assert _strongest(image.copy(4, 4, image.width() - 8, image.height() - 8), soft) > 3

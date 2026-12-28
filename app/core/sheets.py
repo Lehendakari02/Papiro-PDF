@@ -11,6 +11,7 @@ can follow without reading the whole document again.
 
 from dataclasses import dataclass
 
+from app.core import page_numbers
 from app.core.commands import CommandError, new_name, register_reader
 
 PLAIN = "blank"
@@ -69,7 +70,8 @@ class InsertSheet:
             return self.pages()
         try:
             width, height = clamp_size(self.size)
-            page = doc.new_page(pno=self.at, width=width, height=height)
+            with page_numbers.going_with_pages(doc):
+                page = doc.new_page(pno=self.at, width=width, height=height)
             _draw_lines(page, self.kind)
             doc.xref_set_key(page.xref, SHEET_KEY, f"({self.name})")
         except Exception as error:
@@ -82,7 +84,8 @@ class InsertSheet:
             raise CommandError("the sheet is not there")
         if doc.page_count == 1:
             raise CommandError("a document cannot be left without pages")
-        doc.delete_page(place)
+        with page_numbers.going_with_pages(doc):
+            doc.delete_page(place)
         return [place]
 
     def to_dict(self) -> dict:

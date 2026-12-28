@@ -40,7 +40,7 @@ def test_finds_by_other_words_people_use():
 
 
 def test_several_words_must_all_match():
-    assert ids("firmar certificado") == ["sign_certificate", "sign_many"]
+    assert ids("firmar certificado") == ["sign_certificate", "sign_close", "sign_many"]
     assert ids("firmar varios") == ["sign_many"]
     assert ids("firmar zzz") == []
 
@@ -69,3 +69,83 @@ def test_old_names_still_find_the_new_ones():
 def test_a_name_typed_as_it_is_comes_first():
     assert search_features("pdf en blanco")[0].id == "new_document"
     assert search_features("páginas en blanco")[0].id == "remove_blank_pages"
+
+
+def test_every_function_is_found_without_the_finder(window):
+    """Julen (26/12/2026) could not find how to see two PDFs at once."""
+    found, texts = set(), set()
+
+    def walk(menu):
+        menu.aboutToShow.emit()
+        for action in menu.actions():
+            found.add(action)
+            texts.add(action.text().replace("&", "").rstrip("…"))
+            if action.menu():
+                walk(action.menu())
+
+    for action in window.menuBar().actions():
+        walk(action.menu())
+    for bar in window.mode_toolbars.values():
+        for action in bar.actions():
+            found.add(action)
+            button = bar.widgetForAction(action)
+            menu = action.menu() or (button.menu() if hasattr(button, "menu") else None)
+            if menu:
+                walk(menu)
+    lost = {
+        feature.id
+        for feature in FEATURES
+        if window.feature_actions[feature.id] not in found and feature.name not in texts
+    }
+    assert lost == {"search"}, "it has its box, and «Buscar en el documento» in Editar"
+    beside = window.feature_actions["beside"]
+    assert beside in window.group_actions["two_views"].menu().actions(), "in Leer"
+    assert beside in window.group_actions["more_study"].menu().actions(), "in Anotar too"
+
+
+def test_the_tools_menu_has_every_function_and_goes_to_its_mode(window):
+    """Audit V.18: no function in one place only. The bars have what is used
+    most; «Menú → Herramientas», with Archivo, Editar and Ver, has all of it."""
+    from app.ui.features import TOOL_MENUS
+
+    listed = [name for _title, names in TOOL_MENUS for name in names if name != "-"]
+    assert len(listed) == len(set(listed))
+    in_menus = set(listed)
+
+    def walk(menu):
+        for action in menu.actions():
+            in_menus.update(
+                feature.id
+                for feature in FEATURES
+                if action is window.feature_actions[feature.id]
+                or action.text().replace("&", "").rstrip("…") == feature.name
+            )
+            if action.menu():
+                walk(action.menu())
+
+    for action in window.menuBar().actions():
+        walk(action.menu())
+    # Said with other words in Archivo and Ver, or being the mode of the paper.
+    other_words = {"search", "email", "properties", "bookmark", "reading_mode"}
+    assert {feature.id for feature in FEATURES} - in_menus <= other_words
+
+    window.set_mode(Mode.READ)
+    used = []
+    window.feature_handlers["rotate"] = lambda: used.append("rotate")
+    window.feature_handlers["read_aloud"] = lambda: used.append("read_aloud")
+    chosen = {}
+    for menu in window.tool_menus:
+        menu.aboutToShow.emit()
+        chosen.update({action.text().split("\t")[0]: action for action in menu.actions()})
+    chosen["Rotar"].trigger()
+    assert used == ["rotate"] and window.mode is Mode.ORGANIZE
+    chosen["Leer en voz alta"].trigger()
+    assert used[-1] == "read_aloud" and window.mode is Mode.ORGANIZE, "reading needs no other bar"
+
+
+def test_who_signs_can_also_protect_the_document(window):
+    """Audit V.18: covering data was only in «Organizar»."""
+    group = window.group_actions["protect"]
+    assert group in window.mode_toolbars[Mode.FILL_SIGN].actions()
+    names = ("redact", "find_data", "password", "prepare_send")
+    assert group.menu().actions() == [window.feature_actions[name] for name in names]

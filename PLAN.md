@@ -1979,7 +1979,7 @@ Notas de la Fase 5:
 | 6.1b | Arreglos de la revisión del código de las Fases 5 y 6 | «Buscar y tapar» tapa todas las apariciones; una foto del móvil se inserta derecha | 🔶 hecho; falta tu prueba (`docs/pruebas-pendientes.md`, «Revisión de las Fases 5 y 6») |
 | 6.2 | Editar texto por párrafos, como en Word (pedido por Julen el 24/12/2026: a un familiar suyo le faltaba editar, borrar y mover el texto) | Hago clic en un párrafo, escribo en la página, y lo de debajo se recoloca; lo arrastro y se mueve; lo borro y se cierra el hueco | ✅ probado en Windows con un contrato con tabla, y visto en Edge, 25/12/2026 |
 | 6.3 | Formato en «Editar texto»: negrita, cursiva, tamaño y color | Selecciono un título, lo pongo más grande y en negrita, y lo de debajo se recoloca | ✅ probado en Windows con un contrato con tabla, y visto en Edge, 25/12/2026 |
-| 6.4 | «Editar texto» completo para la versión final (pedido por Julen el 25/12/2026): tipo de letra, tamaño exacto, subrayado, cualquier color, alineación y espacio entre líneas | Pongo un párrafo en Arial 14, centrado y con más espacio, y se ve igual en Edge | ✅ fusionado (PR 223, 25/12/2026) y probado a mano en Windows el 26/12/2026: tres fallos encontrados y arreglados en el PR 221 |
+| 6.4 | «Editar texto» completo para la versión final (pedido por Julen el 25/12/2026): tipo de letra, tamaño exacto, subrayado, cualquier color, alineación y espacio entre líneas | Pongo un párrafo en Arial 14, centrado y con más espacio, y se ve igual en Edge | ✅ fusionado (PR 223, 25/12/2026) y probado a mano en Windows el 26/12/2026: tres fallos encontrados y arreglados en el PR 221 (unido) |
 
 Notas de la Fase 6:
 - **6.2 Editar texto (24/12/2026)** (`core/paragraphs.py`, `core/page_flow.py`,
@@ -2031,6 +2031,26 @@ Notas de la Fase 6:
     lo mismo, y el subrayado de una línea larga sobre una corta parecía una raya de
     separación → `_goes_on` y `_fence` lo distinguen. Los 1.684 párrafos de los PDF de
     muestra se leen igual que antes.
+  - **Comparado con Adobe (26/12/2026):** unos 1.500 cambios al azar (palabras, frases,
+    borrar, negrita, letra, tamaño, alinear, partir) en 21 PDF nuevos hechos con el
+    navegador, LibreOffice y ReportLab: contratos, revistas, tablas, listas, currículos y
+    facturas. Fallos encontrados y arreglados, con su prueba (`navegador.pdf`):
+    1) con las letras separadas desaparecían letras → la negrita parecía la letra buena,
+    porque es más ancha, y no tenía esas letras → se descuenta la separación y no vale una
+    fuente que no tiene esas letras (`text_edit._width_agreement`); además, si una letra no
+    sale, el cambio se deshace y se dice. 2) En páginas a dos columnas no dejaba cambiar
+    nada («otras letras cambiarían») → la última letra de cada renglón se movía con la otra
+    columna → se mira hasta dónde llega de verdad cada texto (`_Change._runs`). 3) Los PDF
+    impresos desde el navegador con fuentes modernas (Inter…) perdían su letra → el
+    navegador las guarda como dibujos (Type3), y no se sabía escribir con ellas → ya sí
+    (`_load_drawn_font`). 4) Una columna estrecha con otras al lado se leía en trozos, y las
+    celdas muy juntas sin rayas se leían como una sola frase → el ancho lo dicen los
+    renglones, y dónde empieza cada columna, las demás filas (`_full`, `_starting_at`).
+    5) Una palabra más ancha que su celda se escribía encima de la de al lado → sigue en el
+    renglón de abajo (`_broken`).
+  - **Lo que tiene Adobe y aquí no:** superíndice y subíndice nuevos (los que hay se
+    respetan), separación entre letras, y viñetas o números automáticos (se escriben a mano).
+    Que el texto pase solo a la página siguiente tampoco lo hace Adobe.
   - **Seguro:** se hace en el proceso ayudante, se comprueba que ninguna otra letra ha
     cambiado y, si algo falla, la página se queda como estaba y lo escrito vuelve al
     editor para no teclearlo otra vez.
@@ -2607,7 +2627,7 @@ y aguanta archivos raros, como su «X.docx.pdf» que era un Word. Informe comple
 | R.16 | Pruebas de Claude en el ordenador de Julen con la 1.2.0 (07/12/2026): Pasar a Word (abierto en Word 2016), Crear formulario, Enviar por correo (su Outlook 2016 no tiene cuenta: sale la ventana para escribir en Gmail, bien), Traducir (descarga, página, selección y gallego pasando por el español), euskera y corrector: todo funciona. Resultados en `docs/pruebas-pendientes.md`. Arreglado ya (R.16a): en Word, una línea que se queda corta sin punto final («PREÁMBULO», «Y ENTENDIEREN,») ya no se pega al párrafo siguiente ni lo parte (`word_export._new_paragraph`); un título encima de dos columnas va antes de ellas y no dentro de la izquierda (`_above_columns`); el aviso «van como imagen» de un escaneado sale en una ventana, porque Word se abre encima de la barra de estado. **Arreglado en R.16b (14/12/2026)**, lo que Julen dejó para la semana siguiente: (b) Traducir no se refresca tras «Reconocer texto» (sigue diciendo que la página no tiene texto hasta pulsar «Traducir de nuevo»); (c) Traducir traduce cada línea de un texto reconocido por separado: hay que unir las líneas de un mismo párrafo antes de traducir; (d) el buscador de funciones (Ctrl+K) no encuentra «Ajustes» (ni el resto del menú Archivo); (e) la ventana de Ajustes es más alta que la pantalla (pestaña General) y «Cerrar» queda debajo de la barra de tareas: cada pestaña con barra de desplazamiento y la ventana a la altura de la pantalla; (f) en Abrir recientes el 11.º sale con el número «1» repetido. Cómo: (b) al terminar «Reconocer texto», el panel Traducir abierto en modo página traduce solo (`TranslatePanel.text_recognised`); (c) `translation.join_wrapped_lines` une una línea con la anterior si esa no acaba en punto (ni «:», «;», «?», «!», comillas) y la nueva empieza en minúscula; un guion al final de línea pega la palabra; (d) Ctrl+K busca también las órdenes del menú sin botón (Ajustes, Versiones anteriores, Recuperar cambios descartados, Volver a como estaba al abrirlo, Reabrir pestaña, Buscar actualizaciones, Copiar informe de error), solo cuando se escribe algo y si están disponibles, con «Menú Archivo» o «Menú Ayuda» en la etiqueta (`CommandPalette._menu_commands`); (e) ya lo arregló la tarea 7.9 (cada pestaña de Ajustes se desplaza); (f) como Word: 1…9, 10 con la tecla 0 y del 11 en adelante el número sin tecla (`recent_number`) | Pasar el BOE a Word: el preámbulo sale en sus párrafos. Ctrl+K y escribir «ajustes»: sale Ajustes | ✅ R.16a fusionado (PR 175); R.16b fusionado (PR 190); luego la versión final (R.17) |
 | R.17 | Versión 1.3.0, la versión final de Windows, Mac y Linux a la vez (14/12/2026; Julen decidió el 08/12 publicar las tres juntas, tarea 7.7): reúne R.14–R.16 y la Fase 7. Se llama 1.3 y no 1.2.1 porque trae dos sistemas nuevos. Novedades para la Release en [`docs/novedades-1.3.0.md`](docs/novedades-1.3.0.md) | Julen crea la Release `v1.3.0` («Papiro PDF 1.3», con el texto de las novedades); GitHub adjunta el instalador y la portátil de Windows, los dos `.dmg` y el AppImage; en su Windows, «Actualizar ahora» pasa de la 1.2.0 a la 1.3.0 | ✅ Release v1.3.0 publicada por Julen el 14/12/2026 (el AppImage, en el segundo intento: la primera vez la comprobación de Linux se quedó parada) e instalada en su Windows con «Actualizar ahora» el 15/12 |
 | R.18 | Arreglos tras la ronda de Claude en el ordenador de Julen con la 1.3.0 (15/12/2026; resultados en `docs/pruebas-pendientes.md`): (a) en un escaneado, una mota leída como «:» en su propia línea partía una frase al traducir y una letra suelta («z») salía traducida: esas líneas se dejan fuera (`translation._is_speck`); (b) en Ctrl+K, Ajustes y las demás órdenes del menú salían sin icono: Ajustes, Versiones anteriores y Buscar actualizaciones tienen uno propio, el resto toma el de una función parecida. Versión 1.3.1 con [`docs/novedades-1.3.1.md`](docs/novedades-1.3.1.md) | Traducir un escaneado: «vía pública» en la misma frase | ✅ fusionado (PR 192); Release v1.3.1 publicada por Julen el 15/12/2026. Julen probó en Edge un formulario creado con Papiro: funciona |
-| R.5 | Preparar la publicación (decidido por Julen el 30/11, sin promoción personal y sin ánimo de lucro): página de GitHub con capturas, GitHub Sponsors y Ko-fi en la página y en «Acerca de», y subirlo a winget, AlternativeTo y Uptodown | Busco «Papiro PDF» en winget y en Uptodown y lo instalo desde allí | 🔶 hecho: página de GitHub con capturas y «Apoyar el proyecto», botón «Apoyar», subida automática a winget y versión final 1.4.0 preparada; faltan la Release `v1.4.0` y los pasos de Julen con sus cuentas (ver «Notas de R.5») |
+| R.5 | Preparar la publicación (decidido por Julen el 30/11, sin promoción personal y sin ánimo de lucro): página de GitHub con capturas, GitHub Sponsors y Ko-fi en la página y en «Acerca de», y subirlo a winget, AlternativeTo y Uptodown | Busco «Papiro PDF» en winget y en Uptodown y lo instalo desde allí | 🔶 hecho: página de GitHub con capturas y «Apoyar el proyecto», botón «Apoyar», subida automática a winget y versión final 1.4.0 preparada (novedades y capturas con V.1 a V.18); faltan la ronda en el ordenador de Julen, la Release `v1.4.0` y los pasos de Julen con sus cuentas (ver «Notas de R.5») |
 
 ### Resultados de las pruebas R.4 (01/12/2026, Claude en el ordenador de Julen)
 Versión 1.1.0 instalada con «Actualizar ahora»: volvieron las pestañas y la
@@ -3037,6 +3057,24 @@ Notas de R.5 «Preparar la publicación» (15/12/2026):
   numeradas tiene que volver a taparlos. Orden: Release `v1.4.0` (la crea Julen) → winget,
   AlternativeTo y Uptodown. Capturas rehechas con esta versión, a doble tamaño, y una nueva
   de «Editar texto».
+- **Encontrar las funciones con el ratón (26/12/2026):** Julen no encontraba cómo ver dos PDF
+  a la vez → «Ver al lado» solo estaba en Anotar → «Más» → ahora se llama «Ver dos
+  documentos» y está en Leer («Ver dos»), en Menú → Ver y en Anotar → «Más». Una prueba
+  (`test_every_function_is_found_without_the_finder`) falla si una función nueva se queda
+  sin botón ni menú. «Extraer páginas» tampoco lo tenía: está en Organizar, con las de
+  copiar y pegar páginas. Consejos nuevos para lo añadido en la 1.4.0.
+- **Página de GitHub y novedades con todo lo de la 1.4.0 (27/12/2026):** las novedades recogen
+  V.1 a V.17 y la auditoría V.18; las siete capturas son de la interfaz nueva, con dos más
+  («Medir planos» y «Buscar y tapar datos»). Al hacerlas se vio que los cuatro modos quedaban
+  un poco más altos que el resto de la fila de arriba → la pestaña era más baja que su barra →
+  mide lo mismo (`theme`, `modeTabs`). Queda la ronda en el ordenador de Julen y la Release.
+- **«Dos páginas» no se podía quitar (28/12/2026, visto por Julen):** el botón de abajo
+  desaparecía al encenderlo → los iconos encendidos se pintaban con el color que va sobre un
+  fondo de color fuerte, y ese botón no lo tiene → ahora se pintan con el color principal y el
+  botón encendido tiene fondo; solo los cuatro modos piden el otro color. Pasaba igual en otros
+  menús con marca. Al revisarlos todos salió otro: los dibujos de «Medir» se quedaban oscuros
+  si se cambiaba al tema oscuro con el panel hecho → eran una foto fija → se pintan cada vez
+  (`shape_icons`). Lo vigila `test_a_button_that_is_on_can_still_be_seen`, en los dos temas.
 - **Aviso de virus al descargar (28/12/2026, visto por Julen):** Firefox decía que el
   programa de prueba de la PR 249 «contiene un virus» → no era Papiro: Firefox pregunta a
   Google, y Google tenía marcado el almacén de GitHub Actions del que salía
@@ -3414,12 +3452,512 @@ Notas de la revisión:
 - No salieron huecos grandes en firma, formularios ni organizar páginas, comparando
   funciones; no se volvió a probar cada una.
 
+## Huecos frente a los programas de pago (27/12/2026)
+Julen pidió cubrir todo lo que ofrecen los programas de pago y aquí falta, antes de publicar la
+1.4.0. Se comparó Papiro con las listas de funciones de Adobe Acrobat Pro, Foxit PDF Editor,
+PDF-XChange Editor y Power PDF. **Julen quiere todos los que encajen con los principios.** Leer
+en voz alta, medir y pasar a PowerPoint estaban descartados: los aprobó el 27/12/2026.
+
+| # | Tarea | Terminado cuando… | Estado |
+|---|-------|-------------------|--------|
+| V.1 | «Editar texto»: superíndice, subíndice, tachado y separación entre letras | Escribo «m²» y «H₂O» en un párrafo y se ven bien en Edge |✅ en main; falta probarlo en el ordenador de Julen |
+| V.2 | «Editar texto»: viñetas, números automáticos y sangrías | Convierto tres párrafos en una lista numerada y la quito |✅ en main; falta probarlo en el ordenador de Julen |
+| V.3 | Pasar a PowerPoint | Un PDF de diapositivas sale en PowerPoint con sus textos editables y sus imágenes |✅ en main; falta probarlo en el ordenador de Julen |
+| V.4 | Leer en voz alta, con las voces del ordenador y sin internet | Pulso «Leer en voz alta», oigo la página y veo por dónde va |✅ en main; falta oírlo en el ordenador de Julen |
+| V.5 | Medir distancias, perímetros y superficies, con la escala del plano | Pongo la escala con una medida conocida y una pared sale en metros | ✅ en main; falta probarlo en el ordenador de Julen |
+| V.6 | Buscar y tapar por tipo de dato: DNI/NIE, teléfonos, correos, cuentas y tarjetas | Un clic encuentra todos los DNI de un documento, los reviso y los tapo |✅ en main; falta probarlo en el ordenador de Julen |
+| V.7 | Dividir por tamaño máximo | Un PDF de 40 MB sale en partes de menos de 10 MB | ✅ en main; falta probarlo en el ordenador de Julen |
+| V.8 | Capas: verlas, ocultarlas e imprimir lo que se ve | En un plano apago la capa de electricidad | ✅ en main; falta probarlo en el ordenador de Julen |
+| V.9 | Anotar: globo con flecha, nube, polígono, línea de varios tramos y subrayado ondulado | Edge enseña cada una igual | ✅ en main; falta probarlo en el ordenador de Julen |
+| V.10 | Formularios: vaciarlos, y sacar o meter sus datos | Saco los datos de un formulario, lo vacío y los vuelvo a meter | ✅ en main; falta probarlo en el ordenador de Julen |
+| V.11 | Imagen como marca de agua, color de fondo y numeración seguida entre varios documentos | Tres PDF de un expediente salen numerados del 000001 en adelante | ✅ en main; falta probarlo en el ordenador de Julen |
+| V.12 | Imprimir una página grande en varias hojas (póster) | Un A2 sale en cuatro A4 con solape para pegarlas | ✅ en main; falta probarlo en el ordenador de Julen |
+| V.13 | Firmar con certificado y cerrar el documento a cambios | Los validadores dicen que no se permiten cambios | ✅ en `main`; falta probarlo en el ordenador de Julen |
+| V.14 | Mover, borrar y cambiar de color las líneas y los recuadros del propio PDF | Quito una raya de un impreso y lo demás no se mueve | ✅ en main; falta probarlo en el ordenador de Julen |
+| V.15 | Vista de solo texto, desplazamiento automático y contar palabras | Leo un PDF de dos columnas con letra grande y en una sola |✅ en main; falta probarlo en el ordenador de Julen |
+| V.16 | Encadenar varias tareas en muchos archivos | Una carpeta se reconoce, se numera y se comprime de una vez | ✅ en main; falta probarlo en el ordenador de Julen |
+| V.17 | Editar el texto de una página escaneada, imitando su letra (Acrobat Pro y FineReader lo hacen). Julen dijo que sí si sale bien; si solo sale a medias, contárselo antes | Cambio una palabra en una página escaneada y no se nota el remiendo | ✅ en main; falta probarlo en el ordenador de Julen |
+| V.18 | Auditoría completa del programa, justo antes de la Release (pedida por Julen el 27/12/2026), en un hilo propio cuando estén hechas las de arriba. Mira que todo funcione bien y, además, la interfaz de cada modo: ninguna función escondida ni en un solo sitio, todo a la vista y cómodo. Si con tantas funciones hace falta cambiar la interfaz, se cambia. Y las **interacciones**, como lo haría una persona trabajando: escribir un texto, moverlo, seleccionarlo, volver a editarlo, deshacer, cambiar de herramienta, girar la página, guardar y volver a abrir, con cada cosa que se pone en un PDF. Lo que esté hecho de forma básica se mejora | Cada función se ha probado y se encuentra sin ayuda en su modo, y lo que ha salido está arreglado | ✅ hecha, en `main` (PR 241 a 247); falta la ronda en el ordenador de Julen |
+
+Notas:
+- **Dónde va lo nuevo** (Julen, 27/12/2026): cada función, bien a la vista y no en un solo sitio:
+  en la barra o el menú de su modo y también en el menú general o con el botón derecho.
+- **Fuera** (decidido con Julen el 27/12/2026): revisar la accesibilidad de un PDF, lo que va en
+  línea o con IA, la impresora virtual (Windows ya trae «Microsoft Print
+  to PDF», decidido por Julen el 27/12/2026), el 3D y el vídeo dentro del PDF, las carteras de
+  Adobe y la preparación para imprenta.
+- **Listón** (Julen, 27/12/2026): hay tiempo de sobra; nada básico ni a medias. Todo pulido y
+  probado como lo usaría una persona: mover, seleccionar, volver a editar, deshacer, guardar y
+  volver a abrir. Cada función se une a `main` cuando sus pruebas están en verde, sin esperar;
+  las pruebas en el ordenador de Julen y la auditoría van al final, con todo hecho.
+- **Reparto en hilos** (27/12/2026):
+
+  | Hilo | Tareas, en orden | Código que toca |
+  |---|---|---|
+  | Editar | V.1, V.2, V.3, V.17, V.14 | `paragraphs`, `paragraph_tool`, `text_edit`, `pptx_export` |
+  | A, leer | V.4, V.15 | `pdf_view`, `reading`, `page_reader`, `page_flow` |
+  | B, anotar | V.9, V.5 | `drawing`, `shape_icons`, `pdf_view`, `annotation_list` |
+  | C, proteger y formularios | V.6, V.10, V.13 | `redaction`, `forms`, `signing`, `sign_dialog` |
+  | D, organizar e imprimir | V.7, V.11, V.12, V.8, V.16 | `split_pages`, `page_marks`, `printing`, `many_files` |
+
+  A y C pueden ir a la vez, y B y D también. La auditoría (V.18), en un hilo propio al final.
+- **Archivos comunes** (`features.py`, `everyday.py`, `help_topics.py`, `icons.py`,
+  `main_window.py`, los `.po` y este plan): una pull request por función, corta; antes de unir se
+  trae `main` y se vuelve a pasar `python tools/idiomas.py`. Un choque en un `.po` se arregla
+  quedándose con el de `main` y volviendo a poner las traducciones propias. No se tocan la
+  versión, `docs/novedades-*.md` ni las capturas: es del hilo de publicación, al que se avisa al
+  terminar con una línea por función.
+- **Cada función lleva** su sitio en `features.py` y un botón o menú en su modo (lo comprueba
+  `test_every_function_is_found_without_the_finder`), otro camino más (menú general o botón
+  derecho), su icono, sus palabras de todos los días, su ayuda, consejo si ayuda, los cuatro
+  catálogos, pruebas de `core` y de `ui`, y su nota aquí. Las barras de Leer y Organizar casi no
+  tienen sitio en una pantalla de 1366: lo nuevo va en los menús que ya hay. Los nombres se
+  tienen que entender solos («Ver solo el texto», «Imprimir en varias hojas»).
+
+Lo decidido de cada una:
+- **V.1 y V.2** (hecho): viven en `core/paragraphs.py` (`Format.strike`, `raised`, `apart`;
+  `EditParagraph.mark`, `indent`) y sus botones en `ui/paragraph_editor.py`. Un párrafo sabe la
+  viñeta o el número que lleva delante (`PageParagraph.marker`) y al añadir o quitar uno se
+  corrigen los de debajo.
+- **V.3** (hecho): `core/pptx_export.py`, escrito a mano como el de Word y con sus piezas, sin
+  dependencias. Una página es una diapositiva de su tamaño: cuadros de texto, imágenes, tablas,
+  líneas y formas sueltas, y la letra más grande de arriba como título. Con más de 300 dibujos o
+  con degradados, todo lo dibujado va en una imagen detrás de los textos. Se elige en Exportar,
+  en «Convertir» y en «Varios archivos a la vez». Comparado página a página con LibreOffice;
+  falta verlo en PowerPoint. Fallos que salieron y también tenía «Pasar a Word», ya arreglados:
+  - Lo escrito en un formulario salía dos veces → el texto de los campos ya viene con el de la
+    página → cada cosa se pone una vez (`_with_written`).
+  - En una página girada, algunas imágenes salían en blanco → se recortaba en las medidas de la
+    página sin girar → se recorta como se ve (`_snapshot`).
+  - El 2 de «H₂O» salía a la altura de las demás letras → ahora es un subíndice de Word.
+- **V.4** (hecho): las voces del sistema, sin internet ni dependencias. `core/voices.py` elige la
+  voz (la que se eligió para ese idioma, el idioma, el país, la calidad y, si no hay, el idioma
+  más parecido, diciéndolo) y cada sistema tiene su puente: `windows_voices.py` (SAPI por COM,
+  con las voces clásicas y las OneCore, que son las de casi todos los idiomas),
+  `mac_voices.py` (AVSpeechSynthesizer) y `linux_voices.py` (Speech Dispatcher por su socket;
+  si no está instalado, se dice qué paquetes poner). `core/speaking.py` es el hilo de la voz;
+  `core/reading_order.py`, los párrafos de una página como los lee una persona (columnas, sin
+  cabeceras, pies ni números; lo usa también V.15); `core/read_aloud.py`, qué se dice y desde
+  dónde; `ui/read_aloud.py`, los mandos de abajo, únicos para toda la ventana: siguen leyendo su
+  documento aunque se mire otro. Tecla Ctrl+Mayús+U, como en Edge, y Ctrl+Mayús+Espacio para
+  pausar. «Página entera» pasó al menú de «Ajustar al ancho» para hacerle sitio en Leer.
+  Lecciones: la pausa propia de Speech Dispatcher para donde quiere, así que pausar es callar y
+  seguir desde la palabra; en el Mac la voz solo avanza con el bucle de Qt en marcha (sin él, en
+  una prueba suelta, no arranca); la velocidad del Mac no es proporcional y va medida en
+  `RATES`; los ordenadores de GitHub no tienen altavoces: SAPI da `8004503A`, que ahora es el
+  aviso «No hay por dónde oír la voz». En GitHub se comprobó con voces de verdad que las tres
+  dicen las palabras y su sitio (en Windows, hablando a la memoria). Las voces «naturales» del
+  Narrador de Windows 11 no se dejan usar desde otros programas.
+- **V.5** (hecha): distancia, perímetro y superficie. La escala se pone midiendo algo conocido o
+  escribiéndola (1:50), y se guarda en el PDF como manda el estándar (`/Measure` en la
+  anotación y `/VP` en la página), para que otros programas la entiendan. Cada medida se puede
+  mover, cambiar por sus puntos y volver a editar, y hay una lista con el total.
+  - «Medir» está en el menú de «Formas» y en «Más». Abre la pestaña «Medidas» del panel, que solo
+    sale al medir o si el documento ya tiene medidas. Con cuatro pestañas, el panel las pone en
+    dos filas cuando los nombres no caben.
+  - La primera medida de una página sin escala abre la ventana de la escala y después se pone.
+    Una escala nueva vuelve a calcular las medidas ya puestas (se puede quitar), y Deshacer lo
+    devuelve todo de una vez.
+  - El puntero va a los finales de las líneas del plano, a sus cruces y a las líneas
+    (`core/plan_lines`, que las lee una vez por página en el proceso que tiene el documento).
+    Sin eso, medir a ojo falla varios centímetros.
+  - La medida recién hecha no queda elegida: así la siguiente puede empezar en la misma esquina.
+    Se elige por su número, o por cualquier parte cuando «Medir» está soltado.
+  - Cambiar el tamaño de las páginas cambia la escala con ellas, y copiar o extraer páginas se la
+    lleva. Las medidas de otros programas se enseñan y se suman, pero no se les cambia el nombre.
+  - Comprobado con los motores de MuPDF, Poppler y PDFium: el número y las líneas salen iguales,
+    también en páginas giradas y recortadas.
+  - Errores resueltos: `1:1.000` se leía como 1:1 → el punto se tomaba por decimal → en una
+    escala, tres cifras detrás son miles. En páginas con `/UserUnit` todo caía fuera de su sitio
+    → `page_marks._to_pdf` no la contaba → ya la cuenta.
+  - Sin resolver: una página con `/UserUnit` que además está girada coloca mal cualquier
+    anotación, también en PyMuPDF solo. Es muy raro y se deja así.
+- **V.6** (hecho): «Buscar y tapar datos», en la flecha de «Tapar datos» y en el menú Editar.
+  Abre un panel a la derecha, como el de buscar (`ui/data_panel.py`), que busca solo; en la
+  página se ve marcado lo que se va a tapar. Encuentra DNI y NIE, teléfonos (también de otros
+  países), correos, cuentas (IBAN de cualquier país y cuentas antiguas), tarjetas, números de la
+  Seguridad Social y NIF de empresas, y además el texto que se escriba (`core/personal_data.py`).
+  Se comprueban la letra del DNI/NIE y los números de control del IBAN, las tarjetas, la
+  Seguridad Social y los NIF de empresa; lo que no cuadra sale en «Por comprobar», sin marcar.
+  Recuerda los tipos sin marcar. Avisa de las páginas escaneadas sin texto. La Seguridad Social
+  y los NIF de empresa los añadió Claude. No busca nombres ni direcciones (haría falta IA).
+  - **Fallo resuelto:** al tapar algo en mitad de una línea, el resto de la línea se corría una
+    letra a la izquierda y se metía bajo la caja → MuPDF olvida el ancho de la primera letra que
+    quita si el texto va en una lista (`TJ`) → antes de tapar, cada trozo se escribe aparte
+    (`pdf_content.strings_apart`). Pasaba desde siempre en «Tapar datos».
+- **V.7** (hecha): `core/split_size.py`, otra forma en «Dividir». Cada parte se escribe, se mide y
+  se vuelve a escribir con más o menos páginas hasta que no cabe ni una más, porque lo que pesa
+  una página no se sabe antes (las letras y las fotos se comparten). Un MB son 1.000.000 bytes,
+  como en «Preparar para enviar». Una página que sola pasa del máximo va aparte y se dice. Va en
+  un proceso propio, con «Cancelar». También lo ofrece «Preparar para enviar» si la copia no baja
+  del máximo (salvo en PDF/A: las partes no lo serían).
+  - Error resuelto: las partes de «Dividir» pesaban de más (39 páginas del BOE, de 330 KB a
+    2,3 MB) → cada página copiada llevaba su copia de las letras → se guarda con `garbage=4`,
+    que las junta (`combine._save`).
+  - Error resuelto (de antes, lo destapó una prueba al azar): una de cada varios cientos de
+    copias protegidas salía con el final mal escrito, y otros programas y la firma no la leían →
+    el número del archivo, hecho al azar, llevaba un «]» y se cortaba ahí → `protection_apart`
+    lo pide entero.
+- **V.8** (hecha): `core/layers.py` y la pestaña «Capas» del panel de la izquierda
+  (`ui/layer_panel.py`), que solo sale en los documentos que las tienen.
+  - Decidido: ver u ocultar no toca el archivo y se recuerda mientras está abierto, también al
+    dormir la pestaña. «Que se abra así» lo guarda en el PDF y se puede deshacer. Se imprime, se
+    extrae, se divide y se exporta lo que se ve (`combine.Source.layers`).
+  - Una capa se conoce por su nombre y su puesto entre las que se llaman igual, porque su número
+    cambia al guardar. Quien copie páginas usa `page_orders.copy_pages`, que lleva las capas.
+  - Error resuelto: al dividir, extraer, unir o insertar páginas de un plano salía a la vista lo
+    que estaba oculto → al copiar páginas se perdía la lista de capas del documento, y sin ella
+    se ve todo → `layers.carry` la lleva con las páginas.
+  - Error resuelto: con cuatro pestañas en el panel sus nombres se cortaban → el ancho se medía
+    antes de tener su letra → se mide al enseñarlo, y las que no caben van en una segunda fila.
+- **V.9** (hecha): anotaciones estándar (`FreeText` con `/CL`, `/BE` de nube, `Polygon`,
+  `PolyLine`, `Squiggly`), que se mueven, se cambian por sus puntos y se vuelven a editar como
+  las demás.
+  - La línea de varios tramos, el polígono y la nube están en «Formas» (`drawing.AddPath`,
+    `ui/path_tool`): un clic por esquina y doble clic al final; Intro, el botón derecho o cambiar
+    de herramienta también la terminan, y Deshacer quita la última esquina. Ya puesta, cada
+    esquina se arrastra, el punto redondo del medio de un lado saca otra, y el botón derecho
+    añade y quita puntos. La nube arrastrada es un rectángulo que se estira por su marco.
+  - El borde de la nube se dibuja aquí (`cloud_outline`), el mismo en la pantalla y en el PDF: el
+    de MuPDF empieza con un trozo suelto, y otros visores no lo dibujan.
+  - El globo es el cuadro de texto con punta de flecha (`AddTextBox.tip`, `core/callouts`), en el
+    menú de «Texto»: así tiene ya negrita, símbolos, marcas y corrector. Al moverlo, la punta
+    se queda. A un texto ya puesto se le pone o quita la flecha con el botón derecho.
+  - El subrayado ondulado va en el menú de «Subrayar» y usa su color y su opacidad: así la barra
+    no crece y no hay un color más que elegir.
+  - Comprobado con los motores de MuPDF, Poppler y PDFium (el de Edge y Chrome): salen iguales,
+    también en páginas giradas y recortadas.
+  - Error resuelto: el globo caía fuera de su sitio en páginas giradas y recortadas →
+    `page.transformation_matrix` olvida el recorte (y el aspecto de un texto girado tiene sus
+    propios ejes) → se usa `page_marks._to_pdf` y la matriz del aspecto.
+- **V.10** (hecho): «Vaciar el formulario», «Guardar los datos» y «Traer datos», en la flecha de
+  «Rellenar campos», en Editar → Formulario y con el botón derecho sobre un campo
+  (`core/form_data.py`, `ui/form_data_work.py`). Los datos salen a Excel, CSV, FDF o XFDF, y
+  vuelven de cualquiera de ellos o de otro PDF con el mismo formulario relleno. Excel va primero
+  porque un CSV abierto en Excel pierde los ceros de delante. La tabla es la misma que usa
+  «Rellenar en serie». Vaciar deja cada campo con el valor que trae el formulario (`/DV`, como
+  Acrobat) o en blanco. Las contraseñas y los campos ocultos no salen nunca al archivo.
+  Fallos que ya estaban, encontrados y arreglados aquí:
+  - Al elegir en una lista a la vista, la lista se quedaba en blanco y nunca se veía lo elegido →
+    el motor busca las opciones solo en la casilla (no en el campo de encima) y no marca las
+    elegidas → `forms.draw_list` la dibuja entera y con la marca, y se pueden elegir varias.
+  - Una casilla cuyo nombre interno lleva tilde («Sí», como en muchos impresos españoles) no se
+    marcaba o no se veía marcada → el motor da ese nombre unas veces leído y otras tal como está
+    escrito → `forms.raw_name` los compara siempre escritos igual.
+  - «Rellenar en serie» fallaba si el formulario tenía campos en más de una página → las casillas
+    de una página dejan de servir cuando se suelta la página → `forms.put_values` las guarda.
+  - El programa de Windows salía a veces sin poder traducir (lo paró su prueba en GitHub) → dos
+    piezas traen una DLL con el mismo nombre (`msvcp140-…`) y PyInstaller se queda con la primera
+    que encuentra, que cambia de una vez a otra → `packaging/build.py` pone las suyas a mano.
+- **V.11** (hecha): `core/page_marks.py`, `ui/page_marks_dialog.py` (tres pestañas: números y
+  textos, marca de agua, color de fondo) y «Varios archivos a la vez», que gana «Numerar las
+  páginas o poner una marca de agua». Se llega también desde «En varios documentos…».
+  - Decidido: el logotipo va en el centro, en una esquina o en toda la página (papel con
+    membrete), y se le puede quitar el fondo blanco. Se guarda una sola vez en el PDF aunque
+    salga en todas las páginas.
+  - Decidido: en las páginas escaneadas el color de fondo se multiplica por encima, porque por
+    detrás no se vería. Lo mismo con una marca de agua «detrás del texto».
+  - Decidido: en varios documentos, el orden de la lista es el de la numeración. Un documento
+    que falla no gasta números. Al terminar se dice qué páginas tiene cada uno y se puede copiar.
+  - Error resuelto: al cambiar la numeración salían los números dos veces → «Editar texto» junta
+    todo el contenido de la página en un trozo y el programa ya no reconocía el suyo → cada
+    marca se busca también dentro del contenido, entre sus señales (`page_marks._PIECE`).
+- **V.12** (hecha): «Póster» en «Páginas por hoja» del cuadro de imprimir, y «Imprimir en póster»
+  en la flecha de «Imprimir» y en el menú Archivo. El reparto es de `core/printing.plan_poster`;
+  las opciones y la vista previa, de `ui/poster_box`.
+  - Decidido: el tamaño se dice por hojas (de ancho × de alto), a tamaño real, por centímetros
+    de ancho o en tanto por ciento. De pie o tumbado lo elige el programa. Un A2 en cuatro A4
+    sale al 87 %, porque los márgenes y lo que se repite quitan papel; se dice.
+  - Decidido: las marcas y el número de hoja van fuera del dibujo, en un borde de 6 mm. Se
+    recorta arriba y a la izquierda y cada hoja se pega sobre la franja de la anterior.
+  - Cada hoja se dibuja por separado, solo su trozo: la página entera a ese tamaño no cabría en
+    la memoria.
+  - Error resuelto: todas las hojas menos la primera salían en blanco → el ayudante decía dónde
+    empieza cada trozo, pero al imprimir se tiraba ese dato → `render_service` lo pasa también.
+  - Error resuelto: «Pruebas en Windows» salía cancelada sin fallar ninguna → con tantas pruebas,
+    una máquina lenta de GitHub pasa de los 30 minutos que tenía de límite → el límite es de 50.
+- **V.13** (hecho): «Firmar y cerrar», en la flecha de «Firmar con certificado» y en Archivo;
+  también una casilla en la ventana del certificado y en «Firmar varios documentos». Es la
+  firma que certifica del estándar (DocMDP con `P 1`, `signing.sign_pdf(close=True)`). Una firma
+  normal ya delata los cambios; esta, además, declara que no se permite ninguno, y así lo dicen
+  la ayuda y la casilla.
+  - Lo puede hacer cualquier firma, no solo la primera (pensado para quien firma el último: la
+    empresa, el casero). Certificar solo se le permite a la primera (ISO 32000), así que las demás
+    bloquean el documento (`signing._LockingSigner`: FieldMDP de todo con `/P 1`), como «Bloquear el
+    documento tras firmar» de Acrobat. Las firmas anteriores no se tocan.
+  - En un hueco que ya tenía el documento, el bloqueo va solo dentro de la firma: ponerle `/Lock` al
+    campo es un cambio que los comprobadores estrictos cargan a quien firmó antes.
+  La casilla nunca sale marcada sola ni se recuerda, y avisa si quedan huecos de firma para otros.
+  - Con un documento cerrado (por Papiro o por otro programa): se dice al abrirlo, no se deja
+    firmar otra vez, y guardar cambios avisa siempre, también con una nota o un campo relleno
+    (que en un PDF solo firmado se guardan sin romper nada).
+  - «Comprobar firmas» dice lo que cada firma permite, y da por no válida la que se ha
+    incumplido (también las que solo permiten rellenar, `P 2`).
+  - Fallo que ya estaba: «Comprobar firmas» decía que un PDF firmado y protegido (con
+    contraseña o solo contra cambios) estaba dañado → se leía sin abrir antes su cifrado → ahora
+    usa la contraseña con la que se abrió.
+- **V.14** (hecha): «Editar líneas y recuadros», en el menú de «Editar texto», al lado de editar
+  imágenes. `core/page_shapes` lee los trazos del contenido de la página y `ui/shape_tool` los
+  elige y los cambia.
+  - Decidido: un clic elige la línea entera aunque el PDF la tenga a trozos (Word y los
+    navegadores dibujan las tablas celda a celda), otro clic solo el trozo, y el doble clic todo
+    lo unido. Los recuadros muy finos llenos de color cuentan como líneas: su color es el de
+    dentro y su grosor, su alto.
+  - Se cambian los puntos y no la matriz: una línea alargada no engorda. Lo que no se toca se
+    escribe igual que estaba, y Deshacer pone el contenido exacto de antes.
+  - Límites: no entra en los dibujos aparte (form XObject), y en un mapa con más de 6.000 trazos
+    dice que es demasiado.
+  - Error resuelto: al borrar una línea, las siguientes perdían su color → PyMuPDF escribe el
+    color en medio del trazo → esas órdenes se guardan delante.
+- **V.15** (hecho): las tres están en la flecha de «Modo lectura» (Leer), en Menú → Ver y, las dos
+  que sirven para estudiar, en «Más» de Anotar. Teclas F9 (como Edge), Ctrl+Mayús+H (como
+  Acrobat) y Ctrl+Mayús+G (como Word).
+  - «Ver solo el texto» (`ui/text_only.py`) va encima de las páginas, que siguen debajo en el
+    mismo sitio: por eso el índice, «Volver», la búsqueda, la voz, copiar, traducir y subrayar
+    funcionan igual y lo subrayado queda en el PDF. Los párrafos son los de V.4
+    (`core/reading_order.py`). Escribe solo las páginas de alrededor (80 como mucho), así que un
+    documento muy largo se abre igual de rápido. Coger una herramienta que trabaja sobre la
+    página, o ir a Rellenar u Organizar, vuelve a las páginas. No enseña imágenes, y las tablas
+    salen seguidas; se dice en la ayuda.
+  - «Desplazamiento automático» (`ui/auto_scroll.py`): mandos abajo, velocidad de 1 a 20 que se
+    recuerda, Espacio para y sigue, Escape lo quita. No va a la vez que la voz, que ya mueve la
+    página.
+  - «Contar palabras» (`core/word_count.py`): la ventana se queda abierta y cuenta otra vez al
+    seleccionar o al cambiar de página.
+  - Fallo que salió y también tenía V.4: «Tema 1», «Tema 2»… arriba de cada página se tomaba por
+    cabecera y se callaba → con la letra más grande que la del texto, es un título.
+- **V.16** (hecha): «Varias tareas seguidas», dentro de «Varios archivos a la vez»
+  (`core/many_files.STEPS`, `ui/steps_box.py`), y también en el menú Archivo y en «Convertir».
+  Las listas se guardan con nombre en los ajustes y hay cuatro ya hechas.
+  - Decidido: de cada documento sale una copia con todo hecho («… (listo)»). Los pasos se hacen
+    en una carpeta temporal: si uno falla no queda nada a medias y se dice cuál fue.
+  - Decidido: pasar a Word, a imágenes… saca otro archivo como está el documento en ese punto y
+    no cambia el PDF, que se guarda también si no se dice lo contrario.
+  - Cada paso nuevo se coloca donde mejor queda. PDF/A y contraseña van después de los otros
+    cambios (uno de los dos), porque lo que viniera detrás los estropearía; se avisa.
+  - La contraseña no se guarda nunca con la lista.
+  - Nuevas también sueltas en «Varios archivos a la vez»: quitar las hojas en blanco, fijar lo
+    rellenado, quitar los datos ocultos, PDF/A y poner contraseña.
+- **V.17** (hecha): `core/scan_read` lee la foto y `core/scan_edit` escribe en ella.
+  - Cómo va: la foto enderezada se lee como palabras con su letra (se elige comparando el
+    dibujo de cada fuente con la foto), su tamaño, su negrita y su color. Con eso se hace una
+    hoja invisible con texto de verdad, líneas y manchas (sellos, firmas), y encima trabaja el
+    mismo motor de «Editar texto» (`paragraphs._Change`). Lo que sale se pasa a los puntos de
+    la foto: lo que se mueve se copia tal cual, el hueco se rellena con papel de alrededor y
+    solo las palabras nuevas se dibujan, con el mismo desenfoque y grosor que las vecinas.
+  - La página solo se reconoce al hacer clic en ella (unos segundos); una vez cambiada, guarda
+    cómo son sus palabras (`LectorPDFScanLooks`) y ya se abre al momento. «Tapar datos» y copiar
+    páginas quitan o llevan ese apunte.
+  - El texto y la foto de antes no se quedan dentro del archivo. Una foto en blanco y negro lo
+    sigue siendo, salvo que se escriba en color.
+  - Límites: lo escrito a mano no se cambia; una página tumbada hay que girarla antes; dentro de
+    una página doblada o en perspectiva, las líneas curvas se tratan como rectas.
+  - Errores resueltos (síntoma → causa → arreglo):
+    - Las letras nuevas salían de otro tamaño → `Font.glyph_bbox` da la caja de toda la fuente,
+      no la de la letra → se miden dibujándolas.
+    - Faltaban casi todas las celdas de una tabla → Tesseract se las salta cuando hay líneas
+      alrededor → segunda lectura con lo que queda, sin líneas ni palabras ya leídas.
+    - Las palabras nuevas salían estrechas junto a una palabra corta → se alineaban palabras de
+      en medio que coincidían por casualidad con otras de encima → solo cuentan la primera y la
+      última de cada línea.
+    - «derechoa» en vez de «derecho a» → el reconocimiento junta palabras → se separan si en la
+      foto hay sitio de un espacio.
+    - Al crecer una fila quedaban muescas en las líneas verticales → se copiaba el cruce con la
+      línea que se iba → se rellena con un trozo limpio de la misma línea.
+    - Una palabra en rojo salía gris → la foto era de grises → pasa a color cuando hace falta.
+    - Un garabato de firma se leía como letras → se compara cada palabra dudosa con su dibujo, y
+      lo que no se parece se queda como dibujo.
+- **V.18, interfaz, Leer y Anotar** (hilo principal de la auditoría):
+  - **Interfaz.** Guardar, Deshacer y Rehacer están junto a «Menú» en los cuatro modos. «Menú →
+    Herramientas» tiene todas las funciones, por temas (`features.TOOL_MENUS`). «Rellenar y firmar»
+    tiene «Proteger» (tapar datos, contraseña, preparar para enviar). Los cuatro modos quedan a la
+    vista aunque falte sitio: antes ceden la caja de buscar y «Funciones» (`ui/mode_bar.py`). Un
+    aviso que no cabe abajo se lee entero encima (`ui/long_message.py`).
+  - **Comentarios** en lo resaltado, subrayado y dibujado: se guardan en `/Contents`, donde los
+    buscan los demás lectores. Un globito, solo en la pantalla, dice que hay uno.
+  - **«Aspecto»** de lo ya puesto (grosor, opacidad, línea, relleno, letra y tamaño) y «Hacer así
+    los siguientes» (`arrange.look_of`, `ui/picked_look.py`). Las imágenes puestas se giran.
+  - «Rotar → Girar otras páginas»: un tramo, o solo las pares o las impares
+    (`ui/rotate_dialog.py`). El aviso de que un documento tiene capas se pulsa para verlas
+    (`LongMessage.offer`).
+  - El botón derecho enseña solo lo que se puede usar. Esc conserva lo que se estaba escribiendo;
+    «Cancelar» lo descarta. Cambiar de modo suelta la herramienta que no está en la barra nueva.
+  - Errores resueltos (síntoma → causa → arreglo):
+    - Al pulsar Intro en la escala del plano, «1:50» pasaba a «1:20» y se medía mal → la ayuda de
+      Qt para completar elegía la primera de la lista → `setCompleter(None)` en las cajas donde
+      se escribe (escala, marca de agua, sello, nombre de campo).
+    - Un comentario puesto en Adobe sobre un subrayado nuestro no se veía, y se perdía al cambiarle
+      el color → solo se leía en las anotaciones ajenas → va en la orden (`comment`).
+    - Escribiendo un texto, al coger otra herramienta se perdía su primer gesto → ese clic solo
+      cerraba el texto → se cierra al coger la herramienta.
+    - Un texto al pie de la página perdía sus últimas líneas → seguía por debajo de la hoja → sube
+      lo justo (`arrange.raised`).
+    - La ventana no cabía en un portátil de 768 de alto → la página de bienvenida no se
+      desplazaba → va en una zona que se desplaza. La primera vez se abre maximizada.
+    - AvPág no hacía nada al abrir un documento desde fuera → el teclado estaba en los botones →
+      va a la página.
+    - Los títulos en negrita no se distinguían en «Ver solo el texto» → no se miraba si la línea
+      iba en negrita → `PageText.bold_lines`.
+- **V.18**, organizar, imprimir y exportar (hilo «Auditar organizar, imprimir y exportar»):
+  - Organizar (primera PR). Decisiones: «Extraer», «Eliminar», «Cambiar el tamaño» y «Partir»
+    preguntan qué páginas (las elegidas en las miniaturas, la que se lee, todas o las que se
+    escriban, `app/ui/pages_dialog.py`); al unir y al insertar se puede coger solo una parte de
+    cada documento; insertar admite Word, Excel… y soltar archivos entre las miniaturas; unir,
+    dividir o extraer algo pesado va en un proceso aparte, con progreso y «Cancelar», y si falla
+    o se cancela no queda ningún archivo a medias.
+  - Fallos arreglados, cada uno con su prueba:
+    - Arrastrar una miniatura no hacía nada → `setMovement(Static)` cierra el interior de la
+      lista a lo que se suelta → lo gestiona `ThumbnailList`, con una raya que dice dónde cae.
+    - Dividir, extraer o dividir por tamaño un PDF con contraseña dejaba las partes abiertas →
+      no se pasaba la contraseña → la llevan (casilla marcada de fábrica), y al unir se avisa de
+      que el nuevo se abre sin ella, con el botón para ponérsela.
+    - Al unir, dividir, extraer o insertar se perdían los enlaces a un sitio con nombre (los del
+      índice del BOE) y los de páginas en otro orden → el motor los rehace a su manera → se
+      copian tal como están escritos (`app/core/carried_links.py`).
+    - Dividir por tamaño no respetaba las capas ocultas → no se le pasaban → ya sí.
+    - Las pruebas en Linux salían «cancelled» en GitHub → pasaban de los 30 minutos del límite en
+      una máquina lenta → 50 minutos, como en Windows.
+  - Imprimir (segunda PR). Decisiones: se elige el papel (los que admite la impresora, los de
+    diario primero), la orientación, «Encoger solo lo que no quepa» y el tanto por ciento, y un
+    marco con varias páginas por hoja. El papel y las páginas no se recuerdan, porque dependen
+    del documento. La vista previa enseña cada hoja, y sale de las mismas cuentas que lo impreso
+    (`Layout` en `app/core/printing.py`), para que no puedan ser distintas. No hay bandeja ni
+    calidad: eso queda en las propiedades de la impresora del sistema.
+  - Recortar y numerar (misma PR). Decisiones: la parte que queda se marca en la propia página
+    (`app/ui/crop_preview.py`), y se puede recortar solo las pares o las impares.
+  - Más fallos arreglados:
+    - Los números nuevos se escribían encima de los que traía el documento, sin decirlo → no se
+      miraba lo que había debajo → avisa, y busca la distancia libre más cercana
+      (`page_marks.PageLook`; mira unas pocas páginas, no todas, para ir rápido, y con el archivo
+      leído en memoria: en Windows, un archivo abierto no se puede guardar encima).
+    - Al volver a numerar, la muestra enseñaba también los números viejos → en la copia de la
+      página no se sabe cuáles son nuestros → se quitan antes de copiarla.
+    - Quien solo quería una marca de agua ponía también números → vienen marcados en otra pestaña
+      → al marcar la marca de agua o el fondo se quitan, si nadie los ha pedido.
+    - «Comparar»: la lista tapaba lo que marcaba → va debajo de los dos documentos (`QDockWidget`).
+      Pedía siempre un archivo → ofrece los abiertos y las versiones guardadas. No miraba los
+      cambios sin guardar → los guarda antes, preguntando. Al quitar un apartado numerado salía
+      cambiado todo lo que venía detrás → el número de un apartado ya no sirve para emparejar.
+    - «Preparar para enviar» dejaba dentro del PDF los números, textos o logotipos que se habían
+      cambiado por otros → se guardan para poder deshacer → en esa copia se quitan
+      (`page_marks.forget_the_old`).
+    - «Exportar» el texto de un escaneado hacía un archivo vacío → no lo hace y dice qué hacer.
+    - «De foto a PDF»: textos cortados en los botones, y Intro añadía fotos en vez de crear el PDF →
+      dos filas, y `theme.enter_presses` dice qué botón pulsa Intro.
+  - Numeración y restricciones (tercera PR). Decisiones: el número que el documento da a cada
+    página (i, ii, iii…) va con ella, porque es el que lleva impreso: a las partes, al documento
+    unido y a su nuevo sitio al moverla (`app/core/page_numbers.py`). Una hoja nueva entre medias
+    no lleva número y no cambia el de las demás; al unir, un documento sin numeración sigue la
+    cuenta. Lo que el autor no deja hacer (imprimir, copiar, cambiar) pasa a lo que sale de dividir,
+    extraer y unir, con su misma contraseña de autor; si hay varios autores se suma lo que prohíbe
+    cada uno, y entonces la contraseña de autor es una al azar (`combine.Limits`). Se avisa.
+    - Se perdía la numeración al dividir o unir, y al deshacer una eliminación volvía cambiada → el
+      motor la guarda por posición, no por página → se lee antes de cada cambio y se escribe después.
+      Tras un cambio, «Página» volvía a 1, 2, 3 hasta reabrir → la ventana la olvidaba → se la
+      vuelve a decir el proceso que dibuja.
+    - Las partes de un PDF con restricciones salían sin ellas → se hacían en un documento nuevo →
+      se hacen en el mismo, vaciado, que es la única forma de conservar su protección.
+    - Una parte con contraseña salía en blanco (visto en las pruebas) → preguntar `needs_pass` a un
+      documento ya abierto le cambia la clave al motor → se pregunta a otra copia del archivo.
+- **V.18, editar y convertir** (hilo propio, 27/12/2026). Usado con ratón y teclado de verdad:
+  - Al arrastrar una línea o un recuadro salía «Ha ocurrido un error» → el dibujo de lo que se
+    mueve se llamaba con datos de más, y las pruebas arrastraban sin pintar → arreglado, y la
+    prueba ahora pinta a mitad de camino. Regla: una prueba de arrastrar pinta la ventana.
+  - Ctrl+S no hacía nada mientras se escribía el primer cambio (párrafo, nota, texto o campo)
+    → «Guardar» solo se encendía con cambios ya hechos → también mientras se escribe
+    (`PdfView.has_draft`).
+    Cuenta también un cambio de letra, de lado o de sitio con las mismas palabras
+    (`TextEditor.changed`); abrir un párrafo sin tocarlo no enciende nada.
+  - Las pruebas de ventanas se cerraban de golpe alguna vez → una prueba que contesta «Cancelar»
+    destruía la ventana con su ayudante trabajando → `conftest.window` lo para siempre antes.
+  - Para escribir algo nuevo había que ir a otro modo → con «Editar texto», doble clic donde no
+    hay nada escribe ahí (también en una casilla vacía), con la letra del texto de al lado.
+  - Al mover una imagen de un PDF hecho con Word, LibreOffice o Chrome, desaparecía o salía
+    cortada → esos programas la dibujan dentro de una ventana (`re W n`) que no se movía con
+    ella → `page_images` la saca de las ventanas que la cortarían y respeta las que son un
+    recorte de verdad (`_Window`, `_drawn_again`).
+  - «Editar imágenes» solo tenía el botón derecho → una barra encima de la elegida
+    (`ui/image_tool.py`): sustituir, girar, voltear, recortar, delante, detrás, copiar,
+    guardar y borrar. Al arrastrar se ve la imagen, y sigue elegida después de cada cambio.
+    El recorte es una ventana del propio PDF: la imagen sigue entera en el archivo, se puede
+    volver a estirar y la ayuda lo avisa.
+  - En las páginas giradas (`/Rotate`: apaisadas, enderezadas, giradas en Organizar) no se podía
+    editar ni reemplazar, y el texto en vertical tampoco → `core/page_level.py` presta la página
+    puesta derecha para esas palabras y al acabar la deja como estaba (una sola vuelta, aunque se
+    cambie muchas veces). `PageParagraph.level` dice cuánto hay que girar la página y `turned`
+    cómo se ve; lo que no está derecho en pantalla se escribe en el panel. Lo inclinado sigue
+    sin poder editarse.
+  - Una línea del BOE, al moverla, desaparecía → la misma causa que las imágenes: cada una va
+    por una ventana de su tamaño → `page_shapes` la saca de esa ventana (`_cut_there`).
+  - «Editar texto» con Ctrl+A soltaba la herramienta sin decir nada → ahora sigue en la mano y
+    explica que hay que pulsar un párrafo. El tamaño «10,6» se leía «0,6» → casilla más ancha.
+  - «Pasar a Word» comparado página a página con el original (LibreOffice). `core/page_dress.py`
+    dice qué es cada dibujo para el texto: punto de una lista, subrayado o tachado, marcador,
+    recuadro de un aviso, columna de color de un currículum, línea bajo un título. Lo que no es
+    nada de eso sigue siendo un dibujo (un diagrama se queda como imagen).
+    - Las viñetas y los números son listas de Word (`numbering.xml`). Un número suelto se deja
+      escrito: puede no ser una lista.
+    - Los avisos y la columna lateral van como tablas sin líneas (`Table.layout`): sangrías y
+      sombreados de párrafo no aguantan listas dentro.
+    - Dos celdas con textos muy juntos salían como una (también en PowerPoint y Excel) → los
+      textos se partían por el hueco y no por la celda → las tablas se buscan antes que las líneas
+      y `_split_line` corta en el borde. También las tablas con línea solo bajo cada fila.
+    - Las columnas no se veían si solo estaban en parte de la página; ahora, y también tres o más.
+    - Las páginas giradas (`/Rotate` o escritas de lado) se enderezan con `levelled` antes de leer.
+    - Texto reconocido: cada línea salía de un tamaño → se calcula por su anchura y se iguala.
+    - Entre párrafos queda la separación del original, y la página más llena manda en el margen.
+  - Excel: un teléfono («600 123 456») salía como número → se deja como texto.
+- **V.18, rellenar, firmar y proteger** (hilo aparte de la auditoría):
+  - Al escribir en un campo, la letra se ve ya como va a quedar (tamaño, tipo, color y lado), con
+    una letra en cada casilla si el campo las tiene (`ui/field_editor.CellsBox`). Tab selecciona lo
+    que había; un clic pone el cursor donde se pulsa. Los desplegables enseñan su flecha y se
+    abren con las teclas de flecha; en los que dejan escribir, el clic enseña todas las opciones.
+  - Un campo sin nombre de verdad («Texto1», «undefined_2») se llama como lo que pone impreso al
+    lado: así «Mis datos», «Rellenar en serie» y «Guardar los datos» lo entienden
+    (`forms.says_nothing`, `form_detect.printed_label`).
+  - «Crear formulario»: «Una casilla para cada letra» para el DNI, el código postal o una cuenta.
+  - «Rellenar en serie»: se eligen las filas («2-5, 8», con el número que se ve en Excel), se ve
+    cada una antes de crear y los importes y las fechas salen como en la tabla (`series.Table`).
+  - Sellos: los de palabras (PAGADO, COPIA… o propios) llevan marco y color, y el sello o la firma
+    se ven bajo el ratón antes de ponerlos. La fecha va en la misma imagen que la firma a mano,
+    para que se muevan juntas (`my_signature.with_date`).
+  - Certificado: un hueco de firma vacío dice «Firmar aquí» y se firma con un clic. Tras firmar se
+    enseña la firma, en el mismo modo. En un documento cerrado por su firma, el aviso sale con el
+    primer cambio, no al guardar.
+  - Tapar datos: lo que queda negro y lo que se borra es lo mismo (`redaction._fitted`): una letra
+    cogida a medias se tapa entera y una línea que la caja solo roza (menos de un tercio de su
+    alto) se queda como estaba. Sobre una imagen o texto inclinado, la caja no se ajusta.
+  - Errores resueltos (síntoma → causa → arreglo):
+    - Lo escrito en un campo salía pequeño mientras se escribía → el estilo general de los cuadros
+      de texto ganaba al tamaño pedido → el campo lleva su propio estilo.
+    - Un importe que va a la derecha se iba a la izquierda al rellenarlo → el motor solo mira el
+      lado (`/Q`) en la casilla, no en el campo de encima ni en el formulario → se copia antes.
+    - Al rellenar deprisa, un campo recién escrito se veía vacío un momento → llegaba después una
+      lectura hecha antes → lo recién escrito manda hasta que acaba el cambio (`PdfView._filled`).
+    - Tab saltaba de lado a lado en una fila → dos campos de la misma fila nunca están a la misma
+      altura exacta → las filas se forman por lo que se solapan.
+    - Un hueco de firma sin firmar salía con una bandera naranja «SIGN», también al imprimir → la
+      pinta el motor, no está en el PDF → `forms.without_sign_flags` al dibujar.
+    - Tapar una línea vaciaba también la de debajo, sin taparla → el motor quita una letra si la caja
+      toca el espacio que la rodea → las letras y lo negro se quitan en dos pasos, cada uno con su
+      caja.
+    - Al tapar una sola letra, el resto de la línea se movía a su sitio, debajo de lo negro → el motor
+      olvida su ancho si no es la primera de su cadena → `pdf_content.letters_apart`.
+    - «Guardar» y Ctrl+S no hacían nada mientras se escribía → el cambio aún estaba en el cuadro →
+      cuenta desde la primera letra (`PdfView.has_draft`).
+    - Esc no dejaba de firmar → el teclado seguía en el botón → al elegir una herramienta pasa a la
+      página. Lo mismo con Ctrl+Z tras «Buscar y tapar».
+    - Intro en «Rellenar en serie» pulsaba «Cambiar…» → el botón principal se elige antes de estar en
+      la ventana → se elige después.
+    - En otros idiomas, «Firmar varios» prometía «-signed» y guardaba «-firmado» → el nombre estaba
+      fijo → `batch_signing.signed_copy_name` usa el del idioma.
+
 ## Después de la publicación y de la Fase 7
 Tareas que se harán cuando estén terminadas R.5 (publicación) y la Fase 7.
 
 | # | Tarea | Terminado cuando… | Estado |
 |---|-------|-------------------|--------|
-| P.1 | Medir el rendimiento con PDFs reales (decidido por Julen el 17/12/2026): con documentos de verdad (un PDF largo de apuntes como el «Tema 6», un BOE, un escaneado), medir cuánto tarda en abrirse el programa, cuánto en abrir cada PDF, cómo van los saltos de página y el dibujado al desplazarse, y cuánta memoria usa con PDFs muy grandes. Se arregla solo lo que se note de verdad al usarlo | Hay una tabla con las medidas y, si algo se notaba, el arreglo con las medidas de antes y después; si no sale nada notable, se apunta así y la tarea se cierra sin cambios | ⬜ |
+| P.1 | Medir el rendimiento con PDFs reales (decidido por Julen el 17/12/2026): con documentos de verdad (un PDF largo de apuntes como el «Tema 6», un BOE, un escaneado), medir cuánto tarda en abrirse el programa, cuánto en abrir cada PDF, cómo van los saltos de página y el dibujado al desplazarse, y cuánta memoria usa con PDFs muy grandes. Se arregla solo lo que se note de verdad al usarlo | Hay una tabla con las medidas y, si algo se notaba, el arreglo con las medidas de antes y después; si no sale nada notable, se apunta así y la tarea se cierra sin cambios | 🔶 en el pull request: medido con PDF muy pesados en un ordenador limitado a la velocidad de uno viejo, y arreglado lo que se notaba (26/12/2026, antes de la Release por decisión de Julen). Falta medir en un portátil viejo de verdad |
 | P.2 | Arreglos de la auditoría de Windows, Mac y Linux (pedida por Julen el 24/12/2026; diez fallos, todos con su prueba, en `tests/core/test_undo_after_saving.py`, `test_answers_travel.py`, `test_signature_check.py`, `test_journal.py`, `test_saving.py` y `tests/ui/test_changes_on_their_way.py`) | Quito una imagen de una página, guardo y pulso Deshacer: la página vuelve entera. Tapo un dato en una página numerada, guardo y no queda en el archivo | ✅ fusionado (PR 202 y 203, 24/12/2026). Va en la versión 1.4.0 (la 1.3.2 no se publicó aparte, decidido por Julen el 25/12/2026) |
 
 Notas de P.1:
@@ -3431,6 +3969,27 @@ Notas de P.1:
   `tests/ejemplos/` para que cualquiera pueda repetir las medidas. Ningún
   documento de nadie se sube al repositorio.
 - Si no sale nada notable, se queda como está (decisión de Julen).
+- **Cambio de idea (26/12/2026):** Julen avisa de que su ordenador es muy potente y mucha
+  gente usará portátiles viejos y PDF más pesados. Se midió en Linux dejando al programa
+  0,6 de un núcleo, con PDF inventados (no están en el repositorio por su tamaño):
+
+  | Qué | Antes | Después |
+  |---|---|---|
+  | Abrir el programa | 1,64 s | 1,30 s |
+  | Abrir un formulario de 2.400 campos | 2,22 s | 0,60 s |
+  | Abrir un libro de 3.000 páginas | 0,89 s | igual |
+  | Saltar a otra página del libro | 0,2 s o menos | igual |
+  | Buscar en las 3.000 páginas (el primer resultado sale al momento) | 11,5 s | igual; la segunda vez, 0,7 s |
+  | Abrir un escaneado de 443 MB / saltar de página | 1,1 s / 0,5 s | igual |
+  | Saltar a un plano de 120.000 líneas por página | 5,3 s | 4,15 s |
+
+- **Qué se cambió:** la firma con certificado se carga al usarla y no al abrir el programa
+  (`core/signing_base.py`); los campos de los formularios se leen página a página después
+  de dibujar; una página muy cargada se dibuja a tiras y se deja a medias si ya no se mira
+  (`render_service.render_in_strips`); la memoria que se usa para ir más rápido depende de
+  la que tenga el ordenador (`core/computer.py`).
+- **Lo que no baja:** una página con más de cien mil líneas tarda unos 2 s en ese ordenador;
+  es lo que tarda el motor.
 
 Notas de P.2 (síntoma → causa → arreglo):
 - **Página en blanco** al deshacer un cambio de imagen ya guardado → la orden solo

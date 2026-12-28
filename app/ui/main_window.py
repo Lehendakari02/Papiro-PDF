@@ -1,12 +1,15 @@
 """Main window: the work modes, their tools and the function finder."""
 
 import contextlib
+import difflib
+import json
 import os
 import shutil
 import sys
 import tempfile
 import threading
 import time
+from collections.abc import Callable
 from dataclasses import replace
 from datetime import datetime
 from pathlib import Path, PurePosixPath
@@ -58,6 +61,7 @@ from PySide6.QtWidgets import (
     QMessageBox,
     QProgressDialog,
     QPushButton,
+    QScrollArea,
     QSizePolicy,
     QSplitter,
     QStackedWidget,
@@ -71,16 +75,19 @@ from PySide6.QtWidgets import (
 from app import APP_NAME, BUILD_LABEL, __version__
 from app.core import (
     about,
+    arrange,
     attachments,
     batch_signing,
     certificate_settings,
     clean_copy,
     combine,
     compress,
+    drawing,
     excel_export,
     export,
     extract_images,
     file_work,
+    form_data,
     i18n,
     mail,
     many_files,
@@ -92,6 +99,7 @@ from app.core import (
     pen,
     photo_scan,
     pictures,
+    pptx_export,
     prepare_send,
     protection,
     reading,
@@ -104,6 +112,7 @@ from app.core import (
     shortcuts,
     signature_check,
     split_pages,
+    split_size,
     stamps,
     symbols,
     tab_sleep,
@@ -112,7 +121,16 @@ from app.core import (
     word_export,
     xfa,
 )
-from app.core.commands import HIGHLIGHT, MARKUP_KINDS, STRIKEOUT, UNDERLINE, CommandError
+from app.core.annotation_list import Entry
+from app.core.commands import (
+    HIGHLIGHT,
+    MARKUP_KINDS,
+    SQUIGGLY,
+    STRIKEOUT,
+    UNDERLINE,
+    CommandError,
+    Together,
+)
 from app.core.compare import Comparison
 from app.core.conversations import AUTHOR_SETTING
 from app.core.doc_links import DocLink, relative_file, resolve
@@ -121,12 +139,18 @@ from app.core.drawing import (
     ARROW,
     BOX,
     BRACE,
+    CLOUD,
+    DISTANCE,
     DOUBLE_ARROW,
     DRAW,
     ELBOW,
     ERASER,
     LINE,
+    MEASURES,
     OVAL,
+    PATH_SHAPES,
+    POLYGON,
+    POLYLINE,
     RHOMBUS,
     SHAPE_TOOL,
     TRIANGLE,
@@ -148,9 +172,12 @@ from app.core.marker_styles import (
     STYLED_KINDS,
     TEXT_SIZES,
     MarkerStyles,
+    from_hex,
+    to_hex,
 )
+from app.core.measures import MEASURE_COLOR, AddMeasure, tidy_title
 from app.core.my_data import MyData, Profiles, choice_for
-from app.core.notes import MONO, NOTE, SANS, SERIF, TEXT_BOX
+from app.core.notes import CALLOUT, MONO, NOTE, SANS, SERIF, TEXT_BOX, AddTextBox, Remove, Replace
 from app.core.ocr import OcrError
 from app.core.ocr_cache import FOLDER_NAME as OCR_CACHE_FOLDER
 from app.core.ocr_cache import OcrCache
@@ -159,16 +186,18 @@ from app.core.paragraphs import NO_ROOM, EditParagraph
 from app.core.paths import data_dir, is_portable
 from app.core.printing import BOOKLET
 from app.core.replace_text import ACROSS, NOWHERE, ReplaceText, reason_said
+from app.core.scan_read import LYING, UNREAD
 from app.core.search import SearchHit
 from app.core.settings import Settings
-from app.core.signing import (
+from app.core.signing_base import (
+    DocumentClosed,
     NotAllowed,
     PasswordProtected,
     SigningError,
     TimestampFailed,
     Visible,
-    WindowsStoreSigner,
     empty_signature_fields,
+    is_store_signer,
     sign_pdf,
 )
 from app.core.stamps import Stamp
@@ -179,45 +208,63 @@ from app.core.versions import FOLDER_NAME as VERSIONS_FOLDER
 from app.core.versions import Version, VersionError, Versions
 from app.core.windows_store import CardBlocked, NoCard, SigningCancelled, StoreError, WrongPin
 from app.core.xfa import XfaKind
-from app.ui import color_naming, help_topics, icons, paragraph_tool, picture_input
+from app.ui import (
+    color_naming,
+    help_topics,
+    icons,
+    paragraph_tool,
+    picture_input,
+    printer_papers,
+    text_only,
+)
 from app.ui import spelling as spell_marks
 from app.ui import theme as theme_module
 from app.ui.about_dialog import AboutDialog
 from app.ui.attachments_dialog import AttachmentsDialog
+from app.ui.auto_scroll import AutoScrollBar
 from app.ui.batch_sign_dialog import BatchSignDialog
 from app.ui.clean_dialog import CleanDialog
 from app.ui.color_menu import ColorMenu
 from app.ui.command_palette import CommandPalette
-from app.ui.compare_window import CompareWindow
+from app.ui.compare_window import CompareChooser, CompareWindow
 from app.ui.crop_dialog import SETTING as CROP_SETTING
 from app.ui.crop_dialog import CropChoice, CropDialog
 from app.ui.document_page import DocumentPage
 from app.ui.error_reporting import ErrorReporter, ProvokedError
 from app.ui.favourites_bar import FavouritesBar
 from app.ui.features import (
+    ALSO_IN_MENU,
     FEATURES,
     GROUP_STARTS,
     GROUPS,
     MODES,
+    QUICK,
+    TOOL_MENUS,
     Feature,
     Mode,
     translate,
 )
+from app.ui.form_data_work import FormDataWork
 from app.ui.help_window import HelpWindow, TipBanner
 from app.ui.key_names import KeyCommand, key_hint
 from app.ui.library_window import LibraryWindow
 from app.ui.link_dialog import LinkDialog, LinkTarget
+from app.ui.long_message import LongMessage
 from app.ui.mail_dialog import MailChoiceDialog
 from app.ui.many_files_dialog import ManyFilesDialog, ManyFilesResult
 from app.ui.margin_dialog import MarginChoice, MarginDialog
 from app.ui.margin_dialog import remember as remember_margin
 from app.ui.margin_dialog import remembered as remembered_margin
+from app.ui.measure_tool import MAX_TIMES, MEASURE_TOOL, MIN_TIMES, Asked
+from app.ui.mode_bar import ModeBar
 from app.ui.my_data_dialog import MyDataDialog, datum_names, profile_title
 from app.ui.organize_dialogs import (
+    DEFAULT_PART_MB,
     EXCEL,
     IMAGES,
     INTERLEAVE,
     PICTURES,
+    POWERPOINT,
     WORD,
     AuthorPasswordDialog,
     CompressDialog,
@@ -234,36 +281,45 @@ from app.ui.organize_dialogs import (
 from app.ui.page_box import PageBox
 from app.ui.page_marks_dialog import SETTING as PAGE_MARKS_SETTING
 from app.ui.page_marks_dialog import PageMarksDialog
+from app.ui.pages_dialog import DeletePagesDialog, ExtractPagesDialog
 from app.ui.paragraph_tool import ELSEWHERE
 from app.ui.password_dialog import PasswordDialog
 from app.ui.pdf_view import (
     FORM_TOOL,
     IMAGE_TOOL,
     PARAGRAPH_TOOL,
+    PLACE_TOOL,
     REDACT_TOOL,
+    RULES_TOOL,
     SIGN_TOOL,
     SNAPSHOT_TOOL,
+    STAMP_TOOL,
     PdfView,
 )
 from app.ui.photo_scan_dialog import LOOK_SETTING, PhotoScanDialog, photo_types
 from app.ui.prepare_dialog import PrepareDialog
 from app.ui.print_dialog import PrintChoices, PrintDialog
-from app.ui.print_run import PrintRun
+from app.ui.print_run import PrintRun, picture_of
 from app.ui.properties_dialog import PropertiesDialog
+from app.ui.read_aloud import ReadAloudBar
 from app.ui.recognize_again_dialog import RecognizeAgainDialog
 from app.ui.recovery_dialog import RecoveryDialog
+from app.ui.rotate_dialog import RotateDialog
+from app.ui.scale_dialog import ScaleChoice, ScaleDialog
 from app.ui.scan_dialog import FOLDER_SETTING as SCAN_FOLDER_SETTING
 from app.ui.scan_dialog import ScanDialog
 from app.ui.search_panel import SearchPanel
 from app.ui.series_dialog import SeriesDialog
 from app.ui.settings_dialog import SettingsDialog
 from app.ui.shape_icons import shape_icon
+from app.ui.shape_tool import MANY
 from app.ui.side_by_side import BesideArea
 from app.ui.side_panel import SidePanel, Tab
 from app.ui.sign_dialog import CertificateDialog
 from app.ui.signature_dialog import SignatureDialog
 from app.ui.signatures_dialog import SignaturesDialog
-from app.ui.stamp_dialogs import PictureStampDialog, ReceivedDialog
+from app.ui.stamp_dialogs import PictureStampDialog, ReceivedDialog, WordsStampDialog
+from app.ui.steps_box import step_name
 from app.ui.text_recognition import TextRecognition
 from app.ui.theme import PAPER_SETTING, THEME_SETTING, Paper, Theme, apply_theme
 from app.ui.tool_strip import ToolStrip
@@ -272,6 +328,7 @@ from app.ui.unsaved_dialog import CANCEL, DISCARD, SAVE, UnsavedDialog
 from app.ui.updater import UpdateBanner, Updater
 from app.ui.versions_dialog import RESTORE, VIEW, VersionsDialog
 from app.ui.when import when_text
+from app.ui.word_count_dialog import WordCountDialog
 from app.ui.zoom_control import ZoomControl
 
 
@@ -287,14 +344,17 @@ def signed_suffix() -> str:
 
 
 EXPORT_SETTING = "exportar"  # what «Exportar» took out last time
+TASK_LISTS_SETTING = "varios_archivos/listas"  # «Varias tareas seguidas», with their names
 MANY_FILES_SETTING = "varios_archivos/opciones"  # what was chosen last time
 COMPRESS_SETTING = "comprimir/nivel"  # the level «Comprimir» used last time
 PREPARE_SETTING = "preparar_envio"  # what «Preparar para enviar» chose last time
+SPLIT_SIZE_SETTING = "dividir/megas"  # the size of the parts «Dividir» made last time
 CLEAN_SETTING = "copia_sin_anotaciones"  # what «Copia sin anotaciones» chose last time
 # «Apoyar» in the corner of the bar below: shown unless turned off in Ajustes (task R.5).
 SUPPORT_BUTTON_SETTING = "apoyar/boton"
 SERIES_SETTING = "rellenar_en_serie"  # what «Rellenar en serie» chose last time
 SERIES_TABLE_SETTING = "rellenar_en_serie/carpeta_tabla"  # where the last table was
+DATA_KINDS_SETTING = "tapar/tipos_sin_marcar"  # kinds of data left unticked last time
 COVER_WARNING_SETTING = "tapar/avisar"  # whether «Tapar datos» explains itself first
 CERTIFICATE_SETTING = "firma/certificado"  # the certificate of Windows used last
 CERTIFICATE_FILE_SETTING = "firma/archivo"  # the certificate file used last
@@ -304,12 +364,28 @@ MIN_BUTTON_HEIGHT = 40
 # The row with the menu, the modes and the search box is a little lower.
 BAR_BUTTON_HEIGHT = 34
 STATUS_MESSAGE_MS = 6000
+LIGHT_WORK_BYTES = 3_000_000  # joining or cutting so little is done at once, with no window
+PRINT_PREVIEW_PIXELS = 700  # of the longest side of the page in the print window
 CLOSED_TABS_KEPT = 20  # documents Ctrl+Mayús+T can open again, the last first
 STATUS_MESSAGE_LONG_MS = 12000  # a message with more to read
 LAST_FOLDER_SETTING = "ultima_carpeta"
+COMPARE_HEIGHT = 210  # of the list of changes, under the documents
 WELCOME_RECENT = 5  # recent documents offered on the welcome page
 # The tools of each mode with their names under the drawing, or only the drawings.
 TOOLBAR_SETTING = "barra_herramientas"
+# Where the button of each tool is; the ones not here are of Anotar.
+MODES_OF_TOOLS = {
+    SNAPSHOT_TOOL: (Mode.READ,),
+    TEXT_BOX: (Mode.STUDY, Mode.FILL_SIGN),
+    STAMP_TOOL: (Mode.FILL_SIGN,),
+    SIGN_TOOL: (Mode.FILL_SIGN,),
+    PLACE_TOOL: (Mode.FILL_SIGN,),
+    FORM_TOOL: (Mode.FILL_SIGN,),
+    PARAGRAPH_TOOL: (Mode.ORGANIZE,),
+    IMAGE_TOOL: (Mode.ORGANIZE,),
+    RULES_TOOL: (Mode.ORGANIZE,),
+    REDACT_TOOL: (Mode.FILL_SIGN, Mode.ORGANIZE),
+}
 WINDOW_SETTING = "ventana"  # size, place and maximized, as Qt keeps them
 
 
@@ -336,10 +412,12 @@ MARKERS_SETTING = "rotuladores"  # colour and opacity of each marking tool
 FAVOURITES_SETTING = "favoritas"  # the favourite tools, in the order of their bar
 TOOLBAR_NAMES, TOOLBAR_ICONS = "nombres", "iconos"
 TOP_SEARCH_WIDTH = 280
-TOP_SEARCH_MIN_WIDTH = 200  # in a narrow window it gives up some width first
+TOP_SEARCH_MIN_WIDTH = 110  # in a narrow window it gives up some width first
 SIDE_PANEL_SETTING = "panel_lateral"  # "", "miniaturas", "indice" or "anotaciones"
 SUMMARY_FORMAT_SETTING = "resumen/formato"  # "pdf" or "docx": the last one chosen
 TWO_PAGES_SETTING = "vista/dos_paginas"  # {"on", "cover"}: how the last change left it
+MEASURE_SCALE_SETTING = "medir/escala"  # what the scale dialog offers: the last one given
+MEASURE_SETTING = "medir/como"  # what was measured last, and how: kind, colour, scale…
 SHEET_SETTING = "hoja_nueva"  # the kind of sheet Insertar hoja puts: the last one chosen
 
 
@@ -494,6 +572,7 @@ class MainWindow(QMainWindow):
         self._build_tool_keys()
         self._build_mode_bar()
         self._build_tool_bars()
+        self.form_work = FormDataWork(self)  # emptying a form, and its data (V.10)
         self._build_menus()
         self.welcome = self._build_welcome()
         # Every open document is a page of this stack, with a tab above it.
@@ -546,6 +625,29 @@ class MainWindow(QMainWindow):
         self.halves.setStretchFactor(2, 0)
         self.translate_panel.hide()
         central_layout.addWidget(self.halves, 1)
+        # «Leer en voz alta» (task V.4): its controls, under the documents.
+        self.read_aloud_bar = ReadAloudBar(self.settings)
+        self.read_aloud_bar.closed.connect(lambda: self.pdf_view.setFocus())
+        self.read_aloud_bar.state_changed.connect(self._refresh_toggles)
+        self.read_aloud_bar.closed.connect(self._refresh_toggles)
+        self.read_aloud_bar.recognise_wanted.connect(self._recognise_to_read)
+        self.read_aloud_bar.help_wanted.connect(lambda: self.open_help("read_aloud_voices"))
+        self.read_aloud_bar.show_wanted.connect(self._bring_view)
+        self.read_aloud_bar.went_wrong.connect(
+            lambda error: self.reporter.log.record(type(error), error, None, "leer en voz alta")
+        )
+        central_layout.addWidget(self.read_aloud_bar)
+        # «Desplazamiento automático» (task V.15), in the same place.
+        self.auto_scroll_bar = AutoScrollBar(self.settings)
+        self.auto_scroll_bar.closed.connect(lambda: self.pdf_view.setFocus())
+        self.auto_scroll_bar.closed.connect(self._refresh_toggles)
+        self.auto_scroll_bar.ended.connect(
+            lambda: self.statusBar().showMessage(
+                self.tr("Has llegado al final del documento."), STATUS_MESSAGE_MS
+            )
+        )
+        central_layout.addWidget(self.auto_scroll_bar)
+        self.word_count_dialog = None
         self.setCentralWidget(central)
         # A click in one half makes the tools act on its document.
         QApplication.instance().focusChanged.connect(self._focus_moved)
@@ -564,11 +666,6 @@ class MainWindow(QMainWindow):
         self.document_tabs.beside_asked.connect(self._beside_from_tab)
         self.document_tabs.menu_asked.connect(self._tab_menu)
         self.document_tabs.tabMoved.connect(self._tab_moved)
-
-        self.search_action = QAction(self.tr("Buscar en el documento"), self)
-        self.search_action.setShortcut(QKeySequence(QKeySequence.StandardKey.Find))
-        self.search_action.triggered.connect(self.show_search)
-        self.addAction(self.search_action)
 
         self.statusBar().setSizeGripEnabled(True)
         self.page_box = PageBox(self.pdf_view)
@@ -641,12 +738,16 @@ class MainWindow(QMainWindow):
 
             linux_card.ask_pin = self._ask_card_pin
         self._sign_when_saved: DocumentPage | None = None
+        # «Firmar aquí»: the place clicked, until the certificate is asked for.
+        self._sign_in: tuple[DocumentPage, int, str, object] | None = None
+        self._closing = False  # the signature being made closes the document
         # For the tests, Unir / Dividir / Extraer: whether to save first, the
-        # documents to join, how to cut (parts, titles, folder) and where the
-        # result goes (given the proposal).
+        # documents to join, how to cut (parts, titles, folder; or a function that
+        # fills the window in) and where the result goes (given the proposal).
         self.save_first_answer: bool | None = None
         self.merge_answer: list[Path] | None = None
         self.split_answer = None
+        self.split_prepared_answer: bool | None = None  # cut the copy that is too big?
         # For the tests, Insertar páginas: the files chosen and where they go.
         self.insert_files_answer: list[Path] | None = None
         self.insert_where_answer: int | None = None
@@ -665,10 +766,8 @@ class MainWindow(QMainWindow):
         # Instead of the «Exportar» window: takes it and says whether to go on;
         # and instead of asking where: takes the proposal, gives the file or folder.
         self.export_answer = None
-        # Instead of asking: whether to go on after the «Tapar datos» warning,
-        # and the text «Buscar y tapar» covers.
+        # Instead of asking: whether to go on after the «Tapar datos» warning.
         self.cover_warning_answer: bool | None = None
-        self.cover_text_answer: str | None = None
         # For the tests: what «Corregir texto» writes, without asking.
         self.correct_text_answer: str | None = None
         self.export_target_answer = None
@@ -701,7 +800,7 @@ class MainWindow(QMainWindow):
         self._file_work: file_work.FileWork | None = None
         self._then_when_saved = None  # (page, what to do) once it is saved
         self.save_as_answer = None
-        self.new_stamp_answer: str | None = None  # the tests answer without asking
+        self.new_stamp_answer: Stamp | None = None  # the tests answer without asking
         # The files of «Poner imagen», for the tests.
         self.add_image_answer: list[str] | None = None
         # (name, picture) of a new stamp made of a picture, and the settings of
@@ -739,6 +838,7 @@ class MainWindow(QMainWindow):
         self.support_button.setAccessibleName(self.tr("Apoyar el proyecto"))
         self.support_button.setFocusPolicy(Qt.FocusPolicy.TabFocus)
         self.statusBar().addPermanentWidget(self.support_button)
+        self.long_message = LongMessage(self.statusBar(), self)
         self.show_support_button(self.settings.get(SUPPORT_BUTTON_SETTING, True) is not False)
 
         # Functions that already work. Every other one says it is not built yet.
@@ -746,8 +846,10 @@ class MainWindow(QMainWindow):
             "open": self.choose_and_open,
             "search": self.show_search,
             "sign_certificate": self.sign_with_certificate,
+            "sign_close": self.sign_and_close,
             "sign_many": self.sign_many,
             "many_files": lambda: self.do_many_files(),
+            "task_list": lambda: self.do_task_list(),
             "reopen_tab": self.reopen_closed_tab,
             "go_back": self.go_back,
             "go_forward": self.go_forward,
@@ -770,21 +872,30 @@ class MainWindow(QMainWindow):
             "outline": lambda: self.toggle_side_panel(Tab.OUTLINE),
             "edit_outline": self.edit_outline,
             "annotations": lambda: self.toggle_side_panel(Tab.ANNOTATIONS),
+            "layers": lambda: self.toggle_layers(),
             "reading_mode": self.toggle_reading_mode,
             "print": self.print_document,
+            "print_poster": lambda: self.print_document(poster=True),
             "email": lambda: self.send_by_mail(),
             "translate": lambda: self.toggle_translation(),
+            "read_aloud": lambda: self.toggle_read_aloud(),
+            "only_text": lambda: self.toggle_only_text(),
+            "auto_scroll": lambda: self.toggle_auto_scroll(),
+            "word_count": lambda: self.count_words(),
             "highlight": lambda: self.use_marker(HIGHLIGHT),
             "underline": lambda: self.use_marker(UNDERLINE),
+            "squiggly": lambda: self.use_marker(SQUIGGLY),
             "strikeout": lambda: self.use_marker(STRIKEOUT),
             "note": lambda: self.use_writing_tool(NOTE),
             "text_box": lambda: self.use_writing_tool(TEXT_BOX),
+            "callout": lambda: self.use_writing_tool(CALLOUT),
             # On a document without fields (a scan, a letter) one writes anywhere:
             # it is the same text, in the mode of filling.
             "type_text": lambda: self.use_writing_tool(TEXT_BOX),
             "create_form": self.create_form,
             "draw": lambda: self.use_writing_tool(DRAW),
             "shapes": lambda: self.use_writing_tool(SHAPE_TOOL),
+            "measure": lambda: self.measure(),
             "eraser": lambda: self.use_writing_tool(ERASER),
             "hide_annotations": self.toggle_annotations,
             "two_pages": self.toggle_two_pages,
@@ -796,6 +907,9 @@ class MainWindow(QMainWindow):
             "add_image": lambda: self.add_image(),
             "link": self.link_selection,
             "fill_form": self.fill_form,
+            "clear_form": lambda: self.form_work.clear(),
+            "export_form": lambda: self.form_work.export(),
+            "import_form": lambda: self.form_work.bring(),
             "my_data": self.show_my_data,
             "my_data_edit": self.edit_my_data,
             "fill_series": lambda: self.fill_in_series(),
@@ -834,12 +948,15 @@ class MainWindow(QMainWindow):
             "scan": lambda: self.scan_document(),
             "export": lambda: self.export_pages(),
             "to_word": lambda: self.export_pages(preset={"what": WORD}),
+            "to_powerpoint": lambda: self.export_pages(preset={"what": POWERPOINT}),
             "to_excel": lambda: self.export_pages(preset={"what": EXCEL}),
             "extract_images": lambda: self.export_pages(preset={"what": PICTURES}),
             "edit_text": self.edit_text,
             "replace": self.show_replace,
             "edit_images": self.take_image_tool,
+            "edit_shapes": self.take_shape_editor,
             "redact": lambda: self.cover_data(),
+            "find_data": lambda: self.show_data_panel(),
             "snapshot": self.take_snapshot_tool,
             "prepare_send": lambda: self.prepare_to_send(),
             "compress": lambda: self.compress_document(),
@@ -975,6 +1092,7 @@ class MainWindow(QMainWindow):
             ("go_back", self.go_back_action, view_group),
             ("go_forward", self.go_forward_action, view_group),
             ("rotate_view", self.rotate_view_action, view_group),
+            ("read_aloud_pause", self.read_aloud_pause_action, view_group),
             ("side_panel", self.side_panel_action, view_group),
             ("help", self.help_action, self.tr("Ayuda")),
             ("finder", self.finder_action, self.tr("Ayuda")),
@@ -1083,7 +1201,8 @@ class MainWindow(QMainWindow):
         self.mode_tabs.setCursor(Qt.CursorShape.PointingHandCursor)
         for number, mode in enumerate(MODES, start=1):
             index = self.mode_tabs.addTab(
-                icons.icon(f"mode_{mode.name.lower()}", icons.MUTED), translate(mode.value)
+                icons.icon(f"mode_{mode.name.lower()}", icons.MUTED, chosen="on_accent"),
+                translate(mode.value),
             )
             self.mode_tabs.setTabToolTip(
                 index, self.tr("Modo {0} (Ctrl+{1})").format(translate(mode.value), number)
@@ -1099,7 +1218,7 @@ class MainWindow(QMainWindow):
         self.menu_button.setIconSize(QSize(20, 20))
         self.menu_button.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
         self.menu_button.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
-        self.menu_button.setToolTip(self.tr("Archivo, Editar, Ver y Ayuda (Alt+M)"))
+        self.menu_button.setToolTip(self.tr("Archivo, Editar, Ver, Herramientas y Ayuda (Alt+M)"))
         self.menu_button.setAccessibleName(self.tr("Menú del programa"))
         self.menu_button.setCursor(Qt.CursorShape.PointingHandCursor)
         self.menu_button.setMinimumHeight(BAR_BUTTON_HEIGHT)
@@ -1151,11 +1270,27 @@ class MainWindow(QMainWindow):
         self.help_button.setMinimumSize(BAR_BUTTON_HEIGHT, BAR_BUTTON_HEIGHT)
         self.help_button.clicked.connect(lambda _checked=False: self.open_help())
 
-        bar = QWidget()
-        layout = QHBoxLayout(bar)
+        # Saving and undoing, at hand in every mode (audit V.18).
+        self.quick_buttons: dict[str, QToolButton] = {}
+        for feature_id in QUICK:
+            button = QToolButton()
+            button.setObjectName("quickButton")
+            button.setDefaultAction(self.feature_actions[feature_id])
+            button.setIconSize(QSize(20, 20))
+            button.setCursor(Qt.CursorShape.PointingHandCursor)
+            button.setMinimumSize(BAR_BUTTON_HEIGHT, BAR_BUTTON_HEIGHT)
+            self.quick_buttons[feature_id] = button
+
+        bar = ModeBar(self.mode_tabs, self.search_box, self.finder_button)
+        layout = bar.row
         layout.setContentsMargins(4, 0, 4, 0)
         layout.setSpacing(6)
         layout.addWidget(self.menu_button)
+        quick = QHBoxLayout()
+        quick.setSpacing(0)
+        for button in self.quick_buttons.values():
+            quick.addWidget(button)
+        layout.addLayout(quick)
         layout.addWidget(self.mode_tabs)
         layout.addStretch(1)
         # The search box takes the free room first (up to its width), and gives
@@ -1193,14 +1328,8 @@ class MainWindow(QMainWindow):
             toolbar.setProperty("tools", True)  # the style sheet looks for this
             toolbar.setIconSize(QSize(20, 20))
             self.tool_strip.add_tool_bar(toolbar)
-            if mode is not Mode.READ:
-                # Saving is at hand wherever the document can be changed.
-                toolbar.addAction(self.feature_actions["save"])
-                save_button = toolbar.widgetForAction(self.feature_actions["save"])
-                save_button.setMinimumHeight(MIN_BUTTON_HEIGHT)
-                toolbar.addSeparator()
             for item in self._bar_items(mode):
-                if item in GROUP_STARTS:
+                if item in GROUP_STARTS and toolbar.actions():
                     toolbar.addSeparator()
                 action = self.group_actions.get(item) or self.feature_actions[item]
                 toolbar.addAction(action)
@@ -1233,6 +1362,9 @@ class MainWindow(QMainWindow):
                 later.menu == feature.menu for later in in_mode[index + 1 :]
             ):
                 items.append(feature.menu)
+        hosts = {feature.menu for feature in FEATURES}
+        # The menus of functions that have their button in another mode.
+        items += [one.id for one in GROUPS.values() if one.mode is mode and one.id not in hosts]
         return items
 
     def _build_group_actions(self) -> None:
@@ -1242,7 +1374,7 @@ class MainWindow(QMainWindow):
             action = QAction(translate(group.name), self)
             action.setObjectName(f"group_{group.id}")
             action.setToolTip(translate(group.description))
-            action.setIcon(icons.icon("more_tools" if group.id.startswith("more") else group.id))
+            action.setIcon(icons.icon(group.icon or group.id))
             menu = QMenu(self)
             menu.setObjectName(f"{group.id}Menu")
             menu.setToolTipsVisible(True)
@@ -1253,8 +1385,8 @@ class MainWindow(QMainWindow):
         """Fill each menu: the functions that have no button of their own."""
         hosts: dict[str, QMenu] = {}
         for feature in FEATURES:
-            if not feature.menu:
-                continue
+            if not feature.menu or feature.menu in STYLED_KINDS:
+                continue  # (the menu of a marking tool is its colour menu)
             if feature.menu in self.group_actions:
                 menu = self.group_actions[feature.menu].menu()
             else:
@@ -1274,6 +1406,8 @@ class MainWindow(QMainWindow):
             if feature.id in GROUP_STARTS and not menu.isEmpty():
                 menu.addSeparator()
             menu.addAction(self.feature_actions[feature.id])
+        for feature_id, group in ALSO_IN_MENU.items():
+            self.group_actions[group].menu().addAction(self.feature_actions[feature_id])
 
     def _menu_of(self, action: QAction, mode: Mode, menu: QMenu) -> None:
         """Give ``menu`` to the button of ``action``: in the arrow next to it,
@@ -1304,6 +1438,13 @@ class MainWindow(QMainWindow):
                 self._add_shape_choices(menu)
             if kind in LINE_KINDS:
                 self._add_width_choices(menu, kind)
+            # The tools that are this one done another way go first.
+            first = menu.actions()[0]
+            others = [feature.id for feature in FEATURES if feature.menu == kind]
+            for feature_id in others:
+                menu.insertAction(first, self.feature_actions[feature_id])
+            if others:
+                menu.insertSeparator(first)
             menu.addSeparator()
             keep = menu.addAction(self.tr("Guardar en favoritas"))
             keep.setToolTip(
@@ -1369,6 +1510,9 @@ class MainWindow(QMainWindow):
         menu.addAction(self.tr("Girar todas las páginas a la derecha")).triggered.connect(
             lambda _checked=False: self.rotate_pages(90, every=True)
         )
+        menu.addAction(
+            self.tr("Girar otras páginas (un tramo, pares, impares)…")
+        ).triggered.connect(lambda _checked=False: self.rotate_some_pages())
         button = self.mode_toolbars[Mode.ORGANIZE].widgetForAction(self.feature_actions["rotate"])
         button.setMenu(menu)
         button.setPopupMode(QToolButton.ToolButtonPopupMode.MenuButtonPopup)
@@ -1384,9 +1528,8 @@ class MainWindow(QMainWindow):
         menu.addAction(self.tr("Tapar el texto seleccionado")).triggered.connect(
             lambda _checked=False: self.cover_data(selection=True)
         )
-        menu.addAction(self.tr("Buscar y tapar en todo el documento…")).triggered.connect(
-            lambda _checked=False: self.cover_found_text()
-        )
+        menu.addAction(self.feature_actions["find_data"])
+        menu.setToolTipsVisible(True)
         action = self.feature_actions["redact"]
         button = self.mode_toolbars[Mode.ORGANIZE].widgetForAction(action)
         button.setMenu(menu)
@@ -1468,38 +1611,23 @@ class MainWindow(QMainWindow):
         self._refresh_edit_actions()
         return True
 
-    def cover_found_text(self, query: str | None = None) -> bool:
-        """«Buscar y tapar»: every place where a text is written (a DNI, a
-        bank account…) is covered at once."""
-        view = self.pdf_view
-        if view.page_count == 0:
+    def show_data_panel(self) -> bool:
+        """«Buscar y tapar datos»: the panel that finds the personal data of
+        the document, to look at them and cover the ticked ones."""
+        if self.pdf_view.page_count == 0:
             self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
             return False
-        if query is None:
-            query = self.cover_text_answer
-        if query is None:
-            query, ok = QInputDialog.getText(
-                self,
-                self.tr("Buscar y tapar"),
-                self.tr(
-                    "Escribe lo que quieres tapar en todo el documento "
-                    "(por ejemplo, tu DNI o tu número de cuenta):"
-                ),
-            )
-            if not ok:
-                return False
-        query = query.strip()
-        if not query or not self._cover_warned():
-            return False
-        if not view.cover_text(query):
-            return False
-        self.statusBar().showMessage(
-            self.tr("«{0}» tapado en todo el documento. Deshacer (Ctrl+Z) lo recupera.").format(
-                query
-            ),
-            STATUS_MESSAGE_MS,
-        )
+        panel = self.current_document.data_panel
+        hidden = self.settings.get(DATA_KINDS_SETTING, [])
+        panel.off_kinds = set(hidden) if isinstance(hidden, list) else set()
+        self.search_box.clear()
+        self.current_document.show_data_panel()
         return True
+
+    def _cover_data_found(self, page: DocumentPage, areas: list) -> None:
+        """«Tapar lo marcado», in the panel of that document."""
+        if self._cover_warned() and page.view.cover_areas(areas):
+            page.data_panel.covering()
 
     def edit_text(self, leave: bool = True) -> bool:
         """«Editar texto»: the paragraphs of the document get a frame; a click
@@ -1529,29 +1657,56 @@ class MainWindow(QMainWindow):
         return True
 
     def _correct_words(self) -> None:
-        """Turned or slanted text: the words selected are changed in a window."""
-        self.pdf_view.set_markup_tool("")
+        """Slanted text: the words selected are changed in a window."""
+        view = self.pdf_view
+        if view.selected_line() is None:  # (all the page, for one): the tool stays in hand
+            page = view.selected_place()[0] if view.has_selection else view.current_page
+            view.clear_selection()
+            if not view.paragraph_tool.of(page):
+                self._no_paragraph_here(view.paragraph_tool.why_none(page))
+            return
+        view.set_markup_tool("")
         self._refresh_edit_actions()
         self.correct_text()
 
+    def _scan_is_read(self) -> None:
+        self.statusBar().showMessage(
+            self.tr(
+                "Texto leído. Lo que cambies se escribe en la propia foto, con una letra como "
+                "la suya."
+            ),
+            STATUS_MESSAGE_MS * 2,
+        )
+
     def _no_paragraph_here(self, why: str) -> None:
         """A click with «Editar texto» on a page without text to write in."""
+        if why == UNREAD:
+            self.statusBar().showMessage(
+                self.tr(
+                    "Esta página es una foto (escaneada): leyendo su texto para poder "
+                    "cambiarlo. Tarda unos segundos…"
+                )
+            )
+            return
         if why == text_edit.SCANNED:
             message = self.tr(
-                "Esta página es una foto (escaneada): su texto no se puede editar aquí. "
-                "Reconoce el texto y usa «Pasar a Word», o tapa lo que sobra y escribe encima."
+                "Esta página es una foto (escaneada) y no se ha podido leer su texto. Puedes "
+                "tapar lo que sobra y escribir encima."
+            )
+        elif why == LYING:
+            message = self.tr(
+                "Esta página es una foto y está tumbada o del revés: gírala primero (en "
+                "Organizar) y podrás cambiar su texto."
             )
         elif why == text_edit.NOT_LEVEL:
             message = self.tr(
-                "El texto de esta página está girado: selecciona las palabras que quieras "
-                "cambiar y pulsa «Editar texto»."
+                "Ese texto está inclinado: no se puede editar. Puedes taparlo y escribir encima."
             )
         elif why == ELSEWHERE:
-            message = self.tr("Ahí no hay texto. Para escribir algo nuevo, usa «Cuadro de texto».")
+            message = self.tr("Ahí no hay texto. Doble clic para escribir algo nuevo.")
         else:
             message = self.tr(
-                "En esta página no hay texto que editar. Para escribir algo nuevo, usa "
-                "«Cuadro de texto»."
+                "En esta página no hay texto que editar. Doble clic para escribir algo nuevo."
             )
         self.statusBar().showMessage(message, STATUS_MESSAGE_MS * 2)
 
@@ -1638,13 +1793,18 @@ class MainWindow(QMainWindow):
 
     # ---- organising pages --------------------------------------------------
 
+    def _pages_picked(self) -> list[int]:
+        """The pages picked in the miniatures, if they are in sight."""
+        if self.side_dock.isVisible() and self.side_panel.tab is Tab.THUMBNAILS:
+            return self.side_panel.thumbnails.picked_pages()
+        return []
+
     def _pages_to_organize(self) -> list[int]:
         """The pages picked in the miniatures if they are in sight; if not,
         the page being read."""
-        if self.side_dock.isVisible() and self.side_panel.tab is Tab.THUMBNAILS:
-            picked = self.side_panel.thumbnails.picked_pages()
-            if picked:
-                return picked
+        picked = self._pages_picked()
+        if picked:
+            return picked
         page = self.pdf_view.current_page
         return [page] if 0 <= page < self.pdf_view.page_count else []
 
@@ -1654,21 +1814,38 @@ class MainWindow(QMainWindow):
             self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
             return
         self.show_side_panel(Tab.THUMBNAILS)
+        self.current_document.widen_side_panel(self.side_panel.thumbnails.width_for_all())
         self.side_panel.thumbnails.setFocus()
         self.statusBar().showMessage(
             self.tr(
                 "Arrastra las miniaturas para cambiar el orden (Ctrl o Mayús para coger "
-                "varias). Clic derecho para girar o eliminar."
+                "varias). También puedes soltar aquí otros PDF. Clic derecho para más."
             ),
             STATUS_MESSAGE_MS * 2,
         )
 
-    def rotate_pages(self, by: int, every: bool = False) -> bool:
+    def rotate_some_pages(self) -> bool:
+        """«Girar otras páginas»: a range, or only the odd or the even ones."""
+        if self.pdf_view.page_count == 0:
+            self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
+            return False
+        dialog = RotateDialog(
+            self,
+            self.pdf_view.page_count,
+            max(0, self.pdf_view.current_page),
+            self._pages_picked(),
+        )
+        if dialog.exec() != QDialog.DialogCode.Accepted:
+            return False
+        return self.rotate_pages(dialog.by, pages=dialog.pages)
+
+    def rotate_pages(self, by: int, every: bool = False, pages: list[int] | None = None) -> bool:
         """Turn the pages picked (or the one being read) ``by`` degrees."""
         if self.pdf_view.page_count == 0:
             self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
             return False
-        pages = list(range(self.pdf_view.page_count)) if every else self._pages_to_organize()
+        if pages is None:
+            pages = list(range(self.pdf_view.page_count)) if every else self._pages_to_organize()
         if not self.pdf_view.rotate_pages(pages, by):
             return False
         if self.side_dock.isVisible():
@@ -1688,7 +1865,22 @@ class MainWindow(QMainWindow):
         if self.pdf_view.page_count == 0:
             self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
             return False
-        pages = self._pages_to_organize() if pages is None else sorted(pages)
+        asked = pages is not None  # which ones is known: only whether is asked
+        if pages is None and self.show_problem_dialogs and self.pdf_view.page_count > 1:
+            dialog = DeletePagesDialog(
+                self,
+                self.pdf_view.page_count,
+                max(0, self.pdf_view.current_page),
+                self._pages_picked(),
+            )
+            try:
+                if dialog.exec() != QDialog.DialogCode.Accepted:
+                    return False
+                pages, sure = sorted(dialog.pages), True
+            finally:
+                dialog.deleteLater()
+        else:
+            pages, sure = (sorted(pages) if asked else self._pages_to_organize()), False
         if not pages:
             return False
         if len(pages) >= self.pdf_view.page_count:
@@ -1697,7 +1889,7 @@ class MainWindow(QMainWindow):
                 STATUS_MESSAGE_MS,
             )
             return False
-        if not self.ask_delete_pages(pages):
+        if not sure and not self.ask_delete_pages(pages):
             return False
         if not self.pdf_view.delete_pages(pages):
             return False
@@ -1722,9 +1914,14 @@ class MainWindow(QMainWindow):
             self,
             self.tr("Eliminar páginas"),
             self.tr(
-                "¿Eliminar {0} de «{1}»?\n\nEl archivo no cambia hasta que guardes, y "
+                "¿Eliminar de «{1}» {0}?\n\nEl archivo no cambia hasta que guardes, y "
                 "Deshacer (Ctrl+Z) lo deja como estaba, incluso después de guardar."
-            ).format(pages_text(pages, self.tr).lower(), self._document_title()),
+            ).format(
+                (self.tr("la {0}") if len(pages) == 1 else self.tr("las {0}")).format(
+                    pages_text(pages, self.tr).lower()
+                ),
+                self._document_title(),
+            ),
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.Cancel,
             QMessageBox.StandardButton.Yes,
         )
@@ -1774,7 +1971,8 @@ class MainWindow(QMainWindow):
 
     def _source_of(self, page: DocumentPage) -> combine.Source:
         document = page.view._document
-        return combine.Source(page.path, document.password if document is not None else None)
+        password = document.password if document is not None else None
+        return combine.Source(page.path, password, page.view.layers_seen())
 
     def _organize_target(self, suggested: Path, title: str) -> Path | None:
         """Where a new document goes: asked, with a proposal."""
@@ -1817,6 +2015,7 @@ class MainWindow(QMainWindow):
             for page in self.documents
             if page.path and (page.converted_from is None or page.converted_from.exists())
         ]
+        chosen_pages: list[list[int] | None] | None = None
         if self.merge_answer is not None:
             paths = list(self.merge_answer)
         else:
@@ -1826,7 +2025,7 @@ class MainWindow(QMainWindow):
             dialog = MergeDialog(self, opened, [current] if there else [])
             if dialog.exec() != MergeDialog.DialogCode.Accepted:
                 return False
-            paths = dialog.paths
+            paths, chosen_pages = dialog.paths, dialog.pages
         if len(paths) < 2:
             return False
         target = self._organize_target(
@@ -1840,38 +2039,109 @@ class MainWindow(QMainWindow):
         files = self._as_pdfs(paths)
         if files is None:
             return False
-        titles = [path.stem for path in paths]
         sources = [combine.Source(path, passwords.get(path)) for path in files]
         while True:
+            asked = {
+                "sources": [
+                    [str(source.path), source.password, pages]
+                    for source, pages in zip(
+                        sources, chosen_pages or [None] * len(sources), strict=True
+                    )
+                ],
+                "titles": [path.stem for path in paths],
+            }
+            answer = self._make_documents(
+                file_work.MERGE, sources, target, asked, self.tr("Unir"), self.tr("Uniendo…")
+            )
+            if answer is None:
+                return False
+            if answer[0] != "needs_password":
+                break
+            locked = Path(answer[1])
+            unlocked = self.ask_password(locked)
+            if unlocked is None:
+                return False
+            sources = [
+                combine.Source(source.path, unlocked.password) if source.path == locked else source
+                for source in sources
+            ]
+        if answer[0] != "merged":
+            self._work_failed(answer, "unir")
+            return False
+        self.open_document(target)
+        message = self.tr("{0} documentos unidos en «{1}» ({2} páginas).").format(
+            len(paths), target.name, answer[1]
+        )
+        message = f"{message} {self._limits_note(sources)}".strip()
+        if any(source.password for source in sources):
+            message += " " + self.tr(
+                "Se abre sin contraseña: para ponérsela, usa «Contraseña» (en Más)."
+            )
+            self._tell_unlocked(message)
+        self.statusBar().showMessage(message, STATUS_MESSAGE_MS)
+        return True
+
+    def _limits_note(self, sources: list[combine.Source]) -> str:
+        """That the new documents ask for the same as the ones they come from,
+        when their author does not let something be done with them."""
+        if not any(map(combine.has_limits, sources)):
+            return ""
+        return self.tr(
+            "Se conservan las restricciones del original: otros programas pueden no dejar "
+            "imprimir, copiar o cambiar."
+        )
+
+    def _tell_unlocked(self, message: str) -> None:
+        """A document made from one with a password does not ask for it: said
+        where it is seen, with the way to give it one."""
+        if not self.show_problem_dialogs:
+            return
+        box = QMessageBox(self)
+        box.setIcon(QMessageBox.Icon.Information)
+        box.setWindowTitle(self.tr("Sin contraseña"))
+        box.setText(message)
+        put = box.addButton(self.tr("Poner contraseña…"), QMessageBox.ButtonRole.ActionRole)
+        box.addButton(self.tr("Cerrar"), QMessageBox.ButtonRole.RejectRole)
+        box.exec()
+        if box.clickedButton() is put:
+            self.change_password()
+
+    def _make_documents(
+        self,
+        what: str,
+        sources: list[combine.Source],
+        target: Path,
+        asked: dict,
+        title: str,
+        label: str,
+    ) -> tuple | None:
+        """Join, cut or take pages out. A light work is done here at once; a
+        heavy one, in a process of its own, with a window that can stop it.
+        The answer is that of ``file_work.run`` (None: it was cancelled)."""
+        extra = json.dumps(asked)
+        first = sources[0]
+        weight = sum(source.path.stat().st_size for source in sources if source.path.exists())
+        if weight <= LIGHT_WORK_BYTES:
             QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
             try:
-                count = combine.merge(sources, target, titles)
-            except combine.NeedsPassword as locked:
+                return file_work.run(
+                    what, str(first.path), first.password, str(target), extra, None, first.layers
+                )
+            finally:
                 QApplication.restoreOverrideCursor()
-                unlocked = self.ask_password(locked.path)
-                if unlocked is None:
-                    return False
-                sources = [
-                    combine.Source(source.path, unlocked.password)
-                    if source.path == locked.path
-                    else source
-                    for source in sources
-                ]
-                continue
-            except combine.CombineError as error:
-                QApplication.restoreOverrideCursor()
-                self._combine_failed(error, "unir")
-                return False
-            QApplication.restoreOverrideCursor()
-            break
-        self.open_document(target)
-        self.statusBar().showMessage(
-            self.tr("{0} documentos unidos en «{1}» ({2} páginas).").format(
-                len(paths), target.name, count
-            ),
-            STATUS_MESSAGE_MS,
+        if self._file_work is not None and not self._file_work.finished:
+            return None
+        self._file_work = file_work.FileWork(
+            what, first.path, first.password, target, extra, first.layers
         )
-        return True
+        return self._wait_for(self._file_work, title, label)
+
+    def _work_failed(self, answer: tuple, what: str) -> None:
+        if answer[0] == "over_a_source":
+            error: Exception = combine.OverASource("the target is one of the documents used")
+        else:
+            error = combine.CombineError(str(answer[-1]))
+        self._combine_failed(error, what)
 
     def _as_pdfs(self, paths: list[Path]) -> list[Path] | None:
         """The same documents as PDF files: the ones that are not PDF (Word,
@@ -1975,45 +2245,143 @@ class MainWindow(QMainWindow):
             sections = combine.outline_parts(source.path, source.password)
         except combine.CombineError:
             sections = []
-        if self.split_answer is not None:
+        if self.split_answer is not None and not callable(self.split_answer):
             parts, titles, folder = self.split_answer
+            keep_password = True
         else:
+            remembered = self.settings.get(SPLIT_SIZE_SETTING)
             dialog = SplitDialog(
-                self, page.path.name, self.pdf_view.page_count, page.path.parent, sections
+                self,
+                page.path.name,
+                self.pdf_view.page_count,
+                page.path.parent,
+                sections,
+                weight=page.path.stat().st_size,
+                megabytes=remembered if isinstance(remembered, (int, float)) else DEFAULT_PART_MB,
+                has_password=bool(source.password),
             )
-            if dialog.exec() != SplitDialog.DialogCode.Accepted:
+            if self.split_answer is not None:
+                go_on = self.split_answer(dialog)
+            else:
+                go_on = dialog.exec() == SplitDialog.DialogCode.Accepted
+            parts, titles, folder, limit = dialog.parts, dialog.titles, dialog.folder, dialog.limit
+            megabytes, keep_password = dialog.megabytes_box.value(), dialog.keep_password
+            dialog.deleteLater()
+            if not go_on:
                 return False
-            parts, titles, folder = dialog.parts, dialog.titles, dialog.folder
+            if limit is not None:
+                self.settings.set(SPLIT_SIZE_SETTING, megabytes)
+                return self._split_by_size(source, limit, Path(folder), keep_password)
         if not parts:
             return False
-        names = combine.part_names(page.path.stem, len(parts), titles)
-        QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        try:
-            made = combine.split(source, parts, Path(folder), names)
-        except combine.CombineError as error:
-            self._combine_failed(error, "dividir")
-            return False
-        finally:
-            QApplication.restoreOverrideCursor()
-        self.statusBar().showMessage(
-            self.tr("Dividido en {0} documentos, en «{1}».").format(len(made), Path(folder).name),
-            STATUS_MESSAGE_MS * 2,
+        asked = {
+            "parts": parts,
+            "names": combine.part_names(page.path.stem, len(parts), titles),
+            "password": source.password if keep_password else None,
+        }
+        answer = self._make_documents(
+            file_work.SPLIT,
+            [source],
+            Path(folder),
+            asked,
+            self.tr("Dividir"),
+            self.tr("Dividiendo…"),
         )
+        if answer is None:
+            return False
+        if answer[0] != "files":
+            self._work_failed(answer, "dividir")
+            return False
+        self._tell_split(list(answer[1]), Path(folder), note=self._limits_note([source]))
+        return True
+
+    def _split_by_size(
+        self, source: combine.Source, limit: int, folder: Path, keep_password: bool = True
+    ) -> bool:
+        """Cut in parts of ``limit`` bytes at most, in a process of its own,
+        with a window that counts the pages and can stop it."""
+        if self._file_work is not None and not self._file_work.finished:
+            return False
+        work = file_work.FileWork(
+            file_work.SPLIT_SIZE,
+            source.path,
+            source.password,
+            folder,
+            f"{limit} same" if keep_password else str(limit),
+            source.layers,
+        )
+        self._file_work = work
+        progress = QProgressDialog(self.tr("Dividiendo…"), self.tr("Cancelar"), 0, 0, self)
+        progress.setWindowTitle(self.tr("Dividir"))
+        progress.setMinimumDuration(400)
+        progress.setWindowModality(Qt.WindowModality.WindowModal)
+        answer = work.answer()
+        while answer is None and not progress.wasCanceled():
+            QApplication.processEvents(QEventLoop.ProcessEventsFlag.AllEvents, 50)
+            time.sleep(0.02)
+            answer = work.answer()
+            if work.progress is not None:
+                done, count = work.progress
+                progress.setMaximum(count)
+                progress.setValue(min(done, count - 1))  # at the end it would close itself
+        work.stop()
+        progress.close()
+        progress.deleteLater()
+        if answer is None:
+            self.last_file_work = ("cancelled",)
+            self.statusBar().showMessage(
+                self.tr("Cancelado: no se ha dividido."), STATUS_MESSAGE_MS
+            )
+            return False
+        self.last_file_work = answer
+        if answer[0] != "split":
+            self._combine_failed(
+                combine.CombineError(answer[-1] if answer[0] == "failed" else "needs password"),
+                "dividir",
+            )
+            return False
+        parts = answer[1]
+        more = ""
+        if parts.too_big:
+            numbers = ", ".join(str(number + 1) for number in parts.too_big[:20])
+            if len(parts.too_big) > 20:
+                numbers += "…"
+            limit_text = split_size.megabytes_text(limit)
+            more = (
+                self.tr(
+                    "La página {0} pasa de {1} ella sola: va en un documento aparte. «Comprimir», "
+                    "con el nivel «Fuerte», puede hacer que quepa."
+                ).format(numbers, limit_text)
+                if len(parts.too_big) == 1
+                else self.tr(
+                    "Las páginas {0} pasan de {1} cada una: van en documentos aparte. "
+                    "«Comprimir», con el nivel «Fuerte», puede hacer que quepan."
+                ).format(numbers, limit_text)
+            )
+        self._tell_split(list(parts.files), folder, more, self._limits_note([source]))
+        return True
+
+    def _tell_split(self, made: list[Path], folder: Path, more: str = "", note: str = "") -> None:
+        """Say how «Dividir» went, with a way to the folder. ``more`` is a
+        problem to look at; ``note``, only something to know."""
+        message = self.tr("Dividido en {0} documentos, en «{1}».").format(len(made), folder.name)
+        said = " ".join(filter(None, (more, note)))
+        self.statusBar().showMessage(f"{message} {said}".strip(), STATUS_MESSAGE_MS * 2)
         if self.show_problem_dialogs:
             box = QMessageBox(self)
-            box.setIcon(QMessageBox.Icon.Information)
+            box.setIcon(QMessageBox.Icon.Warning if more else QMessageBox.Icon.Information)
             box.setWindowTitle(self.tr("Dividir"))
             box.setText(
                 self.tr("Se han creado {0} documentos en {1}, empezando por «{2}».").format(
                     len(made), folder, made[0].name
                 )
             )
+            box.setInformativeText(said)
             show = box.addButton(self.tr("Abrir la carpeta"), QMessageBox.ButtonRole.ActionRole)
             box.addButton(self.tr("Cerrar"), QMessageBox.ButtonRole.RejectRole)
             box.exec()
             if box.clickedButton() is show:
                 QDesktopServices.openUrl(QUrl.fromLocalFile(str(folder)))
-        return True
 
     def resize_pages(self) -> bool:
         """«Cambiar el tamaño de las páginas»: every page (or this one) to one
@@ -2024,7 +2392,9 @@ class MainWindow(QMainWindow):
             return False
         answer = self.resize_answer
         if answer is None:
-            dialog = ResizeDialog(self, view.page_count, max(0, view.current_page))
+            dialog = ResizeDialog(
+                self, view.page_count, max(0, view.current_page), self._pages_picked()
+            )
             try:
                 if dialog.exec() != QDialog.DialogCode.Accepted:
                     return False
@@ -2253,7 +2623,7 @@ class MainWindow(QMainWindow):
         ]
         answer = self.split_pages_answer
         if answer is None:
-            dialog = SplitPagesDialog(self, wide, max(0, view.current_page))
+            dialog = SplitPagesDialog(self, wide, max(0, view.current_page), view.page_count)
             try:
                 if dialog.exec() != QDialog.DialogCode.Accepted:
                     return False
@@ -2337,9 +2707,26 @@ class MainWindow(QMainWindow):
             )
         return done
 
-    def insert_pages(self, files: list[Path] | None = None, at: int | None = None) -> bool:
-        """«Insertar páginas»: the pages of other PDFs, or pictures (one page
-        each), put in the document in front. Deshacer takes them away."""
+    def _insertable(self, files: list[Path]) -> list[Path] | None:
+        """The same files, those that are not a PDF or a picture (Word…) made
+        into a PDF. None: one of them cannot be read (it has been told)."""
+        found = []
+        for path in files:
+            if path.suffix.lower() == ".pdf" or page_orders.is_image(path):
+                found.append(path)
+                continue
+            made = self._as_pdfs([path])
+            if made is None:
+                return None
+            found += made
+        return found
+
+    def insert_pages(
+        self, files: list[Path] | None = None, at: int | None = None, dropped: bool = False
+    ) -> bool:
+        """«Insertar páginas»: the pages of other documents, or pictures (one
+        page each), put in the document in front. Deshacer takes them away.
+        ``dropped`` on the miniatures: where they go is known, all of them."""
         view = self.pdf_view
         if view.page_count == 0:
             self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
@@ -2348,29 +2735,56 @@ class MainWindow(QMainWindow):
             files = self.insert_files_answer
         if files is None:
             folder = str(self.current_document.path.parent) if self.current_document.path else ""
-            images = " ".join(f"*.{kind}" for kind in page_orders.IMAGE_TYPES)
             chosen, _filter = QFileDialog.getOpenFileNames(
                 self,
-                self.tr("Elegir los PDF o las imágenes que se insertan"),
+                self.tr("Elegir los documentos o las fotos que se insertan"),
                 folder,
-                self.tr("PDF e imágenes (*.pdf {0});;PDF (*.pdf);;Imágenes ({0})").format(images),
+                self.tr("Documentos y fotos ({0});;PDF (*.pdf);;Todos los archivos (*)").format(
+                    other_formats.open_filter()
+                ),
             )
             files = [Path(name) for name in chosen]
         if not files:
             return False
+        files = self._insertable([Path(name) for name in files])
+        if files is None:
+            return False
+        theirs: list[int] | None = None
+        password = None
         if at is None:
             at = self.insert_where_answer
-        if at is None:
+        their_count = 0
+        if len(files) == 1 and not page_orders.is_image(files[0]) and not dropped:
+            try:
+                info = read_document_info(files[0])
+                their_count = info.page_count
+                if info.needs_password:
+                    unlocked = self.ask_password(files[0])
+                    if unlocked is None:
+                        return False
+                    password, their_count = unlocked.password, unlocked.page_count
+                    unlocked.close()
+            except PdfOpenError:
+                pass  # told below, as any other that cannot be read
+        ask_which = their_count > 1 and self.insert_where_answer is None and not dropped
+        if at is None or (ask_which and self.show_problem_dialogs):
             what = (
                 self.tr("las páginas de «{0}»").format(Path(files[0]).name)
                 if len(files) == 1
                 else self.tr("las páginas de {0} archivos").format(len(files))
             )
-            dialog = InsertWhereDialog(self, what, view.page_count, max(0, view.current_page))
-            if dialog.exec() != InsertWhereDialog.DialogCode.Accepted:
-                return False
-            at = dialog.at
-        sources: list = [Path(name) for name in files]
+            dialog = InsertWhereDialog(
+                self, what, view.page_count, max(0, view.current_page), their_count, at
+            )
+            try:
+                if dialog.exec() != InsertWhereDialog.DialogCode.Accepted:
+                    return False
+                at, theirs = dialog.at, dialog.theirs
+            finally:
+                dialog.deleteLater()
+        sources: list = list(files)
+        if theirs is not None or password:
+            sources = [(files[0], password, theirs)]
         while True:
             QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
             try:
@@ -2546,8 +2960,8 @@ class MainWindow(QMainWindow):
 
     def export_pages(self, choice: dict | None = None, preset: dict | None = None) -> bool:
         """«Exportar»: pages as pictures (PNG or JPG), the text as a text file
-        or a Word document to edit, or its tables as an Excel book («Pasar a
-        Word» and «Pasar tablas a Excel» come with ``preset`` choosing it).
+        a Word document or a PowerPoint presentation to edit, or its tables as
+        an Excel book («Pasar a Word» and the like come with ``preset`` choosing it).
         Uses the saved file: with changes, offers to save them first."""
         page = self.current_document
         view = self.pdf_view
@@ -2571,6 +2985,9 @@ class MainWindow(QMainWindow):
             )
             if choice is None and preset and preset.get("what") == WORD:
                 dialog.setWindowTitle(self.tr("Pasar a Word"))
+            elif preset and preset.get("what") == POWERPOINT:
+                dialog.setWindowTitle(self.tr("Pasar a PowerPoint"))
+                dialog.choose_all_pages()
             elif preset and preset.get("what") == EXCEL:
                 dialog.setWindowTitle(self.tr("Pasar tablas a Excel"))
             elif preset and preset.get("what") == PICTURES:
@@ -2597,6 +3014,7 @@ class MainWindow(QMainWindow):
         pictures_inside = choice["what"] == PICTURES
         word = choice["what"] == WORD
         excel = choice["what"] == EXCEL
+        slides = choice["what"] == POWERPOINT
         suffix = (
             "" if len(pages) in (1, view.page_count) else f" - {pages_text(pages, self.tr).lower()}"
         )
@@ -2611,6 +3029,17 @@ class MainWindow(QMainWindow):
                 return False
             if target.suffix.lower() != ".docx":
                 target = target.with_name(target.name + ".docx")
+        elif slides:
+            suggested = combine.free_name(page.path.with_name(f"{stem}{suffix}.pptx"))
+            target = self._export_target(
+                suggested,
+                self.tr("Guardar como presentación de PowerPoint"),
+                self.tr("Presentación de PowerPoint (*.pptx)"),
+            )
+            if target is None:
+                return False
+            if target.suffix.lower() != ".pptx":
+                target = target.with_name(target.name + ".pptx")
         elif excel:
             suggested = combine.free_name(page.path.with_name(f"{stem}{suffix}.xlsx"))
             target = self._export_target(
@@ -2653,13 +3082,15 @@ class MainWindow(QMainWindow):
         progress = QProgressDialog(self)
         progress.setWindowTitle(self.tr("Exportar"))
         progress.setCancelButtonText(self.tr("Cancelar"))
-        progress.setRange(0, len(pages) + (1 if word or excel else 0))
+        progress.setRange(0, len(pages) + (1 if word or excel or slides else 0))
         progress.setMinimumDuration(400)
         progress.setWindowModality(Qt.WindowModality.WindowModal)
 
         def step(done: int, total: int) -> bool:
             if word and done >= len(pages):
                 progress.setLabelText(self.tr("Escribiendo el documento de Word…"))
+            elif slides and done >= len(pages):
+                progress.setLabelText(self.tr("Escribiendo la presentación…"))
             elif excel and done >= len(pages):
                 progress.setLabelText(self.tr("Escribiendo el libro de Excel…"))
             else:
@@ -2697,17 +3128,32 @@ class MainWindow(QMainWindow):
             elif pictures_inside:
                 written = extract_images.extract_images(source, pages, target, step)
                 empty = []
+            elif slides:
+                slides_file, empty = pptx_export.export_powerpoint(
+                    source, pages, target, choice.get("slide_annotations", True), step
+                )
+                written = [slides_file]
             elif excel:
                 excel_file, tables, empty = excel_export.export_excel(
                     source, pages, target, progress=step
                 )
                 written = [excel_file]
             else:
-                text_file, empty = export.export_text(source, pages, target, step)
+                text_file, empty = export.export_text(source, pages, target, step, even_empty=False)
                 written = [text_file]
         except excel_export.NoTables as nothing:
             progress.close()
             self._no_tables(nothing.empty)
+            return False
+        except export.NoText:
+            progress.close()
+            self._show_problem(
+                self.tr("No hay texto que sacar"),
+                self.tr(
+                    "Esas páginas son imágenes, sin texto dentro. Usa antes «Reconocer texto» y "
+                    "vuelve a probar. No se ha creado ningún archivo."
+                ),
+            )
             return False
         except extract_images.NoPictures:
             progress.close()
@@ -2739,7 +3185,7 @@ class MainWindow(QMainWindow):
                 if tables == 1
                 else self.tr("Lleva {0} tablas, cada una en su hoja.").format(tables)
             )
-        if empty and word:
+        if empty and (word or slides):
             message += " " + self.tr(
                 "{0} no tienen texto: van como imagen. Reconoce el texto antes para "
                 "poder editarlas."
@@ -2749,10 +3195,11 @@ class MainWindow(QMainWindow):
                 "{0} no tienen texto: son imágenes. Reconoce el texto antes de exportarlo."
             ).format(pages_text(empty, self.tr))
         self.statusBar().showMessage(message, STATUS_MESSAGE_MS)
-        if empty and word and self.open_exported:
-            # Word opens on top and hides the status bar: say it where it is seen.
-            QMessageBox.information(self, self.tr("Pasar a Word"), message)
-        if (word or excel) and self.open_exported:
+        if empty and (word or slides) and self.open_exported:
+            # The other program opens on top and hides the status bar: say it where it is seen.
+            title = self.tr("Pasar a Word") if word else self.tr("Pasar a PowerPoint")
+            QMessageBox.information(self, title, message)
+        if (word or excel or slides) and self.open_exported:
             QDesktopServices.openUrl(QUrl.fromLocalFile(str(written[0])))
         return True
 
@@ -3053,6 +3500,117 @@ class MainWindow(QMainWindow):
         )
         self.statusBar().showMessage(message.format(attached.name), STATUS_MESSAGE_MS * 2)
 
+    # ---- reading aloud (task V.4) ----------------------------------------------
+
+    def toggle_read_aloud(self) -> bool:
+        """«Leer en voz alta»: read what is selected, or from what is seen; or
+        stop reading."""
+        bar = self.read_aloud_bar
+        if bar.is_open:
+            bar.close_bar()
+            return False
+        return self.read_aloud()
+
+    def read_aloud(self, view: PdfView | None = None, start=None) -> bool:
+        """Read ``view`` (the document in front) aloud from the letter
+        ``start`` (page, letter), if it is given."""
+        view = view or self.pdf_view
+        if view.page_count == 0:
+            self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
+            return False
+        self.auto_scroll_bar.close_bar()  # the page follows the voice
+        self.read_aloud_bar.read(view, start)
+        return True
+
+    def pause_read_aloud(self) -> None:
+        """The key to pause and go on. If nothing is being read, begin."""
+        if self.read_aloud_bar.is_open:
+            self.read_aloud_bar.play_or_pause()
+        else:
+            self.read_aloud()
+
+    # ---- ways of reading (task V.15) -------------------------------------------
+
+    def _nothing_open(self) -> bool:
+        """Whether there is no document to work with; it is said."""
+        if self.pdf_view.page_count:
+            return False
+        self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
+        return True
+
+    def toggle_only_text(self) -> bool:
+        """«Ver solo el texto»: big letters in one column, or the pages again."""
+        view = self.pdf_view
+        if view.text_only is not None:
+            view.close_text_only()
+            return False
+        if self._nothing_open():
+            self._refresh_toggles()
+            return False
+        if self._mode not in (Mode.READ, Mode.STUDY):
+            self.set_mode(Mode.READ)  # the others work on the pages
+        if view.markup_tool not in MARKUP_KINDS:
+            view.set_markup_tool("")
+        scale = self.settings.get(text_only.SCALE_SETTING, text_only.DEFAULT_SCALE)
+        if not isinstance(scale, (int, float)) or isinstance(scale, bool):
+            scale = text_only.DEFAULT_SCALE
+        view.open_text_only(scale, self.settings.get(text_only.FONT_SETTING, text_only.SANS))
+        text = view.text_only
+        text.closed.connect(view.close_text_only)
+        text.paper_wanted.connect(self.set_paper)
+        text.count_wanted.connect(self.count_words)
+        text.look_changed.connect(lambda: self._remember_text_look(text))
+        return True
+
+    def _remember_text_look(self, text) -> None:
+        self.settings.set(text_only.SCALE_SETTING, round(text.scale, 3))
+        self.settings.set(text_only.FONT_SETTING, text.font_kind)
+
+    def toggle_auto_scroll(self) -> bool:
+        """«Desplazamiento automático»: the document goes down by itself."""
+        if self.auto_scroll_bar.is_open:
+            self.auto_scroll_bar.close_bar()
+            return False
+        if self._nothing_open():
+            self._refresh_toggles()
+            return False
+        self.read_aloud_bar.close_bar()  # its voice moves the page too
+        self.auto_scroll_bar.start(self.pdf_view)
+        self.pdf_view.setFocus()  # Space and Esc answer at once
+        self._refresh_toggles()
+        return True
+
+    def count_words(self) -> bool:
+        """«Contar palabras»: a window with the counts, beside the document."""
+        if self._nothing_open():
+            return False
+        dialog = self.word_count_dialog
+        if dialog is not None and dialog.view is not self.pdf_view:
+            dialog.close()
+            dialog = None
+        if dialog is None:
+            dialog = WordCountDialog(self.pdf_view, self)
+            dialog.finished.connect(lambda _how, d=dialog: self._word_count_closed(d))
+            self.word_count_dialog = dialog
+        dialog.show()
+        dialog.raise_()
+        dialog.activateWindow()
+        return True
+
+    def _word_count_closed(self, dialog) -> None:
+        if self.word_count_dialog is dialog:
+            self.word_count_dialog = None
+
+    def _bring_view(self, view: PdfView) -> None:
+        """Show the document of ``view``, if it is behind another one."""
+        for index, page in enumerate(self.documents):
+            if page.view is view and not view.isVisible():
+                self.document_tabs.setCurrentIndex(index)
+
+    def _recognise_to_read(self, view: PdfView) -> None:
+        self._bring_view(view)
+        self.recognize_text()
+
     # ---- translating (task R.11) ----------------------------------------------
 
     def toggle_translation(self) -> bool:
@@ -3270,6 +3828,7 @@ class MainWindow(QMainWindow):
             source.password,
             Path(plan.folder),
             plan.as_text(table),
+            source.layers,
         )
         self._file_work = work
         total = len(table.rows) if plan.rows is None else len(plan.rows)
@@ -3320,7 +3879,7 @@ class MainWindow(QMainWindow):
             )
         details = []
         for problem in report.problems[:30]:
-            row = self.tr("Fila {0} ({1})").format(problem.row + 2, problem.label)
+            row = self.tr("Fila {0} ({1})").format(table.number(problem.row), problem.label)
             if problem.what == series.NOT_FITTING:
                 text = self.tr(
                     "no se ha creado: «{0}» no cabe donde está {1}. Deja más sitio en el "
@@ -3366,19 +3925,12 @@ class MainWindow(QMainWindow):
             ),
         )
 
-    def _prepared(self, report: prepare_send.Report) -> None:
+    def _prepared(self, report: prepare_send.Report, limit: int | None = None) -> None:
         """Say how «Preparar para enviar» went."""
         name = report.target.name
         size = compress.size_text(report.after)
         if report.over_limit:
-            self._show_problem(
-                self.tr("Preparar para enviar"),
-                self.tr(
-                    "Se ha creado «{0}», pero ocupa {1}: más de lo que pediste, aun con las "
-                    "fotos y los escaneados al mínimo que se lee bien. Divide el documento "
-                    "con «Dividir» y envíalo en partes, o pregunta en la sede si admite más."
-                ).format(name, size),
-            )
+            self._too_big_to_send(report, limit)
             return
         outcome = report.pdfa
         if outcome is not None and not outcome.done:
@@ -3402,6 +3954,37 @@ class MainWindow(QMainWindow):
                 report.pictures_at
             )
         self.statusBar().showMessage(message, STATUS_MESSAGE_MS)
+
+    def _too_big_to_send(self, report: prepare_send.Report, limit: int | None) -> None:
+        """The copy is over the size asked for: say it, and offer to cut it in
+        parts that are not."""
+        title = self.tr("Preparar para enviar")
+        text = self.tr(
+            "Se ha creado «{0}», pero ocupa {1}: más de lo que pediste, aun con las "
+            "fotos y los escaneados al mínimo que se lee bien."
+        ).format(report.target.name, compress.size_text(report.after))
+        with PdfDocument(report.target) as document:
+            several = document.page_count > 1
+        # The parts of a PDF/A are not PDF/A: there it is not offered.
+        if limit is None or not several or report.pdfa is not None:
+            text += " " + self.tr("Pregunta en la sede si admite más.")
+            self._show_problem(title, text)
+            return
+        text += " " + self.tr("Puedes dividirlo en partes de hasta {0} y enviarlas por separado.")
+        text = text.format(split_size.megabytes_text(limit))
+        self.statusBar().showMessage(f"{title}. {text}", STATUS_MESSAGE_MS)
+        cut = bool(self.split_prepared_answer)
+        if self.split_prepared_answer is None and self.show_problem_dialogs:
+            box = QMessageBox(self)
+            box.setIcon(QMessageBox.Icon.Warning)
+            box.setWindowTitle(title)
+            box.setText(text)
+            yes = box.addButton(self.tr("Dividir en partes"), QMessageBox.ButtonRole.AcceptRole)
+            box.addButton(self.tr("Dejarlo así"), QMessageBox.ButtonRole.RejectRole)
+            box.exec()
+            cut = box.clickedButton() is yes
+        if cut:
+            self._split_by_size(combine.Source(report.target), limit, report.target.parent)
 
     def change_password(self, password: str | None = None) -> bool:
         """«Contraseña»: a copy with a password, or without the one it has
@@ -3444,14 +4027,20 @@ class MainWindow(QMainWindow):
             dialog.deleteLater()
             if not go_on:
                 return False
+        # What the name of the document says of its password is no longer so:
+        # not «carta (con contraseña) (sin contraseña)».
+        said = [self.tr("{0} (con contraseña)"), self.tr("{0} (sin contraseña)")]
+        name = page.path.stem
+        for ending in (one.format("") for one in [*said, self.tr("{0} (protegido)")]):
+            name = name.removesuffix(ending) or name
         if forbidden:
-            stem = self.tr("{0} (protegido)").format(page.path.stem)
+            stem = self.tr("{0} (protegido)").format(name)
             title = self.tr("Guardar la copia protegida como")
         elif password:
-            stem = self.tr("{0} (con contraseña)").format(page.path.stem)
+            stem = self.tr("{0} (con contraseña)").format(name)
             title = self.tr("Guardar la copia con contraseña como")
         else:
-            stem = self.tr("{0} (sin contraseña)").format(page.path.stem)
+            stem = self.tr("{0} (sin contraseña)").format(name)
             title = self.tr("Guardar la copia sin contraseña como")
         target = self._organize_target(free_name_beside(page.path, stem), title)
         if target is None:
@@ -3480,10 +4069,19 @@ class MainWindow(QMainWindow):
         if self.pdf_view.page_count == 0 or page.path is None:
             self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
             return False
+        if not self._with_saved_file(
+            page, self.tr("Comparar"), lambda: self.compare_versions(other)
+        ):
+            return False
         if other is None:
             if self.compare_answer is not None:
                 other = self.compare_answer
             else:
+                chosen = self._pick_to_compare(page)
+                if chosen is None:
+                    return False
+                other = chosen
+            if not other:
                 other, _filter = QFileDialog.getOpenFileName(
                     self,
                     self.tr("Elige la versión anterior de «{0}»").format(page.title),
@@ -3506,6 +4104,33 @@ class MainWindow(QMainWindow):
         }
         older = combine.Source(other, passwords.get(other))
         return self._compare(older, self._source_of(page))
+
+    def _pick_to_compare(self, page: DocumentPage) -> Path | str | None:
+        """What to compare ``page`` with: another open document or how it was
+        before. "" to look for a file, None to leave it."""
+        others = [
+            (other.title, other.path)
+            for other in self.documents
+            if other is not page and other.path
+        ]
+        # Two versions of a document are called almost the same: that one, first.
+        others.sort(
+            key=lambda other: difflib.SequenceMatcher(None, other[0], page.title).ratio(),
+            reverse=True,
+        )
+        versions = self.versions.of(page.path)
+        if not others and not versions:
+            return ""
+        dialog = CompareChooser(page.title, others, versions, self)
+        try:
+            if dialog.exec() != QDialog.DialogCode.Accepted:
+                return None
+            chosen = dialog.chosen
+        finally:
+            dialog.deleteLater()
+        if isinstance(chosen, Version):
+            return self._copy_of_version(chosen)
+        return chosen or ""
 
     def _compare(self, older: combine.Source, newer: combine.Source) -> bool:
         """Compare in a process of its own, then show both and the changes."""
@@ -3557,10 +4182,11 @@ class MainWindow(QMainWindow):
             self.compare_window = CompareWindow(self)
             self.compare_window.picked.connect(self.show_change)
             self.compare_window.swap_asked.connect(self._swap_compared)
-            self.compare_window.finished.connect(self._clear_compare_marks)
+            self.compare_window.closed.connect(self._clear_compare_marks)
+            self.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, self.compare_window)
+            self.resizeDocks([self.compare_window], [COMPARE_HEIGHT], Qt.Orientation.Vertical)
         self.compare_window.show_result(result, pages[0].title, pages[1].title)
         self.compare_window.show()
-        self.compare_window.raise_()
         self.statusBar().showMessage(self.compare_window.summary.text(), STATUS_MESSAGE_MS)
         return True
 
@@ -3576,6 +4202,10 @@ class MainWindow(QMainWindow):
             QApplication.processEvents(QEventLoop.ProcessEventsFlag.AllEvents, 50)
             time.sleep(0.02)
             answer = work.answer()
+            if work.progress is not None:
+                done, count = work.progress
+                progress.setMaximum(count)
+                progress.setValue(min(done, count - 1))  # at the end it would close itself
         work.stop()
         progress.close()
         if answer is None:
@@ -3634,7 +4264,7 @@ class MainWindow(QMainWindow):
                 self.tr("La copia no puede ir encima del documento. Elige otro nombre."),
             )
             return False
-        work = file_work.FileWork(what, source.path, source.password, target, extra)
+        work = file_work.FileWork(what, source.path, source.password, target, extra, source.layers)
         self._file_work = work
         progress = QProgressDialog(label, self.tr("Cancelar"), 0, 0, self)
         progress.setWindowTitle(
@@ -3665,7 +4295,7 @@ class MainWindow(QMainWindow):
         progress.close()
         self.last_file_work = answer
         if answer[0] == "prepared":
-            self._prepared(answer[1])
+            self._prepared(answer[1], prepare_send.Options.from_text(extra).max_size)
             return True
         if answer[0] == "cleaned":
             self._cleaned(answer[1])
@@ -3721,40 +4351,92 @@ class MainWindow(QMainWindow):
             chosen, _filter = QFileDialog.getSaveFileName(self, title, str(suggested), kinds)
         return Path(chosen).absolute() if chosen else None
 
-    def extract_pages(self, pages: list[int] | None = None) -> bool:
-        """«Extraer páginas»: the pages picked (or the one being read) into a
-        new document, which is opened."""
+    def extract_pages(self, pages: list[int] | None = None, how: dict | None = None) -> bool:
+        """«Extraer páginas»: some pages into a new document, which is opened,
+        or each one into its own. ``how``: "one_each", "take_away" (from this
+        one, afterwards) and "keep_password"."""
         page = self.current_document
         if self.pdf_view.page_count == 0 or page.path is None:
             self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
             return False
-        pages = self._pages_to_organize() if pages is None else sorted(pages)
+        how = how or {}
+        if pages is None and self.show_problem_dialogs:
+            document = page.view._document
+            dialog = ExtractPagesDialog(
+                self,
+                self.pdf_view.page_count,
+                max(0, self.pdf_view.current_page),
+                self._pages_picked(),
+                bool(document is not None and document.password),
+            )
+            try:
+                if dialog.exec() != QDialog.DialogCode.Accepted:
+                    return False
+                pages = dialog.pages
+                how = {
+                    "one_each": dialog.one_each,
+                    "take_away": dialog.take_away,
+                    "keep_password": dialog.keep_password,
+                }
+            finally:
+                dialog.deleteLater()
+        elif pages is None:
+            pages = self._pages_to_organize()
         if not pages:
             return False
         if not self._with_saved_file(
-            page, self.tr("Extraer páginas"), lambda p=pages: self.extract_pages(p)
+            page, self.tr("Extraer páginas"), lambda p=pages, h=how: self.extract_pages(p, h)
         ):
             return False
-        suggested = page.path.with_name(
-            f"{page.path.stem} - {pages_text(pages, self.tr).lower()}.pdf"
+        source = self._source_of(page)
+        asked = {"password": source.password if how.get("keep_password", True) else None}
+        if how.get("one_each"):
+            place = self._export_target(page.path.parent, self.tr("Carpeta para las páginas"))
+            if place is None:
+                return False
+            width = len(str(self.pdf_view.page_count))
+            asked["parts"] = [[number] for number in pages]
+            asked["names"] = [
+                self.tr("{0} - página {1}.pdf").format(page.path.stem, str(n + 1).zfill(width))
+                for n in pages
+            ]
+        else:
+            suggested = page.path.with_name(
+                f"{page.path.stem} - {pages_text(pages, self.tr).lower()}.pdf"
+            )
+            target = self._organize_target(
+                combine.free_name(suggested), self.tr("Guardar las páginas como")
+            )
+            if target is None:
+                return False
+            place = target.parent
+            asked |= {"parts": [list(pages)], "names": [target.name], "overwrite": True}
+        answer = self._make_documents(
+            file_work.SPLIT,
+            [source],
+            place,
+            asked,
+            self.tr("Extraer páginas"),
+            self.tr("Extrayendo…"),
         )
-        target = self._organize_target(
-            combine.free_name(suggested), self.tr("Guardar las páginas como")
-        )
-        if target is None:
+        if answer is None:
             return False
-        try:
-            combine.extract(self._source_of(page), pages, target)
-        except combine.CombineError as error:
-            self._combine_failed(error, "extraer páginas")
+        if answer[0] != "files":
+            self._work_failed(answer, "extraer páginas")
             return False
-        self.open_document(target)
-        self.statusBar().showMessage(
-            self.tr("{0} en un documento nuevo: «{1}».").format(
+        if how.get("take_away") and len(pages) < page.view.page_count:
+            page.view.delete_pages(sorted(pages))
+        if how.get("one_each"):
+            message = self.tr("{0} documentos nuevos en «{1}», uno por página.").format(
+                len(pages), place.name
+            )
+        else:
+            self.open_document(target)
+            message = self.tr("{0} en un documento nuevo: «{1}».").format(
                 pages_text(pages, self.tr), target.name
-            ),
-            STATUS_MESSAGE_MS,
-        )
+            )
+        message = f"{message} {self._limits_note([source])}".strip()
+        self.statusBar().showMessage(message, STATUS_MESSAGE_MS)
         return True
 
     @property
@@ -3792,6 +4474,8 @@ class MainWindow(QMainWindow):
         self.favourites = Favourites.from_setting(self.settings.get(FAVOURITES_SETTING))
         # For the tests: what the question for a name answers (None: cancelled).
         self.ask_favourite_name = self._ask_favourite_name
+        self.ask_measure_name = self._ask_measure_name
+        self.run_scale_dialog = self._run_scale_dialog
         # For the tests: whether to take pages away, without showing the question.
         self.ask_delete_pages = self._ask_delete_pages
         bar = self.favourites_bar = FavouritesBar(self)
@@ -3946,6 +4630,9 @@ class MainWindow(QMainWindow):
             (TRIANGLE, self.tr("Triángulo")),
             (RHOMBUS, self.tr("Rombo")),
             (BRACE, self.tr("Llave { }")),
+            (POLYLINE, self.tr("Línea de varios tramos")),
+            (POLYGON, self.tr("Polígono")),
+            (CLOUD, self.tr("Nube")),
         ):
             action = QAction(shape_icon(shape), name, menu)
             action.setCheckable(True)
@@ -3956,12 +4643,15 @@ class MainWindow(QMainWindow):
         self.shape_actions[BRACE].setToolTip(
             self.tr("Arrastrando hacia la derecha sale {, hacia la izquierda }")
         )
+        for shape in PATH_SHAPES:
+            self.shape_actions[shape].setToolTip(self._path_hint(shape))
         menu.insertSeparator(first)
         self.shape_fill_action = QAction(self.tr("Relleno claro"), menu)
         self.shape_fill_action.setCheckable(True)
         self.shape_fill_action.setToolTip(
             self.tr(
-                "Recuadros, óvalos, triángulos y rombos, rellenos de un tono claro que deja leer"
+                "Recuadros, óvalos, polígonos, nubes y las demás formas cerradas, rellenas de un "
+                "tono claro que deja leer"
             )
         )
         self.shape_fill_action.toggled.connect(self.set_shape_fill)
@@ -3997,6 +4687,22 @@ class MainWindow(QMainWindow):
         """Choose the shape that is drawn (arrow, line, box or oval) and take it."""
         self.marker_styles.set_shape(shape)
         self._line_style_chosen(SHAPE_TOOL)
+        if self.pdf_view.markup_tool == SHAPE_TOOL:  # each kind is drawn its way
+            self.statusBar().showMessage(self._shape_hint(), STATUS_MESSAGE_MS)
+
+    def _shape_hint(self) -> str:
+        """How the shape in hand is drawn."""
+        shape = self.marker_styles.shape
+        if shape in PATH_SHAPES:
+            return self._path_hint(shape)
+        return self.tr("Arrastra sobre la página para poner la forma (Esc: dejarlo).")
+
+    def _path_hint(self, shape: str) -> str:
+        if shape == CLOUD:
+            return self.tr(
+                "Arrastra para rodear una zona, o un clic en cada esquina y doble clic al final."
+            )
+        return self.tr("Un clic en cada esquina y doble clic en la última (Esc: dejarlo).")
 
     def set_shape_fill(self, fill: bool) -> None:
         """Fill the closed shapes with a light tone, or not."""
@@ -4050,10 +4756,46 @@ class MainWindow(QMainWindow):
         self.settings.set(MARKERS_SETTING, self.marker_styles.to_setting())
         self._show_marker_styles()
 
+    def keep_look(self, order) -> None:
+        """What is put from now on, with the colour and the look of something
+        already on the page."""
+        styles, look = self.marker_styles, arrange.look_of(order)
+        shape = isinstance(order, drawing.AddShape | drawing.AddPath)
+        kind = (
+            TEXT_BOX
+            if isinstance(order, AddTextBox)
+            else DRAW
+            if isinstance(order, drawing.AddInk)
+            else SHAPE_TOOL
+            if shape
+            else UNDERLINE
+            if order.kind == SQUIGGLY
+            else order.kind
+        )
+        styles.set_color(kind, order.color)
+        if "opacity" in look:
+            styles.set_opacity(kind, look["opacity"])
+        if "width" in look:
+            styles.set_width(kind, look["width"])
+        if shape:
+            styles.set_shape_dashed(look["dashed"])
+            if "fill" in look:
+                styles.set_shape_fill(look["fill"])
+        if kind == TEXT_BOX:
+            styles.set_text_font(look["font"])
+            styles.set_text_size(look["size"])
+            styles.set_text_bold(look["bold"])
+            styles.set_text_italic(look["italic"])
+        self.settings.set(MARKERS_SETTING, styles.to_setting())
+        self._show_marker_styles()
+        self.statusBar().showMessage(
+            self.tr("Los siguientes saldrán con este color y este aspecto."), STATUS_MESSAGE_MS
+        )
+
     def _text_style_chosen(self) -> None:
         self.settings.set(MARKERS_SETTING, self.marker_styles.to_setting())
         self._show_marker_styles()
-        if self.pdf_view.page_count and self.pdf_view.markup_tool != TEXT_BOX:
+        if self.pdf_view.page_count and self.pdf_view.markup_tool not in (TEXT_BOX, CALLOUT):
             self.use_writing_tool(TEXT_BOX)
 
     def _show_marker_styles(self) -> None:
@@ -4096,7 +4838,7 @@ class MainWindow(QMainWindow):
                 self._give_marker_styles(page.view)
 
     def _give_marker_styles(self, view: PdfView) -> None:
-        for kind in MARKUP_KINDS:
+        for kind in MARKUP_KINDS:  # (the wavy underline has the look of the straight one)
             style = self.marker_styles.of(kind)
             view.markup_colors[kind] = style.color
             view.markup_opacity[kind] = style.opacity
@@ -4126,7 +4868,7 @@ class MainWindow(QMainWindow):
         view.draw_width = self.marker_styles.width_of(DRAW)
         view.shape_color, view.shape_opacity = shapes.color, shapes.opacity
         view.shape_width = self.marker_styles.width_of(SHAPE_TOOL)
-        view.shape_kind = self.marker_styles.shape
+        view.choose_shape(self.marker_styles.shape)
         view.shape_fill = self.marker_styles.shape_fill
         view.shape_dashed = self.marker_styles.shape_dashed
 
@@ -4142,8 +4884,11 @@ class MainWindow(QMainWindow):
         view = self.pdf_view
         if view.page_count == 0:
             return
+        if kind == UNDERLINE and view.markup_tool == SQUIGGLY:
+            kind = SQUIGGLY  # the same tool, the wavy way
         if kind not in MARKUP_KINDS:
-            if view.markup_tool != kind:
+            writing = kind == TEXT_BOX and view.markup_tool == CALLOUT
+            if view.markup_tool != kind and not writing:
                 self.use_writing_tool(kind)
         elif view.has_selection:
             view.mark_selection(kind)
@@ -4248,6 +4993,7 @@ class MainWindow(QMainWindow):
         self.print_action.triggered.connect(lambda _checked=False: self.print_document())
         self.addAction(self.print_action)
         file_menu.addAction(self.print_action)
+        file_menu.addAction(self.feature_actions["print_poster"])
         self.email_action = QAction(self.tr("Enviar por &correo…"), self)
         self.email_action.setStatusTip(self.tr("Abrir un correo nuevo con el documento adjunto"))
         self.email_action.triggered.connect(lambda _checked=False: self.send_by_mail())
@@ -4269,6 +5015,7 @@ class MainWindow(QMainWindow):
             self.tr("Firmar con certificado muchos documentos de una vez")
         )
         self.sign_many_action.triggered.connect(lambda _checked=False: self.sign_many())
+        file_menu.addAction(self.feature_actions["sign_close"])
         file_menu.addAction(self.sign_many_action)
         self.many_files_action = QAction(self.tr("&Varios archivos a la vez…"), self)
         self.many_files_action.setStatusTip(
@@ -4276,6 +5023,7 @@ class MainWindow(QMainWindow):
         )
         self.many_files_action.triggered.connect(lambda _checked=False: self.do_many_files())
         file_menu.addAction(self.many_files_action)
+        file_menu.addAction(self.feature_actions["task_list"])
         file_menu.addSeparator()
         self.versions_action = QAction(self.tr("Versiones &anteriores…"), self)
         self.versions_action.setStatusTip(
@@ -4313,6 +5061,11 @@ class MainWindow(QMainWindow):
         self.quit_action.triggered.connect(self.close)
         file_menu.addAction(self.quit_action)
 
+        self.search_action = QAction(self.tr("Buscar en el documento"), self)
+        self.search_action.setShortcut(QKeySequence(QKeySequence.StandardKey.Find))
+        self.search_action.triggered.connect(self.show_search)
+        self.addAction(self.search_action)
+
         edit_menu = self.menuBar().addMenu(self.tr("&Editar"))
         self.undo_action = QAction(self.tr("&Deshacer"), self)
         self.undo_action.setShortcut(QKeySequence(QKeySequence.StandardKey.Undo))
@@ -4345,6 +5098,12 @@ class MainWindow(QMainWindow):
         self.select_all_action.setShortcut(QKeySequence(QKeySequence.StandardKey.SelectAll))
         self.select_all_action.triggered.connect(lambda _checked=False: self.pdf_view.select_all())
         edit_menu.addAction(self.select_all_action)
+        edit_menu.addSeparator()
+        edit_menu.addAction(self.search_action)
+        edit_menu.addAction(self.feature_actions["replace"])
+        edit_menu.addAction(self.feature_actions["find_data"])
+        form_menu = edit_menu.addMenu(self.tr("&Formulario"))
+        self.form_work.add_to_menu(form_menu)
 
         view_menu = self.menuBar().addMenu(self.tr("&Ver"))
         self.mode_actions: dict[Mode, QAction] = {}
@@ -4428,8 +5187,28 @@ class MainWindow(QMainWindow):
             view_menu.addAction(action)
 
         view_menu.addSeparator()
+        size_menu = view_menu.addMenu(self.tr("&Tamaño en pantalla"))
+        for feature_id in ("zoom_in", "zoom_out", "fit_comfortable", "fit_width", "fit_page"):
+            size_menu.addAction(self.feature_actions[feature_id])
+        view_menu.addSeparator()
+        view_menu.addAction(self.feature_actions["read_aloud"])
+        self.read_aloud_pause_action = QAction(self.tr("Pausar o seguir le&yendo"), self)
+        self.read_aloud_pause_action.setStatusTip(
+            self.tr("Parar un momento la lectura en voz alta, o seguir desde donde iba")
+        )
+        self.read_aloud_pause_action.setShortcutContext(Qt.ShortcutContext.ApplicationShortcut)
+        self.read_aloud_pause_action.triggered.connect(
+            lambda _checked=False: self.pause_read_aloud()
+        )
+        self.addAction(self.read_aloud_pause_action)
+        view_menu.addAction(self.read_aloud_pause_action)
+        view_menu.addAction(self.feature_actions["only_text"])
+        view_menu.addAction(self.feature_actions["auto_scroll"])
+        view_menu.addAction(self.feature_actions["word_count"])
+        view_menu.addSeparator()
         view_menu.addAction(self.feature_actions["translate"])
         view_menu.addSeparator()
+        view_menu.addAction(self.feature_actions["beside"])
         view_menu.addAction(self.feature_actions["two_pages"])
         self.cover_alone_action = QAction(self.tr("Portada &aparte"), self)
         self.cover_alone_action.setCheckable(True)
@@ -4439,6 +5218,7 @@ class MainWindow(QMainWindow):
         self.cover_alone_action.triggered.connect(self.toggle_cover_alone)
         view_menu.addAction(self.cover_alone_action)
         view_menu.addAction(self.feature_actions["hide_annotations"])
+        view_menu.addAction(self.feature_actions["layers"])
         theme_menu = view_menu.addMenu(self.tr("&Tema"))
         theme_group = QActionGroup(self)
         names = {
@@ -4467,6 +5247,8 @@ class MainWindow(QMainWindow):
             paper_group.addAction(action)
             paper_menu.addAction(action)
             self.paper_actions[paper] = action
+
+        self._build_tools_menu()
 
         help_menu = self.menuBar().addMenu(self.tr("A&yuda"))
         self.help_action = QAction(self.tr("&Manual de ayuda…"), self)
@@ -4531,6 +5313,51 @@ class MainWindow(QMainWindow):
                 waiting.extend(action.menu().actions())
             elif not action.shortcut().isEmpty() and action not in self.actions():
                 self.addAction(action)
+
+    def _build_tools_menu(self) -> None:
+        """«Herramientas»: every function by what one wants to do, whatever
+        the mode in front (audit V.18)."""
+        tools_menu = self.menuBar().addMenu(self.tr("&Herramientas"))
+        self.tool_menus: list[QMenu] = []
+        for title, features in TOOL_MENUS:
+            menu = tools_menu.addMenu(translate(title))
+            menu.setToolTipsVisible(True)
+            shown: dict[str, QAction] = {}
+            for feature_id in features:
+                if feature_id == "-":
+                    menu.addSeparator()
+                    continue
+                feature = self._feature_named(feature_id)
+                # Not the action of the button: this one goes to its mode too.
+                action = QAction(translate(feature.name), self)
+                action.setIcon(self.feature_actions[feature_id].icon())
+                action.triggered.connect(lambda _c=False, f=feature: self._use_from_menu(f))
+                menu.addAction(action)
+                shown[feature_id] = action
+            menu.aboutToShow.connect(lambda shown=shown: self._refresh_tools_menu(shown))
+            self.tool_menus.append(menu)
+
+    def _refresh_tools_menu(self, shown: dict[str, QAction]) -> None:
+        """Say what the buttons say now: name, tip, key, and if it is on."""
+        for feature_id, action in shown.items():
+            like = self.feature_actions[feature_id]
+            keys = self._said_keys.get(feature_id)
+            # A plain letter is only a hint: said as the key of a menu it would
+            # look as if it worked everywhere.
+            key = f"\t{key_hint(keys[0])}" if keys and not shortcuts.is_plain(keys[0]) else ""
+            action.setText(like.text() + key)
+            action.setIcon(like.icon())
+            action.setToolTip(like.toolTip())
+            action.setEnabled(like.isEnabled())
+            action.setCheckable(like.isCheckable())
+            action.setChecked(like.isChecked())
+
+    def _use_from_menu(self, feature: Feature) -> None:
+        """A function chosen in «Herramientas»: its bar comes to sight, with
+        its colours and choices (reading needs none)."""
+        if feature.mode is not Mode.READ and feature.mode is not self._mode:
+            self.set_mode(feature.mode)
+        self.run_feature(feature)
 
     def _build_welcome(self) -> QWidget:
         """The page shown while no document is open."""
@@ -4634,7 +5461,16 @@ class MainWindow(QMainWindow):
         layout.addSpacing(6)
         layout.addWidget(details, 0, centre)
         layout.addStretch(4)
-        return central
+        # It scrolls when it does not fit: its height was the least the window
+        # could have, and on a laptop the bottom of it fell outside the screen.
+        scroll = QScrollArea()
+        scroll.setObjectName("welcomeScroll")
+        scroll.setFrameShape(QFrame.Shape.NoFrame)
+        scroll.setWidgetResizable(True)
+        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        scroll.setWidget(central)
+        scroll.setMinimumWidth(central.minimumSizeHint().width())
+        return scroll
 
     # ---- behaviour ----------------------------------------------------
 
@@ -4670,7 +5506,13 @@ class MainWindow(QMainWindow):
         """Show the tools of ``mode`` and hide those of the other modes."""
         self._mode = mode
         if self.documents:
+            if self.current_document.mode is not mode:
+                self._leave_tool_behind(mode)
             self.current_document.mode = mode
+            if mode is not Mode.ORGANIZE:
+                self.current_document.narrow_side_panel()
+            if mode not in (Mode.READ, Mode.STUDY):
+                self.pdf_view.close_text_only()  # filling and arranging are done on the pages
         for other, toolbar in self.mode_toolbars.items():
             toolbar.setVisible(other is mode and not self._full_screen)
         self.tools_bar.setVisible(not self._full_screen)
@@ -4681,6 +5523,16 @@ class MainWindow(QMainWindow):
             self.mode_tabs.blockSignals(True)
             self.mode_tabs.setCurrentIndex(index)
             self.mode_tabs.blockSignals(False)
+
+    def _leave_tool_behind(self, mode: Mode) -> None:
+        """Changing mode keeps what is being written, and lets go of a tool
+        whose button is not in the bar of ``mode``: it went on working (a click
+        opened a text to be edited) with nothing in sight to say so."""
+        view = self.pdf_view
+        if view.note_panel is not None:
+            view.close_note_panel(keep=True)
+        if view.markup_tool and mode not in MODES_OF_TOOLS.get(view.markup_tool, (Mode.STUDY,)):
+            view.set_markup_tool("")
 
     @property
     def theme(self) -> Theme:
@@ -4705,6 +5557,8 @@ class MainWindow(QMainWindow):
         self.paper_actions[paper].setChecked(True)
         for page in [*self.documents, self._spare]:
             page.view.viewport().update()
+            if page.view.text_only is not None:
+                page.view.text_only.refresh_paper()
         if remember:
             self.settings.set(PAPER_SETTING, paper.value)
         self._refresh_toggles()
@@ -4848,7 +5702,10 @@ class MainWindow(QMainWindow):
                 NOTE: self.tr("Haz clic donde quieras la nota (Esc: dejarlo)."),
                 TEXT_BOX: self.tr("Haz clic donde quieras escribir (Esc: dejarlo)."),
                 DRAW: self.tr("Dibuja sobre la página con el botón pulsado (Esc: dejarlo)."),
-                SHAPE_TOOL: self.tr("Arrastra sobre la página para poner la forma (Esc: dejarlo)."),
+                CALLOUT: self.tr(
+                    "Arrastra desde lo que señalas hasta donde irá el texto (Esc: dejarlo)."
+                ),
+                SHAPE_TOOL: self._shape_hint(),
                 ERASER: self.tr(
                     "Pasa por encima de un dibujo, una marca o una nota para borrarlo "
                     "(Esc: dejarlo)."
@@ -4856,6 +5713,146 @@ class MainWindow(QMainWindow):
             }
             self.statusBar().showMessage(hints[kind], STATUS_MESSAGE_MS)
         self._refresh_edit_actions()
+
+    # ---- measuring on a plan ----------------------------------------------
+
+    def measure(self, kind: str = "") -> None:
+        """«Medir»: distances, perimeters and areas at the scale of the plan.
+
+        The panel «Medidas» opens beside it, with what to measure, the scale
+        and the list. Pressed again (with no kind said), it is put down.
+        """
+        view = self.pdf_view
+        if view.page_count == 0:
+            self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
+            self._refresh_edit_actions()
+            return
+        tool = view.measure_tool
+        again = view.markup_tool == MEASURE_TOOL and not tool.calibrating
+        if again and kind in ("", tool.kind):
+            view.set_markup_tool("")
+            self._refresh_edit_actions()
+            return
+        if kind:
+            tool.choose(kind)
+        view.clear_selection()
+        view.set_annotations_shown(True)
+        view.set_markup_tool(MEASURE_TOOL)
+        self.show_side_panel(Tab.MEASURES, remember=False)
+        view.setFocus()
+        self.statusBar().showMessage(self._measure_hint(), STATUS_MESSAGE_MS * 2)
+        self._refresh_edit_actions()
+
+    def _measure_hint(self) -> str:
+        tool = self.pdf_view.measure_tool
+        if tool.calibrating:
+            return self.tr("Un clic en cada extremo de algo que sepas cuánto mide (Esc: dejarlo).")
+        if tool.kind == DISTANCE:
+            return self.tr(
+                "Un clic en cada extremo (Mayús: recto; Ctrl: sin ajustarse a las líneas)."
+            )
+        return self.tr(
+            "Un clic en cada esquina y doble clic en la última (Mayús: recto; Esc: dejarlo)."
+        )
+
+    def ask_scale(self, asked: Asked | None = None) -> bool:
+        """Ask for the scale of the page: when it is needed to know what was
+        just measured (``asked``), or to change it. Returns whether it was given."""
+        view = self.pdf_view
+        if view.page_count == 0:
+            return False
+        page = asked.page if asked is not None else view.current_page
+        if not 0 <= page < view.page_count:
+            return False
+        tool = view.measure_tool
+        dialog = ScaleDialog(
+            view.page_size_of(page),
+            view.page_count,
+            asked.length if asked is not None else 0.0,
+            tool.scale_at(page),
+            self.settings.get(MEASURE_SCALE_SETTING),
+            has_measures=bool(self.side_panel.measures.entries),
+            known_first=asked is not None and not asked.keep,
+            parent=self,
+        )
+        choice = self.run_scale_dialog(dialog)
+        if choice is None:
+            if dialog.wants_to_measure:
+                tool.calibrate()
+                view.set_markup_tool(MEASURE_TOOL)
+                self.statusBar().showMessage(self._measure_hint(), STATUS_MESSAGE_MS * 3)
+                self._refresh_edit_actions()
+            return False
+        self.settings.set(MEASURE_SCALE_SETTING, dialog.to_setting())
+        pages = range(view.page_count) if choice.every_page else (page,)
+        tool.answer(asked, choice.scale, pages, choice.remeasure)
+        return True
+
+    @staticmethod
+    def _run_scale_dialog(dialog: ScaleDialog) -> ScaleChoice | None:
+        dialog.exec()
+        return dialog.choice
+
+    def name_measure(self, item) -> bool:
+        """Say what a measure is («Salón»): it is written with its number.
+        ``item``: the one on the page, or its entry in the list."""
+        order = item.order if isinstance(item, Entry) else self.pdf_view._order_of(item)
+        if not isinstance(order, AddMeasure):
+            self.statusBar().showMessage(
+                self.tr("Esa medida es de otro programa: aquí no se le puede cambiar el nombre."),
+                STATUS_MESSAGE_MS,
+            )
+            return False
+        title = self.ask_measure_name(order.title)
+        if title is None or tidy_title(title) == order.title:
+            return False
+        return self.pdf_view.do(Replace(order, replace(order, title=tidy_title(title))))
+
+    def _ask_measure_name(self, current: str) -> str | None:
+        name, accepted = QInputDialog.getText(
+            self,
+            self.tr("Nombre de la medida"),
+            self.tr("Qué es, por ejemplo «Salón» (vacío: sin nombre):"),
+            text=current,
+        )
+        return name if accepted else None
+
+    def _remove_measures(self, entries) -> None:
+        orders = tuple(Remove(entry.order) for entry in entries)
+        if orders:
+            self.pdf_view.do(orders[0] if len(orders) == 1 else Together(orders))
+
+    def _measuring_changed(self, view: PdfView) -> None:
+        """What is measured, its colour or its size was changed: the same in
+        every document, and the next time."""
+        tool = view.measure_tool
+        look = {
+            "kind": tool.kind,
+            "color": to_hex(tool.color),
+            "times": round(tool.times, 3),
+            "snap": tool.snapping,
+        }
+        usual = {"kind": DISTANCE, "color": to_hex(MEASURE_COLOR), "times": 1.0, "snap": True}
+        if self.settings.get(MEASURE_SETTING, usual) == look:
+            return
+        self.settings.set(MEASURE_SETTING, look)
+        for page in self.documents:
+            if page.view is not view:
+                self._give_measuring(page.view)
+
+    def _give_measuring(self, view: PdfView) -> None:
+        look = self.settings.get(MEASURE_SETTING)
+        if not isinstance(look, dict):
+            return
+        tool = view.measure_tool
+        if look.get("kind") in MEASURES:
+            tool.kind = look["kind"]
+        tool.color = from_hex(look.get("color")) or tool.color
+        times = look.get("times")
+        if isinstance(times, int | float) and not isinstance(times, bool):
+            tool.times = max(MIN_TIMES, min(MAX_TIMES, float(times)))
+        tool.snapping = look.get("snap") is not False
+        tool.changed.emit()
 
     def copy(self) -> None:
         """Copy the annotation that is picked or, without one, the selected text."""
@@ -4992,7 +5989,7 @@ class MainWindow(QMainWindow):
         self.paste_action.setEnabled(view.page_count > 0 and view.can_paste())
         if hasattr(self, "favourites_bar"):
             self.favourites_bar.set_current(self._current_favourite())
-        for kind in (*STYLED_KINDS, ERASER):
+        for kind in (*STYLED_KINDS, SQUIGGLY, CALLOUT, ERASER):
             action = self.feature_actions[kind]
             action.setCheckable(True)
             action.setChecked(view.markup_tool == kind)
@@ -5011,6 +6008,9 @@ class MainWindow(QMainWindow):
         imaging = self.feature_actions["edit_images"]
         imaging.setCheckable(True)
         imaging.setChecked(view.markup_tool == IMAGE_TOOL)
+        ruling = self.feature_actions["edit_shapes"]
+        ruling.setCheckable(True)
+        ruling.setChecked(view.markup_tool == RULES_TOOL)
         writing = self.feature_actions["edit_text"]
         writing.setCheckable(True)
         writing.setChecked(view.markup_tool == PARAGRAPH_TOOL)
@@ -5041,7 +6041,7 @@ class MainWindow(QMainWindow):
         («Ocultar anotaciones») changes its name to the way it goes now
         («Mostrar anotaciones»).
         """
-        if not hasattr(self, "_paper") or not hasattr(self, "translate_panel"):
+        if not hasattr(self, "_paper") or not hasattr(self, "auto_scroll_bar"):
             return  # still being built
         view = self.pdf_view
         opened = bool(self.documents) and view.page_count > 0
@@ -5050,8 +6050,13 @@ class MainWindow(QMainWindow):
             "thumbnails": panel_open and self.side_panel.tab is Tab.THUMBNAILS,
             "outline": panel_open and self.side_panel.tab is Tab.OUTLINE,
             "annotations": panel_open and self.side_panel.tab is Tab.ANNOTATIONS,
+            "measure": opened and view.markup_tool == MEASURE_TOOL,
+            "layers": panel_open and self.side_panel.tab is Tab.LAYERS,
             "reading_mode": self._paper is Paper.SEPIA,
             "translate": opened and not self.translate_panel.isHidden(),
+            "read_aloud": opened and self.read_aloud_bar.is_open,
+            "only_text": opened and view.text_only is not None,
+            "auto_scroll": opened and self.auto_scroll_bar.is_open,
             "fullscreen": self._full_screen,
         }
         for feature_id, on in pressed.items():
@@ -5067,7 +6072,7 @@ class MainWindow(QMainWindow):
         beside = self.beside.page is not None
         self._say_state(
             "beside",
-            self.tr("Dejar de ver al lado") if beside else translate("Ver al lado"),
+            self.tr("Dejar de ver dos documentos") if beside else translate("Ver dos documentos"),
             self.tr("Quitar el documento de la derecha, sin cerrarlo") if beside else "",
         )
 
@@ -5195,20 +6200,57 @@ class MainWindow(QMainWindow):
         view.set_markup_tool(IMAGE_TOOL)
         self.statusBar().showMessage(
             self.tr(
-                "Haz clic en una imagen para elegirla: arrástrala, tira de una esquina, Supr "
-                "la quita y el botón derecho la sustituye (Esc: dejarlo)."
+                "Haz clic en una imagen para elegirla: arrástrala, tira de una esquina o usa "
+                "su barra para girarla, recortarla o sustituirla (Esc: dejarlo)."
             ),
             STATUS_MESSAGE_MS * 2,
         )
         self._refresh_edit_actions()
         return True
 
+    def take_shape_editor(self) -> bool:
+        """«Editar líneas y recuadros»: the ones of the document itself are
+        picked with a click, and moved, stretched, recoloured or taken away.
+        The button again (or Esc) leaves it."""
+        view = self.pdf_view
+        if view.page_count == 0:
+            self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
+            return False
+        if view.markup_tool == RULES_TOOL:
+            view.set_markup_tool("")
+            self._refresh_edit_actions()
+            return False
+        view.clear_selection()
+        view.set_markup_tool(RULES_TOOL)
+        self.statusBar().showMessage(
+            self.tr(
+                "Haz clic en una línea o un recuadro del documento. Doble clic: todo lo que "
+                "está unido, como una tabla (Esc: dejarlo)."
+            ),
+            STATUS_MESSAGE_MS * 2,
+        )
+        self._refresh_edit_actions()
+        return True
+
+    def _no_shape_here(self, why: str) -> None:
+        if why == MANY:
+            message = self.tr(
+                "Esta página tiene un dibujo con miles de trazos (un mapa o un plano): sus "
+                "líneas no se pueden cambiar una a una."
+            )
+        else:
+            message = self.tr(
+                "En esta página no hay líneas ni recuadros que se puedan cambiar. Los de una "
+                "página escaneada son parte de la foto."
+            )
+        self.statusBar().showMessage(message, STATUS_MESSAGE_MS * 2)
+
     def swap_picked_image(self, path=None) -> bool:
         """«Sustituir la imagen…»: choose a picture file and put it where the
         picked one is. A phone photo is put as it is seen (turned by its
         note, EXIF)."""
         view = self.pdf_view
-        if view.picked_image() is None:
+        if view.image_tool.picked() is None:
             return False
         if path is None:
             path = self.swap_image_answer
@@ -5229,7 +6271,7 @@ class MainWindow(QMainWindow):
                 self.tr("No se ha podido leer esa imagen."), STATUS_MESSAGE_MS
             )
             return False
-        if not view.swap_picked_image(picture):
+        if not view.image_tool.swap(picture):
             return False
         self.statusBar().showMessage(
             self.tr("Imagen sustituida. Deshacer (Ctrl+Z) la deja como estaba."),
@@ -5329,17 +6371,42 @@ class MainWindow(QMainWindow):
                 view.page_count,
                 self.settings.get(CROP_SETTING),
                 self,
+                view.page_sizes(),
             )
+            stop = self._draw_for(dialog)
             try:
                 if dialog.exec() != QDialog.DialogCode.Accepted or dialog.choice is None:
                     return False
                 choice = dialog.choice
                 self.settings.set(CROP_SETTING, dialog.remembered())
             finally:
+                stop()
                 dialog.deleteLater()
         self.statusBar().showMessage(self.tr("Recortando…"))
         view.crop_pages(choice.pages, choice.how)
         return True
+
+    def _draw_for(self, dialog) -> Callable[[], None]:
+        """Draw for ``dialog`` the pages it asks for (``picture_wanted``, a
+        page; ``set_picture``). Gives how to stop."""
+        view, sizes = self.pdf_view, self.pdf_view.page_sizes()
+
+        def want(number: int) -> None:
+            longest = max(sizes[number].width, sizes[number].height, 1.0)
+            view.want_print_pages([number], PRINT_PREVIEW_PIXELS / longest, True)
+
+        def came(drawn) -> None:
+            dialog.set_picture(drawn.page, picture_of(drawn))
+
+        dialog.picture_wanted.connect(want)
+        view.print_page_ready.connect(came)
+        dialog.refresh()
+
+        def stop() -> None:
+            view.print_page_ready.disconnect(came)
+            view.want_print_pages([], 1.0)
+
+        return stop
 
     def _cropped(self, count: int) -> None:
         if count == 0:
@@ -5377,9 +6444,13 @@ class MainWindow(QMainWindow):
         else:
             go_on = dialog.exec() == QDialog.DialogCode.Accepted
         order = dialog.order()
+        choice, several = dialog.remembered_choice(), dialog.several_wanted
         if go_on and not dialog.removing:
-            self.settings.set(PAGE_MARKS_SETTING, dialog.remembered_choice())
+            self.settings.set(PAGE_MARKS_SETTING, choice)
         dialog.deleteLater()
+        if several:  # «En varios documentos…»: the same, with this one in the list
+            here = page.converted_from or page.path
+            return self.do_many_files(many_files.MARKS, [here] if here else [], choice)
         if not go_on:
             return False
         if not view.put_page_marks(order):
@@ -5467,6 +6538,7 @@ class MainWindow(QMainWindow):
                 "page": self.tr("Página {0}"),
                 HIGHLIGHT: self.tr("Resaltado"),
                 UNDERLINE: self.tr("Subrayado"),
+                SQUIGGLY: self.tr("Subrayado ondulado"),
                 STRIKEOUT: self.tr("Tachado"),
                 NOTE: self.tr("Nota"),
                 TEXT_BOX: self.tr("Texto"),
@@ -5619,11 +6691,11 @@ class MainWindow(QMainWindow):
             ),
             text_edit.NOT_ONE_LINE: self.tr("Elige texto de una sola línea."),
             text_edit.SCANNED: self.tr(
-                "Esa página es una foto (escaneada): su texto no se puede cambiar. Puedes "
+                "Esa página es una foto (escaneada) y no se ha podido leer su texto. Puedes "
                 "taparlo o escribir encima."
             ),
             text_edit.NOT_LEVEL: self.tr(
-                "Ese texto está inclinado o en vertical: no se puede editar."
+                "Ese texto está inclinado: no se puede editar. Puedes taparlo y escribir encima."
             ),
             NO_ROOM: self.tr(
                 "No cabe en esta página, así que no se ha cambiado nada. Acórtalo, haz sitio "
@@ -5653,7 +6725,8 @@ class MainWindow(QMainWindow):
         """ "Guardar" only lights up when the document in front has something to save."""
         view = self.pdf_view
         is_open = view.page_count > 0
-        can_save = is_open and view.modified and not view.saving
+        pending = is_open and (view.modified or view.has_draft)
+        can_save = pending and not view.saving
         for action in (self.save_action, self.feature_actions["save"]):
             action.setEnabled(can_save)
         for action in (self.save_as_action, self.feature_actions["save_as"]):
@@ -5664,14 +6737,21 @@ class MainWindow(QMainWindow):
             state = ""
         elif view.saving:
             state = self.tr("Guardando…")
-        elif view.modified:
+        elif pending:
             state = self.tr("Cambios sin guardar")
         else:
             state = self.tr("Guardado")
         self.save_state_label.setText(state)
-        self.save_state_label.setProperty("pending", is_open and view.modified)
+        self.save_state_label.setProperty("pending", pending)
         self.save_state_label.style().unpolish(self.save_state_label)
         self.save_state_label.style().polish(self.save_state_label)
+
+    def _writing_changed(self, page: DocumentPage) -> None:
+        if page in self.documents and page is self.current_document:
+            pending = page.view.has_draft or page.view.modified
+            if pending != bool(self.save_state_label.property("pending")):
+                self._refresh_save_actions()
+                self._tell_if_closed(page, pending)
 
     def _modified_changed(self, page: DocumentPage) -> None:
         if page in self.documents:
@@ -5680,6 +6760,23 @@ class MainWindow(QMainWindow):
             self.document_tabs.setTabText(index, self._tab_title(page))
         if page is self.current_document:
             self._refresh_save_actions()
+            self._tell_if_closed(page, page.view.modified)
+
+    def _tell_if_closed(self, page: DocumentPage, changed: bool) -> None:
+        """With the first change of a document closed by a signature, not after
+        an hour of work, when saving it."""
+        if (
+            changed
+            and page.closed_by_signature
+            and save_checks.SIGNED not in page.accepted_warnings
+        ):
+            self.statusBar().showMessage(
+                self.tr(
+                    "Documento cerrado por su firma: este cambio la anularía. Guárdalo en una "
+                    "copia, o deshazlo con Ctrl+Z."
+                ),
+                STATUS_MESSAGE_MS * 2,
+            )
 
     @staticmethod
     def _tab_title(page: DocumentPage) -> str:
@@ -5838,6 +6935,7 @@ class MainWindow(QMainWindow):
             save_checks.SIGNED in found
             and not by_itself  # a signed PDF is never saved by itself
             and not page.view.breaks_signatures
+            and not save_checks.is_closed(page.path, password)  # nothing is allowed
             and save_checks.signatures_kept(page.path, password)
         ):
             # Notes, marks and filled fields are added at the end of the file,
@@ -5887,6 +6985,19 @@ class MainWindow(QMainWindow):
                 ),
             ),
         }
+        document = page.view._document
+        if reason == save_checks.SIGNED and save_checks.is_closed(
+            page.path, document.password if document is not None else None
+        ):
+            texts[reason] = (
+                self.tr("El documento está firmado y cerrado"),
+                self.tr(
+                    "Quien firmó «{0}» lo cerró: no permite ningún cambio, ni siquiera rellenar "
+                    "un campo o poner una nota. Si lo guardas con cambios, la firma deja de "
+                    "ser válida.\n\nLo normal es guardar una copia para tus cambios y dejar el "
+                    "original firmado como está."
+                ),
+            )
         title, text = texts[reason]
         text = text.format(name)
         if self.save_warning_answer is not None:
@@ -6022,8 +7133,8 @@ class MainWindow(QMainWindow):
         now = time.monotonic() if now is None else now
         slept = 0
         for page in self.documents:
-            if page.isVisible():
-                page.last_seen = now
+            if page.isVisible() or page.view is self.read_aloud_bar.view:
+                page.last_seen = now  # seen, or being read aloud
             elif not page.asleep and tab_sleep.time_to_sleep(self.settings, now - page.last_seen):
                 slept += page.sleep()
         return slept
@@ -6126,8 +7237,9 @@ class MainWindow(QMainWindow):
         elif action == RESTORE:
             self.restore_version(chosen)
 
-    def view_version(self, version: Version) -> bool:
-        """Open an earlier version in its own tab, to look at it. Nothing changes."""
+    def _copy_of_version(self, version: Version) -> Path | None:
+        """A copy of an earlier version with a name that says when it was, to
+        open it without touching the one kept."""
         moment = datetime.fromtimestamp(version.when).strftime("%d-%m-%Y %H.%M")
         name = self.tr("{0} (versión del {1}).pdf").format(version.document.stem, moment)
         copy = Path(tempfile.gettempdir()) / "Papiro PDF versiones" / name
@@ -6139,8 +7251,13 @@ class MainWindow(QMainWindow):
                 self.tr("No se puede abrir esa versión"),
                 self.tr("No se ha podido preparar la copia para verla."),
             )
-            return False
-        return self.open_document(copy, remember=False)
+            return None
+        return copy
+
+    def view_version(self, version: Version) -> bool:
+        """Open an earlier version in its own tab, to look at it. Nothing changes."""
+        copy = self._copy_of_version(version)
+        return copy is not None and self.open_document(copy, remember=False)
 
     def restore_version(self, version: Version) -> bool:
         """Leave the document as it was in ``version``.
@@ -6290,8 +7407,11 @@ class MainWindow(QMainWindow):
             self.document_tabs.setCurrentIndex(self.documents.index(page))
             self.save_document_as()
 
-    def print_document(self) -> None:
-        """Ask what to print of the document in front, and print it."""
+    def print_document(self, poster: bool = False) -> None:
+        """Ask what to print of the document in front, and print it.
+
+        With ``poster``, the window opens ready to share the page being seen
+        out over several sheets."""
         self.pdf_view.finish_writing()  # printed as it is seen
         if self.pdf_view.page_count == 0:
             self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
@@ -6328,15 +7448,37 @@ class MainWindow(QMainWindow):
             self.settings,
             self,
             annotations=self.pdf_view.annotations_shown,
+            page_sizes=self.pdf_view.page_sizes(),
+            paper_of=printer_papers.paper_of,
+            papers_of=printer_papers.papers_of,
+            poster=poster,
         )
+        view, sizes = self.pdf_view, self.pdf_view.page_sizes()
+
+        def want_pictures(numbers: list[int]) -> None:
+            longest = max(1.0, *(max(sizes[n].width, sizes[n].height) for n in numbers))
+            view.want_print_pages(
+                numbers, PRINT_PREVIEW_PIXELS / longest, dialog.annotations_box.isChecked()
+            )
+
+        def show_picture(drawn) -> None:
+            dialog.set_picture(drawn.page, picture_of(drawn))
+
+        dialog.pictures_wanted.connect(want_pictures)
+        view.print_page_ready.connect(show_picture)
+        dialog.forget_pictures()
+        dialog.refresh()
         try:
             if dialog.exec() != PrintDialog.DialogCode.Accepted or dialog.choices is None:
                 return
             choices = dialog.choices
         finally:
+            view.print_page_ready.disconnect(show_picture)
+            view.want_print_pages([], 1.0)  # a preview still being drawn
             dialog.deleteLater()
         printer = QPrinter(QPrinter.PrinterMode.HighResolution)
         printer.setPrinterName(choices.printer)
+        printer_papers.put_paper(printer, choices.paper)
         self.start_printing(printer, choices)
 
     def start_printing(self, printer: QPrinter, choices: PrintChoices) -> bool:
@@ -6364,6 +7506,10 @@ class MainWindow(QMainWindow):
             per_sheet=choices.per_sheet,
             sides=choices.sides,
             reverse_sides=choices.reverse_sides,
+            poster=choices.poster,
+            percent=choices.percent,
+            way=choices.way,
+            frame=choices.frame,
         )
         progress = QProgressDialog(self)
         progress.setWindowTitle(self.tr("Imprimiendo"))
@@ -6377,7 +7523,12 @@ class MainWindow(QMainWindow):
         progress.canceled.connect(run.cancel)
 
         def step(done: int, total: int) -> None:
-            progress.setLabelText(self.tr("Imprimiendo página {0} de {1}…").format(done, total))
+            text = (
+                self.tr("Imprimiendo página {0} de {1}…")
+                if choices.poster is None
+                else self.tr("Imprimiendo hoja {0} de {1}…")
+            )
+            progress.setLabelText(text.format(done, total))
             progress.setValue(done)
 
         run.progress.connect(step)
@@ -6406,7 +7557,7 @@ class MainWindow(QMainWindow):
         progress.close()
         progress.deleteLater()
         run.deleteLater()
-        sent = run.total - len(failed)
+        sent = run.page_total - len(failed)
         if cancelled:
             self.statusBar().showMessage(self.tr("Impresión cancelada."), STATUS_MESSAGE_MS)
         elif failed:
@@ -6417,6 +7568,10 @@ class MainWindow(QMainWindow):
                     "Están dañadas y no se han podido imprimir: {0}. "
                     "Las demás ({1}) se han enviado a la impresora."
                 ).format(numbers, sent),
+            )
+        elif run.poster is not None and run.total > 1:
+            self.statusBar().showMessage(
+                self.tr("{0} hojas enviadas a la impresora.").format(run.total), STATUS_MESSAGE_MS
             )
         elif sent == 1:
             self.statusBar().showMessage(
@@ -6628,6 +7783,7 @@ class MainWindow(QMainWindow):
         view.text_style_chosen.connect(self.text_style_used)
         view.page_changed.connect(self._update_position)
         view.page_changed.connect(lambda *_args: self._place_timer.start())
+        view.layers_changed.connect(lambda p=page: self._layers_came(p))
         view.zoom_changed.connect(self._update_position)
         view.page_drawn.connect(lambda number, seconds, p=page: self._page_drawn(p, seconds))
         view.document_failed.connect(self._document_failed)
@@ -6644,6 +7800,7 @@ class MainWindow(QMainWindow):
         page.xfa_banner.help_wanted.connect(lambda: self.open_help("xfa_forms"))
         page.attachments_banner.show_wanted.connect(lambda p=page: self.show_attachments(p))
         view.modified_changed.connect(lambda _modified, p=page: self._modified_changed(p))
+        view.writing_changed.connect(lambda p=page: self._writing_changed(p))
         view.saved.connect(lambda number, path, p=page: self._document_saved(p, number, path))
         view.save_failed.connect(
             lambda number, kind, details, p=page: self._save_failed(p, number, kind)
@@ -6651,7 +7808,27 @@ class MainWindow(QMainWindow):
         view.version_not_kept.connect(lambda _number, p=page: self._version_failed(p))
         page.search_panel.closed.connect(self.close_search)
         page.search_panel.box.textChanged.connect(self._panel_search_typed)
+        page.data_panel.closed.connect(lambda p=page: p.view.setFocus())
+        page.data_panel.cover_wanted.connect(lambda areas, p=page: self._cover_data_found(p, areas))
+        page.data_panel.recognise_wanted.connect(lambda: self.recognize_text())
+        page.data_panel.kinds_changed.connect(
+            lambda off: self.settings.set(DATA_KINDS_SETTING, sorted(off))
+        )
         page.side_panel.closed.connect(self.close_side_panel)
+        self._give_measuring(view)
+        view.measure_tool.scale_wanted.connect(self.ask_scale)
+        view.measure_tool.title_wanted.connect(self.name_measure)
+        view.measure_tool.told.connect(
+            lambda text: self.statusBar().showMessage(text, STATUS_MESSAGE_MS * 2)
+        )
+        view.measure_tool.changed.connect(lambda v=view: self._measuring_changed(v))
+        measured = page.side_panel.measures
+        measured.kind_wanted.connect(self.measure)
+        measured.scale_wanted.connect(lambda: self.ask_scale())
+        measured.title_wanted.connect(self.name_measure)
+        measured.remove_wanted.connect(self._remove_measures)
+        measured.snapping_wanted.connect(view.measure_tool.set_snapping)
+        measured.said.connect(lambda text: self.statusBar().showMessage(text, STATUS_MESSAGE_MS))
         page.side_panel.tab_changed.connect(self._side_tab_changed)
         page.side_panel.outline.said.connect(
             lambda text: self.statusBar().showMessage(text, STATUS_MESSAGE_MS)
@@ -6659,6 +7836,9 @@ class MainWindow(QMainWindow):
         page.side_panel.thumbnails.delete_wanted.connect(lambda pages: self.delete_pages(pages))
         page.side_panel.thumbnails.extract_wanted.connect(lambda pages: self.extract_pages(pages))
         page.side_panel.thumbnails.insert_wanted.connect(lambda at: self.insert_pages(at=at))
+        page.side_panel.thumbnails.files_dropped.connect(
+            lambda files, at: self.insert_pages(files, at, dropped=True)
+        )
         page.side_panel.thumbnails.duplicate_wanted.connect(
             lambda pages: self.duplicate_pages(pages)
         )
@@ -6691,9 +7871,10 @@ class MainWindow(QMainWindow):
         view.cropped.connect(self._cropped)
         view.blank_pages_found.connect(lambda found, v=view: self._blank_pages_found(v, found))
         view.pages_copied.connect(lambda found, v=view: self._pages_copied(v, found))
-        view.image_swap_wanted.connect(lambda: self.swap_picked_image())
+        view.image_tool.swap_wanted.connect(lambda: self.swap_picked_image())
         view.picture_came.connect(self._picture_taken)
-        view.no_image_here.connect(self._no_image_here)
+        view.image_tool.nothing_here.connect(self._no_image_here)
+        view.shape_tool.nothing_here.connect(self._no_shape_here)
         designer = view.form_designer
         designer.told.connect(
             lambda text: self.statusBar().showMessage(text, STATUS_MESSAGE_MS * 2)
@@ -6705,6 +7886,9 @@ class MainWindow(QMainWindow):
         page.form_bar.try_wanted.connect(self.try_form)
         page.form_bar.help_wanted.connect(lambda: self.open_help("create_form"))
         page.form_bar.done_wanted.connect(self._refresh_edit_actions)
+        view.sign_here.connect(
+            lambda number, name, rect, p=page: self._sign_in_place(p, number, name, rect)
+        )
         view.certificate_place.connect(
             lambda number, rect, p=page: self._certificate_placed(p, number, rect)
         )
@@ -6713,6 +7897,7 @@ class MainWindow(QMainWindow):
         view.annotations_shown_changed.connect(lambda _on, p=page: self._edit_state_changed(p))
         view.review_changed.connect(lambda _on, p=page: self._edit_state_changed(p))
         view.item_copied.connect(self._refresh_edit_actions)
+        view.look_kept.connect(self.keep_look)
         view.item_copied.connect(
             lambda: self.statusBar().showMessage(
                 self.tr("Anotación copiada. Pégala con Ctrl+V, aquí o en otro documento."),
@@ -6721,6 +7906,8 @@ class MainWindow(QMainWindow):
         )
         view.edit_failed.connect(self._edit_failed)
         view.form_found.connect(lambda p=page: self._form_found(p))
+        view.form_read.connect(lambda found, v=view: self.form_work.form_read(v, found))
+        view.form_menu_wanted.connect(self.form_work.add_to_menu)
         view.my_data_items = self._my_data_items
         view.note_author = str(self.settings.get(AUTHOR_SETTING, "") or "")
         view.author_chosen.connect(self._author_chosen)
@@ -6731,7 +7918,11 @@ class MainWindow(QMainWindow):
         view.link_wanted.connect(lambda area, words, p=page: self._link_asked(p, area, words))
         view.correction_wanted.connect(lambda: self.edit_text(leave=False))
         view.paragraph_tool.nothing_here.connect(self._no_paragraph_here)
+        view.paragraph_tool.scan_read.connect(self._scan_is_read)
         view.translation_wanted.connect(lambda: self.translate_selection())
+        view.read_aloud_wanted.connect(lambda start, v=view: self.read_aloud(v, start))
+        view.count_wanted.connect(lambda: self.count_words())
+        view.text_only_changed.connect(lambda _on: self._refresh_toggles())
         view.text_corrected.connect(self._text_corrected)
         view.doc_link_clicked.connect(lambda link, p=page: self.follow_doc_link(p, link))
         view.address_clicked.connect(self.follow_address)
@@ -6766,6 +7957,8 @@ class MainWindow(QMainWindow):
             self.document_tabs.setCurrentIndex(already)  # it is open: go to its tab
             self.pdf_view.setFocus()
             return True
+        if Path(path).suffix.lower() in (form_data.FDF, form_data.XFDF):
+            return self.form_work.open_data(path)
         if other_formats.is_empty(path):
             self._show_problem(
                 self.tr("El archivo está vacío"),
@@ -6837,7 +8030,16 @@ class MainWindow(QMainWindow):
         if remembered is not None and not self._full_screen:
             self.show_side_panel(remembered, remember=False)
         self._save_session()
-        if save_checks.is_signed(page.path, document.password):
+        page.closed_by_signature = save_checks.is_closed(page.path, document.password)
+        if page.closed_by_signature:
+            self.statusBar().showMessage(
+                self.tr(
+                    "Este documento está firmado y cerrado: su firma no permite cambios. Para "
+                    "ver quién lo firmó: Rellenar y firmar → Comprobar firmas."
+                ),
+                STATUS_MESSAGE_MS * 2,
+            )
+        elif save_checks.is_signed(page.path, document.password):
             self.statusBar().showMessage(
                 self.tr(
                     "Este documento está firmado con certificado. Para ver quién lo firmó: "
@@ -7211,6 +8413,8 @@ class MainWindow(QMainWindow):
         page.shutdown()
         self.pages.removeWidget(page)
         page.deleteLater()
+        if self._compared is not None and page in self._compared[:2]:
+            self.compare_window.close()  # there is nothing left to compare
         self.document_tabs.setVisible(bool(self.documents) and not self._full_screen)
         self._tab_changed(self.document_tabs.currentIndex())
         self._save_session()
@@ -7365,6 +8569,10 @@ class MainWindow(QMainWindow):
         self.zoom_control.set_view(page.view)
         self._refresh_places()
         self.translate_panel.set_view(page.view if self.documents else None)
+        self.read_aloud_bar.front_changed(page.view)
+        self.auto_scroll_bar.front_changed(page.view)
+        if self.word_count_dialog is not None and self.word_count_dialog.view is not page.view:
+            self.word_count_dialog.close()
         # The box at the top shows what is being searched in this document.
         searching = page.search_panel.isVisible()
         self.search_box.setText(page.search_panel.box.text() if searching else "")
@@ -7674,11 +8882,21 @@ class MainWindow(QMainWindow):
             self.statusBar().showMessage(self.tr("Abre primero un documento."), STATUS_MESSAGE_MS)
             self._refresh_edit_actions()
             return None
-        if view.markup_tool == "stamp":
-            view.use_stamp(None)  # pressed again: leave it
-            self._refresh_edit_actions()
-            return None
         menu = QMenu(self)
+        in_hand = view.stamp if view.markup_tool == "stamp" else None
+        if in_hand is not None:  # pressed again: another one, or leave it
+            menu.addAction(self.tr("Dejar de poner sellos")).triggered.connect(
+                lambda _checked=False: self.leave_stamps()
+            )
+            menu.addSeparator()
+
+        def offer(where: QMenu, stamp: Stamp, name: str):
+            action = where.addAction(name)
+            action.setCheckable(stamp == in_hand)
+            action.setChecked(stamp == in_hand)
+            action.triggered.connect(lambda _checked=False, s=stamp: self.use_stamp(s))
+            return action
+
         today = Stamp(stamps.TODAY).text()
         for stamp, name in (
             (Stamp(stamps.CHECK), self.tr("✓  Marca")),
@@ -7687,16 +8905,25 @@ class MainWindow(QMainWindow):
             (Stamp(stamps.TODAY), self.tr("Fecha de hoy ({0})").format(today)),
             (Stamp(stamps.RECEIVED, self.tr("Recibido")), self._received_label()),
         ):
-            menu.addAction(name).triggered.connect(
-                lambda _checked=False, s=stamp: self.use_stamp(s)
-            )
+            offer(menu, stamp, name)
+        ready = menu.addMenu(self.tr("Pagado, copia, aprobado…"))
+        for words, color in (
+            (self.tr("PAGADO"), stamps.GREEN),
+            (self.tr("APROBADO"), stamps.GREEN),
+            (self.tr("CONFORME"), stamps.GREEN),
+            (self.tr("REVISADO"), stamps.GREEN),
+            (self.tr("COPIA"), stamps.BLUE),
+            (self.tr("BORRADOR"), stamps.BLUE),
+            (self.tr("URGENTE"), stamps.RED),
+            (self.tr("CONFIDENCIAL"), stamps.RED),
+            (self.tr("ANULADO"), stamps.RED),
+        ):
+            offer(ready, stamps.own_stamp(words, color), words)
         own = stamps.own_stamps(self.settings.get(stamps.OWN_SETTING))
         if own:
             menu.addSeparator()
-            for words in own:
-                menu.addAction(words).triggered.connect(
-                    lambda _checked=False, w=words: self.use_stamp(Stamp(stamps.OWN, w))
-                )
+            for stamp in own:
+                offer(menu, stamp, stamp.name)
         with_picture = self.picture_stamps
         if with_picture:
             menu.addSeparator()
@@ -7704,15 +8931,9 @@ class MainWindow(QMainWindow):
                 png = stamps.load_picture(self.stamps_folder, file)
                 if png is None:
                     continue
-                action = menu.addAction(name)
                 picture = QPixmap()
                 picture.loadFromData(png, "PNG")
-                action.setIcon(QIcon(picture))
-                action.triggered.connect(
-                    lambda _checked=False, n=name, p=png: self.use_stamp(
-                        Stamp(stamps.PICTURE, n, p)
-                    )
-                )
+                offer(menu, Stamp(stamps.PICTURE, name, png), name).setIcon(QIcon(picture))
         menu.addSeparator()
         menu.addAction(self.tr("Nuevo sello…")).triggered.connect(
             lambda _checked=False: self.new_stamp()
@@ -7725,9 +8946,9 @@ class MainWindow(QMainWindow):
         )
         if own or with_picture:
             forget = menu.addMenu(self.tr("Quitar un sello"))
-            for words in own:
-                forget.addAction(words).triggered.connect(
-                    lambda _checked=False, w=words: self.forget_stamp(w)
+            for stamp in own:
+                forget.addAction(stamp.name).triggered.connect(
+                    lambda _checked=False, s=stamp: self.forget_stamp(s)
                 )
             for name, file in with_picture:
                 forget.addAction(name).triggered.connect(
@@ -7742,17 +8963,26 @@ class MainWindow(QMainWindow):
             action = sizes.addAction(name)
             action.setCheckable(True)
             action.setChecked(size == self.stamp_size)
-            action.triggered.connect(
-                lambda _checked=False, s=size: self.settings.set(stamps.SIZE_SETTING, s)
-            )
+            action.triggered.connect(lambda _checked=False, s=size: self.set_stamp_size(s))
         self.stamps_menu = menu  # the tests pick from it
+        self._refresh_edit_actions()  # the button says whether one is in hand
         menu.popup(QCursor.pos())
         return menu
+
+    def set_stamp_size(self, size: float) -> None:
+        """How big they are put, also the one in hand."""
+        self.settings.set(stamps.SIZE_SETTING, size)
+        self.pdf_view.stamp_size = self.stamp_size
+
+    def leave_stamps(self) -> None:
+        self.pdf_view.use_stamp(None)
+        self._refresh_edit_actions()
 
     def use_stamp(self, stamp: Stamp) -> None:
         view = self.pdf_view
         view.stamp_size = self.stamp_size
         view.received_maker = self.make_received
+        view.received_look = lambda: self.make_received(give_number=False)
         view.use_stamp(stamp)
         self.statusBar().showMessage(
             self.tr("Haz clic donde quieras ponerlo; cada clic pone otro (Esc: dejarlo)."),
@@ -7762,28 +8992,27 @@ class MainWindow(QMainWindow):
 
     def new_stamp(self) -> bool:
         """A stamp with words of one's own («Pagado», «Copia»…), kept for next time."""
-        words = self.new_stamp_answer
-        if words is None:
-            words, ok = QInputDialog.getText(
-                self,
-                self.tr("Nuevo sello"),
-                self.tr("Lo que dirá el sello (por ejemplo, «Pagado» o «Copia»):"),
-            )
-            if not ok:
+        stamp = self.new_stamp_answer
+        if stamp is None:
+            dialog = WordsStampDialog(self)
+            if not dialog.exec():
                 return False
-        words = " ".join(words.split())[:60]
-        if not words:
+            stamp = dialog.stamp()
+        if not stamp.words:
             return False
         own = stamps.own_stamps(self.settings.get(stamps.OWN_SETTING))
-        if words not in own:
-            self.settings.set(stamps.OWN_SETTING, [*own, words][-stamps.MOST_OWN :])
+        if stamp not in own:
+            self._keep_own_stamps([*own, stamp][-stamps.MOST_OWN :])
         if self.pdf_view.page_count:
-            self.use_stamp(Stamp(stamps.OWN, words))
+            self.use_stamp(stamp)
         return True
 
-    def forget_stamp(self, words: str) -> None:
+    def forget_stamp(self, stamp: Stamp) -> None:
         own = stamps.own_stamps(self.settings.get(stamps.OWN_SETTING))
-        self.settings.set(stamps.OWN_SETTING, [kept for kept in own if kept != words])
+        self._keep_own_stamps([kept for kept in own if kept != stamp])
+
+    def _keep_own_stamps(self, own: list[Stamp]) -> None:
+        self.settings.set(stamps.OWN_SETTING, [stamp.to_setting() for stamp in own])
 
     # ---- stamps made of a picture (company seal, logo) and «Recibido» -----------
 
@@ -7874,9 +9103,9 @@ class MainWindow(QMainWindow):
         self.settings.set(stamps.RECEIVED_SETTING, chosen.to_setting())
         return True
 
-    def make_received(self) -> tuple[bytes, str] | None:
+    def make_received(self, give_number: bool = True) -> tuple[bytes, str] | None:
         """The picture of the next «Recibido» and its words; its number is
-        given (the next one will be one more)."""
+        given (the next one will be one more), unless it is only to see it."""
         received = self.received
         now = datetime.now()
         lines = stamps.received_lines(received, now, self.tr("RECIBIDO"))
@@ -7884,7 +9113,7 @@ class MainWindow(QMainWindow):
             png = stamps.received_picture(lines, 1 if received.heading else 0)
         except Exception:
             return None
-        if received.numbered:
+        if received.numbered and give_number:
             self.settings.set(stamps.RECEIVED_SETTING, received.given(now).to_setting())
         return png, " ".join(lines)
 
@@ -8061,6 +9290,8 @@ class MainWindow(QMainWindow):
         return menu
 
     def _form_found(self, page: DocumentPage) -> None:
+        if page.closed_by_signature:
+            return  # nothing to fill: it was told on opening it
         if page is self.current_document and page.view.markup_tool != FORM_TOOL:
             self.statusBar().showMessage(
                 self.tr(
@@ -8361,9 +9592,35 @@ class MainWindow(QMainWindow):
             self.side_panel.set_tab(tab)
         self.current_document.show_side_panel()
         self.side_panel_action.setChecked(True)
-        if remember:
+        if remember and self.side_panel.tab is not Tab.LAYERS:  # few documents have them
             self.settings.set(SIDE_PANEL_SETTING, self.side_panel.tab.value)
         self._refresh_toggles()
+
+    def _layers_came(self, page: DocumentPage) -> None:
+        """A document with layers has just been opened: say where they are."""
+        first = bool(page.view.layers) and not page.has_layers
+        page.has_layers = bool(page.view.layers)
+        if first and page is self.current_document:
+            self.statusBar().showMessage(
+                self.tr("Este documento tiene capas (menú Ver)"),
+                STATUS_MESSAGE_MS,
+            )
+            self.long_message.offer(self.tr("Ver las capas"), self.show_layers)
+
+    def show_layers(self) -> None:
+        if self.pdf_view.layers:
+            self.show_side_panel(Tab.LAYERS)
+
+    def toggle_layers(self) -> None:
+        """«Capas»: the list of layers in the side panel, if there are any."""
+        if self.pdf_view.page_count and not self.pdf_view.layers:
+            self.statusBar().showMessage(
+                self.tr("Este documento no tiene capas. Las tienen algunos planos y mapas."),
+                STATUS_MESSAGE_MS,
+            )
+            self._refresh_toggles()
+            return
+        self.toggle_side_panel(Tab.LAYERS)
 
     def close_side_panel(self) -> None:
         self.side_dock.hide()
@@ -8408,7 +9665,7 @@ class MainWindow(QMainWindow):
             self.show_side_panel(tab)
 
     def _side_tab_changed(self, tab: Tab) -> None:
-        if self.side_dock.isVisible():
+        if self.side_dock.isVisible() and tab is not Tab.LAYERS:
             self.settings.set(SIDE_PANEL_SETTING, tab.value)
         self._refresh_toggles()
 
@@ -8629,6 +9886,7 @@ class MainWindow(QMainWindow):
             page.search_panel.search_now()  # what is found may be more now
         if written:
             self.translate_panel.text_recognised(page.view)
+            self.read_aloud_bar.text_recognised(page.view)
 
     def cancel_text_recognition(self, page: DocumentPage | None = None) -> None:
         page = page or self.current_document
@@ -8641,7 +9899,12 @@ class MainWindow(QMainWindow):
 
     # ---- signing with a digital certificate -------------------------------
 
-    def sign_with_certificate(self) -> bool:
+    def sign_and_close(self) -> bool:
+        """«Firmar y cerrar»: the signature also says that no change is
+        allowed afterwards, not even another signature."""
+        return self.sign_with_certificate(close=True)
+
+    def sign_with_certificate(self, close: bool = False) -> bool:
         """«Firmar con certificado»: the document in front, as it is saved.
 
         Changes not saved are saved first (asked), so that what is signed is
@@ -8650,6 +9913,9 @@ class MainWindow(QMainWindow):
         first) and where the signed document goes: a copy «-firmado» unless the
         document already is one. Returns True if it was signed (or the saving
         before signing, or choosing the place, has started).
+
+        ``close``: what the window of the certificate proposes (see
+        ``sign_and_close``); it can be changed there.
         """
         page = self.current_document
         view = page.view
@@ -8661,6 +9927,9 @@ class MainWindow(QMainWindow):
         view.finish_writing()
         if view.saving:
             return False
+        self._closing = close
+        if self._cannot_sign(page):
+            return False
         if view.unsaved:
             if not self._save_before_signing(page):
                 return False
@@ -8669,6 +9938,9 @@ class MainWindow(QMainWindow):
                 self._sign_when_saved = None
                 return False
             return True
+        chosen, self._sign_in = self._sign_in, None
+        if chosen is not None and chosen[0] is page:
+            return self._sign_at(page, self._visible(*chosen[1:]))
         if certificate_settings.visible_wanted(self.settings):
             password = view._document.password if view._document is not None else None
             fields = empty_signature_fields(page.path, password)
@@ -8679,7 +9951,7 @@ class MainWindow(QMainWindow):
                     "para firmar en él, o en otro sitio de la página (Intro: en el hueco). "
                     "Esc para cancelar."
                 )
-                view.scroll_to_page(fields[0][1])
+                view.show_box(*fields[0][1:])
             else:
                 text = self.tr(
                     "Haz clic en la página donde quieres la firma (Intro: abajo a la "
@@ -8693,22 +9965,56 @@ class MainWindow(QMainWindow):
         """The place of a visible signature was chosen on ``page``."""
         if page.path is None or page.view.unsaved:
             # Changed after «Firmar con certificado» was pressed: start again.
-            self.sign_with_certificate()
+            self.sign_with_certificate(self._closing)
             return False
+        field = page.view.placed_field  # an empty signature field, if it was clicked
+        return self._sign_at(page, self._visible(number, field, rect))
+
+    def _visible(self, number: int, field: str, rect) -> Visible:
         png = None
         if certificate_settings.handwritten_wanted(self.settings):
             png = self.saved_signature(my_signature.SIGNATURE)
-        field = page.view.placed_field  # an empty signature field, if it was clicked
-        return self._sign_at(page, Visible(number, tuple(rect), png, field))
+        return Visible(number, tuple(rect), png, field)
+
+    def _sign_in_place(self, page: DocumentPage, number: int, name: str, rect) -> bool:
+        """«Firmar aquí»: a place ready for a signature was clicked. The place
+        is already said, so it asks for the certificate at once."""
+        if page is not self.current_document:
+            return False
+        self._sign_in = (page, number, name, rect)
+        started = self.sign_with_certificate()
+        if self._sign_when_saved is None:
+            self._sign_in = None  # done or let go: the next one starts afresh
+        return started
+
+    def _cannot_sign(self, page: DocumentPage) -> bool:
+        """Say so at once, before asking for anything, when the document
+        cannot be signed because a signature closed it."""
+        document = page.view._document
+        password = document.password if document is not None else None
+        if save_checks.is_closed(page.path, password):
+            self._say_closed(page.path.name)
+            return True
+        return False
+
+    def _say_closed(self, name: str) -> None:
+        self._show_problem(
+            self.tr("Este documento está cerrado"),
+            self.tr(
+                "Una firma de «{0}» lo cerró: no permite cambios ni más firmas. Si lo "
+                "firmaras, esa firma dejaría de ser válida.\n\nSi tiene que firmarlo alguien "
+                "más, pide a quien lo cerró una copia sin cerrar."
+            ).format(name),
+        )
 
     def _sign_at(self, page: DocumentPage, visible: Visible | None) -> bool:
-        signer = self._choose_signer()
+        signer = self._choose_signer(page, visible)
         if signer is None:
             return False
         target = self._signed_target(page.path)
         if target is None:
             return False
-        return self.sign_document(page.path, target, signer, visible)
+        return self.sign_document(page.path, target, signer, visible, self._closing)
 
     def _save_before_signing(self, page: DocumentPage) -> bool:
         if self.sign_save_answer is not None:
@@ -8732,7 +10038,9 @@ class MainWindow(QMainWindow):
             return
         self._sign_when_saved = None
         if worked and page is self.current_document:
-            QTimer.singleShot(0, self.sign_with_certificate)
+            QTimer.singleShot(0, lambda: self.sign_with_certificate(self._closing))
+        else:
+            self._sign_in = None
 
     def check_signatures(self) -> SignaturesDialog | None:
         """«Comprobar firmas»: who signed the document in front, and whether it holds."""
@@ -8744,7 +10052,10 @@ class MainWindow(QMainWindow):
             return None
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
         try:
-            reports = signature_check.check_signatures(page.path)
+            document = page.view._document
+            reports = signature_check.check_signatures(
+                page.path, password=document.password if document is not None else None
+            )
         except (OSError, ValueError) as error:
             self.reporter.log.record(type(error), error, error.__traceback__, "comprobar firmas")
             self._show_problem(
@@ -8766,7 +10077,8 @@ class MainWindow(QMainWindow):
         the key allows it), a «-firmado» copy of each beside it."""
         settings = self.settings
         if self.sign_many_answer is not None:
-            paths, placement = self.sign_many_answer
+            paths, placement, *more = self.sign_many_answer
+            closing = bool(more and more[0])
         else:
             dialog = BatchSignDialog(
                 self,
@@ -8781,7 +10093,7 @@ class MainWindow(QMainWindow):
             )
             if dialog.exec() != BatchSignDialog.DialogCode.Accepted:
                 return False
-            paths, placement = dialog.paths, dialog.placement
+            paths, placement, closing = dialog.paths, dialog.placement, dialog.closing
         if not paths:
             return False
         if placement is not None:
@@ -8831,6 +10143,7 @@ class MainWindow(QMainWindow):
                 self._sign_without_timestamp,
                 step,
                 passwords=passwords,
+                close=closing,
             )
         except SigningCancelled as stopped:
             outcomes, cancelled = list(getattr(stopped, "outcomes", [])), True
@@ -8854,12 +10167,28 @@ class MainWindow(QMainWindow):
                 self.reporter.log.record(
                     SigningError, SigningError(outcome.details), None, "firmar varios"
                 )
-        self._tell_batch(outcomes, len(paths), cancelled)
+        self._tell_batch(outcomes, len(paths), cancelled, closing)
         return any(outcome.result == batch_signing.SIGNED for outcome in outcomes)
 
-    def do_many_files(self) -> bool:
-        """«Varios archivos a la vez»: compress, convert or recognise the text
-        of many documents, each one into a copy."""
+    def do_task_list(self) -> bool:
+        """«Varias tareas seguidas»: with the document that is open to begin
+        with; others, or a whole folder, can be added."""
+        page = self.current_document
+        here = (page.converted_from or page.path) if page is not None else None
+        return self.do_many_files(many_files.STEPS, [here] if here is not None else [])
+
+    def do_many_files(
+        self, work: str | None = None, first: list[Path] | None = None, marks: dict | None = None
+    ) -> bool:
+        """«Varios archivos a la vez»: compress, convert, number or recognise
+        the text of many documents, each one into a copy. ``work`` is what is
+        chosen at first, with the ``first`` documents and the ``marks`` to put."""
+        remembered = self.settings.get(MANY_FILES_SETTING)
+        remembered = dict(remembered) if isinstance(remembered, dict) else {}
+        if work is not None:
+            remembered["work"] = work
+        if marks is not None:
+            remembered["marcas"] = marks
         title = self.tr("Varios archivos a la vez")
         dialog = ManyFilesDialog(
             self,
@@ -8868,14 +10197,23 @@ class MainWindow(QMainWindow):
                 for page in self.documents
                 if page.path is not None
             ],
-            self.settings.get(MANY_FILES_SETTING),
+            remembered,
+            first,
+            self.settings.get(TASK_LISTS_SETTING),
+            lambda lists: self.settings.set(TASK_LISTS_SETTING, lists),
         )
         if self.many_files_answer is not None:
             go_on = self.many_files_answer(dialog)
         else:
             go_on = dialog.exec() == ManyFilesDialog.DialogCode.Accepted
         tasks = dialog.tasks
-        options = replace(dialog.options, language=ocr.language_choice(self.settings))
+        language = ocr.language_choice(self.settings)
+        options = dialog.options
+        options = replace(
+            options,
+            language=language,
+            steps=tuple(replace(one, language=language) for one in options.steps),
+        )
         remembered = dialog.remembered()
         dialog.deleteLater()
         if not go_on or not tasks:
@@ -8904,6 +10242,10 @@ class MainWindow(QMainWindow):
                 text = self.tr("«{0}» ({1} de {2})").format(
                     work.current.path.name, done + 1, len(tasks)
                 )
+                if work.step is not None:
+                    text += "\n" + self.tr("Paso {0} de {1}: {2}").format(
+                        work.step + 1, len(options.steps), step_name(options.works[work.step])
+                    )
                 if work.pages is not None and work.pages[1] > 1:
                     page_now, pages = min(work.pages[0] + 1, work.pages[1]), work.pages[1]
                     text += "\n" + self.tr("Página {0} de {1}").format(page_now, pages)
@@ -8920,26 +10262,36 @@ class MainWindow(QMainWindow):
                 self.reporter.log.record(type(error), error, None, "varios archivos")
         result = ManyFilesResult(self, options, work.outcomes, len(tasks), work.stopped)
         # The tests read what it says.
-        self.many_files_summary = "\n".join([result.summary, *result.failures, *result.warnings])
+        self.many_files_summary = "\n".join(
+            [result.summary, *result.failures, *result.warnings, *result.numbers]
+        )
         self.statusBar().showMessage(result.summary.replace("\n", " "), STATUS_MESSAGE_MS)
         if self.show_problem_dialogs:
             result.exec()
         result.deleteLater()
         return any(outcome.result == many_files.DONE for outcome in work.outcomes)
 
-    def _tell_batch(self, outcomes, asked: int, cancelled: bool) -> None:
+    def _tell_batch(self, outcomes, asked: int, cancelled: bool, closed: bool = False) -> None:
         signed = [outcome for outcome in outcomes if outcome.result == batch_signing.SIGNED]
         message = self.tr("Firmados {0} de {1} documentos.").format(len(signed), asked)
         self.statusBar().showMessage(message, STATUS_MESSAGE_MS)
         lines = [message]
         if signed:
             lines.append(self.tr("Cada uno está en su misma carpeta, como «…-firmado.pdf»."))
+            if closed:
+                lines.append(self.tr("Están cerrados: no se permiten cambios ni más firmas."))
         if cancelled or len(outcomes) < asked:
             lines.append(self.tr("Se paró antes de terminar; los demás no se han tocado."))
         for outcome in outcomes:
             if outcome.result == batch_signing.PASSWORD:
                 lines.append(
                     self.tr("· «{0}»: tiene contraseña (ábrelo antes en el programa).").format(
+                        outcome.source.name
+                    )
+                )
+            elif outcome.result == batch_signing.CLOSED:
+                lines.append(
+                    self.tr("· «{0}»: está cerrado, no permite más firmas.").format(
                         outcome.source.name
                     )
                 )
@@ -8955,7 +10307,19 @@ class MainWindow(QMainWindow):
                 )
         self.batch_summary = "\n".join(lines)  # the tests read it
         if self.show_problem_dialogs:
-            QMessageBox.information(self, self.tr("Firmar varios documentos"), self.batch_summary)
+            box = QMessageBox(self)
+            box.setIcon(QMessageBox.Icon.Information)
+            box.setWindowTitle(self.tr("Firmar varios documentos"))
+            box.setText(self.batch_summary)
+            show = None
+            if signed:
+                show = box.addButton(self.tr("Abrir la carpeta"), QMessageBox.ButtonRole.ActionRole)
+            box.setDefaultButton(
+                box.addButton(self.tr("Cerrar"), QMessageBox.ButtonRole.RejectRole)
+            )
+            box.exec()
+            if show is not None and box.clickedButton() is show:
+                show_in_folder(signed[0].target)
 
     def _sign_without_timestamp(self) -> bool:
         if self.timestamp_failed_answer is not None:
@@ -8975,29 +10339,44 @@ class MainWindow(QMainWindow):
         box.exec()
         return box.clickedButton() is go
 
-    def _choose_signer(self):
-        """The certificate to sign with, ready (None: cancelled)."""
+    def _choose_signer(self, page: DocumentPage | None = None, visible: Visible | None = None):
+        """The certificate to sign with, ready (None: cancelled).
+
+        ``page``: the document to sign, when it is only one: the window also
+        offers closing it (``self._closing`` is how that was left).
+        """
         if self.signer_answer is not None:
             return self.signer_answer
         dialog = CertificateDialog(
             self,
             preferred=str(self.settings.get(CERTIFICATE_SETTING) or ""),
             last_file=str(self.settings.get(CERTIFICATE_FILE_SETTING) or ""),
+            **(self._closing_choices(page, visible) if page is not None else {}),
         )
         accepted = dialog.exec() == CertificateDialog.DialogCode.Accepted
         dialog.deleteLater()  # one window less each time (it is read just below)
         if not accepted or dialog.signer is None:
             return None
+        if page is not None:
+            self._closing = dialog.closing
         if dialog.chosen:
             self.settings.set(CERTIFICATE_SETTING, dialog.chosen)
         if dialog.chosen_file:  # where it is, never its password
             self.settings.set(CERTIFICATE_FILE_SETTING, dialog.chosen_file)
         return dialog.signer
 
+    def _closing_choices(self, page: DocumentPage, visible: Visible | None) -> dict:
+        """What the window of the certificate says about closing the document."""
+        document = page.view._document
+        password = document.password if document is not None else None
+        signed_here = visible is not None and bool(visible.field)
+        places = len(empty_signature_fields(page.path, password)) - signed_here
+        return {"close": self._closing, "still_to_sign": max(0, places)}
+
     def _ask_pin_over_this_window(self, signer) -> None:
         """Windows shows its PIN window over the window it is given: this one,
         which stays open (not the closed window where the certificate was chosen)."""
-        if isinstance(signer, WindowsStoreSigner):
+        if is_store_signer(signer):
             signer.window_handle = int(self.winId())
 
     def _ask_card_pin(self, name: str, last_try: bool) -> str | None:
@@ -9050,7 +10429,11 @@ class MainWindow(QMainWindow):
 
     def _signed_target(self, source: Path) -> Path | None:
         """Where the signed document goes: asked, «-firmado» proposed."""
-        suggested = source if source.stem.lower().endswith("-firmado") else signed_name(source)
+        suggested = (
+            source
+            if source.stem.lower().endswith(("-firmado", signed_suffix()))
+            else signed_name(source)
+        )
         if self.sign_target_answer is not None:
             chosen = self.sign_target_answer(suggested)
         else:
@@ -9068,7 +10451,12 @@ class MainWindow(QMainWindow):
         return target
 
     def sign_document(
-        self, source: Path, target: Path, signer, visible: Visible | None = None
+        self,
+        source: Path,
+        target: Path,
+        signer,
+        visible: Visible | None = None,
+        close: bool = False,
     ) -> bool:
         """Sign ``source`` into ``target`` and tell how it went. The signed
         document is shown: in its own tab if it was open (``source`` itself,
@@ -9121,7 +10509,7 @@ class MainWindow(QMainWindow):
         try:
             QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
             try:
-                sign_pdf(source, written, signer, visible, server, password)
+                sign_pdf(source, written, signer, visible, server, password, close=close)
             except TimestampFailed as error:
                 self.reporter.log.record(type(error), error, error.__traceback__, "sello de tiempo")
                 QApplication.restoreOverrideCursor()
@@ -9129,7 +10517,7 @@ class MainWindow(QMainWindow):
                 QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
                 if not go_on:
                     raise SigningCancelled() from error
-                sign_pdf(source, written, signer, visible, password=password)
+                sign_pdf(source, written, signer, visible, password=password, close=close)
             finally:
                 QApplication.restoreOverrideCursor()
         except SigningCancelled:
@@ -9147,6 +10535,10 @@ class MainWindow(QMainWindow):
                 self.tr("Este PDF tiene contraseña"),
                 self.tr("Ábrelo en el programa con su contraseña y vuelve a firmar."),
             )
+            return False
+        except DocumentClosed:
+            self._forget_file(written if in_place else None)
+            self._say_closed(source.name)
             return False
         except NotAllowed:
             self._forget_file(written if in_place else None)
@@ -9168,8 +10560,12 @@ class MainWindow(QMainWindow):
             return False
         if in_place and not self._put_signed_in_place(written, target):
             return False
+        mode = self._mode
         if self.index_of_document(target) < 0:
             self.open_document(target)
+        self.set_mode(mode)  # go on where one was, with the signature in sight
+        if visible is not None:
+            self.pdf_view.show_box(visible.page, visible.rect)
         who = getattr(getattr(signer, "signing_cert", None), "subject", None)
         name = ""
         if who is not None:
@@ -9179,6 +10575,8 @@ class MainWindow(QMainWindow):
             if name
             else self.tr("Documento firmado y guardado como «{0}».").format(target.name)
         )
+        if close:
+            message += " " + self.tr("Está cerrado: no se permiten cambios ni más firmas.")
         self.statusBar().showMessage(message, STATUS_MESSAGE_MS)
         if self.show_problem_dialogs:
             QMessageBox.information(
@@ -9187,8 +10585,8 @@ class MainWindow(QMainWindow):
                 message
                 + "\n\n"
                 + self.tr(
-                    "Para comprobar la firma, ábrelo con Adobe Reader o súbelo a VALIDe "
-                    "(valide.redsara.es)."
+                    "«Comprobar firmas» te dice si todo está bien. Para comprobarla también "
+                    "fuera, ábrelo con Adobe Reader o súbelo a VALIDe (valide.redsara.es)."
                 ),
             )
         return True
@@ -9309,7 +10707,8 @@ class MainWindow(QMainWindow):
             self.showNormal()
 
     def _hide_panels_for_full_screen(self) -> None:
-        for panel in (self.side_panel, self.search_panel, self.translate_panel):
+        data_panel = self.current_document.data_panel
+        for panel in (self.side_panel, self.search_panel, data_panel, self.translate_panel):
             if panel.isVisible():
                 self._docks_before.append(panel)
                 panel.hide()
@@ -9416,7 +10815,7 @@ class MainWindow(QMainWindow):
     @staticmethod
     def _dropped_pdfs(event) -> list[str]:
         """The files dropped that the program opens: PDF, Word, e-books…"""
-        endings = other_formats.open_suffixes()
+        endings = (*other_formats.open_suffixes(), form_data.FDF, form_data.XFDF)
         return [
             url.toLocalFile()
             for url in event.mimeData().urls()
@@ -9522,8 +10921,21 @@ class MainWindow(QMainWindow):
         if isinstance(geometry, str) and geometry:
             self.restoreGeometry(QByteArray.fromBase64(geometry.encode("ascii")))
 
+    def fit_the_first_time(self) -> None:
+        """The first time, on the screen of a laptop, take the whole of it: the
+        bottom of the window (the zoom, the page number) fell outside."""
+        if self.settings.get(WINDOW_SETTING, ""):
+            return  # it is where it was left
+        room = self.screen().availableGeometry()
+        borders = QSize(16, 40)  # the title and the frame, not known yet
+        needed = self.size() + borders
+        if needed.width() > room.width() or needed.height() > room.height():
+            self.setWindowState(self.windowState() | Qt.WindowState.WindowMaximized)
+
     def shutdown_documents(self) -> None:
-        """Stop the helper processes of every tab. Safe to call more than once."""
+        """Stop the helper processes of every tab, and the voice. Safe to call
+        more than once."""
+        self.read_aloud_bar.shutdown()
         for page in [*self.documents, self._spare]:
             page.shutdown()
 

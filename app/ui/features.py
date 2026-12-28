@@ -129,6 +129,14 @@ FEATURES: list[Feature] = [
         "euskera gallego english translate lengua extranjera",
     ),
     _f(
+        "read_aloud",
+        READ,
+        "Leer en voz alta",
+        "Oír el documento con una voz del ordenador, viendo por dónde va; empieza en lo "
+        "seleccionado o en lo que se ve, y no necesita internet",
+        "voz audio escuchar oír altavoz narrador lectura sonido hablar pronunciar repasar",
+    ),
+    _f(
         "zoom_in",
         READ,
         "Acercar",
@@ -164,6 +172,14 @@ FEATURES: list[Feature] = [
         toolbar=False,
     ),
     _f(
+        "beside",
+        READ,
+        "Ver dos documentos",
+        "Ver dos documentos a la vez, uno junto al otro",
+        "dos pdf documentos lado a lado al lado izquierda derecha dividir partir pantalla comparar "
+        "a la vez tema ley",
+    ),
+    _f(
         "rotate_view",
         READ,
         "Girar vista",
@@ -178,6 +194,30 @@ FEATURES: list[Feature] = [
         "Modo lectura",
         "Papel en tono cálido (sepia) para leer muchas horas; no cambia el archivo",
         "sepia noche descanso vista ojos papel color fondo",
+    ),
+    _f(
+        "only_text",
+        READ,
+        "Ver solo el texto",
+        "Leer el documento con la letra grande y en una sola columna, sin ir de "
+        "un lado a otro; no cambia el archivo",
+        "texto letra grande columna reajustar reflow lector inmersivo vista cansada lectura "
+        "fuente tamaño baja visión",
+    ),
+    _f(
+        "auto_scroll",
+        READ,
+        "Desplazamiento automático",
+        "El documento baja solo mientras lees, a la velocidad que elijas",
+        "bajar solo velocidad manos libres teleprompter partitura leer desplazar scroll",
+    ),
+    _f(
+        "word_count",
+        READ,
+        "Contar palabras",
+        "Palabras, caracteres y tiempo de lectura de lo seleccionado, de la página y de todo "
+        "el documento",
+        "número palabras caracteres letras párrafos contar recuento extensión tiempo lectura",
     ),
     _f("fullscreen", READ, "Pantalla completa", "Ver solo el documento (F11)", "completa entera"),
     _f(
@@ -225,6 +265,13 @@ FEATURES: list[Feature] = [
     _f("outline", READ, "Índice", "Ver los apartados del documento y saltar a ellos", "esquema"),
     _f("thumbnails", READ, "Miniaturas", "Ver todas las páginas en pequeño", "páginas vista"),
     _f(
+        "layers",
+        READ,
+        "Capas",
+        "Ver u ocultar las capas de un plano o un mapa (instalaciones, muebles, cotas…)",
+        "capa ocultar mostrar activar desactivar plano mapa autocad cad nivel ocg",
+    ),
+    _f(
         "save",
         READ,
         "Guardar",
@@ -240,6 +287,14 @@ FEATURES: list[Feature] = [
     ),
     _f("print", READ, "Imprimir", "Imprimir el documento o unas páginas", "impresora papel"),
     _f(
+        "print_poster",
+        READ,
+        "Imprimir en póster",
+        "Imprimir una página grande (un plano, un cartel) en varias hojas para pegarlas",
+        "cartel mural plano mapa grande a3 a2 a1 a0 varias hojas pegar trozos mosaico ampliar "
+        "tamaño real",
+    ),
+    _f(
         "email",
         READ,
         "Enviar por correo",
@@ -252,9 +307,23 @@ FEATURES: list[Feature] = [
     _f("redo", STUDY, "Rehacer", "Volver a poner el cambio deshecho (Ctrl+Y)", "adelante repetir"),
     _f("highlight", STUDY, "Resaltar", "Marcar texto con rotulador", "fosforito marcar color"),
     _f("underline", STUDY, "Subrayar", "Poner una línea debajo del texto", "línea marcar"),
+    _f(
+        "squiggly",
+        STUDY,
+        "Subrayado ondulado",
+        "Poner una línea ondulada, como la que señala una falta",
+        "línea ondas marcar falta error zigzag",
+    ),
     _f("strikeout", STUDY, "Tachar", "Tachar texto", "línea eliminar marcar"),
     _f("note", STUDY, "Nota", "Pegar una nota adhesiva en la página", "comentario apunte post-it"),
     _f("text_box", STUDY, "Cuadro de texto", "Escribir texto sobre la página", "escribir apunte"),
+    _f(
+        "callout",
+        STUDY,
+        "Globo con flecha",
+        "Un texto en un recuadro, con una flecha que señala lo que comenta",
+        "llamada callout bocadillo señalar indicar apuntar flecha texto comentario",
+    ),
     _f("draw", STUDY, "Dibujar", "Dibujar a mano alzada", "lápiz bolígrafo trazo"),
     _f(
         "shapes",
@@ -262,6 +331,14 @@ FEATURES: list[Feature] = [
         "Formas",
         "Añadir flechas, líneas, recuadros y óvalos",
         "rectángulo círculo",
+    ),
+    _f(
+        "measure",
+        STUDY,
+        "Medir",
+        "Medir distancias, perímetros y superficies de un plano, a su escala",
+        "escala metros distancia longitud perímetro superficie área metros cuadrados cota "
+        "acotar regla plano obra reforma arquitecto",
     ),
     _f("eraser", STUDY, "Borrador", "Borrar dibujos y anotaciones", "goma eliminar quitar"),
     _f(
@@ -313,13 +390,6 @@ FEATURES: list[Feature] = [
         "Modo repaso",
         "Tapar lo resaltado y subrayado para intentar recordarlo; un clic lo destapa",
         "repasar estudiar memorizar tapar ocultar recordar examen",
-    ),
-    _f(
-        "beside",
-        STUDY,
-        "Ver al lado",
-        "Ver dos documentos a la vez, uno junto al otro",
-        "dos documentos lado a lado dividir pantalla comparar a la vez tema ley",
     ),
     _f(
         "add_image",
@@ -381,6 +451,27 @@ FEATURES: list[Feature] = [
         "Rellenar campos",
         "Escribir en los campos de un formulario, marcar casillas y elegir (Tab: el siguiente)",
         "formulario rellenar campos casilla solicitud impreso instancia",
+    ),
+    _f(
+        "clear_form",
+        FILL,
+        "Vaciar el formulario",
+        "Dejar en blanco todos los campos del formulario, para volver a empezar",
+        "vaciar limpiar borrar quitar reiniciar restablecer campos datos formulario blanco",
+    ),
+    _f(
+        "export_form",
+        FILL,
+        "Guardar los datos",
+        "Guardar aparte lo que hay escrito en el formulario: en Excel, CSV, FDF o XFDF",
+        "sacar exportar extraer datos campos formulario excel csv fdf xfdf tabla",
+    ),
+    _f(
+        "import_form",
+        FILL,
+        "Traer datos",
+        "Rellenar el formulario con los datos de un archivo: Excel, CSV, FDF, XFDF u otro PDF",
+        "meter importar cargar poner datos campos formulario excel csv fdf xfdf pdf relleno",
     ),
     _f(
         "create_form",
@@ -469,6 +560,13 @@ FEATURES: list[Feature] = [
         "Firmar con certificado",
         "Firma con validez legal: certificado digital, FNMT o DNIe",
         "firmar firma digital electrónica",
+    ),
+    _f(
+        "sign_close",
+        FILL,
+        "Firmar y cerrar",
+        "Firmar con certificado y que no se permita ningún cambio después, ni otra firma",
+        "firmar cerrar bloquear certificar sellar lacre final definitivo cambios docmdp",
     ),
     _f(
         "sign_many",
@@ -587,9 +685,11 @@ FEATURES: list[Feature] = [
         "page_marks",
         ORGANIZE,
         "Números y marca de agua",
-        "Numerar las páginas, poner encabezado y pie, o una marca de agua como «COPIA»",
+        "Numerar las páginas, poner encabezado y pie, una marca de agua como «COPIA» o tu "
+        "logotipo, o un color de fondo",
         "numerar número de página paginar encabezado pie de página cabecera marca de agua "
-        "copia borrador confidencial original anulado sello fondo",
+        "copia borrador confidencial original anulado sello fondo logotipo imagen membrete "
+        "color expediente foliar",
     ),
     _f(
         "attachments",
@@ -606,14 +706,19 @@ FEATURES: list[Feature] = [
         "Juntar en un PDF varios documentos: PDF, Word, fotos…",
         "juntar combinar fusionar varios en uno",
     ),
-    _f("split", ORGANIZE, "Dividir", "Separar el documento en varios", "separar extraer partir"),
+    _f(
+        "split",
+        ORGANIZE,
+        "Dividir",
+        "Separar el documento en varios: por páginas, por tamaño o por el índice",
+        "separar extraer partir tamaño megas",
+    ),
     _f(
         "extract_pages",
         ORGANIZE,
         "Extraer páginas",
         "Sacar las páginas elegidas a un documento nuevo",
         "sacar copiar separar páginas nuevo",
-        toolbar=False,
     ),
     _f(
         "new_document",
@@ -640,17 +745,18 @@ FEATURES: list[Feature] = [
         "export",
         ORGANIZE,
         "Exportar",
-        "Guardar páginas como imagen, como texto, como Word o sus tablas en Excel",
-        "imagen png jpg texto txt word",
+        "Guardar páginas como imagen, como texto, como Word, como PowerPoint o sus tablas en Excel",
+        "imagen png jpg texto txt word powerpoint",
     ),
     _f(
         "edit_text",
         ORGANIZE,
         "Editar texto",
-        "Cambiar, borrar o mover el texto del propio documento, como en Word",
+        "Cambiar, borrar o mover el texto del propio documento, también en páginas escaneadas",
         "editar pdf cambiar modificar corregir texto original párrafo palabra frase errata "
         "error sustituir reemplazar borrar quitar eliminar mover escribir word negrita "
-        "cursiva tamaño color letra tipo de letra fuente alinear centrar justificar interlineado",
+        "cursiva tamaño color letra tipo de letra fuente alinear centrar justificar interlineado "
+        "escaneado foto imagen",
     ),
     _f(
         "replace",
@@ -666,6 +772,14 @@ FEATURES: list[Feature] = [
         "Convertir el PDF en un documento de Word que se puede editar",
         "word docx convertir editar editable office documento cambiar texto exportar "
         "libreoffice writer",
+    ),
+    _f(
+        "to_powerpoint",
+        ORGANIZE,
+        "Pasar a PowerPoint",
+        "Convertir el PDF en una presentación de PowerPoint que se puede editar",
+        "powerpoint ppt pptx presentación diapositivas transparencias convertir editar editable "
+        "office exportar libreoffice impress",
     ),
     _f(
         "to_excel",
@@ -692,6 +806,15 @@ FEATURES: list[Feature] = [
         "reconocer pdf word excel imágenes",
     ),
     _f(
+        "task_list",
+        ORGANIZE,
+        "Varias tareas seguidas",
+        "Hacer varias cosas de una vez con un archivo o con una carpeta entera: reconocer, "
+        "numerar, comprimir…",
+        "lista pasos tareas seguidas automatizar automático repetir macro acción carpeta lote "
+        "reconocer numerar comprimir contraseña word",
+    ),
+    _f(
         "edit_images",
         ORGANIZE,
         "Editar imágenes",
@@ -700,11 +823,27 @@ FEATURES: list[Feature] = [
         "tamaño editar",
     ),
     _f(
+        "edit_shapes",
+        ORGANIZE,
+        "Editar líneas y recuadros",
+        "Mover, alargar, borrar o cambiar de color las líneas, recuadros y tablas del documento",
+        "línea líneas recuadro recuadros caja borde bordes marco tabla cuadrícula raya rayas "
+        "subrayado fondo color grosor mover quitar borrar alargar vector dibujo editar",
+    ),
+    _f(
         "redact",
         ORGANIZE,
         "Tapar datos",
         "Borrar datos para siempre antes de enviar",
         "ocultar censurar",
+    ),
+    _f(
+        "find_data",
+        ORGANIZE,
+        "Buscar y tapar datos",
+        "Encontrar los DNI, teléfonos, correos, cuentas y tarjetas del documento, revisarlos "
+        "y taparlos",
+        "personales nif nie cif iban seguridad social email ocultar censurar anonimizar protección",
     ),
     _f(
         "prepare_send",
@@ -775,6 +914,9 @@ SHORT_NAMES = {
     "snapshot": QT_TRANSLATE_NOOP("Features", "Capturar"),
     "fit_page": QT_TRANSLATE_NOOP("Features", "Página entera"),
     "email": QT_TRANSLATE_NOOP("Features", "Correo"),
+    "read_aloud": QT_TRANSLATE_NOOP("Features", "En voz alta"),
+    "add_image": QT_TRANSLATE_NOOP("Features", "Imagen"),
+    "extract_pages": QT_TRANSLATE_NOOP("Features", "Extraer"),
 }
 
 
@@ -786,20 +928,38 @@ class Group:
     mode: Mode
     name: str
     description: str
+    icon: str = ""  # its own name if ""
 
 
 GROUPS = {
     group.id: group
     for group in (
         Group(
+            "two_views",
+            READ,
+            QT_TRANSLATE_NOOP("Features", "Ver dos"),
+            QT_TRANSLATE_NOOP("Features", "Dos documentos a la vez, o las páginas de dos en dos"),
+            "beside",
+        ),
+        Group(
             "more_study",
             STUDY,
             QT_TRANSLATE_NOOP("Features", "Más"),
             QT_TRANSLATE_NOOP(
                 "Features",
-                "Reconocer texto, ver al lado, poner una imagen, enlazar, carpeta de documentos, "
-                "márgenes y hojas",
+                "Ver al lado, ver solo el texto, leer en voz alta, contar palabras, medir, "
+                "enlazar, carpeta de documentos, márgenes y hojas",
             ),
+            "more_tools",
+        ),
+        Group(
+            "protect",
+            FILL,
+            QT_TRANSLATE_NOOP("Features", "Proteger"),
+            QT_TRANSLATE_NOOP(
+                "Features", "Tapar datos, poner contraseña y preparar el documento para enviarlo"
+            ),
+            "password",
         ),
         Group(
             "convert",
@@ -807,7 +967,8 @@ GROUPS = {
             QT_TRANSLATE_NOOP("Features", "Convertir"),
             QT_TRANSLATE_NOOP(
                 "Features",
-                "PDF en blanco, de foto a PDF, escanear, exportar y pasar a Word o a Excel",
+                "PDF en blanco, de foto a PDF, escanear, exportar y pasar a Word, PowerPoint "
+                "o Excel",
             ),
         ),
         Group(
@@ -815,13 +976,47 @@ GROUPS = {
             ORGANIZE,
             QT_TRANSLATE_NOOP("Features", "Más"),
             QT_TRANSLATE_NOOP("Features", "Índice, adjuntos, comprimir y contraseña"),
+            "more_tools",
         ),
     )
 }
 
+# Functions wanted in the middle of other work: in that menu too.
+# (Studying with two documents, with big letters, or listening to go over it;
+# how long what one is reading is; and how much what a plan shows measures.)
+ALSO_IN_MENU = {
+    "beside": "more_study",
+    "only_text": "more_study",
+    "read_aloud": "more_study",
+    "word_count": "more_study",
+    "measure": "more_study",
+    "ocr": "convert",
+    # Whoever fills and signs a document is often about to send it.
+    "redact": "protect",
+    "find_data": "protect",
+    "password": "protect",
+    "prepare_send": "protect",
+}
+
+# Always in sight, in every mode, at the side of «Menú» (audit V.18): whoever
+# fills a form or moves pages makes mistakes too.
+QUICK = ("save", "undo", "redo")
+
 IN_MENU = {
+    "squiggly": "underline",
+    "callout": "text_box",
+    "measure": "shapes",
+    "layers": "thumbnails",
+    "print_poster": "print",
     "edit_images": "edit_text",
+    "edit_shapes": "edit_text",
     "replace": "edit_text",
+    "find_data": "redact",
+    "sign_close": "sign_certificate",
+    "sign_many": "sign_certificate",
+    "clear_form": "fill_form",
+    "export_form": "fill_form",
+    "import_form": "fill_form",
     "resize_pages": "crop_pages",
     "remove_blank_pages": "delete_pages",
     "interleave_pages": "pages",
@@ -833,9 +1028,13 @@ IN_MENU = {
     "hide_annotations": "annotations",
     "summary": "annotations",
     "clean_copy": "annotations",
-    "ocr": "more_study",
-    "beside": "more_study",
-    "add_image": "more_study",
+    "fit_comfortable": "fit_width",
+    "fit_page": "fit_width",
+    "only_text": "reading_mode",
+    "auto_scroll": "reading_mode",
+    "word_count": "reading_mode",
+    "beside": "two_views",
+    "two_pages": "two_views",
     "link": "more_study",
     "library": "more_study",
     "margins": "more_study",
@@ -845,9 +1044,11 @@ IN_MENU = {
     "scan": "convert",
     "export": "convert",
     "to_word": "convert",
+    "to_powerpoint": "convert",
     "to_excel": "convert",
     "extract_images": "convert",
     "many_files": "convert",
+    "task_list": "convert",
     "edit_outline": "more_organize",
     "attachments": "more_organize",
     "compress": "more_organize",
@@ -859,7 +1060,9 @@ FEATURES = [
         feature,
         short=SHORT_NAMES.get(feature.id, ""),
         menu=IN_MENU.get(feature.id, ""),
-        toolbar=feature.toolbar and feature.id not in IN_MENU,
+        toolbar=feature.toolbar
+        and feature.id not in IN_MENU
+        and (feature.id not in QUICK or feature.mode is READ),
     )
     for feature in FEATURES
 ]
@@ -891,6 +1094,137 @@ def search_features(query: str, features: list[Feature] | None = None) -> list[F
     if not query.split():
         return list(candidates)
     return _find_features(query, candidates) or everyday.nearly(query, candidates)
+
+
+# «Menú → Herramientas»: every function that changes or reads the document, by
+# what one wants to do, whatever the mode (audit V.18: nothing in one place
+# only). "-" draws a line. What Archivo, Editar and Ver have is not repeated,
+# except what one would look for here.
+TOOL_MENUS = (
+    (
+        QT_TRANSLATE_NOOP("Features", "&Leer y estudiar"),
+        (
+            "read_aloud",
+            "translate",
+            "only_text",
+            "snapshot",
+            "-",
+            "outline",
+            "thumbnails",
+            "annotations",
+            "go_to_article",
+            "-",
+            "review",
+            "summary",
+            "library",
+        ),
+    ),
+    (
+        QT_TRANSLATE_NOOP("Features", "&Anotar"),
+        (
+            "highlight",
+            "underline",
+            "squiggly",
+            "strikeout",
+            "-",
+            "note",
+            "text_box",
+            "callout",
+            "draw",
+            "shapes",
+            "measure",
+            "eraser",
+            "-",
+            "add_image",
+            "link",
+            "margins",
+            "insert_sheet",
+        ),
+    ),
+    (
+        QT_TRANSLATE_NOOP("Features", "&Rellenar"),
+        (
+            "fill_form",
+            "type_text",
+            "my_data",
+            "my_data_edit",
+            "fill_series",
+            "-",
+            "clear_form",
+            "export_form",
+            "import_form",
+            "-",
+            "create_form",
+        ),
+    ),
+    (
+        QT_TRANSLATE_NOOP("Features", "&Firmar y sellar"),
+        (
+            "sign_drawn",
+            "my_signature",
+            "initials_everywhere",
+            "-",
+            "sign_certificate",
+            "sign_close",
+            "sign_many",
+            "check_signatures",
+            "-",
+            "stamps",
+            "company_stamp",
+            "received",
+        ),
+    ),
+    (
+        QT_TRANSLATE_NOOP("Features", "&Páginas"),
+        (
+            "pages",
+            "rotate",
+            "crop_pages",
+            "resize_pages",
+            "split_pages",
+            "-",
+            "insert_pages",
+            "replace_pages",
+            "duplicate_pages",
+            "copy_pages",
+            "paste_pages",
+            "-",
+            "delete_pages",
+            "remove_blank_pages",
+            "interleave_pages",
+            "-",
+            "page_marks",
+        ),
+    ),
+    (
+        QT_TRANSLATE_NOOP("Features", "&Unir, dividir y comparar"),
+        ("merge", "split", "extract_pages", "-", "compare", "-", "edit_outline", "attachments"),
+    ),
+    (
+        QT_TRANSLATE_NOOP("Features", "&Cambiar el contenido"),
+        ("edit_text", "replace", "edit_images", "edit_shapes", "-", "ocr", "ocr_again"),
+    ),
+    (
+        QT_TRANSLATE_NOOP("Features", "C&onvertir y exportar"),
+        (
+            "to_word",
+            "to_powerpoint",
+            "to_excel",
+            "export",
+            "extract_images",
+            "-",
+            "photo_to_pdf",
+            "scan",
+            "-",
+            "many_files",
+            "task_list",
+        ),
+    ),
+    (
+        QT_TRANSLATE_NOOP("Features", "Prote&ger y enviar"),
+        ("redact", "find_data", "password", "-", "prepare_send", "compress", "clean_copy"),
+    ),
+)
 
 
 def _find_features(query: str, candidates: list[Feature]) -> list[Feature]:

@@ -14,7 +14,7 @@ from pathlib import Path
 
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QGuiApplication, QPalette
-from PySide6.QtWidgets import QApplication
+from PySide6.QtWidgets import QApplication, QDialog, QPushButton
 
 THEME_SETTING = "tema"
 PAPER_SETTING = "papel"
@@ -173,10 +173,12 @@ def build_palette(dark: bool) -> QPalette:
 def build_style_sheet(c: Colours) -> str:
     """The look of every control, written once for the whole program."""
     tick = (_IMAGES / ("marca-oscura.png" if c.dark else "marca-clara.png")).as_posix()
+    arrow_up = (_IMAGES / f"flecha-arriba-{'oscura' if c.dark else 'clara'}.png").as_posix()
     arrow = (_IMAGES / ("flecha-oscura.png" if c.dark else "flecha-clara.png")).as_posix()
     return f"""
 QWidget {{ font-size: 10pt; }}
 QMainWindow, QDialog {{ background: {c.window}; }}
+QDialogButtonBox {{ dialogbuttonbox-buttons-have-icons: 0; }}
 QToolTip {{
     background: {c.tooltip}; color: {c.on_tooltip};
     border: 1px solid {c.tooltip}; padding: 5px 8px;
@@ -199,7 +201,7 @@ QTabBar#modeTabs {{ background: transparent; }}
 QTabBar#modeTabs::tab {{
     background: transparent; color: {c.muted}; font-weight: 600;
     border: none; border-radius: 9px;
-    padding: 5px 14px 5px 10px; margin: 0 3px 0 0; min-height: 20px;
+    padding: 5px 14px 5px 10px; margin: 0 3px 0 0; min-height: 24px;
 }}
 QTabBar#modeTabs::tab:hover {{ background: {c.hover}; color: {c.text}; }}
 QTabBar#modeTabs::tab:selected {{ background: {c.accent}; color: {c.on_accent}; }}
@@ -215,6 +217,12 @@ QToolButton#menuButton {{
 QToolButton#menuButton:hover {{ background: {c.hover}; }}
 QToolButton#menuButton:focus {{ border-color: {c.accent}; }}
 QToolButton#menuButton::menu-indicator {{ image: none; }}
+QToolButton#quickButton {{
+    background: transparent; border: 2px solid transparent; border-radius: 8px; padding: 0;
+}}
+QToolButton#quickButton:hover {{ background: {c.hover}; }}
+QToolButton#quickButton:pressed {{ background: {c.accent_soft}; }}
+QToolButton#quickButton:focus {{ border-color: {c.accent}; }}
 QLineEdit#topSearch {{ border-radius: 9px; padding: 0 8px; min-height: 30px; }}
 QPushButton#finderButton:hover {{ border-color: {c.accent}; color: {c.text}; }}
 
@@ -291,6 +299,7 @@ QToolButton#iconButton {{
 }}
 QToolButton#iconButton:hover {{ background: {c.hover}; }}
 QToolButton#iconButton:pressed {{ background: {c.accent_soft}; }}
+QToolButton#iconButton:checked {{ background: {c.accent_soft}; border-color: {c.accent}; }}
 QToolButton#iconButton:focus {{ border-color: {c.accent}; }}
 
 /* ---- text boxes and lists ---- */
@@ -318,7 +327,24 @@ QCheckBox::indicator:checked {{
     background: {c.accent}; border-color: {c.accent}; image: url("{tick}");
 }}
 
-QSpinBox {{ min-height: 30px; padding: 0 6px; }}
+QSpinBox, QDoubleSpinBox {{
+    background: {c.surface}; color: {c.text};
+    border: 1px solid {c.border}; border-radius: 8px; padding: 6px 28px 6px 8px; min-height: 22px;
+    selection-background-color: {c.accent}; selection-color: {c.on_accent};
+}}
+QAbstractSpinBox QLineEdit {{ border: none; background: transparent; padding: 0; }}
+QSpinBox:focus, QDoubleSpinBox:focus {{ border-color: {c.accent}; }}
+QSpinBox:disabled, QDoubleSpinBox:disabled {{ color: {c.disabled}; }}
+QAbstractSpinBox::up-button, QAbstractSpinBox::down-button {{
+    subcontrol-origin: border; width: 26px; border: none; background: transparent;
+}}
+QAbstractSpinBox::up-button {{ subcontrol-position: top right; margin-top: 2px; }}
+QAbstractSpinBox::down-button {{ subcontrol-position: bottom right; margin-bottom: 2px; }}
+QAbstractSpinBox::up-button:hover, QAbstractSpinBox::down-button:hover {{
+    background: {c.accent_soft}; border-radius: 4px;
+}}
+QAbstractSpinBox::up-arrow {{ image: url("{arrow_up}"); width: 11px; height: 11px; }}
+QAbstractSpinBox::down-arrow {{ image: url("{arrow}"); width: 11px; height: 11px; }}
 QRadioButton {{ spacing: 8px; padding: 3px 0; }}
 QProgressBar {{
     background: {c.hover}; border: none; border-radius: 5px; height: 10px; text-align: center;
@@ -412,6 +438,23 @@ QLabel#welcomeBuild {{
 QLabel#welcomeDetails {{ color: {c.muted}; font-size: 8pt; }}
 
 /* ---- search panel ---- */
+QWidget#dataPanel {{ background: {c.surface}; border-left: 1px solid {c.border}; }}
+QWidget#dataPanel QTreeWidget {{
+    border: none; padding: 0; background: {c.surface}; color: {c.text}; outline: none;
+}}
+QWidget#dataPanel QTreeWidget::item {{ padding: 5px 2px; }}
+QWidget#dataPanel QTreeWidget::item:hover {{ background: {c.hover}; }}
+QWidget#dataPanel QTreeWidget::item:selected {{ background: {c.accent_soft}; color: {c.text}; }}
+QWidget#dataPanel QTreeWidget::indicator {{
+    width: 16px; height: 16px; background: {c.surface};
+    border: 1px solid {c.muted}; border-radius: 4px;
+}}
+QWidget#dataPanel QTreeWidget::indicator:checked {{
+    background: {c.accent}; border-color: {c.accent}; image: url("{tick}");
+}}
+QWidget#dataPanel QTreeWidget::indicator:indeterminate {{
+    background: {c.accent_soft}; border: 4px solid {c.accent}; width: 10px; height: 10px;
+}}
 QWidget#searchPanel {{ background: {c.surface}; border-left: 1px solid {c.border}; }}
 QWidget#sidePanel {{ background: {c.surface}; border-right: 1px solid {c.border}; }}
 QWidget#sidePanel QListWidget, QWidget#sidePanel QTreeWidget {{
@@ -428,6 +471,7 @@ QToolButton#panelTab {{
 }}
 QToolButton#panelTab:hover {{ background: {c.hover}; color: {c.text}; }}
 QToolButton#panelTab:checked {{ background: {c.accent_soft}; color: {c.accent}; }}
+QToolButton#panelTab:disabled {{ color: {c.disabled}; font-weight: 400; }}
 QLabel#panelEmpty {{ color: {c.muted}; padding: 8px; }}
 QLabel#welcomeRecentTitle {{
     color: {c.muted}; font-size: 9pt; font-weight: 600; padding: 0 0 4px 8px;
@@ -477,7 +521,21 @@ QLabel#paletteHint, QLabel#paletteEmpty {{ color: {c.muted}; font-size: 9pt; }}
 QFrame#updateBanner, QFrame#ocrBanner, QFrame#tipBanner, QFrame#formBar {{
     background: {c.accent_soft}; border-bottom: 1px solid {c.border};
 }}
+QFrame#readAloudBar {{ background: {c.accent_soft}; border-top: 1px solid {c.border}; }}
+QFrame#readAloudBar QPushButton {{ padding: 4px 10px; }}
+QLabel#hintLabel {{ color: {c.muted}; }}
+QLabel#measureTotals, QLabel#scalePreview {{ font-weight: 600; }}
+QLabel#readAloudNote {{ color: {c.text}; font-weight: 600; }}
 QFrame#formBar QPushButton, QFrame#formBar QToolButton {{ padding: 4px 10px; }}
+QFrame#formBar QToolButton {{
+    background: {c.surface}; color: {c.text};
+    border: 1px solid {c.border}; border-radius: 8px; padding-right: 26px;
+}}
+QFrame#formBar QToolButton:hover {{ background: {c.hover}; }}
+QFrame#formBar QToolButton::menu-button {{
+    border: none; border-left: 1px solid {c.border}; width: 20px;
+}}
+QFrame#formBar QToolButton::menu-arrow {{ image: url("{arrow}"); width: 11px; height: 11px; }}
 QFrame#formBar QPushButton:checked {{
     background: {c.accent}; color: {c.on_accent}; border-color: {c.accent};
 }}
@@ -489,6 +547,9 @@ QPushButton#bannerMainButton {{
     background: {c.accent}; color: {c.on_accent}; border-color: {c.accent}; font-weight: 600;
 }}
 QPushButton#bannerMainButton:hover {{ background: {c.accent_hover}; }}
+QPushButton#bannerMainButton:disabled {{
+    background: {c.hover}; color: {c.disabled}; border-color: {c.border};
+}}
 QLabel#dialogNote {{ color: {c.muted}; }}
 QToolBar#favouritesBar {{ border-top: none; padding: 0 8px 1px 8px; }}
 QToolBar#favouritesBar QToolButton {{ padding: 1px 6px; }}
@@ -497,6 +558,10 @@ QFrame#notePanel {{
     background: {c.surface}; border: 1px solid {c.border}; border-radius: 10px;
 }}
 QLabel#notePanelTitle {{ font-weight: 600; }}
+QLabel#longMessage {{
+    background: {c.surface}; color: {c.text}; border: 1px solid {c.border};
+    border-radius: 8px; padding: 6px 10px;
+}}
 QFrame#pickedBar {{
     background: {c.surface}; border: 1px solid {c.border}; border-radius: 8px;
 }}
@@ -514,6 +579,7 @@ QFrame#textEditorBar QToolButton:checked {{
 QFrame#textEditorBar QToolButton#textEditorBold {{ font-weight: 800; }}
 QFrame#textEditorBar QToolButton#textEditorItalic {{ font-style: italic; }}
 QFrame#textEditorBar QToolButton#textEditorUnderline {{ text-decoration: underline; }}
+QFrame#textEditorBar QToolButton#textEditorStrike {{ text-decoration: line-through; }}
 QFrame#textEditorBar QComboBox {{ min-height: 24px; padding: 0 6px; }}
 QFrame#textEditorBar QPushButton {{ padding: 3px 10px; }}
 QLabel#textEditorSize {{ color: {c.text}; }}
@@ -548,3 +614,11 @@ def apply_theme(theme: Theme) -> None:
     if app is not None:
         app.setPalette(build_palette(_current.dark))
         app.setStyleSheet(build_style_sheet(_current))
+
+
+def enter_presses(dialog: QDialog, button: QPushButton) -> None:
+    """Enter presses ``button`` and no other: Qt gives it to whichever button
+    has the focus, and draws that one as the main one."""
+    for other in dialog.findChildren(QPushButton):
+        other.setAutoDefault(other is button)
+    button.setDefault(True)

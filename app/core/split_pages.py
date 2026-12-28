@@ -13,6 +13,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from dataclasses import dataclass, replace
 
+from app.core import page_numbers
 from app.core.commands import CommandError, new_name, register_reader
 from app.core.crop import _media, _normal, _write, shown_box
 from app.core.margins import _box, unturned
@@ -177,7 +178,8 @@ def _twin(doc, number: int) -> int:
     kind, resources = doc.xref_get_key(source, "Resources")
     if kind == "null":
         resources = _inherited_resources(doc, source)
-    doc.new_page(number + 1)
+    with page_numbers.going_with_pages(doc, page_numbers.of_pages(doc, [number])):
+        doc.new_page(number + 1)  # both halves of sheet 7 are still sheet 7
     twin = doc.page_xref(number + 1)
     copies = {}
     for stream in _contents(doc, source):
@@ -283,7 +285,8 @@ class SplitPages:
                         everything.append((right if from_right else left).pop(0))
                     _list(doc, twin, [])
                     _list(doc, source, everything)
-                doc.delete_page(split.page + 1)
+                with page_numbers.going_with_pages(doc):
+                    doc.delete_page(split.page + 1)
                 _write(doc, split.page, split.own_before)
                 doc.xref_set_key(source, HALF_KEY, "null")
         except Exception as error:

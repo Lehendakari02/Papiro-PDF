@@ -195,3 +195,156 @@ def test_the_letter_n_with_tilde_is_still_its_own_letter():
     document.new_page().insert_text((50, 50), "Ibáñez y Ibanez", fontname="tiro")
     cover_text("Ibáñez").prepared(document).apply(document)
     assert "Ibanez" in document[0].get_text()
+
+
+def _places(page) -> list[tuple[str, float]]:
+    return [
+        (char["c"], round(char["origin"][0], 1))
+        for block in page.get_text("rawdict")["blocks"]
+        for line in block["lines"]
+        for span in line["spans"]
+        for char in span["chars"]
+        if char["c"].strip()
+    ]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "[(con DNI 12345678Z, vive en Bilbao)]TJ",
+        "[(con )-30(DNI 123)40(456)10(78Z, )-20(vive)] TJ",
+        "[(con DNI 1)20<32333435>-5(678Z, vive)]TJ % [(not)]TJ",
+        "(con DNI 12345678Z, vive)Tj",
+        "2 Tc 3 Tw [(con DNI 12345678Z, vive)]TJ",
+    ],
+)
+@pytest.mark.parametrize("inside", [False, True])
+def test_what_is_left_does_not_move(text, inside):
+    """After covering a word in the middle of a line, the rest of the line
+    stays where it was (the engine moved it one letter to the left)."""
+    import pymupdf
+
+    doc = pymupdf.open()
+    page = doc.new_page()
+    page.insert_text((60, 100), "x", fontsize=11)
+    doc.update_stream(page.get_contents()[0], f"BT /helv 11 Tf 60 742 Td {text} ET".encode())
+    if inside:  # the text in an object the page draws
+        whole = pymupdf.open()
+        whole.new_page().show_pdf_page(page.rect, doc, 0)
+        doc = whole
+    before = _places(doc[0])
+    first = "".join(letter for letter, _x in before).index("12345678Z")
+    (x0, x1) = before[first][1], before[first + 9][1]
+    cover_areas([(0, (x0, 85, x1, 103))]).prepared(doc).apply(doc)
+    assert _places(doc[0]) == before[:first] + before[first + 9 :]
+
+
+def _two_lines(rotation: int = 0):
+    doc = pymupdf.open()
+    page = doc.new_page()
+    page.insert_text((100, 100), "Nombre: Ana Ruiz", fontsize=12)
+    page.insert_text((100, 115), "Importe: 300 euros", fontsize=12)
+    page.set_rotation(rotation)
+    return doc, page
+
+
+@pytest.mark.parametrize("rotation", [0, 90, 180, 270])
+def test_the_line_below_is_not_emptied_by_a_box_that_brushes_it(rotation):
+    """It went without a sign: the letters disappeared, but not under black."""
+    doc, page = _two_lines(rotation)
+    box = (pymupdf.Rect(90, 88, 260, 107.5) * page.rotation_matrix).normalize()
+    cover_areas([(0, tuple(box))]).prepared(doc).apply(doc)
+    assert doc[0].get_text().split() == ["Importe:", "300", "euros"]
+    # The box ends where the line begins, and black is black over the first.
+    pixmap = doc[0].get_pixmap()
+    seen = pymupdf.Point(120, 96) * doc[0].rotation_matrix
+    assert pixmap.pixel(int(seen.x), int(seen.y)) == (0, 0, 0)
+    below = pymupdf.Point(250, 107.4) * doc[0].rotation_matrix
+    assert pixmap.pixel(int(below.x), int(below.y)) == (255, 255, 255)
+
+
+def test_a_box_over_half_a_line_covers_all_of_what_it_takes_out():
+    doc, page = _two_lines()
+    (letter,) = [
+        char["bbox"]
+        for block in page.get_text("rawdict")["blocks"]
+        for line in block["lines"]
+        for span in line["spans"]
+        for char in span["chars"]
+        if char["c"] == "z"
+    ]
+    half = (letter[0] + letter[2]) / 2
+    cover_areas([(0, (140, 85, half, 97))]).prepared(doc).apply(doc)
+    assert "Ruiz" not in doc[0].get_text() and "Importe: 300 euros" in doc[0].get_text()
+    # The whole «z», down to the line it rests on.
+    ink = doc[0].get_pixmap(clip=(letter[0] + 0.5, 94, letter[2] - 0.5, 99), dpi=144)
+    assert set(ink.samples) == {0}
+
+
+def test_no_letter_is_left_under_the_black(sample):
+    """What matters most, tried with many boxes of any size and place."""
+    import random
+
+    chance = random.Random(7)
+    for name, number in (("boe.pdf", 2), ("texto-dificil.pdf", 0), ("ocr-malo.pdf", 0)):
+        data = sample(name).read_bytes()
+        for turn in (0, 90):
+            for _try in range(12):
+                doc = pymupdf.open("pdf", data)
+                page = doc[number]
+                page.set_rotation((page.rotation + turn) % 360)
+                x, y = chance.uniform(20, 400), chance.uniform(20, 500)
+                box = (x, y, x + chance.uniform(3, 200), y + chance.uniform(3, 90))
+                cover_areas([(number, box)]).prepared(doc).apply(doc)
+                page = doc[number]
+                turned = (pymupdf.Rect(box) * page.derotation_matrix).normalize()
+                black = [
+                    drawing["rect"] & turned
+                    for drawing in page.get_drawings()
+                    if drawing["fill"] == (0.0, 0.0, 0.0) and drawing["rect"].intersects(turned)
+                ]
+                for block in page.get_text("rawdict", flags=pymupdf.TEXTFLAGS_TEXT)["blocks"]:
+                    for line in block["lines"]:
+                        for span in line["spans"]:
+                            for char in span["chars"]:
+                                if not char["c"].strip():
+                                    continue
+                                shape = pymupdf.Rect(char["bbox"])
+                                middle = (shape.tl + shape.br) / 2
+                                assert not any(middle in rect for rect in black), (name, box, char)
+
+
+@pytest.mark.parametrize("inside", [False, True])
+@pytest.mark.parametrize("turn", [0, 90])
+@pytest.mark.parametrize(
+    "text", ["(Hijos: 3 \\(tres\\) en casa)Tj", "[(Hijos: )-20(3 \\050tres\\051 en casa)]TJ"]
+)
+def test_one_letter_alone_does_not_move_the_rest(text, turn, inside):
+    """The engine forgot its width: the rest of the line went to its place,
+    under the black."""
+    doc = pymupdf.open()
+    page = doc.new_page()
+    page.insert_text((60, 100), "x", fontsize=11)
+    doc.update_stream(page.get_contents()[0], f"BT /helv 11 Tf 60 742 Td {text} ET".encode())
+    if inside:
+        whole = pymupdf.open()
+        whole.new_page().show_pdf_page(page.rect, doc, 0)
+        doc = whole
+    doc[0].set_rotation(turn)
+    before = _places(doc[0])
+    three = [letter for letter, _x in before].index("3")
+    x = before[three][1]
+    box = (pymupdf.Rect(x + 1, 85, x + 4, 103) * doc[0].rotation_matrix).normalize()
+    cover_areas([(0, tuple(box))]).prepared(doc).apply(doc)
+    assert _places(doc[0]) == before[:three] + before[three + 1 :]
+
+
+def test_letters_apart_reads_every_way_of_writing_a_string():
+    from app.core.pdf_content import letters_apart
+
+    said = rb"q /A 9 Tf (a\)\101\n) Tj /B 9 Tf <0041 0042>Tj Q (cd)Tj"
+    apart = letters_apart(said, {b"A": 1, b"B": 2})
+    assert apart == (b"q /A 9 Tf <61>Tj <29>Tj <41>Tj <0a>Tj  /B 9 Tf <0041>Tj <0042>Tj  Q (cd)Tj")
+    # Only along some heights.
+    lines = b"BT /A 9 Tf 1 0 0 1 9 700 Tm (ab)Tj 0 -20 Td (cd)Tj ET"
+    assert letters_apart(lines, {b"A": 1}, [(675, 685)]).count(b"Tj") == 3

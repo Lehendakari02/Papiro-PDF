@@ -6,7 +6,7 @@ import pytest
 from pyhanko.pdf_utils.reader import PdfFileReader
 from PySide6.QtWidgets import QLabel, QPushButton
 
-from app.core import certificate_settings
+from app.core import certificate_settings, save_checks
 from app.core.signing import load_p12_signer
 from app.core.windows_store import describe
 from app.ui.pdf_view import PLACE_TOOL
@@ -73,7 +73,7 @@ def test_without_certificates_the_dialog_offers_a_file(qt_app):
     assert dialog.list.isHidden()
     assert not dialog.sign_button.isEnabled()
     assert ".p12" in dialog.explanation.text()
-    assert dialog.file_button.isEnabled()
+    assert dialog.file_button.isEnabled() and dialog.file_button.isDefault()
 
 
 def test_certificate_file_with_right_and_wrong_password(qt_app, sample):
@@ -265,7 +265,7 @@ def test_the_handwritten_signature_goes_in_the_box_unless_not_wanted(
     monkeypatch.setattr(
         module,
         "sign_pdf",
-        lambda source, target, signer, visible=None, server="", password=None: (
+        lambda source, target, signer, visible=None, server="", password=None, close=False: (
             asked.append((visible, server)) or target.write_bytes(source.read_bytes())
         ),
     )
@@ -358,8 +358,10 @@ def test_the_batch_window_lists_documents_once_and_tells_unsaved_ones(qt_app, tm
     dialog = BatchSignDialog(
         open_documents=[(one, False), (two, True)], page=FIRST, corner=TOP_RIGHT
     )
-    assert not dialog.sign_button.isEnabled()
+    assert not dialog.sign_button.isEnabled() and dialog.sign_button.text() == "Firmar"
+    assert dialog.add_button.isDefault()
     dialog.add_open()
+    assert dialog.sign_button.isDefault()  # Enter goes on
     dialog.add([one, tmp_path / "foto.jpg"])
     assert dialog.paths == [one, two], "each once, only PDFs"
     assert dialog.sign_button.text() == "Firmar 2 documentos"
@@ -497,3 +499,156 @@ def test_on_linux_the_window_asks_the_pin_of_the_card(window, monkeypatch):
     assert seen["text"].count("\n\n") == 1  # the warning of the last try
     typed.update(ok=True, pin="")
     assert window._ask_card_pin("JUAN ESPAÑOL (FIRMA)", False) is None
+
+
+# ---- «Firmar y cerrar» (task V.13) ----------------------------------------
+
+
+@pytest.fixture
+def form_open(window, sample, tmp_path, wait_until):
+    window.show_problem_dialogs = False
+    copy = tmp_path / "contrato.pdf"
+    copy.write_bytes(sample("formulario.pdf").read_bytes())
+    assert window.open_document(copy)
+    wait_until(lambda: 0 in window.pdf_view._notes)
+    window.signer_answer = load_p12_signer(sample("certificado-prueba.p12"), "prueba")
+    window.sign_target_answer = str
+    return copy
+
+
+def test_sign_and_close_leaves_a_document_that_admits_nothing_else(
+    window, form_open, tmp_path, wait_until
+):
+    from app.core.save_checks import is_closed
+
+    target = tmp_path / "contrato-firmado.pdf"
+    window.feature_actions["sign_close"].trigger()
+    assert window.pdf_view.put_certificate_place(0, 200, 300)
+    assert is_closed(target) and not is_closed(form_open)
+    assert "Está cerrado" in window.statusBar().currentMessage()
+    wait_until(lambda: window.current_document.path == target and window.pdf_view.page_count)
+
+    # Neither another signature…
+    window.statusBar().clearMessage()
+    assert not window.sign_with_certificate()
+    assert window.pdf_view.markup_tool != PLACE_TOOL
+    assert "cerrado" in window.statusBar().currentMessage()
+    # … nor changes without a warning, not even a note (allowed in one just signed).
+    page = window.current_document
+    wait_until(lambda: 0 in page.view._notes)
+    assert page.view.put_text_box(0, 100, 100, "Tarde")
+    wait_until(lambda: page.view.modified)
+    assert "cerrado por su firma" in window.statusBar().currentMessage()  # at once
+    assert window._save_warnings(page) == [save_checks.SIGNED]
+    before = target.read_bytes()
+    assert not window.save_document()
+    assert "firmado y cerrado" in window.statusBar().currentMessage()
+    assert target.read_bytes() == before
+
+
+def test_opening_a_closed_document_tells_it(window, sample, tmp_path):
+    from app.core.signing import sign_pdf
+
+    signer = load_p12_signer(sample("certificado-prueba.p12"), "prueba")
+    closed = sign_pdf(sample("formulario.pdf"), tmp_path / "c.pdf", signer, close=True)
+    assert window.open_document(closed)
+    assert "firmado y cerrado" in window.statusBar().currentMessage()
+
+
+def test_closing_goes_on_after_saving_first(window, form_open, tmp_path, wait_until):
+    from app.core.save_checks import is_closed
+
+    window.settings.set(certificate_settings.VISIBLE_SETTING, False)
+    window.sign_save_answer = True
+    assert window.pdf_view.put_text_box(0, 100, 100, "Acepto")
+    wait_until(lambda: window.pdf_view.modified)
+    assert window.sign_and_close()
+    target = tmp_path / "contrato-firmado.pdf"
+    wait_until(lambda: target.exists() and window.current_document.path == target)
+    assert is_closed(target)
+
+
+def test_a_normal_signature_after_closing_another_does_not_close(window, form_open, tmp_path):
+    from app.core.save_checks import is_closed
+
+    assert window.sign_and_close()
+    window.pdf_view.choose_certificate_place(False)  # Esc
+    assert window.sign_with_certificate()
+    assert window.pdf_view.put_certificate_place(0, 200, 300)
+    assert not is_closed(tmp_path / "contrato-firmado.pdf")
+
+
+def test_who_signs_last_can_close_the_document(window, sample, tmp_path, wait_until):
+    """A contract the other party has signed already: the usual case."""
+    from app.core.save_checks import is_closed
+    from app.core.signature_check import check_signatures
+
+    window.show_problem_dialogs = False
+    signer = window.signer_answer = load_p12_signer(sample("certificado-prueba.p12"), "prueba")
+    window.sign_target_answer = str
+    copy = tmp_path / "contrato.pdf"
+    copy.write_bytes(sample("firmado.pdf").read_bytes())
+    before = [r.after for r in check_signatures(copy, roots=[signer.signing_cert])]
+    assert window.open_document(copy)
+    wait_until(lambda: 0 in window.pdf_view._notes)
+    choices = window._closing_choices(window.current_document, None)
+    assert not CertificateDialog(None, certificates=[], **choices).close_box.isHidden()
+    window.feature_actions["sign_close"].trigger()
+    assert window.pdf_view.put_certificate_place(0, 200, 300)
+    target = tmp_path / "contrato-firmado.pdf"
+    assert is_closed(target) and not is_closed(copy)
+    assert "Está cerrado" in window.statusBar().currentMessage()
+    reports = check_signatures(target, roots=[signer.signing_cert])
+    assert len(reports) == len(before) + 1
+    assert all(report.intact and not report.overstepped for report in reports)
+
+
+def test_the_box_to_close_is_explained_and_warns_of_other_signers(qt_app, store):
+    plain = CertificateDialog(None, certificates=store)
+    assert plain.close_box.isHidden() and plain.close_note.isHidden() and not plain.closing
+    dialog = CertificateDialog(None, certificates=store, close=False, still_to_sign=2)
+    assert not dialog.close_box.isHidden() and dialog.close_note.isHidden()
+    dialog.close_box.setChecked(True)
+    assert dialog.closing and "no se permite ningún cambio" in dialog.close_note.text()
+    assert "Las firmas que ya tenga siguen valiendo" in dialog.close_note.text()
+    assert "sin firmar (2)" in dialog.close_note.text()
+    assert CertificateDialog(None, certificates=store, close=True).closing
+
+
+def test_several_documents_are_closed_at_once(window, sample, tmp_path):
+    from app.core.save_checks import is_closed
+
+    window.show_problem_dialogs = False
+    paths = [tmp_path / "uno.pdf", tmp_path / "dos.pdf"]
+    paths[0].write_bytes(sample("formulario.pdf").read_bytes())
+    paths[1].write_bytes(sample("firmado.pdf").read_bytes())
+    window.signer_answer = load_p12_signer(sample("certificado-prueba.p12"), "prueba")
+    window.sign_many_answer = (paths, None, True)
+    assert window.sign_many()
+    assert is_closed(tmp_path / "uno-firmado.pdf")
+    assert is_closed(tmp_path / "dos-firmado.pdf"), "also the one somebody had signed"
+    assert "Están cerrados" in window.batch_summary
+    assert "Firmados 2 de 2" in window.batch_summary
+
+
+def test_what_a_signature_permits_is_told_in_plain_words(qt_app):
+    from app.core.signature_check import (
+        ANNOTATED,
+        FILLING_IN,
+        FORM_FILLED,
+        NOTHING,
+        UNCHANGED,
+        SignatureReport,
+    )
+    from app.ui.signatures_dialog import BAD, GOOD, details, verdict
+
+    def report(after, permits):
+        return SignatureReport("F", "ANA", "AC", None, False, True, True, after, permits=permits)
+
+    assert verdict(report(UNCHANGED, NOTHING))[0] == GOOD
+    assert any("Cierra el documento" in line for line in details(report(UNCHANGED, NOTHING)))
+    filled = report(FORM_FILLED, NOTHING)
+    assert verdict(filled)[0] == BAD and "cerró" in verdict(filled)[1]
+    assert not any("está permitido" in line for line in details(filled))
+    assert verdict(report(FORM_FILLED, FILLING_IN))[0] == GOOD
+    assert verdict(report(ANNOTATED, FILLING_IN))[0] == BAD

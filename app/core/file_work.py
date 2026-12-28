@@ -8,6 +8,7 @@ away; the original is never touched).
 """
 
 import contextlib
+import json
 import multiprocessing
 from pathlib import Path
 
@@ -27,19 +28,39 @@ COMPARE = "compare"
 # «Rellenar en serie»: `target` is the folder, `extra` ``series.Plan.as_text()``.
 # Messages ("progress", done, total) come before the answer.
 SERIES = "series"
+# «Dividir» by size: `target` is the folder, `extra` the bytes of each part at
+# most and whether they keep the password («10000000 same»). It also counts
+# the pages as it goes.
+SPLIT_SIZE = "split_size"
+# «Dividir» and «Extraer»: `target` is the folder and `extra` a JSON with the
+# "parts" (pages from 0), their "names", whether to "overwrite" and "password".
+SPLIT = "split"
+# «Unir»: `path` is the first one and `extra` a JSON with the "sources" (path,
+# password and pages, or null for all of them), "titles" and "password".
+MERGE = "merge"
 
 
-def run(what: str, path: str, password: str | None, target: str, extra: str | None, progress=None):
+def run(
+    what: str,
+    path: str,
+    password: str | None,
+    target: str,
+    extra: str | None,
+    progress=None,
+    layers: tuple = (),
+):
     """Do the work here, in this process. Returns the message the window gets:
     ("done", target, before, after), ("not_smaller", before, after),
-    ("prepared", Report), ("cleaned", clean_copy.Report), ("series", Report), ("dynamic_xfa",),
-    ("needs_password",) or ("failed", description)."""
-    from app.core.combine import CombineError, NeedsPassword, Source
+    ("prepared", Report), ("cleaned", clean_copy.Report), ("series", Report),
+    ("split", split_size.Parts), ("files", paths), ("merged", pages),
+    ("dynamic_xfa",), ("needs_password", path), ("over_a_source",) or
+    ("failed", description)."""
+    from app.core.combine import CombineError, NeedsPassword, OverASource, Source, merge, split
     from app.core.compress import NotSmaller, compress
     from app.core.prepare_send import DynamicXfa, Options, prepare
     from app.core.protection import protect, restrict, unprotect
 
-    source = Source(Path(path), password)
+    source = Source(Path(path), password, layers)
     if what == COMPARE:
         return _compare(source, Source(Path(target), extra))
     before = Path(path).stat().st_size if Path(path).exists() else 0
@@ -54,6 +75,36 @@ def run(what: str, path: str, password: str | None, target: str, extra: str | No
                 if "XFA" in str(error):
                     return ("dynamic_xfa",)
                 raise
+        if what == SPLIT_SIZE:
+            from app.core.split_size import split_by_size
+
+            limit, _, same = (extra or "0").partition(" ")
+            keep = password if same else None
+            parts = split_by_size(source, int(limit), Path(target), progress, password=keep)
+            return ("split", parts)
+        if what == SPLIT:
+            asked = json.loads(extra or "{}")
+            made = split(
+                source,
+                asked["parts"],
+                Path(target),
+                asked["names"],
+                bool(asked.get("overwrite")),
+                asked.get("password"),
+                progress,
+            )
+            return ("files", tuple(made))
+        if what == MERGE:
+            asked = json.loads(extra or "{}")
+            count = merge(
+                [Source(Path(one), its_password) for one, its_password, _pages in asked["sources"]],
+                Path(target),
+                asked.get("titles"),
+                [pages for _path, _password, pages in asked["sources"]],
+                asked.get("password"),
+                progress,
+            )
+            return ("merged", count)
         if what == CLEAN:
             from app.core.clean_copy import Options as CleanOptions
             from app.core.clean_copy import clean
@@ -78,8 +129,10 @@ def run(what: str, path: str, password: str | None, target: str, extra: str | No
         return ("dynamic_xfa",)
     except NotSmaller as small:
         return ("not_smaller", small.before, small.after)
-    except NeedsPassword:
-        return ("needs_password",)
+    except NeedsPassword as locked:
+        return ("needs_password", str(locked.path))
+    except OverASource:
+        return ("over_a_source",)
     except CombineError as error:
         return ("failed", str(error))
     except Exception as error:  # nothing may stop the answer from arriving
@@ -104,13 +157,13 @@ def _compare(old, new) -> tuple:
         return ("failed", f"{type(error).__name__}: {error}")
 
 
-def _main(connection, what, path, password, target, extra) -> None:
+def _main(connection, what, path, password, target, extra, layers=()) -> None:
     try:
 
         def progress(done: int, total: int) -> None:
             connection.send(("progress", done, total))
 
-        connection.send(run(what, path, password, target, extra, progress))
+        connection.send(run(what, path, password, target, extra, progress, layers))
     except (BrokenPipeError, EOFError, OSError):
         pass  # stopped from the other side
     finally:
@@ -128,12 +181,13 @@ class FileWork:
         password: str | None,
         target: Path,
         extra: str | None = None,
+        layers: tuple = (),
     ) -> None:
         context = multiprocessing.get_context("spawn")
         self._connection, sender = context.Pipe(duplex=False)
         self._process = context.Process(
             target=_main,
-            args=(sender, what, str(path), password, str(target), extra),
+            args=(sender, what, str(path), password, str(target), extra, tuple(layers)),
             daemon=True,
         )
         self._process.start()
@@ -177,7 +231,7 @@ class FileWork:
             self._connection.close()
         with contextlib.suppress(OSError):
             self._target.with_name(f".{self._target.name}.tmp").unlink(missing_ok=True)
-        if self._target.is_dir():  # «Rellenar en serie»: the copy it was writing
+        if self._target.is_dir():  # a folder: the copies it was writing
             for left in self._target.glob(".*.pdf.tmp"):
                 with contextlib.suppress(OSError):
                     left.unlink()

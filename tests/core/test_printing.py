@@ -4,8 +4,13 @@ import pytest
 
 from app.core.printing import (
     BOOKLET,
+    MAX_POSTER_SHEETS,
     MAX_PRINT_DPI,
+    Layout,
     PageRangeError,
+    PaperWay,
+    Poster,
+    PosterSize,
     Scaling,
     Subset,
     booklet_order,
@@ -16,6 +21,8 @@ from app.core.printing import (
     parse_pages,
     pick_sides,
     placement,
+    plan_poster,
+    poster_lines,
     print_zoom,
     sheet_landscape,
     sheets,
@@ -154,3 +161,97 @@ def test_a_booklet_can_be_printed_fronts_first_and_backs_after():
     assert pick_sides(sides, Subset.ODD) == [[7, 0], [5, 2]]
     assert pick_sides(sides, Subset.EVEN, reverse=True) == [[3, 4], [1, 6]]
     assert pick_sides(sides) == sides
+
+
+# ---- a poster: one page over several sheets ----
+
+MM = 72 / 25.4
+A4_UPRIGHT, A4_SIDEWAYS = (200 * MM, 287 * MM), (287 * MM, 200 * MM)
+
+
+def share_out(width_mm, height_mm, **asked):
+    return plan_poster(width_mm * MM, height_mm * MM, A4_UPRIGHT, A4_SIDEWAYS, Poster(**asked))
+
+
+def test_an_a2_comes_out_in_four_a4():
+    plan = share_out(420, 594)
+    assert (plan.columns, plan.rows, len(plan.sheets), plan.landscape) == (2, 2, 4, False)
+    assert 0.8 < plan.scale < 1  # the margins and what is repeated have to come from somewhere
+    # Sideways, the paper goes sideways too.
+    plan = share_out(594, 420)
+    assert (plan.columns, plan.rows, plan.landscape) == (2, 2, True)
+
+
+def test_every_bit_of_the_page_is_on_a_sheet_and_neighbours_repeat_the_overlap():
+    plan = share_out(420, 594, size=PosterSize.PERCENT, percent=130, overlap_mm=15)
+    by_place = {(sheet.column, sheet.row): sheet for sheet in plan.sheets}
+    assert len(by_place) == plan.columns * plan.rows == len(plan.sheets)
+    for (column, row), sheet in by_place.items():
+        assert sheet.right > sheet.left and sheet.bottom > sheet.top, "no empty sheet"
+        assert (sheet.right - sheet.left) * plan.scale <= plan.cell_width + 0.01
+        after = by_place.get((column + 1, row))
+        below = by_place.get((column, row + 1))
+        if after is not None:
+            assert (sheet.right - after.left) * plan.scale == pytest.approx(15 * MM)
+        if below is not None:
+            assert (sheet.bottom - below.top) * plan.scale == pytest.approx(15 * MM)
+    last = by_place[(plan.columns - 1, plan.rows - 1)]
+    assert (by_place[(0, 0)].left, by_place[(0, 0)].top) == (0, 0)
+    assert (last.right, last.bottom) == pytest.approx((420 * MM, 594 * MM))
+
+
+def test_the_size_can_be_the_real_one_or_so_many_centimetres():
+    assert share_out(420, 594, size=PosterSize.ACTUAL).scale == 1
+    plan = share_out(210, 297, size=PosterSize.WIDTH, width_cm=60)
+    assert plan.width == pytest.approx(600 * MM) and plan.scale == pytest.approx(600 / 210)
+    # The paper goes the way that needs fewer sheets.
+    other = max(
+        len(share_out(210, 297, size=PosterSize.WIDTH, width_cm=wide).sheets) for wide in (59.9, 60)
+    )
+    assert len(plan.sheets) <= other
+
+
+def test_a_page_that_fits_is_one_sheet_and_an_absurd_size_is_none():
+    assert len(share_out(100, 150, size=PosterSize.ACTUAL).sheets) == 1
+    absurd = share_out(841, 1189, size=PosterSize.PERCENT, percent=2000)
+    assert absurd.sheets == () and absurd.columns * absurd.rows > MAX_POSTER_SHEETS
+
+
+def test_without_marks_the_drawing_uses_all_the_paper():
+    marked, bare = share_out(420, 594), share_out(420, 594, marks=False)
+    assert bare.edge == 0 and bare.scale > marked.scale
+
+
+def test_the_marks_stay_out_of_the_drawing_and_inside_the_paper():
+    plan = share_out(420, 594, size=PosterSize.ACTUAL)
+    area = A4_SIDEWAYS if plan.landscape else A4_UPRIGHT
+    for sheet in plan.sheets:
+        left = top = plan.edge
+        right = left + (sheet.right - sheet.left) * plan.scale
+        bottom = top + (sheet.bottom - sheet.top) * plan.scale
+        for x0, y0, x1, y1 in poster_lines(plan, sheet):
+            assert min(x0, x1) >= 0 and max(x0, x1) <= area[0] + 0.01
+            assert min(y0, y1) >= 0 and max(y0, y1) <= area[1] + 0.01
+            assert (
+                max(x0, x1) < left
+                or min(x0, x1) > right
+                or max(y0, y1) < top
+                or (min(y0, y1) > bottom)
+            )
+    # Where the next one is glued: only if there is a next one.
+    first, last = plan.sheets[0], plan.sheets[-1]
+    assert len(poster_lines(plan, first)) == 12 and len(poster_lines(plan, last)) == 8
+
+
+def test_a_page_is_shrunk_only_if_it_does_not_fit():
+    assert placement(100, 100, 300, 300, Scaling.SHRINK) == (100, 100, 100, 100)
+    assert placement(600, 300, 300, 300, Scaling.SHRINK) == (0, 75, 300, 150)
+    assert placement(100, 100, 300, 300, Scaling.PERCENT, 200) == (50, 50, 200, 200)
+
+
+def test_the_way_of_the_paper_can_be_asked_for():
+    assert not Layout().sideways(595, 842) and Layout().sideways(842, 595)
+    assert Layout(way=PaperWay.SIDEWAYS).sideways(595, 842)
+    assert not Layout(way=PaperWay.UPRIGHT, per_sheet=2).sideways(595, 842)
+    assert Layout(per_sheet=BOOKLET, way=PaperWay.UPRIGHT).sideways(595, 842), "the fold decides"
+    assert PaperWay.from_setting("raro") is PaperWay.AUTO

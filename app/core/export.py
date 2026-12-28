@@ -14,6 +14,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from app.core.combine import CombineError, Source, _open, free_name, safe_name
+from app.core.forms import without_sign_flags
 from app.core.i18n import tr
 
 PNG = "png"
@@ -30,6 +31,10 @@ Progress = Callable[[int, int], bool | None]
 class ExportError(CombineError):
     """A file cannot be written. (A document that cannot be read raises
     CombineError, as when joining.)"""
+
+
+class NoText(ExportError):
+    """None of the pages has text: the file would have nothing in it."""
 
 
 def _check(progress: Progress | None, done: int, total: int) -> None:
@@ -84,9 +89,10 @@ def export_images(
             _check(progress, done, len(pages))
             page = doc[number]
             zoom = _zoom(page, resolution)
-            pix = page.get_pixmap(
-                matrix=pymupdf.Matrix(zoom, zoom), alpha=False, annots=annotations
-            )
+            with without_sign_flags(doc, page):
+                pix = page.get_pixmap(
+                    matrix=pymupdf.Matrix(zoom, zoom), alpha=False, annots=annotations
+                )
             pix.set_dpi(round(resolution), round(resolution))
             target = free_name(Path(target))
             temporary = target.with_name(f".{target.name}.tmp")
@@ -114,11 +120,13 @@ def export_text(
     pages: list[int],
     target: Path,
     progress: Progress | None = None,
+    even_empty: bool = True,
 ) -> tuple[Path, list[int]]:
     """The text of ``pages`` into the file ``target`` (UTF-8), with a heading
     for each page when there are several. Returns the file written and the
     pages that had no text (scanned and not recognised yet). Raises
-    ExportError."""
+    ExportError; and NoText, without a file, if there is no text at all and
+    ``even_empty`` is False."""
     import pymupdf
 
     flags = pymupdf.TEXTFLAGS_TEXT | pymupdf.TEXT_DEHYPHENATE
@@ -135,6 +143,8 @@ def export_text(
                 pieces.append(f"{page_heading(number)}\n\n{text}".rstrip())
             else:
                 pieces.append(text)
+    if not even_empty and len(empty) == len(pages):
+        raise NoText("no text")
     target = free_name(Path(target))
     temporary = target.with_name(f".{target.name}.tmp")
     try:

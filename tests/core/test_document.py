@@ -217,7 +217,7 @@ def test_without_own_numbers_there_are_no_labels(tmp_path):
 
 
 def test_roman_and_letter_numbers():
-    from app.core.document import label_text
+    from app.core.page_numbers import label_text
 
     assert label_text("R", 1994) == "MCMXCIV"
     assert label_text("a", 28) == "bb"

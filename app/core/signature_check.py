@@ -13,6 +13,7 @@ It does not ask whether the certificate was revoked: that needs the internet.
 For the official check there is VALIDe, and the window says so.
 """
 
+import contextlib
 import re
 from dataclasses import dataclass
 from datetime import datetime
@@ -24,6 +25,12 @@ MORE_SIGNATURES = "mas firmas"  # only other signatures or validation data were 
 FORM_FILLED = "campos"  # fields filled in or more signatures added afterwards (allowed)
 ANNOTATED = "anotaciones"  # annotations were added (usually allowed)
 CHANGED = "cambiado"  # the document was really changed after signing
+
+# What a signature that sets it lets be done after it (it certifies or locks).
+ANYTHING_USUAL = 0  # it says nothing: filling in, signing and notes are accepted
+NOTHING = 1  # the document is closed
+FILLING_IN = 2  # filling in fields and signing
+FILLING_IN_AND_NOTES = 3
 
 
 @dataclass(frozen=True)
@@ -38,11 +45,21 @@ class SignatureReport:
     after: str  # one of UNCHANGED, MORE_SIGNATURES, FORM_FILLED, ANNOTATED, CHANGED
     page: int | None = None  # where it is seen, if it is visible
     problem: str = ""  # it could not be checked at all
+    permits: int = ANYTHING_USUAL  # what it lets be done after it
+
+    @property
+    def overstepped(self) -> bool:
+        """Something was added afterwards that this signature does not permit."""
+        forbidden = {
+            NOTHING: (FORM_FILLED, ANNOTATED, CHANGED),
+            FILLING_IN: (ANNOTATED, CHANGED),
+        }.get(self.permits, (CHANGED,))
+        return self.after in forbidden
 
     @property
     def good(self) -> bool:
         """Intact, nothing serious changed afterwards and from a known authority."""
-        return self.intact and self.trusted and self.after != CHANGED and not self.problem
+        return self.intact and self.trusted and not self.overstepped and not self.problem
 
 
 def trusted_roots() -> list:
@@ -98,6 +115,23 @@ def _name(name) -> str:
     return name.human_friendly
 
 
+def permitted_by(signature) -> int:
+    """What the signature (as pyHanko reads it) lets be done after it, if it
+    says it: certifying the document (DocMDP), in the lock of its field, or
+    inside the signature itself, where Acrobat and this program write it
+    (FieldMDP). The strictest counts."""
+    found = []
+    with contextlib.suppress(Exception):  # a damaged one says nothing
+        if signature.docmdp_level is not None:
+            found.append(signature.docmdp_level.value)
+    with contextlib.suppress(Exception):
+        for reference in signature.sig_object.get("/Reference", ()):
+            allowed = reference.get_object()["/TransformParams"].get("/P")
+            if allowed in (NOTHING, FILLING_IN, FILLING_IN_AND_NOTES):
+                found.append(int(allowed))
+    return min(found, default=ANYTHING_USUAL)
+
+
 def _after(status) -> str:
     from pyhanko.sign.diff_analysis import ModificationLevel
     from pyhanko.sign.validation.status import SignatureCoverageLevel
@@ -116,7 +150,7 @@ def _after(status) -> str:
     return CHANGED
 
 
-def _looked_at_by_hand(data: bytes, signed_until: int) -> str:
+def _looked_at_by_hand(data: bytes, signed_until: int, password: str | None = None) -> str:
     """What was added after a signature, judged by the pages themselves, for
     when the signing library cannot explain the changes (it is stricter than
     Adobe: notes or filled fields saved by PyMuPDF look unexplained to it).
@@ -153,7 +187,9 @@ def _looked_at_by_hand(data: bytes, signed_until: int) -> str:
             pymupdf.open(stream=data[:signed_until], filetype="pdf") as signed,
             pymupdf.open(stream=data, filetype="pdf") as now,
         ):
-            if signed.needs_pass or now.needs_pass:
+            if any(
+                doc.needs_pass and not doc.authenticate(password or "") for doc in (signed, now)
+            ):
                 return CHANGED
             before, after = look(signed), look(now)
             same_drawing = len(before) == len(after) and _SameDrawing(signed, now).check()
@@ -261,13 +297,15 @@ class _SameDrawing:
         )
 
 
-def _pages_of_fields(path: Path) -> dict[str, int]:
+def _pages_of_fields(path: Path, password: str | None = None) -> dict[str, int]:
     """On which page each signature can be seen (fields with a box)."""
     import pymupdf
 
     found: dict[str, int] = {}
     try:
         with pymupdf.open(path) as doc:
+            if doc.needs_pass:
+                doc.authenticate(password or "")
             for number, page in enumerate(doc):
                 for widget in page.widgets() or ():
                     if widget.field_type_string == "Signature" and not widget.rect.is_empty:
@@ -278,12 +316,16 @@ def _pages_of_fields(path: Path) -> dict[str, int]:
 
 
 def check_signatures(
-    path: str | Path, roots: list | None = None, intermediates: list | None = None
+    path: str | Path,
+    roots: list | None = None,
+    intermediates: list | None = None,
+    password: str | None = None,
 ) -> list[SignatureReport]:
     """Every signature of the document, in the order they were made.
 
     ``roots``: the authorities to trust (by default, the ones of Windows);
     ``intermediates``: others that may complete a chain (the same).
+    ``password``: the one the document was opened with, if it has one.
     A document without signatures gives an empty list; one that cannot be
     read raises ``OSError`` or ``ValueError``.
     """
@@ -302,12 +344,14 @@ def check_signatures(
     usage = KeyUsageConstraints(
         key_usage={"digital_signature", "non_repudiation"}, match_all_key_usages=False
     )
-    pages = _pages_of_fields(path)
+    pages = _pages_of_fields(path, password)
     data = path.read_bytes()
     reports = []
     with path.open("rb") as handle:
         try:
             reader = PdfFileReader(handle, strict=False)
+            if reader.encrypted:  # also the ones only protected against changes
+                reader.decrypt(password or "")
             signatures = list(reader.embedded_signatures)
         except Exception as exc:
             raise ValueError(f"The signatures cannot be read: {exc}") from exc
@@ -338,7 +382,7 @@ def check_signatures(
             after = _after(status)
             if after == CHANGED and status.coverage == SignatureCoverageLevel.ENTIRE_REVISION:
                 start, length = signature.byte_range[2], signature.byte_range[3]
-                after = _looked_at_by_hand(data, start + length)
+                after = _looked_at_by_hand(data, start + length, password)
             when = stamp.timestamp if stamp is not None else status.signer_reported_dt
             reports.append(
                 SignatureReport(
@@ -351,6 +395,7 @@ def check_signatures(
                     trusted=bool(status.trusted),
                     after=after,
                     page=pages.get(field),
+                    permits=permitted_by(signature),
                 )
             )
     return reports

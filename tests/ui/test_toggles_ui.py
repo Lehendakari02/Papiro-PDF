@@ -2,7 +2,7 @@
 
 A function named by what it is (a panel, a mode, a way of seeing) stays
 pressed while it is on; one named by a verb that goes one way («Ocultar
-anotaciones», «Ver al lado») changes its name to what it will do now.
+anotaciones», «Ver dos documentos») changes its name to what it will do now.
 """
 
 from app.ui.command_palette import CommandPalette
@@ -54,13 +54,13 @@ def test_reading_mode_is_pressed_while_the_paper_is_warm(window):
 def test_seeing_beside_says_how_to_stop(window, sample):
     open_samples(window, sample, "boe.pdf", "largo.pdf")
     action = window.feature_actions["beside"]
-    assert action.text() == "Ver al lado"
+    assert action.text() == "Ver dos documentos"
     action.trigger()
     assert window.beside_page is not None
-    assert action.text() == "Dejar de ver al lado"
+    assert action.text() == "Dejar de ver dos documentos"
     assert "sin cerrarlo" in action.toolTip()
     action.trigger()
-    assert window.beside_page is None and action.text() == "Ver al lado"
+    assert window.beside_page is None and action.text() == "Ver dos documentos"
     assert "dos documentos" in action.toolTip()
 
 

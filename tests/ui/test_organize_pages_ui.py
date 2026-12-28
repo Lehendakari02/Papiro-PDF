@@ -6,10 +6,13 @@ from contextlib import contextmanager
 
 import pymupdf
 import pytest
-from PySide6.QtCore import QCoreApplication, QEvent, QPoint, Qt
+from PySide6.QtCore import QCoreApplication, QEvent, QMimeData, QPoint, QPointF, Qt, QUrl
+from PySide6.QtGui import QDragEnterEvent, QDropEvent
 from PySide6.QtTest import QTest
+from PySide6.QtWidgets import QApplication
 
 from app.core.settings import Settings
+from app.ui.document_page import SIDE_PANEL_WIDTH
 from app.ui.main_window import MainWindow, Mode, pages_text
 from app.ui.side_panel import Tab
 from app.ui.unsaved_dialog import DISCARD
@@ -100,10 +103,73 @@ def test_where_a_dragged_page_lands(window, opened, wait_until):
     window.show_side_panel(Tab.THUMBNAILS)
     thumbnails = window.side_panel.thumbnails
     wait_until(lambda: thumbnails.visualRect(thumbnails.model().index(1, 0)).isValid())
+    # In one column, above or below the page.
+    assert thumbnails._columns() == 1
+    box = thumbnails.visualRect(thumbnails.model().index(1, 0))
+    assert thumbnails.drop_place(QPoint(box.left() + 2, box.top() + 5)) == 1
+    assert thumbnails.drop_place(QPoint(box.left() + 2, box.bottom() - 5)) == 2
+    # In several, at its left or its right.
+    thumbnails.setMinimumWidth(700)
+    wait_until(lambda: thumbnails._columns() > 2)
     box = thumbnails.visualRect(thumbnails.model().index(1, 0))
     middle = box.center().y()
     assert thumbnails.drop_place(QPoint(box.left() + 2, middle)) == 1
     assert thumbnails.drop_place(QPoint(box.right() - 2, middle)) == 2
+
+
+def dropped_on(thumbnails, files, place: QPoint) -> bool:
+    """Drag files over the miniatures and drop them, as Qt does it."""
+    data = QMimeData()
+    data.setUrls([QUrl.fromLocalFile(str(path)) for path in files])
+    inside = thumbnails.viewport()
+    enter = QDragEnterEvent(
+        place,
+        Qt.DropAction.CopyAction,
+        data,
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier,
+    )
+    QApplication.sendEvent(inside, enter)
+    if not enter.isAccepted():
+        return False
+    drop = QDropEvent(
+        QPointF(place),
+        Qt.DropAction.CopyAction,
+        data,
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier,
+    )
+    QApplication.sendEvent(inside, drop)
+    return drop.isAccepted()
+
+
+def test_the_miniatures_let_things_be_dropped_on_them(window, opened, sample, wait_until):
+    """Regression: ``setMovement(Static)`` left the inside of the list closed to
+    what is dragged, and dragging a page did nothing at all."""
+    view, _path = opened()
+    before = view.page_count
+    window.show_side_panel(Tab.THUMBNAILS)
+    thumbnails = window.side_panel.thumbnails
+    assert thumbnails.viewport().acceptDrops()
+    wait_until(lambda: thumbnails.visualRect(thumbnails.model().index(1, 0)).isValid())
+    box = thumbnails.visualRect(thumbnails.model().index(1, 0))
+    place = QPoint(box.center().x(), box.top() + 5)
+    assert dropped_on(thumbnails, [sample("texto-partido.pdf")], place)
+    wait_until(lambda: view.page_count == before + 1)
+    assert thumbnails._landing is None, "the bar that says where it goes stayed"
+    settle(view, wait_until)
+    assert view.undo()
+    wait_until(lambda: view.page_count == before)
+
+
+def test_ordenar_opens_the_miniatures_wide(window, opened):
+    window.resize(1300, 800)
+    opened()
+    window.set_mode(Mode.ORGANIZE)
+    window.organize_pages()
+    assert window.side_panel.thumbnails._columns() >= 3
+    window.set_mode(Mode.READ)
+    assert window.side_panel.width() == SIDE_PANEL_WIDTH
 
 
 def test_undo_puts_moved_pages_back(window, opened, wait_until):
@@ -337,3 +403,32 @@ def test_insertar_from_the_miniatures_goes_after_the_page(window, opened, sample
     settle(view, wait_until)
     assert page_texts(path)[:3] == before[:3]
     assert page_texts(path)[-5:] == before[-5:]
+
+
+def test_only_the_even_pages_of_a_range_are_turned(window, opened, wait_until):
+    """Audit V.18: what a pile scanned on both sides needs."""
+    from PySide6.QtCore import QTimer
+
+    from app.ui.rotate_dialog import RotateDialog
+
+    view, path = opened()
+    dialog = RotateDialog(window, view.page_count, 0, [])
+    assert len(dialog.pages) == view.page_count and dialog.go_button.isEnabled()
+    dialog.chooser.these_button.setChecked(True)
+    assert not dialog.go_button.isEnabled()
+    dialog.chooser.type_pages("1-900")
+    assert not dialog.go_button.isEnabled() and "se sale" in dialog.note.text()
+
+    def fill():
+        asked = window.findChildren(RotateDialog)[-1]
+        asked.chooser.type_pages("1-5")
+        asked.subset_box.setCurrentIndex(2)
+        asked.by_box.setCurrentIndex(2)
+        asked.accept()
+
+    QTimer.singleShot(0, fill)
+    assert window.rotate_some_pages()
+    settle(view, wait_until)
+    window.save_document()
+    settle(view, wait_until)
+    assert rotations(path)[:6] == [0, 180, 0, 180, 0, 0]

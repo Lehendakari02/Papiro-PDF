@@ -1,8 +1,6 @@
 """Tests for «Editar texto» in the window: click in a paragraph and write,
 drag it, take it away, and what is said when it cannot be done."""
 
-import shutil
-
 import pymupdf
 import pytest
 from PySide6.QtCore import QPoint, Qt
@@ -284,19 +282,68 @@ def test_a_click_where_there_is_no_text_says_what_to_use(window, opened, wait_un
     view, _path = opened
     take(window, view, wait_until)
     click(view, place(view, 200, 250))
-    assert "Cuadro de texto" in window.statusBar().currentMessage()
+    assert "Doble clic" in window.statusBar().currentMessage()
 
 
-def test_a_scanned_page_recommends_word(window, sample, tmp_path, wait_until):
-    path = tmp_path / "escaneado.pdf"
-    shutil.copy(sample("escaneado.pdf"), path)
+def a_scan(path, text: str = SECOND) -> None:
+    """A page as a scanner gives it: a picture and nothing else."""
+    with pymupdf.open() as doc:
+        page = doc.new_page(width=400, height=300)
+        if text:
+            page.insert_textbox((50, 60, 350, 200), FIRST, fontsize=12)
+            page.insert_text((50, 130), text, fontsize=12)
+        seen = page.get_pixmap(dpi=150)
+        with pymupdf.open() as scan:
+            scan.new_page(width=400, height=300).insert_image((0, 0, 400, 300), pixmap=seen)
+            scan.save(path)
+
+
+def open_scan(window, path, wait_until):
+    window.show_problem_dialogs = False
     assert window.open_document(path)
     view = window.pdf_view
     wait_until(lambda: 0 in view.cached_pages())
+    window.set_mode(Mode.ORGANIZE)
     window.feature_actions["edit_text"].trigger()
     wait_until(lambda: view.paragraph_tool.of(0) == [])
-    click(view, place(view, 200, 200))
-    assert "Pasar a Word" in window.statusBar().currentMessage()
+    return view
+
+
+def test_a_scanned_page_is_read_and_written(window, tmp_path, wait_until):
+    path = tmp_path / "escaneado.pdf"
+    a_scan(path)
+    view = open_scan(window, path, wait_until)
+    click(view, place(view, 100, 127))
+    assert "leyendo su texto" in window.statusBar().currentMessage()
+    wait_until(lambda: isinstance(view.note_panel, ParagraphEditor), seconds=60)
+    editor = view.note_panel
+    assert editor.text == SECOND, "what was clicked, ready to be written"
+    write(editor, "El segundo párrafo es otro.")
+    editor.save()
+    settle(view, wait_until)
+    assert texts(view) == [FIRST, "El segundo párrafo es otro."]
+    # Once read, a click opens it at once.
+    click(view, middle(view, 0))
+    wait_until(lambda: isinstance(view.note_panel, ParagraphEditor))
+    assert view.note_panel.text == FIRST
+    view.close_note_panel()
+    assert view.undo()
+    wait_until(lambda: not view._changing)
+    assert view.redo()
+    wait_until(lambda: not view._changing)
+    assert window.save_document()
+    settle(view, wait_until)
+    with pymupdf.open(path) as doc:
+        assert "es otro" in doc[0].get_text() and "va debajo" not in doc[0].get_text()
+
+
+def test_a_scan_without_text_says_so(window, tmp_path, wait_until):
+    path = tmp_path / "escaneado.pdf"
+    a_scan(path, text="")
+    view = open_scan(window, path, wait_until)
+    click(view, place(view, 100, 127))
+    wait_until(lambda: "no se ha podido leer" in window.statusBar().currentMessage(), seconds=60)
+    assert view.note_panel is None
 
 
 def test_what_is_being_written_survives_a_power_cut(window, opened, wait_until):
@@ -329,3 +376,170 @@ def test_the_button_again_leaves_it(window, opened, wait_until):
 )  # fmt: skip
 def test_it_is_found_with_everyday_words(words):
     assert search_features(words)[0].id == "edit_text"
+
+
+def pick(editor, word: str) -> None:
+    editor.select_words(word)
+
+
+def test_the_bar_crosses_out_raises_and_spreads(window, opened, wait_until):
+    view, _path = opened
+    take(window, view, wait_until)
+    click(view, middle(view, 1))
+    editor = view.note_panel
+    pick(editor, "segundo")
+    editor.strike_button.click()
+    pick(editor, "va")
+    editor.raise_button.click()
+    assert editor.raise_button.isChecked() and not editor.lower_button.isChecked()
+    pick(editor, "debajo.")
+    editor.set_apart(0.06)
+    editor.save()
+    settle(view, wait_until)
+    one = view.paragraph_tool.of(0)[1]
+    assert one.text == SECOND
+    assert [one.text[a:b] for a, b in one.struck] == ["segundo"]
+    assert [one.text[a:b] for a, b, _kind in one.raised] == ["va"]
+    # Opened again, it is seen as it is, and the button takes it away.
+    click(view, middle(view, 1))
+    editor = view.note_panel
+    pick(editor, "va")
+    assert editor.raise_button.isChecked()
+    editor.raise_button.click()
+    editor.save()
+    settle(view, wait_until)
+    assert view.paragraph_tool.of(0)[1].raised == ()
+
+
+def test_a_list_from_the_bar(window, opened, wait_until):
+    view, _path = opened
+    take(window, view, wait_until)
+    click(view, middle(view, 1))
+    editor = view.note_panel
+    write(editor, "Uno\nDos")
+    editor.numbers_button.click()
+    assert editor.numbers_button.isChecked()
+    assert [text for text, _place, _font in editor.shown_marks()] == ["1.", "2."]
+    view.viewport().grab()  # it is painted without a problem
+    editor.save()
+    settle(view, wait_until)
+    those = view.paragraph_tool.of(0)[1:]
+    assert [(one.marker, one.text) for one in those] == [("1.", "Uno"), ("2.", "Dos")]
+    # Intro in a point: another one, and it is seen while writing.
+    click(view, middle(view, 1))
+    editor = view.note_panel
+    write(editor, "Uno\nUno y medio")
+    assert [text for text, _place, _font in editor.shown_marks()] == ["2."]
+    editor.in_button.click()
+    assert len(editor.shown_marks()) == 2, "all of it moves, with its number"
+    view.viewport().grab()
+    editor.save()
+    settle(view, wait_until)
+    those = view.paragraph_tool.of(0)[1:]
+    assert [one.text for one in those] == ["Uno", "Uno y medio", "Dos"]
+    click(view, middle(view, 1))
+    editor = view.note_panel
+    editor.numbers_button.click()
+    assert editor.mark == ""
+    editor.save()
+    settle(view, wait_until)
+    assert view.paragraph_tool.of(0)[1].marker == ""
+
+
+def test_a_double_click_where_there_is_nothing_writes_something_new(window, opened, wait_until):
+    view, _path = opened
+    take(window, view, wait_until)
+    empty = place(view, 200, 300)
+    click(view, empty)
+    assert "Doble clic" in window.statusBar().currentMessage() and view.note_panel is None
+    QTest.mouseDClick(view.viewport(), Qt.MouseButton.LeftButton, pos=empty)
+    editor = view.note_panel
+    assert editor is not None and not isinstance(editor, ParagraphEditor)
+    assert editor.size == 12 and editor.font_name == "sans", "as the text beside it"
+    write(editor, "Algo nuevo")
+    editor.save()
+    settle(view, wait_until)
+    (new,) = view.notes_of(0)
+    assert new.text == "Algo nuevo"
+    assert view.markup_tool == PARAGRAPH_TOOL, "still in hand"
+
+
+def test_saving_while_writing_keeps_what_is_written(window, opened, wait_until):
+    view, path = opened
+    take(window, view, wait_until)
+    assert not window.save_action.isEnabled()
+    click(view, middle(view, 1))
+    assert not window.save_action.isEnabled(), "nothing has been changed yet"
+    write(view.note_panel, "Guardado sin salir.")
+    assert window.save_action.isEnabled(), "Ctrl+S works before leaving the writer"
+    window.save_action.trigger()
+    settle(view, wait_until)
+    with pymupdf.open(path) as doc:
+        assert "Guardado sin salir." in doc[0].get_text()
+    assert not window.save_action.isEnabled()
+
+
+@pytest.mark.parametrize("change", ["bold", "side", "place"])
+def test_a_new_look_or_place_can_be_saved_while_writing(window, opened, wait_until, change):
+    view, _path = opened
+    take(window, view, wait_until)
+    click(view, middle(view, 1))
+    editor = view.note_panel
+    assert not window.save_action.isEnabled()
+    if change == "bold":
+        editor.edit.selectAll()
+        editor.set_bold()
+    elif change == "side":
+        editor.set_side("right")
+    else:
+        editor.set_indent(12)
+    assert window.save_action.isEnabled(), "Ctrl+S must keep it, with the same words"
+    editor.cancel()
+    assert not window.save_action.isEnabled()
+
+
+def test_words_up_the_side_are_written_in_a_panel(window, tmp_path, wait_until):
+    from app.ui.note_panel import NotePanel
+
+    path = tmp_path / "lateral.pdf"
+    with pymupdf.open() as doc:
+        page = doc.new_page(width=400, height=300)
+        page.insert_text((60, 60), "Texto normal de la página", fontsize=11)
+        page.insert_text((30, 250), "Referencia 2024", fontsize=9, rotate=90)
+        doc.save(path)
+    window.show_problem_dialogs = False
+    assert window.open_document(path)
+    view = window.pdf_view
+    wait_until(lambda: 0 in view.cached_pages())
+    take(window, view, wait_until)
+    index = texts(view).index("Referencia 2024")
+    click(view, middle(view, index))
+    panel = view.note_panel
+    assert isinstance(panel, NotePanel)
+    panel.edit.setPlainText("Referencia 2025")
+    view.close_note_panel(keep=True)
+    settle(view, wait_until)
+    assert "Referencia 2025" in texts(view)
+    assert view.rotation == 0
+
+
+def test_a_selection_that_cannot_be_opened_leaves_the_tool_in_hand(window, tmp_path, wait_until):
+    """Everything selected on a page of slanting text: the tool was dropped
+    without a word."""
+    path = tmp_path / "inclinado.pdf"
+    with pymupdf.open() as doc:
+        page = doc.new_page(width=400, height=300)
+        for y in (150, 200):
+            pivot = pymupdf.Point(100, y)
+            page.insert_text(pivot, "Borrador", morph=(pivot, pymupdf.Matrix(30)))
+        doc.save(path)
+    window.show_problem_dialogs = False
+    assert window.open_document(path)
+    view = window.pdf_view
+    wait_until(lambda: 0 in view.cached_pages() and 0 in view._texts)
+    window.set_mode(Mode.ORGANIZE)
+    view.select_all()
+    window.feature_actions["edit_text"].trigger()
+    wait_until(lambda: view.paragraph_tool.of(0) is not None)
+    wait_until(lambda: "inclinado" in window.statusBar().currentMessage())
+    assert view.markup_tool == PARAGRAPH_TOOL and not view.has_selection

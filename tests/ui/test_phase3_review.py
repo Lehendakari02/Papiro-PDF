@@ -160,7 +160,9 @@ def test_a_phone_photo_is_turned_as_it_is_meant(tmp_path, qt_app):
 # ---- B2 and B3: the date and the stamps stay clear and inside the page -------------
 
 
-def test_the_date_goes_over_a_signature_at_the_foot_of_the_page(window, tmp_path, wait_until):
+def test_a_signature_with_its_date_stays_whole_at_the_foot_of_the_page(
+    window, tmp_path, wait_until
+):
     path = tmp_path / "contrato.pdf"
     with pymupdf.open() as doc:
         doc.new_page(width=595, height=842)
@@ -173,10 +175,9 @@ def test_the_date_goes_over_a_signature_at_the_foot_of_the_page(window, tmp_path
     window.settings.set("firma/fecha", True)
     assert window.show_signature() is None
     QTest.mouseClick(view.viewport(), LEFT, NO_KEYS, place(view, 0, 300, 838))
-    wait_until(lambda: view.notes_of(0) and view.drawings_of(0))
+    wait_until(lambda: view.drawings_of(0))
     (signed,) = [item for item in view.drawings_of(0) if item.kind == PICTURE]
-    (date,) = view.notes_of(0)
-    assert date.rect[3] <= signed.rect[1] + 0.5, "over it, not on it"
+    assert signed.rect[3] <= 842.5, "the signature and its date, whole on the page"
 
 
 def test_a_stamp_by_the_right_edge_stays_inside_the_page(window, sample, tmp_path, wait_until):
@@ -191,8 +192,8 @@ def test_a_stamp_by_the_right_edge_stays_inside_the_page(window, sample, tmp_pat
     width = view._sizes[0].width
     assert view.put_stamp(Stamp(OWN, "Recibido y conforme"), 0, width - 2, 300)
     settle(view, wait_until)
-    wait_until(lambda: view.notes_of(0))
-    assert view.notes_of(0)[0].rect[2] <= width + 0.5
+    wait_until(lambda: view.drawings_of(0))
+    assert view.drawings_of(0)[0].rect[2] <= width + 0.5
 
 
 # ---- B4 and B6: passwords and lists with several choices -------------------------
@@ -218,7 +219,7 @@ def test_a_password_field_shows_dots(window, tmp_path, wait_until):
     QTest.keyClick(view.field_editor.box, Qt.Key.Key_Escape)
 
 
-def test_a_list_with_several_choices_is_not_changed(window, tmp_path, wait_until):
+def test_a_list_with_several_choices_keeps_them_all(window, tmp_path, wait_until):
     from app.core.forms import field_object
 
     path = tmp_path / "dias.pdf"
@@ -238,9 +239,12 @@ def test_a_list_with_several_choices_is_not_changed(window, tmp_path, wait_until
     assert window.open_document(path)
     view = window.pdf_view
     wait_until(lambda: view.fields_of(0))
-    assert not view.use_field(view.fields_of(0)[0])
-    assert "varias opciones" in window.statusBar().currentMessage()
-    assert view.choice_menu is None and not view.modified
+    assert view.use_field(view.fields_of(0)[0])
+    actions = {action.text(): action for action in view.choice_menu.actions()}
+    assert [name for name, action in actions.items() if action.isChecked()] == ["lunes", "jueves"]
+    assert not view.modified, "looking at the choices changes nothing"
+    actions["martes"].trigger()
+    wait_until(lambda: view.fields_of(0)[0].value == "lunes\nmartes\njueves")
 
 
 def test_the_surnames_go_one_in_each_box(window, tmp_path, wait_until):

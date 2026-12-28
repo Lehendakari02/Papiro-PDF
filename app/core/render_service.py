@@ -22,13 +22,14 @@ import sys
 import threading
 import time
 import uuid
+from collections import deque
 from collections.abc import Callable
 from dataclasses import dataclass
 from multiprocessing.connection import Connection
 from pathlib import Path
 from weakref import WeakSet
 
-from app.core import attachments
+from app.core import attachments, computer, layers, page_numbers
 from app.core.annotation_list import Entry, document_entries
 from app.core.blank_pages import blank_pages
 from app.core.bookmarks import changes_outline
@@ -43,15 +44,19 @@ from app.core.commands import (
 from app.core.crop import crop_boxes
 from app.core.doc_links import page_doc_links
 from app.core.drawing import PageDrawing, page_drawings
-from app.core.forms import page_fields
+from app.core.forms import page_fields, sign_places, without_sign_flags
 from app.core.journal import write_seal
+from app.core.measures import page_scales
 from app.core.notes import PageNote, box_marks_for_selection, page_notes
 from app.core.ocr import looks_recognised, looks_scanned, page_picture
 from app.core.outline import OutlineEntry, read_outline
 from app.core.page_images import page_images
 from app.core.page_links import page_links
 from app.core.page_orders import kept_pages
+from app.core.page_shapes import page_shapes
+from app.core.personal_data import page_data
 from app.core.places import Place, PlaceSearch, Wanted
+from app.core.plan_lines import PlanLines, plan_lines
 from app.core.properties import read_properties
 from app.core.saving import FAILED as SAVE_FAILED
 from app.core.saving import SaveError, put_in_place, write_copy
@@ -67,6 +72,11 @@ from app.core.search import (
 from app.core.selection import selected_text
 from app.core.versions import VersionError, Versions
 
+# A page that takes longer than this, or with so many bytes of drawing, is
+# drawn in strips, so that it can be left halfway.
+SLOW_PAGE_S = 0.25
+HEAVY_CONTENT_BYTES = 200_000
+STRIPS = 12
 # Never draw absurdly large images, whatever is asked (protects memory).
 MAX_PIXELS_PER_PAGE = 60_000_000
 # If the helper dies this many times with the same document, the document is
@@ -202,13 +212,14 @@ def render_page(
         left, top, right, bottom = tile
         piece = pymupdf.Rect(whole.x0 + left, whole.y0 + top, whole.x0 + right, whole.y0 + bottom)
         clip = (piece & pymupdf.Rect(whole)) * ~matrix
-    if isinstance(annotations, tuple):
-        with _hidden(doc, page, annotations):
+    with without_sign_flags(doc, page):
+        if isinstance(annotations, tuple):
+            with _hidden(doc, page, annotations):
+                pixmap = page.get_pixmap(matrix=matrix, alpha=False, clip=clip)
+        elif annotations:
             pixmap = page.get_pixmap(matrix=matrix, alpha=False, clip=clip)
-    elif annotations:
-        pixmap = page.get_pixmap(matrix=matrix, alpha=False, clip=clip)
-    else:
-        pixmap = _clean_pixmap(page, matrix, clip)
+        else:
+            pixmap = _clean_pixmap(page, matrix, clip)
     return RenderedPage(
         page=page_index,
         zoom=zoom,
@@ -225,6 +236,87 @@ def render_page(
     )
 
 
+def _looks_heavy(doc, page_index: int) -> bool:
+    """Whether a page has so much drawn on it (a plan, a map) that it may take
+    seconds. Only what the document says is read: nothing is drawn."""
+    total = 0
+    try:
+        for xref in doc[page_index].get_contents():
+            kind, value = doc.xref_get_key(xref, "Length")
+            if kind == "xref":
+                value = doc.xref_object(int(value.split()[0]))
+            total += int(value)
+    except Exception:
+        return False
+    return total > HEAVY_CONTENT_BYTES
+
+
+def render_in_strips(
+    doc, page_index: int, zoom: float, rotation: int, stop: Callable[[float], bool]
+) -> RenderedPage | None:
+    """As ``render_page``, from top to bottom and strip by strip. Between two
+    of them, ``stop(part done)`` says whether to leave it (None is returned):
+    the engine cannot be interrupted while it draws, and jumping to another
+    page would otherwise wait for one that nobody looks at any more."""
+    import pymupdf
+
+    started = time.perf_counter()
+    page = doc[page_index]
+    pixels = page.rect.width * zoom * page.rect.height * zoom
+    if pixels > MAX_PIXELS_PER_PAGE:
+        zoom *= (MAX_PIXELS_PER_PAGE / pixels) ** 0.5
+    matrix = pymupdf.Matrix(zoom, zoom).prerotate(rotation % 360)
+    whole = (page.rect * matrix).irect
+    with without_sign_flags(doc, page):
+        drawn = page.get_displaylist()
+    back = ~matrix
+    pieces = []
+    for number in range(STRIPS):
+        top = whole.y0 + whole.height * number // STRIPS
+        bottom = whole.y0 + whole.height * (number + 1) // STRIPS
+        if bottom <= top:
+            continue
+        if number and stop(number / STRIPS):
+            return None
+        box = pymupdf.IRect(whole.x0, top, whole.x1, bottom)
+        piece = drawn.get_pixmap(matrix=matrix, alpha=False, clip=pymupdf.Rect(box) * back)
+        if piece.irect != box:  # rounded to other pixels: all of it at once
+            return render_page(doc, page_index, zoom, rotation)
+        pieces.append(piece.samples)
+        stride = piece.stride
+    return RenderedPage(
+        page=page_index,
+        zoom=zoom,
+        width=whole.width,
+        height=whole.height,
+        stride=stride,
+        samples=b"".join(pieces),
+        seconds=time.perf_counter() - started,
+        rotation=rotation % 360,
+    )
+
+
+def _no_longer_first(connection, waiting: deque, request: tuple | None, done: float) -> bool:
+    """Whether the window wants something else before the page being drawn
+    (``request`` None: a small picture, that any page goes before). What it
+    says meanwhile goes to ``waiting``."""
+    while connection.poll():
+        waiting.append(connection.recv())
+    latest = None
+    for message in waiting:
+        if message[0] in ("open", "close", "quit"):
+            return True
+        if message[0] == "want":
+            latest = message[2]
+    if latest is None:
+        return False
+    if request is None:
+        return bool(latest)
+    if request not in map(tuple, latest):
+        return True
+    return tuple(latest[0]) != request and done < 0.5
+
+
 @dataclass
 class _SearchJob:
     search_id: int
@@ -232,6 +324,7 @@ class _SearchJob:
     options: SearchOptions
     next_page: int = 0
     found: int = 0
+    data: bool = False  # personal data (``app.core.personal_data``) and ``query``
 
 
 def _page_text(doc, number: int, page_texts: dict[int, PageText]) -> PageText:
@@ -286,8 +379,15 @@ def _search_next_page(connection, token, doc, job: _SearchJob, page_texts) -> bo
     job.next_page += 1
     try:
         text = _page_text(doc, number, page_texts)
-        hits = find_in_page(text, job.query, job.options, number)
-        if number + 1 < doc.page_count:
+        if job.data:
+            following = (
+                _page_text(doc, number + 1, page_texts) if number + 1 < doc.page_count else None
+            )
+            before = _page_text(doc, number - 1, page_texts) if number else None
+            hits = page_data(job.query, text, number, following, before, doc[number])
+        else:
+            hits = find_in_page(text, job.query, job.options, number)
+        if not job.data and number + 1 < doc.page_count:
             # A phrase that goes on to the next page.
             following = _page_text(doc, number + 1, page_texts)
             before = _page_text(doc, number - 1, page_texts) if number else None
@@ -333,8 +433,9 @@ def _same_file(first: str, second: str) -> bool:
         return os.path.normcase(os.path.abspath(first)) == os.path.normcase(os.path.abspath(second))
 
 
-# Up to this size the open document is read whole into memory (see _open_pdf).
-IN_MEMORY_LIMIT = 512 * 1024 * 1024
+# Up to this size the open document is read whole into memory (see _open_pdf);
+# less in a computer with little memory.
+IN_MEMORY_LIMIT = computer.at_most(512 * 1024 * 1024)
 
 
 def _open_pdf(source):
@@ -485,26 +586,27 @@ def _send_reading(connection, token: int, doc, page_index: int) -> None:
     connection.send_bytes(picture.samples)
 
 
-def _form_fields(doc) -> dict:
-    """page -> its form fields, for the pages that have some."""
-    found: dict = {}
+def _send_next_fields(connection, token: int, doc, number: int) -> int | None:
+    """Send the form fields of the next page that has some, from ``number`` on.
+    The page to go on with, or None at the end."""
     try:
         if not doc.is_form_pdf:
-            return found
-        for number in range(doc.page_count):
+            return None
+        while number < doc.page_count:
             # Only pages with annotations can have fields (no page is loaded for
             # the others: a long document with a form on page 1 stays quick).
-            if doc.xref_get_key(doc.page_xref(number), "Annots")[0] == "null":
-                continue
-            try:
-                fields = page_fields(doc, number)
-            except Exception:
-                continue
-            if fields:
-                found[number] = fields
+            if doc.xref_get_key(doc.page_xref(number), "Annots")[0] != "null":
+                break
+            number += 1
+        else:
+            return None
     except Exception:
-        pass  # a damaged document: the pages seen still give theirs
-    return found
+        return None  # a damaged document: the pages seen still give theirs
+    with contextlib.suppress(Exception):
+        fields = page_fields(doc, number)
+        if fields:
+            connection.send(("fields", token, {number: fields}))
+    return number + 1
 
 
 def _worker_main(connection: Connection) -> None:
@@ -535,6 +637,12 @@ def _serve(connection: Connection) -> None:
     # Pages whose picture is wanted to read their text (OCR), drawn after the
     # pages being read and the printer, before the small pictures.
     readings: list[int] = []
+    # The page whose form fields are read next (None: all are known). One page
+    # at a time and after drawing: a form of many pages opens at once.
+    filling: int | None = None
+    slow_pages: set[int] = set()  # those that take long are drawn in strips
+    waiting: deque = deque()  # messages read while a page was being drawn
+    seen_layers: layers.Shown = ()  # as they are being looked at, once someone chose
     # Only for the automatic tests: pages that "kill" the helper when drawn.
     crash_pages = {int(n) for n in os.environ.get(TEST_CRASH_PAGES, "").split(",") if n.strip()}
     while True:
@@ -548,10 +656,11 @@ def _serve(connection: Connection) -> None:
             or search
             or place is not None
             or checking is not None
+            or filling is not None
         )
-        if not busy or connection.poll():
+        if waiting or not busy or connection.poll():
             try:
-                message = connection.recv()
+                message = waiting.popleft() if waiting else connection.recv()
             except (EOFError, OSError):
                 return  # the program has gone
             kind = message[0]
@@ -560,7 +669,9 @@ def _serve(connection: Connection) -> None:
             if kind == "open":
                 _, token, path, password = message
                 wanted, prints, thumbnails, search, readings = [], [], [], None, []
-                place = None
+                place = filling = None
+                seen_layers = ()
+                slow_pages.clear()
                 page_texts.clear()
                 if doc is not None:
                     doc.close()
@@ -598,6 +709,11 @@ def _serve(connection: Connection) -> None:
                     search = _SearchJob(
                         search_id, query, SearchOptions(whole_word, exact, approximate)
                     )
+            elif kind == "find_data":
+                _, search_token, search_id, query = message
+                search = None
+                if search_token == token and doc is not None:
+                    search = _SearchJob(search_id, query, DEFAULT_OPTIONS, data=True)
             elif kind == "cancel_search":
                 search = None
             elif kind == "place":
@@ -631,17 +747,43 @@ def _serve(connection: Connection) -> None:
                         fields = page_fields(doc, page_index)
                     except Exception:
                         fields = []
-                    connection.send(("notes", token, page_index, found, drawn, linked, fields))
+                    try:
+                        scales = page_scales(doc, page_index)
+                    except Exception:
+                        scales = []
+                    try:
+                        places = sign_places(doc, page_index)
+                    except Exception:
+                        places = []
+                    read = (found, drawn, linked, fields, scales, places)
+                    connection.send(("notes", token, page_index, *read))
             elif kind == "fields":
                 _, fields_token = message
                 if fields_token == token and doc is not None:
-                    connection.send(("fields", token, _form_fields(doc)))
+                    filling = 0
             elif kind == "annotations":
                 list_token, list_id = message[1], message[2]
                 whole = len(message) > 3 and message[3]  # for the summary: nothing cut
                 if list_token == token and doc is not None:
                     listed = document_entries(doc, None) if whole else document_entries(doc)
                     connection.send(("annotations", token, list_id, listed))
+            elif kind == "layers":
+                # Which layers there are, after seeing or hiding some (only here:
+                # the document stays as it was).
+                _, list_token, wished = message
+                if list_token == token and doc is not None:
+                    turned = False
+                    try:
+                        turned = layers.show(doc, wished)
+                        found = layers.listed(doc)
+                        if wished:
+                            seen_layers = layers.shown(doc)
+                    except Exception:
+                        found = ()
+                    if turned:  # other letters are seen now
+                        page_texts.clear()
+                        slow_pages.clear()
+                    connection.send(("layers", token, found, turned))
             elif kind == "attachments":
                 _, list_token, list_id = message
                 if list_token == token and doc is not None:
@@ -666,13 +808,29 @@ def _serve(connection: Connection) -> None:
                     except Exception:
                         found = []
                     connection.send(("page_images", token, ask_id, (number, found)))
-            elif kind == "page_paragraphs":
+            elif kind == "plan_lines":
+                _, ask_token, number = message
+                if ask_token == token and doc is not None:
+                    try:
+                        lines = plan_lines(doc, number)
+                    except Exception:
+                        lines = PlanLines()
+                    connection.send(("plan_lines", token, number, lines))
+            elif kind == "page_shapes":
                 _, ask_token, ask_id, number = message
+                if ask_token == token and doc is not None:
+                    try:
+                        found = page_shapes(doc, number)
+                    except Exception:
+                        found = []
+                    connection.send(("page_shapes", token, ask_id, (number, found)))
+            elif kind == "page_paragraphs":
+                _, ask_token, ask_id, number, recognise = message
                 if ask_token == token and doc is not None:
                     try:
                         from app.core.paragraphs import page_paragraphs
 
-                        found, why = page_paragraphs(doc, number)
+                        found, why = page_paragraphs(doc, number, recognise)
                     except Exception:
                         found, why = [], ""
                     connection.send(("page_paragraphs", token, ask_id, (number, found, why)))
@@ -713,6 +871,16 @@ def _serve(connection: Connection) -> None:
                     except Exception:
                         found = {} if what == "names" else []
                     connection.send(("form_design", token, ask_id, (what, number, found)))
+            elif kind == "form_data":
+                _, ask_token, ask_id = message
+                if ask_token == token and doc is not None:
+                    try:
+                        from app.core.form_data import read_answers
+
+                        found = read_answers(doc)
+                    except Exception:
+                        found = []
+                    connection.send(("form_data", token, ask_id, found))
             elif kind == "page_copy":
                 _, ask_token, ask_id, pages = message
                 if ask_token == token and doc is not None:
@@ -792,7 +960,13 @@ def _serve(connection: Connection) -> None:
                     except Exception as exc:
                         connection.send(("change_failed", token, change_id, str(exc)))
                     else:
+                        if seen_layers:  # they are looked at as before the change
+                            with contextlib.suppress(Exception):
+                                layers.show(doc, seen_layers)
                         connection.send(("changed", token, change_id, order, pages, undo))
+                        if hasattr(order, "layout") or getattr(order, "layers_change", False):
+                            with contextlib.suppress(Exception):
+                                connection.send(("layers", token, layers.listed(doc), False))
                         if changes_outline(order):
                             connection.send(("outline", token, read_outline(doc)))
                         if getattr(order, "text_change", False):
@@ -807,8 +981,10 @@ def _serve(connection: Connection) -> None:
                             # far belong to other places now, and the index
                             # points elsewhere. The window searches again.
                             page_texts.clear()
+                            slow_pages.clear()
                             search = place = None
                             connection.send(("outline", token, read_outline(doc)))
+                            connection.send(("page_numbers", token, page_numbers.texts(doc)))
                             checking, scanned, recognised = 0, [], []  # other numbers now
                             readings = []  # the window asks again with the new numbers
             elif kind == "save":
@@ -833,11 +1009,14 @@ def _serve(connection: Connection) -> None:
                         error = failed.error
                         connection.send(("save_failed", token, save_id, error.kind, error.details))
                     else:
+                        if seen_layers:  # it may have been opened again
+                            with contextlib.suppress(Exception):
+                                layers.show(doc, seen_layers)
                         doc_path = target
                         connection.send(("saved", token, save_id, target))
             elif kind == "close":
                 wanted, prints, thumbnails, search, readings = [], [], [], None, []
-                place = None
+                place = filling = None
                 checking = None
                 page_texts.clear()
                 if doc is not None:
@@ -847,6 +1026,10 @@ def _serve(connection: Connection) -> None:
 
         if readings and not wanted and not prints:
             _send_reading(connection, token, doc, readings.pop(0))
+            continue
+
+        if filling is not None and not wanted and not prints:
+            filling = _send_next_fields(connection, token, doc, filling)
             continue
 
         if not wanted and not prints and not thumbnails:
@@ -871,7 +1054,29 @@ def _serve(connection: Connection) -> None:
         if page_index in crash_pages:
             os._exit(13)
         try:
-            result = render_page(doc, page_index, zoom, rotation, annotations, tile)
+            request = (page_index, zoom, rotation, annotations, tile)
+            if kind != "print" and tile is None and annotations is True:
+                in_strips = page_index in slow_pages or _looks_heavy(doc, page_index)
+            else:
+                in_strips = False
+            if in_strips:
+                result = render_in_strips(
+                    doc,
+                    page_index,
+                    zoom,
+                    rotation,
+                    lambda done, asked=request, small=kind == "thumbnail": _no_longer_first(
+                        connection, waiting, None if small else asked, done
+                    ),
+                )
+                if result is None:  # something more urgent is wanted now
+                    if kind == "thumbnail":
+                        thumbnails.insert(0, request)
+                    continue
+            else:
+                result = render_page(doc, *request)
+            if kind == "page" and result.seconds > SLOW_PAGE_S:
+                slow_pages.add(page_index)
             connection.send(
                 (
                     kind,
@@ -927,6 +1132,7 @@ class RenderService:
         on_hits: Callable[[int, list[SearchHit]], None] | None = None,
         on_search_done: Callable[[int, bool], None] | None = None,
         on_outline: Callable[[list[OutlineEntry]], None] | None = None,
+        on_page_numbers: Callable[[tuple[str, ...]], None] | None = None,
         on_thumbnail: Callable[[RenderedPage], None] | None = None,
         on_text: Callable[[int, PageText], None] | None = None,
         on_copied: Callable[[int, str], None] | None = None,
@@ -948,12 +1154,18 @@ class RenderService:
         on_annotations: Callable[[int, list[Entry]], None] | None = None,
         on_place: Callable[[int, Place | None], None] | None = None,
         on_attachments: Callable[[int, list], None] | None = None,
+        on_layers: Callable[[tuple, bool], None] | None = None,
         on_attachments_exported: Callable[[int, list, str], None] | None = None,
         on_properties: Callable[[int, object], None] | None = None,
         on_crop_boxes: Callable[[int, object], None] | None = None,
         on_blank_pages: Callable[[int, object], None] | None = None,
         on_page_copy: Callable[[int, object], None] | None = None,
+        on_form_data: Callable[[int, object], None] | None = None,
         on_page_images: Callable[[int, object], None] | None = None,
+        on_page_shapes: Callable[[int, object], None] | None = None,
+        on_plan_lines: Callable[[int, object], None] | None = None,
+        on_scales: Callable[[int, object], None] | None = None,
+        on_sign_places: Callable[[int, object], None] | None = None,
         on_form_design: Callable[[int, object], None] | None = None,
         on_page_paragraphs: Callable[[int, object], None] | None = None,
         on_font_families: Callable[[object], None] | None = None,
@@ -965,10 +1177,17 @@ class RenderService:
         self._on_picture = on_picture or (lambda ask_id, found: None)
         self._picture_id = 0
         self._on_page_images = on_page_images or (lambda ask_id, found: None)
+        self._on_page_shapes = on_page_shapes or (lambda ask_id, found: None)
+        self._on_plan_lines = on_plan_lines or (lambda page, found: None)
+        self._on_scales = on_scales or (lambda page, found: None)
+        self._on_sign_places = on_sign_places or (lambda page, found: None)
         self._images_id = 0
+        self._shapes_id = 0
         self._on_page_paragraphs = on_page_paragraphs or (lambda ask_id, found: None)
         self._on_font_families = on_font_families or (lambda families: None)
         self._paragraphs_id = 0
+        self._on_form_data = on_form_data or (lambda ask_id, found: None)
+        self._form_data_id = 0
         self._on_page_copy = on_page_copy or (lambda ask_id, found: None)
         self._copy_id = 0
         self._on_blank_pages = on_blank_pages or (lambda ask_id, found: None)
@@ -978,6 +1197,8 @@ class RenderService:
         self._on_properties = on_properties or (lambda ask_id, found: None)
         self._properties_id = 0
         self._on_attachments = on_attachments or (lambda list_id, found: None)
+        self._on_layers = on_layers or (lambda found, turned: None)
+        self._layers: layers.Shown = ()  # as they are looked at, for a new helper
         self._on_attachments_exported = on_attachments_exported or (
             lambda out_id, paths, error: None
         )
@@ -1018,6 +1239,7 @@ class RenderService:
         self._on_copied = on_copied or (lambda copy_id, text: None)
         self._copy_id = 0
         self._on_outline = on_outline or (lambda entries: None)
+        self._on_page_numbers = on_page_numbers or (lambda numbers: None)
         self._on_thumbnail = on_thumbnail or (lambda page: None)
         self._on_hits = on_hits or (lambda search_id, hits: None)
         self._on_search_done = on_search_done or (lambda search_id, too_many: None)
@@ -1055,8 +1277,10 @@ class RenderService:
             self._unsaved = []
             self._in_flight.clear()
             self._readings.clear()
+            self._layers = ()
             self._ensure_started()
             self._send(("open", self._token, str(self._path), password))
+            self._send(("layers", self._token, ()))
 
     def warm_up(self) -> None:
         """Start the helper before any document is opened, so the first one is quicker."""
@@ -1124,6 +1348,21 @@ class RenderService:
                     options.approximate,
                 )
             )
+            return self._search_id
+
+    def find_data(self, query: str = "") -> int:
+        """Look for the personal data of the whole document (DNI, telephones,
+        accounts…: ``app.core.personal_data``) and for ``query``. It is a
+        search like the others: it takes the place of the one running, and its
+        results (``DataHit``) arrive in the same way."""
+        with self._lock:
+            self._search_id += 1
+            if self._path is None:
+                return self._search_id
+            if self._ensure_started():
+                self._reopen()
+            self._searching = True
+            self._send(("find_data", self._token, self._search_id, query))
             return self._search_id
 
     def want_reading(self, page: int) -> None:
@@ -1205,6 +1444,17 @@ class RenderService:
             self._send(("annotations", self._token, self._list_id, whole))
             return self._list_id
 
+    def show_layers(self, wished: layers.Shown) -> None:
+        """See or hide some layers (``app.core.layers``), only to look at the
+        document: nothing of it changes. How they are then arrives in
+        ``on_layers``, with whether the pages look different."""
+        with self._lock:
+            if self._path is None:
+                return
+            if self._ensure_started():
+                self._reopen()
+            self._send(("layers", self._token, tuple(wished)))
+
     def list_attachments(self) -> int:
         """Ask for the files attached inside the document, as it is at that
         moment (``app.core.attachments.Attachment``). They arrive in
@@ -1259,10 +1509,34 @@ class RenderService:
             self._send(("page_images", self._token, self._images_id, int(page)))
             return self._images_id
 
-    def ask_page_paragraphs(self, page: int) -> int:
+    def ask_plan_lines(self, page: int) -> None:
+        """Ask for the lines of a page, to measure along them
+        (``app.core.plan_lines``): they arrive in ``on_plan_lines``."""
+        with self._lock:
+            if self._path is None:
+                return
+            if self._ensure_started():
+                self._reopen()
+            self._send(("plan_lines", self._token, int(page)))
+
+    def ask_page_shapes(self, page: int) -> int:
+        """Ask for the lines and boxes a page draws (``app.core.page_shapes``):
+        they arrive in ``on_page_shapes`` as (page, [PageShape, …] or None)."""
+        with self._lock:
+            self._shapes_id += 1
+            if self._path is None:
+                self._tell(self._on_page_shapes, self._shapes_id, (page, []))
+                return self._shapes_id
+            if self._ensure_started():
+                self._reopen()
+            self._send(("page_shapes", self._token, self._shapes_id, int(page)))
+            return self._shapes_id
+
+    def ask_page_paragraphs(self, page: int, recognise: bool = False) -> int:
         """Ask for the paragraphs of a page (``app.core.paragraphs``): they
         arrive in ``on_page_paragraphs`` as (page, [PageParagraph, …], why
-        there are none)."""
+        there are none). ``recognise``: read them in its picture, if it is a
+        scan (some seconds)."""
         with self._lock:
             self._paragraphs_id += 1
             if self._path is None:
@@ -1270,7 +1544,9 @@ class RenderService:
                 return self._paragraphs_id
             if self._ensure_started():
                 self._reopen()
-            self._send(("page_paragraphs", self._token, self._paragraphs_id, int(page)))
+            self._send(
+                ("page_paragraphs", self._token, self._paragraphs_id, int(page), bool(recognise))
+            )
             return self._paragraphs_id
 
     def ask_font_families(self) -> None:
@@ -1308,6 +1584,20 @@ class RenderService:
                 self._reopen()
             self._send(("form_design", self._token, self._design_id, what, int(page)))
             return self._design_id
+
+    def ask_form_data(self) -> int:
+        """Ask for every field of the form with what it has now
+        (``form_data.read_answers``), changes not saved included. They arrive
+        in ``on_form_data``."""
+        with self._lock:
+            self._form_data_id += 1
+            if self._path is None:
+                self._tell(self._on_form_data, self._form_data_id, [])
+                return self._form_data_id
+            if self._ensure_started():
+                self._reopen()
+            self._send(("form_data", self._token, self._form_data_id))
+            return self._form_data_id
 
     def ask_page_copy(self, pages: list[int]) -> int:
         """Ask for a copy of those pages (``page_orders.kept_pages``: the PDF
@@ -1396,6 +1686,8 @@ class RenderService:
         self._send(("open", self._token, str(self._path), self._password))
         for order, undo in self._unsaved:
             self._send(("apply", self._token, 0, order, undo))
+        if self._layers:
+            self._send(("layers", self._token, self._layers))
 
     def mark_text(
         self,
@@ -1642,11 +1934,11 @@ class RenderService:
                 self._printing.discard(message[2])
                 self._tell(self._on_print_failed, message[2])
             elif kind == "print":
-                _, _, page, zoom, width, height, stride, seconds, rotation, shown, _ = message
+                _, _, page, zoom, width, height, stride, seconds, rotation, shown, piece = message
                 self._drawing = None
                 self._printing.discard(page)
                 drawn = RenderedPage(
-                    page, zoom, width, height, stride, samples, seconds, rotation, shown
+                    page, zoom, width, height, stride, samples, seconds, rotation, shown, *piece
                 )
                 self._tell(self._on_print, drawn)
             elif kind in ("page", "thumbnail"):
@@ -1673,6 +1965,8 @@ class RenderService:
                 self._tell(self._on_page if kind == "page" else self._on_thumbnail, drawn)
             elif kind == "outline":
                 self._tell(self._on_outline, message[2])
+            elif kind == "page_numbers":
+                self._tell(self._on_page_numbers, message[2])
             elif kind == "reading":
                 _, _, page, width, height, dpi = message
                 self._readings.discard(page)
@@ -1691,6 +1985,12 @@ class RenderService:
                     self._tell(self._on_place, message[2], message[3])
             elif kind == "annotations":
                 self._tell(self._on_annotations, message[2], message[3])
+            elif kind == "layers":
+                found = message[2]
+                self._layers = tuple(
+                    (layer.key, layer.on) for layer in found if layer.kind != layers.GROUP
+                )
+                self._tell(self._on_layers, found, message[3])
             elif kind == "attachments":
                 self._tell(self._on_attachments, message[2], message[3])
             elif kind == "properties":
@@ -1699,10 +1999,16 @@ class RenderService:
                 self._tell(self._on_crop_boxes, message[2], message[3])
             elif kind == "blank_pages":
                 self._tell(self._on_blank_pages, message[2], message[3])
+            elif kind == "form_data":
+                self._tell(self._on_form_data, message[2], message[3])
             elif kind == "page_copy":
                 self._tell(self._on_page_copy, message[2], message[3])
             elif kind == "page_images":
                 self._tell(self._on_page_images, message[2], message[3])
+            elif kind == "plan_lines":
+                self._tell(self._on_plan_lines, message[2], message[3])
+            elif kind == "page_shapes":
+                self._tell(self._on_page_shapes, message[2], message[3])
             elif kind == "page_paragraphs":
                 self._tell(self._on_page_paragraphs, message[2], message[3])
             elif kind == "font_families":
@@ -1722,6 +2028,10 @@ class RenderService:
                     self._tell(self._on_links, message[2], message[5])
                 if len(message) > 6:
                     self._tell(self._on_fields, message[2], message[6])
+                if len(message) > 7:
+                    self._tell(self._on_scales, message[2], message[7])
+                if len(message) > 8:
+                    self._tell(self._on_sign_places, message[2], message[8])
                 self._tell(self._on_drawings, message[2], message[4])
                 self._tell(self._on_notes, message[2], message[3])
             elif kind == "page_failed":

@@ -9,7 +9,8 @@ from dataclasses import dataclass
 
 from app.core.commands import HIGHLIGHT, MARKUP_KINDS, STRIKEOUT, UNDERLINE
 from app.core.conversations import as_text
-from app.core.drawing import DRAWING_KINDS, INK, page_drawings
+from app.core.drawing import DRAWING_KINDS, INK, MEASURES, page_drawings
+from app.core.measures import Reading
 from app.core.notes import NOTE, TEXT_BOX, page_notes
 
 Color = tuple[float, float, float]
@@ -25,7 +26,7 @@ GROUPS = {
     **dict.fromkeys(MARKUP_KINDS, MARKS),
     NOTE: NOTES,
     TEXT_BOX: NOTES,
-    **dict.fromkeys((*DRAWING_KINDS, IMAGE), DRAWINGS),
+    **dict.fromkeys((*DRAWING_KINDS, *MEASURES, IMAGE), DRAWINGS),
 }
 
 LONGEST_TEXT = 300  # letters kept of what an entry says; the panel shows fewer
@@ -41,6 +42,8 @@ class Entry:
     rect: Rect  # the room it takes, as the page is shown
     color: Color
     text: str = ""  # the words marked, or what a note or a text says
+    measure: Reading | None = None  # what it measures, if it is a measure
+    order: object = None  # of a measure: the order that puts it, to change it from a list
 
     @property
     def group(self) -> str:
@@ -104,6 +107,9 @@ def page_entries(doc, page_number: int, longest: int | None = LONGEST_TEXT) -> l
     words = None  # read only when the page has a mark
     for drawn in page_drawings(doc, page_number):
         text = ""
+        if drawn.measure is not None:
+            title, text = drawn.measure.title, drawn.measure.text
+            text = f"{title}: {text}" if title else text
         if drawn.kind in MARKUP_KINDS:
             if words is None:
                 words = page.get_text("words", sort=True)
@@ -112,6 +118,8 @@ def page_entries(doc, page_number: int, longest: int | None = LONGEST_TEXT) -> l
             said = drawn.thread[0].text
             text = f"{text} ↳ {said}" if text and said else text or said
             text += as_text(drawn.thread)
+        elif drawn.comment:
+            text = f"{text} ↳ {drawn.comment}" if text else drawn.comment
         entries.append(
             Entry(
                 page_number,
@@ -120,6 +128,8 @@ def page_entries(doc, page_number: int, longest: int | None = LONGEST_TEXT) -> l
                 drawn.rect,
                 drawn.color,
                 _short(text, longest),
+                drawn.measure,
+                drawn.order() if drawn.measure is not None else None,
             )
         )
     for note in page_notes(doc, page_number):

@@ -3,6 +3,7 @@
 from pathlib import Path
 
 from PySide6.QtWidgets import (
+    QCheckBox,
     QComboBox,
     QDialog,
     QDialogButtonBox,
@@ -26,13 +27,15 @@ from app.core.batch_signing import (
     TOP_RIGHT,
     Placement,
 )
+from app.ui.organize_dialogs import _FileList
+from app.ui.sign_dialog import closing_explained
 
 INVISIBLE = "invisible"
 
 
 class BatchSignDialog(QDialog):
-    """After ``exec()`` returns ``Accepted``: ``paths`` and ``placement``
-    (None for an invisible signature)."""
+    """After ``exec()`` returns ``Accepted``: ``paths``, ``placement``
+    (None for an invisible signature) and ``closing``."""
 
     def __init__(
         self,
@@ -57,12 +60,12 @@ class BatchSignDialog(QDialog):
         )
         explanation.setWordWrap(True)
 
-        self.list = QListWidget()
+        self.list = _FileList(self.add)  # they can also be dropped here
         self.list.setAccessibleName(self.tr("Documentos que se van a firmar"))
         self.list.setSelectionMode(QListWidget.SelectionMode.ExtendedSelection)
         self.list.itemSelectionChanged.connect(self._update_buttons)
 
-        add = QPushButton(self.tr("&Añadir documentos…"))
+        self.add_button = add = QPushButton(self.tr("&Añadir documentos…"))
         add.clicked.connect(self.choose_files)
         self.add_open_button = QPushButton(self.tr("Añadir los &abiertos"))
         self.add_open_button.setEnabled(bool(self.open_documents))
@@ -98,6 +101,14 @@ class BatchSignDialog(QDialog):
         form.addRow(self.tr("La firma:"), self.where_box)
         form.addRow(self.tr("Sitio:"), self.corner_box)
 
+        # Never remembered: it is decided each time, for these documents.
+        self.close_box = QCheckBox(self.tr("&Cerrar los documentos a cambios con esta firma"))
+        self.close_note = QLabel(closing_explained(self.tr))
+        self.close_note.setObjectName("dialogNote")
+        self.close_note.setWordWrap(True)
+        self.close_note.setVisible(False)
+        self.close_box.toggled.connect(self.close_note.setVisible)
+
         self.note = QLabel()
         self.note.setObjectName("dialogNote")
         self.note.setWordWrap(True)
@@ -115,6 +126,8 @@ class BatchSignDialog(QDialog):
         layout.addWidget(self.list, 1)
         layout.addLayout(row)
         layout.addLayout(form)
+        layout.addWidget(self.close_box)
+        layout.addWidget(self.close_note)
         layout.addWidget(self.note)
         layout.addWidget(self.buttons)
         self._update_buttons()
@@ -122,6 +135,11 @@ class BatchSignDialog(QDialog):
     @property
     def paths(self) -> list[Path]:
         return [Path(self.list.item(row).data(256)) for row in range(self.list.count())]
+
+    @property
+    def closing(self) -> bool:
+        """Whether no change is allowed in the documents once signed."""
+        return self.close_box.isChecked()
 
     @property
     def placement(self) -> Placement | None:
@@ -166,8 +184,10 @@ class BatchSignDialog(QDialog):
     def _update_buttons(self) -> None:
         count = self.list.count()
         self.sign_button.setEnabled(count > 0)
+        # What Enter does, and what stands out: the next step.
+        (self.sign_button if count else self.add_button).setDefault(True)
         self.sign_button.setText(
-            self.tr("Firmar {0} documentos").format(count) if count != 1 else self.tr("Firmar")
+            self.tr("Firmar {0} documentos").format(count) if count > 1 else self.tr("Firmar")
         )
         self.remove_button.setEnabled(bool(self.list.selectedItems()))
         self.corner_box.setEnabled(self.where_box.currentData() != INVISIBLE)

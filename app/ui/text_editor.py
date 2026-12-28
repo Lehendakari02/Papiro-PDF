@@ -15,6 +15,8 @@ from PySide6.QtGui import (
     QFontDatabase,
     QFontMetricsF,
     QKeySequence,
+    QPainter,
+    QPen,
     QRegion,
     QShortcut,
     QTextBlockFormat,
@@ -39,7 +41,14 @@ from PySide6.QtWidgets import (
 )
 
 from app.core import notes, symbols
-from app.core.commands import DEFAULT_COLORS, HIGHLIGHT, MARKUP_KINDS, STRIKEOUT, UNDERLINE
+from app.core.commands import (
+    DEFAULT_COLORS,
+    HIGHLIGHT,
+    MARKUP_KINDS,
+    SQUIGGLY,
+    STRIKEOUT,
+    UNDERLINE,
+)
 from app.core.marker_styles import QUICK_COLORS, TEXT_SIZES, clamp_size, same_color
 from app.core.notes import MONO, SANS, SERIF
 from app.ui import spelling as spell_marks
@@ -70,6 +79,7 @@ MARK_PROPERTIES = {
     HIGHLIGHT: QTextFormat.Property.UserProperty + 1,
     UNDERLINE: QTextFormat.Property.UserProperty + 2,
     STRIKEOUT: QTextFormat.Property.UserProperty + 3,
+    SQUIGGLY: QTextFormat.Property.UserProperty + 4,
 }
 
 
@@ -170,8 +180,6 @@ class _Mover(QWidget):
             self.released.emit()
 
     def paintEvent(self, event) -> None:  # noqa: N802
-        from PySide6.QtGui import QPainter, QPen
-
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         accent = QColor(theme.colours().accent)
@@ -196,6 +204,14 @@ class _Edit(QTextEdit):
 
     shown_font: QFont | None = None
     window_under: QWidget | None = None  # who gets the wheel
+    paint_more = None  # called with the painter after the text is drawn
+
+    def paintEvent(self, event) -> None:  # noqa: N802
+        super().paintEvent(event)
+        if self.paint_more is not None:
+            painter = QPainter(self.viewport())
+            self.paint_more(painter)
+            painter.end()
 
     def changeEvent(self, event) -> None:  # noqa: N802
         super().changeEvent(event)
@@ -224,6 +240,7 @@ class TextEditor(QWidget):
     removed = Signal()
     moved = Signal(float, float)  # dragged by its handle, by so many points of the page
     closed = Signal()
+    arranged = Signal()  # what is written takes another room, or another place
     style_chosen = Signal(dict)
 
     kind = notes.TEXT_BOX
@@ -251,6 +268,7 @@ class TextEditor(QWidget):
         self.mark_colors = {kind: DEFAULT_COLORS[kind] for kind in MARKUP_KINDS} | {
             kind: tuple(color) for kind, color in (mark_colors or {}).items() if color
         }
+        self.mark_colors[SQUIGGLY] = self.mark_colors[UNDERLINE]  # the same tool, wavy
         self._changing_text = False
         self._one_typed = False
         load_symbol_font()
@@ -343,6 +361,7 @@ class TextEditor(QWidget):
         for kind, label, tip in (
             (HIGHLIGHT, "ab", self.tr("Resaltar lo seleccionado")),
             (UNDERLINE, "S", self.tr("Subrayar lo seleccionado")),
+            (SQUIGGLY, "S", self.tr("Subrayado ondulado en lo seleccionado")),
             (STRIKEOUT, "T", self.tr("Tachar lo seleccionado")),
         ):
             button = self._button(label, tip, lambda _c=False, k=kind: self.toggle_mark(k))
@@ -384,7 +403,9 @@ class TextEditor(QWidget):
 
         for keys in ("Ctrl+Return", "Ctrl+Enter"):
             self._shortcut(keys, self.save)
-        self._shortcut("Esc", self.cancel)
+        # As in Acrobat, Word or PowerPoint: Esc ends the writing, and what was
+        # written stays (Deshacer takes it away). It used to be lost.
+        self._shortcut("Esc", self.save)
         self._shortcut("Ctrl+B", lambda: self.set_bold(not self.bold))
         self._shortcut("Ctrl+I", lambda: self.set_italic(not self.italic))
         self._show_style()
@@ -405,6 +426,9 @@ class TextEditor(QWidget):
             look = f"background: {tone}; color: black; padding: 0 4px;"
         elif kind == UNDERLINE:
             look = f"text-decoration: underline; color: {tone};"
+        elif kind == SQUIGGLY:
+            look = f"color: {tone};"
+            button.setText("S\u0330")  # an S with a wave under it
         else:
             look = f"text-decoration: line-through; color: {tone};"
         button.setStyleSheet(f"QToolButton {{ {look} font-weight: bold; }}")
@@ -418,8 +442,8 @@ class TextEditor(QWidget):
             look.setProperty(MARK_PROPERTIES[kind], None)
             if kind == HIGHLIGHT:
                 look.setBackground(Qt.BrushStyle.NoBrush)
-            elif kind == UNDERLINE:
-                look.setFontUnderline(False)
+            elif kind in (UNDERLINE, SQUIGGLY):
+                look.setUnderlineStyle(QTextCharFormat.UnderlineStyle.NoUnderline)
             else:
                 look.setFontStrikeOut(False)
             return look
@@ -428,7 +452,10 @@ class TextEditor(QWidget):
         if kind == HIGHLIGHT:
             look.setBackground(tone)
         elif kind == UNDERLINE:
-            look.setFontUnderline(True)
+            look.setUnderlineStyle(QTextCharFormat.UnderlineStyle.SingleUnderline)
+            look.setUnderlineColor(tone)
+        elif kind == SQUIGGLY:
+            look.setUnderlineStyle(QTextCharFormat.UnderlineStyle.WaveUnderline)
             look.setUnderlineColor(tone)
         else:
             look.setFontStrikeOut(True)
@@ -791,6 +818,7 @@ class TextEditor(QWidget):
             .united(QRegion(self.grip.geometry()))
             .united(QRegion(self.mover.geometry()))
         )
+        self.arranged.emit()
 
     def _grip_dragged(self, moved: int) -> None:
         if not self._drag_width:
@@ -836,14 +864,22 @@ class TextEditor(QWidget):
     def was_moved(self) -> bool:
         return abs(self._shift[0]) > 0.01 or abs(self._shift[1]) > 0.01
 
+    @property
+    def changed(self) -> bool:
+        """Whether keeping it would change the document: its words, its look or
+        its place."""
+        if not self.existing:
+            return bool(self.text)
+        original = (self._original[0].strip(), *self._original[1:])
+        return self._look() != original or self.was_moved
+
     def save(self) -> None:
         """Keep what is written. Emptied, an existing one is taken away."""
         if self._done:
             return
-        original = (self._original[0].strip(), *self._original[1:])
         if not self.text:
             self._finish(self.removed) if self.existing else self._finish()
-        elif self.existing and self._look() == original and not self.was_moved:
+        elif not self.changed:
             self._finish()
         else:
             self._finish(self.saved, self.text)

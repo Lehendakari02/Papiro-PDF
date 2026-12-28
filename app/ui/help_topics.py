@@ -408,12 +408,18 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     ),
     "print": (
         (
-            "Pulsa «Imprimir» y elige la impresora.",
+            "Pulsa «Imprimir» y elige la impresora y el papel.",
             "En «Páginas» puedes poner todas, la que estás viendo o unas concretas, "
             "como «1-5, 8, 12-».",
+            "A la derecha se ve cómo va a salir cada hoja: pasa de una a otra con las flechas. "
+            "La raya de puntos es hasta donde llega la impresora.",
         ),
         (
             "La casilla «Con las anotaciones» decide si salen tus subrayados y notas.",
+            "En «Tamaño» puedes ajustar la página al papel, encoger solo lo que no quepa, "
+            "dejarla a su tamaño real o elegir el tanto por ciento.",
+            "«Orientación» pone el papel vertical u horizontal; en «Automática», como es cada "
+            "página.",
             "«Cuáles» imprime solo las impares o solo las pares: para las dos caras a "
             "mano, primero las impares, da la vuelta al papel y luego las pares.",
             "«En orden inverso» saca la última primero, para impresoras que dejan las "
@@ -424,9 +430,56 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "por la mitad, grápalas y se leen como un libro. Se imprime por las dos "
             "caras; si tu impresora no puede, elige en «Cuáles» «Solo las caras de "
             "delante», da la vuelta al montón de hojas y luego «Solo las de detrás».",
+            "«Póster» reparte una página grande en varias hojas. Está también en «Imprimir en "
+            "póster».",
             "Se imprime en segundo plano: puedes seguir leyendo.",
         ),
-        "papel impresora pares impares folleto libro varias por hoja inverso dos caras",
+        "papel tamaño A3 A4 vista previa escala orientación "
+        "impresora pares impares folleto libro varias por hoja inverso dos caras poster",
+    ),
+    "layers": (
+        (
+            "Elige «Capas» (en la flecha de «Miniaturas», en Leer, o en el menú Ver). Se abre la "
+            "lista a la izquierda.",
+            "Quita la marca de lo que no quieras ver y vuelve a ponerla para verlo otra vez. Un "
+            "título marca o quita todo lo que tiene debajo.",
+            "Para ver una sola, haz clic derecho en ella y elige «Ver solo esta capa».",
+            "«Como estaban» vuelve a lo que se ve al abrir el documento.",
+        ),
+        (
+            "Solo tienen capas algunos documentos, sobre todo planos y mapas hechos con "
+            "programas de dibujo. En los demás la pestaña «Capas» no sale.",
+            "Ocultar una capa no la borra ni cambia el archivo. Al imprimir, al exportar y al "
+            "extraer o dividir páginas sale lo que estás viendo.",
+            "¿Quieres que el documento se abra siempre así, también en otros programas? Pulsa "
+            "«Que se abra así» y guarda.",
+            "Quien reciba el archivo puede volver a ver las capas ocultas. Lo que nadie deba "
+            "ver, déjalo a la vista y bórralo con «Tapar datos».",
+        ),
+        "capa plano mapa autocad cad instalaciones muebles cotas ocultar mostrar activar "
+        "desactivar niveles",
+    ),
+    "print_poster": (
+        (
+            "Ve a la página y elige «Imprimir en póster» (en la flecha de «Imprimir», en Leer, o "
+            "en el menú Archivo).",
+            "En «Tamaño del póster» di cuántas hojas quieres. También puede salir a su tamaño "
+            "real, con el ancho en centímetros que escribas o agrandado.",
+            "Mira a la derecha cómo se reparte y pulsa «Imprimir».",
+            "Recorta el borde de arriba y el de la izquierda de cada hoja, por las marcas, y "
+            "pégala encima de la anterior.",
+        ),
+        (
+            "Lo que cada hoja repite de la de al lado (la franja azul) sirve para pegarlas. "
+            "Cambia cuánto en «Se repite para pegar».",
+            "Cada hoja lleva abajo su número, su fila y su columna. Si no quieres nada en los "
+            "bordes, quita «Marcas para cortar y el número de cada hoja».",
+            "Un plano A2 sale en cuatro hojas A4 un poco más pequeño, por los márgenes de la "
+            "impresora. Para medir sobre el papel, elige «El tamaño real del documento».",
+            "Se pone de pie o tumbado solo, como salga más grande o con menos hojas.",
+        ),
+        "cartel mural plano mapa grande a3 a2 a1 a0 varias hojas pegar trozos mosaico ampliar "
+        "tamaño real escala solape marcas de corte",
     ),
     "email": (
         (
@@ -474,6 +527,80 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         "traducción traductor idioma inglés francés alemán italiano portugués catalán "
         "euskera gallego english translate lengua extranjera",
     ),
+    "read_aloud": (
+        (
+            "Pulsa «En voz alta»: la voz empieza por lo que se ve arriba en la página y se marcan "
+            "la frase y la palabra que está leyendo.",
+            "Para oír solo un trozo, selecciónalo antes. Para empezar en un punto, pulsa ahí con "
+            "el botón derecho y elige «Leer en voz alta desde aquí».",
+            "Abajo aparecen los mandos: pausar y seguir, párrafo anterior o siguiente, la "
+            "velocidad y la voz.",
+            "Para terminar, cierra los mandos o pulsa otra vez «En voz alta».",
+        ),
+        (
+            "No lee cabeceras, pies ni números de página, y en las páginas con columnas lee una "
+            "columna y después la otra.",
+            "La página sigue a la voz. Si te vas a mirar otra parte, te deja allí: para volver, "
+            "pulsa el número de página que hay en los mandos.",
+            "Puedes subrayar o tomar notas mientras escuchas, y mirar otro documento sin que pare.",
+            "La velocidad se recuerda, y la voz también: una para cada idioma.",
+            "Las voces son las de tu ordenador: el texto no sale de él y no hace falta internet.",
+            "Una página escaneada no tiene texto: usa antes «Reconocer texto».",
+        ),
+        "voz audio escuchar oír altavoz narrador audiolibro velocidad repasar leer en alto "
+        "text to speech tts",
+    ),
+    "only_text": (
+        (
+            "En «Leer», abre la flecha de «Modo lectura» y elige «Ver solo el texto»: el documento "
+            "sale con la letra grande y en una sola columna.",
+            "Arriba tienes los mandos: letra más pequeña o más grande, «Letra de libro» y el "
+            "color del papel (blanco, sepia o noche).",
+            "Para volver, pulsa «Volver a las páginas»: sigues en el mismo sitio.",
+        ),
+        (
+            "Las columnas se leen una detrás de otra, y no salen las cabeceras, los pies ni los "
+            "números de página.",
+            "Puedes seleccionar, copiar, subrayar, buscar, traducir y leer en voz alta igual que "
+            "en la página: lo que subrayes aquí queda subrayado en el PDF.",
+            "Las imágenes no se ven, y en las tablas salen las palabras seguidas: para eso, vuelve "
+            "a las páginas.",
+            "Una página escaneada no tiene texto: usa antes «Reconocer texto».",
+            "Solo cambia lo que ves; el archivo no cambia. El tamaño y la letra se recuerdan.",
+        ),
+        "letra grande columna móvil libro electrónico vista cansada baja visión reflow lector "
+        "inmersivo",
+    ),
+    "auto_scroll": (
+        (
+            "En «Leer», abre la flecha de «Modo lectura» y elige «Desplazamiento automático»: el "
+            "documento empieza a bajar solo.",
+            "Abajo eliges la velocidad, más despacio o más deprisa, sin que se pare.",
+            "La barra espaciadora lo para y lo pone en marcha otra vez.",
+            "Para terminar, cierra los mandos o pulsa Escape.",
+        ),
+        (
+            "Puedes subir o bajar tú con la rueda del ratón: sigue desde donde lo dejes.",
+            "Funciona también viendo solo el texto y a pantalla completa.",
+            "La velocidad se recuerda. Al llegar al final, se para.",
+        ),
+        "bajar solo scroll velocidad teleprompter partitura manos libres",
+    ),
+    "word_count": (
+        (
+            "En «Leer», abre la flecha de «Modo lectura» y elige «Contar palabras».",
+            "Sale una tabla con las palabras, los caracteres, los párrafos y el tiempo de lectura "
+            "de lo seleccionado, de la página y de todo el documento.",
+            "Deja la ventana abierta y selecciona otro trozo, o cambia de página: se cuenta solo.",
+        ),
+        (
+            "También está al pulsar el botón derecho sobre la página.",
+            "Cuenta todo lo escrito, también cabeceras, pies y números de página.",
+            "El tiempo de lectura es aproximado: unas 230 palabras por minuto.",
+            "Las páginas escaneadas sin texto no se cuentan: usa antes «Reconocer texto».",
+        ),
+        "número palabras caracteres letras extensión límite trabajo tiempo de lectura",
+    ),
     "undo": (
         ("Pulsa «Deshacer» para quitar el último cambio; puedes ir hacia atrás sin límite.",),
         ("Cada documento tiene su propio deshacer.",),
@@ -494,11 +621,13 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "aunque no haya texto que seleccionar. Con Ctrl, también sobre una imagen dentro de "
             "un texto.",
             "También resalta lo que tú has escrito en la página, como si fuera del documento.",
-            "Para cambiar el color de algo ya resaltado, haz clic en él y elige otro en "
-            "la barra pequeña que sale.",
+            "Haz clic en algo ya resaltado y sale una barra pequeña: cambia el color o la "
+            "opacidad, bórralo o escribe un comentario.",
+            "Lo que tiene comentario lleva un globito al final: pasa el ratón para leerlo y haz "
+            "clic para cambiarlo. Sale también en «Anotaciones» y en el resumen.",
             "En la flecha también está «Guardar en favoritas».",
         ),
-        "fosforito rotulador marcar amarillo",
+        "fosforito rotulador marcar amarillo comentar comentario opinar apuntar al lado",
     ),
     "underline": (
         (
@@ -506,8 +635,24 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "Sin nada seleccionado, se queda en la mano hasta que pulses Esc.",
             "La flecha de al lado elige el color y la opacidad.",
         ),
-        ("Para cambiar el color de un subrayado, haz clic en él y elige otro.",),
+        (
+            "Haz clic en un subrayado para cambiarle el color, borrarlo o escribir un comentario "
+            "sobre él.",
+        ),
         "raya debajo",
+    ),
+    "squiggly": (
+        (
+            "Está en la flecha del botón «Subrayar».",
+            "Selecciona el texto y pulsa «Subrayado ondulado». Sin nada seleccionado, se queda "
+            "en la mano hasta que pulses Esc.",
+        ),
+        (
+            "Sale con el mismo color y la misma opacidad que «Subrayar».",
+            "También está en el botón derecho, sobre el texto seleccionado, y en la barra "
+            "pequeña que sale al escribir un cuadro de texto.",
+        ),
+        "corregir falta ortografía error ondas zigzag",
     ),
     "strikeout": (
         (
@@ -520,7 +665,7 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     "note": (
         (
             "Pulsa «Nota» y haz clic en la página donde quieres dejarla.",
-            "Escribe y pulsa Guardar (o Ctrl+Intro). Esc la descarta.",
+            "Escribe y pulsa Guardar (o Ctrl+Intro, Esc o un clic fuera). «Cancelar» la descarta.",
         ),
         (
             "Un clic en una nota la abre para leerla, cambiarla o borrarla. Al pasar el "
@@ -539,17 +684,36 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "la propia página.",
             "Encima sale una barra pequeña: letra más grande o más pequeña (A+, A−), "
             "negrita (N), cursiva (I), resaltar (ab), subrayar (S), tachar (T) y colores.",
-            "Ctrl+Intro, «Hecho» o un clic fuera lo dejan puesto. Esc lo deja todo como estaba.",
+            "Ctrl+Intro, Esc, «Hecho» o un clic fuera lo dejan puesto. Deshacer (Ctrl+Z) lo quita.",
         ),
         (
             "Al escribir -> sale →, y => sale ⇒. El botón «→ ✓» tiene muchos más símbolos.",
             "Arrastrando el borde derecho del marco cambias el ancho.",
-            "Para cambiar un texto ya puesto, haz doble clic en él.",
+            "Para cambiar un texto ya puesto, haz doble clic en él. Con un clic lo eliges: "
+            "«Aspecto» le cambia el tipo de letra y el tamaño sin abrirlo.",
             "Con el rotulador, el subrayado o el tachado en la mano marcas palabras de tu "
             "texto; el buscador también lo encuentra.",
             "La flecha del botón elige el tipo de letra, el tamaño y el color.",
         ),
         "escribir encima símbolos flecha negrita cursiva letra resaltar subrayar mis apuntes",
+    ),
+    "callout": (
+        (
+            "Está en la flecha del botón «Texto». También en el botón derecho, sobre la página.",
+            "Pulsa en lo que quieres señalar y arrastra hasta donde irá el texto. Con un clic, "
+            "el texto se coloca solo al lado.",
+            "Escribe y pulsa «Hecho», o haz clic fuera.",
+        ),
+        (
+            "Haz clic en él para elegirlo: arrastra el texto y la flecha sigue señalando el "
+            "mismo sitio; arrastra la punta para que señale otra cosa.",
+            "Para cambiar lo que dice, haz doble clic en el texto.",
+            "La flecha y el recuadro salen con el color y el grosor de «Formas». Con el globo "
+            "elegido, la barra pequeña les cambia el color.",
+            "A un cuadro de texto ya puesto también se le puede poner una flecha, o quitársela, "
+            "con el botón derecho.",
+        ),
+        "llamada bocadillo señalar indicar apuntar flecha comentario recuadro globo",
     ),
     "draw": (
         (
@@ -559,22 +723,57 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         (
             "Con un lápiz que nota la presión, el trazo es más grueso donde aprietas.",
             "La goma del lápiz, o su botón, borran sin cambiar de herramienta.",
+            "Haz clic en un trazo ya dibujado para cambiarle el color, el grosor («Aspecto») o "
+            "escribir un comentario.",
         ),
         "mano alzada lápiz boli bolígrafo pintar",
     ),
     "shapes": (
         (
             "En la flecha del botón elige la forma: flecha, línea, recuadro, óvalo, "
-            "triángulo, rombo, llave…",
+            "triángulo, rombo, llave, línea de varios tramos, polígono, nube…",
             "Arrastra en la página para dibujarla.",
+            "La línea de varios tramos y el polígono se dibujan con un clic en cada esquina y "
+            "doble clic en la última. La nube, igual o arrastrando para rodear una zona.",
         ),
         (
             "Con Mayús, las líneas salen rectas, los recuadros cuadrados y los óvalos redondos.",
             "En el menú están «Relleno claro» y «Línea discontinua».",
+            "Haz clic en una forma ya puesta y pulsa «Aspecto» para cambiarle el grosor, el "
+            "relleno o la línea. «Hacer así los siguientes» deja la herramienta igual que ella.",
             "La forma recién hecha queda elegida: puedes ajustarla con sus tiradores "
             "sin soltar la herramienta.",
+            "En las formas de varias esquinas, arrastra una esquina para moverla, o el punto "
+            "redondo del medio de un lado para sacar otra. El botón derecho añade y quita puntos.",
+            "Mientras la dibujas, «Deshacer» quita la última esquina, y puedes moverte por la "
+            "página y acercarte entre un clic y otro.",
         ),
-        "esquema flecha recuadro círculo llave",
+        "nube polígono varios tramos quebrada plano revisión esquema flecha recuadro círculo llave",
+    ),
+    "measure": (
+        (
+            "Está en la flecha del botón «Formas» y en «Más». Se abre un panel con «Distancia», "
+            "«Perímetro» y «Superficie»: elige una.",
+            "Haz clic en cada esquina del plano. La distancia acaba en el segundo clic; las "
+            "otras, con doble clic en la última esquina.",
+            "La primera vez te pide la escala: escríbela como la pone el plano (1:50) o pulsa "
+            "«Medir algo que sé cuánto mide…», mide una pared o una cota y di lo que mide.",
+            "Cada medida queda en la página con su número, y en el panel con lo que suman todas.",
+        ),
+        (
+            "El puntero se pega solo a las esquinas y a las líneas del plano. Con Ctrl va libre, "
+            "y se apaga del todo en «Ajustarse a las líneas del plano». Con Mayús sale recto.",
+            "Si el plano se imprimió o se escaneó a otro tamaño, la escala que pone ya no vale: "
+            "mide algo conocido.",
+            "Haz clic en el número de una medida para elegirla: arrastra sus esquinas y se vuelve "
+            "a medir sola. Con doble clic le pones nombre, como «Salón».",
+            "Al cambiar la escala con «Escala…», las medidas ya puestas cambian con ella, y se "
+            "puede poner la misma en todas las páginas.",
+            "En el panel, elige varias para ver lo que suman esas. «Copiar la lista» la deja "
+            "preparada para pegarla en Excel.",
+            "Las medidas y la escala se guardan en el PDF como las de otros programas de planos.",
+        ),
+        "escala metros cuadrados plano obra reforma habitación pared cota terreno arquitecto área",
     ),
     "eraser": (
         ("Pulsa «Borrador» y toca lo que quieras quitar, o pasa por encima de varias cosas.",),
@@ -668,13 +867,14 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     ),
     "beside": (
         (
-            "Pulsa «Ver al lado»: con dos documentos abiertos, el otro se pone a la "
+            "Pulsa «Ver dos documentos»: con dos documentos abiertos, el otro se pone a la "
             "derecha; con más, te pregunta cuál.",
             "La raya del medio se puede mover.",
-            "Mientras lo ves, el mismo sitio dice «Dejar de ver al lado».",
+            "Mientras lo ves, el mismo sitio dice «Dejar de ver dos documentos».",
         ),
         (
-            "También con el botón derecho sobre una pestaña → «Ver al lado».",
+            "También está en Menú → Ver, en Anotar → «Más» y con el botón derecho sobre una "
+            "pestaña («Ver al lado»).",
             "La X de la barra del de la derecha deja de verlo al lado sin cerrarlo.",
         ),
         "dos documentos a la vez tema y ley comparar",
@@ -683,7 +883,7 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         (
             "Pulsa «Poner imagen» y elige la foto o el dibujo (o varios).",
             "La imagen sale en la página que ves: arrástrala a su sitio y tira de una esquina "
-            "para cambiar el tamaño.",
+            "para cambiar el tamaño. «Girar» le da un cuarto de vuelta.",
             "Guarda el documento.",
         ),
         (
@@ -696,7 +896,7 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "Se ve igual en Adobe y en los navegadores. «Preparar para enviar» puede dejarla "
             "fija, para que nadie la mueva.",
         ),
-        "meter colocar pantallazo fotografía escudo plano mapa portapapeles",
+        "meter colocar girar rotar pantallazo fotografía escudo plano mapa portapapeles",
     ),
     "link": (
         (
@@ -792,8 +992,61 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         (
             "Con «Mis datos» rellenas tu nombre, DNI, dirección… de una vez.",
             "En facturas y formularios con sumas, los totales se calculan solos.",
+            "En una lista donde se pueden elegir varias opciones, cada clic pone o quita una.",
+            "La flecha del botón vacía el formulario, guarda aparte sus datos o trae los de "
+            "un archivo. También sale con el botón derecho sobre un campo.",
         ),
         "formulario campos casillas instancia solicitud",
+    ),
+    "clear_form": (
+        (
+            "En «Rellenar y firmar», en la flecha de «Rellenar campos», elige «Vaciar el "
+            "formulario» (también está en Editar → Formulario y con el botón derecho sobre "
+            "un campo).",
+            "Todos los campos quedan en blanco de una vez. Si te equivocas, Deshacer los recupera.",
+        ),
+        (
+            "Un campo que el propio formulario trae ya puesto, como el país, vuelve a ese valor.",
+            "No se tocan los campos que el formulario no deja cambiar ni lo escrito encima con "
+            "«Escribir».",
+            "Para no perder los datos, usa antes «Guardar los datos».",
+        ),
+        "vaciar limpiar borrar formulario campos blanco empezar otra vez",
+    ),
+    "export_form": (
+        (
+            "En la flecha de «Rellenar campos», elige «Guardar los datos».",
+            "Elige el tipo de archivo y dónde guardarlo. El documento no cambia.",
+        ),
+        (
+            "«Libro de Excel» es lo más cómodo: una fila con los nombres de los campos y otra "
+            "con lo que hay en cada uno. Los ceros de delante de un código postal no se "
+            "pierden, como pasa al abrir un CSV en Excel.",
+            "FDF y XFDF son los archivos de Acrobat para esto: elígelos si te los pide otro "
+            "programa o una oficina.",
+            "La misma tabla, con una fila más por cada persona, sirve para «Rellenar en serie».",
+            "Los campos de contraseña no se guardan nunca en el archivo.",
+        ),
+        "sacar exportar datos formulario excel csv fdf xfdf tabla copiar",
+    ),
+    "import_form": (
+        (
+            "Abre el formulario. En la flecha de «Rellenar campos», elige «Traer datos».",
+            "Elige el archivo: una tabla de Excel o CSV, un FDF o XFDF, u otro PDF con el "
+            "mismo formulario relleno.",
+            "Los campos que se llaman igual se rellenan de una vez; Deshacer lo quita. Si algún "
+            "dato no se puede poner, te dice cuál y por qué.",
+        ),
+        (
+            "Sirve para pasar tus datos de un impreso a su versión nueva, o para volver a "
+            "empezar desde una copia.",
+            "En una tabla, los nombres van en la primera fila (o en la primera columna) y no "
+            "importan las mayúsculas ni las tildes. Una celda vacía no borra lo que haya.",
+            "Si la tabla tiene varias filas, te pregunta cuál. Para un PDF por cada fila está "
+            "«Rellenar en serie».",
+            "Un archivo FDF o XFDF también se puede arrastrar sobre el formulario abierto.",
+        ),
+        "meter importar cargar datos formulario excel csv fdf xfdf rellenar otro pdf",
     ),
     "create_form": (
         (
@@ -821,6 +1074,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "pasa de un campo a otro.",
             "En un escaneado, reconocer antes el texto («Reconocer texto») hace que cada "
             "campo tome el nombre que pone al lado.",
+            "Para un DNI, un código postal o una cuenta, marca «Una casilla para cada letra» "
+            "en los datos del campo y di cuántas son.",
             "Una fecha se escribe y se ve como elijas (31/03/2026…), y la firma deja un "
             "hueco donde firmar con certificado.",
             "En Ajustes → Formularios eliges si busca los huecos solo, si los campos llevan "
@@ -875,14 +1130,17 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     ),
     "stamps": (
         (
-            "Pulsa «Sellos» y elige uno: ✓, ✗, ●, la fecha de hoy, «Recibido» o uno tuyo.",
+            "Pulsa «Sellos» y elige uno: ✓, ✗, ●, la fecha de hoy, «Recibido», PAGADO, COPIA… "
+            "o uno tuyo. Lo ves debajo del ratón antes de ponerlo.",
             "Haz clic donde va. Sigue en la mano para poner más, hasta que pulses Esc.",
         ),
         (
-            "«Nuevo sello…» guarda un sello con tus palabras. «Tamaño» elige lo grande que sale.",
+            "«Nuevo sello…» guarda un sello con tus palabras, en rojo, azul, verde o negro, y "
+            "con la fecha debajo si quieres. «Tamaño» elige lo grande que sale.",
+            "Pulsa «Sellos» otra vez para cambiar de sello sin soltar el que llevas.",
             "«Nuevo sello con imagen…» guarda el sello de tinta o el logotipo de tu empresa.",
         ),
-        "marca casilla visto bueno cruz fecha",
+        "marca casilla visto bueno cruz fecha pagado copia aprobado borrador urgente anulado",
     ),
     "company_stamp": (
         (
@@ -925,7 +1183,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "Se mueve y se cambia de tamaño como cualquier dibujo.",
         ),
         (
-            "Debajo se pone la fecha de hoy (se puede quitar en el menú de Firmar).",
+            "Debajo se pone la fecha de hoy, que se mueve con la firma (se puede quitar en el "
+            "menú de Firmar).",
             "Al guardar, propone el nombre con «-firmado» para no pisar el original.",
             "Para una firma con validez legal, usa «Firmar con certificado».",
         ),
@@ -953,8 +1212,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     ),
     "sign_certificate": (
         (
-            "Pulsa «Firmar con certificado» y haz clic donde quieres el recuadro de la "
-            "firma (si el documento trae un hueco de firma, haz clic dentro).",
+            "Si el documento trae un hueco que dice «Firmar aquí», haz clic en él. Si no, "
+            "pulsa «Firmar con certificado» y haz clic donde quieres el recuadro de la firma.",
             "Elige tu certificado (FNMT, DNIe…) o «Usar un archivo .p12 o .pfx…».",
             QT_TRANSLATE_NOOP("Help", "Pon el PIN o la contraseña cuando el Mac te lo pida.")
             if sys.platform == "darwin"
@@ -1002,6 +1261,27 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         ),
         "firma digital electrónica fnmt dnie certificado validez legal pades autofirma",
     ),
+    "sign_close": (
+        (
+            "Pulsa la flecha de «Firmar con certificado» y elige «Firmar y cerrar» (también "
+            "en el menú Archivo).",
+            "Haz clic donde quieres la firma y elige tu certificado, como siempre. La casilla "
+            "«Cerrar el documento a cambios con esta firma» ya sale marcada.",
+        ),
+        (
+            "Con cualquier firma se nota si alguien cambia el documento. Al cerrarlo, además, "
+            "queda dicho que no se permite ningún cambio: Papiro y los demás programas que "
+            "comprueban firmas darán la tuya por no válida si alguien lo rellena, lo anota o "
+            "lo firma después.",
+            "Ciérralo solo si no tiene que firmarlo nadie más.",
+            "Si lo firman varias personas, lo cierra la última: las firmas de antes siguen "
+            "valiendo.",
+            "Cerrar no es poner una contraseña: el documento se sigue abriendo, imprimiendo y "
+            "copiando igual.",
+            "El original sin cerrar no se toca si guardas el firmado como copia.",
+        ),
+        "cerrar bloquear certificar lacre definitivo última firma sin cambios docmdp",
+    ),
     "sign_many": (
         (
             "Pulsa «Firmar varios documentos» y añade los documentos.",
@@ -1009,6 +1289,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         ),
         (
             "Cada uno se guarda como «nombre-firmado.pdf»; los originales no se tocan.",
+            "Con «Cerrar los documentos a cambios con esta firma», ya no se permite cambiarlos "
+            "ni que los firme nadie más.",
             QT_TRANSLATE_NOOP(
                 "Help", "El Mac pide permiso la primera vez; con «Permitir siempre», ya no."
             )
@@ -1033,24 +1315,31 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         (
             "Se comprueba sin internet. Para la comprobación oficial, usa VALIDe.",
             "Al abrir un PDF firmado, la barra de abajo lo dice.",
+            "Si una firma cierra el documento, también se dice.",
         ),
         "validar verificar firma válida",
     ),
     # ---- Organizar ----
     "pages": (
         (
-            "Pulsa «Ordenar páginas»: se abren las miniaturas.",
-            "Arrastra una página (o varias, con Ctrl o Mayús) a otro sitio.",
+            "Pulsa «Ordenar páginas»: se abren las miniaturas, en varias columnas.",
+            "Arrastra una página (o varias, con Ctrl o Mayús) a otro sitio: una raya dice "
+            "dónde van a quedar.",
             "Con el botón derecho: girar, mover al principio o al final, eliminar, "
             "extraer, insertar.",
         ),
-        ("Alt + las flechas mueven las páginas elegidas desde el teclado.",),
+        (
+            "Alt + las flechas mueven las páginas elegidas desde el teclado.",
+            "Suelta un PDF, una foto o un Word entre dos miniaturas y sus páginas se insertan ahí.",
+        ),
         "reordenar mover orden",
     ),
     "rotate": (
         (
             "Pulsa «Rotar»: gira las páginas elegidas en las miniaturas, o la que lees.",
             "La flecha ofrece otras direcciones y «todas las páginas».",
+            "«Girar otras páginas» gira un tramo, o solo las pares o las impares: va bien para "
+            "un montón escaneado por las dos caras.",
         ),
         ("Este giro sí cambia el archivo al guardar (al contrario que «Girar vista»).",),
         "girar dar la vuelta",
@@ -1059,10 +1348,12 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         (
             "Pulsa «Recortar páginas».",
             "Elige «Los márgenes blancos» para que quede solo lo impreso, con 6 mm de "
-            "papel alrededor (cámbialo en «Dejar alrededor»; 0 lo deja pegado al texto), "
-            "o pon cuántos milímetros quitar de cada lado (para el borde negro de un "
-            "escaneo). La próxima vez recuerda lo que elegiste.",
-            "Elige las páginas: la que lees, todas o unas concretas.",
+            "papel alrededor (cámbialo en «Dejar alrededor»; 0 lo deja pegado al texto).",
+            "O marca en la página de la derecha la parte que queda: arrastra para dibujarla, y "
+            "luego sus lados o la parte entera. También puedes escribir los milímetros. Con las "
+            "flechas ves cómo queda en las demás páginas.",
+            "Elige las páginas: la que lees, todas o unas concretas; y, en un libro escaneado, "
+            "solo las pares o las impares.",
         ),
         (
             "Las páginas se ven más grandes en pantalla y en la tableta, y se imprimen "
@@ -1090,8 +1381,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     "split_pages": (
         (
             "Pulsa «Partir páginas dobles» (en Organizar, en la flecha de «Ordenar páginas»).",
-            "Elige si se parten todas las hojas que son más anchas que altas o solo la que "
-            "estás viendo.",
+            "Elige si se parten todas las hojas que son más anchas que altas, solo la que "
+            "estás viendo o las que escribas.",
             "Pulsa «Partir»: de cada hoja salen dos páginas, en orden.",
         ),
         (
@@ -1167,8 +1458,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     ),
     "resize_pages": (
         (
-            "Elige el papel (A4, A3, A5, Carta o Legal) y si cambian todas las páginas o "
-            "solo la que lees, y pulsa «Cambiar».",
+            "Elige el papel (A4, A3, A5, Carta, Legal u «Otro tamaño…», en centímetros) y qué "
+            "páginas cambian, y pulsa «Cambiar».",
         ),
         (
             "Cada página se hace más grande o más pequeña sin deformarse y se centra en "
@@ -1181,17 +1472,24 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         "a4 papel escalar",
     ),
     "delete_pages": (
-        ("Elige las páginas en las miniaturas (o la que lees) y pulsa «Eliminar páginas».",),
-        ("Siempre pregunta antes. Deshacer las recupera.",),
+        (
+            "Pulsa «Eliminar páginas» y elige cuáles: las elegidas en las miniaturas, la que "
+            "lees o las que escribas («3, 8-10»).",
+        ),
+        ("El archivo no cambia hasta que guardes. Deshacer las recupera.",),
         "borrar quitar páginas",
     ),
     "insert_pages": (
         (
-            "Pulsa «Insertar páginas» y elige PDF o imágenes (varios a la vez).",
+            "Pulsa «Insertar páginas» y elige PDF, fotos, Word… (varios a la vez).",
             "Elige dónde van: después de la página que lees, al principio, al final o "
             "tras la página que digas.",
+            "De un PDF puedes insertar solo algunas páginas: «Solo estas».",
         ),
-        ("Cada imagen es una hoja A4 con la foto entera.",),
+        (
+            "Cada imagen es una hoja A4 con la foto entera.",
+            "También puedes arrastrar los archivos hasta las miniaturas.",
+        ),
         "añadir meter páginas imagen foto",
     ),
     "merge": (
@@ -1203,7 +1501,13 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "Se crea un PDF nuevo, que se abre. Los originales no se tocan.",
         ),
         (
-            "Cada documento queda como un apartado del índice.",
+            "«Por nombre» ordena la lista: «Tema 2» va antes que «Tema 10».",
+            "Para que de un documento entren solo algunas páginas, elígelo en la lista y "
+            "escribe cuáles en «Páginas del elegido».",
+            "Cada documento queda como un apartado del índice, y los enlaces siguen funcionando.",
+            "Si alguno tenía contraseña, el nuevo se abre sin ella: te lo dice y puedes ponérsela.",
+            "Las páginas conservan su numeración (i, ii, iii…), y el nuevo, lo que el autor de "
+            "alguno no deje hacer (imprimir, copiar o cambiar).",
             "Para enderezar fotos de papeles, usa antes «De foto a PDF».",
         ),
         "juntar combinar varios en uno fotos imágenes word",
@@ -1224,17 +1528,32 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     "split": (
         (
             "Pulsa «Dividir» y elige cómo: cada cierto número de páginas, por páginas "
-            "(«1-3, 4-10, 11-») o por los apartados del índice.",
+            "(«1-3, 4-10, 11-»), por tamaño o por los apartados del índice.",
+            "Por tamaño: escribe los megas que admite el correo o la web. En cada parte van "
+            "todas las páginas que caben, sin pasarse.",
         ),
-        ("Se crean archivos nuevos; nunca pisa uno que ya exista.",),
-        "separar partir trocear",
+        (
+            "Se crean archivos nuevos; nunca pisa uno que ya exista.",
+            "Si el documento tiene contraseña, las partes la llevan también; quita la casilla "
+            "si no la quieres.",
+            "Las partes conservan la numeración de las páginas (i, ii, iii…) y lo que el autor "
+            "no deje hacer (imprimir, copiar o cambiar).",
+            "Si una sola página ya pasa del tamaño, va aparte y te lo dice. Prueba antes con "
+            "«Comprimir».",
+        ),
+        "separar partir trocear tamaño megas MB grande pesa correo adjunto límite",
     ),
     "extract_pages": (
         (
-            "Elige las páginas en las miniaturas y, con el botón derecho, «Extraer páginas».",
-            "Se crea un documento nuevo con ellas, que se abre.",
+            "Pulsa «Extraer páginas» y elige cuáles: las elegidas en las miniaturas, la que "
+            "lees, todas o las que escribas, en el orden que quieras («5, 1-3»).",
+            "Se crea un documento nuevo con ellas, que se abre; o uno por página, si marcas "
+            "«Cada página en su propio documento».",
         ),
-        (),
+        (
+            "Con «Quitarlas después de este documento» pasan de uno a otro. Deshacer las recupera.",
+            "También con el botón derecho sobre las miniaturas → «Extraer a un documento nuevo…».",
+        ),
         "sacar copiar páginas",
     ),
     "photo_to_pdf": (
@@ -1259,7 +1578,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     "export": (
         (
             "Pulsa «Exportar» y elige: las páginas como imagen (PNG o JPG), el texto "
-            "en un archivo .txt, un documento de Word para editarlo o sus tablas en Excel.",
+            "en un archivo .txt, un documento de Word o una presentación de PowerPoint para "
+            "editarlos, o sus tablas en Excel.",
             "Elige qué páginas: la que lees, las elegidas, todas o las que escribas.",
         ),
         ("Las imágenes pueden salir con o sin tus anotaciones.",),
@@ -1277,6 +1597,9 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "los títulos como títulos de Word (se ven en el panel de navegación), las "
             "tablas como tablas, las dos columnas como columnas, las imágenes, los "
             "enlaces y el encabezado y el pie con el número de página.",
+            "Las viñetas y los números salen como listas de Word: al añadir una línea se "
+            "numera sola. Un aviso en un recuadro de color o la columna de color de un "
+            "currículum salen como una tabla sin líneas, con su texto para editar.",
             "Sin marcar «Cada página del PDF empieza una página de Word», el texto sigue "
             "de una página a otra y Word lo reparte al editarlo. Márcalo si quieres las "
             "mismas páginas que en el PDF.",
@@ -1285,6 +1608,26 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "El PDF no cambia, y nada sale del ordenador.",
         ),
         "word docx convertir editar editable office documento cambiar texto libreoffice",
+    ),
+    "to_powerpoint": (
+        (
+            "Abre el PDF y elige «Pasar a PowerPoint» (en Organizar, en «Convertir»).",
+            "Elige qué páginas y pulsa «Exportar». La presentación se abre en PowerPoint (o en el "
+            "programa que abra los .pptx) para editarla.",
+        ),
+        (
+            "Cada página es una diapositiva de su mismo tamaño. Los textos salen en cuadros que "
+            "se pueden escribir, con su letra, colores, listas y enlaces; las imágenes, las "
+            "tablas, las líneas y los recuadros salen sueltos, para moverlos o cambiarlos.",
+            "Una página con muchísimos dibujos o con colores degradados lleva todo eso junto en "
+            "una imagen de fondo, con los textos encima.",
+            "Tus subrayados, textos y dibujos pueden ir o no.",
+            "Si te falta en el ordenador la letra del PDF, PowerPoint pone otra parecida y "
+            "alguna línea puede cambiar un poco de largo.",
+            "Las páginas escaneadas van como imagen: reconoce antes el texto para poder editarlas.",
+            "El PDF no cambia, y nada sale del ordenador.",
+        ),
+        "powerpoint ppt pptx presentación diapositivas convertir editar office impress",
     ),
     "to_excel": (
         (
@@ -1326,7 +1669,10 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
         (
             "Elige «Varios archivos a la vez» (en Archivo, o en Organizar, en «Convertir»).",
             "Di qué hacer: comprimir, reconocer el texto de los escaneados, o pasar a PDF, Word, "
-            "Excel, texto o imágenes.",
+            "PowerPoint, Excel, texto o imágenes.",
+            "También puedes numerar las páginas de todos o ponerles una marca de agua: con "
+            "«Elegir…» dices qué poner. O quitar las hojas en blanco y los datos ocultos, fijar "
+            "lo rellenado, hacer un PDF/A o poner una contraseña.",
             "Pulsa «Añadir una carpeta…» o «Añadir archivos…», o arrástralos a la lista.",
             "Elige si las copias van junto a cada original o todas en una carpeta, y pulsa "
             "«Empezar».",
@@ -1338,30 +1684,89 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "Con «Con sus subcarpetas» entra también lo que hay dentro de las carpetas, y las "
             "copias se guardan en las mismas subcarpetas.",
             "Un documento con contraseña se puede hacer si lo tienes abierto en el programa.",
+            "Para numerar un expediente, pon los documentos en orden: el segundo sigue donde "
+            "acaba el primero. Al terminar te dice qué páginas tiene cada uno.",
             "«Parar» deja lo que ya está hecho.",
+            "¿Varias de estas cosas con los mismos archivos? Elige «Varias tareas seguidas».",
         ),
         "lote masivo muchos carpeta entera todos comprimir convertir reconocer ocr word excel "
-        "imagenes texto",
+        "powerpoint imagenes texto numerar expediente marca de agua",
+    ),
+    "task_list": (
+        (
+            "Elige «Varias tareas seguidas» (en Archivo, o en Organizar, en «Convertir»).",
+            "Escoge una lista ya hecha, o ponle tú los pasos con «Añadir un paso». Cada uno se "
+            "coloca donde mejor queda; con «Antes» y «Después», o arrastrándolo, lo cambias.",
+            "Debajo de los pasos di cómo se hace cada uno: cuánto comprimir, qué números poner…",
+            "Añade los archivos o una carpeta entera, elige dónde se guardan las copias y pulsa "
+            "«Empezar».",
+            "¿Lo vas a repetir? «Guardar la lista…» la guarda con el nombre que quieras y otro "
+            "día la eliges arriba.",
+        ),
+        (
+            "Los originales no se tocan nunca. De cada uno sale una copia con todo hecho, no una "
+            "por cada paso.",
+            "Pasar a Word, Excel, imágenes… saca otro archivo tal como está el documento en ese "
+            "momento. Si no quieres además el PDF, quita «Guardar también el PDF».",
+            "Si un paso no se puede hacer con un documento, no se guarda nada de ese a medias; al "
+            "final se dice cuál fue y los demás siguen.",
+            "La contraseña no se guarda con la lista: se escribe cada vez.",
+            "Si en la carpeta hay también Word o fotos, añade el paso «Pasar a PDF lo que no lo "
+            "sea».",
+        ),
+        "lista pasos macro acción automatizar repetir lote carpeta reconocer numerar comprimir "
+        "contraseña pdf/a word hojas en blanco datos ocultos",
     ),
     "edit_images": (
         (
-            "Elige «Editar imágenes»: cada imagen del documento sale con un marco.",
+            "En Organizar, abre el menú de «Editar texto» y elige «Editar imágenes»: cada imagen "
+            "del documento sale con un marco.",
             "Haz clic en una para elegirla. Arrástrala para moverla, o tira de una esquina "
-            "para hacerla más grande o más pequeña (con Mayús, sin guardar la proporción). "
-            "No se sale de la página: se para en el borde.",
-            "Para quitarla, pulsa Supr. Para poner otra en su lugar, clic derecho y "
-            "«Sustituir la imagen…»: la nueva se pone derecha y del mismo tamaño, sin "
-            "deformarse.",
+            "para hacerla más grande o más pequeña.",
+            "La barra que sale encima la sustituye por otra, la gira, le da la vuelta, la recorta, "
+            "la pone delante o detrás de lo demás, la copia, la guarda en un archivo o la borra.",
+            "Para recortarla, pulsa «Recortar», arrastra los puntos del marco hasta dejar dentro "
+            "lo que quieres que se vea y pulsa Intro (Esc: dejarla como estaba).",
         ),
         (
-            "Las flechas la mueven poco a poco (con Mayús, más). Esc o el botón otra vez "
-            "dejan la herramienta.",
+            "Una imagen recortada no pierde lo que se tapa: pulsa «Recortar» otra vez y estira "
+            "el marco. Si no debe verlo nadie, cúbrelo con «Tapar datos» antes de recortar.",
+            "Al tirar de una esquina no se deforma; con Mayús, sí. Al arrastrarla con Mayús va "
+            "recta. No se sale de la página: se para en el borde.",
+            "Las flechas la mueven poco a poco (con Mayús, más) y Supr la quita. Esc o el botón "
+            "otra vez dejan la herramienta. El botón derecho ofrece lo mismo que la barra.",
+            "La imagen nueva se pone derecha y del mismo tamaño, sin deformarse.",
             "Lo que estaba encima de la imagen sigue encima, y el texto no se toca.",
             "Algunas imágenes forman parte de un dibujo y no se pueden elegir.",
             "Deshacer lo deja como estaba. Si el documento está firmado con certificado, al "
             "guardar la firma deja de valer.",
         ),
-        "foto logo mover quitar sustituir",
+        "foto logo mover quitar sustituir girar voltear recortar delante detrás copiar guardar",
+    ),
+    "edit_shapes": (
+        (
+            "En Organizar, abre el menú de «Editar texto» y elige «Editar líneas y recuadros».",
+            "Haz clic en una línea, un recuadro o un fondo de color del documento.",
+            "Arrástralo para moverlo, tira de sus puntos para alargarlo, o usa la barra: color "
+            "de la línea, grosor, color de dentro y «Borrar» (o Supr).",
+        ),
+        (
+            "Doble clic elige todo lo que está unido: una tabla entera, por ejemplo. «Todo lo "
+            "unido» de la barra hace lo mismo.",
+            "Muchas líneas están hechas a trozos. El primer clic elige la línea entera; otro "
+            "clic en ella, solo ese trozo.",
+            "Para elegir varias cosas, usa Mayús o Ctrl y haz clic en cada una, o arrastra un "
+            "recuadro alrededor desde un sitio vacío.",
+            "Con Mayús, al arrastrar va recto, y al tirar de una esquina no se deforma. Las "
+            "flechas mueven poco a poco (con Mayús, más).",
+            "Una línea alargada no engorda, y lo que estaba encima sigue encima. El texto no se "
+            "mueve: para eso está «Editar texto».",
+            "Las formas que añades tú en Anotar no son de aquí: se cambian con un clic en ellas. "
+            "Las líneas de una página escaneada son parte de la foto.",
+            "Deshacer lo deja como estaba. Si el documento está firmado con certificado, al "
+            "guardar la firma deja de valer.",
+        ),
+        "raya borde marco tabla cuadrícula fondo color grosor caja vector dibujo",
     ),
     "replace": (
         (
@@ -1375,8 +1780,9 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "acomodan. La letra es la del documento.",
             "Respeta las mayúsculas: «JUAN» pasa a «LUIS» y «Juan», a «Luis». Con "
             "«Coincidencia exacta» solo cambia lo que está escrito igual.",
-            "Lo que no se puede cambiar (un escaneado, una casilla sin sitio) se queda como "
-            "estaba, y te dice en qué página está.",
+            "En un escaneado con el texto reconocido, cambia las palabras en la propia foto.",
+            "Lo que no se puede cambiar (una foto que se lee mal, una casilla sin sitio) se queda "
+            "como estaba, y te dice en qué página está.",
             "Déjalo vacío para quitar el texto. Deshacer (Ctrl+Z) lo devuelve todo de una vez.",
             "Para tapar un dato y que nadie pueda leerlo, usa «Tapar datos».",
         ),
@@ -1395,15 +1801,23 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "debajo baja o sube para dejar el hueco justo. Si prefieres que no se mueva, "
             "quita la marca de «Mover lo de debajo».",
             "La primera fila de la barra cambia el tipo de letra, el tamaño, la negrita, la "
-            "cursiva, el subrayado y el color: de lo que tengas seleccionado o, si no hay nada, "
-            "de todo el párrafo.",
+            "cursiva, el subrayado, el tachado, la separación entre letras y el color: de lo que "
+            "tengas seleccionado o, si no hay nada, de todo el párrafo.",
+            "Para escribir m² o H₂O, selecciona el 2 y pulsa «x²» (arriba) o «x₂» (abajo). Otra "
+            "vez el mismo botón lo devuelve a su sitio.",
             "La segunda fila es para el párrafo entero: alinearlo a la izquierda, al centro o a "
-            "la derecha, justificarlo y separar o juntar sus líneas.",
+            "la derecha, justificarlo, separar o juntar sus líneas, hacer una lista y moverlo "
+            "hacia dentro o hacia fuera (sangría).",
+            "Listas: el botón de puntos o el de números pone uno delante de cada línea que "
+            "separes con Intro. En una lista que ya está, Intro añade otro punto y los números "
+            "de debajo se corrigen solos, también al quitar uno.",
             "Para mover un párrafo, arrástralo. Para quitarlo, haz clic en él y pulsa "
             "«Borrar». Con el punto de la derecha lo haces más ancho o más estrecho.",
             "También funciona en las tablas (la fila crece si hace falta), en las listas y "
             "en los textos con fondo de color.",
             "Si tienes unas palabras seleccionadas, se abre su párrafo con ellas elegidas.",
+            "Para escribir algo nuevo, doble clic donde no haya nada: también en una casilla "
+            "vacía. Sale con la letra del texto de al lado.",
             QT_TRANSLATE_NOOP(
                 "Help",
                 "Si la letra del documento no tiene alguno de los caracteres, se usa la misma "
@@ -1423,28 +1837,62 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             ),
             "Cada página se edita por separado: si el texto ya no cabe en ella, te lo dice y "
             "no cambia nada. Para rehacer un documento entero, mejor «Pasar a Word».",
-            "Las páginas escaneadas son una foto: su texto no se puede editar aquí. Reconócelo "
-            "y usa «Pasar a Word».",
+            "En las páginas giradas funciona igual. El texto que sube o baja por un lado de la "
+            "página se escribe en un recuadro aparte; el inclinado, como una marca de agua en "
+            "diagonal, no se puede editar.",
+            "En una página escaneada (una foto), haz clic en el texto: tarda unos segundos en "
+            "leerlo y se cambia igual. Lo nuevo se escribe en la propia foto, con una letra y un "
+            "tono como los suyos.",
+            "En una foto, lo que no toques se queda tal cual, aunque se haya leído mal alguna "
+            "palabra. Lo escrito a mano no se puede cambiar, y si la página está tumbada o del "
+            "revés, gírala primero.",
             "Deshacer lo devuelve como estaba. Si el documento está firmado con "
             "certificado, al guardar la firma deja de valer.",
         ),
         "editar pdf cambiar palabra párrafo errata error fecha nombre modificar sustituir "
         "reemplazar borrar quitar eliminar mover word negrita cursiva tamaño color letra "
-        "fuente tipografía alinear centrar justificar interlineado subrayado",
+        "fuente tipografía alinear centrar justificar interlineado subrayado escaneado foto",
     ),
     "redact": (
         (
             "Pulsa «Tapar datos» y arrastra un recuadro sobre lo que quieres borrar.",
-            "La flecha ofrece tapar el texto seleccionado o «Buscar y tapar en todo el "
-            "documento…» (un DNI, una cuenta).",
+            "La flecha ofrece tapar el texto seleccionado o «Buscar y tapar datos», que "
+            "encuentra solo los DNI, teléfonos, cuentas y demás.",
             "Guarda para que quede borrado en el archivo.",
         ),
         (
             "Se borra de verdad: debajo de la caja negra no queda nada que copiar.",
+            "La caja se ajusta a las líneas: una letra tapada a medias se tapa entera, y una "
+            "línea que la caja solo roza se queda como estaba.",
             "Mientras el documento está abierto, Deshacer lo recupera. Te propone "
             "«Guardar como» para conservar el original.",
         ),
         "tachar ocultar censurar dni cuenta privado",
+    ),
+    "find_data": (
+        (
+            "En «Organizar», en la flecha de «Tapar datos», elige «Buscar y tapar datos» "
+            "(también está en el menú Editar).",
+            "A la derecha salen los DNI y NIE, teléfonos, correos, cuentas, tarjetas, "
+            "números de la Seguridad Social y NIF de empresas del documento. Haz clic en "
+            "uno para verlo en su página.",
+            "Quita la marca de lo que no quieras tapar: uno, un tipo entero o todos los "
+            "sitios donde sale el mismo dato.",
+            "Para tapar también un nombre o una dirección, escríbelo en la casilla de arriba.",
+            "Pulsa «Tapar lo marcado» y guarda.",
+        ),
+        (
+            "Comprueba la letra de los DNI y los números de control de las cuentas y las "
+            "tarjetas. Lo que se parece pero no cuadra sale en «Por comprobar», sin marcar: "
+            "puede ser una errata o un número cualquiera.",
+            "Los nombres y las direcciones no se encuentran solos: repasa el documento "
+            "antes de enviarlo.",
+            "En las páginas escaneadas hay que reconocer antes el texto.",
+            "Nada se tapa hasta que lo pides, y Deshacer lo recupera mientras el documento "
+            "esté abierto.",
+        ),
+        "dni nif nie cif iban teléfono correo email cuenta tarjeta seguridad social datos "
+        "personales anonimizar rgpd protección ocultar censurar",
     ),
     "page_marks": (
         (
@@ -1457,11 +1905,18 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "Para una marca de agua, marca «Poner una marca de agua» y elige el texto "
             "(«COPIA», «BORRADOR», «CONFIDENCIAL»… o escribe otro), la dirección, el tamaño, "
             "el color y la intensidad.",
-            "A la derecha ves cómo queda la primera página. Pulsa «Poner» y guarda.",
+            "También puede ser una imagen, como tu logotipo: en el centro, en una esquina o en "
+            "toda la página, como un papel con membrete.",
+            "En «Color de fondo» eliges el color del papel. Vale también en las páginas "
+            "escaneadas.",
+            "A la derecha ves cómo queda cada página. Si los números caen encima de algo "
+            "escrito, te avisa y «Buscarles un sitio libre» lo arregla. Pulsa «Poner» y guarda.",
         ),
         (
             "Se escriben en las propias páginas como texto normal: se ven igual en Adobe "
             "Reader, en el navegador y al imprimir.",
+            "Para numerar un expediente, elige «Con un texto delante o detrás» y cuántas cifras: "
+            "sale «EXP-000001». Con «En varios documentos…» la numeración sigue de uno a otro.",
             "Para no numerar la portada, elige «Desde la 2» y que la primera lleve el número 1.",
             "Si luego añades o quitas páginas, vuelve a ponerlos: los de antes se cambian por "
             "los nuevos, no se escriben encima.",
@@ -1472,7 +1927,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "(el programa avisa al guardar): ponlos antes de firmar.",
         ),
         "numerar numero pagina paginar encabezado pie cabecera marca de agua copia borrador "
-        "confidencial original anulado fondo diagonal",
+        "confidencial original anulado fondo diagonal logotipo logo imagen membrete color papel "
+        "expediente foliar folios cifras ceros bates",
     ),
     "fill_series": (
         (
@@ -1483,6 +1939,8 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
             "el archivo de Excel (.xlsx) tal cual, o un CSV.",
             "Revisa qué columna va en cada campo o marca: las que se llaman igual ya vienen "
             "elegidas. Abajo eliges cómo se llama cada archivo y en qué carpeta se guardan.",
+            "Con las flechas ‹ › miras los datos de cada fila antes de crear nada. Para hacer "
+            "solo algunas, escribe sus números en «Filas»: «2-10, 15».",
             "Pulsa «Crear». Sale un PDF por fila en la carpeta; el documento no cambia.",
         ),
         (
@@ -1636,8 +2094,9 @@ _HOW: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     "compare": (
         (
             "Abre la versión nueva del documento.",
-            "Pulsa «Comparar» y elige la versión anterior.",
-            "Las dos se ven una al lado de la otra, con una lista de diferencias: lo "
+            "Pulsa «Comparar» y elige con qué: otro documento abierto, cómo estaba este mismo "
+            "antes de guardarlo, u otro archivo.",
+            "Las dos se ven una al lado de la otra, con una lista de diferencias debajo: lo "
             "añadido, lo quitado y lo cambiado, con la página y las palabras de alrededor.",
             "Elige una diferencia de la lista: se marca en las dos versiones y las dos van "
             "a ese sitio. «Anterior» y «Siguiente» pasan de una a otra.",
@@ -1707,6 +2166,28 @@ _EXTRA: list[Topic] = [
         "lengua conocimiento de embarque bill of lading manifiesto "
         "manifest naviera consignataria factura extranjera ocr escaneado",
         feature="ocr",
+    ),
+    Topic(
+        "read_aloud_voices",
+        Mode.READ.value,
+        "Añadir voces para leer en voz alta",
+        "Papiro lee con las voces de tu ordenador; se pueden añadir más, gratis, de otros idiomas.",
+        (
+            "En Windows: Configuración → Hora e idioma → Voz → «Agregar voces», y elige el idioma.",
+            "En Mac: Ajustes del Sistema → Accesibilidad → la parte del contenido leído en voz "
+            "alta → Voz del sistema → «Gestionar voces». Las «mejoradas» y «premium» suenan mejor.",
+            "En Linux: instala los paquetes «speech-dispatcher» y «espeak-ng» con el programa de "
+            "software de tu sistema. «RHVoice», si lo tiene, suena más natural.",
+            "Vuelve a pulsar «En voz alta»: la voz nueva sale en la lista «Voz» de los mandos.",
+        ),
+        (
+            "Si no hay voz en el idioma del documento, lee la de otro parecido y lo dice.",
+            "Las voces «naturales» del Narrador de Windows 11 solo las puede usar el Narrador.",
+            "Una vez añadida, la voz funciona sin internet.",
+        ),
+        "instalar voz descargar voces idioma catalán euskera gallego inglés hablar narrador "
+        "speech dispatcher espeak rhvoice",
+        feature="read_aloud",
     ),
     Topic(
         "xfa_forms",
@@ -2097,6 +2578,19 @@ TIPS: list[tuple[str, str]] = [
         "translate",
     ),
     (
+        "«En voz alta» te lee el documento mientras lo sigues con la vista, sin internet.",
+        "read_aloud",
+    ),
+    (
+        "«Ver solo el texto» enseña el documento con la letra grande y en una sola columna.",
+        "only_text",
+    ),
+    (
+        "«Pasar a PowerPoint» convierte un PDF en diapositivas con los textos y las imágenes "
+        "sueltos, para cambiarlos.",
+        "to_powerpoint",
+    ),
+    (
         "«Pasar tablas a Excel» saca las tablas de un PDF con sus números listos para sumar.",
         "to_excel",
     ),
@@ -2117,7 +2611,7 @@ TIPS: list[tuple[str, str]] = [
         "edit_outline",
     ),
     ("Si dijiste «No guardar» con prisa, aún puedes recuperar los cambios.", "recover_discarded"),
-    ("Puedes ver dos documentos a la vez, uno al lado del otro.", "beside"),
+    ("«Ver dos», en Leer, pone dos documentos a la vez, uno al lado del otro.", "beside"),
     ("Guarda tu firma una vez y firma contratos con un clic.", "sign_drawn"),
     ("Con «Mis datos» rellenas tu DNI y tu dirección en un formulario de una vez.", "my_data"),
     (
@@ -2138,10 +2632,34 @@ TIPS: list[tuple[str, str]] = [
     ("Copia una captura de pantalla y pégala en la página con el botón derecho.", "add_image"),
     ("Un enlace puede abrir otro PDF justo en la página o el apartado que citas.", "link"),
     ("«Versiones anteriores» te deja volver a como estaba un PDF esta mañana.", "versions"),
-    ("Puedes tapar un DNI de verdad antes de enviar un documento.", "redact"),
+    (
+        "«Buscar y tapar datos» encuentra solo los DNI, teléfonos y cuentas de un "
+        "documento, para taparlos de verdad antes de enviarlo.",
+        "find_data",
+    ),
     (
         "¿Una copia para entregar? «Números y marca de agua» numera las páginas y le pone "
         "«COPIA» en diagonal.",
+        "page_marks",
+    ),
+    (
+        "¿Haces siempre lo mismo con lo que escaneas? En «Varias tareas seguidas» guardas los "
+        "pasos en una lista y los haces todos de una vez.",
+        "task_list",
+    ),
+    (
+        "¿Un plano con demasiadas cosas a la vez? En «Capas» puedes ocultar las que no "
+        "necesites, sin cambiar el archivo.",
+        "layers",
+    ),
+    (
+        "¿Un plano o un cartel y solo tienes impresora de A4? «Imprimir en póster» lo saca en "
+        "varias hojas para pegarlas.",
+        "print_poster",
+    ),
+    (
+        "¿Un expediente con varios PDF? «Números y marca de agua» → «En varios documentos…» "
+        "sigue la numeración de uno a otro.",
         "page_marks",
     ),
     (
@@ -2153,6 +2671,11 @@ TIPS: list[tuple[str, str]] = [
         "¿El mismo formulario para 20 clientes? «Rellenar en serie» saca un PDF por cada "
         "fila de tu tabla de Excel.",
         "fill_series",
+    ),
+    (
+        "¿Sale una versión nueva de un impreso que ya rellenaste? «Traer datos» copia lo que "
+        "escribiste en el PDF antiguo.",
+        "import_form",
     ),
     (
         "¿Una factura electrónica en PDF? «Adjuntos» te enseña el XML que lleva dentro y lo "
@@ -2169,10 +2692,41 @@ TIPS: list[tuple[str, str]] = [
         "en un párrafo y escribe.",
         "edit_text",
     ),
+    (
+        "¿Un documento escaneado con un dato mal? «Editar texto» también cambia las palabras "
+        "de una foto, con una letra como la suya.",
+        "edit_text",
+    ),
+    (
+        "¿Sobra una línea o el borde de una tabla? «Editar líneas y recuadros» los quita, los "
+        "mueve o les cambia el color.",
+        "edit_shapes",
+    ),
+    (
+        "«Buscar y reemplazar» cambia una palabra en todo el documento de una vez.",
+        "replace",
+    ),
+    (
+        "«Editar imágenes» mueve, cambia o quita una foto que ya estaba en el PDF.",
+        "edit_images",
+    ),
+    ("«Sacar las imágenes» guarda las fotos de un PDF con su calidad original.", "extract_images"),
+    (
+        "¿Un libro escaneado abierto? «Partir páginas dobles» deja cada página en su hoja.",
+        "split_pages",
+    ),
+    (
+        "«Nuevo PDF en blanco» te da una hoja lisa, de rayas o cuadriculada para tomar notas.",
+        "new_document",
+    ),
+    ("«Comparar» te enseña qué ha cambiado entre dos versiones de un documento.", "compare"),
     ("Puedes firmar con tu certificado FNMT o tu DNIe, con validez legal.", "sign_certificate"),
     ("Puedes cambiar la tecla de cualquier función en Ajustes → Teclado.", "keys"),
     ("Con el modo lectura el papel se vuelve sepia, más cómodo para leer horas.", "reading_mode"),
     ("Haz clic en un subrayado para cambiarle el color sin hacerlo otra vez.", "pick_and_move"),
+    ("Con «Globo con flecha» escribes un comentario que señala justo lo que dices.", "callout"),
+    ("En «Formas» hay una nube para rodear lo que hay que revisar en un plano.", "shapes"),
+    ("«Medir» te dice cuánto mide una pared o una habitación en un plano, a su escala.", "measure"),
     ("Puedes unir varios PDF en uno, o dividir uno en partes.", "merge"),
     (
         "En las facturas con campos, el total y el IVA se calculan solos al rellenar.",
@@ -2181,7 +2735,7 @@ TIPS: list[tuple[str, str]] = [
     ("Guarda el sello de tu empresa una vez y ponlo con un clic, sin fondo.", "company_stamp"),
     ("«Recibido» pone la fecha, la hora y el número de entrada, uno más cada vez.", "received"),
     (
-        "«Reconocer texto» lee también los escaneados en inglés.",
+        "«Reconocer texto» lee escaneados en español, inglés, catalán, euskera y gallego.",
         "ocr_language",
     ),
 ]

@@ -19,7 +19,7 @@ import io
 import os
 import tempfile
 import urllib.request
-from dataclasses import dataclass
+from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -33,58 +33,28 @@ from pyhanko.pdf_utils.reader import PdfFileReader
 from pyhanko.sign import fields, signers
 from pyhanko.sign.signers import Signer
 from pyhanko.sign.timestamps import TimeStamper
+from pyhanko.sign.validation import read_certification_data
 from pyhanko_certvalidator.registry import SimpleCertificateStore
 
 from app.core import windows_store
+from app.core.signature_check import NOTHING, permitted_by
+from app.core.signing_base import (  # noqa: F401 - kept here, where they were
+    BOX_SIZE,
+    DEFAULT_TIMESTAMP_SERVER,
+    CertificateExpired,
+    DocumentClosed,
+    NotAllowed,
+    NotForSigning,
+    PasswordProtected,
+    SigningError,
+    TimestampFailed,
+    Visible,
+)
 from app.core.windows_store import StoreCertificate
 
 FIELD_PREFIX = "Firma"
 MAX_CHAIN_LENGTH = 10
-# A free timestamping service, trusted by Adobe Reader. It can be changed in the
-# settings (for example to a qualified Spanish one).
-DEFAULT_TIMESTAMP_SERVER = "http://timestamp.digicert.com"
 TIMESTAMP_TIMEOUT = 15  # seconds
-BOX_SIZE = (170.0, 56.0)  # a visible signature, as shown: 6 by 2 centimetres
-
-
-class SigningError(Exception):
-    """The document could not be signed. The original file is untouched."""
-
-
-class CertificateExpired(SigningError):
-    """The certificate is out of date (or not valid yet): validators refuse it."""
-
-
-class NotForSigning(SigningError):
-    """The certificate is meant for other uses (encrypting, logging in)."""
-
-
-class PasswordProtected(SigningError):
-    """The document asks for a password, and none (or a wrong one) was given."""
-
-
-class NotAllowed(SigningError):
-    """The author of the document does not allow filling it in or signing it."""
-
-
-class TimestampFailed(SigningError):
-    """The timestamping server could not be reached or gave a bad answer."""
-
-
-@dataclass(frozen=True)
-class Visible:
-    """Where a visible signature goes and what it shows.
-
-    ``rect`` is in the coordinates of the page as shown (turned pages too),
-    like everything the view hands over. ``png`` is the handwritten signature
-    to show at its left, if wanted. ``field``: the name of an empty signature
-    field of the document to sign in (``rect`` is then its box).
-    """
-
-    page: int
-    rect: tuple[float, float, float, float]
-    png: bytes | None = None
-    field: str = ""
 
 
 def empty_signature_fields(path: str | Path, password: str | None = None) -> list[tuple]:
@@ -434,6 +404,39 @@ def _rewritten(data: bytes) -> bytes:
         return doc.tobytes(garbage=0, deflate=True)
 
 
+def _check_not_closed(reader: PdfFileReader) -> bool:
+    """Refuse to sign what a signature closed (signing it would only spoil
+    that one). Returns whether the document has signatures already."""
+    certified = read_certification_data(reader)
+    if certified is not None and certified.permission == fields.MDPPerm.NO_CHANGES:
+        raise DocumentClosed("A signature of the document allows no changes")
+    signatures = list(reader.embedded_signatures)
+    if any(permitted_by(signature) == NOTHING for signature in signatures):
+        raise DocumentClosed("A signature of the document allows no changes")
+    return bool(signatures)
+
+
+class _LockingSigner(signers.PdfSigner):
+    """A normal ("approval") signature that also locks the document: all its
+    fields (FieldMDP) and any other change (``/P 1``, PDF 2.0).
+
+    It goes inside the signature itself, as Acrobat writes it. The library only
+    does it from the ``/Lock`` of the field, and adding one to an empty field
+    that was already there is a change that strict validators do not forgive
+    to whoever signed before.
+    """
+
+    def init_signing_session(self, *args, **more):
+        session = super().init_signing_session(*args, **more)
+        rules = session._apply_locking_rules
+        session._apply_locking_rules = lambda: replace(
+            rules(),
+            field_lock=fields.FieldMDPSpec(fields.FieldMDPAction.ALL),
+            docmdp_perms=fields.MDPPerm.NO_CHANGES,
+        )
+        return session
+
+
 def sign_pdf(
     source: str | Path,
     target: str | Path,
@@ -441,11 +444,20 @@ def sign_pdf(
     visible: Visible | None = None,
     timestamp_server: str = "",
     password: str | None = None,
+    close: bool = False,
 ) -> Path:
     """Write to ``target`` a copy of ``source`` with a PAdES signature:
     invisible, or visible where ``visible`` says; with a timestamp from
     ``timestamp_server`` if one is given (``TimestampFailed`` if it fails).
     ``password``: the one the document was opened with, if it has one.
+
+    ``close``: the signature also declares that no change is allowed after it,
+    neither filling in nor other signatures. A normal one already gives away
+    any change; with this one, validators say that the change was not
+    permitted. The first signature of a document does it by certifying it
+    (DocMDP with P 1); a later one cannot (ISO 32000-1, 12.8.2.2), so it locks
+    the document (``_LockingSigner``) and the earlier ones stay valid. A closed
+    document is not signed again (``DocumentClosed``).
 
     A problem with the key (a wrong PIN, the card out of its reader) comes
     out as the ``StoreError`` of Windows, not as a problem of the document.
@@ -463,6 +475,7 @@ def sign_pdf(
             raise
         except Exception:
             writer = _open_for_signing(_rewritten(data))
+        locks = _check_not_closed(writer.prev) and close  # others signed before
         field_name = next_field_name(writer.prev)
         if visible is not None and visible.field:
             field_name = visible.field  # the place the document has for it
@@ -471,8 +484,22 @@ def sign_pdf(
             md_algorithm="sha256",
             subfilter=fields.SigSeedSubFilter.PADES,
             name=signer_name(signer) or None,
+            certify=close and not locks,
+            # Without certifying it only counts if the empty field has a lock
+            # of its own: the widest one leaves that lock as its author made it.
+            docmdp_permissions=(
+                fields.MDPPerm.NO_CHANGES if close and not locks else fields.MDPPerm.ANNOTATE
+            ),
         )
         options = {}
+        lock = {}
+        if locks:  # a new field also says it where the standard looks for it
+            lock = {
+                "field_mdp_spec": fields.FieldMDPSpec(fields.FieldMDPAction.ALL),
+                "doc_mdp_update_value": fields.MDPPerm.NO_CHANGES,
+            }
+            if visible is None:
+                options["new_field_spec"] = fields.SigFieldSpec(field_name, **lock)
         if visible is not None:
             width, height = visible.rect[2] - visible.rect[0], visible.rect[3] - visible.rect[1]
             when = datetime.now().astimezone().strftime("%d/%m/%Y %H:%M")
@@ -486,7 +513,7 @@ def sign_pdf(
                 out.write(picture)
             if not visible.field:
                 options["new_field_spec"] = fields.SigFieldSpec(
-                    field_name, on_page=visible.page, box=box
+                    field_name, on_page=visible.page, box=box, **lock
                 )
             options["stamp_style"] = stamp.StaticStampStyle.from_pdf_file(
                 str(picture_file),
@@ -503,7 +530,8 @@ def sign_pdf(
         handle, name = tempfile.mkstemp(dir=target.parent, prefix=".firmando-", suffix=".tmp")
         temporary = Path(name)
         with os.fdopen(handle, "wb+") as out:
-            signers.PdfSigner(metadata, signer, **options).sign_pdf(writer, output=out)
+            maker = _LockingSigner if locks else signers.PdfSigner
+            maker(metadata, signer, **options).sign_pdf(writer, output=out)
         os.replace(temporary, target)
     except (windows_store.StoreError, SigningError):
         _remove(temporary)

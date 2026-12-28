@@ -14,6 +14,7 @@ Nothing here asks anything: it only tells. The window decides what to do.
 import os
 import re
 import tempfile
+from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -81,6 +82,51 @@ def is_signed(path: str | Path, password: str | None = None) -> bool:
         return False
 
 
+def is_closed(path: str | Path, password: str | None = None) -> bool:
+    """Whether a signature of the PDF allows no change after it («Firmar y
+    cerrar» and the same of other programs): then even a note or a filled
+    field, which other signatures allow, makes it invalid."""
+    import pymupdf
+
+    try:
+        with pymupdf.open(str(path), filetype="pdf") as doc:
+            if doc.needs_pass and not (password and doc.authenticate(password)):
+                return False
+            return allows_no_changes(doc) and has_signed_field(doc)
+    except Exception:  # PyMuPDF raises several unrelated error types
+        return False
+
+
+def allows_no_changes(doc) -> bool:
+    """The same, for a document already open. The first signature closes it by
+    certifying it (/Perms, ISO 32000-1, 12.8.4); a later one, by locking it,
+    which is said in the signature or in its field."""
+    import pymupdf
+    from pymupdf import mupdf
+
+    def inside(holder, key: str):
+        return mupdf.pdf_dict_get(holder, mupdf.pdf_new_name(key))
+
+    def forbids(signature) -> bool:
+        references = inside(signature, "Reference")
+        return any(
+            mupdf.pdf_to_int(
+                inside(inside(mupdf.pdf_array_get(references, number), "TransformParams"), "P")
+            )
+            == 1  # 2 lets fill in and sign, and 3 also add notes
+            for number in range(mupdf.pdf_array_len(references))
+        )
+
+    pdf = pymupdf._as_pdf_document(doc)
+    if forbids(inside(inside(inside(mupdf.pdf_trailer(pdf), "Root"), "Perms"), "DocMDP")):
+        return True
+    for xref in _signed_fields(doc):
+        field = mupdf.pdf_load_object(pdf, xref)
+        if mupdf.pdf_to_int(inside(inside(field, "Lock"), "P")) == 1 or forbids(inside(field, "V")):
+            return True
+    return False
+
+
 def signatures_kept(path: str | Path, password: str | None = None) -> bool:
     """Whether saving the signed PDF at ``path`` adds the changes at the end
     and so keeps its signatures (see ``saving.keeps_signatures``)."""
@@ -102,11 +148,16 @@ _REFERENCE = re.compile(r"(\d+)\s+0\s+R")
 
 def has_signed_field(doc) -> bool:
     """Whether a field of the form is a signature with a value (signed)."""
+    return next(_signed_fields(doc), None) is not None
+
+
+def _signed_fields(doc) -> Iterator[int]:
+    """The fields of the form that are a signature with a value."""
     kind, value = doc.xref_get_key(doc.pdf_catalog(), "AcroForm/Fields")
     if kind == "xref":
         kind, value = "array", doc.xref_object(int(value.split()[0]), compressed=True)
     if kind != "array":
-        return False
+        return
     waiting = [(int(xref), False) for xref in _REFERENCE.findall(value)]
     seen: set[int] = set()
     while waiting:
@@ -117,13 +168,12 @@ def has_signed_field(doc) -> bool:
         field_type = doc.xref_get_key(xref, "FT")
         is_sig = field_type == ("name", "/Sig") or (field_type[0] == "null" and inherited_sig)
         if is_sig and doc.xref_get_key(xref, "V")[0] in ("xref", "dict"):
-            return True
+            yield xref
         kids_kind, kids = doc.xref_get_key(xref, "Kids")
         if kids_kind == "xref":
             kids_kind, kids = "array", doc.xref_object(int(kids.split()[0]), compressed=True)
         if kids_kind == "array":
             waiting += [(int(kid), is_sig) for kid in _REFERENCE.findall(kids)]
-    return False
 
 
 def in_temporary_folder(path: str | Path, temp_dir: str | Path | None = None) -> bool:

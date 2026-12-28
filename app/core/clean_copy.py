@@ -30,7 +30,7 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 
-from app.core import bookmarks, doc_links, margins, sheets
+from app.core import bookmarks, doc_links, margins, page_numbers, sheets
 from app.core.combine import CombineError, Source, _open
 from app.core.commands import NAME_PREFIX
 from app.core.protection import protection_apart, state_of
@@ -246,8 +246,9 @@ def clean(source: Source, target: Path, options: Options | None = None) -> Repor
                         left += 1 if missing else 0
                 added = [n for n in range(doc.page_count) if sheets.is_sheet(doc, n)]
                 if added and len(added) < doc.page_count:  # never a document without pages
-                    for number in reversed(added):
-                        doc.delete_page(number)
+                    with page_numbers.going_with_pages(doc):
+                        for number in reversed(added):
+                            doc.delete_page(number)
                     removed_sheets = len(added)
             pages = doc.page_count
             keep = protection != "none"

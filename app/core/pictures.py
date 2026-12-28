@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import base64
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from app.core.commands import CommandError, find_annotation, register_reader
 
@@ -44,6 +44,19 @@ def _turned(png: bytes, degrees: int) -> bytes:
         return png
     turned = pymupdf.Pixmap(png).flip_rotate(mode)
     return turned.tobytes("jpeg", jpg_quality=95) if _is_jpeg(png) else turned.tobytes("png")
+
+
+def quarter_turned(order: AddPicture, page: tuple[float, float]) -> AddPicture:
+    """The same picture a quarter turn to the right, around its middle and
+    inside the page."""
+    x0, y0, x1, y1 = order.rect
+    wide, high = y1 - y0, x1 - x0
+    fit = min(1.0, page[0] / max(wide, 0.01), page[1] / max(high, 0.01))
+    wide, high = wide * fit, high * fit
+    left = max(0.0, min(page[0] - wide, (x0 + x1 - wide) / 2))
+    top = max(0.0, min(page[1] - high, (y0 + y1 - high) / 2))
+    rect = (left, top, left + wide, top + high)
+    return replace(order, rect=rect, png=_turned(order.png, 90))
 
 
 def _is_jpeg(picture: bytes) -> bool:

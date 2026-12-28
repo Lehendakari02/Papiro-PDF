@@ -13,14 +13,17 @@ next document would ask for the PIN again, and a card locks itself after a few
 wrong ones.
 """
 
+from __future__ import annotations
+
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from pathlib import Path
+from typing import TYPE_CHECKING
 
-from pyhanko.sign.signers import Signer
-
-from app.core.signing import (
+from app.core.i18n import tr
+from app.core.signing_base import (
     BOX_SIZE,
+    DocumentClosed,
     NotAllowed,
     PasswordProtected,
     SigningError,
@@ -29,6 +32,9 @@ from app.core.signing import (
     key_kept_open,
     sign_pdf,
 )
+
+if TYPE_CHECKING:
+    from pyhanko.sign.signers import Signer
 
 FIRST, LAST = "primera", "ultima"
 PAGES = (LAST, FIRST)
@@ -43,6 +49,7 @@ MARGIN = 36.0  # points between the box and the edges of the page: half an inch
 
 # What went wrong with one document.
 SIGNED, PASSWORD, NOT_ALLOWED, FAILED = "firmado", "contraseña", "no permitido", "fallo"
+CLOSED = "cerrado"
 
 
 @dataclass(frozen=True)
@@ -57,13 +64,16 @@ class Placement:
 class Outcome:
     source: Path
     target: Path | None
-    result: str  # SIGNED, PASSWORD, NOT_ALLOWED or FAILED
+    result: str  # SIGNED, PASSWORD, NOT_ALLOWED, CLOSED or FAILED
     details: str = ""
 
 
 def signed_copy_name(source: Path) -> Path:
-    """«name-firmado.pdf» beside it; with a number if that name is taken."""
-    stem = source.stem if source.stem.lower().endswith("-firmado") else f"{source.stem}-firmado"
+    """«name-firmado.pdf» beside it (in the language of the interface, as the
+    window says); with a number if that name is taken."""
+    suffix = tr("-firmado")
+    already = source.stem.lower().endswith(("-firmado", suffix))
+    stem = source.stem if already else f"{source.stem}{suffix}"
     target = source.with_name(f"{stem}.pdf")
     number = 2
     while target.exists():
@@ -112,12 +122,14 @@ def sign_many(
     without_timestamp: Callable[[], bool] = lambda: False,
     progress: Callable[[int, Path], bool] = lambda _done, _path: True,
     passwords: dict[Path, str] | None = None,
+    close: bool = False,
 ) -> list[Outcome]:
     """Sign each document into its «-firmado» copy. ``placement`` None:
     invisible. If the timestamping server fails, ``without_timestamp()`` says
     whether to go on without it (once for the whole batch). ``progress(n,
     path)`` is told before each one and stops the batch by answering False.
     ``passwords``: those of the documents that have one (the open ones).
+    ``close``: no change is allowed in them afterwards (see ``sign_pdf``).
     Cancelling the PIN raises ``SigningCancelled``, and any other problem with
     the key its ``StoreError``, with the outcomes so far in ``outcomes``."""
     from app.core.windows_store import SigningCancelled, StoreError
@@ -134,17 +146,21 @@ def sign_many(
                     None if placement is None else visible_in(source, placement, png, password)
                 )
                 try:
-                    sign_pdf(source, target, signer, visible, timestamp_server, password)
+                    sign_pdf(
+                        source, target, signer, visible, timestamp_server, password, close=close
+                    )
                 except TimestampFailed:
                     if not without_timestamp():
                         raise
                     timestamp_server = ""
-                    sign_pdf(source, target, signer, visible, password=password)
+                    sign_pdf(source, target, signer, visible, password=password, close=close)
             except StoreError as stopped:  # SigningCancelled too
                 stopped.outcomes = outcomes
                 raise
             except PasswordProtected as error:
                 outcomes.append(Outcome(source, None, PASSWORD, str(error)))
+            except DocumentClosed as error:
+                outcomes.append(Outcome(source, None, CLOSED, str(error)))
             except NotAllowed as error:
                 outcomes.append(Outcome(source, None, NOT_ALLOWED, str(error)))
             except TimestampFailed as error:

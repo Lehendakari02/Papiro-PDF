@@ -295,6 +295,9 @@ def test_the_menus_offer_thickness_and_opacity(window):
         "Triángulo",
         "Rombo",
         "Llave { }",
+        "Línea de varios tramos",
+        "Polígono",
+        "Nube",
     ]
 
 

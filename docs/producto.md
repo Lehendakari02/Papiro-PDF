@@ -22,6 +22,14 @@ Reglas:
   harán al pulsarlos («Mostrar anotaciones»). Como Word, Adobe y Edge.
 - Cambiar de modo con un clic (pestañas arriba) o un atajo (Ctrl+1…4). El programa
   recuerda el último modo usado en cada documento.
+- **Guardar, Deshacer y Rehacer** están siempre a la vista arriba, junto a «Menú», en todos los
+  modos (V.18). Los cuatro modos también: si falta sitio, antes se encogen la caja de buscar y
+  «Funciones». Un aviso que no cabe en la barra de abajo se lee entero justo encima.
+- **Nada en un solo sitio** (V.18, pedido por Julen el 27/12/2026): cada modo tiene en su barra lo
+  suyo, y Menú → «Herramientas» tiene todas las funciones ordenadas por lo que se quiere hacer
+  (`TOOL_MENUS` en `features.py`; una prueba falla si falta alguna). Elegir ahí lleva a su modo.
+- Al cambiar de modo se conserva lo que se está escribiendo y se suelta la herramienta que no
+  está en la barra nueva.
 - **Buscador de funciones** (Ctrl+K): escribes "firmar", "unir", "rotar"… y aparece la
   función, esté en el modo que esté. Así nada queda escondido.
 - **Ayuda dentro del programa** (F1): qué hace cada función y cómo se usa, con
@@ -111,6 +119,12 @@ solo, siempre) y **cambiar el PDF** (lo decide el usuario). Decidido el 12/11/20
   - Opciones para palabra completa o coincidencia exacta.
 - Seleccionar y copiar texto.
 - Modo oscuro y modo lectura (tono sepia/cálido para leer muchas horas).
+- **Leer en voz alta** (V.4, decidido por Julen el 27/12/2026): con las voces del ordenador, sin
+  internet; se ve la frase y la palabra que se oye. Lee por columnas y se salta cabeceras, pies y
+  números de página.
+- **Ver solo el texto** (V.15): letra grande en una sola columna, con los colores de lectura; lo que
+  se subraya ahí queda en el PDF. **Desplazamiento automático**, con velocidad y pausa. **Contar
+  palabras** de lo seleccionado, de la página y del documento.
 - Archivos recientes. Imprimir.
 - **Instalador** y **versión portátil** (funciona sin instalar, por ejemplo en el
   ordenador del trabajo). La versión portátil guarda ajustes, diario y versiones
@@ -188,6 +202,8 @@ que el OCR es una pieza central y se hace antes de las herramientas de estudio.
 
 ### Fase 3 – Rellenar y firma manuscrita
 - Rellenar formularios PDF (campos, casillas, desplegables) y escribir en PDFs sin campos.
+- **Vaciar** un formulario, y **sacar o traer sus datos** en Excel, CSV, FDF y XFDF, o de otro
+  PDF con el mismo formulario (tarea V.10). Las contraseñas nunca salen al archivo.
 - **Mis datos**: guardar nombre, DNI, dirección, teléfono, correo… (solo en el ordenador)
   y ponerlos en un formulario con un clic. Con perfiles (tarea O.4): «Yo», otras
   personas y empresas (razón social, CIF, domicilio fiscal, IBAN, representante).
@@ -214,6 +230,11 @@ que el OCR es una pieza central y se hace antes de las herramientas de estudio.
 - Firma visible (recuadro con nombre, fecha y la firma manuscrita si se quiere) o invisible.
 - **Firmar varios documentos de una vez** (misma posición o firma invisible), pidiendo
   el PIN una sola vez si el certificado lo permite.
+- **Firmar y cerrar** (tarea V.13): quien firma el último, o el único, puede declarar que no se
+  permite ningún cambio después, ni otra firma. La primera firma lo hace certificando el PDF
+  (DocMDP nivel 1); una posterior, bloqueándolo (FieldMDP con `/P 1`), y las de antes siguen valiendo. Se dice con
+  exactitud: una firma normal ya delata los cambios; esta, además, no los permite. Nunca sale
+  marcada sola ni se recuerda de una vez para otra.
 - Ver y comprobar las firmas que ya tiene un PDF.
 - Prueba de validez: los PDFs firmados deben validarse en VALIDe (Gobierno de España)
   y en Adobe Reader.
@@ -233,6 +254,8 @@ que el OCR es una pieza central y se hace antes de las herramientas de estudio.
 - **Tapar datos de verdad** (opcional, solo cuando se use): borrar definitivamente
   texto e imágenes de una zona (DNI, cuenta bancaria…) antes de enviar, de forma que
   no se pueda recuperar.
+  «Buscar y tapar datos» encuentra solo los DNI, teléfonos, correos, cuentas y tarjetas; se
+  revisan en una lista y nada se tapa sin pedirlo (tarea V.6).
 - Comprimir, poner/quitar contraseña.
 - **Comparar dos versiones** de un documento: muestra qué texto se ha añadido, quitado
   o cambiado (p. ej. cuando se modifica una ley del temario).
@@ -241,8 +264,14 @@ que el OCR es una pieza central y se hace antes de las herramientas de estudio.
 - **Editar texto por párrafos, como en Word** (pedido por Julen el 24/12/2026): se hace
   clic en un párrafo y se escribe en la propia página; se arrastra para moverlo y se
   borra; lo de debajo se recoloca. Tiene que servir para cualquier persona y cualquier
-  documento. Lo que de verdad no se pueda (páginas escaneadas, pasar texto de una
-  página a otra), se dice y se recomienda «Pasar a Word».
+  documento. Lo que de verdad no se pueda (pasar texto de una página a otra), se dice
+  y se recomienda «Pasar a Word».
+- **También en páginas escaneadas** (decidido por Julen el 27/12/2026): se lee el texto
+  de la foto y lo que cambia se escribe en la propia foto, imitando su letra, su tono y
+  su nitidez. Lo que no se toca no cambia. El texto viejo no se queda dentro del archivo.
+  Lo escrito a mano no se edita.
+- **Líneas, recuadros y tablas dibujadas** (V.14): se mueven, se alargan, se borran o
+  cambian de color y grosor, sin tocar lo demás.
 
 ### Trabajo de oficina (decidido el 29/11/2026)
 El programa también es para quien lo usa en el trabajo (empresas, consignatarias,
@@ -270,6 +299,11 @@ cualquier palabra, poner imágenes), el editor y el estudio (buscar y reemplazar
 escaneados, más idiomas al reconocer) y la oficina (Excel, muchos archivos a la vez,
 notas de otros programas, que ya no serán solo de borrar).
 
+### Huecos frente a los programas de pago (decidido el 27/12/2026)
+Todo lo que ofrecen los programas de pago y encaje con los principios. Tareas V.1 a V.17 de
+`PLAN.md`: entre otras, pasar a PowerPoint, **leer en voz alta** (con las voces del ordenador,
+sin internet) y **medir** en planos, que antes estaban descartadas.
+
 ### Fase 7 – Versión para Mac (y Linux)
 Decidido el 29/11/2026. Orden: terminar lo de oficina y una versión de Windows
 completa y pulida; después Mac y Linux; después Android e iPhone.
@@ -295,8 +329,8 @@ completa y pulida; después Mac y Linux; después Android e iPhone.
   «Ideas para más adelante» en `PLAN.md`).
 
 ### Descartado
-Inteligencia artificial, leer en voz alta, tarjetas de estudio/Anki, repaso espaciado,
-estadísticas y temporizador, descarga de leyes del BOE, mediciones y planos, funciones
+Inteligencia artificial, tarjetas de estudio/Anki, repaso espaciado,
+estadísticas y temporizador, descarga de leyes del BOE, impresora virtual, funciones
 de empresa o colaboración en línea. («Funciones de empresa» es gestión de empresa:
 despliegue en muchos ordenadores, licencias, cuentas; el papeleo de oficina sí entra,
 ver «Trabajo de oficina».)

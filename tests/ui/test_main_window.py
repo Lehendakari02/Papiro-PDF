@@ -1,7 +1,7 @@
 """Tests for the main window: modes, tools, theme."""
 
 import pytest
-from PySide6.QtGui import QPalette
+from PySide6.QtGui import QPalette, QStatusTipEvent
 from PySide6.QtWidgets import QLabel
 
 from app import APP_NAME, __version__
@@ -165,7 +165,7 @@ def test_the_menus_live_behind_the_menu_button(window):
     assert not window.menuBar().isVisible()
     assert window.menu_button.isVisible()
     names = [action.text().replace("&", "") for action in window.main_menu.actions()]
-    assert names == ["Archivo", "Editar", "Ver", "Ayuda"]
+    assert names == ["Archivo", "Editar", "Ver", "Herramientas", "Ayuda"]
     assert all(action.menu() is not None for action in window.main_menu.actions())
     assert window.menu_button.accessibleName() and window.menu_button.toolTip()
 
@@ -332,3 +332,65 @@ def test_a_tool_reached_with_the_keyboard_comes_into_view(window, qt_app):
 
     strip.eventFilter(last, QFocusEvent(QEvent.Type.FocusIn))
     assert strip.bar.value() > 0
+
+
+def test_the_first_time_on_a_laptop_the_window_fills_the_screen(window, settings, monkeypatch):
+    """Audit V.18: 1240 × 800 on a screen of 1366 × 768 left the zoom and the
+    page number below the edge of the screen."""
+    from PySide6.QtCore import QRect
+    from PySide6.QtGui import QScreen
+
+    from app.ui.main_window import WINDOW_SETTING
+
+    monkeypatch.setattr(QScreen, "availableGeometry", lambda _screen: QRect(0, 0, 1920, 1040))
+    window.fit_the_first_time()
+    assert not window.isMaximized()
+    monkeypatch.setattr(QScreen, "availableGeometry", lambda _screen: QRect(0, 0, 1366, 728))
+    settings.set(WINDOW_SETTING, "where it was left")
+    window.fit_the_first_time()
+    assert not window.isMaximized()
+    settings.set(WINDOW_SETTING, "")
+    window.fit_the_first_time()
+    assert window.isMaximized()
+
+
+def test_the_window_fits_on_a_small_laptop(window, sample):
+    """Audit V.18: the least height of the window was over 800, more with the
+    panels open: at 1366 × 768 the bar with the page and the zoom was never seen."""
+    assert window.minimumSizeHint().height() <= 640
+    window.open_document(sample("boe.pdf"))
+    window.toggle_side_panel()
+    window.show_search()
+    window.read_aloud_bar.show()
+    assert window.minimumSizeHint().height() <= 700
+
+
+def test_a_message_too_long_for_the_bar_is_read_whole_over_it(window, qt_app):
+    window.resize(700, 600)
+    window.show()
+    qt_app.processEvents()
+    bar, whole = window.statusBar(), window.long_message
+    bar.showMessage("Hola")
+    assert not whole.isVisible(), "it fits"
+    long = "Haz clic en un trozo para verlo y otra vez para taparlo. " * 3
+    bar.showMessage(long)
+    assert whole.isVisible() and whole.text() == long
+    assert whole.geometry().bottom() < bar.geometry().top()
+    bar.clearMessage()
+    assert not whole.isVisible()
+    qt_app.sendEvent(window, QStatusTipEvent(long))
+    assert bar.currentMessage() == long and not whole.isVisible(), "a button says it already"
+
+
+def test_the_four_modes_stay_in_sight_when_there_is_little_room(window, qt_app):
+    window.show()
+    tabs, finder = window.mode_tabs, window.finder_button
+    whole = finder.text()  # with its keys, which are others on a Mac
+    for width in (1240, 960, 900):
+        window.resize(width, 600)
+        qt_app.processEvents()
+        assert tabs.width() >= tabs.sizeHint().width(), f"cut at {width}"
+    assert finder.text() == "" and finder.accessibleName()
+    window.resize(1240, 600)
+    qt_app.processEvents()
+    assert finder.text() == whole, "back when there is room"

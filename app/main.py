@@ -465,6 +465,7 @@ def main(argv: list[str] | None = None) -> int:
     window = MainWindow(settings)
     window.interface_size = interface_size
     window.reporter.install(window)
+    window.fit_the_first_time()
     window.show()
 
     if autoclose:
@@ -477,6 +478,8 @@ def main(argv: list[str] | None = None) -> int:
     if other_copies is not None:
         other_copies.files_arrived.connect(window.open_from_another_copy)
         other_copies.window_ready()  # what other copies brought while starting
+    if window.pdf_view.page_count:
+        window.pdf_view.setFocus()  # AvPág moves through the page from the start
     if not autoclose:
         # Changes left by a power cut or a forced close, once the window is up.
         QTimer.singleShot(0, window.offer_recovery)

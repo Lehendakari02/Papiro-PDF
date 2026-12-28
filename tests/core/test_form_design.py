@@ -345,3 +345,35 @@ def test_settings_have_coherent_defaults(tmp_path):
     settings.set(design.DATE_FORMAT_SETTING, "yy")
     assert design.font_size_wanted(settings) == 0.0
     assert design.date_format_wanted(settings) == "dd/mm/yyyy"
+
+
+def test_a_text_field_can_have_a_cell_for_each_letter():
+    doc = blank()
+    spec = FieldSpec(TEXT, "DNI", (50, 50, 230, 70), max_length=9)
+    AddField(0, spec).apply(doc)
+    (field,) = page_design_fields(doc, 0)
+    assert not field.spec.comb
+    order = design.EditField(0, field.xref, field.spec, replace(field.spec, comb=True))
+    order.apply(doc)
+    (field,) = page_design_fields(doc, 0)
+    assert field.spec.comb and page_fields(doc, 0)[0].comb
+    FillField(0, "DNI", "text", "", "12345678Z").apply(doc)
+    letters = doc[0].get_text("rawdict")["blocks"][0]["lines"][0]["spans"]
+    starts = [char["origin"][0] for span in letters for char in span["chars"]]
+    assert starts[-1] - starts[0] > 140, "one in each cell"
+    order.undo(doc)
+    assert not page_design_fields(doc, 0)[0].spec.comb
+
+
+def test_the_engines_sign_flag_is_not_drawn_over_an_empty_signature(tmp_path):
+    from app.core.render_service import render_page
+
+    doc = blank()
+    AddField(0, FieldSpec(SIGNATURE, "Firma", (50, 200, 250, 250), border=False)).apply(doc)
+    (field,) = page_design_fields(doc, 0)
+    before = doc.xref_object(field.xref)
+    for annotations in (True, False):
+        picture = render_page(doc, 0, 1.0, annotations=annotations)
+        assert set(picture.samples) == {255}, "nothing there, as in the PDF"
+    assert doc.xref_object(field.xref) == before
+    assert page_design_fields(doc, 0) == [field]

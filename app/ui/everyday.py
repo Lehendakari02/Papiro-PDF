@@ -45,6 +45,11 @@ REQUESTS = {
     "translate": QT_TRANSLATE_NOOP(
         "Everyday", "traducir pdf; traducir al español; traducir del inglés; pasar a otro idioma"
     ),
+    "read_aloud": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "que me lo lea; escuchar pdf; oír el pdf; leer en alto; voz que lee; audiolibro; "
+        "pasar a audio; narrador; texto a voz",
+    ),
     "zoom_in": QT_TRANSLATE_NOOP(
         "Everyday", "ver más grande; letra más grande; hacer más grande; no veo bien; agrandar"
     ),
@@ -54,6 +59,19 @@ REQUESTS = {
     ),
     "reading_mode": QT_TRANSLATE_NOOP(
         "Everyday", "modo noche; fondo amarillo; cansancio de ojos; cansar menos la vista"
+    ),
+    "only_text": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "letra más grande; no veo la letra; leer en una columna; quitar las columnas; leer sin "
+        "imágenes; leer como un libro electrónico; cambiar la letra para leer",
+    ),
+    "auto_scroll": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "que baje solo; que pase solo; leer sin tocar el ratón; bajar la página solo",
+    ),
+    "word_count": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "cuántas palabras tiene; cuántos caracteres; cuánto se tarda en leer; límite de palabras",
     ),
     "fullscreen": QT_TRANSLATE_NOOP(
         "Everyday", "presentación a pantalla completa; proyectar; modo presentación; presentar"
@@ -88,6 +106,16 @@ REQUESTS = {
         "imprimir dos páginas por hoja; varias páginas por hoja; imprimir en blanco y negro; "
         "sacar por la impresora",
     ),
+    "layers": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "quitar cosas de un plano; ver solo una parte del plano; ocultar los muebles; "
+        "ocultar las cotas; ver las instalaciones; activar y desactivar capas",
+    ),
+    "print_poster": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "imprimir en grande; imprimir un cartel; imprimir un plano en varias hojas; "
+        "imprimir un a3 en dos a4; hacer un mural; partir una página en varias hojas",
+    ),
     "email": QT_TRANSLATE_NOOP(
         "Everyday", "enviar pdf; mandar por correo; mandar por email; enviar por gmail"
     ),
@@ -95,6 +123,10 @@ REQUESTS = {
         "Everyday",
         "marcar texto; subrayar con rotulador; subrayar en amarillo; pintar texto; "
         "marcar en un escaneado; resaltar sin reconocer texto",
+    ),
+    "squiggly": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "subrayar con ondas; línea ondulada; marcar una falta; señalar un error",
     ),
     "strikeout": QT_TRANSLATE_NOOP("Everyday", "tachar texto; tachar palabra; ponerle una raya"),
     "note": QT_TRANSLATE_NOOP(
@@ -108,11 +140,22 @@ REQUESTS = {
         "escribir encima; cambiar letra; cambiar fuente; negrita; color de letra; "
         "tamaño de letra; poner fecha",
     ),
+    "callout": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "texto con flecha; comentario con flecha; señalar algo con un texto; bocadillo; "
+        "poner una llamada; globo de texto; indicar algo en un plano",
+    ),
     "draw": QT_TRANSLATE_NOOP("Everyday", "escribir a mano; pintar; hacer un dibujo; garabatear"),
     "shapes": QT_TRANSLATE_NOOP(
         "Everyday",
         "poner flecha; dibujar flecha; hacer un círculo; rodear; dibujar cuadrado; "
-        "poner recuadro; hacer una línea",
+        "poner recuadro; hacer una línea; dibujar una nube; rodear con una nube; "
+        "dibujar un polígono; línea con esquinas",
+    ),
+    "measure": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "cuánto mide una pared; medir un plano; calcular metros cuadrados; medir una habitación; "
+        "poner la escala; sacar los metros de una obra; medir un terreno; sumar superficies",
     ),
     "eraser": QT_TRANSLATE_NOOP(
         "Everyday",
@@ -184,6 +227,21 @@ REQUESTS = {
     "my_data": QT_TRANSLATE_NOOP(
         "Everyday", "poner mi nombre; poner mi dni; rellenar con mis datos; rellenar solo"
     ),
+    "clear_form": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "borrar lo rellenado; borrar lo escrito en el formulario; empezar de nuevo; "
+        "limpiar formulario; dejar en blanco; formulario en blanco; quitar lo rellenado",
+    ),
+    "export_form": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "sacar datos del formulario; exportar datos; pasar formulario a excel; "
+        "guardar lo rellenado; copiar datos de un formulario; exportar fdf",
+    ),
+    "import_form": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "meter datos en el formulario; importar datos; rellenar desde un archivo; "
+        "rellenar con otro formulario; abrir fdf; abrir xfdf; importar fdf; importar xfdf",
+    ),
     "fill_series": QT_TRANSLATE_NOOP(
         "Everyday", "rellenar muchos pdf; rellenar desde excel; cartas a varios clientes"
     ),
@@ -215,6 +273,11 @@ REQUESTS = {
         "firmar pdf; firma digital; firma electrónica; firmar con dni; firmar con dnie; "
         "firmar digitalmente; autofirma; firma con validez legal; certificado digital",
     ),
+    "sign_close": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "cerrar documento; bloquear pdf; que nadie lo cambie; que no se pueda modificar; "
+        "firmar y bloquear; última firma; proteger contra cambios",
+    ),
     "check_signatures": QT_TRANSLATE_NOOP(
         "Everyday", "ver firma; firma válida; saber si está firmado; quién firma; validar firma"
     ),
@@ -240,7 +303,9 @@ REQUESTS = {
     "page_marks": QT_TRANSLATE_NOOP(
         "Everyday",
         "numerar páginas; poner número de página; poner encabezado; poner pie de página; "
-        "poner marca de agua; quitar marca de agua",
+        "poner marca de agua; quitar marca de agua; poner mi logo en todas las páginas; "
+        "papel con membrete; cambiar el color del fondo; foliar un expediente; "
+        "numerar varios documentos seguidos",
     ),
     "attachments": QT_TRANSLATE_NOOP(
         "Everyday", "adjuntar archivo; ver adjuntos; meter un archivo dentro; sacar adjunto"
@@ -257,7 +322,9 @@ REQUESTS = {
         "escribir un pdf nuevo; cuaderno en blanco",
     ),
     "split": QT_TRANSLATE_NOOP(
-        "Everyday", "separar pdf; dividir pdf; partir pdf; cortar pdf; separar páginas"
+        "Everyday",
+        "separar pdf; dividir pdf; partir pdf; cortar pdf; separar páginas; dividir por tamaño; "
+        "partir en trozos de 10 megas; el archivo es muy grande para el correo",
     ),
     "extract_pages": QT_TRANSLATE_NOOP(
         "Everyday",
@@ -277,6 +344,11 @@ REQUESTS = {
         "pdf a jpg; pasar pdf a jpg; convertir pdf a jpg; pdf a imagen; pdf a png; pdf a foto; "
         "convertir pdf a imagen; guardar como imagen; pdf a texto; pdf a txt; convertir pdf",
     ),
+    "to_powerpoint": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "pdf a powerpoint; pasar pdf a powerpoint; convertir pdf a powerpoint; pdf a ppt; "
+        "pdf a pptx; pdf a presentación; pdf a diapositivas; editar una presentación en pdf",
+    ),
     "to_excel": QT_TRANSLATE_NOOP(
         "Everyday",
         "pdf a excel; pasar pdf a excel; convertir pdf a excel; copiar una tabla; sacar una tabla; "
@@ -287,11 +359,16 @@ REQUESTS = {
         "sacar fotos de un pdf; sacar las fotos; extraer imágenes; guardar una foto del pdf; "
         "guardar las imágenes; copiar una foto del pdf; recuperar fotos",
     ),
+    "task_list": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "hacer varias cosas a la vez; hacer siempre lo mismo; reconocer y comprimir una carpeta; "
+        "automatizar tareas; guardar una lista de tareas; hacer todo de una vez",
+    ),
     "many_files": QT_TRANSLATE_NOOP(
         "Everyday",
         "comprimir varios pdf; comprimir muchos pdf; convertir varios archivos; "
         "convertir una carpeta; pasar muchos word a pdf; varias fotos a la vez; "
-        "hacer lo mismo con todos; reconocer varios pdf; por lotes",
+        "hacer lo mismo con todos; reconocer varios pdf; por lotes; numerar varios pdf",
     ),
     "to_word": QT_TRANSLATE_NOOP(
         "Everyday",
@@ -302,7 +379,11 @@ REQUESTS = {
         "Everyday",
         "editar pdf; editar texto; cambiar texto; modificar texto; modificar pdf; borrar texto; "
         "quitar texto; eliminar texto; borrar palabra; cambiar palabra; sustituir palabra; "
-        "corregir error; corregir errata",
+        "corregir error; corregir errata; superíndice; subíndice; letra pequeña arriba; "
+        "metros cuadrados; poner viñetas; hacer una lista; lista numerada; numerar una lista; "
+        "sangría; tachar una palabra del texto; separar las letras; editar un pdf escaneado; "
+        "editar escaneado; cambiar el texto de una foto; cambiar texto de una imagen; "
+        "corregir un documento escaneado",
     ),
     "replace": QT_TRANSLATE_NOOP(
         "Everyday",
@@ -313,13 +394,28 @@ REQUESTS = {
     "edit_images": QT_TRANSLATE_NOOP(
         "Everyday",
         "quitar imagen; borrar imagen; borrar foto; cambiar imagen; mover imagen; mover foto; "
-        "quitar logo; editar pdf",
+        "quitar logo; girar imagen; voltear imagen; recortar imagen; recortar foto; traer al "
+        "frente; enviar al fondo; editar pdf",
+    ),
+    "edit_shapes": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "quitar una línea; borrar una raya; borrar una línea; quitar un recuadro; borrar un "
+        "cuadro; mover una línea; quitar una tabla; borrar los bordes; cambiar el color de una "
+        "tabla; cambiar el color de fondo; hacer una línea más gruesa; alargar una línea",
     ),
     "redact": QT_TRANSLATE_NOOP(
         "Everyday",
         "tapar dni; tachar dni; tachar datos; borrar datos; ocultar datos; ocultar texto; "
         "tapar texto; tapar nombre; poner negro; censurar pdf; típex; blanquear; anonimizar; "
         "protección de datos",
+    ),
+    "find_data": QT_TRANSLATE_NOOP(
+        "Everyday",
+        "buscar dni; buscar y tapar; tapar todos los dni; tapar teléfonos; tapar correos; "
+        "tapar emails; tapar cuentas; tapar iban; tapar tarjetas; ocultar datos personales; "
+        "tapar datos personales; borrar datos personales; quitar datos personales; "
+        "encontrar datos personales; tapar un nombre en todo el documento; "
+        "tapar cif; anonimizar un documento; rgpd",
     ),
     "prepare_send": QT_TRANSLATE_NOOP(
         "Everyday",
