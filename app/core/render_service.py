@@ -59,7 +59,7 @@ from app.core.places import Place, PlaceSearch, Wanted
 from app.core.plan_lines import PlanLines, plan_lines
 from app.core.properties import read_properties
 from app.core.saving import FAILED as SAVE_FAILED
-from app.core.saving import SaveError, put_in_place, write_copy
+from app.core.saving import SaveError, put_in_place, write_copy, written_again_from
 from app.core.search import (
     DEFAULT_OPTIONS,
     PageText,
@@ -475,6 +475,19 @@ def _open_checked(source, password: str | None):
     return doc
 
 
+def _to_go_on(doc, password: str | None):
+    """The document to go on with after a save that failed (``saving.ADDED``)."""
+    data = written_again_from(doc)
+    if data is None:
+        return doc
+    try:
+        new = _open_checked(data, password)
+    except Exception:
+        return doc
+    doc.close()
+    return new
+
+
 def _save_document(doc, path: str, password: str | None, target: str, seal=None, placed=None):
     """Save the open ``doc`` (which lives in ``path``) into ``target``.
 
@@ -495,7 +508,7 @@ def _save_document(doc, path: str, password: str | None, target: str, seal=None,
     try:
         temp = write_copy(doc, target, password)
     except SaveError as error:
-        raise _SaveFailed(doc, error) from error
+        raise _SaveFailed(_to_go_on(doc, password), error) from error
     if not _same_file(path, target):
         # "Save as": the document being read is not touched if this fails.
         try:
@@ -504,9 +517,10 @@ def _save_document(doc, path: str, password: str | None, target: str, seal=None,
         except SaveError as error:
             with contextlib.suppress(OSError):
                 temp.unlink()
-            raise _SaveFailed(doc, error) from error
+            raise _SaveFailed(_to_go_on(doc, password), error) from error
         except Exception as error:
-            raise _SaveFailed(doc, SaveError(SAVE_FAILED, str(error))) from error
+            failure = SaveError(SAVE_FAILED, str(error))
+            raise _SaveFailed(_to_go_on(doc, password), failure) from error
         doc.close()
         return new
     # Read before it takes its place, whenever it fits in memory: an antivirus

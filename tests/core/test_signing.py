@@ -65,23 +65,45 @@ def test_a_real_boe_document_can_be_signed(sample, signer, tmp_path):
 
 @pytest.mark.parametrize("close", [False, True])
 @pytest.mark.parametrize("visible", [False, True])
-def test_a_page_with_null_instead_of_notes_can_be_signed(sample, signer, tmp_path, close, visible):
+@pytest.mark.parametrize("name", ["largo.pdf", "boe.pdf"])
+def test_nulls_do_not_stop_the_signature(sample, signer, tmp_path, name, close, visible):
     """Julen's round with 1.4.0: undoing a change leaves «/Annots null»."""
     import pymupdf
 
     source = tmp_path / "deshecho.pdf"
-    with pymupdf.open(sample("largo.pdf")) as doc:
+    with pymupdf.open(sample(name)) as doc:
         for page in doc:
             doc.xref_set_key(page.xref, "Annots", "null")
             doc.xref_set_key(page.xref, "CropBox", "null")
-        doc.xref_set_key(doc.pdf_catalog(), "AcroForm", "null")
+        for key in ("AcroForm", "Metadata", "Perms", "DSS", "Extensions", "Names"):
+            doc.xref_set_key(doc.pdf_catalog(), key, "null")
         doc.save(source)
     place = signing.Visible(1, (100, 100, 300, 180), None, "") if visible else None
     target = sign_pdf(source, tmp_path / "firmado.pdf", signer, place, close=close)
     ((signature, status),) = check_signatures(target, signer.signing_cert)
     assert status.intact and status.valid and status.trusted
-    assert target.read_bytes().startswith(source.read_bytes())
+    if name != "boe.pdf":  # that one has to be written again
+        assert target.read_bytes().startswith(source.read_bytes())
     assert (signature.docmdp_level == MDPPerm.NO_CHANGES) is close
+
+
+@pytest.mark.parametrize("close", [False, True])
+def test_a_form_with_nulls_can_be_signed_twice(sample, signer, tmp_path, close):
+    import pymupdf
+
+    source = tmp_path / "formulario.pdf"
+    with pymupdf.open(sample("formulario.pdf")) as doc:
+        catalog = doc.pdf_catalog()
+        doc.xref_set_key(catalog, "Metadata", "null")
+        for key in ("SigFlags", "XFA", "CO", "NeedAppearances"):
+            doc.xref_set_key(catalog, f"AcroForm/{key}", "null")
+        doc.save(source)
+    place = signing.Visible(0, (100, 100, 300, 180), None, "")
+    first = sign_pdf(source, tmp_path / "una.pdf", signer, place)
+    second = sign_pdf(first, tmp_path / "dos.pdf", signer, place, close=close)
+    results = check_signatures(second, signer.signing_cert)
+    assert len(results) == 2
+    assert all(status.intact and status.valid for _signature, status in results)
 
 
 def test_signing_a_signed_document_keeps_the_first_signature(sample, signer, tmp_path):
