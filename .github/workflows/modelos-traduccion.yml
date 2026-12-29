@@ -7,6 +7,7 @@ name: Modelos de traducción
 # Runs when the list of models or this file changes, or by hand.
 on:
   push:
+    branches: ["**"]  # not with tags: a Release has nothing to do with the models
     paths:
       - tools/modelos_traduccion.py
       - .github/workflows/modelos-traduccion.yml
@@ -34,8 +35,9 @@ jobs:
           python-version: "3.13"
       - name: Install the converter (only here, never in the program)
         run: |
-          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
-          python -m pip install ctranslate2==4.9.2 sentencepiece==0.2.3 transformers huggingface_hub sacremoses
+          # Fixed versions: with torch 2.16 the models of 2020 no longer opened.
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0 numpy==2.5.5
+          python -m pip install ctranslate2==4.9.2 sentencepiece==0.2.3 transformers==5.27.1 huggingface_hub==2.7.0 sacremoses==0.2.0
       - name: Convert and check every model
         run: python tools/modelos_traduccion.py salida
       - name: Show sizes and fingerprints
@@ -62,4 +64,9 @@ jobs:
               gh release upload "$TAG" "$file"
             fi
           done
+          # The fingerprints of what is published, not of what was made today.
+          gh release view "$TAG" --json assets --jq \
+            '.assets[] | select(.name | endswith(".zip")) | (.digest | ltrimstr("sha256:")) + "  " + .name' \
+            > salida/SHA256SUMS.txt
+          test "$(wc -l < salida/SHA256SUMS.txt)" -gt 1
           gh release upload "$TAG" salida/SHA256SUMS.txt --clobber
