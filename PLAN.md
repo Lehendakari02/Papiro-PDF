@@ -3122,6 +3122,11 @@ Notas de R.5 «Preparar la publicación» (15/12/2026):
       siguiente perdía lo hecho antes del fallo → el motor da por guardado lo que ha escrito
       aunque el archivo no llegue a su sitio → se sigue desde la copia escrita
       (`saving.written_again_from`).
+- **Release v1.4.0 publicada por Julen el 29/12/2026.** Al publicarla arrancó también
+  «Modelos de traducción» y dejó la lista de huellas (`SHA256SUMS.txt`) de los modelos con uno
+  solo → GitHub no mira los `paths` cuando se sube una etiqueta, y con torch 2.16 (sin versión
+  fija) ya no se convertían → ahora no arranca con etiquetas, las versiones son fijas y la lista
+  sale de lo que hay publicado. «Traducir» no se vio afectado: usa las huellas de su código.
 - **Aviso de virus al descargar (28/12/2026, visto por Julen):** Firefox decía que el
   programa de prueba de la PR 249 «contiene un virus» → no era Papiro: Firefox pregunta a
   Google, y Google tenía marcado el almacén de GitHub Actions del que salía
