@@ -145,5 +145,6 @@ Papiro-PDF/
     ui/            # pruebas de la interfaz
     ejemplos/      # PDFs de prueba
   packaging/       # cómo se crea el programa de Windows y el instalador
+  web/             # la página web de Papiro (docs/pagina-web.md); no va dentro del programa
   .github/workflows/  # pruebas y creación automática del instalador y la portátil
 ```

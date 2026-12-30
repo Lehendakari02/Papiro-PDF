@@ -9,10 +9,13 @@ Estado: ⬜ pendiente · 🔄 en curso · ✅ hecho
 
 **Dónde está el proyecto (29/12/2026):** la versión 1.4.0 está publicada para Windows, Mac y Linux, con
 todo lo de este plan dentro. No queda nada por programar en el ordenador. Lo que sigue:
-1. La **versión móvil**, en su repositorio, [`Papiro-PDF-movil`](https://github.com/Lehendakari02/Papiro-PDF-movil).
-2. **Después del móvil**, actualizar las fichas y anunciarlo, y lo que respondan los sitios donde se ha
-   mandado: [`docs/publicacion.md`](docs/publicacion.md).
-3. **1 de marzo de 2027**, volver a pedir la firma gratuita de Windows (mismo archivo).
+1. La **página web de Papiro**, en `papiro.julenuria.es`: hecha en `web/`, falta ponerla en su dirección
+   ([`docs/pagina-web.md`](docs/pagina-web.md)). Es el enlace que se pasa a la gente en vez del de GitHub.
+2. La **versión de Android**, en su repositorio, [`Papiro-PDF-movil`](https://github.com/Lehendakari02/Papiro-PDF-movil).
+   Allí solo se termina la app y se publica su APK (Julen, 30/12/2026).
+3. **Después de Android, y desde este repositorio**: el botón de Android en la web, actualizar las fichas y
+   anunciarlo, y lo que respondan los sitios donde se ha mandado: [`docs/publicacion.md`](docs/publicacion.md).
+4. **1 de marzo de 2027**, volver a pedir la firma gratuita de Windows (mismo archivo).
 
 Las tareas de abajo con 🔶 están hechas y unidas: solo les falta una prueba con algo que Julen no
 tiene a mano (un lector de DNIe, un Mac o un Linux de verdad, NVDA, un portátil viejo…). No frenan nada
