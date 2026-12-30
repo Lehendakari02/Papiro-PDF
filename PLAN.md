@@ -7,9 +7,9 @@
 
 Estado: ⬜ pendiente · 🔄 en curso · ✅ hecho
 
-**Dónde está el proyecto (29/12/2026):** la versión 1.4.0 está publicada para Windows, Mac y Linux, con
+**Dónde está el proyecto (30/12/2026):** la versión 1.4.1 está publicada para Windows, Mac y Linux, con
 todo lo de este plan dentro. No queda nada por programar en el ordenador. Lo que sigue:
-1. La **página web de Papiro**, en `papiro.julenuria.es`: hecha en `web/`, falta ponerla en su dirección
+1. La **página web de Papiro** ya está en [papiro.julenuria.es](https://papiro.julenuria.es)
    ([`docs/pagina-web.md`](docs/pagina-web.md)). Es el enlace que se pasa a la gente en vez del de GitHub.
 2. La **versión de Android**, en su repositorio, [`Papiro-PDF-movil`](https://github.com/Lehendakari02/Papiro-PDF-movil).
    Allí solo se termina la app y se publica su APK (Julen, 30/12/2026).
@@ -3150,6 +3150,11 @@ Notas de R.5 «Preparar la publicación» (15/12/2026):
   todos (tarea 7.3d); novedades en [`docs/novedades-1.4.1.md`](docs/novedades-1.4.1.md).
   winget: el robot no manda la 1.4.1 mientras la petición de la 1.4.0 espere; cuando la
   acepten, lanzar «Subir a winget» a mano.
+  - Al publicarla, el botón de Windows de la web dejó de descargar unos minutos → GitHub dio
+    un error suyo al bajar los modelos de traducción de una prueba, y la versión ya era «la
+    última» sin tener sus archivos → esa descarga se reintenta, y las versiones se publican
+    como *pre-release* hasta que están todos los archivos (trabajo «Poner la versión como la
+    última»; [`docs/publicacion.md`](docs/publicacion.md)).
 - **Aviso de virus al descargar (28/12/2026, visto por Julen):** Firefox decía que el
   programa de prueba de la PR 249 «contiene un virus» → no era Papiro: Firefox pregunta a
   Google, y Google tenía marcado el almacén de GitHub Actions del que salía
