@@ -17,8 +17,10 @@ Las cuentas son de Julen y sus claves están en Bitwarden; aquí nunca van clave
 pantalla azul de Windows. La rechazaron porque el proyecto era poco conocido: contar entonces dónde está publicado.
 
 ## Cuando la versión móvil esté completa
-Papiro no se anuncia hasta entonces. Lo hace la misma sesión que termine el móvil (con este repositorio también
-abierto), de una vez:
+Papiro no se anuncia hasta entonces. La sesión del móvil solo termina la app de Android y publica su APK; lo de aquí
+se hace **desde este repositorio**, de una vez (Julen, 30/12/2026). De allí hace falta: enlace del APK, versión,
+Android mínimo, qué hace y qué no frente a la de ordenador, capturas y cómo se instala.
+0. La página web: el botón de Android ([`pagina-web.md`](pagina-web.md)). Es el enlace del anuncio.
 1. README y descripción del repositorio: el móvil y su descarga (un APK desde GitHub, sin Google Play).
 2. AlternativeTo: añadir Android a la ficha. Uptodown: ficha nueva para Android.
 3. Ko-fi y GitHub Sponsors: el texto que dice «Windows, Mac y Linux».

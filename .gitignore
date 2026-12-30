@@ -13,3 +13,4 @@ Thumbs.db
 *.egg-info/
 .ruff_cache/
 app/_build_info.py
+web/site/

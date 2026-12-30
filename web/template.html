@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{description}">
+{robots}
+<link rel="canonical" href="{url}">
+{alternates}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Papiro PDF">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{description}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{share_image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3846c4">
+<link rel="icon" href="{root}favicon.ico" sizes="48x48">
+<link rel="icon" href="{root}icono-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="{root}apple-touch-icon.png">
+<link rel="preload" href="{root}inter-extrabold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{root}{css}">
+<script type="application/ld+json">{jsonld}</script>
+</head>
+<body>
+<a class="skip" href="#main">{skip}</a>
+<div class="hero">
+<header class="wrap top">
+<a class="brand" href="{home_href}"><img src="{root}icono-96.png" width="44" height="44" alt=""><span>Papiro PDF</span></a>
+<nav aria-label="{languages}">{language_links}</nav>
+</header>
+<main id="main">
+<section class="wrap first">
+<div class="say">
+<h1>Papiro PDF</h1>
+<p class="lead">{lead}</p>
+<p class="sub">{sub}</p>
+<div class="phone" id="phone" hidden>
+<p>{phone}</p>
+<button type="button" id="share" data-copied="{copied}">{share}</button>
+</div>
+<div class="gets" id="gets">
+<a class="get on" data-os="windows" data-steps="windows" href="{windows}"><b>{for_windows}</b><small>{win_note}</small></a>
+<a class="get" data-os="mac" href="#mac"><b>{for_mac}</b><small>{mac_note}</small></a>
+<a class="get" data-os="linux" data-steps="linux" href="{linux}"><b>{for_linux}</b><small>{linux_note}</small></a>
+</div>
+</div>
+<div class="scroll">
+<img src="{root}img/anotar.webp" srcset="{root}img/anotar-960.webp 960w, {root}img/anotar.webp 1800w" sizes="(max-width: 960px) 90vw, 720px" width="1800" height="1235" alt="{shot_alt}" fetchpriority="high">
+</div>
+</section>
+</div>
+
+<section class="wrap does">
+<h2>{features}</h2>
+<div class="grid">{features_html}</div>
+</section>
+
+<section class="private">
+<div class="wrap">
+<h2>{private}</h2>
+<p>{private_t}</p>
+</div>
+</section>
+
+<section class="wrap install" id="download">
+<h2>{download}</h2>
+<div class="cols">
+<div id="windows" tabindex="-1">
+<h3>Windows</h3>
+<p class="started" role="status" data-text="{started}"></p>
+<a class="get on" data-steps="windows" href="{windows}"><b>{win_b}</b><small>{win_note} · 75 MB</small></a>
+<ol>{win_steps}</ol>
+</div>
+<div id="mac" tabindex="-1">
+<h3>Mac</h3>
+<p class="started" role="status" data-text="{started}"></p>
+<a class="get on" data-steps="mac" href="{mac}"><b>{mac_b1}</b><small>{mac_b1n} · 64 MB</small></a>
+<a class="get on" data-steps="mac" href="{mac_intel}"><b>{mac_b2}</b><small>76 MB</small></a>
+<p class="which">{mac_which}</p>
+<ol>{mac_steps}</ol>
+</div>
+<div id="linux" tabindex="-1">
+<h3>Linux</h3>
+<p class="started" role="status" data-text="{started}"></p>
+<a class="get on" data-steps="linux" href="{linux}"><b>{linux_b}</b><small>{linux_note} · 164 MB</small></a>
+<ol>{linux_steps}</ol>
+</div>
+</div>
+<p class="updates">{updates}</p>
+</section>
+</main>
+
+<footer>
+<div class="wrap foot">
+<div class="thanks">
+<p>{support_t}</p>
+<a class="give" href="https://ko-fi.com/papiropdf">{support}</a>
+</div>
+<div class="small">
+<p>{site_privacy}</p>
+<p><a href="{repo}/issues">{issue}</a> <a href="{repo}">{source}</a> <a href="https://julenuria.es">{made_by}</a></p>
+</div>
+</div>
+</footer>
+<script src="{root}{js}" defer></script>
+</body>
+</html>
