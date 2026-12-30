@@ -9,10 +9,13 @@ Estado: ⬜ pendiente · 🔄 en curso · ✅ hecho
 
 **Dónde está el proyecto (29/12/2026):** la versión 1.4.0 está publicada para Windows, Mac y Linux, con
 todo lo de este plan dentro. No queda nada por programar en el ordenador. Lo que sigue:
-1. La **versión móvil**, en su repositorio, [`Papiro-PDF-movil`](https://github.com/Lehendakari02/Papiro-PDF-movil).
-2. **Después del móvil**, actualizar las fichas y anunciarlo, y lo que respondan los sitios donde se ha
-   mandado: [`docs/publicacion.md`](docs/publicacion.md).
-3. **1 de marzo de 2027**, volver a pedir la firma gratuita de Windows (mismo archivo).
+1. La **página web de Papiro**, en `papiro.julenuria.es`: hecha en `web/`, falta ponerla en su dirección
+   ([`docs/pagina-web.md`](docs/pagina-web.md)). Es el enlace que se pasa a la gente en vez del de GitHub.
+2. La **versión de Android**, en su repositorio, [`Papiro-PDF-movil`](https://github.com/Lehendakari02/Papiro-PDF-movil).
+   Allí solo se termina la app y se publica su APK (Julen, 30/12/2026).
+3. **Después de Android, y desde este repositorio**: el botón de Android en la web, actualizar las fichas y
+   anunciarlo, y lo que respondan los sitios donde se ha mandado: [`docs/publicacion.md`](docs/publicacion.md).
+4. **1 de marzo de 2027**, volver a pedir la firma gratuita de Windows (mismo archivo).
 
 Las tareas de abajo con 🔶 están hechas y unidas: solo les falta una prueba con algo que Julen no
 tiene a mano (un lector de DNIe, un Mac o un Linux de verdad, NVDA, un portátil viejo…). No frenan nada
@@ -3035,6 +3038,10 @@ Notas:
   sale del PDF lleva `:Zone.Identifier` con `ZoneId=3`, como en Outlook.
 
 Notas de R.5 «Preparar la publicación» (15/12/2026):
+- **La foto del enlace salía cortada en WhatsApp** (30/12/2026). Causa: se compartía `/releases/latest`, y a los
+  enlaces de una versión GitHub les dibuja una foto suya, ancha y con letra pequeña, que WhatsApp recorta en cuadrado.
+  Arreglo: foto propia (`docs/capturas/compartir.jpg`), compartir la dirección del repositorio y las descargas
+  arriba del README. Cómo se pone y se cambia: `docs/publicacion.md`, «El enlace que se comparte».
 - **Página de GitHub:** el README lleva una captura arriba, una sección
   «Capturas», «Apoyar el proyecto» y un resumen «In English» (para winget,
   AlternativeTo y quien llegue en inglés). Las capturas (`docs/capturas/`) se

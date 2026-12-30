@@ -1,0 +1,73 @@
+name: Web
+
+# The web page of Papiro PDF (web/, docs/pagina-web.md):
+# - on every pull request that touches it: its tests and the accessibility check;
+# - when it reaches main: the same, and then it is copied to the server.
+# The server's key can only write in this page's folder, and pull requests from
+# other accounts never get it. Without the secrets, nothing is published.
+on:
+  pull_request:
+    paths:
+      - "web/**"
+      - ".github/workflows/web.yml"
+      - ".github/accesibilidad.js"
+  push:
+    branches: [main]
+    paths:
+      - "web/**"
+      - ".github/workflows/web.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    name: Probar y publicar la web
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.13"
+      - name: Test and build the page
+        run: |
+          python -m unittest discover web
+          python web/build.py
+      - name: Check the accessibility
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.63.0 axe-core@4.14.1
+          npx playwright install --with-deps chromium
+          node .github/accesibilidad.js web/site
+      - name: Copy it to the server
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          HOST: ${{ secrets.SERVIDOR_HOST }}
+          HUELLA: ${{ secrets.SERVIDOR_HUELLA }}
+          LLAVE: ${{ secrets.SERVIDOR_LLAVE }}
+        run: |
+          if [ -z "$LLAVE" ] || [ -z "$HOST" ] || [ -z "$HUELLA" ]; then
+            echo "::notice::Faltan los Secrets del servidor: la web no se publica."
+            exit 0
+          fi
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$HUELLA" > ~/.ssh/known_hosts
+          printf '%s\n' "$LLAVE" > ~/.ssh/llave
+          chmod 600 ~/.ssh/llave ~/.ssh/known_hosts
+          trap 'rm -f ~/.ssh/llave' EXIT
+          ssh="ssh -i $HOME/.ssh/llave -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=20 -o ServerAliveInterval=15 -o ServerAliveCountMax=4"
+          # The network fails now and then: three tries.
+          for try in 1 2 3; do
+            if rsync -rlz --delete --delay-updates --chmod=D755,F644 -e "$ssh" web/site/ "webs@$HOST:"; then
+              echo "Web publicada."
+              exit 0
+            fi
+            [ "$try" = 3 ] || sleep $((try * 30))
+          done
+          echo "::error::No se ha podido copiar la web al servidor tras 3 intentos."
+          exit 1
