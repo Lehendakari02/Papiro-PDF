@@ -25,8 +25,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PINNED = ROOT / "packaging" / "versiones-fijadas.txt"
 BUILT_HERE = ("pymupdf", "sentencepiece", "cryptography", "pyinstaller")
-# Not for the program, and not made for Intel: left out.
-LEFT_OUT = ("onnxruntime", "pymupdf-layout", "pymupdf4llm", "ruff")
+# Not for the program on a Mac, or not made for Intel: left out.
+LEFT_OUT = ("onnxruntime", "pymupdf-layout", "pymupdf4llm", "ruff", "python-pkcs11")
+# What writes the Python side of PyMuPDF. The same version its makers use for
+# the Apple chip: both kinds of Mac share those files (universal_mac.py).
+SWIG = "swig==4.3.1"
 MINIMUM_MAC = "14.0"  # as the program (packaging/build.py)
 
 
@@ -68,6 +71,11 @@ def build(folder: Path, name: str, version: str) -> None:
         ).stdout.strip()
         environment["OPENSSL_DIR"] = openssl
         environment["OPENSSL_STATIC"] = "1"
+    if name == "pymupdf":
+        environment["PYMUPDF_SETUP_SWIG_PIP"] = SWIG
+        # For this Python only, not for several: for several, this SWIG writes
+        # calls that Python 3.13 no longer has. The Python files are the same.
+        environment["PYMUPDF_SETUP_PY_LIMITED_API"] = "0"
     if name in WHEEL_NAMES:
         # Asked for by its name, pip would refuse what it builds (another name).
         wanted = f"https://files.pythonhosted.org/packages/source/{name[0]}/{name}/{name}-{version}.tar.gz"

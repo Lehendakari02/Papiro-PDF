@@ -87,10 +87,12 @@ jobs:
           $folder = "manifests/p/PapiroPDF/PapiroPDF"
           gh api "repos/microsoft/winget-pkgs/contents/$folder/$version" --silent 2>$null
           if ($LASTEXITCODE -eq 0) { Skip "$version is already in winget." }
+          # One request at a time: a second one while the first waits is only noise
+          # for the people who review them. Once it is accepted, run this by hand.
           $open = gh api -X GET search/issues `
-            -f q="repo:microsoft/winget-pkgs is:pr is:open in:title $env:PACKAGE $version" `
+            -f q="repo:microsoft/winget-pkgs is:pr is:open in:title $env:PACKAGE" `
             --jq .total_count
-          if ([int]$open -gt 0) { Skip "a request for $version is already waiting in winget-pkgs." }
+          if ([int]$open -gt 0) { Skip "a request for $env:PACKAGE is already waiting in winget-pkgs." }
           gh api "repos/microsoft/winget-pkgs/contents/$folder" --silent 2>$null
           $kind = if ($LASTEXITCODE -eq 0) { "update" } else { "new" }
           $global:LASTEXITCODE = 0

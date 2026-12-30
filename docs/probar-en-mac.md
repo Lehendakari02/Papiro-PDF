@@ -5,9 +5,8 @@ Cada tarea de Mac añade al final lo que hay que probar de nuevo.
 
 ## Antes de empezar
 - El Mac tiene que tener **macOS 14 o más nuevo**: menú Apple () → «Acerca de
-  este Mac». Debe decir «macOS Sonoma 14», «Sequoia 15» o «Tahoe 26». Si pone
-  «Chip Apple M1» (o M2, M3…), el archivo es el `-mac.dmg`; si pone
-  «Procesador Intel», el `-mac-intel.dmg`.
+  este Mac». Debe decir «macOS Sonoma 14», «Sequoia 15» o «Tahoe 26». El
+  archivo es el mismo con chip de Apple y con procesador Intel.
 - El archivo que llega es un `.zip` con un `.dmg` dentro (lo descarga Julen de
   GitHub y lo pasa).
 

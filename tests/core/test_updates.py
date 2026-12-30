@@ -45,10 +45,6 @@ def as_on_windows(monkeypatch):
 def test_a_mac_never_takes_the_windows_installer(monkeypatch):
     assert updates.installer_suffix("darwin") == "-mac.dmg"
     assert updates.installer_suffix("win32") == "-instalador.exe"
-    # Each kind of Mac takes its own: the Intel one never takes the Apple chip's.
-    assert updates.installer_suffix("darwin", "arm64") == "-mac.dmg"
-    assert updates.installer_suffix("darwin", "x86_64") == "-mac-intel.dmg"
-    assert not "Papiro-PDF-0.2.0-mac-intel.dmg".endswith(updates.installer_suffix("darwin"))
     monkeypatch.setattr(updates, "INSTALLER_SUFFIX", updates.installer_suffix("darwin"))
     release = parse_release(
         github_release(assets=[github_asset("Papiro-PDF-0.2.0-instalador.exe")])
@@ -57,11 +53,10 @@ def test_a_mac_never_takes_the_windows_installer(monkeypatch):
     assert not release.ready_for(portable=False)
 
 
-@pytest.mark.parametrize("machine", ["arm64", "x86_64"])
-def test_each_mac_takes_its_own_dmg_from_a_release(monkeypatch, machine):
-    """The files the release attaches (ejecutable.yml): the program picks its
-    own kind and never the copies with a fixed name, meant for links."""
-    suffix = updates.installer_suffix("darwin", machine)
+def test_a_mac_takes_its_dmg_from_a_release(monkeypatch):
+    """The files the release attaches (ejecutable.yml): the program never picks
+    the copies with a fixed name, meant for links, nor the one for old versions."""
+    suffix = updates.installer_suffix("darwin")
     monkeypatch.setattr(updates, "INSTALLER_SUFFIX", suffix)
     names = [
         "Papiro-PDF-0.2.0-instalador.exe",
