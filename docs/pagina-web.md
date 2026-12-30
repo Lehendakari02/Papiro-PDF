@@ -16,8 +16,9 @@ de descarga para cada sistema. Está en español, inglés, catalán, euskera y g
 - **Los botones llevan siempre a la última versión** (`releases/latest/download/…`): publicar una versión no obliga a
   tocar la web. Solo el tamaño (75 MB…) está escrito en `web/template.html`; se corrige si cambia mucho.
 - **Se marca en amarillo el sistema de quien entra**. Al pulsar, empieza la descarga y la página baja a los pasos: el
-  aviso azul de Windows y el del Mac son donde la gente se pierde. En el Mac se elige antes entre chip de Apple e
-  Intel, porque el navegador no lo sabe decir.
+  aviso azul de Windows y el del Mac son donde la gente se pierde. Hay un solo botón de
+  Mac, el del chip de Apple; el de Intel va en un enlace debajo, porque el navegador no sabe decir cuál es y dos
+  botones confundían («siempre es Windows, Mac y Linux y punto», Julen, 30/12/2026).
 - **En el móvil**, lo primero es un botón para pasarse el enlace al ordenador: un `.exe` en el móvil no sirve.
 - **No pide nada a nadie**: ni letra ni contador de fuera, ni cookies. La página lo promete y una prueba lo vigila.
 - El pie lleva «Hecho por Julen». GitHub solo sale en el pie.

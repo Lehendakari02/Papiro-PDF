@@ -44,7 +44,7 @@
 </div>
 <div class="gets" id="gets">
 <a class="get on" data-os="windows" data-steps="windows" href="{windows}"><b>{for_windows}</b><small>{win_note}</small></a>
-<a class="get" data-os="mac" href="#mac"><b>{for_mac}</b><small>{mac_note}</small></a>
+<a class="get" data-os="mac" data-steps="mac" href="{mac}"><b>{for_mac}</b><small>{mac_note}</small></a>
 <a class="get" data-os="linux" data-steps="linux" href="{linux}"><b>{for_linux}</b><small>{linux_note}</small></a>
 </div>
 </div>
@@ -79,8 +79,7 @@
 <h3>Mac</h3>
 <p class="started" role="status" data-text="{started}"></p>
 <a class="get on" data-steps="mac" href="{mac}"><b>{mac_b1}</b><small>{mac_b1n} · 64 MB</small></a>
-<a class="get on" data-steps="mac" href="{mac_intel}"><b>{mac_b2}</b><small>76 MB</small></a>
-<p class="which">{mac_which}</p>
+<p class="which"><a data-steps="mac" href="{mac_intel}">{mac_b2}</a> (76 MB). {mac_which}</p>
 <ol>{mac_steps}</ol>
 </div>
 <div id="linux" tabindex="-1">

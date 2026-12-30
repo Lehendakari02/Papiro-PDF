@@ -37,10 +37,10 @@
     "Windowsek ordenagailua babestu duela esaten badu («Windows protegió su PC»), sakatu «Más información» eta gero «Ejecutar de todas formas». Programa berria eta doakoa delako agertzen da, eta oraindik ez daramalako ordainpeko sinadurarik.",
     "Jarraitu instalatzailearen urratsei."
   ],
-  "mac_b1": "Apple txipa duen Mac",
-  "mac_b1n": "M1, M2, M3 edo berriagoa",
-  "mac_b2": "Intel prozesadorea duen Mac",
-  "mac_which": "Ez dakizu zein den zurea? Apple menua → «Acerca de este Mac».",
+  "mac_b1": "Deskargatu Macerako",
+  "mac_b1n": "Apple txiparekin: M1, M2, M3…",
+  "mac_b2": "Zure Mac-a zaharragoa da, Intelekin? Deskargatu beste bertsio hau",
+  "mac_which": "Ez dakizu zein den zurea? Apple menua → «Acerca de este Mac». 2021etik aurrera atera diren ia guztiek Apple txipa dute.",
   "mac_s": [
     "Ireki fitxategia eta arrastatu Papiro PDF «Aplicaciones» karpetaren gainera.",
     "Ireki handik. Mac-ak ezin duela egiaztatu esango du: sakatu «Hecho».",

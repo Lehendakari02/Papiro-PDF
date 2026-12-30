@@ -37,10 +37,10 @@
     "Si Windows avisa que ha protegit l’ordinador («Windows protegió su PC»), prem «Más información» i després «Ejecutar de todas formas». Surt perquè el programa és nou i gratuït i encara no porta una signatura de pagament.",
     "Segueix els passos de l’instal·lador."
   ],
-  "mac_b1": "Mac amb xip d’Apple",
-  "mac_b1n": "M1, M2, M3 o més nou",
-  "mac_b2": "Mac amb processador Intel",
-  "mac_which": "No saps quin tens? Menú Apple → «Acerca de este Mac».",
+  "mac_b1": "Descarregar per a Mac",
+  "mac_b1n": "Amb xip d’Apple: M1, M2, M3…",
+  "mac_b2": "El teu Mac és més antic, amb Intel? Descarrega aquesta altra versió",
+  "mac_which": "No saps quin tens? Menú Apple → «Acerca de este Mac». Els que van sortir des del 2021 porten gairebé tots xip d’Apple.",
   "mac_s": [
     "Obre el fitxer i arrossega Papiro PDF damunt de la carpeta d’aplicacions.",
     "Obre’l des d’allà. El Mac avisarà que no el pot comprovar: prem «Hecho».",

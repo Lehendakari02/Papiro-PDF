@@ -37,10 +37,10 @@
     "Si sale «Windows protegió su PC», pulsa «Más información» y luego «Ejecutar de todas formas». Sale porque el programa es nuevo y gratuito y todavía no lleva una firma de pago.",
     "Sigue los pasos del instalador."
   ],
-  "mac_b1": "Mac con chip de Apple",
-  "mac_b1n": "M1, M2, M3 o más nuevo",
-  "mac_b2": "Mac con procesador Intel",
-  "mac_which": "¿No sabes cuál es el tuyo? Menú Apple → «Acerca de este Mac».",
+  "mac_b1": "Descargar para Mac",
+  "mac_b1n": "Con chip de Apple: M1, M2, M3…",
+  "mac_b2": "¿Tu Mac es más antiguo, con Intel? Descarga esta otra versión",
+  "mac_which": "¿No sabes cuál es el tuyo? Menú Apple → «Acerca de este Mac». Los que salieron desde 2021 llevan casi todos chip de Apple.",
   "mac_s": [
     "Abre el archivo y arrastra Papiro PDF encima de «Aplicaciones».",
     "Ábrelo desde Aplicaciones. El Mac avisará de que no puede comprobarlo: pulsa «Hecho».",

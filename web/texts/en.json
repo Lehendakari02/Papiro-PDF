@@ -37,10 +37,10 @@
     "If you see “Windows protected your PC”, click “More info” and then “Run anyway”. It appears because the program is new and free and does not carry a paid signature yet.",
     "Follow the installer’s steps."
   ],
-  "mac_b1": "Mac with Apple chip",
-  "mac_b1n": "M1, M2, M3 or newer",
-  "mac_b2": "Mac with Intel processor",
-  "mac_which": "Not sure which one you have? Apple menu → “About This Mac”.",
+  "mac_b1": "Download for Mac",
+  "mac_b1n": "With Apple chip: M1, M2, M3…",
+  "mac_b2": "Is your Mac an older one, with Intel? Download this other version",
+  "mac_which": "Not sure which one you have? Apple menu → “About This Mac”. Almost all those released since 2021 have an Apple chip.",
   "mac_s": [
     "Open the file and drag Papiro PDF onto “Applications”.",
     "Open it from Applications. The Mac will say it cannot verify it: click “Done”.",
