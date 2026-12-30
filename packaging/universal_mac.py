@@ -26,6 +26,9 @@ SIGNATURE = Path("Contents/_CodeSignature")
 MACHINE_CODE = (b"\xcf\xfa\xed\xfe", b"\xca\xfe\xba\xbe")  # one kind of Mac, or several
 # Only says how PyMuPDF was built (its date, its branch): nothing uses it.
 MODULES_THAT_MAY_DIFFER = {"pymupdf._build"}
+# Keeps, in a name nothing reads (Py_LIMITED_API), which Pythons it was compiled
+# for: everything it defines is compared, but not its list of fixed values.
+MODULE_WITH_ITS_KIND = "pymupdf.mupdf"
 
 Join = Callable[[Path, Path, Path], None]
 
@@ -112,6 +115,12 @@ def meaning(value: object) -> object:
     return repr(value)
 
 
+def definitions(module: CodeType) -> object:
+    """Every class and function of a module, and every name it uses."""
+    inside = [meaning(part) for part in module.co_consts if isinstance(part, CodeType)]
+    return (module.co_names, tuple(inside))
+
+
 def python_inside(program: Path) -> dict[str, object]:
     from PyInstaller.archive.readers import CArchiveReader
 
@@ -121,7 +130,8 @@ def python_inside(program: Path) -> dict[str, object]:
     }
     modules = archive.open_embedded_archive("PYZ.pyz")
     for name in modules.toc:
-        found[name] = meaning(modules.extract(name))
+        code = modules.extract(name)
+        found[name] = definitions(code) if name == MODULE_WITH_ITS_KIND else meaning(code)
     return found
 
 

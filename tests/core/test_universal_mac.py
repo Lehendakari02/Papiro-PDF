@@ -84,3 +84,13 @@ def test_the_python_inside_must_be_the_same():
         universal_mac.check_same_python(apple, dict(apple, **{"app.main": module("x = 3", "/a")}))
     with pytest.raises(universal_mac.HalvesDiffer, match="pkcs11"):
         universal_mac.check_same_python(apple, dict(apple, pkcs11=1))
+
+
+def test_only_the_kind_noted_in_mupdf_may_differ():
+    def module(text):
+        return universal_mac.definitions(compile(text, "mupdf.py", "exec"))
+
+    apple = module("KIND = '0x030b0000'\ndef f(): return 1")
+    assert module("KIND = None\ndef f(): return 1") == apple
+    assert module("KIND = None\ndef f(): return 2") != apple
+    assert module("KIND = None\ndef f(): return 1\ndef g(): pass") != apple
