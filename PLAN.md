@@ -3035,6 +3035,10 @@ Notas:
   sale del PDF lleva `:Zone.Identifier` con `ZoneId=3`, como en Outlook.
 
 Notas de R.5 «Preparar la publicación» (15/12/2026):
+- **La foto del enlace salía cortada en WhatsApp** (30/12/2026). Causa: se compartía `/releases/latest`, y a los
+  enlaces de una versión GitHub les dibuja una foto suya, ancha y con letra pequeña, que WhatsApp recorta en cuadrado.
+  Arreglo: foto propia (`docs/capturas/compartir.jpg`), compartir la dirección del repositorio y las descargas
+  arriba del README. Cómo se pone y se cambia: `docs/publicacion.md`, «El enlace que se comparte».
 - **Página de GitHub:** el README lleva una captura arriba, una sección
   «Capturas», «Apoyar el proyecto» y un resumen «In English» (para winget,
   AlternativeTo y quien llegue en inglés). Las capturas (`docs/capturas/`) se

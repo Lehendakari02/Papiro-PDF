@@ -2,6 +2,11 @@
 
 Editor de PDF **gratuito, sin anuncios y que funciona sin conexión** para Windows, Mac y Linux: lee, anota, rellena, firma y organiza tus PDF.
 
+**Descargar gratis:** [**Windows**](https://github.com/Lehendakari02/Papiro-PDF/releases/latest/download/Instalar-Papiro-PDF.exe) ·
+[Mac](#mac) · [Linux](#linux)
+
+Si Windows avisa al abrirlo: «Más información» → «Ejecutar de todas formas».
+
 (Hasta la versión 1.1.1 se llamaba Lector-PDF.)
 
 Pensado para el día a día:
@@ -17,8 +22,7 @@ Tus documentos nunca salen de tu ordenador. Los PDFs que guarda son estándar y 
 
 ![Papiro PDF en el modo Anotar: un documento con subrayados de colores, una nota y la lista de anotaciones al lado](docs/capturas/anotar.png)
 
-**[Descargar para Windows](https://github.com/Lehendakari02/Papiro-PDF/releases/latest/download/Instalar-Papiro-PDF.exe)** ·
-[Mac y Linux](#mac) · [Qué hace](#estado) · [Apoyar el proyecto](#apoyar-el-proyecto)
+[Qué hace](#estado) · [Todas las descargas](#descarga) · [Apoyar el proyecto](#apoyar-el-proyecto)
 
 ## Estado
 

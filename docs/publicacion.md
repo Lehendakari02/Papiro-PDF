@@ -27,6 +27,16 @@ abierto), de una vez:
 
 iPhone no llega de momento: exige una cuota anual y una página web instalable se queda corta (Julen, 29/12/2026).
 
+## El enlace que se comparte
+**`https://github.com/Lehendakari02/Papiro-PDF`**, no el de `/releases/latest`. GitHub dibuja solo la foto de los
+enlaces a una versión (número y notas en letra pequeña), y WhatsApp la recorta en cuadrado: salía un trozo de texto
+cortado (Julen, 30/12/2026). La foto del enlace del repositorio sí se puede elegir.
+- La foto es [`capturas/compartir.jpg`](capturas/compartir.jpg): 1280 × 640, menos de 300 KB y con todo lo que se lee
+  en el cuadrado central. Se pone a mano en GitHub: *Settings* → *General* → *Social preview* → *Edit* → *Upload an image*.
+- Para cambiarla (por ejemplo, al añadir el móvil): `capturas/compartir.html` abierto en Chromium a 1280 × 640, con el
+  icono de 512 al lado como `icono-512.png`, guardado como JPG; mirarla entera y recortada, y volver a subirla.
+- WhatsApp guarda la foto vieja unos días: para verla nueva, mandar el enlace con `?v=2` detrás.
+
 ## Con cada versión nueva del ordenador
 - winget: sola, al publicar la Release (necesita el secreto `WINGET_TOKEN`).
 - Uptodown: la pueden subir sus editores; si no, consola → *Files* → *Add new version* → *Use url*, con la dirección
