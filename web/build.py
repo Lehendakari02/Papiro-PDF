@@ -26,7 +26,6 @@ LATEST = f"{REPO}/releases/latest/download/"
 DOWNLOADS = {
     "windows": LATEST + "Instalar-Papiro-PDF.exe",
     "mac": LATEST + "Instalar-Papiro-PDF-Mac.dmg",
-    "mac_intel": LATEST + "Instalar-Papiro-PDF-Mac-Intel.dmg",
     "linux": LATEST + "Papiro-PDF-Linux.AppImage",
 }
 # The first one is the front page; the others live in their own folder.
