@@ -6,7 +6,7 @@ Las cuentas son de Julen y sus claves están en Bitwarden; aquí nunca van clave
 ## Qué se espera (29/12/2026)
 | Sitio | Estado | Dónde se mira | Cuando respondan |
 |---|---|---|---|
-| Release 1.4.0 | Publicada, comprobada la descarga | [Releases](https://github.com/Lehendakari02/Papiro-PDF/releases/latest) | Nada |
+| Release 1.4.1 | Publicada, comprobada la descarga | [Releases](https://github.com/Lehendakari02/Papiro-PDF/releases/latest) | Nada |
 | winget | Enviada; acuerdo de Microsoft (*CLA*) aceptado | [Petición 520249](https://github.com/microsoft/winget-pkgs/pull/520249) | Si piden un cambio, hacerlo en `packaging/winget.py` y en la petición. Aceptada: lanzar «Subir a winget» a mano para la 1.4.1 y poner `winget install PapiroPDF.PapiroPDF` en las descargas del README |
 | AlternativeTo | Enviada, en la cola gratis: sin fecha, y avisan de que puede no llegar | Menú de la cuenta → *My submissions* | Poner el enlace en el README. No se paga la revisión rápida |
 | Uptodown | Enviada a revisión; dicen que unos días | [Consola](https://www.uptodown.dev/apps/1001061720/) | Poner el enlace en el README |
@@ -40,6 +40,9 @@ cortado (Julen, 30/12/2026). La foto del enlace del repositorio sí se puede ele
 - WhatsApp guarda la foto vieja unos días: para verla nueva, mandar el enlace con `?v=2` detrás.
 
 ## Con cada versión nueva del ordenador
+- **Se publica marcada como *pre-release*** («Set as a pre-release»; el enlace que da Claude ya lo lleva). GitHub crea los
+  archivos en una hora más o menos y, cuando están todos y han pasado sus pruebas, la pone solo como la última. Así los
+  botones de la web nunca llevan a un archivo que aún no existe. Si algo falla, sigue la versión anterior.
 - winget: sola, al publicar la Release (necesita el secreto `WINGET_TOKEN`).
 - Uptodown: la pueden subir sus editores; si no, consola → *Files* → *Add new version* → *Use url*, con la dirección
   del instalador de la Release.

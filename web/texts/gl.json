@@ -38,9 +38,7 @@
     "Segue os pasos do instalador."
   ],
   "mac_b1": "Descargar para Mac",
-  "mac_b1n": "Con chip de Apple: M1, M2, M3…",
-  "mac_b2": "O teu Mac é máis antigo, con Intel? Descarga esta outra versión",
-  "mac_which": "Non sabes cal é o teu? Menú Apple → «Acerca de este Mac». Os que saíron desde 2021 levan case todos chip de Apple.",
+  "mac_b1n": "Para todos os Mac",
   "mac_s": [
     "Abre o ficheiro e arrastra Papiro PDF enriba de «Aplicaciones».",
     "Ábreo desde alí. O Mac avisará de que non pode comprobalo: preme «Hecho».",

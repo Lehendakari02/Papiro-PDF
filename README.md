@@ -111,13 +111,8 @@ todas formas".
 
 ### Mac
 
-Funciona en macOS 14 (Sonoma) o más nuevo. Mira qué Mac tienes en el menú Apple
-() → «Acerca de este Mac»:
-
-- Con **chip de Apple** (M1, M2, M3…):
-  [**Instalar-Papiro-PDF-Mac.dmg**](https://github.com/Lehendakari02/Papiro-PDF/releases/latest/download/Instalar-Papiro-PDF-Mac.dmg)
-- Con **procesador Intel**:
-  [**Instalar-Papiro-PDF-Mac-Intel.dmg**](https://github.com/Lehendakari02/Papiro-PDF/releases/latest/download/Instalar-Papiro-PDF-Mac-Intel.dmg)
+[**Instalar-Papiro-PDF-Mac.dmg**](https://github.com/Lehendakari02/Papiro-PDF/releases/latest/download/Instalar-Papiro-PDF-Mac.dmg):
+sirve en cualquier Mac, con chip de Apple o con Intel, que tenga macOS 14 (Sonoma) o más nuevo.
 
 La primera vez:
 

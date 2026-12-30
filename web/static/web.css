@@ -76,7 +76,6 @@ figure p{color:var(--soft);margin-top:6px;max-width:34em}
 .cols>div{scroll-margin-top:24px}
 .cols .get{margin-top:12px}
 .started:not(:empty){margin-top:10px;font-weight:600}
-.which{margin-top:12px;font-size:16px;color:var(--soft)}
 ol{margin-top:20px;padding-left:1.5em;color:var(--soft)}
 li+li{margin-top:10px}
 li::marker{font-weight:600;color:var(--ink)}

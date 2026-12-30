@@ -113,7 +113,8 @@ jobs:
         run: |
           $models = Join-Path $env:RUNNER_TEMP "modelos"
           $zip = Join-Path $env:RUNNER_TEMP "en-es.zip"
-          Invoke-WebRequest "https://github.com/Lehendakari02/Papiro-PDF/releases/download/modelos-traduccion-1/traduccion-en-es.zip" -OutFile $zip
+          Invoke-WebRequest "https://github.com/Lehendakari02/Papiro-PDF/releases/download/modelos-traduccion-1/traduccion-en-es.zip" -OutFile $zip `
+            -MaximumRetryCount 5 -RetryIntervalSec 15
           Expand-Archive $zip -DestinationPath (Join-Path $models "en-es")
           python packaging/run_check.py dist\Papiro-PDF\Papiro-PDF.exe --check-translation $models
           if ($LASTEXITCODE -ne 0) { throw "The packaged program cannot translate." }
@@ -617,3 +618,22 @@ jobs:
           gh release upload "$RELEASE_TAG" \
             "Papiro-PDF-$version-portatil.zip" "Papiro-PDF-$version-instalador.exe" \
             Instalar-Papiro-PDF.exe SHA256SUMS.txt --clobber
+
+  # A version is published as a "pre-release": the page's buttons and the
+  # programs already installed keep taking the last one while the new files are
+  # made. With every file attached and checked, it becomes the latest. If a
+  # build fails, nobody finds a download that does not exist.
+  a-la-vista:
+    name: Poner la versión como la última
+    if: github.event_name == 'release'
+    needs: [publicar, mac-publicar, linux]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # change the release
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: gh release edit "$RELEASE_TAG" --prerelease=false --latest
