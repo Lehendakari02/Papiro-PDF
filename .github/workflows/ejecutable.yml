@@ -1,6 +1,6 @@
 name: Crear programa
 
-# Builds the Windows program, the Mac one (Apple chip and Intel) and the Linux one:
+# Builds the Windows program, the Mac one (one for every Mac) and the Linux one:
 # - on every pull request: a test build to download and try;
 # - when a version is published in "Releases": the installer and the portable
 #   version are attached to that release, plus a copy of the installer with a
@@ -164,26 +164,58 @@ jobs:
           compression-level: 0
           if-no-files-found: error
 
-  # Fase 7 (task 7.3): the Mac program in a .dmg to download from each pull
-  # request and try, for a Mac with an Apple chip and (task 7.3c) for one with
-  # an Intel processor. On a release, each one is attached to it once all its
-  # checks pass (task 7.7). Free: the repository is public.
-  mac:
-    name: Crear programa para ${{ matrix.name }}
+  # Fase 7: one Mac program in one .dmg, for a Mac with an Apple chip and for one
+  # with an Intel processor (decided by Julen, 30/12/2026: people expect one file
+  # for every Mac). GitHub's two kinds of Mac build a half each, the two are
+  # joined, and the joined program goes through every check on both. On a
+  # release it is attached once both are green. Free: the repository is public.
+  mac-datos:
+    name: Versión para Mac
     if: github.event_name == 'pull_request' || startsWith(github.event.release.tag_name, 'v')
-    permissions:
-      contents: write # attach the .dmg to the release
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      label: ${{ steps.info.outputs.label }}
+      suffix: ${{ steps.info.outputs.suffix }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Work out version and label
+        id: info
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_SHA: ${{ github.event.pull_request.head.sha }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if [ "$EVENT_NAME" = release ]; then
+            version=$(python3 -c "import app; print(app.__version__)")
+            if [ "$RELEASE_TAG" != "v$version" ]; then
+              echo "The release is called '$RELEASE_TAG' but the program says version '$version'."
+              exit 1
+            fi
+            echo "label=" >> "$GITHUB_OUTPUT"
+            # The name the program looks for to update itself (updates.installer_suffix).
+            echo "suffix=$version-mac" >> "$GITHUB_OUTPUT"
+          else
+            echo "label=Prueba del pull request $PR_NUMBER (${PR_SHA:0:7})" >> "$GITHUB_OUTPUT"
+            echo "suffix=prueba-pr$PR_NUMBER" >> "$GITHUB_OUTPUT"
+          fi
+
+  mac-mitad:
+    name: Crear la mitad para ${{ matrix.name }}
+    needs: mac-datos
     strategy:
-      fail-fast: false
       matrix:
         include:
-          - name: Mac
+          - name: Mac con chip de Apple
             runner: macos-15
             kind: ""
+            half: apple
             minutes: 40
           - name: Mac con Intel
             runner: macos-15-intel
             kind: "-intel"
+            half: intel
             minutes: 150 # the first time it builds PyMuPDF and three more pieces
     runs-on: ${{ matrix.runner }}
     timeout-minutes: ${{ matrix.minutes }}
@@ -220,40 +252,98 @@ jobs:
           path: piezas-intel
           key: piezas-intel-${{ hashFiles('packaging/versiones-fijadas.txt', 'packaging/intel_pieces.py') }}
 
-      - name: Work out version and label
-        id: info
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          PR_SHA: ${{ github.event.pull_request.head.sha }}
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
-        run: |
-          if [ "$EVENT_NAME" = release ]; then
-            version=$(python -c "import app; print(app.__version__)")
-            if [ "$RELEASE_TAG" != "v$version" ]; then
-              echo "The release is called '$RELEASE_TAG' but the program says version '$version'."
-              exit 1
-            fi
-            echo "label=" >> "$GITHUB_OUTPUT"
-            # The names the program looks for to update itself (updates.installer_suffix).
-            echo "suffix=$version-mac${{ matrix.kind }}" >> "$GITHUB_OUTPUT"
-          else
-            echo "label=Prueba del pull request $PR_NUMBER (${PR_SHA:0:7})" >> "$GITHUB_OUTPUT"
-            echo "suffix=prueba-pr$PR_NUMBER${{ matrix.kind }}" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Build the program
         env:
-          BUILD_LABEL: ${{ steps.info.outputs.label }}
+          BUILD_LABEL: ${{ needs.mac-datos.outputs.label }}
         run: python packaging/build.py --label "$BUILD_LABEL"
 
+      # In a .tar: the links inside the program would be lost otherwise.
+      - name: Pack this half
+        run: COPYFILE_DISABLE=1 tar -C dist -cf mitad.tar Papiro-PDF.app
+      - name: Upload this half
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: Mitad-${{ matrix.half }}
+          path: mitad.tar
+          retention-days: 1
+          if-no-files-found: error
+
+  mac-unir:
+    name: Crear programa para Mac
+    needs: [mac-datos, mac-mitad]
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.13"
+      - name: Install what reads the program
+        run: python -m pip install pyinstaller -c packaging/versiones-fijadas.txt
+      - name: Bring the two halves
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: Mitad-*
+          path: mitades
+      - name: Join them
+        run: |
+          for half in apple intel; do tar -C "mitades/Mitad-$half" -xf "mitades/Mitad-$half/mitad.tar"; done
+          mkdir dist
+          python packaging/universal_mac.py mitades/Mitad-apple/Papiro-PDF.app mitades/Mitad-intel/Papiro-PDF.app dist/Papiro-PDF.app
+
       - name: Put it in a .dmg
-        run: python packaging/dmg.py "dist/Papiro-PDF-${{ steps.info.outputs.suffix }}.dmg"
+        run: python packaging/dmg.py "dist/Papiro-PDF-${{ needs.mac-datos.outputs.suffix }}.dmg"
+      - name: Upload the .dmg
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: Papiro-PDF-Mac-${{ needs.mac-datos.outputs.suffix }}
+          path: dist/Papiro-PDF-${{ needs.mac-datos.outputs.suffix }}.dmg
+          retention-days: 5
+          compression-level: 0
+          if-no-files-found: error
+
+  mac-probar:
+    name: Probar en ${{ matrix.name }}
+    needs: [mac-datos, mac-unir]
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Mac con chip de Apple
+            short: Mac
+            runner: macos-15
+            machine: arm64
+          - name: Mac con Intel
+            short: Mac-Intel
+            runner: macos-15-intel
+            machine: x86_64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.13"
+      - name: Bring the .dmg
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: Papiro-PDF-Mac-${{ needs.mac-datos.outputs.suffix }}
+          path: dist
+      # The very program people get: taken out of the .dmg.
+      - name: Take the program out of the .dmg
+        run: |
+          test "$(uname -m)" = "${{ matrix.machine }}"
+          volume="$RUNNER_TEMP/volumen"
+          mkdir "$volume"
+          hdiutil attach -nobrowse -readonly -mountpoint "$volume" dist/Papiro-PDF-*.dmg
+          ditto "$volume/Papiro-PDF.app" dist/Papiro-PDF.app
+          hdiutil detach "$volume" -force
+          lipo dist/Papiro-PDF.app/Contents/MacOS/Papiro-PDF -verify_arch arm64 x86_64
 
       - name: Check it starts and measure it
         run: |
           exe=dist/Papiro-PDF.app/Contents/MacOS/Papiro-PDF
-          python packaging/measure.py "Programa de Mac" "$exe" --size-of dist/Papiro-PDF.app
+          python packaging/measure.py "Programa de ${{ matrix.name }}" "$exe" --size-of dist/Papiro-PDF.app
           python packaging/measure.py "Abrir un PDF de 520 páginas" "$exe" --size-of dist/Papiro-PDF.app --open tests/ejemplos/largo.pdf
           python packaging/measure.py "Abrir un PDF escaneado" "$exe" --size-of dist/Papiro-PDF.app --open tests/ejemplos/escaneado.pdf
           dmg=$(du -m dist/Papiro-PDF-*.dmg | cut -f1)
@@ -291,42 +381,50 @@ jobs:
 
       - name: Install it from the .dmg and use it as from the Finder
         run: |
-          python packaging/check_mac_app.py dist/Papiro-PDF-${{ steps.info.outputs.suffix }}.dmg \
+          python packaging/check_mac_app.py dist/Papiro-PDF-${{ needs.mac-datos.outputs.suffix }}.dmg \
             tests/ejemplos/boe.pdf tests/ejemplos/largo.pdf "$RUNNER_TEMP/capturas"
 
       - name: Upload the screenshots
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: Capturas-Mac-${{ steps.info.outputs.suffix }}
+          name: Capturas-${{ matrix.short }}-${{ needs.mac-datos.outputs.suffix }}
           path: ${{ runner.temp }}/capturas
           retention-days: 5
           if-no-files-found: warn
 
-      - name: Upload the .dmg
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+  mac-publicar:
+    name: Publicar el programa para Mac
+    needs: [mac-datos, mac-probar]
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # attach the .dmg to the release
+    steps:
+      - name: Bring the .dmg
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
-          name: Papiro-PDF-Mac-${{ steps.info.outputs.suffix }}
-          path: dist/Papiro-PDF-${{ steps.info.outputs.suffix }}.dmg
-          retention-days: 5
-          compression-level: 0
-          if-no-files-found: error
-
+          name: Papiro-PDF-Mac-${{ needs.mac-datos.outputs.suffix }}
+          path: dist
       # GitHub gives each attached file its fingerprint (SHA-256), which the
-      # program checks before updating. The copy with a fixed name is the link
-      # to share; its name does not end in "-mac.dmg" or "-mac-intel.dmg", so
-      # the program never picks it to update.
+      # program checks before updating (it looks for "-mac.dmg"). The copy with
+      # a fixed name is the link to share; the program never picks it to update.
+      # The two "Intel" names are the same file: versions up to 1.4.0 on an
+      # Intel Mac look for the first one to update, and the second is an old link.
       - name: Attach the .dmg to the release
-        if: github.event_name == 'release'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
-          dmg="dist/Papiro-PDF-${{ steps.info.outputs.suffix }}.dmg"
-          fixed="dist/Instalar-Papiro-PDF-${{ matrix.kind == '-intel' && 'Mac-Intel' || 'Mac' }}.dmg"
-          cp "$dmg" "$fixed"
-          gh release upload "$RELEASE_TAG" "$dmg" "$fixed" --clobber
+          cd dist
+          dmg="Papiro-PDF-${{ needs.mac-datos.outputs.suffix }}.dmg"
+          intel="${dmg%.dmg}-intel.dmg"
+          cp "$dmg" "$intel"
+          cp "$dmg" Instalar-Papiro-PDF-Mac.dmg
+          cp "$dmg" Instalar-Papiro-PDF-Mac-Intel.dmg
+          gh release upload "$RELEASE_TAG" "$dmg" "$intel" Instalar-Papiro-PDF-Mac.dmg Instalar-Papiro-PDF-Mac-Intel.dmg --clobber
 
   # Fase 7 (task 7.6): the Linux program in an AppImage, one file that runs
   # without installing. Built on the oldest Ubuntu GitHub offers, so it runs on

@@ -16,7 +16,6 @@ import contextlib
 import hashlib
 import json
 import os
-import platform as platform_module
 import re
 import shutil
 import subprocess
@@ -39,19 +38,19 @@ USER_AGENT = "Papiro-PDF"
 
 
 # The file that updates an installed program, for each system. Linux looks for
-# the AppImage (task 7.6). A Mac looks for
-# its own .dmg (task 7.5), so it is never offered the Windows installer; until
-# the releases carry one, a Mac finds nothing to update with. A Mac with an
-# Intel processor has its own .dmg (task 7.3c): neither runs the other's.
-def installer_suffix(platform: str, machine: str = "arm64") -> str:
+# the AppImage (task 7.6). A Mac looks for its .dmg (task 7.5), the same one for
+# every Mac, so it is never offered the Windows installer. Versions up to 1.4.0
+# on a Mac with Intel look for "-mac-intel.dmg": the releases keep a copy with
+# that name (ejecutable.yml).
+def installer_suffix(platform: str) -> str:
     if platform == "darwin":
-        return "-mac-intel.dmg" if machine == "x86_64" else "-mac.dmg"
+        return "-mac.dmg"
     if platform.startswith("linux"):
         return "-linux.AppImage"  # task 7.6: one file, the program itself
     return "-instalador.exe"
 
 
-INSTALLER_SUFFIX = installer_suffix(sys.platform, platform_module.machine())
+INSTALLER_SUFFIX = installer_suffix(sys.platform)
 PORTABLE_SUFFIX = "-portatil.zip"
 CHECKSUMS_NAME = "SHA256SUMS.txt"
 EXE_NAME = "Papiro-PDF.exe"

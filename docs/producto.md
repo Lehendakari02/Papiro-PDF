@@ -318,6 +318,8 @@ completa y pulida; después Mac y Linux; después Android e iPhone.
 - Primero Mac con chip de Apple (macOS 14 o más nuevo, lo que piden PySide6 6.12
   y PyMuPDF 2.1); después Mac con Intel, compilando en GitHub las piezas que no
   vienen hechas para Intel (tarea 7.3c).
+- **Un solo archivo para todos los Mac** (decidido por Julen el 30/12/2026, tarea 7.3d):
+  el mismo `.dmg` sirve con chip de Apple y con Intel, aunque ocupe casi el doble.
 - Tareas y detalles en `PLAN.md` (Fase 7).
 
 ### Ideas para más adelante
