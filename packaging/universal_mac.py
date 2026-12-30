@@ -30,6 +30,9 @@ MODULES_THAT_MAY_DIFFER = {"pymupdf._build"}
 # for: everything it defines is compared, but not its list of fixed values.
 MODULE_WITH_ITS_KIND = "pymupdf.mupdf"
 
+# How Python names a piece compiled for one version of it; for several, just ".so".
+ONE_PYTHON = f".cpython-{sys.version_info.major}{sys.version_info.minor}-darwin.so"
+
 Join = Callable[[Path, Path, Path], None]
 
 
@@ -67,6 +70,12 @@ def merge(apple: Path, intel: Path, target: Path, join: Join = lipo) -> int:
         if relative.is_relative_to(SIGNATURE):
             continue
         ours = target / relative
+        plain = ours.with_name(ours.name.removesuffix(ONE_PYTHON) + ".so")
+        if ours.name.endswith(ONE_PYTHON) and not ours.exists() and plain.is_file():
+            # The same piece under its other name (PyMuPDF for Intel). Both kept,
+            # Python would try the Intel one first on every Mac.
+            ours = plain
+            relative = ours.relative_to(target)
         if piece.is_symlink():
             # A folder can be a link in one half and hold the links in the other.
             if not ours.exists() and not ours.is_symlink():

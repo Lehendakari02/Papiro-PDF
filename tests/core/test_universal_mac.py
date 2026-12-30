@@ -57,6 +57,16 @@ def test_machine_code_is_joined_and_the_rest_is_there_once(halves):
     assert not (target / "Contents/_CodeSignature").exists()  # it is signed again
 
 
+def test_a_piece_with_another_name_is_the_same_piece(halves):
+    apple, intel, target = halves
+    piece = intel / "Contents/Frameworks/pymupdf/_mupdf.so"
+    piece.rename(piece.with_name("_mupdf" + universal_mac.ONE_PYTHON))
+    assert universal_mac.merge(apple, intel, target, join) == 2
+    folder = target / "Contents/Frameworks/pymupdf"
+    assert [path.name for path in folder.iterdir()] == ["_mupdf.so"]
+    assert (folder / "_mupdf.so").read_bytes() == CODE + b"apple" + CODE + b"intel"
+
+
 @pytest.mark.parametrize(
     "change",
     [
