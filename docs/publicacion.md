@@ -7,7 +7,7 @@ Las cuentas son de Julen y sus claves están en Bitwarden; aquí nunca van clave
 | Sitio | Estado | Dónde se mira | Cuando respondan |
 |---|---|---|---|
 | Release 1.4.1 | Publicada, comprobada la descarga | [Releases](https://github.com/Lehendakari02/Papiro-PDF/releases/latest) | Nada |
-| winget | Enviada; acuerdo de Microsoft (*CLA*) aceptado | [Petición 520249](https://github.com/microsoft/winget-pkgs/pull/520249) | Si piden un cambio, hacerlo en `packaging/winget.py` y en la petición. Aceptada: lanzar «Subir a winget» a mano para la 1.4.1 y poner `winget install PapiroPDF.PapiroPDF` en las descargas del README |
+| winget | Enviada; acuerdo de Microsoft (*CLA*) aceptado. El 01/01/2027 pidieron el esquema 1.28.0 en los cuatro archivos: corregido, a la espera | [Petición 520249](https://github.com/microsoft/winget-pkgs/pull/520249) | Si piden un cambio, hacerlo en `packaging/winget.py` y en la petición (rama `PapiroPDF.PapiroPDF-1.4.0-…` de `Lehendakari02/winget-pkgs`). Aceptada: lanzar «Subir a winget» a mano para la 1.4.1 y poner `winget install PapiroPDF.PapiroPDF` en las descargas del README |
 | AlternativeTo | Enviada, en la cola gratis: sin fecha, y avisan de que puede no llegar | Menú de la cuenta → *My submissions* | Poner el enlace en el README. No se paga la revisión rápida |
 | Uptodown | Enviada a revisión; dicen que unos días | [Consola](https://www.uptodown.dev/apps/1001061720/) | Poner el enlace en el README |
 | GitHub Sponsors | Pedido el 25/12/2026 | [Panel](https://github.com/sponsors/Lehendakari02/dashboard) | Julen pone las cantidades: 3 $ y 5 $ al mes |
