@@ -20,7 +20,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 IDENTIFIER = "PapiroPDF.PapiroPDF"
-MANIFEST_VERSION = "1.10.0"
+# winget-pkgs refuses old schemas (1.10.0 was refused on 2027-01-01, the minimum was 1.12).
+# The ones there are: microsoft/winget-cli, schemas/JSON/manifests.
+MANIFEST_VERSION = "1.28.0"
 REPO = "https://github.com/Lehendakari02/Papiro-PDF"
 SCHEMA = (
     "# yaml-language-server: $schema=https://aka.ms/winget-manifest.{kind}.{version}.schema.json"

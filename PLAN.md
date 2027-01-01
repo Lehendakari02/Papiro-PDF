@@ -3189,6 +3189,10 @@ Notas de R.5 «Preparar la publicación» (15/12/2026):
   secreto `WINGET_TOKEN` llevaba una nota pegada además de la llave → tiene que tener solo el
   código, en una línea. La primera vez, además, Microsoft pide aceptar su acuerdo (*CLA*) con
   un comentario en la petición: lo hace Julen.
+- **Microsoft pidió cambiar los archivos de winget (01/01/2027):** el moderador no aceptó el
+  esquema 1.10.0 → era el que escribía `packaging/winget.py` y el mínimo ya es el 1.12 → ahora
+  es el 1.28.0, también en la petición ya enviada. Las versiones siguientes las hace
+  `wingetcreate update` en vez de este archivo.
 
 ## Fase 7 – Versión para Mac (y Linux)
 Decidido con Julen el 29/11/2026. **Orden:**
